@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Straight Lines and Pair of Straight Lines — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1e293b;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --surface: #ffffff;
+      --bg: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      max-width: 920px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    h1, h2, h3, h4 {
+      color: #0f172a;
+      line-height: 1.3;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-top: 0;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+      margin-top: 2.25rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-top: 1.35rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      color: var(--teal);
+      margin-top: 1rem;
+    }
+
+    p {
+      margin: 0.65rem 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.6rem 0 0.85rem 1.4rem;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .meta-banner {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-grid {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .meta-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .concept-block,
+    .example-block,
+    .question-block,
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.35rem;
+      margin: 1.25rem 0;
+      max-width: 100%;
+    }
+
+    .concept-block {
+      border-top: 4px solid var(--primary);
+    }
+
+    .example-block {
+      border-left: 4px solid var(--teal);
+      background: #fcfefd;
+    }
+
+    .question-block {
+      border-left: 4px solid #334155;
+      background: #ffffff;
+    }
+
+    .callout {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      margin: 0.9rem 0;
+      font-size: 0.95rem;
+    }
+
+    .formula-box {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin: 0.85rem 0;
+      max-width: 100%;
+    }
+
+    .figure-wrap {
+      margin: 1.1rem auto;
+      padding: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .figure-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 580px;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    .q-header {
+      display: block;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .q-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #1e293b;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .options-list {
+      list-style-type: none;
+      margin: 0.65rem 0 0.85rem 0;
+      padding: 0;
+    }
+
+    .options-list li {
+      padding: 0.3rem 0.5rem;
+      margin-bottom: 0.3rem;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 5px;
+      padding: 0.5rem 0.85rem;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      color: #115e59;
+    }
+
+    .solution-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 0.75rem 0.95rem;
+      margin-top: 0.55rem;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+      table-layout: auto;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+        font-size: 10.5pt;
+      }
+
+      .concept-block,
+      .example-block,
+      .question-block,
+      .summary-card,
+      .figure-wrap,
+      .callout,
+      .formula-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        font-size: 9pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header>
+    <h1>Straight Lines and Pair of Straight Lines</h1>
+    <div class="meta-banner">
+      <div class="meta-grid">
+        <span class="meta-tag">JEE Advanced Standard</span>
+        <span class="meta-tag">Two-Dimensional Analytical Geometry</span>
+        <span class="meta-tag">Self-Contained Tutorial</span>
+      </div>
+      <p>
+        <strong>Exam Context &amp; Overview:</strong> Analytical geometry bridges Euclidean geometry and algebra by representing points as ordered pairs and geometric figures as equations. In JEE Advanced, questions on straight lines frequently test geometric insight—choosing the right coordinate frame, using the parametric form for signed distances, interpreting families of lines, locating triangle centres via the Euler line, and carefully handling domain restrictions in locus problems.
+      </p>
+      <p><strong>Learning Objectives:</strong> By completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Apply Cartesian coordinates, distance and section formulae, harmonic conjugates, and translation of axes (shift of origin) to simplify geometric configurations.</li>
+        <li>Write and convert between all standard forms of a straight line, compute angles, signed and unsigned point-to-line distances, reflections, and distinguish acute, obtuse, and point-containing angle bisectors.</li>
+        <li>Formulate families of lines through an intersection point, test three lines for concurrency, and handle parallel-line edge cases.</li>
+        <li>Locate the centroid, orthocentre, incentre, excentres, and circumcentre of a triangle, and use Euler line relations.</li>
+        <li>Derive and validate equations of loci, eliminating parameters cleanly while identifying excluded or degenerate points.</li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <h2>Part I: Core Concepts and Methods</h2>
+
+    <!-- CONCEPT 1 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1. Cartesian Coordinates, Distance, Section Formulae, and Shift of Origin</h3>
+
+      <p>
+        A rectangular Cartesian coordinate system assigns each point \(P\) in the plane a unique ordered pair \((x, y) \in \mathbb{R}^2\), where \(x\) is the directed distance from the \(y\)-axis (abscissa) and \(y\) is the directed distance from the \(x\)-axis (ordinate). The axes divide the plane into four quadrants based on the signs of \((x, y)\).
+      </p>
+
+      <h4>Distance Formula and Collinearity</h4>
+      <p>
+        By the Pythagorean theorem, the Euclidean distance between \(A(x_1, y_1)\) and \(B(x_2, y_2)\) is
+      </p>
+      <div class="formula-box">
+        \[AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.\]
+      </div>
+      <p>
+        Three points \(A, B, C\) are collinear if and only if the area of \(\triangle ABC\) is zero, equivalently:
+      </p>
+      <div class="formula-box">
+        \[\Delta = \frac{1}{2}\left|x_1(y_2 - y_3) + x_2(y_3 - y_1) + x_3(y_1 - y_2)\right| = 0,\]
+      </div>
+      <p>
+        or if one of the triangle inequalities becomes an equality (for instance, \(AB + BC = AC\) when \(B\) lies between \(A\) and \(C\)). Note that the determinant form works even when two points share the same \(x\)-coordinate (vertical segments), whereas comparing slopes fails if denominators vanish.
+      </p>
+
+      <h4>Section Formula and Harmonic Conjugates</h4>
+      <p>
+        Let \(P(x, y)\) lie on the line through \(A(x_1, y_1)\) and \(B(x_2, y_2)\) such that the directed ratio \(AP : PB = m : n\) (with \(m, n &gt; 0\)).
+      </p>
+      <ul>
+        <li><strong>Internal division</strong> (\(P\) lies between \(A\) and \(B\), \(m + n \neq 0\)):
+          \[x = \frac{mx_2 + nx_1}{m + n}, \qquad y = \frac{my_2 + ny_1}{m + n}.\]
+          In particular, the midpoint corresponds to \(m = n = 1\): \(\left(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2}\right)\).
+        </li>
+        <li><strong>External division</strong> (\(Q\) lies on the line \(AB\) outside segment \(AB\), \(m \neq n\)):
+          \[x = \frac{mx_2 - nx_1}{m - n}, \qquad y = \frac{my_2 - ny_1}{m - n}.\]
+          If \(m &gt; n\), \(Q\) lies on the \(B\)-side of \(AB\); if \(m &lt; n\), \(Q\) lies on the \(A\)-side. When \(m = n\), no finite external division point exists.
+        </li>
+        <li><strong>Harmonic conjugates:</strong> If \(P\) divides \(AB\) internally in the ratio \(m : n\) and \(Q\) divides \(AB\) externally in the same ratio \(m : n\) (\(m \neq n\)), then \(P\) and \(Q\) are called harmonic conjugates with respect to \(A\) and \(B\). Their distances satisfy \(\frac{2}{AB} = \frac{1}{AP} + \frac{1}{AQ}\) (using directed lengths).</li>
+      </ul>
+
+      <h4>Shift of Origin (Translation of Axes)</h4>
+      <p>
+        If the origin \(O(0, 0)\) is shifted to a new point \(O'(h, k)\) without rotating the coordinate axes, any point \(P\) having old coordinates \((x, y)\) and new coordinates \((X, Y)\) satisfies
+      </p>
+      <div class="formula-box">
+        \[x = X + h, \qquad y = Y + k \qquad \Longleftrightarrow \qquad X = x - h, \quad Y = y - k.\]
+      </div>
+      <p>
+        <strong>Invariance under translation:</strong> Distance between two points, area of a figure, and slope of a line remain invariant under a shift of origin because \((x_2 - x_1) = (X_2 - X_1)\) and \((y_2 - y_1) = (Y_2 - Y_1)\). Translation is used to eliminate linear terms or constant terms in equations so that symmetry about the new origin becomes transparent.
+      </p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 560 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Translation of axes from O(0,0) to O'(h,k)">
+          <rect x="0" y="0" width="560" height="300" fill="#f8fafc" rx="6" />
+          <!-- Old Axes -->
+          <line x1="60" y1="250" x2="520" y2="250" stroke="#1e293b" stroke-width="2" />
+          <line x1="80" y1="275" x2="80" y2="25" stroke="#1e293b" stroke-width="2" />
+          <polygon points="520,250 510,245 510,255" fill="#1e293b" />
+          <polygon points="80,25 75,35 85,35" fill="#1e293b" />
+          <text x="526" y="254" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">x</text>
+          <text x="76" y="18" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">y</text>
+          <text x="42" y="268" font-family="sans-serif" font-size="13" fill="#1e293b">O(0, 0)</text>
+
+          <!-- New Axes -->
+          <line x1="160" y1="175" x2="500" y2="175" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4" />
+          <line x1="200" y1="270" x2="200" y2="35" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4" />
+          <polygon points="500,175 490,170 490,180" fill="#2563eb" />
+          <polygon points="200,35 195,45 205,45" fill="#2563eb" />
+          <text x="506" y="179" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563eb">X</text>
+          <text x="196" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563eb">Y</text>
+
+          <!-- Origin O' -->
+          <circle cx="200" cy="175" r="4.5" fill="#2563eb" />
+          <text x="208" y="193" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">O'(h, k)</text>
+
+          <!-- Point P -->
+          <circle cx="380" cy="85" r="5" fill="#0d9488" />
+          <text x="390" y="82" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0d9488">P(x, y) = P'(X, Y)</text>
+
+          <!-- Projections from P -->
+          <line x1="380" y1="85" x2="380" y2="250" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" />
+          <line x1="80" y1="85" x2="380" y2="85" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3" />
+
+          <!-- Shift brackets / labels -->
+          <line x1="80" y1="262" x2="200" y2="262" stroke="#2563eb" stroke-width="1.5" />
+          <text x="135" y="278" font-family="sans-serif" font-size="12" fill="#2563eb">h</text>
+          <line x1="200" y1="262" x2="380" y2="262" stroke="#0d9488" stroke-width="1.5" />
+          <text x="285" y="278" font-family="sans-serif" font-size="12" fill="#0d9488">X</text>
+
+          <line x1="65" y1="250" x2="65" y2="175" stroke="#2563eb" stroke-width="1.5" />
+          <text x="48" y="216" font-family="sans-serif" font-size="12" fill="#2563eb">k</text>
+          <line x1="65" y1="175" x2="65" y2="85" stroke="#0d9488" stroke-width="1.5" />
+          <text x="48" y="134" font-family="sans-serif" font-size="12" fill="#0d9488">Y</text>
+        </svg>
+        <div class="figure-caption">Figure 1: Shift of origin from \(O(0,0)\) to \(O'(h,k)\) gives \(x = X + h\) and \(y = Y + k\).</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 2 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2. Straight Lines in Different Forms, Angles, Distances, and Angle Bisectors</h3>
+
+      <h4>Standard Forms of a Straight Line</h4>
+      <p>
+        A straight line is the locus of a point moving in a fixed direction. Its inclination \(\theta \in [0, \pi)\) is the angle made with the positive \(x\)-axis; when \(\theta \neq \frac{\pi}{2}\), its slope is \(m = \tan\theta\).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Form Name</th>
+            <th>Equation</th>
+            <th>Parameters &amp; Domain of Validity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>General Linear Form</td>
+            <td>\(ax + by + c = 0\)</td>
+            <td>\(a, b, c \in \mathbb{R}\), \((a, b) \neq (0, 0)\). Slope \(m = -a/b\) if \(b \neq 0\); vertical line if \(b = 0\).</td>
+          </tr>
+          <tr>
+            <td>Slope-Intercept Form</td>
+            <td>\(y = mx + c\)</td>
+            <td>Slope \(m\), \(y\)-intercept \(c\). Fails for vertical lines (\(x = k\)).</td>
+          </tr>
+          <tr>
+            <td>Point-Slope Form</td>
+            <td>\(y - y_1 = m(x - x_1)\)</td>
+            <td>Passes through \((x_1, y_1)\) with slope \(m\). Fails for vertical lines.</td>
+          </tr>
+          <tr>
+            <td>Two-Point Form</td>
+            <td>\((y - y_1)(x_2 - x_1) = (y_2 - y_1)(x - x_1)\)</td>
+            <td>Passes through distinct \((x_1, y_1)\) and \((x_2, y_2)\). Valid for all lines including vertical/horizontal.</td>
+          </tr>
+          <tr>
+            <td>Intercept Form</td>
+            <td>\(\frac{x}{a} + \frac{y}{b} = 1\)</td>
+            <td>\(x\)-intercept \(a \neq 0\), \(y\)-intercept \(b \neq 0\). Fails for lines through the origin or parallel to axes.</td>
+          </tr>
+          <tr>
+            <td>Normal Form</td>
+            <td>\(x\cos\alpha + y\sin\alpha = p\)</td>
+            <td>\(p \ge 0\) is perpendicular distance from origin; \(\alpha \in [0, 2\pi)\) is the angle of the normal from origin to line.</td>
+          </tr>
+          <tr>
+            <td>Parametric (Symmetric) Form</td>
+            <td>\(\frac{x - x_1}{\cos\theta} = \frac{y - y_1}{\sin\theta} = r\)</td>
+            <td>Passes through \((x_1, y_1)\) at inclination \(\theta \in [0, \pi)\). Here \(r \in \mathbb{R}\) is the signed distance along the line.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Why the Parametric Form Excels in JEE Advanced:</strong> Writing \(x = x_1 + r\cos\theta\) and \(y = y_1 + r\sin\theta\) turns intersection problems with another line or curve into a single equation in \(r\). The absolute value \(|r|\) is directly the Euclidean distance from \((x_1, y_1)\) to the intersection point, and the sign of \(r\) indicates which ray from \((x_1, y_1)\) contains the point.
+      </div>
+
+      <h4>Angle Between Two Lines</h4>
+      <p>
+        If two non-vertical lines have slopes \(m_1\) and \(m_2\), the acute angle \(\phi\) between them satisfies
+      </p>
+      <div class="formula-box">
+        \[\tan\phi = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right| \qquad (m_1 m_2 \neq -1).\]
+      </div>
+      <ul>
+        <li><strong>Parallel lines:</strong> \(m_1 = m_2\) (or both lines are vertical). In general form \(a_1x + b_1y + c_1 = 0\) and \(a_2x + b_2y + c_2 = 0\), this means \(a_1 b_2 - a_2 b_1 = 0\).</li>
+        <li><strong>Perpendicular lines:</strong> \(m_1 m_2 = -1\) (or one is horizontal and one is vertical). In general form, \(a_1 a_2 + b_1 b_2 = 0\).</li>
+      </ul>
+
+      <h4>Point-to-Line Distance, Position of Points, and Reflection</h4>
+      <p>
+        For a line \(L: ax + by + c = 0\) and a point \(P(x_1, y_1)\):
+      </p>
+      <ul>
+        <li><strong>Perpendicular distance from \(P\) to \(L\):</strong>
+          \[d = \frac{|ax_1 + by_1 + c|}{\sqrt{a^2 + b^2}}.\]
+        </li>
+        <li><strong>Distance between parallel lines</strong> \(ax + by + c_1 = 0\) and \(ax + by + c_2 = 0\) (note identical coefficients \(a, b\)):
+          \[d_{\parallel} = \frac{|c_1 - c_2|}{\sqrt{a^2 + b^2}}.\]
+        </li>
+        <li><strong>Same or opposite sides of \(L\):</strong> Two points \(P(x_1, y_1)\) and \(Q(x_2, y_2)\) not on \(L\) lie on the same side of \(L\) if \((ax_1 + by_1 + c)(ax_2 + by_2 + c) &gt; 0\), and on opposite sides if the product is negative.</li>
+        <li><strong>Foot of the perpendicular \(M(x_M, y_M)\) and image \(P'(x', y')\) of \(P(x_1, y_1)\) in \(L\):</strong>
+          \[\frac{x_M - x_1}{a} = \frac{y_M - y_1}{b} = -\frac{ax_1 + by_1 + c}{a^2 + b^2}, \qquad \frac{x' - x_1}{a} = \frac{y' - y_1}{b} = -\frac{2(ax_1 + by_1 + c)}{a^2 + b^2}.\]
+        </li>
+      </ul>
+
+      <h4>Angle Bisectors of Two Intersecting Lines</h4>
+      <p>
+        A point \((x, y)\) lies on an angle bisector of \(L_1: a_1x + b_1y + c_1 = 0\) and \(L_2: a_2x + b_2y + c_2 = 0\) (where \(a_1b_2 - a_2b_1 \neq 0\)) if and only if its perpendicular distances to \(L_1\) and \(L_2\) are equal:
+      </p>
+      <div class="formula-box">
+        \[\frac{a_1x + b_1y + c_1}{\sqrt{a_1^2 + b_1^2}} = \pm \frac{a_2x + b_2y + c_2}{\sqrt{a_2^2 + b_2^2}}.\]
+      </div>
+      <p>
+        The two bisectors are always <strong>mutually perpendicular</strong>. To identify which sign gives which bisector:
+      </p>
+      <ol>
+        <li><strong>Bisector containing a given point \((x_0, y_0)\):</strong> Evaluate \(E_1 = a_1x_0 + b_1y_0 + c_1\) and \(E_2 = a_2x_0 + b_2y_0 + c_2\). Choose the \(+\) sign if \(E_1 E_2 &gt; 0\), and the \(-\) sign if \(E_1 E_2 &lt; 0\). In particular, if \(c_1 &gt; 0\) and \(c_2 &gt; 0\), the \(+\) sign always bisects the angle containing the origin.</li>
+        <li><strong>Acute vs. obtuse angle bisector:</strong> First rewrite both lines so that \(c_1 \ge 0\) and \(c_2 \ge 0\) (or test the angle between one bisector and \(L_1\)). With \(c_1 &gt; 0\) and \(c_2 &gt; 0\):
+          <ul>
+            <li>If \(a_1 a_2 + b_1 b_2 &lt; 0\), the origin lies in the acute angle, so the \(+\) sign gives the <em>acute</em> angle bisector and the \(-\) sign gives the <em>obtuse</em> angle bisector.</li>
+            <li>If \(a_1 a_2 + b_1 b_2 &gt; 0\), the origin lies in the obtuse angle, so the \(-\) sign gives the <em>acute</em> angle bisector and the \(+\) sign gives the <em>obtuse</em> angle bisector.</li>
+            <li>If \(a_1 a_2 + b_1 b_2 = 0\), the lines are perpendicular and both angles are \(90^\circ\).</li>
+          </ul>
+          <em>Alternative verification:</em> Pick either bisector and compute \(\tan\alpha\) between it and \(L_1\); it is the acute bisector if and only if \(\tan\alpha &lt; 1\) (since \(\alpha &lt; 45^\circ\)).
+        </li>
+      </ol>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 560 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Intersecting lines L1 and L2 with perpendicular angle bisectors B1 and B2">
+          <rect x="0" y="0" width="560" height="270" fill="#f8fafc" rx="6" />
+          <!-- Intersection at (280, 135) -->
+          <!-- L1: slope -0.35 -->
+          <line x1="60" y1="58" x2="500" y2="212" stroke="#1e293b" stroke-width="2.2" />
+          <text x="506" y="216" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">L₁</text>
+          <!-- L2: slope +0.75 -->
+          <line x1="120" y1="255" x2="440" y2="15" stroke="#1e293b" stroke-width="2.2" />
+          <text x="446" y="20" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">L₂</text>
+
+          <!-- Angle bisector B1 (acute, blue dashed) -->
+          <line x1="90" y1="190" x2="470" y2="80" stroke="#2563eb" stroke-width="2" stroke-dasharray="7,4" />
+          <text x="475" y="84" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">B₁ (acute)</text>
+
+          <!-- Angle bisector B2 (obtuse, teal dashed) -->
+          <line x1="225" y1="20" x2="335" y2="250" stroke="#0d9488" stroke-width="2" stroke-dasharray="7,4" />
+          <text x="340" y="255" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0d9488">B₂ (obtuse)</text>
+
+          <!-- Right angle marker between B1 and B2 at (280,135) -->
+          <path d="M 294 131 L 298 145 L 284 149" fill="none" stroke="#475569" stroke-width="1.5" />
+          <text x="302" y="152" font-family="sans-serif" font-size="11" fill="#475569">90°</text>
+
+          <!-- Point P on B1 with equal perpendiculars -->
+          <circle cx="385" cy="105" r="4" fill="#2563eb" />
+          <text x="392" y="101" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">P</text>
+        </svg>
+        <div class="figure-caption">Figure 2: Any point \(P\) on an angle bisector is equidistant from \(L_1\) and \(L_2\), and \(B_1 \perp B_2\).</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 3 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3. Lines Through the Intersection of Two Lines and Conditions for Concurrency</h3>
+
+      <h4>Family of Lines Through a Point of Intersection</h4>
+      <p>
+        Let \(L_1 \equiv a_1x + b_1y + c_1 = 0\) and \(L_2 \equiv a_2x + b_2y + c_2 = 0\) be two intersecting lines (\(a_1 b_2 - a_2 b_1 \neq 0\)) meeting at \(P_0(x_0, y_0)\). Then any equation of the form
+      </p>
+      <div class="formula-box">
+        \[L_1 + \lambda L_2 = 0 \qquad (\lambda \in \mathbb{R})\]
+      </div>
+      <p>
+        is linear in \(x\) and \(y\), and substituting \((x_0, y_0)\) yields \(0 + \lambda \cdot 0 = 0\). Thus it represents a straight line passing through \(P_0\) (provided the coefficients of \(x\) and \(y\) do not simultaneously vanish).
+      </p>
+      <div class="callout">
+        <strong>Crucial Caveat on \(L_1 + \lambda L_2 = 0\):</strong> This one-parameter family generates every line through \(P_0\) <em>except</em> \(L_2 = 0\) itself (which corresponds to \(\lambda \to \infty\)). To include all lines through \(P_0\) without exception, write the symmetric two-parameter form \(\alpha L_1 + \beta L_2 = 0\) with \((\alpha, \beta) \neq (0, 0)\). Always check whether \(L_2 = 0\) satisfies the problem's geometric condition!
+      </div>
+      <p>
+        Conversely, if an equation contains a single linear parameter \(k\) in the form \(P(x, y) + k Q(x, y) = 0\), where \(P = 0\) and \(Q = 0\) are intersecting lines, every line in the family passes through the fixed intersection point of \(P = 0\) and \(Q = 0\).
+      </p>
+
+      <h4>Conditions for Concurrency of Three Lines</h4>
+      <p>
+        Three distinct lines \(L_i \equiv a_i x + b_i y + c_i = 0\) (\(i = 1, 2, 3\)) are <strong>concurrent</strong> if they meet at a single common point \((x_0, y_0)\). Two standard tests are:
+      </p>
+      <ol>
+        <li><strong>Determinant condition:</strong> A necessary condition for concurrency is
+          \[\Delta = \begin{vmatrix} a_1 &amp; b_1 &amp; c_1 \\ a_2 &amp; b_2 &amp; c_2 \\ a_3 &amp; b_3 &amp; c_3 \end{vmatrix} = 0.\]
+          <strong>Warning:</strong> \(\Delta = 0\) is <em>necessary but not sufficient</em>! If all three lines are parallel (proportional \((a_i, b_i)\)), the first two columns of \(\Delta\) are proportional, so \(\Delta = 0\) even though the lines do not intersect at a finite point. Always verify that at least two of the lines are non-parallel (or solve two and substitute into the third).
+        </li>
+        <li><strong>Linear-combination condition:</strong> Three lines are concurrent (or mutually parallel) if and only if there exist scalars \(l, m, n\), not all zero, such that
+          \[l L_1 + m L_2 + n L_3 \equiv 0 \quad \text{identically for all } (x, y).\]
+          This algebraic shortcut is especially effective when coefficients are symbolic (for example, showing that medians, altitudes, or perpendicular bisectors of a triangle are concurrent).
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONCEPT 4 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4. Centroid, Orthocentre, Incentre, and Circumcentre of a Triangle</h3>
+
+      <p>
+        Consider a non-degenerate triangle \(\triangle ABC\) with vertices \(A(x_1, y_1)\), \(B(x_2, y_2)\), \(C(x_3, y_3)\) and opposite side lengths \(a = BC\), \(b = CA\), \(c = AB\).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Centre</th>
+            <th>Geometric Definition</th>
+            <th>Coordinates / Method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Centroid (\(G\))</strong></td>
+            <td>Intersection of the three medians. Always lies inside \(\triangle ABC\) and divides each median in \(2 : 1\) from vertex to midpoint.</td>
+            <td>\(G = \left(\dfrac{x_1 + x_2 + x_3}{3},\; \dfrac{y_1 + y_2 + y_3}{3}\right)\)</td>
+          </tr>
+          <tr>
+            <td><strong>Incentre (\(I\))</strong></td>
+            <td>Intersection of the three internal angle bisectors; centre of the inscribed circle (inradius \(r = \Delta/s\)). Always inside \(\triangle ABC\).</td>
+            <td>\(I = \left(\dfrac{ax_1 + bx_2 + cx_3}{a + b + c},\; \dfrac{ay_1 + by_2 + cy_3}{a + b + c}\right)\)</td>
+          </tr>
+          <tr>
+            <td><strong>Circumcentre (\(O\))</strong></td>
+            <td>Intersection of the three perpendicular bisectors; equidistant from \(A, B, C\) (\(OA = OB = OC = R\)). Inside for acute, on hypotenuse midpoint for right, outside for obtuse triangles.</td>
+            <td>Solve \(OA^2 = OB^2 = OC^2\), or intersect two perpendicular bisectors.</td>
+          </tr>
+          <tr>
+            <td><strong>Orthocentre (\(H\))</strong></td>
+            <td>Intersection of the three altitudes. Inside for acute, at the right-angled vertex for right, outside for obtuse triangles.</td>
+            <td>Intersect any two altitudes (using perpendicular slopes), or use the Euler line if \(O\) and \(G\) are known.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Excentres and Special Triangle Relations</h4>
+      <ul>
+        <li><strong>Excentres:</strong> The internal angle bisector of \(A\) and the external angle bisectors of \(B\) and \(C\) concur at the excentre \(I_1\) opposite \(A\):
+          \[I_1 = \left(\frac{-ax_1 + bx_2 + cx_3}{-a + b + c},\; \frac{-ay_1 + by_2 + cy_3}{-a + b + c}\right),\]
+          with analogous formulas (negating \(b\) for \(I_2\) and \(c\) for \(I_3\)).</li>
+        <li><strong>Euler Line:</strong> In any non-equilateral triangle, the orthocentre \(H\), centroid \(G\), and circumcentre \(O\) are collinear, and \(G\) divides the segment \(HO\) internally in the ratio \(2 : 1\):
+          \[G = \frac{H + 2O}{3} \qquad \Longleftrightarrow \qquad H = 3G - 2O.\]
+          In an equilateral triangle, \(H = G = O = I\) all coincide.</li>
+        <li><strong>Right-angled triangle:</strong> If \(\angle B = 90^\circ\), then \(H = B\) and \(O = \text{midpoint of } AC\), which makes \(G\) immediate via \(G = (B + 2O)/3\).</li>
+        <li><strong>Reflections of \(H\):</strong> The reflection of the orthocentre \(H\) across any side of \(\triangle ABC\), or across the midpoint of any side, lies on the circumcircle of \(\triangle ABC\).</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 560 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle ABC showing Circumcentre O, Centroid G, Orthocentre H on the Euler line, and Incentre I">
+          <rect x="0" y="0" width="560" height="280" fill="#f8fafc" rx="6" />
+          <!-- Triangle vertices: A(100, 230), B(460, 230), C(220, 50) -->
+          <!-- Compute exact centres for A(100,230), B(460,230), C(220,50):
+               AB=360, mid=(280,230).
+               O: x=280. (280-100)^2 + (y-230)^2 = (280-220)^2 + (y-50)^2 => 32400 + y^2 - 460y + 52900 = 3600 + y^2 - 100y + 2500
+               => 85300 - 460y = 6100 - 100y => 360y = 79200 => y = 220! So O=(280, 220).
+               G = ((100+460+220)/3, (230+230+50)/3) = (260, 170).
+               H = 3G - 2O = (780-560, 510-440) = (220, 70)!
+          -->
+          <polygon points="100,230 460,230 220,50" fill="none" stroke="#1e293b" stroke-width="2.2" />
+          <text x="82" y="244" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">A</text>
+          <text x="466" y="244" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">B</text>
+          <text x="215" y="40" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">C</text>
+
+          <!-- Altitude from C to AB -->
+          <line x1="220" y1="50" x2="220" y2="230" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3" />
+          <!-- Perpendicular bisector of AB -->
+          <line x1="280" y1="230" x2="280" y2="180" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3" />
+
+          <!-- Euler Line connecting H(220,70), G(260,170), O(280,220) -->
+          <line x1="210" y1="45" x2="292" y2="250" stroke="#dc2626" stroke-width="2" />
+          <text x="300" y="252" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">Euler line</text>
+
+          <!-- H, G, O points -->
+          <circle cx="220" cy="70" r="4.5" fill="#dc2626" />
+          <text x="198" y="74" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">H</text>
+
+          <circle cx="260" cy="170" r="4.5" fill="#2563eb" />
+          <text x="268" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">G</text>
+
+          <circle cx="280" cy="220" r="4.5" fill="#0d9488" />
+          <text x="288" y="218" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0d9488">O</text>
+
+          <!-- Ratio annotations -->
+          <text x="244" y="122" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">2</text>
+          <text x="275" y="198" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">1</text>
+
+          <!-- Incircle (approx for visual clarity: a=300, b=sqrt(120^2+180^2)=216.33, c=360 -> I=(240.3, 174.1), r=55.9) -->
+          <circle cx="240" cy="174" r="56" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5,3" />
+          <circle cx="240" cy="174" r="3.5" fill="#0d9488" />
+          <text x="225" y="170" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0d9488">I</text>
+        </svg>
+        <div class="figure-caption">Figure 3: The Euler line passes through \(H\), \(G\), and \(O\) with \(HG : GO = 2 : 1\); the incentre \(I\) is the centre of the incircle.</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 5 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="5">
+      <h3>5. Locus Problems</h3>
+
+      <p>
+        A <strong>locus</strong> is the set of all points—and <em>only</em> those points—that satisfy a given geometric condition. Finding a locus is a two-way equivalence: every point satisfying the geometry must satisfy the final equation, and every point on the final equation (within stated domain restrictions) must correspond to a valid geometric configuration.
+      </p>
+
+      <h4>Systematic Four-Step Method</h4>
+      <ol>
+        <li><strong>Assign coordinates to the moving point:</strong> Denote the point whose locus is sought by \(P(h, k)\). (Never reuse \(x\) and \(y\) for fixed parameters or other moving points in the same problem.)</li>
+        <li><strong>Translate the geometric constraint:</strong> Express the given conditions (distances, slopes, areas, perpendicularity, concurrency, or section ratios) as algebraic equations involving \(h, k\), constants, and any auxiliary parameters (such as \(t, \theta, m, \lambda\)).</li>
+        <li><strong>Eliminate all auxiliary parameters:</strong> Use algebraic elimination, trigonometric identities (such as \(\sin^2\theta + \cos^2\theta = 1\)), or Vieta's relations to obtain a single relation \(F(h, k) = 0\).</li>
+        <li><strong>Check domain restrictions and replace \((h, k) \to (x, y)\):</strong> Verify whether certain points on \(F(x, y) = 0\) must be excluded because they make a denominator zero, collapse a triangle into collinear points, or violate a range constraint (e.g., \(|t| \le 1\)).</li>
+      </ol>
+
+      <div class="callout">
+        <strong>Common Locus Traps in JEE Advanced:</strong>
+        <ul>
+          <li>If a triangle \(ABC\) is formed with a moving vertex, collinear positions of \(A, B, C\) must be excluded from the locus!</li>
+          <li>When eliminating a parameter \(t\) via \(t = \frac{f(h,k)}{g(h,k)}\), check the case \(g(h,k) = 0\) separately.</li>
+          <li>When \(PA^2 - PB^2 = c\) (constant), the locus is a straight line perpendicular to \(AB\). When \(PA : PB = k \neq 1\), the locus is a circle (Apollonius circle), whereas \(k = 1\) gives the perpendicular bisector of \(AB\).</li>
+        </ul>
+      </div>
+    </section>
+
+    <h2>Part II: Worked Examples</h2>
+
+    <!-- EXAMPLE 1 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <h3>Example 1: Harmonic Division and Shift of Origin</h3>
+      <p>
+        Let \(A(1, -2)\) and \(B(7, 4)\) be two points in the plane. Find the harmonic conjugates \(P\) and \(Q\) that divide \(AB\) internally and externally in the ratio \(2 : 1\). Then, if the origin is shifted to \(O'(3, 1)\), determine the new coordinates of \(P\) and \(Q\), and the new equation of the line \(2x - 3y + 5 = 0\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        For internal division in the ratio \(m : n = 2 : 1\):
+        \[P = \left(\frac{2(7) + 1(1)}{2 + 1},\; \frac{2(4) + 1(-2)}{2 + 1}\right) = \left(\frac{15}{3},\; \frac{6}{3}\right) = (5, 2).\]
+        For external division in the ratio \(2 : 1\):
+        \[Q = \left(\frac{2(7) - 1(1)}{2 - 1},\; \frac{2(4) - 1(-2)}{2 - 1}\right) = (13, 10).\]
+        Under a shift of origin to \(O'(3, 1)\), the transformation is \(X = x - 3\) and \(Y = y - 1\). Therefore:
+        \[P' = (5 - 3,\; 2 - 1) = (2, 1), \qquad Q' = (13 - 3,\; 10 - 1) = (10, 9).\]
+        Notice that \(PQ = \sqrt{(13 - 5)^2 + (10 - 2)^2} = 8\sqrt{2}\) and \(P'Q' = \sqrt{(10 - 2)^2 + (9 - 1)^2} = 8\sqrt{2}\), confirming distance invariance.
+      </p>
+      <p>
+        For the line \(2x - 3y + 5 = 0\), substitute \(x = X + 3\) and \(y = Y + 1\):
+        \[2(X + 3) - 3(Y + 1) + 5 = 0 \implies 2X - 3Y + 8 = 0.\]
+      </p>
+    </article>
+
+    <!-- EXAMPLE 2 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <h3>Example 2: Using the Parametric Form for Segment Lengths</h3>
+      <p>
+        A straight line passes through \(A(1, 2)\) and makes an angle of \(60^\circ\) with the positive \(x\)-axis. It intersects the line \(x + y = 6\) at \(P\). Find the distance \(AP\) and the coordinates of \(P\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Using the parametric form with \((x_1, y_1) = (1, 2)\) and \(\theta = 60^\circ\):
+        \[\frac{x - 1}{\cos 60^\circ} = \frac{y - 2}{\sin 60^\circ} = r \implies x = 1 + \frac{r}{2},\quad y = 2 + \frac{\sqrt{3}}{2}r.\]
+        Since \(P\) lies on \(x + y = 6\), substitute \(x\) and \(y\):
+        \[\left(1 + \frac{r}{2}\right) + \left(2 + \frac{\sqrt{3}}{2}r\right) = 6 \implies r\left(\frac{1 + \sqrt{3}}{2}\right) = 3.\]
+        Solving for \(r\) and rationalising:
+        \[r = \frac{6}{\sqrt{3} + 1} = \frac{6(\sqrt{3} - 1)}{3 - 1} = 3(\sqrt{3} - 1) &gt; 0.\]
+        Hence \(AP = |r| = 3(\sqrt{3} - 1)\), and the coordinates of \(P\) are
+        \[x_P = 1 + \frac{3(\sqrt{3} - 1)}{2} = \frac{3\sqrt{3} - 1}{2}, \qquad y_P = 2 + \frac{3\sqrt{3}(\sqrt{3} - 1)}{2} = \frac{13 - 3\sqrt{3}}{2}.\]
+      </p>
+    </article>
+
+    <!-- EXAMPLE 3 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <h3>Example 3: Foot of the Perpendicular, Reflection, and Acute Angle Bisector</h3>
+      <p>
+        (a) Find the foot of the perpendicular \(M\) and the image \(P'\) of the point \(P(4, -1)\) in the line \(L: 3x - 4y + 9 = 0\).<br />
+        (b) Find the equation of the acute angle bisector between \(L_1: 3x - 4y + 9 = 0\) and \(L_2: 5x + 12y - 7 = 0\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        <strong>(a)</strong> Evaluate \(3(4) - 4(-1) + 9 = 12 + 4 + 9 = 25\) and \(a^2 + b^2 = 3^2 + (-4)^2 = 25\).
+        For the foot \(M(x_M, y_M)\):
+        \[\frac{x_M - 4}{3} = \frac{y_M + 1}{-4} = -\frac{25}{25} = -1 \implies M = (4 - 3,\; -1 + 4) = (1, 3).\]
+        Since \(M\) is the midpoint of \(PP'\), the image is
+        \[P' = (2(1) - 4,\; 2(3) - (-1)) = (-2, 7).\]
+      </p>
+      <p>
+        <strong>(b)</strong> Write both lines with positive constant terms:
+        \[L_1: 3x - 4y + 9 = 0 \quad (c_1 = 9 &gt; 0), \qquad L_2': -5x - 12y + 7 = 0 \quad (c_2 = 7 &gt; 0).\]
+        Compute \(a_1 a_2 + b_1 b_2 = (3)(-5) + (-4)(-12) = -15 + 48 = 33 &gt; 0\). Because \(a_1 a_2 + b_1 b_2 &gt; 0\), the origin lies in the obtuse angle, so the <strong>minus</strong> sign gives the acute angle bisector:
+        \[\frac{3x - 4y + 9}{\sqrt{3^2 + (-4)^2}} = -\frac{-5x - 12y + 7}{\sqrt{(-5)^2 + (-12)^2}} \implies \frac{3x - 4y + 9}{5} = \frac{5x + 12y - 7}{13}.\]
+        Cross-multiplying gives \(39x - 52y + 117 = 25x + 60y - 35 \implies 14x - 112y + 152 = 0\), which simplifies to
+        \[7x - 56y + 76 = 0.\]
+      </p>
+    </article>
+
+    <!-- EXAMPLE 4 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <h3>Example 4: Fixed Point of a Family of Lines and Concurrency</h3>
+      <p>
+        A variable line is given by \((a + 2b)x + (a - 3b)y + (2a - b) = 0\), where \(a, b \in \mathbb{R}\) are not both zero. Show that every such line passes through a fixed point \(F\), and find all values of \(k\) for which the line \(kx + 3y - 1 = 0\) is concurrent with the lines \(x + y + 2 = 0\) and \(2x - 3y - 1 = 0\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Regroup the family equation by collecting terms in \(a\) and \(b\):
+        \[a(x + y + 2) + b(2x - 3y - 1) = 0.\]
+        Every line in this family passes through the intersection \(F\) of \(x + y + 2 = 0\) and \(2x - 3y - 1 = 0\). Substituting \(y = -x - 2\) into the second equation gives
+        \[2x - 3(-x - 2) - 1 = 0 \implies 5x + 5 = 0 \implies x = -1,\; y = -1.\]
+        Thus the fixed point is \(F(-1, -1)\).
+      </p>
+      <p>
+        For the line \(kx + 3y - 1 = 0\) to be concurrent with \(x + y + 2 = 0\) and \(2x - 3y - 1 = 0\), it must pass through their unique intersection \(F(-1, -1)\):
+        \[k(-1) + 3(-1) - 1 = 0 \implies -k - 4 = 0 \implies k = -4.\]
+        (Because the first two lines already intersect at a unique finite point, passing the third line through \((-1, -1)\) guarantees concurrency without needing to check for all-parallel lines.)
+      </p>
+    </article>
+
+    <!-- EXAMPLE 5 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <h3>Example 5: Finding Circumcentre, Centroid, and Orthocentre via the Euler Line</h3>
+      <p>
+        Find the circumcentre \(O\), centroid \(G\), and orthocentre \(H\) of \(\triangle ABC\) with vertices \(A(0, 0)\), \(B(6, 0)\), and \(C(2, 4)\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        <strong>Centroid \(G\):</strong>
+        \[G = \left(\frac{0 + 6 + 2}{3},\; \frac{0 + 0 + 4}{3}\right) = \left(\frac{8}{3},\; \frac{4}{3}\right).\]
+        <strong>Circumcentre \(O(x_0, y_0)\):</strong> Since \(A(0,0)\) and \(B(6,0)\) lie on the \(x\)-axis, the perpendicular bisector of \(AB\) is \(x = 3\), so \(x_0 = 3\). Equating \(OA^2 = OC^2\):
+        \[3^2 + y_0^2 = (3 - 2)^2 + (y_0 - 4)^2 \implies 9 + y_0^2 = 1 + y_0^2 - 8y_0 + 16 \implies 8y_0 = 8 \implies y_0 = 1.\]
+        Thus \(O = (3, 1)\).
+      </p>
+      <p>
+        <strong>Orthocentre \(H\):</strong> Using the Euler line identity \(H = 3G - 2O\):
+        \[H = \left(3\cdot\frac{8}{3} - 2(3),\;\; 3\cdot\frac{4}{3} - 2(1)\right) = (8 - 6,\; 4 - 2) = (2, 2).\]
+        <em>Independent check:</em> The altitude from \(C(2, 4)\) to \(AB\) is \(x = 2\). The slope of \(AC\) is \(\frac{4-0}{2-0} = 2\), so the altitude from \(B(6, 0)\) has slope \(-\frac{1}{2}\): \(y = -\frac{1}{2}(x - 6)\). At \(x = 2\), \(y = 2\), confirming \(H = (2, 2)\).
+      </p>
+    </article>
+
+    <!-- EXAMPLE 6 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <h3>Example 6: Incentre of a Triangle</h3>
+      <p>
+        Find the incentre \(I\) of \(\triangle ABC\) with vertices \(A(0, 0)\), \(B(14, 0)\), and \(C(5, 12)\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        First compute the side lengths opposite each vertex:
+        \[a = BC = \sqrt{(14 - 5)^2 + (0 - 12)^2} = \sqrt{81 + 144} = 15,\]
+        \[b = AC = \sqrt{(5 - 0)^2 + (12 - 0)^2} = \sqrt{25 + 144} = 13,\]
+        \[c = AB = \sqrt{(14 - 0)^2 + (0 - 0)^2} = 14.\]
+        The perimeter is \(a + b + c = 15 + 13 + 14 = 42\). Applying the weighted-average formula for the incentre:
+        \[x_I = \frac{15(0) + 13(14) + 14(5)}{42} = \frac{182 + 70}{42} = \frac{252}{42} = 6,\]
+        \[y_I = \frac{15(0) + 13(0) + 14(12)}{42} = \frac{168}{42} = 4.\]
+        Hence \(I = (6, 4)\).
+      </p>
+    </article>
+
+    <!-- EXAMPLE 7 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+      <h3>Example 7: Locus of the Centroid of a Variable Right Triangle</h3>
+      <p>
+        A variable line \(L\) passes through the fixed point \(P(3, 2)\) and intersects the \(x\)-axis at \(A\) and the \(y\)-axis at \(B\) (both distinct from the origin \(O\)). Find the locus of the centroid \(G\) of \(\triangle OAB\), and identify any excluded points.
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Let \(A = (a, 0)\) and \(B = (0, b)\) with \(a \neq 0\) and \(b \neq 0\). Since \(L\) passes through \(P(3, 2)\), its intercept form \(\frac{x}{a} + \frac{y}{b} = 1\) gives
+        \[\frac{3}{a} + \frac{2}{b} = 1.\]
+        Let \(G(h, k)\) be the centroid of \(\triangle OAB\). Then
+        \[h = \frac{0 + a + 0}{3} = \frac{a}{3} \implies a = 3h, \qquad k = \frac{0 + 0 + b}{3} = \frac{b}{3} \implies b = 3k.\]
+        Since \(a \neq 0\) and \(b \neq 0\), we must have \(h \neq 0\) and \(k \neq 0\). Substituting \(a = 3h\) and \(b = 3k\) into \(\frac{3}{a} + \frac{2}{b} = 1\):
+        \[\frac{3}{3h} + \frac{2}{3k} = 1 \implies \frac{1}{h} + \frac{2}{3k} = 1 \implies 3k + 2h = 3hk.\]
+        Replacing \((h, k)\) by \((x, y)\), the locus is
+        \[2x + 3y - 3xy = 0, \qquad (x \neq 0,\; y \neq 0).\]
+        Note that \((0, 0)\) satisfies the polynomial \(2x + 3y - 3xy = 0\), so it must be explicitly excluded because \(A, B, O\) cannot be collinear.
+      </p>
+    </article>
+
+    <!-- EXAMPLE 8 -->
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex8" data-tutorial-language="english">
+      <h3>Example 8: Locus of the Orthocentre with a Moving Vertex</h3>
+      <p>
+        A triangle \(ABC\) has fixed vertices \(A(-2, 0)\) and \(B(2, 0)\), while the third vertex \(C\) moves along the line \(x - y + 4 = 0\). Find the locus of the orthocentre \(H\) of \(\triangle ABC\), specifying any excluded points.
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Let \(C = (t, t + 4)\) for \(t \in \mathbb{R}\). For \(\triangle ABC\) to be non-degenerate, \(C\) cannot lie on \(AB\) (\(y = 0\)), so \(t + 4 \neq 0 \implies t \neq -4\).
+      </p>
+      <p>
+        Let \(H(h, k)\) be the orthocentre. Since \(AB\) lies along the \(x\)-axis, the altitude from \(C\) to \(AB\) is the vertical line \(x = t\), which immediately gives
+        \[h = t.\]
+        Next, the altitude from \(A(-2, 0)\) to \(BC\) is perpendicular to \(BC\). Provided \(t \neq 2\) (i.e., \(BC\) is not vertical), the slope of \(BC\) is \(\frac{t + 4}{t - 2}\), so the slope of \(AH\) is \(-\frac{t - 2}{t + 4}\). Equating this to \(\frac{k - 0}{h + 2}\) (with \(h = t\)):
+        \[\frac{k}{t + 2} = -\frac{t - 2}{t + 4} \implies k(t + 4) = -(t^2 - 4) = 4 - t^2.\]
+        What if \(t = 2\)? Then \(C = (2, 6)\), \(\triangle ABC\) is right-angled at \(B\), so \(H = B = (2, 0)\), which gives \((h, k) = (2, 0)\)—and \((2, 0)\) satisfies \(k(h+4) = 4 - h^2\) as well!
+      </p>
+      <p>
+        Substituting \(t = h\) and replacing \((h, k)\) with \((x, y)\), we obtain
+        \[y(x + 4) = 4 - x^2 \iff x^2 + xy + 4y - 4 = 0, \qquad (x \neq -4).\]
+        Notice that \(x = -4\) makes \(x + 4 = 0\) and \(4 - x^2 = -12 \neq 0\), so no point on the curve has \(x = -4\) anyway; the locus is the entire hyperbola \(x^2 + xy + 4y - 4 = 0\).
+      </p>
+    </article>
+
+    <h2>Part III: Practice Questions</h2>
+    <p>
+      <strong>Instructions &amp; Response Rules:</strong> Attempt each problem independently before reading the solution.
+      Questions are tagged by format:
+      <em>Single-Correct</em> (exactly one option is correct),
+      <em>Multiple-Correct</em> (one or more options may be correct; full credit requires identifying all correct options and no incorrect ones), and
+      <em>Numerical Value</em> (enter the exact integer or decimal value rounded to two decimal places where specified).
+    </p>
+
+    <!-- QUESTION 1 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="q-header">Question 1 <span class="q-badge">Single-Correct · Easy</span></span>
+      <p>
+        Let \(A(2, -3)\) and \(B(8, 9)\). If \(P\) divides \(AB\) internally in the ratio \(1 : 2\) and \(Q\) divides \(AB\) externally in the ratio \(1 : 2\), what is the distance \(PQ\)?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(4\sqrt{5}\)</li>
+        <li>(B) \(8\sqrt{5}\)</li>
+        <li>(C) \(6\sqrt{5}\)</li>
+        <li>(D) \(12\sqrt{5}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(8\sqrt{5}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        For internal division in ratio \(1 : 2\):
+        \[P = \left(\frac{1(8) + 2(2)}{1 + 2},\; \frac{1(9) + 2(-3)}{1 + 2}\right) = (4, 1).\]
+        For external division in ratio \(1 : 2\):
+        \[Q = \left(\frac{1(8) - 2(2)}{1 - 2},\; \frac{1(9) - 2(-3)}{1 - 2}\right) = (-4, -15).\]
+        Therefore,
+        \[PQ = \sqrt{(4 - (-4))^2 + (1 - (-15))^2} = \sqrt{8^2 + 16^2} = \sqrt{64 + 256} = \sqrt{320} = 8\sqrt{5}.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 2 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="q-header">Question 2 <span class="q-badge">Single-Correct · Medium</span></span>
+      <p>
+        The origin is shifted to \(O'(h, k)\) without rotating the axes so that the point \(A(4, 1)\) acquires the new abscissa \(X = 2\), and the line \(2x - 3y + 5 = 0\) passes through the new origin \(O'\). What are the coordinates \((h, k)\)?
+      </p>
+      <ul class="options-list">
+        <li>(A) \((2, 3)\)</li>
+        <li>(B) \((2, -3)\)</li>
+        <li>(C) \((-2, 3)\)</li>
+        <li>(D) \((3, 2)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((2, 3)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Under translation \(X = x - h\), the point \(A(4, 1)\) has \(X = 4 - h = 2\), which gives \(h = 2\).
+        In the new coordinates \((X, Y)\) with \(x = X + 2\) and \(y = Y + k\), the line becomes
+        \[2(X + 2) - 3(Y + k) + 5 = 0 \implies 2X - 3Y + (9 - 3k) = 0.\]
+        Since the line passes through the new origin \((X, Y) = (0, 0)\), its constant term must vanish: \(9 - 3k = 0 \implies k = 3\). Thus \((h, k) = (2, 3)\).
+      </div>
+    </article>
+
+    <!-- QUESTION 3 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="q-header">Question 3 <span class="q-badge">Numerical Value · Medium</span></span>
+      <p>
+        A straight line passing through \(A(2, 3)\) at an inclination \(\theta = 45^\circ\) with the positive \(x\)-axis intersects the line \(x + y = 7\) at \(P\) and the line \(2x - y + 1 = 0\) at \(Q\). Find the exact integer value of \(AP \cdot AQ\).
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Using the parametric form through \(A(2, 3)\) with \(\cos 45^\circ = \sin 45^\circ = \frac{1}{\sqrt{2}}\):
+        \[x = 2 + \frac{r}{\sqrt{2}}, \qquad y = 3 + \frac{r}{\sqrt{2}}.\]
+        For \(P\) on \(x + y = 7\):
+        \[\left(2 + \frac{r_1}{\sqrt{2}}\right) + \left(3 + \frac{r_1}{\sqrt{2}}\right) = 7 \implies \sqrt{2}\,r_1 = 2 \implies r_1 = \sqrt{2}.\]
+        For \(Q\) on \(2x - y + 1 = 0\):
+        \[2\left(2 + \frac{r_2}{\sqrt{2}}\right) - \left(3 + \frac{r_2}{\sqrt{2}}\right) + 1 = 0 \implies 2 + \frac{r_2}{\sqrt{2}} = 0 \implies r_2 = -2\sqrt{2}.\]
+        Hence \(AP = |r_1| = \sqrt{2}\) and \(AQ = |r_2| = 2\sqrt{2}\), so \(AP \cdot AQ = \sqrt{2} \cdot 2\sqrt{2} = 4\).
+      </div>
+    </article>
+
+    <!-- QUESTION 4 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="q-header">Question 4 <span class="q-badge">Multiple-Correct · Hard</span></span>
+      <p>
+        Consider the point \(P(1, 2)\) and the line \(L: x + y - 5 = 0\). Which of the following statements is/are correct?
+      </p>
+      <ul class="options-list">
+        <li>(A) The foot of the perpendicular from \(P\) to \(L\) is \((2, 3)\).</li>
+        <li>(B) The image of \(P\) in \(L\) is \((3, 4)\).</li>
+        <li>(C) The perpendicular distance from \(P\) to \(L\) is \(2\sqrt{2}\).</li>
+        <li>(D) A line parallel to \(L\) at a distance \(\sqrt{2}\) from \(L\) can have equation \(x + y - 7 = 0\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        For \(P(1, 2)\) and \(L: x + y - 5 = 0\):
+        <ul>
+          <li>Perpendicular distance: \(d = \frac{|1 + 2 - 5|}{\sqrt{1^2 + 1^2}} = \frac{2}{\sqrt{2}} = \sqrt{2}\). Thus (C) is false.</li>
+          <li>Foot of perpendicular \(M(x_M, y_M)\): \(\frac{x_M - 1}{1} = \frac{y_M - 2}{1} = -\frac{1 + 2 - 5}{1 + 1} = 1\), so \(M = (2, 3)\). Thus (A) is true.</li>
+          <li>Image \(P'\): midpoint of \(PP'\) is \(M(2, 3)\), giving \(P' = (2(2) - 1,\; 2(3) - 2) = (3, 4)\). Thus (B) is true.</li>
+          <li>A line parallel to \(L\) is \(x + y + c = 0\). Its distance from \(L\) is \(\frac{|c + 5|}{\sqrt{2}} = \sqrt{2} \implies |c + 5| = 2 \implies c = -3\) or \(c = -7\). So \(x + y - 7 = 0\) is valid, making (D) true.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- QUESTION 5 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="q-header">Question 5 <span class="q-badge">Single-Correct · Medium</span></span>
+      <p>
+        What is the equation of the <em>acute</em> angle bisector of the lines \(4x + 3y - 6 = 0\) and \(5x + 12y + 9 = 0\)?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(7x + 9y - 3 = 0\)</li>
+        <li>(B) \(9x - 7y - 41 = 0\)</li>
+        <li>(C) \(7x - 9y + 3 = 0\)</li>
+        <li>(D) \(9x + 7y - 41 = 0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(7x + 9y - 3 = 0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Rewrite both lines with positive constant terms:
+        \[-4x - 3y + 6 = 0 \quad (c_1 = 6 &gt; 0), \qquad 5x + 12y + 9 = 0 \quad (c_2 = 9 &gt; 0).\]
+        Compute \(a_1 a_2 + b_1 b_2 = (-4)(5) + (-3)(12) = -20 - 36 = -56 &lt; 0\). Since \(a_1 a_2 + b_1 b_2 &lt; 0\), the origin lies in the acute angle, so the \(+\) sign gives the acute angle bisector:
+        \[\frac{-4x - 3y + 6}{5} = +\frac{5x + 12y + 9}{13} \implies -52x - 39y + 78 = 25x + 60y + 45.\]
+        Rearranging yields \(77x + 99y - 33 = 0\), which divides by \(11\) to give \(7x + 9y - 3 = 0\).
+      </div>
+    </article>
+
+    <!-- QUESTION 6 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="q-header">Question 6 <span class="q-badge">Numerical Value · Medium</span></span>
+      <p>
+        Find the real value of \(k\) for which the three lines \(kx + 2y + 3 = 0\), \(2x + ky + 3 = 0\), and \(x + y - 1 = 0\) are concurrent at a single finite point.
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: -8</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        The determinant condition for concurrency is
+        \[\begin{vmatrix} k &amp; 2 &amp; 3 \\ 2 &amp; k &amp; 3 \\ 1 &amp; 1 &amp; -1 \end{vmatrix} = 0.\]
+        Expanding along the first row:
+        \[k(-k - 3) - 2(-2 - 3) + 3(2 - k) = -k^2 - 6k + 16 = 0 \implies (k + 8)(k - 2) = 0.\]
+        Thus \(k = 2\) or \(k = -8\).
+        <ul>
+          <li>If \(k = 2\), the lines are \(2x + 2y + 3 = 0\), \(2x + 2y + 3 = 0\), and \(x + y - 1 = 0\). All three are parallel (slope \(-1\)) and have no finite common point.</li>
+          <li>If \(k = -8\), the lines \(-8x + 2y + 3 = 0\), \(2x - 8y + 3 = 0\), and \(x + y - 1 = 0\) are non-parallel and meet at \(\left(\frac{1}{2}, \frac{1}{2}\right)\).</li>
+        </ul>
+        Therefore, the only valid value is \(k = -8\).
+      </div>
+    </article>
+
+    <!-- QUESTION 7 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3,2">
+      <span class="q-header">Question 7 <span class="q-badge">Multiple-Correct · Hard</span></span>
+      <p>
+        Consider the family of lines \((1 + 2\lambda)x + (2 - \lambda)y + (3 + \lambda) = 0\), where \(\lambda \in \mathbb{R}\). Let \(P(3, 2)\) be a given point. Which of the following is/are true?
+      </p>
+      <ul class="options-list">
+        <li>(A) Every line in the family passes through the fixed point \((-1, -1)\).</li>
+        <li>(B) The maximum perpendicular distance from \(P(3, 2)\) to any line in the family is \(5\).</li>
+        <li>(C) The line in the family at maximum distance from \(P(3, 2)\) has equation \(4x + 3y + 7 = 0\).</li>
+        <li>(D) The line \(2x - y + 1 = 0\) belongs to this family for some real value of \(\lambda\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Rewrite the family as \((x + 2y + 3) + \lambda(2x - y + 1) = 0\).
+        <ul>
+          <li>Solving \(x + 2y + 3 = 0\) and \(2x - y + 1 = 0\) gives \(y = 2x + 1 \implies x + 2(2x + 1) + 3 = 0 \implies x = -1, y = -1\). So the fixed point is \(F(-1, -1)\). Thus (A) is true.</li>
+          <li>For any line \(L\) passing through \(F\), the perpendicular distance from \(P(3, 2)\) to \(L\) is at most \(PF = \sqrt{(3 - (-1))^2 + (2 - (-1))^2} = \sqrt{16 + 9} = 5\). Thus (B) is true.</li>
+          <li>Maximum distance occurs when \(L \perp PF\). Slope of \(PF\) is \(\frac{2 - (-1)}{3 - (-1)} = \frac{3}{4}\), so \(L\) has slope \(-\frac{4}{3}\). Through \(F(-1, -1)\), this line is \(y + 1 = -\frac{4}{3}(x + 1) \implies 4x + 3y + 7 = 0\) (which corresponds to \(\lambda = 5/2\)). Thus (C) is true.</li>
+          <li>The line \(L_2: 2x - y + 1 = 0\) cannot be obtained for any finite \(\lambda \in \mathbb{R}\) (it is the limiting member \(\lambda \to \infty\)). Thus (D) is false.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- QUESTION 8 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="q-header">Question 8 <span class="q-badge">Single-Correct · Easy</span></span>
+      <p>
+        In \(\triangle ABC\) with vertices \(A(1, 1)\), \(B(5, 1)\), and \(C(1, 4)\), what is the distance between its circumcentre \(O\) and its centroid \(G\)?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(\frac{5}{6}\)</li>
+        <li>(B) \(\frac{5}{3}\)</li>
+        <li>(C) \(\frac{5}{2}\)</li>
+        <li>(D) \(\frac{1}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{5}{6}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Notice that \(AB\) is horizontal (\(y = 1\)) and \(AC\) is vertical (\(x = 1\)), so \(\triangle ABC\) is right-angled at \(A(1, 1)\).
+        Thus the orthocentre is \(H = A(1, 1)\), and the circumcentre \(O\) is the midpoint of the hypotenuse \(BC\):
+        \[O = \left(\frac{5 + 1}{2},\; \frac{1 + 4}{2}\right) = \left(3,\; \frac{5}{2}\right).\]
+        The centroid is \(G = \left(\frac{1 + 5 + 1}{3},\; \frac{1 + 1 + 4}{3}\right) = \left(\frac{7}{3}, 2\right)\).
+        Hence,
+        \[OG = \sqrt{\left(3 - \frac{7}{3}\right)^2 + \left(\frac{5}{2} - 2\right)^2} = \sqrt{\frac{4}{9} + \frac{1}{4}} = \sqrt{\frac{25}{36}} = \frac{5}{6}.\]
+      </div>
+    </article>
+
+    <!-- QUESTION 9 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="q-header">Question 9 <span class="q-badge">Numerical Value · Medium</span></span>
+      <p>
+        Let \(I(\alpha, \beta)\) be the incentre of the triangle with vertices \(A(1, 2)\), \(B(15, 2)\), and \(C(6, 14)\). Find the value of \(\alpha + \beta\).
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 13</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Compute the side lengths:
+        \[a = BC = \sqrt{(15 - 6)^2 + (2 - 14)^2} = \sqrt{81 + 144} = 15,\]
+        \[b = AC = \sqrt{(6 - 1)^2 + (14 - 2)^2} = \sqrt{25 + 144} = 13,\]
+        \[c = AB = 15 - 1 = 14.\]
+        With \(a + b + c = 15 + 13 + 14 = 42\), the incentre coordinates are:
+        \[\alpha = \frac{15(1) + 13(15) + 14(6)}{42} = \frac{15 + 195 + 84}{42} = \frac{294}{42} = 7,\]
+        \[\beta = \frac{15(2) + 13(2) + 14(14)}{42} = \frac{30 + 26 + 196}{42} = \frac{252}{42} = 6.\]
+        Thus \(\alpha + \beta = 7 + 6 = 13\).
+      </div>
+    </article>
+
+    <!-- QUESTION 10 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4,2">
+      <span class="q-header">Question 10 <span class="q-badge">Multiple-Correct · Hard</span></span>
+      <p>
+        Two vertices of \(\triangle ABC\) are \(A(2, 3)\) and \(B(4, -1)\), and its orthocentre is \(H(1, 1)\). Which of the following statements is/are correct?
+      </p>
+      <ul class="options-list">
+        <li>(A) The equation of side \(BC\) is \(x + 2y - 2 = 0\).</li>
+        <li>(B) The coordinates of vertex \(C\) are \(\left(\frac{1}{2}, \frac{3}{4}\right)\).</li>
+        <li>(C) The altitude through \(C\) has equation \(x - 2y + 1 = 0\).</li>
+        <li>(D) The circumcentre of \(\triangle ABC\) lies at \(\left(\frac{11}{4}, \frac{5}{8}\right)\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>Slope of \(AB\) is \(\frac{-1 - 3}{4 - 2} = -2\), so the altitude through \(C\) (passing through \(H(1, 1)\)) has slope \(\frac{1}{2}\):
+            \[y - 1 = \frac{1}{2}(x - 1) \implies x - 2y + 1 = 0.\]
+            Thus (C) is true.</li>
+          <li>Slope of \(AH\) is \(\frac{3 - 1}{2 - 1} = 2\), so side \(BC\) (passing through \(B(4, -1)\) and perpendicular to \(AH\)) has slope \(-\frac{1}{2}\):
+            \[y + 1 = -\frac{1}{2}(x - 4) \implies x + 2y - 2 = 0.\]
+            Thus (A) is true.</li>
+          <li>Intersecting \(x - 2y + 1 = 0\) and \(x + 2y - 2 = 0\): adding gives \(2x - 1 = 0 \implies x = \frac{1}{2}\), and \(y = \frac{3}{4}\). So \(C = \left(\frac{1}{2}, \frac{3}{4}\right)\), making (B) true.</li>
+          <li>Centroid \(G = \left(\frac{2 + 4 + 1/2}{3},\; \frac{3 - 1 + 3/4}{3}\right) = \left(\frac{13}{6},\; \frac{11}{12}\right)\). Using \(O = \frac{3G - H}{2}\):
+            \[O = \left(\frac{13/2 - 1}{2},\; \frac{11/4 - 1}{2}\right) = \left(\frac{11}{4},\; \frac{7}{8}\right).\]
+            Therefore (D) is false.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- QUESTION 11 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="5,1">
+      <span class="q-header">Question 11 <span class="q-badge">Single-Correct · Medium</span></span>
+      <p>
+        Let \(A(1, 2)\) and \(B(5, 6)\) be two fixed points. What is the locus of a point \(P\) moving in the plane such that \(PA^2 - PB^2 = 16\)?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(x + y - 5 = 0\)</li>
+        <li>(B) \(x + y - 9 = 0\)</li>
+        <li>(C) \(x - y + 1 = 0\)</li>
+        <li>(D) \(x + y - 7 = 0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(x + y - 9 = 0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Let \(P = (h, k)\). The condition \(PA^2 - PB^2 = 16\) gives
+        \[\left[(h - 1)^2 + (k - 2)^2\right] - \left[(h - 5)^2 + (k - 6)^2\right] = 16.\]
+        Expanding:
+        \[(h^2 - 2h + 1 + k^2 - 4k + 4) - (h^2 - 10h + 25 + k^2 - 12k + 36) = 16\]
+        \[\implies 8h + 8k - 56 = 16 \implies h + k = 9.\]
+        Thus the locus is \(x + y - 9 = 0\), which is option (B).
+      </div>
+    </article>
+
+    <!-- QUESTION 12 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="5,2">
+      <span class="q-header">Question 12 <span class="q-badge">Numerical Value · Hard</span></span>
+      <p>
+        A rigid rod \(AB\) of length \(12\text{ units}\) slides so that its ends \(A\) and \(B\) always lie on the lines \(y = x\) and \(y = -x\), respectively. If the locus of the midpoint \(M\) of \(AB\) is \(x^2 + y^2 = R^2\), find \(R^2\).
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 36</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Notice that the lines \(y = x\) and \(y = -x\) have slopes \(1\) and \(-1\), so they are perpendicular and intersect at the origin \(O(0, 0)\).
+        Hence \(\triangle AOB\) is a right-angled triangle with \(\angle AOB = 90^\circ\) and hypotenuse \(AB = 12\).
+        In any right-angled triangle, the midpoint \(M(h, k)\) of the hypotenuse is the circumcentre, so its distance from the right-angle vertex \(O(0, 0)\) is always half the hypotenuse:
+        \[OM = \frac{AB}{2} = \frac{12}{2} = 6 \implies h^2 + k^2 = 36.\]
+        Thus the locus is \(x^2 + y^2 = 36\), giving \(R^2 = 36\).
+      </div>
+    </article>
+
+    <!-- QUESTION 13 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5,3,4">
+      <span class="q-header">Question 13 <span class="q-badge">Multiple-Correct · Hard</span></span>
+      <p>
+        A variable line \(L\) passes through \(P(2, 3)\) and meets the coordinate axes at \(A(a, 0)\) and \(B(0, b)\) with \(a \neq 0, b \neq 0\). Which of the following statements is/are correct?
+      </p>
+      <ul class="options-list">
+        <li>(A) The locus of the circumcentre of \(\triangle OAB\) is \(3x + 2y = 2xy\) with \((x, y) \neq (0, 0)\).</li>
+        <li>(B) The locus of the centroid of \(\triangle OAB\) is \(3x + 2y = 3xy\) with \(x \neq 0, y \neq 0\).</li>
+        <li>(C) The orthocentre of \(\triangle OAB\) is always fixed at \((0, 0)\).</li>
+        <li>(D) If \(a &gt; 0\) and \(b &gt; 0\), the minimum area of \(\triangle OAB\) is \(12\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        The line \(\frac{x}{a} + \frac{y}{b} = 1\) passes through \((2, 3)\), so \(\frac{2}{a} + \frac{3}{b} = 1\).
+        <ul>
+          <li><strong>Circumcentre of right \(\triangle OAB\):</strong> \((h, k) = \left(\frac{a}{2}, \frac{b}{2}\right) \implies a = 2h, b = 2k\) (\(h, k \neq 0\)). Substituting gives \(\frac{2}{2h} + \frac{3}{2k} = 1 \implies 2k + 3h = 2hk\), i.e., \(3x + 2y = 2xy\) (\(x, y \neq 0\)). Note that if \(x = 0\) on this curve then \(y = 0\) too, so \((x, y) \neq (0, 0)\) is equivalent to \(x \neq 0, y \neq 0\). Thus (A) is true.</li>
+          <li><strong>Centroid of \(\triangle OAB\):</strong> \((h, k) = \left(\frac{a}{3}, \frac{b}{3}\right) \implies a = 3h, b = 3k\). Substituting gives \(\frac{2}{3h} + \frac{3}{3k} = 1 \implies 2k + 3h = 3hk\), i.e., \(3x + 2y = 3xy\) (\(x \neq 0, y \neq 0\)). Thus (B) is true.</li>
+          <li><strong>Orthocentre:</strong> \(\triangle OAB\) is right-angled at \(O(0, 0)\), so its orthocentre is always \(O(0, 0)\). Thus (C) is true.</li>
+          <li><strong>Minimum area for \(a, b &gt; 0\):</strong> By AM-GM, \(1 = \frac{2}{a} + \frac{3}{b} \ge 2\sqrt{\frac{6}{ab}} \implies ab \ge 24\). Hence \(\text{Area} = \frac{1}{2}ab \ge 12\), achieved at \(a = 4, b = 6\). Thus (D) is true.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- QUESTION 14 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="q-header">Question 14 <span class="q-badge">Single-Correct · Medium</span></span>
+      <p>
+        Find the complete set of real values of \(\alpha\) for which the point \((\alpha, \alpha^2)\) lies strictly inside the triangle bounded by the lines \(x = 0\), \(y = 0\), and \(x + y = 2\).
+      </p>
+      <ul class="options-list">
+        <li>(A) \(0 &lt; \alpha &lt; 1\)</li>
+        <li>(B) \(-2 &lt; \alpha &lt; 1\)</li>
+        <li>(C) \(0 &lt; \alpha &lt; 2\)</li>
+        <li>(D) \(-1 &lt; \alpha &lt; 1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0 &lt; \alpha &lt; 1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        The interior of the triangle bounded by \(x = 0\), \(y = 0\), and \(x + y = 2\) is defined by the three strict inequalities:
+        \[x &gt; 0, \qquad y &gt; 0, \qquad x + y &lt; 2.\]
+        Substituting \((x, y) = (\alpha, \alpha^2)\):
+        <ol>
+          <li>\(\alpha &gt; 0\).</li>
+          <li>\(\alpha^2 &gt; 0\) (automatically satisfied when \(\alpha &gt; 0\)).</li>
+          <li>\(\alpha + \alpha^2 &lt; 2 \implies \alpha^2 + \alpha - 2 &lt; 0 \implies (\alpha + 2)(\alpha - 1) &lt; 0 \implies -2 &lt; \alpha &lt; 1\).</li>
+        </ol>
+        Intersecting \(\alpha &gt; 0\) with \(-2 &lt; \alpha &lt; 1\) gives \(0 &lt; \alpha &lt; 1\).
+      </div>
+    </article>
+
+    <!-- QUESTION 15 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,4,5">
+      <span class="q-header">Question 15 <span class="q-badge">Numerical Value · Hard</span></span>
+      <p>
+        A triangle \(ABC\) has fixed vertices \(A(-3, 0)\) and \(B(3, 0)\), while vertex \(C\) moves along the line \(x + y = 5\). Let \(H\) be the orthocentre of \(\triangle ABC\). When \(C\) is at \((0, 5)\), find the \(y\)-coordinate of \(H\) (give your answer as a decimal to one decimal place).
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1.8</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Let \(C = (t, 5 - t)\) with \(t \neq 5\) (since \(t = 5\) puts \(C\) on \(y = 0\), making \(A, B, C\) collinear).
+        The altitude from \(C\) to \(AB\) (\(y = 0\)) is \(x = t\), so \(H\) has \(x\)-coordinate \(h = t\).
+        For \(C = (0, 5)\), we have \(h = 0\). The slope of \(BC\) is \(\frac{5 - 0}{0 - 3} = -\frac{5}{3}\), so the altitude from \(A(-3, 0)\) to \(BC\) has slope \(\frac{3}{5}\):
+        \[y - 0 = \frac{3}{5}(x + 3).\]
+        Setting \(x = 0\) gives \(y = \frac{9}{5} = 1.8\).
+        (In general, the locus of \(H(x, y)\) as \(C\) moves on \(x + y = 5\) is \(y(5 - x) = 9 - x^2\) with \(x \neq 5\).)
+      </div>
+    </article>
+
+    <!-- QUESTION 16 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,3,4,5">
+      <span class="q-header">Question 16 <span class="q-badge">Single-Correct · Hard</span></span>
+      <p>
+        Match each geometric description in Column I with its corresponding numerical value in Column II:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column I</th>
+            <th>Column II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) Distance between the parallel lines \(3x - 4y + 7 = 0\) and \(6x - 8y - 16 = 0\)</td>
+            <td>(1) \(2\)</td>
+          </tr>
+          <tr>
+            <td>(Q) Ratio \(HG : GO\) on the Euler line of a non-equilateral triangle</td>
+            <td>(2) \(3\)</td>
+          </tr>
+          <tr>
+            <td>(R) Value of \(\lambda\) for which \(x - y + 1 = 0\), \(2x + y - 4 = 0\), and \(x + \lambda y - 5 = 0\) are concurrent</td>
+            <td>(3) \(13\)</td>
+          </tr>
+          <tr>
+            <td>(S) Value of \(R^2\) for the locus \(x^2 + y^2 = R^2\) of the midpoint of a segment of length \(2\sqrt{13}\) sliding between the axes</td>
+            <td>(4) \(4\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P \(\to\) 2, Q \(\to\) 1, R \(\to\) 1, S \(\to\) 3</li>
+        <li>(B) P \(\to\) 1, Q \(\to\) 2, R \(\to\) 4, S \(\to\) 3</li>
+        <li>(C) P \(\to\) 2, Q \(\to\) 1, R \(\to\) 3, S \(\to\) 4</li>
+        <li>(D) P \(\to\) 4, Q \(\to\) 1, R \(\to\) 2, S \(\to\) 3</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) P \(\to\) 2, Q \(\to\) 1, R \(\to\) 1, S \(\to\) 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li><strong>(P):</strong> Rewrite the second line as \(3x - 4y - 8 = 0\). Distance is \(\frac{|7 - (-8)|}{\sqrt{3^2 + (-4)^2}} = \frac{15}{5} = 3\). So P \(\to\) 2.</li>
+          <li><strong>(Q):</strong> On the Euler line, \(G\) divides \(HO\) in the ratio \(2 : 1\), so \(HG / GO = 2\). So Q \(\to\) 1.</li>
+          <li><strong>(R):</strong> The first two lines intersect at \(x = 1, y = 2\). Substituting into \(x + \lambda y - 5 = 0\) gives \(1 + 2\lambda - 5 = 0\), so \(\lambda = 2\) and R \(\to\) 1.</li>
+          <li><strong>(S):</strong> For a segment of length \(2\sqrt{13}\) sliding between perpendicular axes, \(OM = \frac{1}{2}(2\sqrt{13}) = \sqrt{13}\), so \(R^2 = 13\). So S \(\to\) 3.</li>
+        </ul>
+      </div>
+    </article>
+
+
+    <h2>Part IV: Common Pitfalls and Revision Recap</h2>
+    <section class="summary-card">
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Slope-form division by zero:</strong> Avoid \(y - y_1 = m(x - x_1)\) when a line might be vertical. Use the two-point determinant/cross-product form or the parametric form \((x_1 + r\cos\theta, y_1 + r\sin\theta)\).</li>
+        <li><strong>Missing member in \(L_1 + \lambda L_2 = 0\):</strong> Always test \(L_2 = 0\) separately when finding a line through the intersection of \(L_1 = 0\) and \(L_2 = 0\).</li>
+        <li><strong>Determinant \(\Delta = 0\) for concurrency:</strong> Three parallel lines also satisfy \(\Delta = 0\). Always check that at least two lines intersect at a finite point.</li>
+        <li><strong>Sign error in acute vs. obtuse angle bisectors:</strong> Normalize \(c_1 &gt; 0\) and \(c_2 &gt; 0\) <em>before</em> checking the sign of \(a_1 a_2 + b_1 b_2\).</li>
+        <li><strong>Extraneous points in loci:</strong> Exclude points where denominators vanish or where triangle vertices become collinear.</li>
+      </ul>
+
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Translation:</strong> \(x = X + h,\; y = Y + k\) preserves distances, areas, and slopes.</li>
+        <li><strong>Point-to-line distance &amp; reflection:</strong> \(d = \frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}\); image \(P'\) satisfies \(\frac{x'-x_1}{a} = \frac{y'-y_1}{b} = -\frac{2(ax_1+by_1+c)}{a^2+b^2}\).</li>
+        <li><strong>Euler line:</strong> \(H, G, O\) are collinear with \(HG : GO = 2 : 1\), i.e., \(H = 3G - 2O\).</li>
+      </ul>
+    </section>
+
+    <h2>Part V: Syllabus Coverage Checklist</h2>
+    <section class="summary-card">
+      <p>
+        Every concept within the five syllabus items is mapped below to its teaching block and practice questions in this tutorial.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Block(s)</th>
+            <th>Worked Example(s)</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Cartesian coordinates &amp; collinearity</td>
+            <td>c1</td>
+            <td>ex1</td>
+            <td>q1, q15, q16</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Distance formula</td>
+            <td>c1</td>
+            <td>ex1</td>
+            <td>q1, q11, q16</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Section formula (internal, external, harmonic)</td>
+            <td>c1</td>
+            <td>ex1</td>
+            <td>q1</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Shift of origin (translation of axes)</td>
+            <td>c1</td>
+            <td>ex1</td>
+            <td>q2</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Straight lines in different forms (incl. parametric)</td>
+            <td>c2</td>
+            <td>ex2</td>
+            <td>q3, q7, q13</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Angles between two lines, parallelism &amp; perpendicularity</td>
+            <td>c2</td>
+            <td>ex5, ex8</td>
+            <td>q4, q10, q12</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Point-to-line distance, position &amp; reflection</td>
+            <td>c2</td>
+            <td>ex3</td>
+            <td>q4, q14, q16</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Angle bisectors (acute, obtuse, point-containing)</td>
+            <td>c2</td>
+            <td>ex3</td>
+            <td>q5</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Lines through the intersection of two lines</td>
+            <td>c3</td>
+            <td>ex4</td>
+            <td>q7, q13, q14</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Conditions for concurrency (and parallel caveat)</td>
+            <td>c3</td>
+            <td>ex4</td>
+            <td>q6, q16</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Centroid of a triangle</td>
+            <td>c4</td>
+            <td>ex5, ex7</td>
+            <td>q8, q10, q13, q16</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Orthocentre of a triangle</td>
+            <td>c4</td>
+            <td>ex5, ex8</td>
+            <td>q10, q13, q15, q16</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Incentre (and excentres) of a triangle</td>
+            <td>c4</td>
+            <td>ex6</td>
+            <td>q9</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Circumcentre &amp; Euler line</td>
+            <td>c4</td>
+            <td>ex5</td>
+            <td>q8, q10, q13, q16</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Locus problems (parameter elimination &amp; domain checks)</td>
+            <td>c5</td>
+            <td>ex7, ex8</td>
+            <td>q11, q12, q13, q15, q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</body>
+</html>

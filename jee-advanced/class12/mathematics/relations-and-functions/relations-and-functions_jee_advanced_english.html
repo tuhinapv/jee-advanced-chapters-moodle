@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relations and Functions — JEE Advanced Tutorial</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #1E293B;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 48px 20px;
+}
+h1, h2, h3, h4 {
+  color: #0F172A;
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+}
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+  border-bottom: 3px solid #2563EB;
+  padding-bottom: 10px;
+}
+h2 {
+  font-size: 1.45rem;
+  border-left: 4px solid #2563EB;
+  padding-left: 12px;
+  margin-top: 2.2em;
+}
+h3 {
+  font-size: 1.15rem;
+  color: #1E3A8A;
+}
+p, ul, ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.9em;
+}
+ul, ol {
+  padding-left: 1.5em;
+}
+li {
+  margin-bottom: 0.4em;
+}
+.meta-banner {
+  background-color: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+.meta-banner p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+.concept-block {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #0D9488;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 18px 0;
+}
+.example-block {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid #2563EB;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 18px 0;
+}
+.question-block {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.q-header {
+  font-weight: 700;
+  color: #1E3A8A;
+  margin-bottom: 8px;
+  font-size: 1.02rem;
+}
+.q-type {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0F766E;
+  background-color: #CCFBF1;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+.answer-box {
+  background-color: #EFF6FF;
+  border-left: 3px solid #2563EB;
+  padding: 8px 12px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.solution-box {
+  background-color: #F8FAFC;
+  border-top: 1px dashed #CBD5E1;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+.note-box {
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-left: 4px solid #D97706;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.svg-container {
+  margin: 18px 0;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  text-align: center;
+}
+.svg-caption {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-top: 8px;
+  text-align: center;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.94rem;
+}
+th, td {
+  border: 1px solid #CBD5E1;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+th {
+  background-color: #F1F5F9;
+  color: #0F172A;
+  font-weight: 700;
+}
+.mjx-container {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #000000;
+  }
+  main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  h2 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .concept-block, .example-block, .question-block, .svg-container, .note-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    font-size: 9.5pt;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+<header>
+  <h1>Relations and Functions</h1>
+  <div class="meta-banner">
+    <p><strong>Exam Standard:</strong> JEE Advanced (Class 11–12 Mathematics)</p>
+    <p><strong>Syllabus Scope:</strong> (1) Equivalence relations and functions as mappings; (2) Domains, ranges, invertibility and composition of functions.</p>
+    <p><strong>Learning Objectives:</strong> By the end of this tutorial, you will be able to classify relations and count equivalence relations via set partitions; analyze functions as mappings (injective, surjective, bijective) and count them; determine exact domains and ranges using algebraic and calculus tools; construct and evaluate piecewise compositions; and establish invertibility, compute inverses, and solve equations of the form \(f(x) = f^{-1}(x)\) without missing off-diagonal roots.</p>
+  </div>
+</header>
+
+<section>
+  <h2>Prerequisites and Notation</h2>
+  <p>A <strong>set</strong> is a well-defined collection of distinct objects. For two non-empty sets \(A\) and \(B\), the <strong>Cartesian product</strong> is \(A \times B = \{(a, b) : a \in A, b \in B\}\). If \(|A| = m\) and \(|B| = n\), then \(|A \times B| = mn\). Throughout this tutorial, \(\mathbb{N} = \{1, 2, 3, \dots\}\), \(\mathbb{Z}\) denotes the integers, \(\mathbb{Q}\) the rationals, and \(\mathbb{R}\) the real numbers. For any function \(f: A \to B\), we denote its domain by \(D_f\) and its range by \(R_f\).</p>
+</section>
+
+<h2>1. Equivalence Relations and Set Partitions</h2>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>1.1 Relations on a Set and Fundamental Properties</h3>
+  <p>A <strong>binary relation</strong> \(R\) from a set \(A\) to a set \(B\) is any subset of \(A \times B\). If \((a, b) \in R\), we write \(a R b\). When \(B = A\), \(R \subseteq A \times A\) is called a relation <em>on</em> \(A\). Since \(|A \times A| = n^2\) for \(|A| = n\), there are \(2^{n^2}\) distinct relations on \(A\).</p>
+  <p>A relation \(R\) on a set \(A\) is classified by the following properties:</p>
+  <ul>
+    <li><strong>Reflexive:</strong> \((a, a) \in R\) for every \(a \in A\). (Every element is related to itself.)</li>
+    <li><strong>Symmetric:</strong> Whenever \((a, b) \in R\), we also have \((b, a) \in R\).</li>
+    <li><strong>Antisymmetric:</strong> Whenever \((a, b) \in R\) and \((b, a) \in R\), we must have \(a = b\). Note that <em>antisymmetric</em> is not the opposite of symmetric; the equality relation \(a = b\) is both symmetric and antisymmetric.</li>
+    <li><strong>Transitive:</strong> Whenever \((a, b) \in R\) and \((b, c) \in R\), we also have \((a, c) \in R\).</li>
+  </ul>
+  <div class="note-box">
+    <strong>Vacuous Truth Pitfall:</strong> Symmetry and transitivity are <em>conditional</em> statements ("if ..., then ..."). For example, on \(A = \{1, 2, 3\}\), the relation \(R = \{(1, 1), (2, 3)\}\) is <em>not</em> symmetric because \((3, 2) \notin R\), but \(R = \{(1, 2)\}\) <em>is</em> vacuously transitive because there is no \(c\) with \((2, c) \in R\) to violate the condition. By contrast, reflexivity is an <em>universal</em> requirement on all \(a \in A\): on a non-empty set \(A\), the empty relation \(\emptyset\) is symmetric and transitive, but never reflexive.
+  </div>
+  <p>For a finite set \(A\) with \(|A| = n\):</p>
+  <ul>
+    <li>Number of reflexive relations: \(2^{n^2 - n}\) (the \(n\) diagonal pairs \((a, a)\) are fixed in \(R\); the remaining \(n^2 - n\) pairs are free).</li>
+    <li>Number of symmetric relations: \(2^{n(n+1)/2}\) (the \(n\) diagonal pairs are free, and the \(n(n-1)/2\) unordered off-diagonal pairs \(\{(a,b), (b,a)\}\) are each either both in \(R\) or both out).</li>
+    <li>Number of relations that are both reflexive and symmetric: \(2^{n(n-1)/2}\).</li>
+  </ul>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>1.2 Equivalence Relations, Equivalence Classes, and Partitions</h3>
+  <p>A relation \(R\) on a set \(A\) is an <strong>equivalence relation</strong> if it is simultaneously <em>reflexive</em>, <em>symmetric</em>, and <em>transitive</em>.</p>
+  <p>For any \(a \in A\), the <strong>equivalence class</strong> of \(a\) under \(R\) is the set of all elements related to \(a\):</p>
+  \[[a] = \{x \in A : (x, a) \in R\}\]
+  <p><strong>Fundamental Theorem of Equivalence Relations:</strong> An equivalence relation \(R\) on a non-empty set \(A\) partitions \(A\) into mutually disjoint, non-empty subsets (its equivalence classes). Specifically:</p>
+  <ol>
+    <li>For every \(a \in A\), \(a \in [a]\) (by reflexivity), so no equivalence class is empty and \(\bigcup_{a \in A} [a] = A\).</li>
+    <li>For any \(a, b \in A\), either \([a] = [b]\) or \([a] \cap [b] = \emptyset\). Indeed, if \(c \in [a] \cap [b]\), then \(c R a\) and \(c R b\); by symmetry and transitivity, \(a R b\), which forces \([a] = [b]\).</li>
+  </ol>
+  <p>Conversely, any partition of \(A\) into disjoint non-empty subsets \(\{A_i\}\) defines a unique equivalence relation \(R = \bigcup_i (A_i \times A_i)\). Therefore, the number of equivalence relations on a finite set of \(n\) elements equals the <strong>Bell number</strong> \(B_n\), the total number of partitions of an \(n\)-element set:</p>
+  \[B_0 = 1, \quad B_1 = 1, \quad B_2 = 2, \quad B_3 = 5, \quad B_4 = 15, \quad B_5 = 52\]
+  <p>These values satisfy the recurrence \(B_{n+1} = \sum_{k=0}^{n} \binom{n}{k} B_k\) (choose \(k\) elements not in the block containing a fixed element, and partition those \(k\) elements in \(B_k\) ways).</p>
+</section>
+
+<div class="svg-container">
+  <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partition of a 5-element set into 3 equivalence classes">
+    <rect x="10" y="10" width="620" height="210" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+    <text x="320" y="34" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Set A = {1, 2, 3, 4, 5} partitioned into 3 equivalence classes</text>
+    
+    <!-- Class 1: {1, 3} -->
+    <rect x="35" y="55" width="175" height="140" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="122" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">[1] = [3] = {1, 3}</text>
+    <circle cx="80" cy="135" r="18" fill="#2563EB"/>
+    <text x="80" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">1</text>
+    <circle cx="165" cy="135" r="18" fill="#2563EB"/>
+    <text x="165" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">3</text>
+    <line x1="98" y1="135" x2="147" y2="135" stroke="#1E293B" stroke-width="2"/>
+    <polygon points="103,131 95,135 103,139" fill="#1E293B"/>
+    <polygon points="142,131 150,135 142,139" fill="#1E293B"/>
+
+    <!-- Class 2: {2, 4, 5} -->
+    <rect x="232" y="55" width="235" height="140" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+    <text x="350" y="76" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">[2] = [4] = [5] = {2, 4, 5}</text>
+    <circle cx="280" cy="155" r="17" fill="#0D9488"/>
+    <text x="280" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">2</text>
+    <circle cx="350" cy="108" r="17" fill="#0D9488"/>
+    <text x="350" y="113" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">4</text>
+    <circle cx="420" cy="155" r="17" fill="#0D9488"/>
+    <text x="420" y="160" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">5</text>
+    <line x1="297" y1="155" x2="403" y2="155" stroke="#1E293B" stroke-width="1.8"/>
+    <line x1="293" y1="143" x2="337" y2="118" stroke="#1E293B" stroke-width="1.8"/>
+    <line x1="407" y1="143" x2="363" y2="118" stroke="#1E293B" stroke-width="1.8"/>
+
+    <!-- Note box -->
+    <rect x="485" y="55" width="128" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="549" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Key Properties</text>
+    <text x="549" y="115" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">Disjoint blocks</text>
+    <text x="549" y="138" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">Union = A</text>
+    <text x="549" y="161" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">All pairs inside</text>
+    <text x="549" y="177" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">each block relate</text>
+  </svg>
+  <p class="svg-caption">Equivalence classes partition a set into disjoint, non-empty subsets; elements are related if and only if they belong to the same block.</p>
+</div>
+
+<h2>2. Functions as Mappings and Classification</h2>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>2.1 Functions as Special Relations</h3>
+  <p>A relation \(f \subseteq A \times B\) is a <strong>function</strong> (or <strong>mapping</strong>) from \(A\) to \(B\), written \(f: A \to B\), if every element \(x \in A\) is paired with <em>exactly one</em> element \(y \in B\). Formally:</p>
+  <ol>
+    <li>For every \(x \in A\), there exists \(y \in B\) such that \((x, y) \in f\).</li>
+    <li>If \((x, y_1) \in f\) and \((x, y_2) \in f\), then \(y_1 = y_2\).</li>
+  </ol>
+  <p>Here \(A\) is the <strong>domain</strong> (\(D_f\)), \(B\) is the <strong>co-domain</strong>, and \(R_f = \{f(x) : x \in A\} \subseteq B\) is the <strong>range</strong> (or image set). For \(y \in B\), the <strong>pre-image</strong> is \(f^{-1}(y) = \{x \in A : f(x) = y\}\), which may be empty, a singleton, or contain multiple elements.</p>
+  <p><strong>Graphical Criterion (Vertical Line Test):</strong> A curve in the \(xy\)-plane represents a function \(y = f(x)\) if and only if every vertical line \(x = c\) intersects the curve in at most one point.</p>
+  <p><strong>Equality of Functions:</strong> Two functions \(f\) and \(g\) are equal (\(f = g\)) if and only if \(D_f = D_g\), their co-domains match (when specified), and \(f(x) = g(x)\) for all \(x \in D_f\). For example, \(f(x) = \frac{x^2 - 1}{x - 1}\) (domain \(\mathbb{R} \setminus \{1\}\)) and \(g(x) = x + 1\) (domain \(\mathbb{R}\)) are <em>not</em> equal functions.</p>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>2.2 Injective, Surjective, and Bijective Mappings</h3>
+  <p>Let \(f: A \to B\) be a function.</p>
+  <ul>
+    <li><strong>Injective (One-One):</strong> Distinct inputs give distinct outputs: \(x_1 \neq x_2 \implies f(x_1) \neq f(x_2)\), or equivalently \(f(x_1) = f(x_2) \implies x_1 = x_2\). If \(f\) is not injective, it is <strong>many-one</strong>.
+      <ul>
+        <li><em>Horizontal Line Test:</em> Every horizontal line \(y = c\) intersects the graph of \(y = f(x)\) at most once.</li>
+        <li><em>Calculus Test:</em> If \(f\) is continuous on an interval \(I\) and differentiable on its interior, \(f\) is injective on \(I\) if and only if \(f\) is strictly monotonic on \(I\) (i.e., \(f'(x) \ge 0\) or \(f'(x) \le 0\) throughout \(I\), with \(f'(x) = 0\) at most at isolated points).</li>
+      </ul>
+    </li>
+    <li><strong>Surjective (Onto):</strong> Every element of the co-domain has at least one pre-image: \(R_f = B\). If \(R_f \subsetneq B\), then \(f\) is <strong>into</strong>.</li>
+    <li><strong>Bijective (One-One and Onto):</strong> \(f\) is both injective and surjective. Every \(y \in B\) has a unique pre-image \(x \in A\).</li>
+  </ul>
+  <p><strong>Counting Mappings for Finite Sets:</strong> Let \(|A| = m\) and \(|B| = n\).</p>
+  <ul>
+    <li>Total functions \(f: A \to B\): \(n^m\).</li>
+    <li>Injective functions: \(P(n, m) = \frac{n!}{(n-m)!}\) if \(m \le n\), and \(0\) if \(m > n\) (Pigeonhole Principle).</li>
+    <li>Surjective functions (via Inclusion–Exclusion): \(\sum_{k=0}^{n} (-1)^k \binom{n}{k} (n - k)^m\) if \(m \ge n\), and \(0\) if \(m < n\).</li>
+    <li>Bijective functions: \(n!\) if \(m = n\), and \(0\) if \(m \neq n\).</li>
+  </ul>
+</section>
+
+<div class="svg-container">
+  <svg viewBox="0 0 660 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of Injective, Surjective, and Bijective mappings">
+    <!-- Panel 1: Injective, not Surjective -->
+    <rect x="10" y="10" width="200" height="180" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="110" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Injective (Into)</text>
+    <ellipse cx="60" cy="110" rx="28" ry="55" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <ellipse cx="160" cy="110" rx="28" ry="62" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+    <circle cx="60" cy="85" r="4" fill="#1E293B"/><circle cx="60" cy="135" r="4" fill="#1E293B"/>
+    <circle cx="160" cy="75" r="4" fill="#1E293B"/><circle cx="160" cy="110" r="4" fill="#1E293B"/><circle cx="160" cy="145" r="4" fill="#1E293B"/>
+    <line x1="64" y1="85" x2="154" y2="75" stroke="#2563EB" stroke-width="1.8"/>
+    <line x1="64" y1="135" x2="154" y2="110" stroke="#2563EB" stroke-width="1.8"/>
+
+    <!-- Panel 2: Surjective, not Injective -->
+    <rect x="230" y="10" width="200" height="180" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="330" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Surjective (Many-One)</text>
+    <ellipse cx="280" cy="110" rx="28" ry="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <ellipse cx="380" cy="110" rx="28" ry="55" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+    <circle cx="280" cy="75" r="4" fill="#1E293B"/><circle cx="280" cy="110" r="4" fill="#1E293B"/><circle cx="280" cy="145" r="4" fill="#1E293B"/>
+    <circle cx="380" cy="85" r="4" fill="#1E293B"/><circle cx="380" cy="135" r="4" fill="#1E293B"/>
+    <line x1="284" y1="75" x2="374" y2="85" stroke="#0D9488" stroke-width="1.8"/>
+    <line x1="284" y1="110" x2="374" y2="85" stroke="#0D9488" stroke-width="1.8"/>
+    <line x1="284" y1="145" x2="374" y2="135" stroke="#0D9488" stroke-width="1.8"/>
+
+    <!-- Panel 3: Bijective -->
+    <rect x="450" y="10" width="200" height="180" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="550" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Bijective (1-1 &amp; Onto)</text>
+    <ellipse cx="500" cy="110" rx="28" ry="60" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <ellipse cx="600" cy="110" rx="28" ry="60" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+    <circle cx="500" cy="75" r="4" fill="#1E293B"/><circle cx="500" cy="110" r="4" fill="#1E293B"/><circle cx="500" cy="145" r="4" fill="#1E293B"/>
+    <circle cx="600" cy="75" r="4" fill="#1E293B"/><circle cx="600" cy="110" r="4" fill="#1E293B"/><circle cx="600" cy="145" r="4" fill="#1E293B"/>
+    <line x1="504" y1="75" x2="594" y2="75" stroke="#1E293B" stroke-width="1.8"/>
+    <line x1="504" y1="110" x2="594" y2="110" stroke="#1E293B" stroke-width="1.8"/>
+    <line x1="504" y1="145" x2="594" y2="145" stroke="#1E293B" stroke-width="1.8"/>
+  </svg>
+  <p class="svg-caption">Injective mappings never merge two inputs; surjective mappings leave no co-domain element unhit; bijective mappings pair elements one-to-one.</p>
+</div>
+
+<h2>3. Domains and Ranges of Real-Valued Functions</h2>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2">
+  <h3>3.1 Determining the Domain</h3>
+  <p>When a real-valued function \(y = f(x)\) is given by an algebraic or transcendental formula without an explicitly stated domain, its <strong>natural domain</strong> is the largest subset of \(\mathbb{R}\) for which \(f(x)\) is a well-defined real number. To find it, take the <strong>intersection</strong> of all individual validity conditions:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Expression Form</th>
+        <th>Validity Condition in \(\mathbb{R}\)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>\(\frac{P(x)}{Q(x)}\)</td>
+        <td>\(Q(x) \neq 0\)</td>
+      </tr>
+      <tr>
+        <td>\(\sqrt[2n]{g(x)}\) (\(n \in \mathbb{N}\))</td>
+        <td>\(g(x) \ge 0\)</td>
+      </tr>
+      <tr>
+        <td>\(\log_{b(x)} a(x)\)</td>
+        <td>\(a(x) > 0\), \(b(x) > 0\), and \(b(x) \neq 1\)</td>
+      </tr>
+      <tr>
+        <td>\(\tan g(x), \sec g(x)\)</td>
+        <td>\(g(x) \neq (2k + 1)\frac{\pi}{2}\), \(k \in \mathbb{Z}\)</td>
+      </tr>
+      <tr>
+        <td>\(\cot g(x), \csc g(x)\)</td>
+        <td>\(g(x) \neq k\pi\), \(k \in \mathbb{Z}\)</td>
+      </tr>
+      <tr>
+        <td>\(\arcsin g(x), \arccos g(x)\)</td>
+        <td>\(-1 \le g(x) \le 1\)</td>
+      </tr>
+      <tr>
+        <td>\((g(x))^{h(x)}\) (variable base)</td>
+        <td>\(g(x) > 0\) (standard convention in calculus)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Also recall the <strong>greatest integer function</strong> \(\lfloor x \rfloor\) (largest integer \(\le x\)) and <strong>fractional part function</strong> \(\{x\} = x - \lfloor x \rfloor \in [0, 1)\). Whenever \(\lfloor x \rfloor\) appears in a denominator or logarithm, remember that \(\lfloor x \rfloor = 0 \iff x \in [0, 1)\) and \(\lfloor x \rfloor > 0 \iff x \ge 1\).</p>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="2">
+  <h3>3.2 Methods for Finding the Range</h3>
+  <p>The range \(R_f = \{f(x) : x \in D_f\}\) depends critically on the domain \(D_f\). Five primary techniques cover almost all JEE Advanced problems:</p>
+  <ol>
+    <li><strong>Solving \(y = f(x)\) for \(x\):</strong> Express \(x\) in terms of \(y\) and find all \(y \in \mathbb{R}\) for which at least one valid \(x \in D_f\) exists.</li>
+    <li><strong>Quadratic Discriminant Method:</strong> For rational functions of the form \(y = \frac{a_1 x^2 + b_1 x + c_1}{a_2 x^2 + b_2 x + c_2}\) (with \(D_f = \mathbb{R}\) or a known subset), rearrange into \(A(y)x^2 + B(y)x + C(y) = 0\). Check \(A(y) = 0\) separately! For \(A(y) \neq 0\), require discriminant \(\Delta = B(y)^2 - 4A(y)C(y) \ge 0\). If \(D_f\) is restricted (e.g., \(x > 0\)), also enforce root-location conditions on \(x\).</li>
+    <li><strong>Monotonicity and Calculus Extrema:</strong> If \(f\) is continuous on \([a, b]\) and strictly increasing, \(R_f = [f(a), f(b)]\); if strictly decreasing, \(R_f = [f(b), f(a)]\). On open or infinite intervals, use limits at endpoints and critical points where \(f'(x) = 0\) or \(f'(x)\) fails to exist.</li>
+    <li><strong>Boundedness and Classical Inequalities:</strong> Use \(-1 \le \sin\theta, \cos\theta \le 1\), \(a\cos\theta + b\sin\theta \in [-\sqrt{a^2+b^2}, \sqrt{a^2+b^2}]\), and AM–GM (\(t + \frac{1}{t} \ge 2\) for \(t > 0\), \(\le -2\) for \(t < 0\)).</li>
+    <li><strong>Composition / Substitution:</strong> To find the range of \(f(g(x))\), first find \(S = R_g\), then find the image of \(S\) under \(f\) (not the image of all of \(D_f\)).</li>
+  </ol>
+</section>
+
+<h2>4. Composition of Functions and Invertibility</h2>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="2">
+  <h3>4.1 Composition of Functions</h3>
+  <p>Given two functions \(g: A \to B\) and \(f: C \to D\), the <strong>composite function</strong> \((f \circ g)(x) = f(g(x))\) is defined for all \(x\) in the domain of \(g\) such that \(g(x)\) lies in the domain of \(f\):</p>
+  \[D_{f \circ g} = \{x \in D_g : g(x) \in D_f\}\]
+  <p>In particular, if \(R_g \subseteq D_f\), then \(D_{f \circ g} = D_g\).</p>
+  <p><strong>Key Properties of Composition:</strong></p>
+  <ul>
+    <li><strong>Non-commutative:</strong> In general, \(f \circ g \neq g \circ f\) (even when both are defined on \(\mathbb{R}\)).</li>
+    <li><strong>Associative:</strong> \((h \circ g) \circ f = h \circ (g \circ f)\) whenever the compositions are defined.</li>
+    <li><strong>Preservation of Mappings:</strong> If \(f\) and \(g\) are both injective, then \(f \circ g\) is injective. If \(f\) and \(g\) are both surjective, then \(f \circ g\) is surjective. Consequently, the composition of two bijections is a bijection.</li>
+    <li><strong>Converse Rules (Important for JEE Advanced):</strong>
+      <ul>
+        <li>If \(f \circ g\) is injective, then the <em>inner</em> function \(g\) must be injective (while \(f\) need not be injective).</li>
+        <li>If \(f \circ g\) is surjective, then the <em>outer</em> function \(f\) must be surjective (while \(g\) need not be surjective).</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="1,2">
+  <h3>4.2 Invertibility, Finding \(f^{-1}\), and Solving \(f(x) = f^{-1}(x)\)</h3>
+  <p>A function \(f: A \to B\) is <strong>invertible</strong> if there exists a function \(g: B \to A\) such that \(g(f(x)) = x\) for all \(x \in A\) and \(f(g(y)) = y\) for all \(y \in B\). When it exists, \(g\) is unique and denoted \(f^{-1}\).</p>
+  <p><strong>Fundamental Theorem of Invertibility:</strong> A function \(f: A \to B\) is invertible if and only if \(f\) is <strong>bijective</strong> (both one-one and onto). If \(f\) is bijective, then \(f^{-1}: B \to A\) is also bijective, and \((f^{-1})^{-1} = f\). Furthermore, for invertible \(f\) and \(g\), \((f \circ g)^{-1} = g^{-1} \circ f^{-1}\) (socks-and-shoes rule).</p>
+  <p><strong>Procedure to Compute \(f^{-1}(x)\):</strong></p>
+  <ol>
+    <li>Verify that \(f: A \to B\) is bijective.</li>
+    <li>Set \(y = f(x)\) and solve algebraically for \(x\) in terms of \(y\), selecting the branch that lies in \(A\).</li>
+    <li>Interchange \(x\) and \(y\) to express \(f^{-1}(x)\) as a function of \(x \in B\).</li>
+  </ol>
+  <p><strong>Geometry and the Equation \(f(x) = f^{-1}(x)\):</strong></p>
+  <p>Since \((a, b)\) lies on the graph of \(f\) if and only if \((b, a)\) lies on the graph of \(f^{-1}\), the graphs of \(y = f(x)\) and \(y = f^{-1}(x)\) are <strong>reflections of each other across the line \(y = x\)</strong>. Therefore, any intersection of \(y = f(x)\) with \(y = x\) is automatically a solution to \(f(x) = f^{-1}(x)\).</p>
+  <div class="note-box">
+    <strong>Critical Distinction (Increasing vs. Decreasing \(f\)):</strong>
+    <ul>
+      <li>If \(f\) is <strong>strictly increasing</strong>, then \(f(x) = f^{-1}(x) \iff f(x) = x\). Proof: If \(f(x) > x\), then applying the increasing function \(f^{-1}\) gives \(x > f^{-1}(x)\), contradiction. Similarly \(f(x) < x\) is impossible.</li>
+      <li>If \(f\) is <strong>strictly decreasing</strong>, \(f(x) = f^{-1}(x)\) can have <strong>off-diagonal solutions</strong> where \(f(a) = b\) and \(f(b) = a\) with \(a \neq b\)! Always check for symmetric pairs \((a, b)\) and \((b, a)\) on the graph of \(f\) in addition to \(f(x) = x\).</li>
+    </ul>
+  </div>
+</section>
+
+<div class="svg-container">
+  <svg viewBox="0 0 640 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reflection of f and f-inverse across y = x">
+    <!-- Left panel: Strictly Increasing -->
+    <rect x="10" y="10" width="300" height="240" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="160" y="30" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B">Strictly Increasing: intersections lie on y = x</text>
+    <!-- Axes -->
+    <line x1="40" y1="210" x2="290" y2="210" stroke="#64748B" stroke-width="1.2"/>
+    <line x1="70" y1="230" x2="70" y2="45" stroke="#64748B" stroke-width="1.2"/>
+    <!-- Line y = x -->
+    <line x1="50" y1="230" x2="255" y2="45" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="260" y="55" font-family="sans-serif" font-size="11" fill="#475569">y = x</text>
+    <!-- f(x) convex curve -->
+    <path d="M 70 205 Q 160 195 235 60" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+    <text x="238" y="75" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2563EB">y = f(x)</text>
+    <!-- f^-1(x) concave curve -->
+    <path d="M 75 210 Q 85 120 220 45" fill="none" stroke="#0D9488" stroke-width="2.4"/>
+    <text x="145" y="62" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0D9488">y = f⁻¹(x)</text>
+    <!-- Intersection dots on y=x -->
+    <circle cx="80" cy="200" r="4" fill="#1E293B"/>
+    <circle cx="204" cy="91" r="4" fill="#1E293B"/>
+
+    <!-- Right panel: Strictly Decreasing -->
+    <rect x="330" y="10" width="300" height="240" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="480" y="30" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B">Decreasing: off-diagonal intersections possible</text>
+    <!-- Axes -->
+    <line x1="360" y1="210" x2="610" y2="210" stroke="#64748B" stroke-width="1.2"/>
+    <line x1="390" y1="230" x2="390" y2="45" stroke="#64748B" stroke-width="1.2"/>
+    <!-- Line y = x -->
+    <line x1="370" y1="230" x2="575" y2="45" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="580" y="55" font-family="sans-serif" font-size="11" fill="#475569">y = x</text>
+    <!-- Decreasing curve symmetric pair -->
+    <path d="M 380 65 C 405 140, 500 175, 585 200" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+    <text x="565" y="185" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#2563EB">f</text>
+    <path d="M 555 220 C 480 195, 445 100, 420 45" fill="none" stroke="#0D9488" stroke-width="2.4"/>
+    <text x="428" y="60" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0D9488">f⁻¹</text>
+    <!-- Intersection on y=x and off-diagonal -->
+    <circle cx="465" cy="145" r="4" fill="#1E293B"/>
+    <circle cx="428" cy="112" r="4" fill="#D97706"/>
+    <circle cx="498" cy="178" r="4" fill="#D97706"/>
+    <text x="402" y="108" font-family="sans-serif" font-size="10.5" fill="#D97706">(a, b)</text>
+    <text x="505" y="182" font-family="sans-serif" font-size="10.5" fill="#D97706">(b, a)</text>
+  </svg>
+  <p class="svg-caption">Graphs of \(f\) and \(f^{-1}\) are mirror images across \(y = x\). For decreasing functions, intersections can occur at off-diagonal pairs \((a, b)\) and \((b, a)\).</p>
+</div>
+
+<h2>5. Worked Examples</h2>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+  <h3>Example 1: Verifying an Equivalence Relation and Finding Equivalence Classes</h3>
+  <p>Let \(R\) be a relation on \(\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})\) defined by \((a, b) R (c, d) \iff ad = bc\). Prove that \(R\) is an equivalence relation and describe the equivalence class of \((1, 2)\).</p>
+  <p><strong>Solution:</strong></p>
+  <ul>
+    <li><strong>Reflexive:</strong> For any \((a, b) \in \mathbb{Z} \times (\mathbb{Z} \setminus \{0\})\), we have \(ab = ba\), so \((a, b) R (a, b)\).</li>
+    <li><strong>Symmetric:</strong> Suppose \((a, b) R (c, d)\), so \(ad = bc\). Then \(cb = da\), which means \((c, d) R (a, b)\).</li>
+    <li><strong>Transitive:</strong> Suppose \((a, b) R (c, d)\) and \((c, d) R (e, f)\). Then \(ad = bc\) and \(cf = de\). Multiplying the first equation by \(f\) gives \(adf = bcf\). Substituting \(cf = de\) yields \(adf = bde\). Since \(d \neq 0\) (by definition of the set), we can cancel \(d\) to obtain \(af = be\), so \((a, b) R (e, f)\).</li>
+  </ul>
+  <p>Thus, \(R\) is an equivalence relation. (Notice that \((a, b) R (c, d) \iff \frac{a}{b} = \frac{c}{d}\); this is the standard construction of \(\mathbb{Q}\) from \(\mathbb{Z}\).) The equivalence class of \((1, 2)\) is:</p>
+  \[[(1, 2)] = \{(a, b) \in \mathbb{Z} \times (\mathbb{Z} \setminus \{0\}) : 2a = b\} = \{(k, 2k) : k \in \mathbb{Z} \setminus \{0\}\}.\]
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+  <h3>Example 2: Counting Equivalence Relations and Onto Mappings</h3>
+  <p>Let \(A = \{1, 2, 3, 4\}\) and \(B = \{p, q, r\}\). (a) Find the number of equivalence relations on \(A\) that contain both \((1, 2)\) and \((3, 4)\). (b) Find the number of surjective functions from \(A\) to \(B\).</p>
+  <p><strong>Solution:</strong></p>
+  <p><strong>(a)</strong> Because \((1, 2) \in R\), \(1\) and \(2\) must lie in the same equivalence class. Because \((3, 4) \in R\), \(3\) and \(4\) must lie in the same equivalence class. Thus, the partition of \(A\) is formed from the two blocks \(\{1, 2\}\) and \(\{3, 4\}\):</p>
+  <ul>
+    <li>Either these two blocks remain separate: partition \(\{\{1, 2\}, \{3, 4\}\}\) (1 relation),</li>
+    <li>Or they merge into a single block: partition \(\{\{1, 2, 3, 4\}\}\) (1 relation).</li>
+  </ul>
+  <p>Hence, there are \(1 + 1 = 2\) such equivalence relations.</p>
+  <p><strong>(b)</strong> Using the Inclusion–Exclusion formula for \(m = 4\) and \(n = 3\):</p>
+  \[3^4 - \binom{3}{1} 2^4 + \binom{3}{2} 1^4 = 81 - 3(16) + 3(1) = 36.\]
+  <p>There are \(36\) surjective functions from \(A\) to \(B\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+  <h3>Example 3: Classifying a Function as One-One and Onto</h3>
+  <p>Determine whether the function \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = \frac{x^2 + 2x + 4}{x^2 + 4x + 7}\) is injective, surjective, or bijective.</p>
+  <p><strong>Solution:</strong></p>
+  <p>First check the denominator: \(x^2 + 4x + 7 = (x+2)^2 + 3 \ge 3 > 0\), so \(D_f = \mathbb{R}\). Set \(y = f(x)\):</p>
+  \[(y - 1)x^2 + (4y - 2)x + (7y - 4) = 0.\]
+  <p>For \(y = 1\), \(2x + 3 = 0 \implies x = -\frac{3}{2}\) (unique pre-image). For \(y \neq 1\), real solutions for \(x\) exist if and only if \(\Delta \ge 0\):</p>
+  \[(4y - 2)^2 - 4(y - 1)(7y - 4) \ge 0 \implies 4(2y - 1)^2 - 4(7y^2 - 11y + 4) \ge 0\]
+  \[4y^2 - 4y + 1 - 7y^2 + 11y - 4 \ge 0 \implies -3y^2 + 7y - 3 \ge 0 \implies 3y^2 - 7y + 3 \le 0.\]
+  <p>The roots of \(3y^2 - 7y + 3 = 0\) are \(y = \frac{7 \pm \sqrt{13}}{6}\). Thus, the range is \(R_f = \left[\frac{7 - \sqrt{13}}{6}, \frac{7 + \sqrt{13}}{6}\right] \subsetneq \mathbb{R}\), so \(f\) is <strong>not surjective</strong> (into). Moreover, for any \(y\) strictly inside the range (such as \(y = \frac{1}{2}\), where \(\Delta > 0\)), the quadratic yields two distinct real values of \(x\), so \(f\) is <strong>not injective</strong> (many-one). Hence \(f\) is neither one-one nor onto.</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+  <h3>Example 4: Finding a Domain with Logarithms, Radicals, and \(\lfloor x \rfloor\)</h3>
+  <p>Find the domain of \(f(x) = \frac{1}{\sqrt{\lfloor x \rfloor^2 - 3\lfloor x \rfloor - 4}} + \log_{10}(5 - x)\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>We require both terms to be real and defined:</p>
+  <ol>
+    <li>From \(\log_{10}(5 - x)\): \(5 - x > 0 \implies x < 5\).</li>
+    <li>From the denominator radical: \(\lfloor x \rfloor^2 - 3\lfloor x \rfloor - 4 > 0 \implies (\lfloor x \rfloor - 4)(\lfloor x \rfloor + 1) > 0\).
+      Since \(\lfloor x \rfloor\) is an integer, this holds if and only if \(\lfloor x \rfloor \le -2\) or \(\lfloor x \rfloor \ge 5\).
+      <ul>
+        <li>\(\lfloor x \rfloor \le -2 \iff x < -1\).</li>
+        <li>\(\lfloor x \rfloor \ge 5 \iff x \ge 5\).</li>
+      </ul>
+    </li>
+  </ol>
+  <p>Intersecting \(x < 5\) with \((-\infty, -1) \cup [5, \infty)\) gives the domain \(D_f = (-\infty, -1)\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+  <h3>Example 5: Finding the Range via Monotonicity</h3>
+  <p>Find the range of \(f(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}\) for \(x \in [0, \ln 3]\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>Rewrite \(f(x)\) by dividing numerator and denominator by \(e^x\):</p>
+  \[f(x) = \frac{1 - e^{-2x}}{1 + e^{-2x}} = 1 - \frac{2}{e^{2x} + 1}.\]
+  <p>As \(x\) increases on \([0, \ln 3]\), \(e^{2x} + 1\) strictly increases, so \(\frac{2}{e^{2x} + 1}\) strictly decreases, and \(f(x)\) strictly increases. Since \(f\) is continuous on \([0, \ln 3]\):</p>
+  \[f(0) = 1 - \frac{2}{1 + 1} = 0, \qquad f(\ln 3) = 1 - \frac{2}{e^{2\ln 3} + 1} = 1 - \frac{2}{9 + 1} = \frac{4}{5}.\]
+  <p>Therefore, the range is \(R_f = \left[0, \frac{4}{5}\right]\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+  <h3>Example 6: Piecewise Composition with Domain Tracking</h3>
+  <p>Let \(f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}\) and \(g(x) = \begin{cases} -x, & x < 1 \\ 1 - x, & x \ge 1 \end{cases}\). Find the piecewise formula for \((f \circ g)(x)\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>Since \(D_f = D_g = \mathbb{R}\), we have \(D_{f \circ g} = \mathbb{R}\). We split the domain according to the branches of \(g(x)\), and within each branch determine when \(g(x) \le 0\) versus \(g(x) > 0\):</p>
+  <ul>
+    <li><strong>Case 1: \(x < 1\).</strong> Here \(g(x) = -x\).
+      <ul>
+        <li>If \(x < 0\), then \(g(x) = -x > 0\), so \(f(g(x)) = (-x)^2 = x^2\).</li>
+        <li>If \(0 \le x < 1\), then \(g(x) = -x \le 0\), so \(f(g(x)) = 1 - (-x) = 1 + x\).</li>
+      </ul>
+    </li>
+    <li><strong>Case 2: \(x \ge 1\).</strong> Here \(g(x) = 1 - x \le 0\), so \(f(g(x)) = 1 - (1 - x) = x\).</li>
+  </ul>
+  <p>Combining all cases:</p>
+  \[(f \circ g)(x) = \begin{cases} x^2, & x < 0 \\ 1 + x, & 0 \le x < 1 \\ x, & x \ge 1 \end{cases}\]
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+  <h3>Example 7: Proving Invertibility and Computing \(f^{-1}(x)\)</h3>
+  <p>Show that \(f: \mathbb{R} \to \mathbb{R}\) defined by \(f(x) = \ln\left(x + \sqrt{x^2 + 1}\right)\) is invertible, and find \(f^{-1}(x)\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>Note that \(\sqrt{x^2 + 1} > |x| \ge -x\) for all \(x \in \mathbb{R}\), so \(x + \sqrt{x^2 + 1} > 0\) everywhere, giving \(D_f = \mathbb{R}\). Differentiating gives:</p>
+  \[f'(x) = \frac{1 + \frac{x}{\sqrt{x^2 + 1}}}{x + \sqrt{x^2 + 1}} = \frac{1}{\sqrt{x^2 + 1}} > 0 \quad \forall\, x \in \mathbb{R}.\]
+  <p>Since \(f'(x) > 0\) everywhere, \(f\) is strictly increasing and therefore injective. As \(x \to \infty\), \(f(x) \to \infty\). As \(x \to -\infty\), note that \(x + \sqrt{x^2 + 1} = \frac{1}{\sqrt{x^2 + 1} - x} \to 0^+\), so \(f(x) \to -\infty\). By continuity, \(R_f = \mathbb{R}\), so \(f\) is surjective and hence bijective (invertible).</p>
+  <p>To find \(f^{-1}\), set \(y = \ln\left(x + \sqrt{x^2 + 1}\right)\), which gives \(e^y = x + \sqrt{x^2 + 1}\). Taking reciprocals:</p>
+  \[e^{-y} = \frac{1}{\sqrt{x^2 + 1} + x} = \sqrt{x^2 + 1} - x.\]
+  <p>Subtracting the two equations eliminates the radical:</p>
+  \[e^y - e^{-y} = 2x \implies x = \frac{e^y - e^{-y}}{2}.\]
+  <p>Interchanging \(x\) and \(y\), we obtain \(f^{-1}(x) = \frac{e^x - e^{-x}}{2}\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+  <h3>Example 8: Solving \(f(x) = f^{-1}(x)\) for a Decreasing Function</h3>
+  <p>Let \(f: [0, \infty) \to (-\infty, 1]\) be defined by \(f(x) = 1 - x^2\). Find all real solutions to \(f(x) = f^{-1}(x)\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>On \([0, \infty)\), \(f\) is strictly decreasing with range \((-\infty, 1]\), so \(f\) is bijective with \(f^{-1}: (-\infty, 1] \to [0, \infty)\) given by \(f^{-1}(x) = \sqrt{1 - x}\). For \(f(x) = f^{-1}(x)\) to be defined, \(x\) must lie in \(D_f \cap D_{f^{-1}} = [0, 1]\).</p>
+  <p>Because \(f\) is strictly decreasing, solutions may lie either on \(y = x\) or at symmetric off-diagonal pairs \((a, b)\) and \((b, a)\) where \(f(a) = b\) and \(f(b) = a\) with \(a, b \in [0, 1]\):</p>
+  <ul>
+    <li><strong>Diagonal solutions (\(f(x) = x\)):</strong> \(1 - x^2 = x \implies x^2 + x - 1 = 0\). The root in \([0, 1]\) is \(x = \frac{\sqrt{5} - 1}{2}\).</li>
+    <li><strong>Off-diagonal solutions:</strong> From \(1 - a^2 = b\) and \(1 - b^2 = a\), subtracting gives \(b^2 - a^2 = b - a\), so \((b - a)(b + a - 1) = 0\). For \(a \neq b\), we must have \(b = 1 - a\). Substituting into \(1 - a^2 = b\) yields \(1 - a^2 = 1 - a \implies a^2 - a = 0\), giving \(a = 0\) (with \(b = 1\)) or \(a = 1\) (with \(b = 0\)).</li>
+  </ul>
+  <p>Checking directly: \(f(0) = 1 = f^{-1}(0)\) and \(f(1) = 0 = f^{-1}(1)\). Therefore, the complete solution set is \(x \in \left\{0, \frac{\sqrt{5} - 1}{2}, 1\right\}\).</p>
+</article>
+
+<h2>6. Practice Questions (JEE Advanced Level)</h2>
+<div class="meta-banner">
+  <p><strong>Response Rules:</strong> All questions below are original practice problems aligned to JEE Advanced standards. For <strong>Single-Correct</strong> questions, choose the single best option. For <strong>Multiple-Correct</strong> questions, one or more options may be correct. For <strong>Numerical Value</strong> questions, give the exact integer or decimal value. For <strong>Matching</strong> questions, pair each item in Column I with the correct property in Column II.</p>
+</div>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="q-header">Question 1 <span class="q-type">Single-Correct</span></div>
+  <p>Let \(R\) be a relation on \(\mathbb{R}\) defined by \(x R y \iff |x - y| \le 1\). Which of the following statements is correct?</p>
+  <p>(A) \(R\) is reflexive and symmetric, but not transitive.<br>
+  (B) \(R\) is reflexive and transitive, but not symmetric.<br>
+  (C) \(R\) is symmetric and transitive, but not reflexive.<br>
+  (D) \(R\) is an equivalence relation.</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li><strong>Reflexive:</strong> For every \(x \in \mathbb{R}\), \(|x - x| = 0 \le 1\), so \(x R x\).</li>
+      <li><strong>Symmetric:</strong> If \(|x - y| \le 1\), then \(|y - x| = |x - y| \le 1\), so \(y R x\).</li>
+      <li><strong>Transitive:</strong> Take \(x = 0\), \(y = 1\), \(z = 2\). Then \(|0 - 1| = 1 \le 1\) and \(|1 - 2| = 1 \le 1\), so \(0 R 1\) and \(1 R 2\), but \(|0 - 2| = 2 > 1\), so \(0\) is not related to \(2\). Thus \(R\) is not transitive.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="q-header">Question 2 <span class="q-type">Numerical Value</span></div>
+  <p>Let \(A = \{1, 2, 3, 4, 5\}\). Find the number of equivalence relations on \(A\) such that \(1\) and \(2\) belong to the same equivalence class, and \(3\) and \(4\) belong to different equivalence classes.</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 10</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Equivalence relations on \(A\) correspond one-to-one with partitions of \(A\). Since \(1\) and \(2\) must be in the same block, we can treat \(\{1, 2\}\) as a single element \(X\) and count partitions of the 4-element set \(\{X, 3, 4, 5\}\) in which \(3\) and \(4\) lie in different blocks.
+    <ul>
+      <li>Total partitions of a 4-element set: \(B_4 = 15\).</li>
+      <li>Partitions of \(\{X, 3, 4, 5\}\) where \(3\) and \(4\) are in the <em>same</em> block: merge \(\{3, 4\}\) into a single element \(Y\) and count partitions of the 3-element set \(\{X, Y, 5\}\), which equals \(B_3 = 5\).</li>
+    </ul>
+    Subtracting gives \(15 - 5 = 10\) valid equivalence relations.
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="q-header">Question 3 <span class="q-type">Multiple-Correct</span></div>
+  <p>Let \(A = \{1, 2, 3, 4\}\) and \(B = \{a, b, c\}\). Which of the following statements are correct?</p>
+  <p>(A) The total number of functions from \(A\) to \(B\) is \(81\).<br>
+  (B) The number of injective functions from \(A\) to \(B\) is \(24\).<br>
+  (C) The number of surjective functions from \(A\) to \(B\) is \(36\).<br>
+  (D) The number of surjective functions \(f: A \to B\) satisfying \(f(1) = a\) is \(12\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li><strong>(A)</strong> Each of the \(4\) elements of \(A\) has \(3\) choices in \(B\), giving \(3^4 = 81\) functions. True.</li>
+      <li><strong>(B)</strong> Since \(|A| = 4 > 3 = |B|\), by the Pigeonhole Principle no function from \(A\) to \(B\) can be injective; the count is \(0\). False.</li>
+      <li><strong>(C)</strong> By Inclusion–Exclusion, the number of surjections is \(3^4 - \binom{3}{1} 2^4 + \binom{3}{2} 1^4 = 81 - 48 + 3 = 36\). True.</li>
+      <li><strong>(D)</strong> By symmetry among \(a, b, c\), exactly one-third of the \(36\) surjections satisfy \(f(1) = a\), giving \(36 / 3 = 12\). Equivalently, \(\{2, 3, 4\}\) must hit both \(b\) and \(c\): \(3^3 - 2(2^3) + 1^3 = 27 - 16 + 1 = 12\). True.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1,2">
+  <div class="q-header">Question 4 <span class="q-type">Single-Correct</span></div>
+  <p>Consider the function \(f: \mathbb{R} \to [0, \infty)\) defined by \(f(x) = \frac{x^2}{1 + x^2}\). Then \(f\) is:</p>
+  <p>(A) injective and surjective<br>
+  (B) injective but not surjective<br>
+  (C) surjective but not injective<br>
+  (D) neither injective nor surjective</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Since \(f(-1) = \frac{1}{2} = f(1)\), \(f\) is not injective. Moreover, \(f(x) = 1 - \frac{1}{1 + x^2} < 1\) for all \(x \in \mathbb{R}\), so \(R_f = [0, 1) \subsetneq [0, \infty)\); hence \(f\) is not surjective.
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="q-header">Question 5 <span class="q-type">Single-Correct</span></div>
+  <p>The domain of the real-valued function \(f(x) = \sqrt{\log_{0.5}\left(\frac{x - 2}{x + 1}\right)}\) is:</p>
+  <p>(A) \((-\infty, -1) \cup (2, \infty)\)<br>
+  (B) \((2, \infty)\)<br>
+  (C) \((-1, 2)\)<br>
+  (D) \((-\infty, -1)\)</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> For the square root and logarithm to be real, we require \(\log_{0.5}\left(\frac{x - 2}{x + 1}\right) \ge 0\). Because the base \(0.5 < 1\), this inequality is equivalent to:
+    \[0 < \frac{x - 2}{x + 1} \le 1.\]
+    The left inequality \(\frac{x - 2}{x + 1} > 0\) gives \(x \in (-\infty, -1) \cup (2, \infty)\). The right inequality \(\frac{x - 2}{x + 1} - 1 \le 0\) simplifies to \(\frac{-3}{x + 1} \le 0\), which requires \(x + 1 > 0\), i.e., \(x > -1\). Intersecting these two sets yields \(D_f = (2, \infty)\).
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="q-header">Question 6 <span class="q-type">Multiple-Correct</span></div>
+  <p>Let \(f(x) = \arcsin(\{x\}) + \frac{1}{\sqrt{4 - x^2}}\), where \(\{x\} = x - \lfloor x \rfloor\) is the fractional part of \(x\). Which of the following statements about \(f\) are true?</p>
+  <p>(A) The domain of \(f\) is \((-2, 2)\).<br>
+  (B) The domain of \(f\) is \([-2, 2]\).<br>
+  (C) The domain of \(f\) contains exactly \(3\) integers.<br>
+  (D) \(f(0) = \frac{1}{2}\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Since \(\{x\} \in [0, 1) \subseteq [-1, 1]\) for every \(x \in \mathbb{R}\), \(\arcsin(\{x\})\) is defined on all of \(\mathbb{R}\). For \(\frac{1}{\sqrt{4 - x^2}}\), we need \(4 - x^2 > 0 \iff x \in (-2, 2)\). Thus \(D_f = (-2, 2)\), making (A) true and (B) false. The integers in \((-2, 2)\) are \(-1, 0, 1\) (three integers), so (C) is true. Finally, \(f(0) = \arcsin(0) + \frac{1}{\sqrt{4}} = \frac{1}{2}\), so (D) is true.
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="q-header">Question 7 <span class="q-type">Single-Correct</span></div>
+  <p>The range of the function \(f: [0, \infty) \to \mathbb{R}\) defined by \(f(x) = \frac{x}{x^2 + 1}\) is:</p>
+  <p>(A) \(\left[-\frac{1}{2}, \frac{1}{2}\right]\)<br>
+  (B) \(\left[0, \frac{1}{2}\right]\)<br>
+  (C) \(\left(0, \frac{1}{2}\right]\)<br>
+  (D) \([0, 1]\)</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> At \(x = 0\), \(f(0) = 0\). For \(x > 0\), divide numerator and denominator by \(x\):
+    \[f(x) = \frac{1}{x + \frac{1}{x}}.\]
+    By the AM–GM inequality, \(x + \frac{1}{x} \ge 2\) for all \(x > 0\), with equality at \(x = 1\). Moreover, \(x + \frac{1}{x} \to \infty\) as \(x \to \infty\), so \(f(x)\) takes all values in \(\left(0, \frac{1}{2}\right]\) on \((0, \infty)\). Including \(f(0) = 0\), we get \(R_f = \left[0, \frac{1}{2}\right]\).
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="q-header">Question 8 <span class="q-type">Numerical Value</span></div>
+  <p>Find the sum of the minimum and maximum values of the function \(f(x) = 3\sin x - 4\cos x + 7\) for \(x \in \mathbb{R}\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 14</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> For any real \(x\), \(3\sin x - 4\cos x\) ranges over \(\left[-\sqrt{3^2 + (-4)^2}, \sqrt{3^2 + (-4)^2}\right] = [-5, 5]\). Adding \(7\) shifts the range of \(f\) to \([-5 + 7, 5 + 7] = [2, 12]\). Hence the sum of the minimum and maximum values is \(2 + 12 = 14\).
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="q-header">Question 9 <span class="q-type">Numerical Value</span></div>
+  <p>Let \(f(x) = \begin{cases} x + 2, & x < 1 \\ 2x - 1, & x \ge 1 \end{cases}\) and \(g(x) = \begin{cases} x^2, & x \le 0 \\ x + 1, & x > 0 \end{cases}\). Find the value of \((f \circ g)(-2) + (g \circ f)(0)\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 10</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li>Since \(-2 \le 0\), \(g(-2) = (-2)^2 = 4\). Since \(4 \ge 1\), \((f \circ g)(-2) = f(4) = 2(4) - 1 = 7\).</li>
+      <li>Since \(0 < 1\), \(f(0) = 0 + 2 = 2\). Since \(2 > 0\), \((g \circ f)(0) = g(2) = 2 + 1 = 3\).</li>
+    </ul>
+    Therefore, \((f \circ g)(-2) + (g \circ f)(0) = 7 + 3 = 10\).
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1,2">
+  <div class="q-header">Question 10 <span class="q-type">Multiple-Correct</span></div>
+  <p>Let \(g: A \to B\) and \(f: B \to C\) be two functions. Which of the following statements are always true?</p>
+  <p>(A) If \(f \circ g\) is injective, then \(g\) is injective.<br>
+  (B) If \(f \circ g\) is injective, then \(f\) is injective.<br>
+  (C) If \(f \circ g\) is surjective, then \(f\) is surjective.<br>
+  (D) If \(f\) and \(g\) are both bijective, then \((f \circ g)^{-1} = g^{-1} \circ f^{-1}\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li><strong>(A)</strong> If \(g(x_1) = g(x_2)\), then \(f(g(x_1)) = f(g(x_2))\). Injectivity of \(f \circ g\) forces \(x_1 = x_2\), so \(g\) is injective. True.</li>
+      <li><strong>(B)</strong> Counterexample: \(A = \{1\}\), \(B = \{1, 2\}\), \(C = \{1\}\), \(g(1) = 1\), and \(f(1) = f(2) = 1\). Here \(f \circ g\) is injective on \(A\), but \(f\) is not injective on \(B\). False.</li>
+      <li><strong>(C)</strong> For every \(z \in C\), surjectivity of \(f \circ g\) gives \(x \in A\) with \(f(g(x)) = z\), so \(y = g(x) \in B\) satisfies \(f(y) = z\). Thus \(f\) is surjective. True.</li>
+      <li><strong>(D)</strong> Standard inversion property of bijective compositions: \((g^{-1} \circ f^{-1}) \circ (f \circ g) = g^{-1} \circ (f^{-1} \circ f) \circ g = g^{-1} \circ g = \mathrm{id}_A\). True.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1,2">
+  <div class="q-header">Question 11 <span class="q-type">Single-Correct</span></div>
+  <p>Let \(f: [2, \infty) \to [1, \infty)\) be defined by \(f(x) = x^2 - 4x + 5\). Which of the following gives \(f^{-1}(x)\)?</p>
+  <p>(A) \(2 - \sqrt{x - 1}\)<br>
+  (B) \(2 + \sqrt{x - 1}\)<br>
+  (C) \(2 + \sqrt{x + 1}\)<br>
+  (D) \(f\) is not invertible on the given domain and co-domain.</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Complete the square: \(f(x) = (x - 2)^2 + 1\). On \([2, \infty)\), \(x - 2 \ge 0\), so \(f\) strictly increases from \(f(2) = 1\) to \(\infty\). Hence \(f\) is bijective onto \([1, \infty)\). Setting \(y = (x - 2)^2 + 1\) gives \((x - 2)^2 = y - 1\), so \(x - 2 = \sqrt{y - 1}\) (choosing the non-negative root because \(x \ge 2\)). Interchanging \(x\) and \(y\) gives \(f^{-1}(x) = 2 + \sqrt{x - 1}\).
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="q-header">Question 12 <span class="q-type">Multiple-Correct</span></div>
+  <p>Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = 1 - x^3\). Which of the following values of \(x\) satisfy \(f(x) = f^{-1}(x)\)?</p>
+  <p>(A) \(x = 0\)<br>
+  (B) \(x = 1\)<br>
+  (C) \(x = -1\)<br>
+  (D) \(x = \alpha\), where \(\alpha\) is the unique real root of \(x^3 + x - 1 = 0\)</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Since \(f'(x) = -3x^2 \le 0\) with \(f'(x) = 0\) only at \(x = 0\), \(f\) is strictly decreasing and bijective on \(\mathbb{R}\), with \(f^{-1}(x) = (1 - x)^{1/3}\).
+    <ul>
+      <li><strong>(A)</strong> At \(x = 0\): \(f(0) = 1\) and \(f^{-1}(0) = 1^{1/3} = 1\). Satisfies \(f(0) = f^{-1}(0)\).</li>
+      <li><strong>(B)</strong> At \(x = 1\): \(f(1) = 0\) and \(f^{-1}(1) = 0^{1/3} = 0\). Satisfies \(f(1) = f^{-1}(1)\).</li>
+      <li><strong>(C)</strong> At \(x = -1\): \(f(-1) = 2\), whereas \(f^{-1}(-1) = 2^{1/3} \neq 2\). Does not satisfy.</li>
+      <li><strong>(D)</strong> At \(x = \alpha\) with \(\alpha^3 + \alpha - 1 = 0\): \(f(\alpha) = 1 - \alpha^3 = \alpha\), so \(f^{-1}(\alpha) = \alpha = f(\alpha)\). Satisfies.</li>
+    </ul>
+    Notice that \((0, 1)\) and \((1, 0)\) are off-diagonal solutions arising because \(f\) is decreasing.
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="q-header">Question 13 <span class="q-type">Numerical Value</span></div>
+  <p>Let \(f: \mathbb{R} \to \mathbb{R}\) be an invertible function such that \(f(2x + 3) = 5x - 1\) for all \(x \in \mathbb{R}\). Find the value of \(f^{-1}(14)\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 9</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Let \(f^{-1}(14) = t\), which is equivalent to \(f(t) = 14\). In the identity \(f(2x + 3) = 5x - 1\), set \(5x - 1 = 14\), which gives \(5x = 15 \implies x = 3\). Substituting \(x = 3\) into the input gives \(t = 2(3) + 3 = 9\). Thus \(f^{-1}(14) = 9\).
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="q-header">Question 14 <span class="q-type">Single-Correct</span></div>
+  <p>Let \(R\) be a relation on \(\mathbb{R} \setminus \{0\}\) defined by \(a R b \iff ab > 0\). Which of the following statements is correct?</p>
+  <p>(A) \(R\) is an equivalence relation with exactly two equivalence classes: \((-\infty, 0)\) and \((0, \infty)\).<br>
+  (B) \(R\) is reflexive and symmetric, but not transitive.<br>
+  (C) \(R\) is an equivalence relation with infinitely many equivalence classes.<br>
+  (D) \(R\) is transitive and symmetric, but not reflexive.</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li><strong>Reflexive:</strong> For any \(a \in \mathbb{R} \setminus \{0\}\), \(a^2 > 0\), so \(a R a\).</li>
+      <li><strong>Symmetric:</strong> \(ab > 0 \implies ba > 0\).</li>
+      <li><strong>Transitive:</strong> If \(ab > 0\) and \(bc > 0\), multiplying gives \(ab^2c > 0\). Since \(b^2 > 0\), we get \(ac > 0\), so \(a R c\).</li>
+    </ul>
+    Two non-zero real numbers are related if and only if they have the same sign. Thus \(R\) is an equivalence relation partitioning \(\mathbb{R} \setminus \{0\}\) into exactly two equivalence classes: \((-\infty, 0)\) and \((0, \infty)\).
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2">
+  <div class="q-header">Question 15 <span class="q-type">Matching</span></div>
+  <p>Match each function \(f: A \to B\) in Column I with its correct mapping property in Column II.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Column I (Function)</th>
+        <th>Column II (Property)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>(P) \(f: \mathbb{R} \to [1, \infty)\), \(f(x) = x^2 + 1\)</td>
+        <td>(1) Bijective (invertible)</td>
+      </tr>
+      <tr>
+        <td>(Q) \(f: [0, \infty) \to [1, \infty)\), \(f(x) = x^2 + 1\)</td>
+        <td>(2) Injective but not surjective</td>
+      </tr>
+      <tr>
+        <td>(R) \(f: [0, \infty) \to \mathbb{R}\), \(f(x) = x^2 + 1\)</td>
+        <td>(3) Surjective but not injective</td>
+      </tr>
+      <tr>
+        <td>(S) \(f: \mathbb{R} \to \mathbb{R}\), \(f(x) = x^2 + 1\)</td>
+        <td>(4) Neither injective nor surjective</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>(A) P–3, Q–1, R–2, S–4<br>
+  (B) P–1, Q–3, R–2, S–4<br>
+  (C) P–3, Q–2, R–1, S–4<br>
+  (D) P–4, Q–1, R–2, S–3</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li><strong>(P)</strong> On \(\mathbb{R}\), \(f(-1) = f(1) = 2\) (not injective), and \(R_f = [1, \infty)\) equals the co-domain (surjective). Matches (3).</li>
+      <li><strong>(Q)</strong> On \([0, \infty)\), \(f\) is strictly increasing (injective) and \(R_f = [1, \infty)\) equals the co-domain (surjective). Hence bijective. Matches (1).</li>
+      <li><strong>(R)</strong> On \([0, \infty)\), \(f\) is injective, but \(R_f = [1, \infty) \subsetneq \mathbb{R}\) (not surjective). Matches (2).</li>
+      <li><strong>(S)</strong> On \(\mathbb{R}\), \(f\) is neither injective (\(f(-1) = f(1)\)) nor surjective (\(0 \notin R_f\)). Matches (4).</li>
+    </ul>
+  </div>
+</article>
+
+<section>
+  <h2>7. Common Pitfalls and Revision Recap</h2>
+  <ul>
+    <li><strong>Reflexivity vs. Symmetry/Transitivity:</strong> Reflexivity must hold for <em>every</em> element of \(A\); symmetry and transitivity are conditional and can hold vacuously.</li>
+    <li><strong>Counting Equivalence Relations:</strong> Use partitions and Bell numbers (\(B_3 = 5\), \(B_4 = 15\), \(B_5 = 52\)), not naive power-of-two formulas.</li>
+    <li><strong>Leading Coefficient in Quadratic Discriminant Method:</strong> When finding the range of \(\frac{a_1 x^2 + b_1 x + c_1}{a_2 x^2 + b_2 x + c_2}\), always test \(A(y) = 0\) separately before applying \(\Delta \ge 0\).</li>
+    <li><strong>Composition Domain:</strong> Always enforce \(x \in D_g\) <em>and</em> \(g(x) \in D_f\) for \((f \circ g)(x)\). Do not simplify \(f(g(x))\) algebraically before recording domain restrictions.</li>
+    <li><strong>Solving \(f(x) = f^{-1}(x)\):</strong> For strictly increasing \(f\), all solutions lie on \(y = x\). For strictly decreasing \(f\), also check off-diagonal pairs \(f(a) = b, f(b) = a\) with \(a \neq b\).</li>
+    <li><strong>Order of Inversion:</strong> \((f \circ g)^{-1} = g^{-1} \circ f^{-1}\), not \(f^{-1} \circ g^{-1}\).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. Syllabus Coverage Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Item &amp; Individual Concept</th>
+        <th>Teaching Section(s)</th>
+        <th>Worked Example(s)</th>
+        <th>Practice Question(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1a.</strong> Relations, reflexivity, symmetry, transitivity</td>
+        <td>Section 1.1</td>
+        <td>Example 1</td>
+        <td>Q1, Q14</td>
+      </tr>
+      <tr>
+        <td><strong>1b.</strong> Equivalence relations, equivalence classes, partitions, and counting</td>
+        <td>Section 1.2</td>
+        <td>Example 1, Example 2</td>
+        <td>Q2, Q14</td>
+      </tr>
+      <tr>
+        <td><strong>1c.</strong> Functions as mappings (injective, surjective, bijective, counting)</td>
+        <td>Section 2.1, Section 2.2</td>
+        <td>Example 2, Example 3</td>
+        <td>Q3, Q4, Q10, Q15</td>
+      </tr>
+      <tr>
+        <td><strong>2a.</strong> Domains of real-valued functions</td>
+        <td>Section 3.1</td>
+        <td>Example 4</td>
+        <td>Q5, Q6</td>
+      </tr>
+      <tr>
+        <td><strong>2b.</strong> Ranges of real-valued functions</td>
+        <td>Section 3.2</td>
+        <td>Example 3, Example 5</td>
+        <td>Q4, Q7, Q8, Q15</td>
+      </tr>
+      <tr>
+        <td><strong>2c.</strong> Composition of functions and domain tracking</td>
+        <td>Section 4.1</td>
+        <td>Example 6</td>
+        <td>Q9, Q10</td>
+      </tr>
+      <tr>
+        <td><strong>2d.</strong> Invertibility, computing \(f^{-1}\), and solving \(f(x) = f^{-1}(x)\)</td>
+        <td>Section 4.2</td>
+        <td>Example 7, Example 8</td>
+        <td>Q10, Q11, Q12, Q13, Q15</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+</body>
+</html>

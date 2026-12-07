@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion in a Straight Line — Kinematics (JEE Advanced Tutorial)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --accent-bg: #EFF6FF;
+      --warn-bg: #FEF3C7;
+      --warn-border: #D97706;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      line-height: 1.3;
+      margin: 28px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--primary);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 18px 0 8px 0;
+      color: var(--ink);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 12px 0 6px 0;
+      color: var(--teal);
+    }
+
+    p {
+      margin: 0 0 10px 0;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .meta-bar {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .lang-badge.hi {
+      background: var(--teal);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 14px 0 20px 0;
+      max-width: 100%;
+    }
+
+    .card.hi-block {
+      border-left-color: var(--teal);
+    }
+
+    .formula-box {
+      background: var(--accent-bg);
+      border: 1px solid #BFDBFE;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 10px 0 14px 0;
+      max-width: 100%;
+    }
+
+    .pitfall-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 10px 0 14px 0;
+    }
+
+    .svg-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .example-block {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+
+    .question-block {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid #334155;
+      border-radius: 6px;
+      padding: 15px 18px;
+      margin: 16px 0;
+    }
+
+    .question-block.hi-block {
+      border-left-color: var(--teal);
+    }
+
+    .q-type {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 8px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 4px;
+    }
+
+    .answer-box {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background: var(--surface);
+      border-top: 1px dashed var(--border);
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #E2E8F0;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm 14mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card, .example-block, .question-block, .svg-wrap, .formula-box, .pitfall-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      table {
+        break-inside: auto;
+      }
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- SECTION 1: TITLE, CONTEXT & LEARNING OBJECTIVES (ENGLISH) -->
+  <header class="doc-header">
+    <span class="lang-badge">English</span>
+    <h1>Motion in a Straight Line — Kinematics</h1>
+    <div class="meta-bar">
+      Exam Standard: JEE Advanced &nbsp;|&nbsp; Scope: 1D &amp; 2D Cartesian Kinematics, Projectiles, Uniform Circular Motion, Relative Velocity
+    </div>
+    <p>
+      Kinematics is the mathematical description of motion without reference to the forces that cause it. At the JEE Advanced level, mastering kinematics requires fluid movement between calculus-based descriptions, geometric graph interpretation, Cartesian vector decomposition, and changing reference frames.
+    </p>
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Formulate and integrate 1D motion equations when acceleration depends on time \(t\), velocity \(v\), or position \(x\), and distinguish displacement from total distance traveled.</li>
+      <li>Decompose 2D motion in Cartesian coordinates \((x, y)\), derive trajectory equations, and compute tangential and normal components of acceleration.</li>
+      <li>Analyze projectile motion on horizontal planes, elevated launch points, and inclined planes using rotated Cartesian axes.</li>
+      <li>Characterize uniform circular motion in Cartesian vector form and evaluate centripetal acceleration, average velocity, and average acceleration over finite arcs.</li>
+      <li>Apply relative velocity in 1D and 2D to river-boat crossings, wind/rain problems, mid-air collisions, and minimum distance of approach.</li>
+    </ul>
+  </header>
+
+  <!-- SECTION 1: TITLE, CONTEXT & LEARNING OBJECTIVES (HINDI) -->
+  <header class="doc-header">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h2>सरल रेखा में गति — गतिकी (Kinematics)</h2>
+    <div class="meta-bar">
+      परीक्षा मानक: JEE Advanced &nbsp;|&nbsp; पाठ्यक्रम: 1D एवं 2D कार्तीय गतिकी, प्रक्षेप्य गति, एकसमान वृत्तीय गति, सापेक्ष वेग
+    </div>
+    <p>
+      गतिकी (Kinematics) गति का कारण बनने वाले बलों का उल्लेख किए बिना गति का गणितीय वर्णन है। JEE Advanced स्तर पर, गतिकी में दक्षता के लिए कलन-आधारित (calculus-based) विवरण, ज्यामितीय ग्राफ विश्लेषण, कार्तीय सदिश वियोजन और बदलते हुए निर्देश तंत्रों (reference frames) के बीच सहज समन्वय आवश्यक है।
+    </p>
+    <h3>अधिगम उद्देश्य (Learning Objectives)</h3>
+    <ul>
+      <li>जब त्वरण समय \(t\), वेग \(v\) या स्थिति \(x\) पर निर्भर हो, तब 1D गति के समीकरण बनाना और उनका समाकलन करना, तथा विस्थापन और कुल तय की गई दूरी में अंतर स्पष्ट करना।</li>
+      <li>कार्तीय निर्देशांकों \((x, y)\) में 2D गति का वियोजन करना, प्रक्षेप पथ (trajectory) के समीकरण निकालना, तथा त्वरण के स्पर्शरेखीय और अभिलंब घटकों की गणना करना।</li>
+      <li>क्षैतिज तल, ऊँचाई से प्रक्षेपण और आनत तल (inclined plane) पर प्रक्षेप्य गति का घूर्णित कार्तीय अक्षों की सहायता से विश्लेषण करना।</li>
+      <li>कार्तीय सदिश रूप में एकसमान वृत्तीय गति का वर्णन करना तथा अभिकेंद्रीय त्वरण, औसत वेग और परिमित चापों पर औसत त्वरण का मान ज्ञात करना।</li>
+      <li>1D और 2D में सापेक्ष वेग का उपयोग नदी-नाव पार करने, वर्षा-व्यक्ति समस्याओं, मध्य-वायु टकराव और न्यूनतम पहुँच दूरी (minimum distance of approach) ज्ञात करने में करना।</li>
+    </ul>
+  </header>
+
+  <!-- SECTION 2: CORE CONCEPTS -->
+  <h2>Core Concepts &amp; Principles &nbsp;|&nbsp; मुख्य अवधारणाएँ एवं सिद्धांत</h2>
+
+  <!-- CONCEPT 1: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <h3>1. One-Dimensional Kinematics: Calculus &amp; Graphical Foundations</h3>
+    <p>
+      In one-dimensional motion along the \(x\)-axis, a particle's location is specified by its signed position \(x(t)\) relative to a chosen origin \(O\). The <strong>displacement</strong> over \([t_1, t_2]\) is \(\Delta x = x(t_2) - x(t_1)\) (a signed quantity), whereas the <strong>distance</strong> traveled is the total path length \(s = \int_{t_1}^{t_2} |v(t)|\,dt \ge |\Delta x|\). Equality holds if and only if the particle never reverses direction during \([t_1, t_2]\).
+    </p>
+    <div class="formula-box">
+      <strong>Instantaneous Kinematics Definitions (valid for any differentiable motion):</strong>
+      \[
+        v(t) = \frac{dx}{dt}, \qquad a(t) = \frac{dv}{dt} = \frac{d^2x}{dt^2} = v\frac{dv}{dx}
+      \]
+      <strong>Integral Relations:</strong>
+      \[
+        \Delta x = \int_{t_1}^{t_2} v(t)\,dt, \qquad \Delta v = \int_{t_1}^{t_2} a(t)\,dt, \qquad \frac{v_2^2 - v_1^2}{2} = \int_{x_1}^{x_2} a(x)\,dx
+      \]
+    </div>
+    <p>
+      <strong>Special Case — Constant Acceleration (\(a = \text{const}\)):</strong> Integrating \(dv/dt = a\) and \(dx/dt = v\) from \(t=0\) (where \(x=x_0, v=v_0\)) yields:
+    </p>
+    <ul>
+      <li>\(v = v_0 + at\)</li>
+      <li>\(\Delta x = v_0 t + \frac{1}{2}at^2 = \left(\frac{v_0 + v}{2}\right)t\)</li>
+      <li>\(v^2 = v_0^2 + 2a\Delta x\)</li>
+      <li>Displacement in the \(n\)-th second: \(\Delta x_n = v_0 + \frac{a}{2}(2n - 1)\).</li>
+    </ul>
+    <p>
+      <em>Validity Condition:</em> These four algebraic equations hold <strong>only</strong> when acceleration \(a\) is strictly constant in both magnitude and direction. Whenever \(a\) varies with \(t\), \(v\), or \(x\), revert immediately to differential calculus.
+    </p>
+    <p>
+      <strong>Graphical Interpretation:</strong> The slope of the \(x\)-\(t\) curve gives \(v\), and its concavity (\(d^2x/dt^2\)) gives the sign of \(a\). The slope of the \(v\)-\(t\) curve gives \(a\), while the signed area between the \(v\)-\(t\) curve and the \(t\)-axis gives \(\Delta x\); the sum of absolute areas gives total distance \(s\). A particle reverses direction (turning point) only when \(v(t)\) crosses zero, i.e., \(v = 0\) with \(a \neq 0\) (or \(v\) changes sign).
+    </p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="220" fill="#F8FAFC" rx="6"/>
+        <!-- Axes -->
+        <line x1="60" y1="120" x2="580" y2="120" stroke="#1E293B" stroke-width="2"/>
+        <line x1="60" y1="25" x2="60" y2="195" stroke="#1E293B" stroke-width="2"/>
+        <text x="586" y="124" font-family="sans-serif" font-size="14" fill="#1E293B">t</text>
+        <text x="48" y="22" font-family="sans-serif" font-size="14" fill="#1E293B">v(t)</text>
+        <text x="44" y="125" font-family="sans-serif" font-size="13" fill="#475569">0</text>
+        <!-- Shaded Areas -->
+        <polygon points="60,120 60,55 240,120" fill="#BFDBFE" opacity="0.7"/>
+        <polygon points="240,120 420,185 420,120" fill="#FECACA" opacity="0.7"/>
+        <polygon points="420,120 530,75 530,120" fill="#BBF7D0" opacity="0.7"/>
+        <!-- Velocity Curve -->
+        <polyline points="60,55 240,120 420,185 530,75" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <!-- Turning points -->
+        <circle cx="240" cy="120" r="4.5" fill="#DC2626"/>
+        <circle cx="420" cy="120" r="4.5" fill="#DC2626"/>
+        <text x="228" y="140" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">t₁ (v=0)</text>
+        <text x="405" y="108" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">t₂ (v=0)</text>
+        <!-- Area labels -->
+        <text x="115" y="102" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A">+A₁</text>
+        <text x="345" y="146" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991B1B">−A₂</text>
+        <text x="485" y="108" font-family="sans-serif" font-size="13" font-weight="bold" fill="#065F46">+A₃</text>
+        <!-- Legend -->
+        <text x="75" y="208" font-family="sans-serif" font-size="12" fill="#334155">Displacement Δx = A₁ − A₂ + A₃   |   Distance s = A₁ + A₂ + A₃</text>
+      </svg>
+      <div class="svg-caption">Velocity-time graph showing turning points (v = 0) and signed area (displacement) vs. absolute area (distance).</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 1: HINDI -->
+  <section class="card hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>1. एकविमीय गतिकी: कलन एवं ग्राफीय आधार</h3>
+    <p>
+      \(x\)-अक्ष के अनुदिश एकविमीय गति में, किसी कण की स्थिति चुने गए मूल बिंदु \(O\) के सापेक्ष उसके चिह्नित निर्देशांक \(x(t)\) से व्यक्त होती है। समय अंतराल \([t_1, t_2]\) में <strong>विस्थापन</strong> \(\Delta x = x(t_2) - x(t_1)\) (एक चिह्नित राशि) है, जबकि तय की गई <strong>दूरी</strong> कुल पथ लंबाई \(s = \int_{t_1}^{t_2} |v(t)|\,dt \ge |\Delta x|\) होती है। समता केवल तभी लागू होती है जब कण \([t_1, t_2]\) में अपनी दिशा कभी न बदले।
+    </p>
+    <div class="formula-box">
+      <strong>तात्क्षणिक गतिकी की परिभाषाएँ (किसी भी अवकलनीय गति के लिए मान्य):</strong>
+      \[
+        v(t) = \frac{dx}{dt}, \qquad a(t) = \frac{dv}{dt} = \frac{d^2x}{dt^2} = v\frac{dv}{dx}
+      \]
+      <strong>समाकलन संबंध:</strong>
+      \[
+        \Delta x = \int_{t_1}^{t_2} v(t)\,dt, \qquad \Delta v = \int_{t_1}^{t_2} a(t)\,dt, \qquad \frac{v_2^2 - v_1^2}{2} = \int_{x_1}^{x_2} a(x)\,dx
+      \]
+    </div>
+    <p>
+      <strong>विशेष स्थिति — नियत त्वरण (\(a =\) नियत):</strong> \(t=0\) (जहाँ \(x=x_0, v=v_0\)) से \(dv/dt = a\) और \(dx/dt = v\) का समाकलन करने पर प्राप्त होता है:
+    </p>
+    <ul>
+      <li>\(v = v_0 + at\)</li>
+      <li>\(\Delta x = v_0 t + \frac{1}{2}at^2 = \left(\frac{v_0 + v}{2}\right)t\)</li>
+      <li>\(v^2 = v_0^2 + 2a\Delta x\)</li>
+      <li>\(n\)-वें सेकंड में विस्थापन: \(\Delta x_n = v_0 + \frac{a}{2}(2n - 1)\)।</li>
+    </ul>
+    <p>
+      <em>वैधता की शर्त:</em> ये चार बीजीय समीकरण <strong>केवल तभी</strong> मान्य हैं जब त्वरण \(a\) परिमाण और दिशा दोनों में पूर्णतः नियत हो। जब भी \(a\), \(t\), \(v\) या \(x\) के साथ बदलता है, तुरंत अवकलन/समाकलन (calculus) का उपयोग करें।
+    </p>
+    <p>
+      <strong>ग्राफीय व्याख्या:</strong> \(x\)-\(t\) वक्र की ढाल (slope) वेग \(v\) देती है, और इसकी अवतलता (\(d^2x/dt^2\)) त्वरण \(a\) का चिह्न बताती है। \(v\)-\(t\) वक्र की ढाल त्वरण \(a\) देती है, जबकि \(v\)-\(t\) वक्र और \(t\)-अक्ष के बीच का चिह्नित क्षेत्रफल विस्थापन \(\Delta x\) देता है; निरपेक्ष क्षेत्रफलों का योग कुल दूरी \(s\) देता है। कण अपनी दिशा (मोड़ बिंदु) तभी बदलता है जब \(v(t)\) शून्य को पार करे, अर्थात \(v = 0\) तथा \(a \neq 0\) हो।
+    </p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="60" y1="120" x2="580" y2="120" stroke="#1E293B" stroke-width="2"/>
+        <line x1="60" y1="25" x2="60" y2="195" stroke="#1E293B" stroke-width="2"/>
+        <text x="586" y="124" font-family="sans-serif" font-size="14" fill="#1E293B">t</text>
+        <text x="48" y="22" font-family="sans-serif" font-size="14" fill="#1E293B">v(t)</text>
+        <text x="44" y="125" font-family="sans-serif" font-size="13" fill="#475569">0</text>
+        <polygon points="60,120 60,55 240,120" fill="#BFDBFE" opacity="0.7"/>
+        <polygon points="240,120 420,185 420,120" fill="#FECACA" opacity="0.7"/>
+        <polygon points="420,120 530,75 530,120" fill="#BBF7D0" opacity="0.7"/>
+        <polyline points="60,55 240,120 420,185 530,75" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <circle cx="240" cy="120" r="4.5" fill="#DC2626"/>
+        <circle cx="420" cy="120" r="4.5" fill="#DC2626"/>
+        <text x="228" y="140" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">t₁ (v=0)</text>
+        <text x="405" y="108" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">t₂ (v=0)</text>
+        <text x="115" y="102" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A">+A₁</text>
+        <text x="345" y="146" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991B1B">−A₂</text>
+        <text x="485" y="108" font-family="sans-serif" font-size="13" font-weight="bold" fill="#065F46">+A₃</text>
+        <text x="75" y="208" font-family="sans-serif" font-size="12" fill="#334155">विस्थापन Δx = A₁ − A₂ + A₃   |   दूरी s = A₁ + A₂ + A₃</text>
+      </svg>
+      <div class="svg-caption">वेग-समय ग्राफ: मोड़ बिंदु (v = 0) और चिह्नित क्षेत्रफल (विस्थापन) बनाम निरपेक्ष क्षेत्रफल (दूरी)।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <h3>2. Two-Dimensional Kinematics in Cartesian Coordinates</h3>
+    <p>
+      In a 2D Cartesian plane, the position vector \(\vec{r}(t) = x(t)\hat{i} + y(t)\hat{j}\) completely determines the particle's location. Because the unit vectors \(\hat{i}\) and \(\hat{j}\) are fixed in direction, differentiation acts component-wise:
+    </p>
+    <div class="formula-box">
+      \[
+        \vec{v}(t) = \frac{d\vec{r}}{dt} = v_x\hat{i} + v_y\hat{j} = \frac{dx}{dt}\hat{i} + \frac{dy}{dt}\hat{j}
+      \]
+      \[
+        \vec{a}(t) = \frac{d\vec{v}}{dt} = a_x\hat{i} + a_y\hat{j} = \frac{dv_x}{dt}\hat{i} + \frac{dv_y}{dt}\hat{j}
+      \]
+    </div>
+    <p>
+      <strong>Independence of Perpendicular Motions:</strong> If \(a_x\) depends only on \(x, v_x, t\) and \(a_y\) depends only on \(y, v_y, t\), the \(x\)-motion and \(y\)-motion evolve as two independent 1D problems coupled only by the common time parameter \(t\). Eliminating \(t\) between \(x(t)\) and \(y(t)\) yields the geometric <strong>equation of trajectory</strong> \(y = f(x)\).
+    </p>
+    <p>
+      <strong>Tangential and Normal Acceleration from Cartesian Vectors:</strong> Even in Cartesian coordinates, acceleration can be resolved along the instantaneous velocity (tangential, \(a_t\)) and perpendicular to it (normal/centripetal, \(a_n\)):
+    </p>
+    <div class="formula-box">
+      \[
+        a_t = \frac{d|\vec{v}|}{dt} = \frac{\vec{a}\cdot\vec{v}}{|\vec{v}|}, \qquad a_n = \sqrt{|\vec{a}|^2 - a_t^2} = \frac{|\vec{v} \times \vec{a}|}{|\vec{v}|} = \frac{v^2}{R_c}
+      \]
+    </div>
+    <p>
+      Here \(a_t\) changes the <em>speed</em> \(|\vec{v}|\), whereas \(a_n\) changes the <em>direction</em> of \(\vec{v}\) and determines the instantaneous <strong>radius of curvature</strong> \(R_c = v^2 / a_n\).
+    </p>
+  </section>
+
+  <!-- CONCEPT 2: HINDI -->
+  <section class="card hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>2. कार्तीय निर्देशांकों में द्विविमीय गतिकी</h3>
+    <p>
+      2D कार्तीय तल में, स्थिति सदिश \(\vec{r}(t) = x(t)\hat{i} + y(t)\hat{j}\) कण की स्थिति को पूर्णतः निर्धारित करता है। चूँकि एकांक सदिश \(\hat{i}\) और \(\hat{j}\) दिशा में स्थिर होते हैं, इसलिए अवकलन घटक-वार (component-wise) होता है:
+    </p>
+    <div class="formula-box">
+      \[
+        \vec{v}(t) = \frac{d\vec{r}}{dt} = v_x\hat{i} + v_y\hat{j} = \frac{dx}{dt}\hat{i} + \frac{dy}{dt}\hat{j}
+      \]
+      \[
+        \vec{a}(t) = \frac{d\vec{v}}{dt} = a_x\hat{i} + a_y\hat{j} = \frac{dv_x}{dt}\hat{i} + \frac{dv_y}{dt}\hat{j}
+      \]
+    </div>
+    <p>
+      <strong>लंबवत गतियों की स्वतंत्रता:</strong> यदि \(a_x\) केवल \(x, v_x, t\) पर और \(a_y\) केवल \(y, v_y, t\) पर निर्भर हो, तो \(x\)-गति और \(y\)-गति दो स्वतंत्र 1D समस्याओं की तरह व्यवहार करती हैं जो केवल उभयनिष्ठ समय \(t\) से जुड़ी होती हैं। \(x(t)\) और \(y(t)\) के बीच से \(t\) को विलुप्त करने पर <strong>प्रक्षेप पथ का समीकरण</strong> \(y = f(x)\) प्राप्त होता है।
+    </p>
+    <p>
+      <strong>कार्तीय सदिशों से स्पर्शरेखीय एवं अभिलंब त्वरण:</strong> कार्तीय निर्देशांकों में भी त्वरण को तात्क्षणिक वेग के अनुदिश (स्पर्शरेखीय, \(a_t\)) और उसके लंबवत (अभिलंब/अभिकेंद्रीय, \(a_n\)) घटकों में वियोजित किया जा सकता है:
+    </p>
+    <div class="formula-box">
+      \[
+        a_t = \frac{d|\vec{v}|}{dt} = \frac{\vec{a}\cdot\vec{v}}{|\vec{v}|}, \qquad a_n = \sqrt{|\vec{a}|^2 - a_t^2} = \frac{|\vec{v} \times \vec{a}|}{|\vec{v}|} = \frac{v^2}{R_c}
+      \]
+    </div>
+    <p>
+      यहाँ \(a_t\) कण की <em>चाल</em> \(|\vec{v}|\) को बदलता है, जबकि \(a_n\) वेग \(\vec{v}\) की <em>दिशा</em> बदलता है और तात्क्षणिक <strong>वक्रता त्रिज्या</strong> \(R_c = v^2 / a_n\) निर्धारित करता है।
+    </p>
+  </section>
+
+  <!-- CONCEPT 3: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <h3>3. Projectile Motion: Horizontal, Ground-to-Ground &amp; Inclined Planes</h3>
+    <p>
+      Under the standard assumptions of uniform gravitational acceleration \(\vec{g} = -g\hat{j}\), negligible air resistance, and a flat Earth, a projectile launched from \((0,0)\) with speed \(v_0\) at angle \(\theta\) above the \(+x\)-axis obeys \(a_x = 0\) and \(a_y = -g\). Thus:
+    </p>
+    <div class="formula-box">
+      \[
+        x(t) = (v_0\cos\theta)t, \qquad y(t) = (v_0\sin\theta)t - \frac{1}{2}gt^2
+      \]
+      <strong>Trajectory Equation:</strong>
+      \[
+        y = x\tan\theta - \frac{gx^2}{2v_0^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)
+      \]
+    </div>
+    <p>
+      <strong>Ground-to-Ground Parameters (valid only when launch and landing are at the same horizontal level \(y=0\)):</strong>
+    </p>
+    <ul>
+      <li>Time of flight: \(T = \frac{2v_0\sin\theta}{g}\)</li>
+      <li>Maximum height: \(H = \frac{v_0^2\sin^2\theta}{2g}\) (occurs at \(t = T/2\), where \(v_y = 0\) and \(R_c = \frac{v_0^2\cos^2\theta}{g}\))</li>
+      <li>Horizontal range: \(R = \frac{v_0^2\sin 2\theta}{g}\), maximized at \(\theta = 45^\circ\) (\(R_{\max} = \frac{v_0^2}{g}\)); complementary angles \(\theta\) and \(90^\circ - \theta\) yield the same range \(R\).</li>
+    </ul>
+    <p>
+      <strong>Projectile on an Inclined Plane (inclination \(\beta\) to horizontal, launched at angle \(\alpha\) above the incline):</strong> Align Cartesian axes \(x'\) along the incline and \(y'\) perpendicular to it. Then \(a_{x'} = -g\sin\beta\) (up the incline) and \(a_{y'} = -g\cos\beta\). Setting \(y'(T) = 0\) gives:
+    </p>
+    <div class="formula-box">
+      \[
+        T = \frac{2v_0\sin\alpha}{g\cos\beta}, \qquad R_{\mathrm{inc}} = \frac{v_0^2}{g\cos^2\beta}\left[\sin(2\alpha + \beta) - \sin\beta\right]
+      \]
+      <strong>Maximum Range Up the Incline:</strong> \(R_{\max} = \frac{v_0^2}{g(1 + \sin\beta)}\) at \(\alpha = \frac{\pi}{4} - \frac{\beta}{2}\). (For projection <em>down</em> the incline, replace \(\beta\) with \(-\beta\).)
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="230" fill="#F8FAFC" rx="6"/>
+        <!-- Ground-to-ground left panel -->
+        <line x1="30" y1="185" x2="310" y2="185" stroke="#1E293B" stroke-width="2"/>
+        <line x1="45" y1="30" x2="45" y2="195" stroke="#1E293B" stroke-width="2"/>
+        <path d="M 45 185 Q 165 25 285 185" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Launch vector -->
+        <line x1="45" y1="185" x2="105" y2="105" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="105,105 95,109 101,116" fill="#0D9488"/>
+        <text x="108" y="106" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">v₀</text>
+        <text x="82" y="176" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+        <!-- H and R -->
+        <line x1="165" y1="105" x2="165" y2="185" stroke="#64748B" stroke-dasharray="4,3" stroke-width="1.5"/>
+        <text x="170" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H</text>
+        <text x="275" y="203" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">R</text>
+        <text x="155" y="96" font-family="sans-serif" font-size="12" fill="#2563EB">v = v₀ cosθ</text>
+
+        <!-- Inclined plane right panel -->
+        <line x1="350" y1="190" x2="610" y2="190" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="350" y1="190" x2="590" y2="85" stroke="#1E293B" stroke-width="2.5"/>
+        <path d="M 350 190 Q 445 65 535 109" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="350" y1="190" x2="415" y2="118" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="415,118 405,122 411,128" fill="#0D9488"/>
+        <text x="418" y="116" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">v₀</text>
+        <text x="395" y="185" font-family="sans-serif" font-size="12" fill="#1E293B">β</text>
+        <text x="392" y="158" font-family="sans-serif" font-size="12" fill="#0D9488">α</text>
+        <text x="580" y="76" font-family="sans-serif" font-size="12" fill="#1E293B">x'</text>
+        <text x="465" y="212" font-family="sans-serif" font-size="12" fill="#334155">Inclined Plane Axes</text>
+      </svg>
+      <div class="svg-caption">Left: Ground-to-ground projectile with H and R. Right: Rotated Cartesian axes on an inclined plane.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 3: HINDI -->
+  <section class="card hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>3. प्रक्षेप्य गति: क्षैतिज, भूमि-से-भूमि एवं आनत तल</h3>
+    <p>
+      एकसमान गुरुत्वीय त्वरण \(\vec{g} = -g\hat{j}\), नगण्य वायु प्रतिरोध और समतल पृथ्वी की मानक मान्यताओं के अंतर्गत, \((0,0)\) से \(+x\)-अक्ष के ऊपर \(\theta\) कोण पर \(v_0\) चाल से प्रक्षेपित कण के लिए \(a_x = 0\) और \(a_y = -g\) होता है। अतः:
+    </p>
+    <div class="formula-box">
+      \[
+        x(t) = (v_0\cos\theta)t, \qquad y(t) = (v_0\sin\theta)t - \frac{1}{2}gt^2
+      \]
+      <strong>प्रक्षेप पथ का समीकरण:</strong>
+      \[
+        y = x\tan\theta - \frac{gx^2}{2v_0^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)
+      \]
+    </div>
+    <p>
+      <strong>भूमि-से-भूमि प्राचल (केवल तभी मान्य जब प्रक्षेपण और अवतरण एक ही क्षैतिज स्तर \(y=0\) पर हों):</strong>
+    </p>
+    <ul>
+      <li>उड्डयन काल: \(T = \frac{2v_0\sin\theta}{g}\)</li>
+      <li>अधिकतम ऊँचाई: \(H = \frac{v_0^2\sin^2\theta}{2g}\) (यह \(t = T/2\) पर प्राप्त होती है, जहाँ \(v_y = 0\) तथा \(R_c = \frac{v_0^2\cos^2\theta}{g}\))</li>
+      <li>क्षैतिज परास: \(R = \frac{v_0^2\sin 2\theta}{g}\), जो \(\theta = 45^\circ\) पर अधिकतम (\(R_{\max} = \frac{v_0^2}{g}\)) होता है; पूरक कोणों \(\theta\) और \(90^\circ - \theta\) के लिए परास \(R\) समान रहता है।</li>
+    </ul>
+    <p>
+      <strong>आनत तल पर प्रक्षेप्य गति (क्षैतिज से झुकाव \(\beta\), तल के ऊपर प्रक्षेपण कोण \(\alpha\)):</strong> कार्तीय अक्ष \(x'\) को आनत तल के अनुदिश और \(y'\) को उसके लंबवत चुनें। तब \(a_{x'} = -g\sin\beta\) (तल के ऊपर) तथा \(a_{y'} = -g\cos\beta\)। \(y'(T) = 0\) रखने पर:
+    </p>
+    <div class="formula-box">
+      \[
+        T = \frac{2v_0\sin\alpha}{g\cos\beta}, \qquad R_{\mathrm{inc}} = \frac{v_0^2}{g\cos^2\beta}\left[\sin(2\alpha + \beta) - \sin\beta\right]
+      \]
+      <strong>आनत तल के ऊपर अधिकतम परास:</strong> \(\alpha = \frac{\pi}{4} - \frac{\beta}{2}\) पर \(R_{\max} = \frac{v_0^2}{g(1 + \sin\beta)}\)। (तल के <em>नीचे</em> प्रक्षेपण के लिए \(\beta\) को \(-\beta\) से बदलें।)
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="230" fill="#F8FAFC" rx="6"/>
+        <line x1="30" y1="185" x2="310" y2="185" stroke="#1E293B" stroke-width="2"/>
+        <line x1="45" y1="30" x2="45" y2="195" stroke="#1E293B" stroke-width="2"/>
+        <path d="M 45 185 Q 165 25 285 185" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="45" y1="185" x2="105" y2="105" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="105,105 95,109 101,116" fill="#0D9488"/>
+        <text x="108" y="106" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">v₀</text>
+        <text x="82" y="176" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+        <line x1="165" y1="105" x2="165" y2="185" stroke="#64748B" stroke-dasharray="4,3" stroke-width="1.5"/>
+        <text x="170" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H</text>
+        <text x="275" y="203" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">R</text>
+        <text x="155" y="96" font-family="sans-serif" font-size="12" fill="#2563EB">v = v₀ cosθ</text>
+
+        <line x1="350" y1="190" x2="610" y2="190" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="350" y1="190" x2="590" y2="85" stroke="#1E293B" stroke-width="2.5"/>
+        <path d="M 350 190 Q 445 65 535 109" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="350" y1="190" x2="415" y2="118" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="415,118 405,122 411,128" fill="#0D9488"/>
+        <text x="418" y="116" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">v₀</text>
+        <text x="395" y="185" font-family="sans-serif" font-size="12" fill="#1E293B">β</text>
+        <text x="392" y="158" font-family="sans-serif" font-size="12" fill="#0D9488">α</text>
+        <text x="580" y="76" font-family="sans-serif" font-size="12" fill="#1E293B">x'</text>
+        <text x="455" y="212" font-family="sans-serif" font-size="12" fill="#334155">आनत तल अक्ष</text>
+      </svg>
+      <div class="svg-caption">बाएँ: H और R के साथ भूमि-से-भूमि प्रक्षेप्य। दाएँ: आनत तल पर घूर्णित कार्तीय अक्ष।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 4: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge">English</span>
+    <h3>4. Uniform Circular Motion (UCM)</h3>
+    <p>
+      A particle executes <strong>uniform circular motion</strong> when it travels along a circle of fixed radius \(r\) at a constant speed \(v\). Its angular position \(\theta(t) = \theta_0 + \omega t\) increases at a constant angular speed \(\omega = v/r\) (in \(\mathrm{rad/s}\)), with period \(T = 2\pi/\omega\) and frequency \(f = 1/T\).
+    </p>
+    <p>
+      Taking the circle's center at the origin and \(\theta_0 = 0\), the Cartesian position, velocity, and acceleration vectors are:
+    </p>
+    <div class="formula-box">
+      \[
+        \vec{r}(t) = r(\cos\omega t\,\hat{i} + \sin\omega t\,\hat{j})
+      \]
+      \[
+        \vec{v}(t) = \frac{d\vec{r}}{dt} = \omega r(-\sin\omega t\,\hat{i} + \cos\omega t\,\hat{j}), \qquad |\vec{v}| = \omega r = v
+      \]
+      \[
+        \vec{a}(t) = \frac{d\vec{v}}{dt} = -\omega^2 r(\cos\omega t\,\hat{i} + \sin\omega t\,\hat{j}) = -\omega^2\vec{r}(t)
+      \]
+    </div>
+    <p>
+      <strong>Key Kinematic Properties of UCM:</strong>
+    </p>
+    <ul>
+      <li><strong>Centripetal Acceleration:</strong> \(a_c = |\vec{a}| = \omega^2 r = \frac{v^2}{r} = v\omega\). Even though speed \(v\) is constant, \(\vec{a}\) is <em>never zero</em> because the direction of \(\vec{v}\) continuously turns toward the center.</li>
+      <li><strong>Orthogonality:</strong> \(\vec{r}\cdot\vec{v} = 0\) and \(\vec{v}\cdot\vec{a} = 0\) at every instant; \(\vec{a}\) is antiparallel to \(\vec{r}\).</li>
+      <li><strong>Finite Intervals:</strong> Over an angular sweep \(\Delta\theta = \omega\Delta t\), the chord displacement is \(|\Delta\vec{r}| = 2r\sin(\Delta\theta/2)\) and the velocity change is \(|\Delta\vec{v}| = 2v\sin(\Delta\theta/2)\). Thus \(|\vec{a}_{\mathrm{avg}}| = \frac{2v\sin(\Delta\theta/2)}{\Delta t} \neq a_c\) for \(\Delta\theta > 0\).</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="420" height="230" fill="#F8FAFC" rx="6"/>
+        <line x1="80" y1="120" x2="340" y2="120" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="210" y1="20" x2="210" y2="220" stroke="#CBD5E1" stroke-width="1.5"/>
+        <circle cx="210" cy="120" r="78" fill="none" stroke="#1E293B" stroke-width="2"/>
+        <!-- Radius vector to P at 40 deg -->
+        <line x1="210" y1="120" x2="270" y2="70" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="270" cy="70" r="4.5" fill="#1E293B"/>
+        <text x="242" y="106" font-family="sans-serif" font-size="13" fill="#1E293B">r</text>
+        <text x="234" y="116" font-family="sans-serif" font-size="12" fill="#475569">θ</text>
+        <!-- Velocity tangent -->
+        <line x1="270" y1="70" x2="232" y2="25" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="232,25 234,35 242,30" fill="#2563EB"/>
+        <text x="218" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">v</text>
+        <!-- Centripetal acceleration inward -->
+        <line x1="270" y1="70" x2="234" y2="100" stroke="#DC2626" stroke-width="2.5"/>
+        <polygon points="234,100 244,98 239,91" fill="#DC2626"/>
+        <text x="244" y="84" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">a_c</text>
+        <text x="195" y="135" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+      </svg>
+      <div class="svg-caption">Uniform circular motion: velocity v is tangent to the circle and centripetal acceleration a_c points radially inward.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 4: HINDI -->
+  <section class="card hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>4. एकसमान वृत्तीय गति (UCM)</h3>
+    <p>
+      जब कोई कण स्थिर त्रिज्या \(r\) के वृत्त पर नियत चाल \(v\) से गति करता है, तो इसे <strong>एकसमान वृत्तीय गति</strong> कहते हैं। इसकी कोणीय स्थिति \(\theta(t) = \theta_0 + \omega t\) नियत कोणीय चाल \(\omega = v/r\) (\(\mathrm{rad/s}\) में) से बढ़ती है, जहाँ आवर्तकाल \(T = 2\pi/\omega\) और आवृत्ति \(f = 1/T\) होती है।
+    </p>
+    <p>
+      वृत्त के केंद्र को मूल बिंदु और \(\theta_0 = 0\) मानने पर, कार्तीय स्थिति, वेग और त्वरण सदिश हैं:
+    </p>
+    <div class="formula-box">
+      \[
+        \vec{r}(t) = r(\cos\omega t\,\hat{i} + \sin\omega t\,\hat{j})
+      \]
+      \[
+        \vec{v}(t) = \frac{d\vec{r}}{dt} = \omega r(-\sin\omega t\,\hat{i} + \cos\omega t\,\hat{j}), \qquad |\vec{v}| = \omega r = v
+      \]
+      \[
+        \vec{a}(t) = \frac{d\vec{v}}{dt} = -\omega^2 r(\cos\omega t\,\hat{i} + \sin\omega t\,\hat{j}) = -\omega^2\vec{r}(t)
+      \]
+    </div>
+    <p>
+      <strong>एकसमान वृत्तीय गति के मुख्य गुण:</strong>
+    </p>
+    <ul>
+      <li><strong>अभिकेंद्रीय त्वरण:</strong> \(a_c = |\vec{a}| = \omega^2 r = \frac{v^2}{r} = v\omega\)। यद्यपि चाल \(v\) नियत है, फिर भी \(\vec{a}\) <em>कभी शून्य नहीं होता</em> क्योंकि \(\vec{v}\) की दिशा निरंतर केंद्र की ओर मुड़ती है।</li>
+      <li><strong>लंबकोणीयता:</strong> प्रत्येक क्षण \(\vec{r}\cdot\vec{v} = 0\) तथा \(\vec{v}\cdot\vec{a} = 0\); \(\vec{a}\) सदैव \(\vec{r}\) के प्रतिसमांतर (antiparallel) होता है।</li>
+      <li><strong>परिमित अंतराल:</strong> कोणीय विस्थापन \(\Delta\theta = \omega\Delta t\) में जीवा विस्थापन \(|\Delta\vec{r}| = 2r\sin(\Delta\theta/2)\) और वेग परिवर्तन \(|\Delta\vec{v}| = 2v\sin(\Delta\theta/2)\) होता है। अतः \(\Delta\theta > 0\) के लिए \(|\vec{a}_{\mathrm{avg}}| = \frac{2v\sin(\Delta\theta/2)}{\Delta t} \neq a_c\)।</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="420" height="230" fill="#F8FAFC" rx="6"/>
+        <line x1="80" y1="120" x2="340" y2="120" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="210" y1="20" x2="210" y2="220" stroke="#CBD5E1" stroke-width="1.5"/>
+        <circle cx="210" cy="120" r="78" fill="none" stroke="#1E293B" stroke-width="2"/>
+        <line x1="210" y1="120" x2="270" y2="70" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="270" cy="70" r="4.5" fill="#1E293B"/>
+        <text x="242" y="106" font-family="sans-serif" font-size="13" fill="#1E293B">r</text>
+        <text x="234" y="116" font-family="sans-serif" font-size="12" fill="#475569">θ</text>
+        <line x1="270" y1="70" x2="232" y2="25" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="232,25 234,35 242,30" fill="#2563EB"/>
+        <text x="218" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">v</text>
+        <line x1="270" y1="70" x2="234" y2="100" stroke="#DC2626" stroke-width="2.5"/>
+        <polygon points="234,100 244,98 239,91" fill="#DC2626"/>
+        <text x="244" y="84" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">a_c</text>
+        <text x="195" y="135" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+      </svg>
+      <div class="svg-caption">एकसमान वृत्तीय गति: वेग v वृत्त की स्पर्शरेखा के अनुदिश तथा अभिकेंद्रीय त्वरण a_c त्रिज्यीय रूप से अंदर की ओर होता है।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 5: ENGLISH -->
+  <section class="card" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge">English</span>
+    <h3>5. Relative Velocity in One and Two Dimensions</h3>
+    <p>
+      If \(\vec{r}_A\) and \(\vec{r}_B\) are the position vectors of particles \(A\) and \(B\) in a ground frame \(G\), the position of \(A\) relative to \(B\) is \(\vec{r}_{AB} = \vec{r}_A - \vec{r}_B\). Differentiating with respect to time gives the Galilean relative kinematics relations:
+    </p>
+    <div class="formula-box">
+      \[
+        \vec{v}_{AB} = \vec{v}_A - \vec{v}_B, \qquad \vec{a}_{AB} = \vec{a}_A - \vec{a}_B
+      \]
+    </div>
+    <p>
+      <strong>Core JEE Advanced Applications:</strong>
+    </p>
+    <ul>
+      <li><strong>Two Projectiles in Flight:</strong> Both experience the same uniform gravity \(\vec{g}\), so \(\vec{a}_{AB} = \vec{g} - \vec{g} = \vec{0}\). Thus, seen from \(B\), \(A\) moves in a <em>straight line</em> with constant velocity \(\vec{v}_{AB}(0)\). They collide if and only if \(\vec{v}_{AB}(0)\) points directly along \(\vec{r}_{BA}(0) = \vec{r}_B(0) - \vec{r}_A(0)\) and the collision occurs before either hits the ground.</li>
+      <li><strong>Rain-Man &amp; Wind Problems:</strong> \(\vec{v}_{rm} = \vec{v}_r - \vec{v}_m\). An umbrella must be held opposite to \(\vec{v}_{rm}\).</li>
+      <li><strong>River-Boat Crossing:</strong> For river width \(d\), river flow \(\vec{u}\) (along \(+x\)), and boat speed \(v\) relative to water at angle \(\theta\) upstream from the normal (\(+y\)):
+        \(v_x = u - v\sin\theta\) and \(v_y = v\cos\theta\).
+        Crossing time is \(t = \frac{d}{v\cos\theta}\) (minimized at \(\theta = 0\), giving \(t_{\min} = d/v\)). Zero drift requires \(v\sin\theta = u\) (possible only if \(v \ge u\)).</li>
+      <li><strong>Closest Approach:</strong> In the frame of \(A\), \(B\) moves along a straight line (if \(\vec{v}_{BA}\) is constant) with velocity \(\vec{v}_{BA}\) starting at \(\vec{r}_{BA}(0)\). The minimum separation is the perpendicular distance from \(A\) to that line:
+        \[
+          d_{\min} = \frac{|\vec{r}_{BA}(0) \times \vec{v}_{BA}|}{|\vec{v}_{BA}|}, \qquad t_{\min} = -\frac{\vec{r}_{BA}(0) \cdot \vec{v}_{BA}}{|\vec{v}_{BA}|^2}
+        \]
+        (Valid when \(t_{\min} \ge 0\); if \(t_{\min} &lt; 0\), the particles are already moving apart and \(d_{\min} = |\vec{r}_{BA}(0)|\).)
+      </li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6"/>
+        <!-- River-Boat Left -->
+        <line x1="30" y1="165" x2="290" y2="165" stroke="#0D9488" stroke-width="2"/>
+        <line x1="30" y1="45" x2="290" y2="45" stroke="#0D9488" stroke-width="2"/>
+        <text x="35" y="182" font-family="sans-serif" font-size="12" fill="#0D9488">River Bank (y = 0)</text>
+        <text x="35" y="38" font-family="sans-serif" font-size="12" fill="#0D9488">Opposite Bank (y = d)</text>
+        <!-- Normal -->
+        <line x1="150" y1="165" x2="150" y2="45" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.5"/>
+        <!-- v_br vector -->
+        <line x1="150" y1="165" x2="105" y2="85" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="105,85 106,95 114,91" fill="#2563EB"/>
+        <text x="86" y="122" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">v_br</text>
+        <!-- u vector -->
+        <line x1="105" y1="85" x2="165" y2="85" stroke="#D97706" stroke-width="2.5"/>
+        <polygon points="165,85 156,81 156,89" fill="#D97706"/>
+        <text x="130" y="77" font-family="sans-serif" font-size="12" font-weight="bold" fill="#D97706">u</text>
+        <!-- resultant -->
+        <line x1="150" y1="165" x2="165" y2="85" stroke="#1E293B" stroke-width="2.5"/>
+        <text x="166" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">v_b</text>
+        <text x="133" y="140" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+
+        <!-- Closest Approach Right -->
+        <circle cx="380" cy="145" r="5" fill="#1E293B"/>
+        <text x="364" y="162" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A</text>
+        <circle cx="550" cy="70" r="5" fill="#2563EB"/>
+        <text x="556" y="68" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">B(0)</text>
+        <!-- Relative path -->
+        <line x1="550" y1="70" x2="360" y2="108" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,3"/>
+        <line x1="550" y1="70" x2="485" y2="83" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="485,83 494,86 492,77" fill="#2563EB"/>
+        <text x="500" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">v_BA</text>
+        <!-- Perpendicular d_min -->
+        <line x1="380" y1="145" x2="391" y2="102" stroke="#DC2626" stroke-width="2.5"/>
+        <text x="394" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">d_min</text>
+        <text x="440" y="182" font-family="sans-serif" font-size="12" fill="#334155">Closest Approach in Frame of A</text>
+      </svg>
+      <div class="svg-caption">Left: River-boat velocity triangle (v_b = v_br + u). Right: Closest approach distance d_min in frame of A.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 5: HINDI -->
+  <section class="card hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>5. एक एवं दो विमाओं में सापेक्ष वेग</h3>
+    <p>
+      यदि भू-निर्देश तंत्र \(G\) में कणों \(A\) और \(B\) के स्थिति सदिश \(\vec{r}_A\) और \(\vec{r}_B\) हैं, तो \(B\) के सापेक्ष \(A\) की स्थिति \(\vec{r}_{AB} = \vec{r}_A - \vec{r}_B\) होती है। समय के सापेक्ष अवकलन करने पर गैलीलियन सापेक्ष गतिकी संबंध प्राप्त होते हैं:
+    </p>
+    <div class="formula-box">
+      \[
+        \vec{v}_{AB} = \vec{v}_A - \vec{v}_B, \qquad \vec{a}_{AB} = \vec{a}_A - \vec{a}_B
+      \]
+    </div>
+    <p>
+      <strong>JEE Advanced के मुख्य अनुप्रयोग:</strong>
+    </p>
+    <ul>
+      <li><strong>उड़ान में दो प्रक्षेप्य:</strong> दोनों पर समान एकसमान गुरुत्व \(\vec{g}\) कार्य करता है, अतः \(\vec{a}_{AB} = \vec{g} - \vec{g} = \vec{0}\)। इसलिए \(B\) से देखने पर \(A\) नियत वेग \(\vec{v}_{AB}(0)\) से एक <em>सरल रेखा</em> में चलता है। वे तभी टकराते हैं जब \(\vec{v}_{AB}(0)\) सीधे \(\vec{r}_{BA}(0) = \vec{r}_B(0) - \vec{r}_A(0)\) के अनुदिश हो और टकराव भूमि से टकराने से पहले हो।</li>
+      <li><strong>वर्षा-व्यक्ति एवं वायु समस्याएँ:</strong> \(\vec{v}_{rm} = \vec{v}_r - \vec{v}_m\)। छाता \(\vec{v}_{rm}\) की विपरीत दिशा में रखना होता है।</li>
+      <li><strong>नदी-नाव पार करना:</strong> नदी की चौड़ाई \(d\), नदी का वेग \(\vec{u}\) (\(+x\) के अनुदिश), और जल के सापेक्ष नाव की चाल \(v\) अभिलंब (\(+y\)) से धारा के विरुद्ध \(\theta\) कोण पर हो, तो:
+        \(v_x = u - v\sin\theta\) तथा \(v_y = v\cos\theta\)।
+        पार करने का समय \(t = \frac{d}{v\cos\theta}\) है (जो \(\theta = 0\) पर न्यूनतम \(t_{\min} = d/v\) होता है)। शून्य बहाव (zero drift) के लिए \(v\sin\theta = u\) आवश्यक है (जो केवल \(v \ge u\) होने पर ही संभव है)।</li>
+      <li><strong>न्यूनतम पहुँच दूरी:</strong> \(A\) के निर्देश तंत्र में \(B\) (यदि \(\vec{v}_{BA}\) नियत है) \(\vec{r}_{BA}(0)\) से प्रारंभ होकर \(\vec{v}_{BA}\) वेग से एक सरल रेखा में चलता है। न्यूनतम दूरी \(A\) से उस रेखा पर डाले गए लंब की लंबाई है:
+        \[
+          d_{\min} = \frac{|\vec{r}_{BA}(0) \times \vec{v}_{BA}|}{|\vec{v}_{BA}|}, \qquad t_{\min} = -\frac{\vec{r}_{BA}(0) \cdot \vec{v}_{BA}}{|\vec{v}_{BA}|^2}
+        \]
+        (यह \(t_{\min} \ge 0\) के लिए मान्य है; यदि \(t_{\min} &lt; 0\), तो कण पहले से ही दूर जा रहे हैं और \(d_{\min} = |\vec{r}_{BA}(0)|\) होगा।)
+      </li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6"/>
+        <line x1="30" y1="165" x2="290" y2="165" stroke="#0D9488" stroke-width="2"/>
+        <line x1="30" y1="45" x2="290" y2="45" stroke="#0D9488" stroke-width="2"/>
+        <text x="35" y="182" font-family="sans-serif" font-size="12" fill="#0D9488">नदी का किनारा (y = 0)</text>
+        <text x="35" y="38" font-family="sans-serif" font-size="12" fill="#0D9488">सामने का किनारा (y = d)</text>
+        <line x1="150" y1="165" x2="150" y2="45" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.5"/>
+        <line x1="150" y1="165" x2="105" y2="85" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="105,85 106,95 114,91" fill="#2563EB"/>
+        <text x="86" y="122" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">v_br</text>
+        <line x1="105" y1="85" x2="165" y2="85" stroke="#D97706" stroke-width="2.5"/>
+        <polygon points="165,85 156,81 156,89" fill="#D97706"/>
+        <text x="130" y="77" font-family="sans-serif" font-size="12" font-weight="bold" fill="#D97706">u</text>
+        <line x1="150" y1="165" x2="165" y2="85" stroke="#1E293B" stroke-width="2.5"/>
+        <text x="166" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">v_b</text>
+        <text x="133" y="140" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+
+        <circle cx="380" cy="145" r="5" fill="#1E293B"/>
+        <text x="364" y="162" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A</text>
+        <circle cx="550" cy="70" r="5" fill="#2563EB"/>
+        <text x="556" y="68" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">B(0)</text>
+        <line x1="550" y1="70" x2="360" y2="108" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,3"/>
+        <line x1="550" y1="70" x2="485" y2="83" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="485,83 494,86 492,77" fill="#2563EB"/>
+        <text x="500" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">v_BA</text>
+        <line x1="380" y1="145" x2="391" y2="102" stroke="#DC2626" stroke-width="2.5"/>
+        <text x="394" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">d_min</text>
+        <text x="425" y="182" font-family="sans-serif" font-size="12" fill="#334155">A के तंत्र में न्यूनतम पहुँच दूरी</text>
+      </svg>
+      <div class="svg-caption">बाएँ: नदी-नाव वेग त्रिभुज (v_b = v_br + u)। दाएँ: A के निर्देश तंत्र में न्यूनतम पहुँच दूरी d_min।</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WORKED EXAMPLES -->
+  <h2>Worked Examples &nbsp;|&nbsp; हल किए गए उदाहरण</h2>
+
+  <!-- EXAMPLE 1: EN -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <span class="lang-badge">English</span>
+    <h3>Example 1: Position-Dependent Velocity in 1D Motion</h3>
+    <p>
+      <strong>Problem:</strong> A particle moves along the \(+x\)-axis starting from \(x = 0\) at \(t = 0\) such that its velocity depends on position as \(v(x) = \alpha\sqrt{x}\), where \(\alpha = 4\,\mathrm{m^{1/2}/s}\). Find (a) the position \(x(t)\), (b) the acceleration \(a(t)\), and (c) the average velocity over the first \(4\,\mathrm{s}\).
+    </p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>Since \(v = dx/dt = \alpha x^{1/2}\), separate variables and integrate from \(x = 0\) at \(t = 0\):
+        \[
+          \int_0^x x^{-1/2}\,dx = \int_0^t \alpha\,dt \implies 2\sqrt{x} = \alpha t \implies x(t) = \frac{\alpha^2 t^2}{4}
+        \]
+        Substituting \(\alpha = 4\,\mathrm{m^{1/2}/s}\) gives \(x(t) = 4t^2\,\mathrm{m}\).
+      </li>
+      <li>Differentiating twice gives \(v(t) = 8t\,\mathrm{m/s}\) and \(a(t) = 8\,\mathrm{m/s^2}\) (which is constant! Equivalently, \(a = v\,dv/dx = (\alpha\sqrt{x})(\frac{\alpha}{2\sqrt{x}}) = \alpha^2/2 = 8\,\mathrm{m/s^2}\)).</li>
+      <li>At \(t = 4\,\mathrm{s}\), \(x(4) = 4(4)^2 = 64\,\mathrm{m}\). Hence \(v_{\mathrm{avg}} = \frac{x(4) - x(0)}{4} = \frac{64}{4} = 16\,\mathrm{m/s}\).</li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 1: HI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 1: 1D गति में स्थिति-निर्भर वेग</h3>
+    <p>
+      <strong>प्रश्न:</strong> एक कण \(t = 0\) पर \(x = 0\) से \(+x\)-अक्ष के अनुदिश इस प्रकार गति प्रारंभ करता है कि उसका वेग स्थिति पर \(v(x) = \alpha\sqrt{x}\) के रूप में निर्भर करता है, जहाँ \(\alpha = 4\,\mathrm{m^{1/2}/s}\) है। ज्ञात कीजिए: (a) स्थिति \(x(t)\), (b) त्वरण \(a(t)\), तथा (c) पहले \(4\,\mathrm{s}\) में औसत वेग।
+    </p>
+    <p><strong>हल:</strong></p>
+    <ol>
+      <li>चूँकि \(v = dx/dt = \alpha x^{1/2}\), चरों को पृथक करके \(t = 0\) पर \(x = 0\) से समाकलन करने पर:
+        \[
+          \int_0^x x^{-1/2}\,dx = \int_0^t \alpha\,dt \implies 2\sqrt{x} = \alpha t \implies x(t) = \frac{\alpha^2 t^2}{4}
+        \]
+        \(\alpha = 4\,\mathrm{m^{1/2}/s}\) रखने पर \(x(t) = 4t^2\,\mathrm{m}\) प्राप्त होता है।
+      </li>
+      <li>दो बार अवकलन करने पर \(v(t) = 8t\,\mathrm{m/s}\) तथा \(a(t) = 8\,\mathrm{m/s^2}\) (जो नियत है! वैकल्पिक रूप से, \(a = v\,dv/dx = (\alpha\sqrt{x})(\frac{\alpha}{2\sqrt{x}}) = \alpha^2/2 = 8\,\mathrm{m/s^2}\))।</li>
+      <li>\(t = 4\,\mathrm{s}\) पर, \(x(4) = 4(4)^2 = 64\,\mathrm{m}\)। अतः \(v_{\mathrm{avg}} = \frac{x(4) - x(0)}{4} = \frac{64}{4} = 16\,\mathrm{m/s}\)।</li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 2: EN -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <span class="lang-badge">English</span>
+    <h3>Example 2: Total Distance with Turning Points under Non-Uniform Acceleration</h3>
+    <p>
+      <strong>Problem:</strong> A particle starts at \(x = 0\) at \(t = 0\) with initial velocity \(v_0 = -5\,\mathrm{m/s}\) and acceleration \(a(t) = 6 - 2t\,\mathrm{m/s^2}\). Calculate the total distance traveled in the first \(6\,\mathrm{s}\).
+    </p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>Integrate \(a(t)\) to find \(v(t)\):
+        \[
+          v(t) = v_0 + \int_0^t (6 - 2t')\,dt' = -5 + 6t - t^2 = -(t - 1)(t - 5)\,\mathrm{m/s}
+        \]
+      </li>
+      <li>Turning points occur where \(v(t) = 0\), which gives \(t = 1\,\mathrm{s}\) and \(t = 5\,\mathrm{s}\). Both lie inside \([0, 6]\,\mathrm{s}\).</li>
+      <li>Integrate \(v(t)\) to find \(x(t)\):
+        \[
+          x(t) = \int_0^t (-5 + 6t' - t'^2)\,dt' = -5t + 3t^2 - \frac{t^3}{3}\,\mathrm{m}
+        \]
+      </li>
+      <li>Evaluate \(x\) at \(t = 0, 1, 5, 6\,\mathrm{s}\):
+        \(x(0) = 0\,\mathrm{m}\), \(x(1) = -5 + 3 - \frac{1}{3} = -\frac{7}{3}\,\mathrm{m}\),
+        \(x(5) = -25 + 75 - \frac{125}{3} = \frac{25}{3}\,\mathrm{m}\),
+        \(x(6) = -30 + 108 - 72 = 6\,\mathrm{m}\).
+      </li>
+      <li>Total distance is the sum of magnitudes of each monotonic segment:
+        \[
+          s = |x(1) - x(0)| + |x(5) - x(1)| + |x(6) - x(5)| = \frac{7}{3} + \frac{32}{3} + \frac{7}{3} = \frac{46}{3}\,\mathrm{m} \approx 15.33\,\mathrm{m}
+        \]
+      </li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 2: HI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 2: असमान त्वरण में मोड़ बिंदुओं के साथ कुल दूरी</h3>
+    <p>
+      <strong>प्रश्न:</strong> एक कण \(t = 0\) पर \(x = 0\) से प्रारंभिक वेग \(v_0 = -5\,\mathrm{m/s}\) और त्वरण \(a(t) = 6 - 2t\,\mathrm{m/s^2}\) के साथ गति प्रारंभ करता है। पहले \(6\,\mathrm{s}\) में तय की गई कुल दूरी की गणना कीजिए।
+    </p>
+    <p><strong>हल:</strong></p>
+    <ol>
+      <li>\(v(t)\) ज्ञात करने के लिए \(a(t)\) का समाकलन करने पर:
+        \[
+          v(t) = v_0 + \int_0^t (6 - 2t')\,dt' = -5 + 6t - t^2 = -(t - 1)(t - 5)\,\mathrm{m/s}
+        \]
+      </li>
+      <li>मोड़ बिंदु वहाँ होते हैं जहाँ \(v(t) = 0\), जिससे \(t = 1\,\mathrm{s}\) और \(t = 5\,\mathrm{s}\) प्राप्त होते हैं। दोनों \([0, 6]\,\mathrm{s}\) के भीतर हैं।</li>
+      <li>\(x(t)\) ज्ञात करने के लिए \(v(t)\) का समाकलन करने पर:
+        \[
+          x(t) = \int_0^t (-5 + 6t' - t'^2)\,dt' = -5t + 3t^2 - \frac{t^3}{3}\,\mathrm{m}
+        \]
+      </li>
+      <li>\(t = 0, 1, 5, 6\,\mathrm{s}\) पर \(x\) का मान निकालने पर:
+        \(x(0) = 0\,\mathrm{m}\), \(x(1) = -5 + 3 - \frac{1}{3} = -\frac{7}{3}\,\mathrm{m}\),
+        \(x(5) = -25 + 75 - \frac{125}{3} = \frac{25}{3}\,\mathrm{m}\),
+        \(x(6) = -30 + 108 - 72 = 6\,\mathrm{m}\)।
+      </li>
+      <li>कुल दूरी प्रत्येक एकदिष्ट (monotonic) खंड के परिमाणों का योग है:
+        \[
+          s = |x(1) - x(0)| + |x(5) - x(1)| + |x(6) - x(5)| = \frac{7}{3} + \frac{32}{3} + \frac{7}{3} = \frac{46}{3}\,\mathrm{m} \approx 15.33\,\mathrm{m}
+        \]
+      </li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 3: EN -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <span class="lang-badge">English</span>
+    <h3>Example 3: Projectile Motion Up an Inclined Plane</h3>
+    <p>
+      <strong>Problem:</strong> A particle is projected up an inclined plane of inclination \(\beta = 30^\circ\) with speed \(v_0 = 20\,\mathrm{m/s}\) at an angle \(\alpha = 30^\circ\) above the incline. Taking \(g = 10\,\mathrm{m/s^2}\), find (a) the time of flight, (b) the range along the incline, and (c) the angle of the velocity with the horizontal at impact.
+    </p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>Time of flight:
+        \[
+          T = \frac{2v_0\sin\alpha}{g\cos\beta} = \frac{2(20)\sin 30^\circ}{10\cos 30^\circ} = \frac{20}{5\sqrt{3}} = \frac{4}{\sqrt{3}}\,\mathrm{s} \approx 2.31\,\mathrm{s}
+        \]
+      </li>
+      <li>Range along the incline:
+        \[
+          R_{\mathrm{inc}} = \frac{v_0^2}{g\cos^2\beta}\left[\sin(2\alpha + \beta) - \sin\beta\right] = \frac{400}{10(3/4)}(\sin 90^\circ - \sin 30^\circ) = \frac{160}{3}(0.5) = \frac{80}{3}\,\mathrm{m} \approx 26.67\,\mathrm{m}
+        \]
+      </li>
+      <li>The launch angle relative to the horizontal is \(\alpha + \beta = 60^\circ\). Thus \(v_x = 20\cos 60^\circ = 10\,\mathrm{m/s}\) (constant). At \(t = T\):
+        \[
+          v_y = 20\sin 60^\circ - 10\left(\frac{4}{\sqrt{3}}\right) = 10\sqrt{3} - \frac{40}{\sqrt{3}} = -\frac{10}{\sqrt{3}}\,\mathrm{m/s}
+        \]
+        Therefore, \(\tan\phi = \frac{v_y}{v_x} = -\frac{1}{\sqrt{3}}\), so the velocity makes \(30^\circ\) below the horizontal at impact.
+      </li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 3: HI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 3: आनत तल के ऊपर प्रक्षेप्य गति</h3>
+    <p>
+      <strong>प्रश्न:</strong> एक कण को \(\beta = 30^\circ\) झुकाव वाले आनत तल के ऊपर तल से \(\alpha = 30^\circ\) कोण पर \(v_0 = 20\,\mathrm{m/s}\) चाल से प्रक्षेपित किया जाता है। \(g = 10\,\mathrm{m/s^2}\) लेते हुए ज्ञात कीजिए: (a) उड्डयन काल, (b) आनत तल के अनुदिश परास, तथा (c) टकराते समय वेग का क्षैतिज से कोण।
+    </p>
+    <p><strong>हल:</strong></p>
+    <ol>
+      <li>उड्डयन काल:
+        \[
+          T = \frac{2v_0\sin\alpha}{g\cos\beta} = \frac{2(20)\sin 30^\circ}{10\cos 30^\circ} = \frac{20}{5\sqrt{3}} = \frac{4}{\sqrt{3}}\,\mathrm{s} \approx 2.31\,\mathrm{s}
+        \]
+      </li>
+      <li>आनत तल के अनुदिश परास:
+        \[
+          R_{\mathrm{inc}} = \frac{v_0^2}{g\cos^2\beta}\left[\sin(2\alpha + \beta) - \sin\beta\right] = \frac{400}{10(3/4)}(\sin 90^\circ - \sin 30^\circ) = \frac{160}{3}(0.5) = \frac{80}{3}\,\mathrm{m} \approx 26.67\,\mathrm{m}
+        \]
+      </li>
+      <li>क्षैतिज के सापेक्ष प्रक्षेपण कोण \(\alpha + \beta = 60^\circ\) है। अतः \(v_x = 20\cos 60^\circ = 10\,\mathrm{m/s}\) (नियत)। \(t = T\) पर:
+        \[
+          v_y = 20\sin 60^\circ - 10\left(\frac{4}{\sqrt{3}}\right) = 10\sqrt{3} - \frac{40}{\sqrt{3}} = -\frac{10}{\sqrt{3}}\,\mathrm{m/s}
+        \]
+        अतः \(\tan\phi = \frac{v_y}{v_x} = -\frac{1}{\sqrt{3}}\), अर्थात टकराते समय वेग क्षैतिज से \(30^\circ\) नीचे की ओर है।
+      </li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 4: EN -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <span class="lang-badge">English</span>
+    <h3>Example 4: Average Acceleration &amp; Velocity Geometry in Uniform Circular Motion</h3>
+    <p>
+      <strong>Problem:</strong> A particle moves uniformly on a circle of radius \(R = 2\,\mathrm{m}\) at speed \(v = 6\,\mathrm{m/s}\). Find (a) its angular speed \(\omega\), (b) the magnitude of its average acceleration over a quarter-revolution, and (c) the angle between its instantaneous velocity at the end of the quarter-revolution and its average velocity over that interval.
+    </p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>\(\omega = \frac{v}{R} = \frac{6}{2} = 3\,\mathrm{rad/s}\).</li>
+      <li>For a quarter-revolution, \(\Delta\theta = \frac{\pi}{2}\), so \(\Delta t = \frac{\pi/2}{3} = \frac{\pi}{6}\,\mathrm{s}\). The change in velocity has magnitude \(|\Delta\vec{v}| = 2v\sin(\Delta\theta/2) = 2(6)\sin(\pi/4) = 6\sqrt{2}\,\mathrm{m/s}\). Therefore:
+        \[
+          |\vec{a}_{\mathrm{avg}}| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{6\sqrt{2}}{\pi/6} = \frac{36\sqrt{2}}{\pi}\,\mathrm{m/s^2} \approx 16.21\,\mathrm{m/s^2}
+        \]
+      </li>
+      <li>The average velocity \(\vec{v}_{\mathrm{avg}}\) is parallel to the chord connecting \((R, 0)\) to \((0, R)\), which makes \(45^\circ\) with the \(-x\)-axis. At \((0, R)\), the instantaneous velocity \(\vec{v}\) points along \(-x\). Hence the angle between them is \(45^\circ\).</li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 4: HI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 4: एकसमान वृत्तीय गति में औसत त्वरण एवं वेग ज्यामिति</h3>
+    <p>
+      <strong>प्रश्न:</strong> एक कण \(R = 2\,\mathrm{m}\) त्रिज्या के वृत्त पर \(v = 6\,\mathrm{m/s}\) की एकसमान चाल से गति करता है। ज्ञात कीजिए: (a) इसकी कोणीय चाल \(\omega\), (b) एक चौथाई चक्कर में इसके औसत त्वरण का परिमाण, तथा (c) चौथाई चक्कर के अंत में तात्क्षणिक वेग और उस अंतराल में औसत वेग के बीच का कोण।
+    </p>
+    <p><strong>हल:</strong></p>
+    <ol>
+      <li>\(\omega = \frac{v}{R} = \frac{6}{2} = 3\,\mathrm{rad/s}\)।</li>
+      <li>चौथाई चक्कर के लिए \(\Delta\theta = \frac{\pi}{2}\), अतः \(\Delta t = \frac{\pi/2}{3} = \frac{\pi}{6}\,\mathrm{s}\)। वेग में परिवर्तन का परिमाण \(|\Delta\vec{v}| = 2v\sin(\Delta\theta/2) = 2(6)\sin(\pi/4) = 6\sqrt{2}\,\mathrm{m/s}\)। इसलिए:
+        \[
+          |\vec{a}_{\mathrm{avg}}| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{6\sqrt{2}}{\pi/6} = \frac{36\sqrt{2}}{\pi}\,\mathrm{m/s^2} \approx 16.21\,\mathrm{m/s^2}
+        \]
+      </li>
+      <li>औसत वेग \(\vec{v}_{\mathrm{avg}}\) बिंदु \((R, 0)\) से \((0, R)\) को मिलाने वाली जीवा के समांतर है, जो \(-x\)-अक्ष से \(45^\circ\) का कोण बनाती है। \((0, R)\) पर तात्क्षणिक वेग \(\vec{v}\) की दिशा \(-x\) के अनुदिश है। अतः इनके बीच का कोण \(45^\circ\) है।</li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 5: EN -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <span class="lang-badge">English</span>
+    <h3>Example 5: River-Boat Crossing with Minimum Drift (\(v &lt; u\))</h3>
+    <p>
+      <strong>Problem:</strong> A river of width \(d = 120\,\mathrm{m}\) flows at \(u = 5\,\mathrm{m/s}\). A boat can travel at \(v = 3\,\mathrm{m/s}\) relative to the water. Find the heading angle \(\theta\) (upstream from the normal to the banks) that minimizes downstream drift, and compute this minimum drift.
+    </p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>With \(\theta\) measured upstream from the cross-river normal, \(v_y = v\cos\theta\) and \(v_x = u - v\sin\theta\).</li>
+      <li>Crossing time is \(t = \frac{d}{v\cos\theta}\), so downstream drift is:
+        \[
+          X(\theta) = v_x t = d\left(\frac{u}{v}\sec\theta - \tan\theta\right)
+        \]
+      </li>
+      <li>Differentiating with respect to \(\theta\) and setting \(dX/d\theta = 0\):
+        \[
+          \frac{u}{v}\sec\theta\tan\theta - \sec^2\theta = 0 \implies \sin\theta = \frac{v}{u} = \frac{3}{5}
+        \]
+        Thus \(\theta = \arcsin(3/5) \approx 36.87^\circ\) upstream from the normal.
+      </li>
+      <li>At \(\sin\theta = 3/5\), we have \(\cos\theta = 4/5\), \(\sec\theta = 5/4\), and \(\tan\theta = 3/4\):
+        \[
+          X_{\min} = 120\left(\frac{5}{3}\cdot\frac{5}{4} - \frac{3}{4}\right) = 120\left(\frac{25 - 9}{12}\right) = 160\,\mathrm{m}
+        \]
+      </li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 5: HI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 5: न्यूनतम बहाव के साथ नदी-नाव पार करना (\(v &lt; u\))</h3>
+    <p>
+      <strong>प्रश्न:</strong> \(d = 120\,\mathrm{m}\) चौड़ी एक नदी \(u = 5\,\mathrm{m/s}\) की चाल से बहती है। एक नाव जल के सापेक्ष \(v = 3\,\mathrm{m/s}\) की चाल से चल सकती है। धारा के विरुद्ध अभिलंब से वह दिशा कोण \(\theta\) ज्ञात कीजिए जो अनुप्रवाह बहाव (downstream drift) को न्यूनतम करे, और इस न्यूनतम बहाव की गणना कीजिए।
+    </p>
+    <p><strong>हल:</strong></p>
+    <ol>
+      <li>नदी के आर-पार अभिलंब से धारा के विरुद्ध कोण \(\theta\) मापने पर, \(v_y = v\cos\theta\) तथा \(v_x = u - v\sin\theta\)।</li>
+      <li>नदी पार करने का समय \(t = \frac{d}{v\cos\theta}\) है, अतः अनुप्रवाह बहाव:
+        \[
+          X(\theta) = v_x t = d\left(\frac{u}{v}\sec\theta - \tan\theta\right)
+        \]
+      </li>
+      <li>\(\theta\) के सापेक्ष अवकलन करके \(dX/d\theta = 0\) रखने पर:
+        \[
+          \frac{u}{v}\sec\theta\tan\theta - \sec^2\theta = 0 \implies \sin\theta = \frac{v}{u} = \frac{3}{5}
+        \]
+        अतः अभिलंब से धारा के विरुद्ध \(\theta = \arcsin(3/5) \approx 36.87^\circ\)।
+      </li>
+      <li>\(\sin\theta = 3/5\) पर, \(\cos\theta = 4/5\), \(\sec\theta = 5/4\) तथा \(\tan\theta = 3/4\):
+        \[
+          X_{\min} = 120\left(\frac{5}{3}\cdot\frac{5}{4} - \frac{3}{4}\right) = 120\left(\frac{25 - 9}{12}\right) = 160\,\mathrm{m}
+        \]
+      </li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 6: EN -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <span class="lang-badge">English</span>
+    <h3>Example 6: Mid-Air Collision of Two Projectiles via Relative Frame</h3>
+    <p>
+      <strong>Problem:</strong> Two particles \(A\) and \(B\) are projected simultaneously at \(t = 0\) from \((0, 0)\) and \((40\,\mathrm{m}, 0)\) respectively (\(g = 10\,\mathrm{m/s^2}\)). Particle \(A\) is launched at \(25\,\mathrm{m/s}\) at \(53^\circ\) above \(+x\) (\(\sin 53^\circ = 0.8, \cos 53^\circ = 0.6\)). Particle \(B\) is launched at speed \(v_B\) at angle \(\phi\) above \(-x\) toward \(A\). Find \(v_B\) and \(\phi\) if they collide in mid-air at \(t = 2\,\mathrm{s}\).
+    </p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>Initial velocity of \(A\): \(v_{Ax} = 25(0.6) = 15\,\mathrm{m/s}\), \(v_{Ay} = 25(0.8) = 20\,\mathrm{m/s}\).</li>
+      <li>Because both particles have \(\vec{a} = -g\hat{j}\), their relative acceleration is \(\vec{a}_{AB} = \vec{0}\). For collision to occur, \(\vec{v}_{AB}\) must lie strictly along \(\vec{r}_{BA}(0) = 40\hat{i}\,\mathrm{m}\), which requires zero relative vertical velocity:
+        \[
+          v_{By} = v_B\sin\phi = v_{Ay} = 20\,\mathrm{m/s}
+        \]
+      </li>
+      <li>Horizontal separation \(40\,\mathrm{m}\) closes in \(t = 2\,\mathrm{s}\), so the horizontal closing speed is \(v_{Ax} + v_{Bx} = \frac{40}{2} = 20\,\mathrm{m/s}\). Thus \(v_{Bx} = 20 - 15 = 5\,\mathrm{m/s}\) (in the \(-x\) direction).</li>
+      <li>Hence \(v_B = \sqrt{5^2 + 20^2} = 5\sqrt{17}\,\mathrm{m/s} \approx 20.62\,\mathrm{m/s}\) and \(\tan\phi = \frac{20}{5} = 4\), so \(\phi = \arctan(4) \approx 75.96^\circ\).</li>
+      <li><em>Mid-air check:</em> At \(t = 2\,\mathrm{s}\), \(y(2) = 20(2) - \frac{1}{2}(10)(2)^2 = 20\,\mathrm{m} &gt; 0\), confirming the collision happens in mid-air.</li>
+    </ol>
+  </article>
+
+  <!-- EXAMPLE 6: HI -->
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 6: सापेक्ष निर्देश तंत्र द्वारा दो प्रक्षेप्यों का मध्य-वायु टकराव</h3>
+    <p>
+      <strong>प्रश्न:</strong> दो कण \(A\) और \(B\) क्रमशः \((0, 0)\) और \((40\,\mathrm{m}, 0)\) से \(t = 0\) पर एक साथ प्रक्षेपित किए जाते हैं (\(g = 10\,\mathrm{m/s^2}\))। कण \(A\) को \(+x\) से \(53^\circ\) ऊपर \(25\,\mathrm{m/s}\) की चाल से प्रक्षेपित किया जाता है (\(\sin 53^\circ = 0.8, \cos 53^\circ = 0.6\))। कण \(B\) को \(-x\) से \(\phi\) कोण ऊपर \(A\) की ओर \(v_B\) चाल से प्रक्षेपित किया जाता है। यदि वे \(t = 2\,\mathrm{s}\) पर हवा में टकराते हैं, तो \(v_B\) और \(\phi\) ज्ञात कीजिए।
+    </p>
+    <p><strong>हल:</strong></p>
+    <ol>
+      <li>\(A\) का प्रारंभिक वेग: \(v_{Ax} = 25(0.6) = 15\,\mathrm{m/s}\), \(v_{Ay} = 25(0.8) = 20\,\mathrm{m/s}\)।</li>
+      <li>चूँकि दोनों कणों का त्वरण \(\vec{a} = -g\hat{j}\) है, उनका सापेक्ष त्वरण \(\vec{a}_{AB} = \vec{0}\) है। टकराने के लिए \(\vec{v}_{AB}\) का \(\vec{r}_{BA}(0) = 40\hat{i}\,\mathrm{m}\) के अनुदिश होना आवश्यक है, जिसके लिए सापेक्ष ऊर्ध्वाधर वेग शून्य होना चाहिए:
+        \[
+          v_{By} = v_B\sin\phi = v_{Ay} = 20\,\mathrm{m/s}
+        \]
+      </li>
+      <li>\(40\,\mathrm{m}\) की क्षैतिज दूरी \(t = 2\,\mathrm{s}\) में समाप्त होती है, अतः क्षैतिज सापेक्ष चाल \(v_{Ax} + v_{Bx} = \frac{40}{2} = 20\,\mathrm{m/s}\) है। इससे \(v_{Bx} = 20 - 15 = 5\,\mathrm{m/s}\) (\(-x\) दिशा में) प्राप्त होता है।</li>
+      <li>अतः \(v_B = \sqrt{5^2 + 20^2} = 5\sqrt{17}\,\mathrm{m/s} \approx 20.62\,\mathrm{m/s}\) और \(\tan\phi = \frac{20}{5} = 4\), अर्थात \(\phi = \arctan(4) \approx 75.96^\circ\)।</li>
+      <li><em>मध्य-वायु जाँच:</em> \(t = 2\,\mathrm{s}\) पर, \(y(2) = 20(2) - \frac{1}{2}(10)(2)^2 = 20\,\mathrm{m} &gt; 0\), जो पुष्टि करता है कि टकराव हवा में होता है।</li>
+    </ol>
+  </article>
+
+  <!-- SECTION 4: PRACTICE QUESTIONS -->
+  <h2>Practice Questions &nbsp;|&nbsp; अभ्यास प्रश्न</h2>
+  <p>
+    <strong>Response Rules (English):</strong> All questions below are original practice problems aligned with JEE Advanced standards. For Single-Correct MCQs, choose the single best option. For Multiple-Correct MCQs, select all correct options. For Numerical questions, report exact values (or round to two decimal places where irrational).
+  </p>
+  <p>
+    <strong>उत्तर नियम (हिन्दी):</strong> नीचे दिए गए सभी प्रश्न JEE Advanced मानक के अनुरूप मौलिक अभ्यास प्रश्न हैं। एकल-सही (Single-Correct) बहुविकल्पीय प्रश्नों के लिए एक सर्वोत्तम विकल्प चुनें। बहु-सही (Multiple-Correct) प्रश्नों के लिए सभी सही विकल्प चुनें। संख्यात्मक प्रश्नों के लिए सटीक मान लिखें।
+  </p>
+
+  <!-- Q1: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 1 [Single-Correct MCQ]</div>
+    <p>A particle moving along a straight line experiences a velocity-dependent deceleration \(a = -kv^2\), where \(k = 0.05\,\mathrm{m^{-1}}\). If its initial speed is \(v_0 = 20\,\mathrm{m/s}\), what distance does it travel before its speed drops to \(10\,\mathrm{m/s}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(10\ln 2\,\mathrm{m}\)</li>
+      <li>(B) \(20\ln 2\,\mathrm{m}\)</li>
+      <li>(C) \(15\,\mathrm{m}\)</li>
+      <li>(D) \(40\ln 2\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(20\ln 2\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(a = v\frac{dv}{dx} = -kv^2\), for \(v &gt; 0\) we have \(\frac{dv}{v} = -k\,dx\). Integrating from \(v_0 = 20\,\mathrm{m/s}\) at \(x=0\) to \(v = 10\,\mathrm{m/s}\) at \(x\):
+      \[
+        \ln\left(\frac{v}{v_0}\right) = -kx \implies x = \frac{1}{k}\ln\left(\frac{v_0}{v}\right) = \frac{1}{0.05}\ln\left(\frac{20}{10}\right) = 20\ln 2\,\mathrm{m}
+      \]
+    </div>
+  </article>
+
+  <!-- Q1: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 1 [एकल-सही बहुविकल्पीय]</div>
+    <p>एक सरल रेखा के अनुदिश गतिमान कण पर वेग-निर्भर मंदन \(a = -kv^2\) कार्य करता है, जहाँ \(k = 0.05\,\mathrm{m^{-1}}\) है। यदि इसकी प्रारंभिक चाल \(v_0 = 20\,\mathrm{m/s}\) है, तो इसकी चाल घटकर \(10\,\mathrm{m/s}\) होने से पहले यह कितनी दूरी तय करेगा?</p>
+    <ul class="options-list">
+      <li>(A) \(10\ln 2\,\mathrm{m}\)</li>
+      <li>(B) \(20\ln 2\,\mathrm{m}\)</li>
+      <li>(C) \(15\,\mathrm{m}\)</li>
+      <li>(D) \(40\ln 2\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(20\ln 2\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(a = v\frac{dv}{dx} = -kv^2\) का उपयोग करने पर, \(v &gt; 0\) के लिए \(\frac{dv}{v} = -k\,dx\) प्राप्त होता है। \(x=0\) पर \(v_0 = 20\,\mathrm{m/s}\) से \(x\) पर \(v = 10\,\mathrm{m/s}\) तक समाकलन करने पर:
+      \[
+        \ln\left(\frac{v}{v_0}\right) = -kx \implies x = \frac{1}{k}\ln\left(\frac{v_0}{v}\right) = \frac{1}{0.05}\ln\left(\frac{20}{10}\right) = 20\ln 2\,\mathrm{m}
+      \]
+    </div>
+  </article>
+
+  <!-- Q2: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 2 [Single-Correct MCQ]</div>
+    <p>A particle starts from rest at \(t = 0\) and moves along a straight line. Its acceleration \(a(t)\) increases linearly from \(0\) at \(t = 0\) to \(6\,\mathrm{m/s^2}\) at \(t = 2\,\mathrm{s}\), and then decreases linearly to \(0\) at \(t = 4\,\mathrm{s}\). What is its displacement at \(t = 4\,\mathrm{s}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(12\,\mathrm{m}\)</li>
+      <li>(B) \(18\,\mathrm{m}\)</li>
+      <li>(C) \(24\,\mathrm{m}\)</li>
+      <li>(D) \(36\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(24\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For \(0 \le t \le 2\), \(a = 3t \implies v = 1.5t^2 \implies x(2) = 0.5(2)^3 = 4\,\mathrm{m}\) and \(v(2) = 6\,\mathrm{m/s}\). For \(2 \le t \le 4\) with \(\tau = t - 2\), \(a = 6 - 3\tau \implies v = 6 + 6\tau - 1.5\tau^2\). Integrating from \(\tau = 0\) to \(\tau = 2\) gives \(\Delta x = 6(2) + 3(4) - 0.5(8) = 20\,\mathrm{m}\). Total displacement \(x(4) = 4 + 20 = 24\,\mathrm{m}\). (Alternatively, by symmetry of \(a(t)\) about \(t=2\,\mathrm{s}\), \(v_{\mathrm{avg}} = v(2) = 6\,\mathrm{m/s}\), so \(x(4) = 6 \times 4 = 24\,\mathrm{m}\).)
+    </div>
+  </article>
+
+  <!-- Q2: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 2 [एकल-सही बहुविकल्पीय]</div>
+    <p>एक कण \(t = 0\) पर विरामावस्था से एक सरल रेखा में गति प्रारंभ करता है। इसका त्वरण \(a(t)\), \(t = 0\) पर \(0\) से रैखिक रूप से बढ़कर \(t = 2\,\mathrm{s}\) पर \(6\,\mathrm{m/s^2}\) हो जाता है, और फिर रैखिक रूप से घटकर \(t = 4\,\mathrm{s}\) पर \(0\) हो जाता है। \(t = 4\,\mathrm{s}\) पर इसका विस्थापन क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(12\,\mathrm{m}\)</li>
+      <li>(B) \(18\,\mathrm{m}\)</li>
+      <li>(C) \(24\,\mathrm{m}\)</li>
+      <li>(D) \(36\,\mathrm{m}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(24\,\mathrm{m}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(0 \le t \le 2\) के लिए, \(a = 3t \implies v = 1.5t^2 \implies x(2) = 0.5(2)^3 = 4\,\mathrm{m}\) तथा \(v(2) = 6\,\mathrm{m/s}\)। \(2 \le t \le 4\) के लिए \(\tau = t - 2\) मानने पर, \(a = 6 - 3\tau \implies v = 6 + 6\tau - 1.5\tau^2\)। \(\tau = 0\) से \(\tau = 2\) तक समाकलन करने पर \(\Delta x = 6(2) + 3(4) - 0.5(8) = 20\,\mathrm{m}\)। कुल विस्थापन \(x(4) = 4 + 20 = 24\,\mathrm{m}\)। (वैकल्पिक रूप से, \(t=2\,\mathrm{s}\) के परितः \(a(t)\) की सममिति से \(v_{\mathrm{avg}} = v(2) = 6\,\mathrm{m/s}\), अतः \(x(4) = 6 \times 4 = 24\,\mathrm{m}\)।)
+    </div>
+  </article>
+
+  <!-- Q3: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 3 [Numerical]</div>
+    <p>A ball is dropped from rest from the top of a tower of height \(H\). In the last \(1\,\mathrm{s}\) of its fall, it covers \(\frac{7}{16}H\). Taking \(g = 10\,\mathrm{m/s^2}\), find \(H\) (in \(\mathrm{m}\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(80\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let total fall time be \(T\). Then \(H = \frac{1}{2}gT^2\). In the first \((T - 1)\,\mathrm{s}\), the ball falls \(H - \frac{7}{16}H = \frac{9}{16}H = \frac{1}{2}g(T - 1)^2\). Dividing the two equations gives:
+      \[
+        \left(\frac{T - 1}{T}\right)^2 = \frac{9}{16} \implies \frac{T - 1}{T} = \frac{3}{4} \implies T = 4\,\mathrm{s}
+      \]
+      Hence \(H = \frac{1}{2}(10)(4)^2 = 80\,\mathrm{m}\).
+    </div>
+  </article>
+
+  <!-- Q3: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 3 [संख्यात्मक]</div>
+    <p>\(H\) ऊँचाई के एक टॉवर के शीर्ष से एक गेंद को विरामावस्था से गिराया जाता है। गिरने के अंतिम \(1\,\mathrm{s}\) में वह \(\frac{7}{16}H\) दूरी तय करती है। \(g = 10\,\mathrm{m/s^2}\) लेते हुए, \(H\) का मान (\(\mathrm{m}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(80\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> माना कुल गिरने का समय \(T\) है। तब \(H = \frac{1}{2}gT^2\)। पहले \((T - 1)\,\mathrm{s}\) में गेंद \(H - \frac{7}{16}H = \frac{9}{16}H = \frac{1}{2}g(T - 1)^2\) दूरी तय करती है। दोनों समीकरणों को भाग देने पर:
+      \[
+        \left(\frac{T - 1}{T}\right)^2 = \frac{9}{16} \implies \frac{T - 1}{T} = \frac{3}{4} \implies T = 4\,\mathrm{s}
+      \]
+      अतः \(H = \frac{1}{2}(10)(4)^2 = 80\,\mathrm{m}\)।
+    </div>
+  </article>
+
+  <!-- Q4: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 4 [Multiple-Correct MCQ]</div>
+    <p>A particle moves in the \(x\)-\(y\) plane with position vector \(\vec{r}(t) = (3t)\hat{i} + (4t - 5t^2)\hat{j}\) (in SI units, \(t \ge 0\)). Which of the following statements are correct?</p>
+    <ul class="options-list">
+      <li>(A) The acceleration is constant in magnitude and direction.</li>
+      <li>(B) At \(t = 0.4\,\mathrm{s}\), the velocity is perpendicular to the acceleration.</li>
+      <li>(C) The radius of curvature of the path at \(t = 0.4\,\mathrm{s}\) is \(0.9\,\mathrm{m}\).</li>
+      <li>(D) The particle returns to the \(x\)-axis at \(t = 0.8\,\mathrm{s}\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Differentiating gives \(\vec{v}(t) = 3\hat{i} + (4 - 10t)\hat{j}\,\mathrm{m/s}\) and \(\vec{a}(t) = -10\hat{j}\,\mathrm{m/s^2}\), which is constant (A is correct). At \(t = 0.4\,\mathrm{s}\), \(v_y = 0\), so \(\vec{v} = 3\hat{i} \perp \vec{a}\) (B is correct). Also at \(t = 0.4\,\mathrm{s}\), \(a_n = 10\,\mathrm{m/s^2}\) and \(v = 3\,\mathrm{m/s}\), giving \(R_c = v^2/a_n = 9/10 = 0.9\,\mathrm{m}\) (C is correct). Setting \(y = t(4 - 5t) = 0\) gives \(t = 0\) or \(t = 0.8\,\mathrm{s}\) (D is correct).
+    </div>
+  </article>
+
+  <!-- Q4: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 4 [बहु-सही बहुविकल्पीय]</div>
+    <p>एक कण \(x\)-\(y\) तल में स्थिति सदिश \(\vec{r}(t) = (3t)\hat{i} + (4t - 5t^2)\hat{j}\) (SI मात्रकों में, \(t \ge 0\)) के साथ गति करता है। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+    <ul class="options-list">
+      <li>(A) त्वरण परिमाण और दिशा में नियत है।</li>
+      <li>(B) \(t = 0.4\,\mathrm{s}\) पर, वेग त्वरण के लंबवत है।</li>
+      <li>(C) \(t = 0.4\,\mathrm{s}\) पर पथ की वक्रता त्रिज्या \(0.9\,\mathrm{m}\) है।</li>
+      <li>(D) कण \(t = 0.8\,\mathrm{s}\) पर \(x\)-अक्ष पर लौटता है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> अवकलन करने पर \(\vec{v}(t) = 3\hat{i} + (4 - 10t)\hat{j}\,\mathrm{m/s}\) तथा \(\vec{a}(t) = -10\hat{j}\,\mathrm{m/s^2}\) प्राप्त होता है, जो नियत है ((A) सही है)। \(t = 0.4\,\mathrm{s}\) पर, \(v_y = 0\), अतः \(\vec{v} = 3\hat{i} \perp \vec{a}\) ((B) सही है)। साथ ही \(t = 0.4\,\mathrm{s}\) पर \(a_n = 10\,\mathrm{m/s^2}\) और \(v = 3\,\mathrm{m/s}\), जिससे \(R_c = v^2/a_n = 9/10 = 0.9\,\mathrm{m}\) ((C) सही है)। \(y = t(4 - 5t) = 0\) रखने पर \(t = 0\) या \(t = 0.8\,\mathrm{s}\) प्राप्त होता है ((D) सही है)।
+    </div>
+  </article>
+
+  <!-- Q5: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 5 [Single-Correct MCQ]</div>
+    <p>A projectile is launched from horizontal ground with speed \(v_0\) at an angle \(\theta\) above the horizontal. If its maximum height is \(H\) and its horizontal range is \(R\), what is \(\tan\theta\) in terms of \(H\) and \(R\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{H}{R}\)</li>
+      <li>(B) \(\frac{2H}{R}\)</li>
+      <li>(C) \(\frac{4H}{R}\)</li>
+      <li>(D) \(\frac{R}{4H}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{4H}{R}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(H = \frac{v_0^2\sin^2\theta}{2g}\) and \(R = \frac{2v_0^2\sin\theta\cos\theta}{g}\), dividing gives \(\frac{H}{R} = \frac{\tan\theta}{4}\), so \(\tan\theta = \frac{4H}{R}\).
+    </div>
+  </article>
+
+  <!-- Q5: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 5 [एकल-सही बहुविकल्पीय]</div>
+    <p>एक प्रक्षेप्य को क्षैतिज भूमि से क्षैतिज के ऊपर \(\theta\) कोण पर \(v_0\) चाल से प्रक्षेपित किया जाता है। यदि इसकी अधिकतम ऊँचाई \(H\) और क्षैतिज परास \(R\) है, तो \(H\) और \(R\) के पदों में \(\tan\theta\) क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{H}{R}\)</li>
+      <li>(B) \(\frac{2H}{R}\)</li>
+      <li>(C) \(\frac{4H}{R}\)</li>
+      <li>(D) \(\frac{R}{4H}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(\frac{4H}{R}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि \(H = \frac{v_0^2\sin^2\theta}{2g}\) और \(R = \frac{2v_0^2\sin\theta\cos\theta}{g}\), भाग देने पर \(\frac{H}{R} = \frac{\tan\theta}{4}\) प्राप्त होता है, अतः \(\tan\theta = \frac{4H}{R}\)।
+    </div>
+  </article>
+
+  <!-- Q6: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 6 [Numerical]</div>
+    <p>A projectile launched from the origin \((0, 0)\) passes through \((10\,\mathrm{m}, 15\,\mathrm{m})\) and \((20\,\mathrm{m}, 15\,\mathrm{m})\) before landing on the \(x\)-axis (\(y = 0\)). Taking \(g = 10\,\mathrm{m/s^2}\), find its horizontal range \(R\) (in \(\mathrm{m}\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(30\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Because the trajectory \(y = x\tan\theta(1 - x/R)\) is a symmetric parabola about \(x = R/2\), any two points at the same height \(y = 15\,\mathrm{m}\) satisfy \(x_1 + x_2 = R\). Thus \(R = 10 + 20 = 30\,\mathrm{m}\).
+    </div>
+  </article>
+
+  <!-- Q6: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 6 [संख्यात्मक]</div>
+    <p>मूल बिंदु \((0, 0)\) से प्रक्षेपित एक प्रक्षेप्य \(x\)-अक्ष (\(y = 0\)) पर गिरने से पहले \((10\,\mathrm{m}, 15\,\mathrm{m})\) और \((20\,\mathrm{m}, 15\,\mathrm{m})\) से होकर गुजरता है। \(g = 10\,\mathrm{m/s^2}\) लेते हुए, इसका क्षैतिज परास \(R\) (\(\mathrm{m}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(30\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि प्रक्षेप पथ \(y = x\tan\theta(1 - x/R)\) रेखा \(x = R/2\) के परितः सममित परवलय है, समान ऊँचाई \(y = 15\,\mathrm{m}\) पर स्थित कोई भी दो बिंदु \(x_1 + x_2 = R\) को संतुष्ट करते हैं। अतः \(R = 10 + 20 = 30\,\mathrm{m}\)।
+    </div>
+  </article>
+
+  <!-- Q7: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 7 [Single-Correct MCQ]</div>
+    <p>A ball is projected horizontally with speed \(u\) from the top of a long inclined plane that slopes downward at an angle \(\beta\) below the horizontal. At what distance along the incline does the ball strike the plane?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{2u^2\sin\beta}{g\cos^2\beta}\)</li>
+      <li>(B) \(\frac{2u^2\cos\beta}{g\sin^2\beta}\)</li>
+      <li>(C) \(\frac{u^2\sin 2\beta}{g}\)</li>
+      <li>(D) \(\frac{2u^2\tan\beta}{g}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{2u^2\sin\beta}{g\cos^2\beta}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Taking the launch point as \((0, 0)\), \(x = ut\) and \(y = -\frac{1}{2}gt^2\). On the incline, \(y = -x\tan\beta \implies \frac{1}{2}gt^2 = ut\tan\beta \implies t = \frac{2u\tan\beta}{g}\). Then \(x = \frac{2u^2\tan\beta}{g}\), so the distance along the incline is \(L = \frac{x}{\cos\beta} = \frac{2u^2\sin\beta}{g\cos^2\beta}\).
+    </div>
+  </article>
+
+  <!-- Q7: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 7 [एकल-सही बहुविकल्पीय]</div>
+    <p>एक गेंद को क्षैतिज के नीचे \(\beta\) कोण पर नीचे की ओर ढलान वाले एक लंबे आनत तल के शीर्ष से \(u\) चाल से क्षैतिज रूप से प्रक्षेपित किया जाता है। आनत तल के अनुदिश कितनी दूरी पर गेंद तल से टकराएगी?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{2u^2\sin\beta}{g\cos^2\beta}\)</li>
+      <li>(B) \(\frac{2u^2\cos\beta}{g\sin^2\beta}\)</li>
+      <li>(C) \(\frac{u^2\sin 2\beta}{g}\)</li>
+      <li>(D) \(\frac{2u^2\tan\beta}{g}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\frac{2u^2\sin\beta}{g\cos^2\beta}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> प्रक्षेपण बिंदु को \((0, 0)\) मानने पर, \(x = ut\) तथा \(y = -\frac{1}{2}gt^2\)। आनत तल पर \(y = -x\tan\beta \implies \frac{1}{2}gt^2 = ut\tan\beta \implies t = \frac{2u\tan\beta}{g}\)। तब \(x = \frac{2u^2\tan\beta}{g}\), अतः आनत तल के अनुदिश दूरी \(L = \frac{x}{\cos\beta} = \frac{2u^2\sin\beta}{g\cos^2\beta}\)।
+    </div>
+  </article>
+
+  <!-- Q8: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 8 [Single-Correct MCQ]</div>
+    <p>A particle moves in a circle of radius \(r\) with constant speed \(v\). During a time interval in which its position vector rotates by \(60^\circ\), what is the ratio of the magnitude of its average velocity to its instantaneous speed \(v\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{3}{\pi}\)</li>
+      <li>(B) \(\frac{6}{\pi}\)</li>
+      <li>(C) \(\frac{3\sqrt{3}}{2\pi}\)</li>
+      <li>(D) \(\frac{2}{\pi}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{3}{\pi}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For \(\Delta\theta = \frac{\pi}{3}\), displacement magnitude is \(|\Delta\vec{r}| = 2r\sin(\pi/6) = r\), and time taken is \(\Delta t = \frac{r(\pi/3)}{v} = \frac{\pi r}{3v}\). Therefore \(|\vec{v}_{\mathrm{avg}}| = \frac{r}{\pi r/(3v)} = \frac{3v}{\pi}\), so the ratio is \(\frac{3}{\pi}\).
+    </div>
+  </article>
+
+  <!-- Q8: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 8 [एकल-सही बहुविकल्पीय]</div>
+    <p>एक कण \(r\) त्रिज्या के वृत्त पर नियत चाल \(v\) से गति करता है। एक ऐसे समय अंतराल में जिसमें उसका स्थिति सदिश \(60^\circ\) घूमता है, उसके औसत वेग के परिमाण और उसकी तात्क्षणिक चाल \(v\) का अनुपात क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{3}{\pi}\)</li>
+      <li>(B) \(\frac{6}{\pi}\)</li>
+      <li>(C) \(\frac{3\sqrt{3}}{2\pi}\)</li>
+      <li>(D) \(\frac{2}{\pi}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\frac{3}{\pi}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\Delta\theta = \frac{\pi}{3}\) के लिए विस्थापन का परिमाण \(|\Delta\vec{r}| = 2r\sin(\pi/6) = r\) है, तथा लिया गया समय \(\Delta t = \frac{r(\pi/3)}{v} = \frac{\pi r}{3v}\) है। अतः \(|\vec{v}_{\mathrm{avg}}| = \frac{r}{\pi r/(3v)} = \frac{3v}{\pi}\), इसलिए अनुपात \(\frac{3}{\pi}\) है।
+    </div>
+  </article>
+
+  <!-- Q9: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 9 [Multiple-Correct MCQ]</div>
+    <p>A particle moves counter-clockwise in a circle of radius \(2\,\mathrm{m}\) centered at the origin in the \(x\)-\(y\) plane at constant angular speed \(\omega = 4\,\mathrm{rad/s}\), starting at \((2\,\mathrm{m}, 0)\) at \(t = 0\). Which of the following statements are correct?</p>
+    <ul class="options-list">
+      <li>(A) Its speed is \(8\,\mathrm{m/s}\).</li>
+      <li>(B) Its acceleration magnitude is \(32\,\mathrm{m/s^2}\).</li>
+      <li>(C) At \(t = \frac{\pi}{8}\,\mathrm{s}\), its velocity vector is \(-8\hat{i}\,\mathrm{m/s}\).</li>
+      <li>(D) Its acceleration vector is always perpendicular to its velocity vector.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> \(v = \omega r = 4(2) = 8\,\mathrm{m/s}\) (A correct) and \(a_c = \omega^2 r = 16(2) = 32\,\mathrm{m/s^2}\) (B correct). At \(t = \pi/8\,\mathrm{s}\), \(\theta = \omega t = \pi/2\), placing the particle at \((0, 2\,\mathrm{m})\) moving counter-clockwise, so \(\vec{v} = -8\hat{i}\,\mathrm{m/s}\) (C correct). In UCM, \(\vec{a}\) is radial and \(\vec{v}\) is tangential, so \(\vec{a} \perp \vec{v}\) always (D correct).
+    </div>
+  </article>
+
+  <!-- Q9: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 9 [बहु-सही बहुविकल्पीय]</div>
+    <p>एक कण \(x\)-\(y\) तल में मूल बिंदु पर केंद्रित \(2\,\mathrm{m}\) त्रिज्या के वृत्त पर वामावर्त दिशा में नियत कोणीय चाल \(\omega = 4\,\mathrm{rad/s}\) से गति करता है, और \(t = 0\) पर \((2\,\mathrm{m}, 0)\) से प्रारंभ करता है। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+    <ul class="options-list">
+      <li>(A) इसकी चाल \(8\,\mathrm{m/s}\) है।</li>
+      <li>(B) इसके त्वरण का परिमाण \(32\,\mathrm{m/s^2}\) है।</li>
+      <li>(C) \(t = \frac{\pi}{8}\,\mathrm{s}\) पर इसका वेग सदिश \(-8\hat{i}\,\mathrm{m/s}\) है।</li>
+      <li>(D) इसका त्वरण सदिश सदैव इसके वेग सदिश के लंबवत होता है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(v = \omega r = 4(2) = 8\,\mathrm{m/s}\) ((A) सही) और \(a_c = \omega^2 r = 16(2) = 32\,\mathrm{m/s^2}\) ((B) सही)। \(t = \pi/8\,\mathrm{s}\) पर \(\theta = \omega t = \pi/2\), जिससे कण \((0, 2\,\mathrm{m})\) पर वामावर्त गति करते हुए होता है, अतः \(\vec{v} = -8\hat{i}\,\mathrm{m/s}\) ((C) सही)। एकसमान वृत्तीय गति में \(\vec{a}\) त्रिज्यीय और \(\vec{v}\) स्पर्शरेखीय होता है, अतः \(\vec{a} \perp \vec{v}\) सदैव सत्य है ((D) सही)।
+    </div>
+  </article>
+
+  <!-- Q10: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 10 [Numerical]</div>
+    <p>Two particles \(P\) and \(Q\) move in the same sense on concentric circles of radii \(r_P = 2\,\mathrm{m}\) and \(r_Q = 3\,\mathrm{m}\) with constant angular speeds \(\omega_P = 5\,\mathrm{rad/s}\) and \(\omega_Q = 2\,\mathrm{rad/s}\). At \(t = 0\), both lie on the \(+x\)-axis. Find the magnitude of the velocity of \(P\) relative to \(Q\) (in \(\mathrm{m/s}\)) when they next lie on the same radial line from the origin.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(4\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> When they next lie on the same radial line, both have the same angular position \(\theta\) and move in the same tangential direction. Their speeds are \(v_P = \omega_P r_P = 5(2) = 10\,\mathrm{m/s}\) and \(v_Q = \omega_Q r_Q = 2(3) = 6\,\mathrm{m/s}\). Because \(\vec{v}_P\) and \(\vec{v}_Q\) are parallel, \(|\vec{v}_{PQ}| = |10 - 6| = 4\,\mathrm{m/s}\).
+    </div>
+  </article>
+
+  <!-- Q10: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 10 [संख्यात्मक]</div>
+    <p>दो कण \(P\) और \(Q\) एक ही दिशा में क्रमशः \(r_P = 2\,\mathrm{m}\) और \(r_Q = 3\,\mathrm{m}\) त्रिज्याओं के संकेंद्री वृत्तों पर नियत कोणीय चालों \(\omega_P = 5\,\mathrm{rad/s}\) और \(\omega_Q = 2\,\mathrm{rad/s}\) से गति करते हैं। \(t = 0\) पर दोनों \(+x\)-अक्ष पर हैं। जब वे अगली बार मूल बिंदु से एक ही त्रिज्यीय रेखा पर होंगे, तब \(Q\) के सापेक्ष \(P\) के वेग का परिमाण (\(\mathrm{m/s}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(4\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> जब वे अगली बार एक ही त्रिज्यीय रेखा पर होंगे, तब दोनों की कोणीय स्थिति \(\theta\) समान होगी और वे एक ही स्पर्शरेखीय दिशा में गति कर रहे होंगे। उनकी चालें \(v_P = \omega_P r_P = 5(2) = 10\,\mathrm{m/s}\) तथा \(v_Q = \omega_Q r_Q = 2(3) = 6\,\mathrm{m/s}\) हैं। चूँकि \(\vec{v}_P\) और \(\vec{v}_Q\) समांतर हैं, अतः \(|\vec{v}_{PQ}| = |10 - 6| = 4\,\mathrm{m/s}\)।
+    </div>
+  </article>
+
+  <!-- Q11: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 11 [Single-Correct MCQ]</div>
+    <p>Two trains \(A\) and \(B\) of lengths \(100\,\mathrm{m}\) and \(150\,\mathrm{m}\) run on parallel tracks. Moving in opposite directions, they completely cross each other in \(10\,\mathrm{s}\). Moving in the same direction, the faster train \(A\) completely overtakes \(B\) in \(50\,\mathrm{s}\). What are the speeds of \(A\) and \(B\)?</p>
+    <ul class="options-list">
+      <li>(A) \(15\,\mathrm{m/s},\; 10\,\mathrm{m/s}\)</li>
+      <li>(B) \(20\,\mathrm{m/s},\; 5\,\mathrm{m/s}\)</li>
+      <li>(C) \(12.5\,\mathrm{m/s},\; 7.5\,\mathrm{m/s}\)</li>
+      <li>(D) \(18\,\mathrm{m/s},\; 7\,\mathrm{m/s}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(15\,\mathrm{m/s},\; 10\,\mathrm{m/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Total relative distance to cross/overtake is \(L = 100 + 150 = 250\,\mathrm{m}\). Thus \(v_A + v_B = 250/10 = 25\,\mathrm{m/s}\) and \(v_A - v_B = 250/50 = 5\,\mathrm{m/s}\). Adding and subtracting yields \(v_A = 15\,\mathrm{m/s}\) and \(v_B = 10\,\mathrm{m/s}\).
+    </div>
+  </article>
+
+  <!-- Q11: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 11 [एकल-सही बहुविकल्पीय]</div>
+    <p>\(100\,\mathrm{m}\) और \(150\,\mathrm{m}\) लंबाई की दो रेलगाड़ियाँ \(A\) और \(B\) समांतर पटरियों पर चलती हैं। विपरीत दिशाओं में चलते हुए वे एक-दूसरे को \(10\,\mathrm{s}\) में पूरी तरह पार करती हैं। एक ही दिशा में चलते हुए तेज रेलगाड़ी \(A\), \(B\) को \(50\,\mathrm{s}\) में पूरी तरह पार कर लेती है। \(A\) और \(B\) की चालें क्या हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(15\,\mathrm{m/s},\; 10\,\mathrm{m/s}\)</li>
+      <li>(B) \(20\,\mathrm{m/s},\; 5\,\mathrm{m/s}\)</li>
+      <li>(C) \(12.5\,\mathrm{m/s},\; 7.5\,\mathrm{m/s}\)</li>
+      <li>(D) \(18\,\mathrm{m/s},\; 7\,\mathrm{m/s}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(15\,\mathrm{m/s},\; 10\,\mathrm{m/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> पार करने के लिए कुल सापेक्ष दूरी \(L = 100 + 150 = 250\,\mathrm{m}\) है। अतः \(v_A + v_B = 250/10 = 25\,\mathrm{m/s}\) तथा \(v_A - v_B = 250/50 = 5\,\mathrm{m/s}\)। इन्हें जोड़ने और घटाने पर \(v_A = 15\,\mathrm{m/s}\) और \(v_B = 10\,\mathrm{m/s}\) प्राप्त होता है।
+    </div>
+  </article>
+
+  <!-- Q12: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 12 [Single-Correct MCQ]</div>
+    <p>Rain is falling vertically downward at \(4\sqrt{3}\,\mathrm{m/s}\). A cyclist rides horizontally at \(4\,\mathrm{m/s}\). At what angle with the vertical should the cyclist tilt an umbrella to stay dry?</p>
+    <ul class="options-list">
+      <li>(A) \(30^\circ\) forward</li>
+      <li>(B) \(30^\circ\) backward</li>
+      <li>(C) \(60^\circ\) forward</li>
+      <li>(D) \(45^\circ\) forward</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(30^\circ\) forward</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> With \(\vec{v}_r = -4\sqrt{3}\hat{j}\) and \(\vec{v}_c = 4\hat{i}\), the rain velocity relative to the cyclist is \(\vec{v}_{rc} = \vec{v}_r - \vec{v}_c = -4\hat{i} - 4\sqrt{3}\hat{j}\,\mathrm{m/s}\). This points downward and backward at \(\tan\theta = \frac{4}{4\sqrt{3}} = \frac{1}{\sqrt{3}}\), i.e., \(\theta = 30^\circ\) with the vertical. The umbrella must face opposite to \(\vec{v}_{rc}\), so \(30^\circ\) forward.
+    </div>
+  </article>
+
+  <!-- Q12: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 12 [एकल-सही बहुविकल्पीय]</div>
+    <p>वर्षा ऊर्ध्वाधर नीचे की ओर \(4\sqrt{3}\,\mathrm{m/s}\) की चाल से गिर रही है। एक साइकिल चालक क्षैतिज रूप से \(4\,\mathrm{m/s}\) की चाल से चलता है। भीगने से बचने के लिए साइकिल चालक को ऊर्ध्वाधर से किस कोण पर छाता झुकाना चाहिए?</p>
+    <ul class="options-list">
+      <li>(A) आगे की ओर \(30^\circ\)</li>
+      <li>(B) पीछे की ओर \(30^\circ\)</li>
+      <li>(C) आगे की ओर \(60^\circ\)</li>
+      <li>(D) आगे की ओर \(45^\circ\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) आगे की ओर \(30^\circ\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\vec{v}_r = -4\sqrt{3}\hat{j}\) और \(\vec{v}_c = 4\hat{i}\) लेने पर, साइकिल चालक के सापेक्ष वर्षा का वेग \(\vec{v}_{rc} = \vec{v}_r - \vec{v}_c = -4\hat{i} - 4\sqrt{3}\hat{j}\,\mathrm{m/s}\) है। यह ऊर्ध्वाधर से \(\tan\theta = \frac{4}{4\sqrt{3}} = \frac{1}{\sqrt{3}}\), अर्थात \(\theta = 30^\circ\) पर नीचे और पीछे की ओर है। छाता \(\vec{v}_{rc}\) के विपरीत दिशा में होना चाहिए, अतः आगे की ओर \(30^\circ\)।
+    </div>
+  </article>
+
+  <!-- Q13: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 13 [Numerical]</div>
+    <p>A river \(240\,\mathrm{m}\) wide flows at \(3\,\mathrm{m/s}\). A swimmer whose speed in still water is \(5\,\mathrm{m/s}\) swims across to reach the point directly opposite the starting point. Find the time taken (in \(\mathrm{s}\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(60\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For zero drift, \(v\sin\theta = u \implies \sin\theta = \frac{3}{5}\), so \(\cos\theta = \frac{4}{5}\). The cross-river velocity component is \(v_y = v\cos\theta = 5\left(\frac{4}{5}\right) = 4\,\mathrm{m/s}\). Hence \(t = \frac{240}{4} = 60\,\mathrm{s}\).
+    </div>
+  </article>
+
+  <!-- Q13: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 13 [संख्यात्मक]</div>
+    <p>\(240\,\mathrm{m}\) चौड़ी एक नदी \(3\,\mathrm{m/s}\) की चाल से बहती है। एक तैराक, जिसकी शांत जल में चाल \(5\,\mathrm{m/s}\) है, प्रारंभिक बिंदु के ठीक सामने वाले बिंदु पर पहुँचने के लिए नदी पार तैरता है। लिया गया समय (\(\mathrm{s}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(60\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> शून्य बहाव के लिए, \(v\sin\theta = u \implies \sin\theta = \frac{3}{5}\), अतः \(\cos\theta = \frac{4}{5}\)। नदी के आर-पार वेग का घटक \(v_y = v\cos\theta = 5\left(\frac{4}{5}\right) = 4\,\mathrm{m/s}\) है। अतः \(t = \frac{240}{4} = 60\,\mathrm{s}\)।
+    </div>
+  </article>
+
+  <!-- Q14: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 14 [Numerical]</div>
+    <p>At \(t = 0\), ship \(A\) is at \((0, 0)\) moving due east (\(+x\)) at \(30\,\mathrm{km/h}\), while ship \(B\) is at \((0, 50\,\mathrm{km})\) moving due south (\(-y\)) at \(40\,\mathrm{km/h}\). Find the minimum distance between the two ships (in \(\mathrm{km}\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(30\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> In the frame of \(A\), \(\vec{r}_{BA}(0) = 50\hat{j}\,\mathrm{km}\) and \(\vec{v}_{BA} = \vec{v}_B - \vec{v}_A = -30\hat{i} - 40\hat{j}\,\mathrm{km/h}\), with \(|\vec{v}_{BA}| = \sqrt{30^2 + 40^2} = 50\,\mathrm{km/h}\). Using the closest-approach formula:
+      \[
+        d_{\min} = \frac{|\vec{r}_{BA}(0) \times \vec{v}_{BA}|}{|\vec{v}_{BA}|} = \frac{|(50\hat{j}) \times (-30\hat{i} - 40\hat{j})|}{50} = \frac{1500}{50} = 30\,\mathrm{km}
+      \]
+    </div>
+  </article>
+
+  <!-- Q14: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 14 [संख्यात्मक]</div>
+    <p>\(t = 0\) पर, जहाज \(A\) बिंदु \((0, 0)\) पर है और पूर्व (\(+x\)) की ओर \(30\,\mathrm{km/h}\) से चल रहा है, जबकि जहाज \(B\) बिंदु \((0, 50\,\mathrm{km})\) पर है और दक्षिण (\(-y\)) की ओर \(40\,\mathrm{km/h}\) से चल रहा है। दोनों जहाजों के बीच न्यूनतम दूरी (\(\mathrm{km}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(30\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(A\) के निर्देश तंत्र में, \(\vec{r}_{BA}(0) = 50\hat{j}\,\mathrm{km}\) तथा \(\vec{v}_{BA} = \vec{v}_B - \vec{v}_A = -30\hat{i} - 40\hat{j}\,\mathrm{km/h}\), जहाँ \(|\vec{v}_{BA}| = \sqrt{30^2 + 40^2} = 50\,\mathrm{km/h}\)। न्यूनतम पहुँच दूरी के सूत्र से:
+      \[
+        d_{\min} = \frac{|\vec{r}_{BA}(0) \times \vec{v}_{BA}|}{|\vec{v}_{BA}|} = \frac{|(50\hat{j}) \times (-30\hat{i} - 40\hat{j})|}{50} = \frac{1500}{50} = 30\,\mathrm{km}
+      \]
+    </div>
+  </article>
+
+  <!-- Q15: EN -->
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+    <span class="lang-badge">English</span>
+    <div class="q-type">Question 15 [Multiple-Correct MCQ]</div>
+    <p>A particle \(P\) moves counter-clockwise on a circle of radius \(R = 5\,\mathrm{m}\) centered at the origin with constant speed \(v = 10\,\mathrm{m/s}\), passing \((5\,\mathrm{m}, 0)\) at \(t = 0\). At \(t = 0\), a second particle \(Q\) starts from the origin with constant velocity \(\vec{v}_Q = (6\hat{i} + 8\hat{j})\,\mathrm{m/s}\). Which of the following statements are correct?</p>
+    <ul class="options-list">
+      <li>(A) The angular speed of \(P\) is \(2\,\mathrm{rad/s}\).</li>
+      <li>(B) The speed of \(Q\) equals the speed of \(P\).</li>
+      <li>(C) At \(t = 0\), the velocity of \(P\) relative to \(Q\) has magnitude \(\sqrt{40}\,\mathrm{m/s}\).</li>
+      <li>(D) At \(t = \frac{\pi}{4}\,\mathrm{s}\), the acceleration of \(P\) relative to \(Q\) has magnitude \(20\,\mathrm{m/s^2}\) directed along \(-y\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> \(\omega = v/R = 10/5 = 2\,\mathrm{rad/s}\) (A correct). \(|\vec{v}_Q| = \sqrt{6^2 + 8^2} = 10\,\mathrm{m/s} = v\) (B correct). At \(t = 0\), \(\vec{v}_P(0) = 10\hat{j}\,\mathrm{m/s}\), so \(\vec{v}_{PQ}(0) = 10\hat{j} - (6\hat{i} + 8\hat{j}) = -6\hat{i} + 2\hat{j}\,\mathrm{m/s}\), whose magnitude is \(\sqrt{36 + 4} = \sqrt{40}\,\mathrm{m/s}\) (C correct). Since \(\vec{a}_Q = \vec{0}\), \(\vec{a}_{PQ} = \vec{a}_P\). At \(t = \pi/4\,\mathrm{s}\), \(\theta = \omega t = \pi/2\), so \(P\) is at \((0, 5\,\mathrm{m})\) and \(\vec{a}_P\) points toward the origin (\(-y\)) with magnitude \(v^2/R = 100/5 = 20\,\mathrm{m/s^2}\) (D correct).
+    </div>
+  </article>
+
+  <!-- Q15: HI -->
+  <article class="question-block hi-block" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,3">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <div class="q-type">प्रश्न 15 [बहु-सही बहुविकल्पीय]</div>
+    <p>एक कण \(P\) मूल बिंदु पर केंद्रित \(R = 5\,\mathrm{m}\) त्रिज्या के वृत्त पर वामावर्त दिशा में नियत चाल \(v = 10\,\mathrm{m/s}\) से गति करता है और \(t = 0\) पर \((5\,\mathrm{m}, 0)\) से गुजरता है। \(t = 0\) पर एक दूसरा कण \(Q\) मूल बिंदु से नियत वेग \(\vec{v}_Q = (6\hat{i} + 8\hat{j})\,\mathrm{m/s}\) के साथ चलना प्रारंभ करता है। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(P\) की कोणीय चाल \(2\,\mathrm{rad/s}\) है।</li>
+      <li>(B) \(Q\) की चाल \(P\) की चाल के बराबर है।</li>
+      <li>(C) \(t = 0\) पर, \(Q\) के सापेक्ष \(P\) के वेग का परिमाण \(\sqrt{40}\,\mathrm{m/s}\) है।</li>
+      <li>(D) \(t = \frac{\pi}{4}\,\mathrm{s}\) पर, \(Q\) के सापेक्ष \(P\) के त्वरण का परिमाण \(20\,\mathrm{m/s^2}\) है और दिशा \(-y\) के अनुदिश है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\omega = v/R = 10/5 = 2\,\mathrm{rad/s}\) ((A) सही)। \(|\vec{v}_Q| = \sqrt{6^2 + 8^2} = 10\,\mathrm{m/s} = v\) ((B) सही)। \(t = 0\) पर \(\vec{v}_P(0) = 10\hat{j}\,\mathrm{m/s}\), अतः \(\vec{v}_{PQ}(0) = 10\hat{j} - (6\hat{i} + 8\hat{j}) = -6\hat{i} + 2\hat{j}\,\mathrm{m/s}\), जिसका परिमाण \(\sqrt{36 + 4} = \sqrt{40}\,\mathrm{m/s}\) है ((C) सही)। चूँकि \(\vec{a}_Q = \vec{0}\), \(\vec{a}_{PQ} = \vec{a}_P\)। \(t = \pi/4\,\mathrm{s}\) पर \(\theta = \omega t = \pi/2\), अतः \(P\) बिंदु \((0, 5\,\mathrm{m})\) पर है और \(\vec{a}_P\) मूल बिंदु (\(-y\)) की ओर \(v^2/R = 100/5 = 20\,\mathrm{m/s^2}\) परिमाण के साथ दिष्ट है ((D) सही)।
+    </div>
+  </article>
+
+  <!-- SECTION 5: COMMON PITFALLS & REVISION RECAP -->
+  <h2>Common Pitfalls &amp; Revision Recap &nbsp;|&nbsp; सामान्य त्रुटियाँ एवं त्वरित पुनरावृत्ति</h2>
+
+  <div class="pitfall-box">
+    <span class="lang-badge">English</span>
+    <h3>Common Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Applying \(v = v_0 + at\) when \(a\) varies:</strong> Constant-acceleration equations fail whenever \(a = a(t), a(v),\) or \(a(x)\). Always check if \(a\) is constant first.</li>
+      <li><strong>Confusing displacement with distance:</strong> If \(v(t)\) changes sign, split the integral \(\int |v(t)|\,dt\) at every root of \(v(t) = 0\).</li>
+      <li><strong>Using ground-to-ground \(R\) and \(T\) for elevated launches:</strong> \(R = \frac{v_0^2\sin 2\theta}{g}\) is invalid when landing height differs from launch height; solve \(y(T) = y_{\mathrm{target}}\) directly.</li>
+      <li><strong>Equating \(|\vec{a}_{\mathrm{avg}}|\) to \(a_c\) in UCM:</strong> Over a finite angle \(\Delta\theta\), \(|\vec{a}_{\mathrm{avg}}| = \frac{2v\sin(\Delta\theta/2)}{\Delta t} &lt; a_c\); they become equal only in the limit \(\Delta t \to 0\).</li>
+      <li><strong>Sign errors in relative velocity:</strong> Always write \(\vec{v}_{AB} = \vec{v}_A - \vec{v}_B\) in vector form before substituting components.</li>
+    </ul>
+  </div>
+
+  <div class="pitfall-box">
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>\(a\) के बदलने पर \(v = v_0 + at\) लगाना:</strong> जब भी \(a = a(t), a(v)\) या \(a(x)\) हो, नियत-त्वरण समीकरण विफल हो जाते हैं। पहले हमेशा जाँचें कि \(a\) नियत है या नहीं।</li>
+      <li><strong>विस्थापन और दूरी में भ्रम:</strong> यदि \(v(t)\) अपना चिह्न बदलता है, तो \(v(t) = 0\) के प्रत्येक मूल पर समाकलन \(\int |v(t)|\,dt\) को विभाजित करें।</li>
+      <li><strong>ऊँचाई से प्रक्षेपण में भूमि-से-भूमि \(R\) और \(T\) का उपयोग:</strong> जब अवतरण ऊँचाई प्रक्षेपण ऊँचाई से भिन्न हो, तो \(R = \frac{v_0^2\sin 2\theta}{g}\) अमान्य है; सीधे \(y(T) = y_{\mathrm{target}}\) हल करें।</li>
+      <li><strong>UCM में \(|\vec{a}_{\mathrm{avg}}|\) को \(a_c\) के बराबर मानना:</strong> परिमित कोण \(\Delta\theta\) पर \(|\vec{a}_{\mathrm{avg}}| = \frac{2v\sin(\Delta\theta/2)}{\Delta t} &lt; a_c\); ये केवल \(\Delta t \to 0\) की सीमा में बराबर होते हैं।</li>
+      <li><strong>सापेक्ष वेग में चिह्न की त्रुटियाँ:</strong> घटक रखने से पहले हमेशा सदिश रूप में \(\vec{v}_{AB} = \vec{v}_A - \vec{v}_B\) लिखें।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: COVERAGE CHECKLIST -->
+  <h2>Syllabus Coverage Checklist &nbsp;|&nbsp; पाठ्यक्रम आवरण जाँच-सूची</h2>
+
+  <div>
+    <span class="lang-badge">English</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept Covered</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Item 1</td>
+          <td>1D Kinematics (calculus, graphs, constant \(a\))</td>
+          <td>Concept 1</td>
+          <td>Examples 1, 2</td>
+          <td>Questions 1, 2, 3</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>2D Cartesian Kinematics (\(x\)-\(y\) decomposition, \(a_t, a_n, R_c\))</td>
+          <td>Concept 2</td>
+          <td>Example 3</td>
+          <td>Question 4, 15</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Projectile Motion (ground-to-ground &amp; inclined plane)</td>
+          <td>Concept 3</td>
+          <td>Examples 3, 6</td>
+          <td>Questions 5, 6, 7</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Uniform Circular Motion (\(\omega, a_c\), vector form, finite arcs)</td>
+          <td>Concept 4</td>
+          <td>Example 4</td>
+          <td>Questions 8, 9, 10, 15</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Relative Velocity (1D, rain-man, river-boat, closest approach)</td>
+          <td>Concept 5</td>
+          <td>Examples 5, 6</td>
+          <td>Questions 10, 11, 12, 13, 14, 15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <span class="lang-badge hi">हिन्दी (Hindi)</span>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम मद</th>
+          <th>सम्मिलित अवधारणा</th>
+          <th>शिक्षण अनुभाग</th>
+          <th>हल किए गए उदाहरण</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>मद 1</td>
+          <td>1D गतिकी (कलन, ग्राफ, नियत \(a\))</td>
+          <td>अवधारणा 1</td>
+          <td>उदाहरण 1, 2</td>
+          <td>प्रश्न 1, 2, 3</td>
+        </tr>
+        <tr>
+          <td>मद 1</td>
+          <td>2D कार्तीय गतिकी (\(x\)-\(y\) वियोजन, \(a_t, a_n, R_c\))</td>
+          <td>अवधारणा 2</td>
+          <td>उदाहरण 3</td>
+          <td>प्रश्न 4, 15</td>
+        </tr>
+        <tr>
+          <td>मद 1</td>
+          <td>प्रक्षेप्य गति (भूमि-से-भूमि एवं आनत तल)</td>
+          <td>अवधारणा 3</td>
+          <td>उदाहरण 3, 6</td>
+          <td>प्रश्न 5, 6, 7</td>
+        </tr>
+        <tr>
+          <td>मद 2</td>
+          <td>एकसमान वृत्तीय गति (\(\omega, a_c\), सदिश रूप, परिमित चाप)</td>
+          <td>अवधारणा 4</td>
+          <td>उदाहरण 4</td>
+          <td>प्रश्न 8, 9, 10, 15</td>
+        </tr>
+        <tr>
+          <td>मद 3</td>
+          <td>सापेक्ष वेग (1D, वर्षा-व्यक्ति, नदी-नाव, न्यूनतम दूरी)</td>
+          <td>अवधारणा 5</td>
+          <td>उदाहरण 5, 6</td>
+          <td>प्रश्न 10, 11, 12, 13, 14, 15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sequences and Series — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    h2 {
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    h3 {
+      margin: 20px 0 10px 0;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .pitfalls-box, .recap-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .pitfalls-box {
+      border-left-color: #DC2626;
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+    }
+
+    .recap-box {
+      border-left-color: #0D9488;
+      background-color: #F0FDFA;
+      border-color: #99F6E4;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block h2 {
+      margin-top: 0;
+      border-bottom: 1px solid #E2E8F0;
+      color: #1D4ED8;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .example-block h3 {
+      margin-top: 0;
+      color: #0F766E;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: #0F172A;
+      font-size: 1.05rem;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 12px 0;
+    }
+
+    .options-list li {
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 12px 12px 4px 12px;
+      margin-top: 10px;
+    }
+
+    .svg-figure {
+      margin: 18px 0;
+      padding: 14px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #475569;
+      text-align: center;
+    }
+
+    table.data-table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    table.data-table th {
+      background-color: #EFF6FF;
+      color: #1E293B;
+      font-weight: 700;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .example-block,
+      .question-block,
+      .svg-figure,
+      .formula-box,
+      .note-box,
+      .pitfalls-box,
+      .recap-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced</span>
+        <span class="badge badge-teal">Algebra — Class 11/12</span>
+      </div>
+      <h1>Sequences and Series</h1>
+      <p>A rigorous tutorial from foundational definitions and derivations to multi-concept problem solving, edge-case analysis, and exam-level practice.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2>Learning Objectives and Exam Context</h2>
+      <p>In JEE Advanced, questions on sequences and series rarely test isolated formula recall. Instead, they integrate algebraic structure with inequalities, piecewise definitions, limiting behavior, and parameter constraints. By the end of this tutorial, you will be able to:</p>
+      <ul>
+        <li>Analyze arithmetic progressions (AP) and geometric progressions (GP) through their structural properties, symmetry, and edge cases (such as \(r = 1\) and \(r = -1\)).</li>
+        <li>Insert multiple arithmetic and geometric means between two numbers and apply the AM–GM inequality to constrained optimization problems.</li>
+        <li>Derive and apply finite sum formulas for APs, GPs, and arithmetico-geometric progressions (AGPs), and recover general terms cleanly from partial sums \(S_n\).</li>
+        <li>Determine exact convergence intervals for infinite geometric series and evaluate infinite sums, including parameter-dependent cases.</li>
+        <li>Evaluate polynomial and difference-based series using the sums of the first \(n\) natural numbers, their squares, and their cubes, along with telescoping methods.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 1: AP -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>1. Sequences and Arithmetic Progressions (AP)</h2>
+      <p>A <strong>sequence</strong> is a function whose domain is the set of natural numbers \(\mathbb{N} = \{1, 2, 3, \dots\}\) (or a finite prefix \(\{1, 2, \dots, n\}\)) and whose codomain is typically \(\mathbb{R}\). Its terms are written \(T_1, T_2, T_3, \dots, T_n, \dots\). A <strong>series</strong> is the indicated sum of the terms of a sequence, \(S_n = \sum_{k=1}^n T_k\).</p>
+
+      <h3>Definition and General Term of an AP</h3>
+      <p>A sequence \(\{a_n\}_{n \ge 1}\) is an <strong>arithmetic progression (AP)</strong> if the difference between every pair of consecutive terms is a constant \(d\), called the <strong>common difference</strong>:</p>
+      <div class="formula-box">
+        \[a_{n} - a_{n-1} = d \quad \text{for all } n \ge 2 \quad \Longleftrightarrow \quad a_n = a_1 + (n - 1)d\]
+      </div>
+      <p>Notice that \(a_n = d n + (a_1 - d)\) is a <em>linear function</em> of the index \(n\). Conversely, any sequence whose \(n\)-th term is linear in \(n\), \(a_n = An + B\), is an AP with common difference \(A\) and first term \(A + B\).</p>
+      <ul>
+        <li>If \(d > 0\), the AP is strictly increasing; if \(d < 0\), it is strictly decreasing; if \(d = 0\), it is a constant sequence.</li>
+        <li><strong>Term from the end:</strong> In a finite AP of \(n\) terms with last term \(l = a_n\), the \(m\)-th term from the end (\(1 \le m \le n\)) is \(l - (m - 1)d\), which equals the \((n - m + 1)\)-th term from the beginning.</li>
+      </ul>
+
+      <h3>Key Structural Properties of an AP</h3>
+      <ol>
+        <li><strong>Three-term condition:</strong> Three numbers \(x, y, z\) are in AP if and only if \(2y = x + z\).</li>
+        <li><strong>Symmetry of equidistant terms:</strong> In a finite AP \(a_1, a_2, \dots, a_n\), the sum of terms equidistant from the beginning and the end is constant:
+          \[a_k + a_{n+1-k} = a_1 + a_n \quad \text{for } 1 \le k \le n.\]
+          In particular, \(a_{r-k} + a_{r+k} = 2a_r\) whenever \(1 \le r - k\) and \(r + k \le n\).</li>
+        <li><strong>Invariance under affine transformations:</strong> If each term of an AP with common difference \(d\) is increased by a constant \(c\), the new sequence is an AP with the same common difference \(d\). If each term is multiplied by a non-zero constant \(k\), the new sequence is an AP with common difference \(kd\).</li>
+        <li><strong>Symmetric selection of terms:</strong> When the sum of a small number of terms in an AP is given, choosing symmetric representations eliminates \(d\) immediately:
+          <ul>
+            <li>3 terms: \(a - d,\; a,\; a + d\) (common difference \(d\))</li>
+            <li>4 terms: \(a - 3d,\; a - d,\; a + d,\; a + 3d\) (common difference \(2d\))</li>
+            <li>5 terms: \(a - 2d,\; a - d,\; a,\; a + d,\; a + 2d\) (common difference \(d\))</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SECTION 2: GP -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>2. Geometric Progressions (GP)</h2>
+      <p>A sequence \(\{g_n\}_{n \ge 1}\) of non-zero numbers is a <strong>geometric progression (GP)</strong> if the ratio of every pair of consecutive terms is a non-zero constant \(r\), called the <strong>common ratio</strong>:</p>
+      <div class="formula-box">
+        \[\frac{g_n}{g_{n-1}} = r \quad (g_1 \neq 0,\; r \neq 0) \quad \Longleftrightarrow \quad g_n = g_1 r^{n-1}\]
+      </div>
+      <div class="note-box">
+        <strong>Crucial Condition:</strong> In standard algebra, no term of a GP can be zero, because division by zero in \(g_n / g_{n-1} = r\) is undefined. If an algebraic equation yields \(r = 0\) or \(g_1 = 0\), you must reject it unless the problem explicitly defines a sequence via \(g_n = c r^{n-1}\) without requiring a GP.
+      </div>
+
+      <h3>Behavior Across Values of \(r\)</h3>
+      <ul>
+        <li>If \(g_1 > 0\) and \(r > 1\), the GP is strictly increasing and unbounded above.</li>
+        <li>If \(g_1 > 0\) and \(0 < r < 1\), the GP is strictly decreasing and approaches \(0\).</li>
+        <li>If \(r = 1\), the GP is a constant sequence \(g_1, g_1, g_1, \dots\).</li>
+        <li>If \(r < 0\), the terms alternate in sign: strictly oscillating in magnitude if \(|r| > 1\), decaying in magnitude if \(|r| < 1\), and alternating between \(g_1\) and \(-g_1\) if \(r = -1\).</li>
+      </ul>
+
+      <h3>Key Structural Properties of a GP</h3>
+      <ol>
+        <li><strong>Three-term condition:</strong> Three non-zero numbers \(x, y, z\) are in GP if and only if \(y^2 = xz\). Note that \(y\) can be either \(+\sqrt{xz}\) or \(-\sqrt{xz}\) when \(x\) and \(z\) have the same sign.</li>
+        <li><strong>Symmetry of equidistant terms:</strong> In a finite GP \(g_1, g_2, \dots, g_n\), the product of terms equidistant from the ends is constant:
+          \[g_k \cdot g_{n+1-k} = g_1 g_n \quad \text{for } 1 \le k \le n.\]</li>
+        <li><strong>Symmetric selection of terms:</strong> When the product of terms in a GP is given:
+          <ul>
+            <li>3 terms: \(\frac{a}{r},\; a,\; ar\) (common ratio \(r\))</li>
+            <li>4 terms: \(\frac{a}{r^3},\; \frac{a}{r},\; ar,\; ar^3\) (common ratio \(r^2\))</li>
+          </ul>
+        </li>
+        <li><strong>Logarithm bridge between GP and AP:</strong> If \(g_1, g_2, \dots, g_n\) are <em>positive</em> terms in a GP with common ratio \(r > 0\), then for any base \(b > 0, b \neq 1\), the sequence \(\log_b g_1, \log_b g_2, \dots, \log_b g_n\) is an AP with common difference \(\log_b r\).</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 3: AM, GM, AM-GM -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <h2>3. Arithmetic Mean, Geometric Mean, and the AM–GM Inequality</h2>
+
+      <h3>Single and Multiple Arithmetic Means (AM)</h3>
+      <p>The <strong>arithmetic mean</strong> of two real numbers \(a\) and \(b\) is \(A = \frac{a + b}{2}\). More generally, \(n\) numbers \(A_1, A_2, \dots, A_n\) are said to be \(n\) arithmetic means inserted between \(a\) and \(b\) if \(a, A_1, A_2, \dots, A_n, b\) form an AP of \(n + 2\) terms.</p>
+      <div class="formula-box">
+        \[d = \frac{b - a}{n + 1}, \qquad A_k = a + k\frac{b - a}{n + 1} \quad (1 \le k \le n), \qquad \sum_{k=1}^{n} A_k = n\left(\frac{a + b}{2}\right)\]
+      </div>
+      <p>The sum of \(n\) arithmetic means inserted between \(a\) and \(b\) is always equal to \(n\) times the single AM between \(a\) and \(b\).</p>
+
+      <h3>Single and Multiple Geometric Means (GM)</h3>
+      <p>For two positive real numbers \(a > 0\) and \(b > 0\), the <strong>geometric mean</strong> is \(G = \sqrt{ab}\). (If \(a\) and \(b\) are both negative, one sometimes defines \(G = -\sqrt{ab}\) so that \(a, G, b\) have the same sign, whereas if \(a\) and \(b\) have opposite signs, no real GM exists.) If \(G_1, G_2, \dots, G_n\) are \(n\) positive geometric means inserted between \(a > 0\) and \(b > 0\), then \(a, G_1, \dots, G_n, b\) form a GP of \(n + 2\) terms:</p>
+      <div class="formula-box">
+        \[r = \left(\frac{b}{a}\right)^{\frac{1}{n + 1}}, \qquad G_k = a\left(\frac{b}{a}\right)^{\frac{k}{n + 1}} \quad (1 \le k \le n), \qquad \prod_{k=1}^{n} G_k = \left(\sqrt{ab}\right)^n\]
+      </div>
+      <p>The product of \(n\) geometric means inserted between \(a\) and \(b\) equals the \(n\)-th power of the single GM between \(a\) and \(b\).</p>
+
+      <h3>The AM–GM Inequality</h3>
+      <p>For any two positive real numbers \(a, b > 0\), their arithmetic mean is at least as large as their geometric mean:</p>
+      <div class="formula-box">
+        \[\frac{a + b}{2} \ge \sqrt{ab} \quad \text{for all } a, b > 0, \quad \text{with equality if and only if } a = b.\]
+      </div>
+      <p><strong>Algebraic proof:</strong> Since \(a, b > 0\), \(\sqrt{a}\) and \(\sqrt{b}\) are real, so \((\sqrt{a} - \sqrt{b})^2 \ge 0\). Expanding gives \(a + b - 2\sqrt{ab} \ge 0\), with equality if and only if \(\sqrt{a} = \sqrt{b}\), i.e., \(a = b\).</p>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 520 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Semicircle geometric proof of AM greater than or equal to GM">
+          <!-- Center O=(260, 185), Radius R=150 -> Diameter from (110, 185) to (410, 185), Top at (260, 35) -->
+          <path d="M 110 185 A 150 150 0 0 1 410 185 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Diameter line -->
+          <line x1="110" y1="185" x2="410" y2="185" stroke="#1E293B" stroke-width="2.5"/>
+          <!-- Point D at x = 350 (dx = 90 from O, so a = 240, b = 60). Altitude h = sqrt(150^2 - 90^2) = 120 -> P = (350, 65) -->
+          <!-- Radius OP (length = AM) -->
+          <line x1="260" y1="185" x2="350" y2="65" stroke="#1E293B" stroke-width="2" stroke-dasharray="5,4"/>
+          <!-- Altitude PD (length = GM) -->
+          <line x1="350" y1="185" x2="350" y2="65" stroke="#0D9488" stroke-width="3"/>
+          <!-- Right angle marker at D -->
+          <polyline points="350,173 338,173 338,185" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Points -->
+          <circle cx="110" cy="185" r="3.5" fill="#1E293B"/>
+          <circle cx="260" cy="185" r="3.5" fill="#1E293B"/>
+          <circle cx="350" cy="185" r="3.5" fill="#0D9488"/>
+          <circle cx="410" cy="185" r="3.5" fill="#1E293B"/>
+          <circle cx="350" cy="65" r="4" fill="#2563EB"/>
+          <!-- Segment labels -->
+          <text x="200" y="206" font-family="sans-serif" font-size="14" font-weight="600" fill="#1E293B" text-anchor="middle">a</text>
+          <text x="380" y="206" font-family="sans-serif" font-size="14" font-weight="600" fill="#1E293B" text-anchor="middle">b</text>
+          <text x="255" y="206" font-family="sans-serif" font-size="13" fill="#475569" text-anchor="middle">O</text>
+          <text x="350" y="206" font-family="sans-serif" font-size="13" fill="#0F766E" text-anchor="middle">D</text>
+          <text x="358" y="58" font-family="sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">P</text>
+          <text x="288" y="118" font-family="sans-serif" font-size="13" font-weight="600" fill="#1E293B" text-anchor="end">AM = (a + b)/2</text>
+          <text x="360" y="130" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F766E">GM = √(ab)</text>
+        </svg>
+        <div class="svg-caption">Geometric proof: In right triangle ODP, the hypotenuse OP = (a + b)/2 (radius) is always greater than or equal to the leg PD = √(ab), with equality only when D coincides with O (a = b).</div>
+      </div>
+
+      <p><strong>General \(n\)-variable AM–GM inequality:</strong> For any \(n\) positive real numbers \(x_1, x_2, \dots, x_n > 0\):</p>
+      <div class="formula-box">
+        \[\frac{x_1 + x_2 + \dots + x_n}{n} \ge (x_1 x_2 \dots x_n)^{1/n}, \quad \text{with equality if and only if } x_1 = x_2 = \dots = x_n.\]
+      </div>
+      <p>In JEE Advanced optimization problems, AM–GM is most effective when you split terms so that their product becomes a constant, and then verify that the equality condition \(x_1 = x_2 = \dots = x_n\) is actually achievable within the domain.</p>
+    </section>
+
+    <!-- SECTION 4: FINITE SUMS -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <h2>4. Sums of Finite Arithmetic and Geometric Progressions</h2>
+
+      <h3>Sum of \(n\) Terms of an AP</h3>
+      <p>Write \(S_n = a + (a + d) + \dots + (l - d) + l\) forward and backward, where \(l = a + (n - 1)d\). Adding the two equations term by term pairs each element to \(a + l\):</p>
+      <div class="formula-box">
+        \[2S_n = n(a + l) \quad \Longrightarrow \quad S_n = \frac{n}{2}(a + l) = \frac{n}{2}\left[2a + (n - 1)d\right]\]
+      </div>
+      <p><strong>Quadratic characterization:</strong> Expanding \(S_n\) gives \(S_n = \frac{d}{2}n^2 + \left(a - \frac{d}{2}\right)n\), which has the form \(An^2 + Bn\) with <em>zero constant term</em>. Conversely, if \(S_n = An^2 + Bn\) for all \(n \ge 1\), the sequence is an AP with common difference \(d = 2A\) and first term \(a = A + B\).</p>
+
+      <div class="note-box">
+        <strong>Recovering \(T_n\) from \(S_n\):</strong> Always use \(T_n = S_n - S_{n-1}\) only for \(n \ge 2\), and compute \(T_1 = S_1\) separately. If \(S_n = An^2 + Bn + C\) with \(C \neq 0\), then \(T_n\) follows an AP for \(n \ge 2\) (with \(d = 2A\)), but \(T_1 = A + B + C\) breaks the pattern, so the full sequence is <em>not</em> an AP.
+      </div>
+
+      <h3>Sum of \(n\) Terms of a GP</h3>
+      <p>Let \(S_n = a + ar + ar^2 + \dots + ar^{n-1}\). Multiply by \(r\) and subtract:</p>
+      <p>\(S_n - rS_n = a - ar^n \implies (1 - r)S_n = a(1 - r^n)\).</p>
+      <div class="formula-box">
+        \[S_n = \begin{cases} a\dfrac{r^n - 1}{r - 1} = a\dfrac{1 - r^n}{1 - r}, & \text{if } r \neq 1, \\[10pt] n a, & \text{if } r = 1. \end{cases}\]
+      </div>
+      <p>Never divide by \(r - 1\) without checking the \(r = 1\) case separately—many JEE Advanced problems hide a valid solution at \(r = 1\) or eliminate it via a sum constraint.</p>
+
+      <h3>Finite Arithmetico-Geometric Progression (AGP)</h3>
+      <p>An AGP combines an AP \(\{a + (k-1)d\}\) and a GP \(\{r^{k-1}\}\) via term-by-term multiplication: \(T_k = [a + (k-1)d]r^{k-1}\). Rather than memorizing a bulky formula, always apply the <strong>shift-and-subtract method</strong> directly:</p>
+      <ol>
+        <li>Write \(S_n = a + (a+d)r + (a+2d)r^2 + \dots + [a+(n-1)d]r^{n-1}\).</li>
+        <li>Write \(rS_n = ar + (a+d)r^2 + \dots + [a+(n-2)d]r^{n-1} + [a+(n-1)d]r^n\).</li>
+        <li>Subtract to obtain \((1 - r)S_n = a + d(r + r^2 + \dots + r^{n-1}) - [a+(n-1)d]r^n\), and sum the middle GP of \(n - 1\) terms (for \(r \neq 1\)).</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 5: INFINITE GP -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <h2>5. Infinite Geometric Series and Convergence</h2>
+      <p>An infinite series \(\sum_{k=1}^{\infty} T_k\) is defined as the limit of its sequence of partial sums \(S_n = \sum_{k=1}^n T_k\) as \(n \to \infty\). If \(\lim_{n \to \infty} S_n = L\) exists as a finite real number, the series <strong>converges</strong> to \(L\); otherwise, it <strong>diverges</strong>.</p>
+
+      <h3>Convergence of an Infinite GP</h3>
+      <p>For a non-zero first term \(a \neq 0\), consider \(S_n = \sum_{k=1}^n ar^{k-1}\):</p>
+      <ul>
+        <li><strong>Case 1 (\(|r| < 1\)):</strong> Since \(|r| < 1\), \(\lim_{n \to \infty} r^n = 0\). Therefore,
+          <div class="formula-box">
+            \[S_\infty = \lim_{n \to \infty} \frac{a(1 - r^n)}{1 - r} = \frac{a}{1 - r} \qquad (|r| < 1).\]
+          </div>
+        </li>
+        <li><strong>Case 2 (\(r = 1\)):</strong> \(S_n = na\), so \(|S_n| \to \infty\). The series diverges.</li>
+        <li><strong>Case 3 (\(r = -1\)):</strong> \(S_n\) alternates between \(a\) (for odd \(n\)) and \(0\) (for even \(n\)), so \(\lim_{n \to \infty} S_n\) does not exist. The series diverges (oscillates finitely).</li>
+        <li><strong>Case 4 (\(|r| > 1\)):</strong> \(|r^n| \to \infty\), so the series diverges.</li>
+      </ul>
+      <p><strong>Trivial zero case:</strong> If \(a = 0\), every term is \(0\), so the series converges to \(0\) regardless of \(r\).</p>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 540 160" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partial sums of 1 + 1/2 + 1/4 + 1/8 approaching 2">
+          <!-- Number line from 0 to 2 (x from 40 to 500, so 1 unit = 230px) -->
+          <line x1="40" y1="60" x2="500" y2="60" stroke="#1E293B" stroke-width="2"/>
+          <!-- Bar segments showing S1=1, +1/2, +1/4, +1/8 -->
+          <rect x="40" y="34" width="230" height="22" fill="#2563EB" fill-opacity="0.85" stroke="#1E293B" stroke-width="1"/>
+          <rect x="270" y="34" width="115" height="22" fill="#0D9488" fill-opacity="0.85" stroke="#1E293B" stroke-width="1"/>
+          <rect x="385" y="34" width="57.5" height="22" fill="#3B82F6" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+          <rect x="442.5" y="34" width="28.75" height="22" fill="#14B8A6" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+          <rect x="471.25" y="34" width="14.375" height="22" fill="#93C5FD" stroke="#1E293B" stroke-width="1"/>
+          <!-- Ticks -->
+          <line x1="40" y1="56" x2="40" y2="68" stroke="#1E293B" stroke-width="2"/>
+          <line x1="270" y1="56" x2="270" y2="68" stroke="#1E293B" stroke-width="2"/>
+          <line x1="385" y1="56" x2="385" y2="68" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="442.5" y1="56" x2="442.5" y2="68" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="500" y1="56" x2="500" y2="68" stroke="#DC2626" stroke-width="2.5"/>
+          <!-- Labels inside/above bars -->
+          <text x="155" y="49" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+          <text x="327.5" y="49" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1/2</text>
+          <text x="413.75" y="49" font-family="sans-serif" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">1/4</text>
+          <text x="456.8" y="49" font-family="sans-serif" font-size="10" font-weight="700" fill="#1E293B" text-anchor="middle">1/8</text>
+          <!-- Partial sum labels below -->
+          <text x="40" y="86" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">0</text>
+          <text x="270" y="86" font-family="sans-serif" font-size="12" font-weight="600" fill="#1D4ED8" text-anchor="middle">S₁ = 1</text>
+          <text x="385" y="86" font-family="sans-serif" font-size="12" font-weight="600" fill="#0F766E" text-anchor="middle">S₂ = 1.5</text>
+          <text x="442.5" y="106" font-family="sans-serif" font-size="12" font-weight="600" fill="#1D4ED8" text-anchor="middle">S₃ = 1.75</text>
+          <text x="500" y="86" font-family="sans-serif" font-size="13" font-weight="700" fill="#DC2626" text-anchor="middle">S∞ = 2</text>
+          <text x="270" y="140" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">Each step halves the remaining distance to 2, so Sₙ → 2 as n → ∞.</text>
+        </svg>
+        <div class="svg-caption">Visualizing convergence of the infinite GP with a = 1 and r = 1/2: partial sums Sₙ approach S∞ = 1 / (1 − 1/2) = 2.</div>
+      </div>
+
+      <h3>Infinite Arithmetico-Geometric Series</h3>
+      <p>When \(|r| < 1\), the finite AGP sum satisfies \(r^n \to 0\) and \(n r^n \to 0\) as \(n \to \infty\). Applying shift-and-subtract directly to \(S_\infty = a + (a+d)r + (a+2d)r^2 + \dots\) gives:</p>
+      <div class="formula-box">
+        \[(1 - r)S_\infty = a + \frac{dr}{1 - r} \quad \Longrightarrow \quad S_\infty = \frac{a}{1 - r} + \frac{dr}{(1 - r)^2} \qquad (|r| < 1).\]
+      </div>
+    </section>
+
+    <!-- SECTION 6: NATURAL NUMBER POWERS -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="4">
+      <h2>6. Sums of the First \(n\) Natural Numbers, Squares, and Cubes</h2>
+      <p>Three standard summation formulas underpin polynomial series in JEE Advanced:</p>
+      <div class="formula-box">
+        \[\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}, \qquad \sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6}, \qquad \sum_{k=1}^{n} k^3 = \left[\frac{n(n + 1)}{2}\right]^2\]
+      </div>
+
+      <h3>Derivations via Telescoping Identities</h3>
+      <ul>
+        <li><strong>Sum of first \(n\) natural numbers:</strong> Since \(1, 2, \dots, n\) is an AP with \(a = 1, l = n\), \(\sum_{k=1}^n k = \frac{n(n+1)}{2}\).</li>
+        <li><strong>Sum of squares:</strong> Use the identity \((k+1)^3 - k^3 = 3k^2 + 3k + 1\). Summing from \(k = 1\) to \(n\) telescopes the left side to \((n+1)^3 - 1\):
+          \[(n+1)^3 - 1 = 3\sum_{k=1}^n k^2 + 3\sum_{k=1}^n k + n.\]
+          Substituting \(\sum_{k=1}^n k = \frac{n(n+1)}{2}\) and solving for \(\sum_{k=1}^n k^2\):
+          \[3\sum_{k=1}^n k^2 = (n^3 + 3n^2 + 3n) - \frac{3n(n+1)}{2} - n = \frac{n(2n^2 + 3n + 1)}{2} = \frac{n(n+1)(2n+1)}{2},\]
+          which gives \(\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}\).</li>
+        <li><strong>Sum of cubes:</strong> Similarly, summing \((k+1)^4 - k^4 = 4k^3 + 6k^2 + 4k + 1\) from \(k = 1\) to \(n\) and substituting the formulas for \(\sum k^2\) and \(\sum k\) yields \(\sum_{k=1}^n k^3 = \frac{n^2(n+1)^2}{4} = \left(\sum_{k=1}^n k\right)^2\).</li>
+      </ul>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 520 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visualizing the sum of cubes identity using a square of side 1 + 2 + 3 + 4">
+          <!-- Square of side 100 (10+20+30+40) positioned at x=40, y=20 -->
+          <!-- Layer 1: 10x10 -->
+          <rect x="40" y="20" width="12" height="12" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+          <!-- Layer 2: L-shape of width 24 (total 36x36) -->
+          <rect x="52" y="20" width="24" height="12" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="40" y="32" width="36" height="24" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+          <!-- Layer 3: L-shape of width 36 (total 72x72) -->
+          <rect x="76" y="20" width="36" height="36" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="40" y="56" width="72" height="36" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1"/>
+          <!-- Layer 4: L-shape of width 48 (total 120x120) -->
+          <rect x="112" y="20" width="48" height="72" fill="#14B8A6" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="40" y="92" width="120" height="48" fill="#14B8A6" stroke="#FFFFFF" stroke-width="1"/>
+          <!-- Outer border -->
+          <rect x="40" y="20" width="120" height="120" fill="none" stroke="#1E293B" stroke-width="2"/>
+          <!-- Dimension labels -->
+          <text x="100" y="152" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">Side = 1 + 2 + 3 + 4 = 10</text>
+          <!-- Breakdown legend on right -->
+          <rect x="195" y="26" width="14" height="14" fill="#2563EB"/>
+          <text x="216" y="38" font-family="sans-serif" font-size="13" fill="#1E293B">1³ = 1 (1×1 square)</text>
+          <rect x="195" y="54" width="14" height="14" fill="#0D9488"/>
+          <text x="216" y="66" font-family="sans-serif" font-size="13" fill="#1E293B">2³ = 8 (two 1×2 + one 2×2)</text>
+          <rect x="195" y="82" width="14" height="14" fill="#3B82F6"/>
+          <text x="216" y="94" font-family="sans-serif" font-size="13" fill="#1E293B">3³ = 27 (two 3×3 + one 3×3)</text>
+          <rect x="195" y="110" width="14" height="14" fill="#14B8A6"/>
+          <text x="216" y="122" font-family="sans-serif" font-size="13" fill="#1E293B">4³ = 64 (total area = 10² = 100)</text>
+        </svg>
+        <div class="svg-caption">Area decomposition of a square of side (1 + 2 + 3 + 4) into gnomons of area k³, illustrating Σk³ = (Σk)².</div>
+      </div>
+
+      <h3>Polynomial Series and the Method of Differences</h3>
+      <p>Whenever the general term \(T_k\) is a polynomial of degree \(\le 3\) in \(k\), write \(T_k = \alpha k^3 + \beta k^2 + \gamma k + \delta\) and apply linearity:</p>
+      <div class="formula-box">
+        \[\sum_{k=1}^n T_k = \alpha \sum_{k=1}^n k^3 + \beta \sum_{k=1}^n k^2 + \gamma \sum_{k=1}^n k + n\delta.\]
+      </div>
+      <p>For products of consecutive factors such as \(T_k = k(k+1)(k+2)\) or rational expressions such as \(\frac{1}{k(k+1)(k+2)}\), rewriting \(T_k\) as \(V(k) - V(k-1)\) (the <strong>method of differences</strong>) causes intermediate terms to cancel in a telescoping sum: \(\sum_{k=1}^n [V(k) - V(k-1)] = V(n) - V(0)\).</p>
+    </section>
+
+    <!-- WORKED EXAMPLES -->
+    <h2>Worked Examples</h2>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <h3>Example 1: Determining Terms and Common Difference of an AP Under Constraints</h3>
+      <p><strong>Problem:</strong> In an arithmetic progression \(\{a_n\}_{n \ge 1}\), \(a_3 + a_7 = 34\) and \(a_2 \cdot a_5 = 136\). Find the first term \(a_1\) and the common difference \(d\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>By the symmetric property of an AP, \(a_{5-2} + a_{5+2} = 2a_5\), so:</p>
+      \[a_3 + a_7 = 2a_5 = 34 \implies a_5 = 17.\]
+      <p>Substituting \(a_5 = 17\) into the second condition gives:</p>
+      \[a_2 \cdot 17 = 136 \implies a_2 = 8.\]
+      <p>Now use \(a_5 - a_2 = 3d\):</p>
+      \[3d = 17 - 8 = 9 \implies d = 3.\]
+      <p>Finally, \(a_1 = a_2 - d = 8 - 3 = 5\).</p>
+      <p><strong>Check:</strong> The AP is \(5, 8, 11, 14, 17, 20, 23, \dots\), so \(a_3 + a_7 = 11 + 23 = 34\) and \(a_2 \cdot a_5 = 8 \times 17 = 136\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <h3>Example 2: Analyzing a Sign-Alternating Geometric Progression</h3>
+      <p><strong>Problem:</strong> In a geometric progression \(\{g_n\}_{n \ge 1}\) with \(g_1 < 0\), we are given \(g_1 + g_2 = 4\) and \(g_3 + g_4 = 36\). Find \(g_1\), the common ratio \(r\), and \(g_5\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Write the equations in terms of \(g_1\) and \(r\):</p>
+      \[g_1(1 + r) = 4, \qquad g_1 r^2(1 + r) = 36.\]
+      <p>Since \(g_1(1 + r) = 4 \neq 0\), we are guaranteed that \(1 + r \neq 0\) and \(g_1 \neq 0\), so we may safely divide the second equation by the first:</p>
+      \[r^2 = \frac{36}{4} = 9 \implies r = 3 \text{ or } r = -3.\]
+      <ul>
+        <li>If \(r = 3\), then \(g_1(1 + 3) = 4 \implies g_1 = 1 > 0\), which violates \(g_1 < 0\).</li>
+        <li>If \(r = -3\), then \(g_1(1 - 3) = 4 \implies g_1 = -2 < 0\), which satisfies the constraint.</li>
+      </ul>
+      <p>Therefore \(g_1 = -2\), \(r = -3\), and \(g_5 = g_1 r^4 = (-2)(-3)^4 = -162\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <h3>Example 3: Inserting Arithmetic Means and Minimizing Expressions via AM–GM</h3>
+      <p><strong>Problem:</strong> (a) If \(n\) arithmetic means are inserted between \(2\) and \(38\) such that their sum is \(200\), find \(n\). (b) For \(x > 0\), find the minimum value of \(f(x) = 3x + \dfrac{12}{x^2}\) and the value of \(x\) where it is attained.</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>(a)</strong> The sum of \(n\) arithmetic means between \(a = 2\) and \(b = 38\) is:</p>
+      \[\sum_{k=1}^n A_k = n\left(\frac{2 + 38}{2}\right) = 20n.\]
+      <p>Setting \(20n = 200\) gives \(n = 10\).</p>
+      <p><strong>(b)</strong> To apply AM–GM so that \(x\) cancels in the product, split \(3x\) into two equal parts \(\frac{3x}{2} + \frac{3x}{2}\):</p>
+      \[\frac{\dfrac{3x}{2} + \dfrac{3x}{2} + \dfrac{12}{x^2}}{3} \ge \left(\frac{3x}{2} \cdot \frac{3x}{2} \cdot \frac{12}{x^2}\right)^{1/3} = (27)^{1/3} = 3.\]
+      <p>Multiplying by \(3\) gives \(f(x) \ge 9\). Equality holds if and only if \(\frac{3x}{2} = \frac{12}{x^2}\), i.e., \(x^3 = 8 \implies x = 2 > 0\). Thus the minimum value is \(9\), attained at \(x = 2\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <h3>Example 4: Recovering \(T_n\) from \(S_n\) and Maximizing the Sum of a Decreasing AP</h3>
+      <p><strong>Problem:</strong> (a) Let \(S_n = 3n^2 + 5n + 2\) for all \(n \ge 1\). Find \(T_n\) and determine whether \(\{T_n\}_{n \ge 1}\) is an AP. (b) Find the maximum sum of the AP \(25, 22, 19, \dots\).</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>(a)</strong> For \(n = 1\), \(T_1 = S_1 = 3(1)^2 + 5(1) + 2 = 10\). For \(n \ge 2\):</p>
+      \[T_n = S_n - S_{n-1} = (3n^2 + 5n + 2) - \left[3(n-1)^2 + 5(n-1) + 2\right] = 6n + 2.\]
+      <p>At \(n = 1\), the formula \(6n + 2\) evaluates to \(8 \neq 10 = T_1\). Thus \(T_1 = 10\), while \(T_n = 6n + 2\) for \(n \ge 2\). Because \(T_2 - T_1 = 14 - 10 = 4 \neq 6 = T_3 - T_2\), the sequence \(\{T_n\}_{n \ge 1}\) is <em>not</em> an AP.</p>
+      <p><strong>(b)</strong> Here \(a = 25\) and \(d = -3\). The partial sum \(S_n\) increases as long as \(T_n \ge 0\):</p>
+      \[25 + (n - 1)(-3) \ge 0 \implies 3(n - 1) \le 25 \implies n \le 9.33.\]
+      <p>Since \(T_9 = 1 > 0\) and \(T_{10} = -2 < 0\), the maximum sum is \(S_9 = \frac{9}{2}(25 + 1) = 117\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <h3>Example 5: Summing a Finite Arithmetico-Geometric Progression (AGP)</h3>
+      <p><strong>Problem:</strong> Find the sum \(S_n = 1 + 3\cdot 2 + 5\cdot 2^2 + 7\cdot 2^3 + \dots + (2n - 1)2^{n-1}\) for \(n \ge 1\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Multiply \(S_n\) by the common ratio \(r = 2\) and shift by one place:</p>
+      \[S_n = 1 + 3\cdot 2 + 5\cdot 2^2 + \dots + (2n - 1)2^{n-1}\]
+      \[2S_n = \phantom{1 + {}} 1\cdot 2 + 3\cdot 2^2 + \dots + (2n - 3)2^{n-1} + (2n - 1)2^n.\]
+      <p>Subtracting the second equation from the first:</p>
+      \[-S_n = 1 + 2(2 + 2^2 + \dots + 2^{n-1}) - (2n - 1)2^n.\]
+      <p>Using \(2 + 2^2 + \dots + 2^{n-1} = 2\frac{2^{n-1} - 1}{2 - 1} = 2^n - 2\) (which also holds as \(0\) when \(n = 1\)):</p>
+      \[-S_n = 1 + 2(2^n - 2) - (2n - 1)2^n = -3 + (3 - 2n)2^n \implies S_n = (2n - 3)2^n + 3.\]
+      <p><strong>Check:</strong> For \(n = 1\), \((2 - 3)2^1 + 3 = 1\); for \(n = 2\), \((4 - 3)2^2 + 3 = 7 = 1 + 3\cdot 2\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <h3>Example 6: Convergence Domain and Sum of a Parameter-Dependent Infinite GP</h3>
+      <p><strong>Problem:</strong> Find all real values of \(x\) for which the series \(\sum_{k=0}^{\infty} (x - 1)\left(\dfrac{x}{2x - 1}\right)^k\) converges, and determine its sum \(S(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First check the boundary where the first term vanishes: if \(x = 1\), every term is \(0\), so the series converges with \(S(1) = 0\).</p>
+      <p>For \(x \neq 1\), the series is an infinite GP with \(a = x - 1 \neq 0\) and \(r = \frac{x}{2x - 1}\) (requiring \(x \neq \frac{1}{2}\)). Convergence requires \(|r| < 1\):</p>
+      \[\left|\frac{x}{2x - 1}\right| < 1 \iff x^2 < (2x - 1)^2 \iff 3x^2 - 4x + 1 > 0 \iff (3x - 1)(x - 1) > 0.\]
+      <p>Thus \(x < \frac{1}{3}\) or \(x > 1\) (note that \(x = \frac{1}{2}\) is excluded). For these values of \(x\):</p>
+      \[S(x) = \frac{x - 1}{1 - \dfrac{x}{2x - 1}} = \frac{(x - 1)(2x - 1)}{x - 1} = 2x - 1.\]
+      <p>Combining both cases, the series converges for \(x \in \left(-\infty, \frac{1}{3}\right) \cup [1, \infty)\), with \(S(x) = 2x - 1\) for \(x \neq 1\) and \(S(1) = 0\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <h3>Example 7: Evaluating a Polynomial Series Using Sums of Powers of Natural Numbers</h3>
+      <p><strong>Problem:</strong> Find the sum \(S_n = \sum_{k=1}^{n} k(k + 1)(2k + 1)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Expand the \(k\)-th term as a polynomial in \(k\): \(T_k = k(2k^2 + 3k + 1) = 2k^3 + 3k^2 + k\). Summing from \(k = 1\) to \(n\):</p>
+      \[S_n = 2\left[\frac{n(n + 1)}{2}\right]^2 + 3\cdot \frac{n(n + 1)(2n + 1)}{6} + \frac{n(n + 1)}{2}.\]
+      <p>Factor out \(\frac{n(n + 1)}{2}\) from all three terms:</p>
+      \[S_n = \frac{n(n + 1)}{2}\left[n(n + 1) + (2n + 1) + 1\right] = \frac{n(n + 1)}{2}(n^2 + 3n + 2) = \frac{n(n + 1)^2(n + 2)}{2}.\]
+      <p><strong>Check:</strong> For \(n = 1\), \(T_1 = 1\cdot 2\cdot 3 = 6\) and \(\frac{1\cdot 4\cdot 3}{2} = 6\). For \(n = 2\), \(6 + 2\cdot 3\cdot 5 = 36\) and \(\frac{2\cdot 9\cdot 4}{2} = 36\).</p>
+    </article>
+
+    <!-- PRACTICE QUESTIONS -->
+    <h2>Practice Questions</h2>
+    <p><strong>Response Rules:</strong> For <em>Single-correct</em> questions, choose the one best option among (A)–(D). For <em>Multiple-correct</em> questions, identify all correct options (one or more than one may be correct). For <em>Numerical</em> questions, give the exact integer or decimal value to the stated precision.</p>
+
+    <!-- Q1 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 1</span>
+        <span class="q-meta">Single-correct | Difficulty: Easy</span>
+      </div>
+      <p>Two finite arithmetic progressions are given by \(3, 7, 11, \dots, 407\) and \(2, 9, 16, \dots, 709\). How many terms are common to both progressions?</p>
+      <ul class="options-list">
+        <li>(A) \(12\)</li>
+        <li>(B) \(13\)</li>
+        <li>(C) \(14\)</li>
+        <li>(D) \(15\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The \(n\)-th term of the first AP is \(4n - 1 \le 407\), and the \(m\)-th term of the second AP is \(7m - 5 \le 709\). A common term satisfies \(4n - 1 = 7m - 5 \implies 4(n + 1) = 7m\). Since \(4\) and \(7\) are coprime, \(m = 4k\) for positive integers \(k\), giving common terms \(7(4k) - 5 = 28k - 5\).</p>
+        <p>The common terms cannot exceed the smaller last term \(407\): \(28k - 5 \le 407 \implies 28k \le 412 \implies k \le 14.71\). Thus \(k \in \{1, 2, \dots, 14\}\), giving \(14\) common terms.</p>
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 2</span>
+        <span class="q-meta">Single-correct | Difficulty: Medium</span>
+      </div>
+      <p>Three positive real numbers \(a, b, c\) are in geometric progression with common ratio \(r > 1\). If \(a, b + 4, c\) are in arithmetic progression, and \(a, b + 4, c + 32\) are in geometric progression, find \(a + b + c\).</p>
+      <ul class="options-list">
+        <li>(A) \(20\)</li>
+        <li>(B) \(26\)</li>
+        <li>(C) \(28\)</li>
+        <li>(D) \(34\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Write \(b = ar\) and \(c = ar^2\). The AP condition \(2(b + 4) = a + c\) gives \(2ar + 8 = a + ar^2 \implies a(r - 1)^2 = 8\).</p>
+        <p>The second GP condition \((b + 4)^2 = a(c + 32)\) gives \((ar + 4)^2 = a(ar^2 + 32) \implies 8ar + 16 = 32a \implies a(4 - r) = 2\).</p>
+        <p>Dividing the two equations: \(\frac{(r - 1)^2}{4 - r} = 4 \implies r^2 + 2r - 15 = 0 \implies (r + 5)(r - 3) = 0\). Since \(r > 1\), \(r = 3\), which gives \(a = \frac{2}{4 - 3} = 2\). Hence \(a + b + c = 2 + 6 + 18 = 26\).</p>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 3</span>
+        <span class="q-meta">Multiple-correct | Difficulty: Hard</span>
+      </div>
+      <p>Let \(n\) arithmetic means \(A_1, A_2, \dots, A_n\) and \(n\) positive geometric means \(G_1, G_2, \dots, G_n\) be inserted between two distinct positive real numbers \(a\) and \(b\) (\(a < b\)). Which of the following statements is/are ALWAYS true?</p>
+      <ul class="options-list">
+        <li>(A) \(A_1 + A_n = a + b\)</li>
+        <li>(B) \(G_1 + G_n = a + b\)</li>
+        <li>(C) \(A_k > G_k\) for every \(k \in \{1, 2, \dots, n\}\)</li>
+        <li>(D) \(\dfrac{A_1 + A_2 + \dots + A_n}{n} = \dfrac{a + b}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <p>(A) \(A_1 + A_n = (a + d) + (b - d) = a + b\). True.</p>
+        <p>(B) Since \(G_1 G_n = ab\) and \(a < G_1 \le G_n < b\), consider \(f(x) = x + \frac{ab}{x}\), which is strictly decreasing on \((0, \sqrt{ab}]\). Because \(a < G_1 \le \sqrt{ab}\), we have \(G_1 + G_n = f(G_1) < f(a) = a + b\). Thus (B) is false.</p>
+        <p>(C) Note \(A_k = \frac{(n + 1 - k)a + kb}{n + 1}\) and \(G_k = \left(a^{n + 1 - k} b^k\right)^{\frac{1}{n+1}}\). Applying the \((n + 1)\)-term AM–GM inequality to \((n + 1 - k)\) copies of \(a\) and \(k\) copies of \(b\) (not all equal since \(a < b\) and \(1 \le k \le n\)) yields \(A_k > G_k\) strictly. True.</p>
+        <p>(D) The sum of the \(n\) AMs is \(n\frac{a + b}{2}\), so their average is \(\frac{a + b}{2}\). True.</p>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 4</span>
+        <span class="q-meta">Numerical (Exact Integer) | Difficulty: Hard</span>
+      </div>
+      <p>For positive real numbers \(x, y, z\) satisfying \(x y^2 z^3 = 64\), find the minimum possible value of \(x + 2y + 3z\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 12</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Split \(2y = y + y\) and \(3z = z + z + z\) so that the six positive numbers \(x, y, y, z, z, z\) have product \(x y^2 z^3 = 64\). By the 6-term AM–GM inequality:</p>
+        \[\frac{x + y + y + z + z + z}{6} \ge \left(x y^2 z^3\right)^{1/6} = (64)^{1/6} = 2 \implies x + 2y + 3z \ge 12.\]
+        <p>Equality holds when \(x = y = z = 2\), which satisfies \(2 \cdot 2^2 \cdot 2^3 = 64\). Thus the minimum value is \(12\).</p>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 5</span>
+        <span class="q-meta">Single-correct | Difficulty: Easy</span>
+      </div>
+      <p>The ratio of the sums of the first \(n\) terms of two arithmetic progressions is \((3n + 8) : (7n + 15)\) for every \(n \ge 1\). Find the ratio of their \(12\)-th terms.</p>
+      <ul class="options-list">
+        <li>(A) \(7 : 16\)</li>
+        <li>(B) \(16 : 7\)</li>
+        <li>(C) \(4 : 9\)</li>
+        <li>(D) \(11 : 25\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let the two APs have first terms \(a_1, a_2\) and common differences \(d_1, d_2\). Then:</p>
+        \[\frac{S_n}{S'_n} = \frac{\frac{n}{2}\left[2a_1 + (n - 1)d_1\right]}{\frac{n}{2}\left[2a_2 + (n - 1)d_2\right]} = \frac{a_1 + \frac{n - 1}{2}d_1}{a_2 + \frac{n - 1}{2}d_2} = \frac{3n + 8}{7n + 15}.\]
+        <p>To obtain the ratio of the \(12\)-th terms \(\frac{a_1 + 11d_1}{a_2 + 11d_2}\), set \(\frac{n - 1}{2} = 11 \implies n = 23\). Substituting \(n = 23\) gives \(\frac{3(23) + 8}{7(23) + 15} = \frac{77}{176} = \frac{7}{16}\).</p>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 6</span>
+        <span class="q-meta">Numerical (Exact Integer) | Difficulty: Medium</span>
+      </div>
+      <p>In an arithmetic progression with first term \(a_1 = 42\), the sum of the first \(7\) terms equals the sum of the first \(15\) terms. Find the maximum possible value of \(S_n\) over all \(n \ge 1\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 242</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since \(S_7 = S_{15}\), we have \(S_{15} - S_7 = 0\), which means \(a_8 + a_9 + \dots + a_{15} = 0\). Equivalently, \(S_p = S_q\) (\(p \neq q\)) implies \(S_{p+q} = 0\), so \(S_{22} = 0\).</p>
+        <p>Thus \(\frac{22}{2}(2(42) + 21d) = 0 \implies 84 + 21d = 0 \implies d = -4\). The general term is \(T_n = 42 - 4(n - 1) = 46 - 4n\), which is positive for \(n \le 11\) (\(T_{11} = 2\), \(T_{12} = -2\)). Therefore the maximum sum is \(S_{11} = \frac{11}{2}(42 + 2) = 242\).</p>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 7</span>
+        <span class="q-meta">Single-correct | Difficulty: Medium</span>
+      </div>
+      <p>Let \(S_n\) denote the sum of the first \(n\) terms of a geometric progression with positive terms. If \(S_{10} = 4\) and \(S_{20} = 16\), find \(S_{30}\).</p>
+      <ul class="options-list">
+        <li>(A) \(36\)</li>
+        <li>(B) \(48\)</li>
+        <li>(C) \(52\)</li>
+        <li>(D) \(64\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> If \(r = 1\), then \(S_{20} = 2S_{10} = 8 \neq 16\), so \(r \neq 1\). Let \(x = r^{10} > 0\). Then:</p>
+        \[S_{10} = a\frac{x - 1}{r - 1} = 4, \qquad S_{20} = a\frac{x^2 - 1}{r - 1} = S_{10}(x + 1) = 16 \implies x + 1 = 4 \implies x = 3.\]
+        <p>Hence \(S_{30} = a\frac{x^3 - 1}{r - 1} = S_{10}(x^2 + x + 1) = 4(9 + 3 + 1) = 52\).</p>
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-header">
+        <span class="q-title">Question 8</span>
+        <span class="q-meta">Multiple-correct | Difficulty: Hard</span>
+      </div>
+      <p>For a sequence \(\{T_n\}_{n \ge 1}\), let \(S_n = \sum_{k=1}^n T_k\). Which of the following statements is/are ALWAYS true?</p>
+      <ul class="options-list">
+        <li>(A) If \(S_n = 2n^2 - 3n\) for all \(n \ge 1\), then \(\{T_n\}\) is an AP with common difference \(4\).</li>
+        <li>(B) If \(S_n = 2n^2 - 3n + 1\) for all \(n \ge 1\), then \(\{T_n\}\) is an AP with common difference \(4\).</li>
+        <li>(C) If \(\{T_n\}\) is a GP with \(T_1 = 3\) and \(S_n = 3n\) for all \(n \ge 1\), then its common ratio is \(1\).</li>
+        <li>(D) If \(S_n = 5(3^n - 1)\) for all \(n \ge 1\), then \(\{T_n\}\) is a GP with common ratio \(3\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <p>(A) \(T_1 = S_1 = -1\), and for \(n \ge 2\), \(T_n = S_n - S_{n-1} = 4n - 5\). Since \(4(1) - 5 = -1 = T_1\), \(T_n = 4n - 5\) for all \(n \ge 1\), an AP with \(d = 4\). True.</p>
+        <p>(B) \(T_1 = S_1 = 0\), while for \(n \ge 2\), \(T_n = 4n - 5\) gives \(T_2 = 3, T_3 = 7\). Since \(T_2 - T_1 = 3 \neq 4 = T_3 - T_2\), it is not an AP. False.</p>
+        <p>(C) \(T_1 = 3\) and \(T_2 = S_2 - S_1 = 6 - 3 = 3\), so \(r = T_2 / T_1 = 1\). True.</p>
+        <p>(D) \(T_1 = S_1 = 10\), and for \(n \ge 2\), \(T_n = 5(3^n - 1) - 5(3^{n-1} - 1) = 10 \cdot 3^{n-1}\), which also matches \(T_1\) at \(n = 1\). Thus \(\{T_n\}\) is a GP with \(r = 3\). True.</p>
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 9</span>
+        <span class="q-meta">Numerical (Exact Integer) | Difficulty: Medium</span>
+      </div>
+      <p>Let \(S = 1 + 2\left(\dfrac{1}{2}\right) + 3\left(\dfrac{1}{2}\right)^2 + \dots + 10\left(\dfrac{1}{2}\right)^9\). Find the exact integer value of \(2^9 S\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2036</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using shift-and-subtract with \(r = \frac{1}{2}\):</p>
+        \[\frac{1}{2}S = \left(1 + \frac{1}{2} + \frac{1}{2^2} + \dots + \frac{1}{2^9}\right) - \frac{10}{2^{10}} = \frac{1 - 2^{-10}}{1 - 1/2} - \frac{10}{2^{10}} = 2 - \frac{2}{2^{10}} - \frac{10}{2^{10}} = 2 - \frac{12}{2^{10}}.\]
+        <p>Multiplying by \(2\) gives \(S = 4 - \frac{12}{2^9}\), so \(2^9 S = 4 \cdot 2^9 - 12 = 2048 - 12 = 2036\).</p>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">
+        <span class="q-title">Question 10</span>
+        <span class="q-meta">Single-correct | Difficulty: Easy</span>
+      </div>
+      <p>The sum of an infinite geometric progression is \(15\), and the sum of the squares of its terms is \(45\). What is its common ratio?</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{1}{3}\)</li>
+        <li>(B) \(\dfrac{1}{2}\)</li>
+        <li>(C) \(\dfrac{2}{3}\)</li>
+        <li>(D) \(\dfrac{3}{4}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let the first term be \(a\) and common ratio be \(r\) (\(|r| < 1\)). Then \(\frac{a}{1 - r} = 15\) and \(\frac{a^2}{1 - r^2} = 45\). Dividing the second equation by the square of the first:</p>
+        \[\frac{1 - r}{1 + r} = \frac{45}{225} = \frac{1}{5} \implies 5 - 5r = 1 + r \implies r = \frac{2}{3}.\]
+        <p>Since \(|2/3| < 1\), this is valid (with \(a = 5\)).</p>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">
+        <span class="q-title">Question 11</span>
+        <span class="q-meta">Single-correct | Difficulty: Medium</span>
+      </div>
+      <p>Find the set of all real values of \(x\) for which the infinite series \(\sum_{k=0}^{\infty} \left(\dfrac{2x - 1}{x + 2}\right)^k\) converges.</p>
+      <ul class="options-list">
+        <li>(A) \(\left(-\dfrac{1}{3},\; 3\right)\)</li>
+        <li>(B) \(\left[-\dfrac{1}{3},\; 3\right]\)</li>
+        <li>(C) \(\left(-3,\; \dfrac{1}{3}\right)\)</li>
+        <li>(D) \(\left(-\infty,\; -\dfrac{1}{3}\right) \cup (3, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The series has first term \(1 \neq 0\) and common ratio \(r = \frac{2x - 1}{x + 2}\) (\(x \neq -2\)). Convergence requires \(|r| < 1\):</p>
+        \[(2x - 1)^2 < (x + 2)^2 \iff (2x - 1 - x - 2)(2x - 1 + x + 2) < 0 \iff (x - 3)(3x + 1) < 0.\]
+        <p>Thus \(-\frac{1}{3} < x < 3\), and \(x = -2\) lies outside this interval.</p>
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">
+        <span class="q-title">Question 12</span>
+        <span class="q-meta">Numerical (Round to 2 decimal places) | Difficulty: Hard</span>
+      </div>
+      <p>Evaluate the sum of the infinite series \(S = 1 + \dfrac{4}{3} + \dfrac{7}{9} + \dfrac{10}{27} + \dfrac{13}{81} + \dots\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3.75</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> This is an infinite AGP with \(r = \frac{1}{3}\) (\(|r| < 1\)), so it converges. Applying shift-and-subtract:</p>
+        \[S - \frac{1}{3}S = 1 + \frac{3}{3} + \frac{3}{9} + \frac{3}{27} + \dots \implies \frac{2}{3}S = 1 + \left(1 + \frac{1}{3} + \frac{1}{9} + \dots\right) = 1 + \frac{1}{1 - 1/3} = \frac{5}{2}.\]
+        <p>Hence \(S = \frac{3}{2} \cdot \frac{5}{2} = \frac{15}{4} = 3.75\).</p>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-header">
+        <span class="q-title">Question 13</span>
+        <span class="q-meta">Single-correct | Difficulty: Easy</span>
+      </div>
+      <p>If \(\dfrac{\sum_{k=1}^n k^3}{\sum_{k=1}^n k^2} = \dfrac{55}{7}\), find the positive integer \(n\).</p>
+      <ul class="options-list">
+        <li>(A) \(8\)</li>
+        <li>(B) \(9\)</li>
+        <li>(C) \(10\)</li>
+        <li>(D) \(11\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using the standard formulas:</p>
+        \[\frac{\left[\frac{n(n + 1)}{2}\right]^2}{\frac{n(n + 1)(2n + 1)}{6}} = \frac{3n(n + 1)}{2(2n + 1)} = \frac{55}{7}.\]
+        <p>Cross-multiplying gives \(21n^2 + 21n = 220n + 110 \implies 21n^2 - 199n - 110 = 0 \implies (n - 10)(21n + 11) = 0\). Since \(n \in \mathbb{N}\), \(n = 10\).</p>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-header">
+        <span class="q-title">Question 14</span>
+        <span class="q-meta">Numerical (Exact Integer) | Difficulty: Medium</span>
+      </div>
+      <p>Find the sum of the first \(12\) terms of the series \(1^2 + (1^2 + 2^2) + (1^2 + 2^2 + 3^2) + \dots\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2366</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The \(k\)-th term is \(T_k = \sum_{j=1}^k j^2 = \frac{k(k + 1)(2k + 1)}{6} = \frac{1}{6}(2k^3 + 3k^2 + k)\). Summing from \(k = 1\) to \(n\):</p>
+        \[S_n = \frac{1}{6}\left[2\left(\frac{n(n + 1)}{2}\right)^2 + 3\frac{n(n + 1)(2n + 1)}{6} + \frac{n(n + 1)}{2}\right] = \frac{n(n + 1)^2(n + 2)}{12}.\]
+        <p>Setting \(n = 12\) gives \(S_{12} = \frac{12 \cdot 13^2 \cdot 14}{12} = 169 \times 14 = 2366\).</p>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-header">
+        <span class="q-title">Question 15</span>
+        <span class="q-meta">Multiple-correct | Difficulty: Hard</span>
+      </div>
+      <p>For \(k \ge 1\), let \(T_k = \dfrac{1}{k(k + 1)(k + 2)}\) and \(U_k = k(k + 1)(k + 2)\). Define \(P_n = \sum_{k=1}^n T_k\) and \(Q_n = \sum_{k=1}^n U_k\). Which of the following statements is/are TRUE?</p>
+      <ul class="options-list">
+        <li>(A) \(P_n = \dfrac{1}{4} - \dfrac{1}{2(n + 1)(n + 2)}\) for all \(n \ge 1\)</li>
+        <li>(B) \(\lim_{n \to \infty} P_n = \dfrac{1}{2}\)</li>
+        <li>(C) \(Q_n = \dfrac{n(n + 1)(n + 2)(n + 3)}{4}\) for all \(n \ge 1\)</li>
+        <li>(D) \(\dfrac{Q_n}{n(n + 1)} = \dfrac{n^2 + 5n + 6}{4}\) for all \(n \ge 1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <p>(A) Write \(T_k = \frac{1}{2}\left[\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}\right]\). Telescoping gives \(P_n = \frac{1}{2}\left[\frac{1}{1\cdot 2} - \frac{1}{(n+1)(n+2)}\right] = \frac{1}{4} - \frac{1}{2(n+1)(n+2)}\). True.</p>
+        <p>(B) Taking \(n \to \infty\) in (A) gives \(\lim_{n \to \infty} P_n = \frac{1}{4} \neq \frac{1}{2}\). False.</p>
+        <p>(C) Expanding \(U_k = k^3 + 3k^2 + 2k\) and summing via \(\sum k^3, \sum k^2, \sum k\) (or telescoping \(4U_k = k(k+1)(k+2)(k+3) - (k-1)k(k+1)(k+2)\)) gives \(Q_n = \frac{n(n + 1)(n + 2)(n + 3)}{4}\). True.</p>
+        <p>(D) Dividing (C) by \(n(n + 1)\) gives \(\frac{(n + 2)(n + 3)}{4} = \frac{n^2 + 5n + 6}{4}\). True.</p>
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,3,4">
+      <div class="q-header">
+        <span class="q-title">Question 16</span>
+        <span class="q-meta">Matching-style Single-correct | Difficulty: Hard</span>
+      </div>
+      <p>Match each expression in List I with its exact value in List II, and select the correct option.</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>List I</th>
+            <th>List II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) Minimum value of \(a + \dfrac{9}{a}\) for \(a > 0\)</td>
+            <td>(1) \(\dfrac{8}{3}\)</td>
+          </tr>
+          <tr>
+            <td>(Q) Sum of the first \(10\) terms of the GP \(5, 5, 5, \dots\)</td>
+            <td>(2) \(100\)</td>
+          </tr>
+          <tr>
+            <td>(R) Sum of the infinite GP \(4 - 2 + 1 - \dfrac{1}{2} + \dots\)</td>
+            <td>(3) \(6\)</td>
+          </tr>
+          <tr>
+            <td>(S) Value of \(\sum_{k=1}^{4} k^3\)</td>
+            <td>(4) \(50\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P–3, Q–4, R–1, S–2</li>
+        <li>(B) P–3, Q–1, R–4, S–2</li>
+        <li>(C) P–2, Q–4, R–1, S–3</li>
+        <li>(D) P–4, Q–3, R–1, S–2</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>(P):</strong> By AM–GM, \(a + \frac{9}{a} \ge 2\sqrt{a \cdot \frac{9}{a}} = 6\), attained at \(a = 3\). Matches (3).</li>
+          <li><strong>(Q):</strong> Here \(r = 1\), so \(S_{10} = 10 \times 5 = 50\). Matches (4).</li>
+          <li><strong>(R):</strong> Here \(a = 4\) and \(r = -\frac{1}{2}\) (\(|r| < 1\)), so \(S_\infty = \frac{4}{1 - (-1/2)} = \frac{8}{3}\). Matches (1).</li>
+          <li><strong>(S):</strong> \(\sum_{k=1}^4 k^3 = \left(\frac{4 \cdot 5}{2}\right)^2 = 10^2 = 100\). Matches (2).</li>
+        </ul>
+        <p>Hence P–3, Q–4, R–1, S–2, which is option (A).</p>
+      </div>
+    </article>
+
+    <!-- PITFALLS & RECAP -->
+    <section class="pitfalls-box">
+      <h2>Common Pitfalls to Avoid</h2>
+      <ul>
+        <li><strong>Blindly using \(T_n = S_n - S_{n-1}\) for \(n = 1\):</strong> Always compute \(T_1 = S_1\) separately and verify whether \(S_n - S_{n-1}\) agrees at \(n = 1\).</li>
+        <li><strong>Forgetting the \(r = 1\) branch in a GP:</strong> Dividing by \(r - 1\) assumes \(r \neq 1\). Always test \(r = 1\) (\(S_n = na\)) as a separate case.</li>
+        <li><strong>Applying \(S_\infty = \frac{a}{1 - r}\) when \(|r| \ge 1\):</strong> An infinite GP diverges for \(|r| \ge 1\) (when \(a \neq 0\)); substituting \(r = -2\) into \(\frac{a}{1 - r}\) gives a meaningless number.</li>
+        <li><strong>Ignoring the equality check in AM–GM:</strong> Finding a lower bound via AM–GM does not prove it is the minimum unless you show all chosen terms can be equal simultaneously within the problem's constraints.</li>
+      </ul>
+    </section>
+
+    <section class="recap-box">
+      <h2>Concise Revision Recap</h2>
+      <ul>
+        <li><strong>AP:</strong> \(a_n = a + (n - 1)d\); \(S_n = \frac{n}{2}[2a + (n - 1)d] = \frac{n}{2}(a + l)\).</li>
+        <li><strong>GP:</strong> \(g_n = ar^{n-1}\) (\(a \neq 0, r \neq 0\)); \(S_n = a\frac{r^n - 1}{r - 1}\) (\(r \neq 1\)), \(S_n = na\) (\(r = 1\)).</li>
+        <li><strong>Means:</strong> \(n\) AMs sum to \(n\frac{a + b}{2}\); \(n\) positive GMs multiply to \((\sqrt{ab})^n\); \(\text{AM} \ge \text{GM}\) for positive reals.</li>
+        <li><strong>Infinite GP:</strong> Converges to \(\frac{a}{1 - r}\) if and only if \(|r| < 1\) (or \(a = 0\)).</li>
+        <li><strong>Power Sums:</strong> \(\sum k = \frac{n(n+1)}{2}\), \(\sum k^2 = \frac{n(n+1)(2n+1)}{6}\), \(\sum k^3 = \left(\frac{n(n+1)}{2}\right)^2\).</li>
+      </ul>
+    </section>
+
+    <!-- COVERAGE CHECKLIST -->
+    <section>
+      <h2>Syllabus Coverage Checklist</h2>
+      <p>This checklist maps every individual concept across the four syllabus items to its teaching section and practice questions in this tutorial.</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Item 1</td>
+            <td>Arithmetic progression (definition, general term, properties)</td>
+            <td>Section 1</td>
+            <td>Example 1</td>
+            <td>Q1, Q2, Q8</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Geometric progression (definition, general term, sign/ratio cases)</td>
+            <td>Section 2</td>
+            <td>Example 2</td>
+            <td>Q2, Q8</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Arithmetic mean (single AM, inserting \(n\) AMs, sum of AMs)</td>
+            <td>Section 3</td>
+            <td>Example 3(a)</td>
+            <td>Q3</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Geometric mean (single GM, inserting \(n\) GMs, AM–GM inequality)</td>
+            <td>Section 3</td>
+            <td>Example 3(b)</td>
+            <td>Q3, Q4, Q16</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Sum of finite AP (derivation, \(S_n \leftrightarrow T_n\), max/min sum)</td>
+            <td>Section 4</td>
+            <td>Example 4</td>
+            <td>Q5, Q6, Q8</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Sum of finite GP (including \(r = 1\) and finite AGP)</td>
+            <td>Section 4</td>
+            <td>Example 5</td>
+            <td>Q7, Q8, Q9, Q16</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Infinite geometric series (convergence \(|r| < 1\), \(S_\infty\), infinite AGP)</td>
+            <td>Section 5</td>
+            <td>Example 6</td>
+            <td>Q10, Q11, Q12, Q16</td>
+          </tr>
+          <tr>
+            <td>Item 4</td>
+            <td>Sum of first \(n\) natural numbers \(\sum k\)</td>
+            <td>Section 6</td>
+            <td>Example 7</td>
+            <td>Q13, Q14, Q15</td>
+          </tr>
+          <tr>
+            <td>Item 4</td>
+            <td>Sum of squares \(\sum k^2\)</td>
+            <td>Section 6</td>
+            <td>Example 7</td>
+            <td>Q13, Q14, Q15</td>
+          </tr>
+          <tr>
+            <td>Item 4</td>
+            <td>Sum of cubes \(\sum k^3\) and telescoping/polynomial series</td>
+            <td>Section 6</td>
+            <td>Example 7</td>
+            <td>Q13, Q14, Q15, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

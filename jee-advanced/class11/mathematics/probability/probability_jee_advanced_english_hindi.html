@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --border: #CBD5E1;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 32px 0 14px;
+      font-size: 1.4rem;
+      line-height: 1.3;
+      color: var(--accent);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    h4 {
+      margin: 14px 0 8px;
+      font-size: 1.02rem;
+      color: var(--teal);
+    }
+
+    p {
+      margin: 0 0 12px;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .badge-en {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-hi {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+    }
+
+    .badge-meta {
+      background: #F1F5F9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .card-en {
+      border-left: 4px solid var(--accent);
+    }
+
+    .card-hi {
+      border-left: 4px solid var(--teal);
+    }
+
+    .example-box {
+      background: #FCFDFF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .example-box.card-hi {
+      background: #FAFFFE;
+      border-color: #99F6E4;
+      border-left: 4px solid var(--teal);
+    }
+
+    .question-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-box.card-en {
+      border-left: 4px solid var(--accent);
+    }
+
+    .question-box.card-hi {
+      border-left: 4px solid var(--teal);
+    }
+
+    .callout {
+      background: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .formula-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .answer-box {
+      background: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin: 12px 0 8px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 8px;
+    }
+
+    .svg-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background: #F1F5F9;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card, .example-box, .question-box, .svg-wrap, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- HEADER & OVERVIEW (ENGLISH + HINDI) -->
+    <header class="doc-header">
+      <div style="margin-bottom: 10px;">
+        <span class="badge badge-meta">JEE Advanced</span>
+        <span class="badge badge-en">English</span>
+        <span class="badge badge-hi">हिन्दी (Hindi)</span>
+      </div>
+      <h1>Probability &nbsp;|&nbsp; प्रायिकता</h1>
+      <p><strong>Tutorial Scope:</strong> Random experiments, sample spaces, and events; addition and multiplication rules, conditional probability, and independence; law of total probability and Bayes' theorem; combinatorial probability using permutations and combinations.</p>
+      <p><strong>ट्यूटोरियल का कार्यक्षेत्र:</strong> यादृच्छिक प्रयोग, प्रतिदर्श समष्टि और घटनाएँ; योग और गुणन नियम, सप्रतिबंध प्रायिकता और स्वतंत्रता; संपूर्ण प्रायिकता का नियम और बेज़ प्रमेय; क्रमचय तथा संचय का उपयोग करके प्रायिकता की गणना।</p>
+    </header>
+
+    <section class="card card-en">
+      <span class="badge badge-en">English</span>
+      <h3>Exam Context &amp; Learning Objectives</h3>
+      <p>In JEE Advanced, Probability tests conceptual precision rather than rote formula substitution. Questions frequently integrate combinatorial counting, conditional sample spaces, Bayes' theorem, and subtle distinctions such as pairwise versus mutual independence. By completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Model random experiments rigorously using sample spaces and classify impossible, simple, and compound events.</li>
+        <li>Apply the inclusion-exclusion principle, conditional probability, multiplication chain rule, and independence criteria accurately.</li>
+        <li>Partition sample spaces to compute total probabilities and update beliefs using Bayes' theorem.</li>
+        <li>Combine permutations, combinations, derangements, and complementary counting without falling into double-counting or non-equally-likely traps.</li>
+      </ul>
+    </section>
+
+    <section class="card card-hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>परीक्षा संदर्भ एवं अधिगम उद्देश्य</h3>
+      <p>JEE Advanced में प्रायिकता रटने के बजाय अवधारणात्मक स्पष्टता की परीक्षा लेती है। प्रश्नों में अक्सर क्रमचय-संचय गणना, सप्रतिबंध प्रतिदर्श समष्टि, बेज़ प्रमेय, तथा युग्मवार बनाम पारस्परिक स्वतंत्रता जैसे सूक्ष्म अंतरों को एक साथ जोड़ा जाता है। इस ट्यूटोरियल को पूरा करने के बाद आप निम्न में सक्षम होंगे:</p>
+      <ul>
+        <li>प्रतिदर्श समष्टि का उपयोग करके यादृच्छिक प्रयोगों का सटीक मॉडल बनाना तथा असंभव, सरल और मिश्र घटनाओं का वर्गीकरण करना।</li>
+        <li>समावेशन-अपवर्जन सिद्धांत, सप्रतिबंध प्रायिकता, गुणन शृंखला नियम और स्वतंत्रता की शर्तों को सही ढंग से लागू करना।</li>
+        <li>प्रतिदर्श समष्टि का विभाजन करके संपूर्ण प्रायिकता ज्ञात करना और बेज़ प्रमेय द्वारा प्रायिकता का अद्यतन करना।</li>
+        <li>दोहरी गणना या असमान रूप से संभावित परिणामों की त्रुटियों से बचते हुए क्रमचय, संचय, विपथन और पूरक गणना का उपयोग करना।</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: RANDOM EXPERIMENTS, SAMPLE SPACES, AND EVENTS -->
+    <!-- ===================================================================== -->
+    <h2>1. Random Experiments, Sample Spaces, and Events &nbsp;|&nbsp; यादृच्छिक प्रयोग, प्रतिदर्श समष्टि और घटनाएँ</h2>
+
+    <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="badge badge-en">English</span>
+      <h3>1.1 Core Foundations and Definitions</h3>
+      <p><strong>Random Experiment:</strong> An experiment is called a <em>random experiment</em> if it can be repeated under identical conditions, all its possible outcomes are known in advance, and the exact outcome of any single trial cannot be predicted with certainty.</p>
+      <p><strong>Sample Space (\(S\)):</strong> The set of all possible distinct outcomes of a random experiment is called its <em>sample space</em>. Each element \(\omega \in S\) is called a <em>sample point</em>. In discrete JEE Advanced problems, \(S\) is usually finite (with cardinality \(n(S)\)) or countably infinite.</p>
+      <p><strong>Event (\(E\)):</strong> Any subset \(E \subseteq S\) of a sample space is called an <em>event</em>. We say event \(E\) occurs if the realized outcome \(\omega\) belongs to \(E\).</p>
+      <ul>
+        <li><strong>Impossible Event (\(\phi\)):</strong> The empty subset \(\phi \subset S\), which contains no sample points and can never occur. Its probability is \(P(\phi) = 0\).</li>
+        <li><strong>Sure (Certain) Event (\(S\)):</strong> The entire sample space \(S\) itself, which occurs on every trial. Its probability is \(P(S) = 1\).</li>
+        <li><strong>Simple (Elementary) Event:</strong> A singleton subset \(\{\omega\}\) containing exactly one sample point.</li>
+        <li><strong>Compound (Composite) Event:</strong> A subset \(E \subseteq S\) containing two or more sample points (that is, \(n(E) \ge 2\)), which can be expressed as a union of two or more simple events.</li>
+      </ul>
+
+      <h4>Algebra and Classification of Events</h4>
+      <ul>
+        <li><strong>Union (\(A \cup B\)):</strong> At least one of \(A\) or \(B\) occurs.</li>
+        <li><strong>Intersection (\(A \cap B\)):</strong> Both \(A\) and \(B\) occur simultaneously.</li>
+        <li><strong>Complement (\(A'\) or \(\bar{A}\)):</strong> Event \(A\) does not occur; \(A' = S \setminus A\).</li>
+        <li><strong>Difference (\(A - B\)):</strong> Event \(A\) occurs and \(B\) does not occur; \(A - B = A \cap B'\).</li>
+        <li><strong>Mutually Exclusive (Disjoint) Events:</strong> Events \(A\) and \(B\) cannot occur together, meaning \(A \cap B = \phi\).</li>
+        <li><strong>Exhaustive Events:</strong> A collection of events \(E_1, E_2, \dots, E_k\) whose union is the entire sample space: \(\bigcup_{i=1}^k E_i = S\).</li>
+      </ul>
+
+      <h4>Classical vs. Axiomatic Probability</h4>
+      <p><strong>Classical (Laplace) Definition:</strong> If \(S\) is finite and all sample points are <em>equally likely</em> (symmetric), then for any event \(E \subseteq S\):</p>
+      <div class="formula-block">
+        \[ P(E) = \frac{n(E)}{n(S)} \]
+      </div>
+      <p><em>Limitation:</em> This formula is invalid if outcomes are not equally likely (for example, a biased coin) or if \(S\) is infinite.</p>
+      <p><strong>Axiomatic Definition (Kolmogorov):</strong> For a sample space \(S\), a probability function \(P\) assigns a real number \(P(E)\) to each event \(E\) satisfying three axioms: (i) \(P(E) \ge 0\), (ii) \(P(S) = 1\), and (iii) if \(E_1, E_2, \dots\) are pairwise mutually exclusive, then \(P\left(\bigcup_i E_i\right) = \sum_i P(E_i)\). From these axioms follow \(0 \le P(E) \le 1\) and \(P(E') = 1 - P(E)\).</p>
+      <p><strong>Odds:</strong> If \(P(E) = p\) with \(0 < p < 1\), the <em>odds in favour</em> of \(E\) are \(p : (1 - p)\), and the <em>odds against</em> \(E\) are \((1 - p) : p\).</p>
+    </section>
+
+    <section class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>1.1 मूलभूत सिद्धांत एवं परिभाषाएँ</h3>
+      <p><strong>यादृच्छिक प्रयोग (Random Experiment):</strong> किसी प्रयोग को <em>यादृच्छिक प्रयोग</em> कहा जाता है यदि उसे समान परिस्थितियों में दोहराया जा सके, उसके सभी संभावित परिणाम पहले से ज्ञात हों, और किसी एक परीक्षण के सटीक परिणाम की निश्चित भविष्यवाणी न की जा सके।</p>
+      <p><strong>प्रतिदर्श समष्टि (\(S\)):</strong> किसी यादृच्छिक प्रयोग के सभी संभावित भिन्न परिणामों के समुच्चय को उसकी <em>प्रतिदर्श समष्टि</em> कहते हैं। प्रत्येक अवयव \(\omega \in S\) एक <em>प्रतिदर्श बिंदु</em> कहलाता है। JEE Advanced के विविक्त (discrete) प्रश्नों में \(S\) प्रायः परिमित (अवयव संख्या \(n(S)\)) या गणनीय अनंत होता है।</p>
+      <p><strong>घटना (\(E\)):</strong> प्रतिदर्श समष्टि के किसी भी उपसमुच्चय \(E \subseteq S\) को एक <em>घटना</em> कहते हैं। यदि प्राप्त परिणाम \(\omega \in E\) हो, तो कहा जाता है कि घटना \(E\) घटित हुई है।</p>
+      <ul>
+        <li><strong>असंभव घटना (\(\phi\)):</strong> रिक्त उपसमुच्चय \(\phi \subset S\), जिसमें कोई प्रतिदर्श बिंदु नहीं होता और जो कभी घटित नहीं हो सकती। इसकी प्रायिकता \(P(\phi) = 0\) होती है।</li>
+        <li><strong>निश्चित घटना (\(S\)):</strong> संपूर्ण प्रतिदर्श समष्टि \(S\), जो प्रत्येक परीक्षण में अवश्य घटित होती है। इसकी प्रायिकता \(P(S) = 1\) होती है।</li>
+        <li><strong>सरल (प्रारंभिक) घटना:</strong> एकल उपसमुच्चय \(\{\omega\}\), जिसमें ठीक एक प्रतिदर्श बिंदु होता है।</li>
+        <li><strong>मिश्र घटना:</strong> उपसमुच्चय \(E \subseteq S\), जिसमें दो या अधिक प्रतिदर्श बिंदु होते हैं (अर्थात् \(n(E) \ge 2\)), और जिसे दो या अधिक सरल घटनाओं के सम्मिलन के रूप में व्यक्त किया जा सकता है।</li>
+      </ul>
+
+      <h4>घटनाओं का बीजगणित एवं वर्गीकरण</h4>
+      <ul>
+        <li><strong>सम्मिलन (\(A \cup B\)):</strong> \(A\) या \(B\) में से कम से कम एक का घटित होना।</li>
+        <li><strong>सर्वनिष्ठ (\(A \cap B\)):</strong> \(A\) और \(B\) दोनों का एक साथ घटित होना।</li>
+        <li><strong>पूरक (\(A'\) या \(\bar{A}\)):</strong> घटना \(A\) का घटित न होना; \(A' = S \setminus A\)।</li>
+        <li><strong>अंतर (\(A - B\)):</strong> घटना \(A\) का घटित होना परंतु \(B\) का न होना; \(A - B = A \cap B'\)।</li>
+        <li><strong>परस्पर अपवर्जी (असंयुक्त) घटनाएँ:</strong> ऐसी घटनाएँ \(A\) और \(B\) जो एक साथ घटित नहीं हो सकतीं, अर्थात् \(A \cap B = \phi\)।</li>
+        <li><strong>निःशेष घटनाएँ:</strong> घटनाओं \(E_1, E_2, \dots, E_k\) का ऐसा संग्रह जिनका सम्मिलन संपूर्ण प्रतिदर्श समष्टि हो: \(\bigcup_{i=1}^k E_i = S\)।</li>
+      </ul>
+
+      <h4>पारंपरिक बनाम अभिगृहीतीय प्रायिकता</h4>
+      <p><strong>पारंपरिक (लाप्लास) परिभाषा:</strong> यदि \(S\) परिमित है और सभी प्रतिदर्श बिंदु <em>समप्रायिक</em> (equally likely) हैं, तो किसी घटना \(E \subseteq S\) के लिए:</p>
+      <div class="formula-block">
+        \[ P(E) = \frac{n(E)}{n(S)} \]
+      </div>
+      <p><em>सीमा:</em> यदि परिणाम समप्रायिक न हों (जैसे अभिनत सिक्का) या \(S\) अनंत हो, तो यह सूत्र मान्य नहीं होता।</p>
+      <p><strong>अभिगृहीतीय परिभाषा (कोल्मोगोरोव):</strong> प्रतिदर्श समष्टि \(S\) के लिए प्रायिकता फलन \(P\) प्रत्येक घटना \(E\) को एक वास्तविक संख्या \(P(E)\) प्रदान करता है जो तीन अभिगृहीतों को संतुष्ट करती है: (i) \(P(E) \ge 0\), (ii) \(P(S) = 1\), और (iii) यदि \(E_1, E_2, \dots\) युग्मवार परस्पर अपवर्जी हैं, तो \(P\left(\bigcup_i E_i\right) = \sum_i P(E_i)\)। इन अभिगृहीतों से \(0 \le P(E) \le 1\) तथा \(P(E') = 1 - P(E)\) प्राप्त होते हैं।</p>
+      <p><strong>संयोगानुपात (Odds):</strong> यदि \(P(E) = p\) (जहाँ \(0 < p < 1\)), तो \(E\) के <em>पक्ष में संयोगानुपात</em> \(p : (1 - p)\) तथा \(E\) के <em>विपक्ष में संयोगानुपात</em> \((1 - p) : p\) होता है।</p>
+    </section>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 1: Classifying Events and Computing Classical Probability in a Two-Die Roll</h3>
+      <p>Two fair six-sided dice are rolled simultaneously. Let \(A\) be the event that the sum of the numbers is \(13\), \(B\) be the event that both dice show \(6\), and \(C\) be the event that the sum of the numbers is a prime number strictly greater than \(5\). Classify \(A, B, C\) as impossible, simple, or compound events, and compute the probability of each.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since the two dice are fair and distinct (first die and second die), the sample space \(S = \{(i, j) : 1 \le i, j \le 6\}\) has \(n(S) = 6 \times 6 = 36\) equally likely outcomes.</p>
+      <ul>
+        <li><strong>Event \(A\):</strong> The maximum possible sum on two standard dice is \(6 + 6 = 12\). Thus \(A = \phi\), making \(A\) an <em>impossible event</em>, with \(P(A) = 0\).</li>
+        <li><strong>Event \(B\):</strong> \(B = \{(6, 6)\}\) contains a single sample point, so \(B\) is a <em>simple event</em>, with \(P(B) = \frac{1}{36}\).</li>
+        <li><strong>Event \(C\):</strong> Prime numbers strictly greater than \(5\) and at most \(12\) are \(7\) and \(11\).
+          <ul>
+            <li>Sum \(= 7\): \((1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\) — \(6\) outcomes.</li>
+            <li>Sum \(= 11\): \((5,6), (6,5)\) — \(2\) outcomes.</li>
+          </ul>
+          Hence \(n(C) = 6 + 2 = 8 \ge 2\), so \(C\) is a <em>compound event</em>, and \(P(C) = \frac{8}{36} = \frac{2}{9}\).
+        </li>
+      </ul>
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 1: दो पासों के प्रयोग में घटनाओं का वर्गीकरण और प्रायिकता</h3>
+      <p>दो निष्पक्ष छह-फलकीय पासों को एक साथ फेंका जाता है। मान लीजिए \(A\) वह घटना है कि संख्याओं का योग \(13\) हो, \(B\) वह घटना है कि दोनों पासों पर \(6\) आए, और \(C\) वह घटना है कि संख्याओं का योग \(5\) से बड़ा एक अभाज्य अंक हो। \(A, B, C\) को असंभव, सरल या मिश्र घटना के रूप में वर्गीकृत कीजिए और प्रत्येक की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>चूँकि दोनों पासे निष्पक्ष और भिन्न हैं (पहला पासा और दूसरा पासा), प्रतिदर्श समष्टि \(S = \{(i, j) : 1 \le i, j \le 6\}\) में \(n(S) = 6 \times 6 = 36\) समप्रायिक परिणाम हैं।</p>
+      <ul>
+        <li><strong>घटना \(A\):</strong> दो मानक पासों पर अधिकतम संभव योग \(6 + 6 = 12\) है। अतः \(A = \phi\), इसलिए \(A\) एक <em>असंभव घटना</em> है और \(P(A) = 0\)।</li>
+        <li><strong>घटना \(B\):</strong> \(B = \{(6, 6)\}\) में केवल एक प्रतिदर्श बिंदु है, इसलिए \(B\) एक <em>सरल घटना</em> है और \(P(B) = \frac{1}{36}\)।</li>
+        <li><strong>घटना \(C\):</strong> \(5\) से बड़ी और अधिकतम \(12\) तक की अभाज्य संख्याएँ \(7\) और \(11\) हैं।
+          <ul>
+            <li>योग \(= 7\): \((1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\) — \(6\) परिणाम।</li>
+            <li>योग \(= 11\): \((5,6), (6,5)\) — \(2\) परिणाम।</li>
+          </ul>
+          अतः \(n(C) = 6 + 2 = 8 \ge 2\), इसलिए \(C\) एक <em>मिश्र घटना</em> है और \(P(C) = \frac{8}{36} = \frac{2}{9}\)।
+        </li>
+      </ul>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: ADDITION RULE, CONDITIONAL PROBABILITY, MULTIPLICATION, INDEPENDENCE -->
+    <!-- ===================================================================== -->
+    <h2>2. Addition &amp; Multiplication Rules, Conditional Probability, and Independence &nbsp;|&nbsp; योग और गुणन नियम, सप्रतिबंध प्रायिकता और स्वतंत्रता</h2>
+
+    <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-en">English</span>
+      <h3>2.1 Addition Rule (Inclusion-Exclusion Principle)</h3>
+      <p>For any two events \(A\) and \(B\) in a sample space \(S\), counting \(P(A) + P(B)\) counts the overlap \(A \cap B\) twice. Subtracting \(P(A \cap B)\) yields the general addition rule:</p>
+      <div class="formula-block">
+        \[ P(A \cup B) = P(A) + P(B) - P(A \cap B) \]
+      </div>
+      <p>For three events \(A, B, C\):</p>
+      <div class="formula-block">
+        \[ P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C) \]
+      </div>
+      <p><strong>Derived Expressions:</strong></p>
+      <ul>
+        <li>Probability that <em>only \(A\)</em> occurs: \(P(A \cap B') = P(A) - P(A \cap B)\).</li>
+        <li>Probability that <em>exactly one</em> of \(A\) or \(B\) occurs: \(P(A) + P(B) - 2P(A \cap B)\).</li>
+        <li>Probability that <em>neither \(A\) nor \(B\)</em> occurs: \(P(A' \cap B') = 1 - P(A \cup B)\).</li>
+        <li><strong>Boole's Inequality:</strong> Since probabilities are non-negative, \(P\left(\bigcup_{i=1}^n A_i\right) \le \sum_{i=1}^n P(A_i)\).</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram showing sample space S, events A and B, and their intersection">
+          <rect x="10" y="10" width="500" height="240" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" />
+          <text x="28" y="36" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">S</text>
+          <circle cx="205" cy="135" r="82" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-width="2.5" />
+          <circle cx="315" cy="135" r="82" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-width="2.5" />
+          <text x="155" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="middle">A ∩ B'</text>
+          <text x="260" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="middle">A ∩ B</text>
+          <text x="365" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="middle">A' ∩ B</text>
+          <text x="150" y="75" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2563EB">A</text>
+          <text x="370" y="75" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0D9488">B</text>
+          <text x="455" y="230" font-family="sans-serif" font-size="14" fill="#475569" text-anchor="end">(A ∪ B)'</text>
+        </svg>
+        <div class="svg-caption">Venn diagram of sample space S partitioned into disjoint regions A ∩ B', A ∩ B, A' ∩ B, and (A ∪ B)'.</div>
+      </div>
+
+      <h3>2.2 Conditional Probability and Multiplication Rule</h3>
+      <p>When we know that event \(B\) has occurred (with \(P(B) > 0\)), the effective sample space shrinks from \(S\) to \(B\). The <strong>conditional probability</strong> of \(A\) given \(B\) is defined as:</p>
+      <div class="formula-block">
+        \[ P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0 \]
+      </div>
+      <p>Because \(P(\cdot \mid B)\) satisfies all Kolmogorov axioms on the reduced sample space \(B\), standard rules carry over: \(P(A' \mid B) = 1 - P(A \mid B)\) and \(P(A \cup C \mid B) = P(A \mid B) + P(C \mid B) - P(A \cap C \mid B)\).</p>
+      <p>Rearranging the definition gives the <strong>Multiplication Rule</strong>: \(P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)\) (assuming \(P(A) > 0, P(B) > 0\)). Extending by induction yields the <strong>Chain Rule</strong> for \(n\) events:</p>
+      <div class="formula-block">
+        \[ P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2)\cdots P(A_n \mid A_1 \cap \dots \cap A_{n-1}) \]
+      </div>
+
+      <h3>2.3 Independence of Events</h3>
+      <p>Two events \(A\) and \(B\) are <strong>independent</strong> if knowing one occurred does not alter the probability of the other, i.e., \(P(A \mid B) = P(A)\) (when \(P(B) > 0\)). Equivalently, in symmetric form valid even when probabilities are zero:</p>
+      <div class="formula-block">
+        \[ P(A \cap B) = P(A)\,P(B) \]
+      </div>
+      <p><strong>Key Property:</strong> If \(A\) and \(B\) are independent, then \((A, B')\), \((A', B)\), and \((A', B')\) are also independent. For instance, \(P(A \cap B') = P(A) - P(A \cap B) = P(A) - P(A)P(B) = P(A)(1 - P(B)) = P(A)P(B')\).</p>
+      <p><strong>Pairwise vs. Mutual Independence (Three Events):</strong> Events \(A, B, C\) are <em>pairwise independent</em> if \(P(A \cap B) = P(A)P(B)\), \(P(B \cap C) = P(B)P(C)\), and \(P(C \cap A) = P(C)P(A)\). They are <em>mutually independent</em> only if all three pairwise conditions hold <strong>AND</strong> \(P(A \cap B \cap C) = P(A)P(B)P(C)\). Pairwise independence does <em>not</em> guarantee mutual independence.</p>
+      <div class="callout">
+        <strong>Crucial Distinction:</strong> Do not confuse <em>mutually exclusive</em> (\(A \cap B = \phi\)) with <em>independent</em> (\(P(A \cap B) = P(A)P(B)\)). If \(P(A) > 0\) and \(P(B) > 0\), mutually exclusive events can <strong>never</strong> be independent because \(0 \ne P(A)P(B)\).
+      </div>
+    </section>
+
+    <section class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>2.1 योग नियम (समावेशन-अपवर्जन सिद्धांत)</h3>
+      <p>किसी प्रतिदर्श समष्टि \(S\) की दो घटनाओं \(A\) और \(B\) के लिए, \(P(A) + P(B)\) में उभयनिष्ठ भाग \(A \cap B\) दो बार जुड़ जाता है। अतः \(P(A \cap B)\) को घटाने पर व्यापक योग नियम प्राप्त होता है:</p>
+      <div class="formula-block">
+        \[ P(A \cup B) = P(A) + P(B) - P(A \cap B) \]
+      </div>
+      <p>तीन घटनाओं \(A, B, C\) के लिए:</p>
+      <div class="formula-block">
+        \[ P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C) \]
+      </div>
+      <p><strong>व्युत्पन्न सूत्र:</strong></p>
+      <ul>
+        <li><em>केवल \(A\)</em> के घटित होने की प्रायिकता: \(P(A \cap B') = P(A) - P(A \cap B)\)।</li>
+        <li>\(A\) या \(B\) में से <em>ठीक एक</em> के घटित होने की प्रायिकता: \(P(A) + P(B) - 2P(A \cap B)\)।</li>
+        <li><em>न तो \(A\) और न ही \(B\)</em> के घटित होने की प्रायिकता: \(P(A' \cap B') = 1 - P(A \cup B)\)।</li>
+        <li><strong>बूल की असमिका (Boole's Inequality):</strong> चूँकि प्रायिकताएँ ऋणेतर होती हैं, \(P\left(\bigcup_{i=1}^n A_i\right) \le \sum_{i=1}^n P(A_i)\)।</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="प्रतिदर्श समष्टि S, घटनाओं A और B तथा उनके सर्वनिष्ठ को दर्शाने वाला वेन आरेख">
+          <rect x="10" y="10" width="500" height="240" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" />
+          <text x="28" y="36" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">S</text>
+          <circle cx="205" cy="135" r="82" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-width="2.5" />
+          <circle cx="315" cy="135" r="82" fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-width="2.5" />
+          <text x="155" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="middle">A ∩ B'</text>
+          <text x="260" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="middle">A ∩ B</text>
+          <text x="365" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1E293B" text-anchor="middle">A' ∩ B</text>
+          <text x="150" y="75" font-family="sans-serif" font-size="16" font-weight="bold" fill="#2563EB">A</text>
+          <text x="370" y="75" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0D9488">B</text>
+          <text x="455" y="230" font-family="sans-serif" font-size="14" fill="#475569" text-anchor="end">(A ∪ B)'</text>
+        </svg>
+        <div class="svg-caption">प्रतिदर्श समष्टि S का असंयुक्त क्षेत्रों A ∩ B', A ∩ B, A' ∩ B तथा (A ∪ B)' में विभाजन दर्शाता वेन आरेख।</div>
+      </div>
+
+      <h3>2.2 सप्रतिबंध प्रायिकता एवं गुणन नियम</h3>
+      <p>जब यह ज्ञात हो कि घटना \(B\) घटित हो चुकी है (जहाँ \(P(B) > 0\)), तो प्रभावी प्रतिदर्श समष्टि \(S\) से सिमटकर \(B\) हो जाती है। \(B\) के दिए होने पर \(A\) की <strong>सप्रतिबंध प्रायिकता</strong> (conditional probability) इस प्रकार परिभाषित होती है:</p>
+      <div class="formula-block">
+        \[ P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad P(B) > 0 \]
+      </div>
+      <p>चूँकि \(P(\cdot \mid B)\) लघुकृत प्रतिदर्श समष्टि \(B\) पर सभी कोल्मोगोरोव अभिगृहीतों को संतुष्ट करता है, सामान्य नियम यहाँ भी लागू होते हैं: \(P(A' \mid B) = 1 - P(A \mid B)\) तथा \(P(A \cup C \mid B) = P(A \mid B) + P(C \mid B) - P(A \cap C \mid B)\)।</p>
+      <p>परिभाषा को पुनर्व्यवस्थित करने पर <strong>गुणन नियम</strong> प्राप्त होता है: \(P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A)\) (जब \(P(A) > 0, P(B) > 0\))। गणितीय आगमन द्वारा \(n\) घटनाओं के लिए <strong>शृंखला नियम</strong> प्राप्त होता है:</p>
+      <div class="formula-block">
+        \[ P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2)\cdots P(A_n \mid A_1 \cap \dots \cap A_{n-1}) \]
+      </div>
+
+      <h3>2.3 घटनाओं की स्वतंत्रता</h3>
+      <p>दो घटनाएँ \(A\) और \(B\) <strong>स्वतंत्र</strong> कहलाती हैं यदि एक के घटित होने का ज्ञान दूसरे की प्रायिकता को प्रभावित न करे, अर्थात् \(P(A \mid B) = P(A)\) (जब \(P(B) > 0\))। सममित रूप में, जो शून्य प्रायिकता होने पर भी मान्य है:</p>
+      <div class="formula-block">
+        \[ P(A \cap B) = P(A)\,P(B) \]
+      </div>
+      <p><strong>मुख्य गुणधर्म:</strong> यदि \(A\) और \(B\) स्वतंत्र हैं, तो \((A, B')\), \((A', B)\) और \((A', B')\) भी स्वतंत्र होते हैं। उदाहरण के लिए, \(P(A \cap B') = P(A) - P(A \cap B) = P(A) - P(A)P(B) = P(A)(1 - P(B)) = P(A)P(B')\)।</p>
+      <p><strong>युग्मवार बनाम पारस्परिक स्वतंत्रता (तीन घटनाएँ):</strong> घटनाएँ \(A, B, C\) <em>युग्मवार स्वतंत्र</em> कहलाती हैं यदि \(P(A \cap B) = P(A)P(B)\), \(P(B \cap C) = P(B)P(C)\), और \(P(C \cap A) = P(C)P(A)\)। वे <em>पारस्परिक रूप से स्वतंत्र</em> (mutually independent) तभी होती हैं जब तीनों युग्मवार शर्तों के साथ-साथ \(P(A \cap B \cap C) = P(A)P(B)P(C)\) भी सत्य हो। युग्मवार स्वतंत्रता से पारस्परिक स्वतंत्रता की गारंटी <em>नहीं</em> मिलती।</p>
+      <div class="callout">
+        <strong>महत्वपूर्ण अंतर:</strong> <em>परस्पर अपवर्जी</em> (\(A \cap B = \phi\)) और <em>स्वतंत्र</em> (\(P(A \cap B) = P(A)P(B)\)) में भ्रमित न हों। यदि \(P(A) > 0\) और \(P(B) > 0\), तो परस्पर अपवर्जी घटनाएँ <strong>कभी भी</strong> स्वतंत्र नहीं हो सकतीं, क्योंकि \(0 \ne P(A)P(B)\)।
+      </div>
+    </section>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 2: Applying Inclusion-Exclusion, Conditional Probability, and Independence</h3>
+      <p>In a random experiment, two events \(A\) and \(B\) satisfy \(P(A) = 0.5\), \(P(B) = 0.4\), and \(P(A \cup B) = 0.7\). Determine whether \(A\) and \(B\) are independent, and compute \(P(A \mid B')\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>By the addition rule, \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\), so:</p>
+      \[ P(A \cap B) = 0.5 + 0.4 - 0.7 = 0.2 \]
+      <p>Now check the product \(P(A)P(B) = 0.5 \times 0.4 = 0.2\). Since \(P(A \cap B) = P(A)P(B)\), the events \(A\) and \(B\) are <strong>independent</strong>.</p>
+      <p>Because \(A\) and \(B\) are independent, \(A\) and \(B'\) are also independent. Moreover, \(P(B') = 1 - 0.4 = 0.6 > 0\). Therefore:</p>
+      \[ P(A \mid B') = P(A) = 0.5 \]
+      <p><em>Direct verification:</em> \(P(A \cap B') = P(A) - P(A \cap B) = 0.5 - 0.2 = 0.3\), so \(P(A \mid B') = \frac{0.3}{0.6} = 0.5\).</p>
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 2: समावेशन-अपवर्जन, सप्रतिबंध प्रायिकता और स्वतंत्रता का अनुप्रयोग</h3>
+      <p>किसी यादृच्छिक प्रयोग में दो घटनाएँ \(A\) और \(B\) इस प्रकार हैं कि \(P(A) = 0.5\), \(P(B) = 0.4\) तथा \(P(A \cup B) = 0.7\)। जाँच कीजिए कि क्या \(A\) और \(B\) स्वतंत्र हैं, तथा \(P(A \mid B')\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>योग नियम \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\) से:</p>
+      \[ P(A \cap B) = 0.5 + 0.4 - 0.7 = 0.2 \]
+      <p>अब गुणनफल \(P(A)P(B) = 0.5 \times 0.4 = 0.2\) की जाँच करें। चूँकि \(P(A \cap B) = P(A)P(B)\) है, अतः घटनाएँ \(A\) और \(B\) <strong>स्वतंत्र</strong> हैं।</p>
+      <p>चूँकि \(A\) और \(B\) स्वतंत्र हैं, इसलिए \(A\) और \(B'\) भी स्वतंत्र हैं। साथ ही \(P(B') = 1 - 0.4 = 0.6 > 0\) है। अतः:</p>
+      \[ P(A \mid B') = P(A) = 0.5 \]
+      <p><em>प्रत्यक्ष सत्यापन:</em> \(P(A \cap B') = P(A) - P(A \cap B) = 0.5 - 0.2 = 0.3\), अतः \(P(A \mid B') = \frac{0.3}{0.6} = 0.5\)।</p>
+    </article>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 3: Multiplication Chain Rule (Without Replacement vs. With Replacement)</h3>
+      <p>An urn contains \(5\) red and \(3\) blue balls (all identical except for color). Three balls are drawn sequentially from the urn. Find the probability that the first ball is red, the second is blue, and the third is red when the draws are made: (a) without replacement, and (b) with replacement.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(R_1\) be the event "first ball is red", \(B_2\) be "second ball is blue", and \(R_3\) be "third ball is red".</p>
+      <ul>
+        <li><strong>(a) Without replacement:</strong> Using the chain rule,
+          \[ P(R_1 \cap B_2 \cap R_3) = P(R_1)\,P(B_2 \mid R_1)\,P(R_3 \mid R_1 \cap B_2) = \frac{5}{8} \times \frac{3}{7} \times \frac{4}{6} = \frac{60}{336} = \frac{5}{28} \]
+        </li>
+        <li><strong>(b) With replacement:</strong> Each draw is independent of previous draws, so the composition remains \(5\) red and \(3\) blue:
+          \[ P(R_1 \cap B_2 \cap R_3) = P(R_1)\,P(B_2)\,P(R_3) = \frac{5}{8} \times \frac{3}{8} \times \frac{5}{8} = \frac{75}{512} \]
+        </li>
+      </ul>
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 3: गुणन शृंखला नियम (प्रतिस्थापन के बिना बनाम प्रतिस्थापन सहित)</h3>
+      <p>एक कलश में \(5\) लाल और \(3\) नीली गेंदें हैं (रंग को छोड़कर सभी एक जैसी हैं)। कलश से तीन गेंदें एक के बाद एक निकाली जाती हैं। पहली गेंद लाल, दूसरी नीली और तीसरी लाल होने की प्रायिकता ज्ञात कीजिए, जब गेंदें: (a) बिना प्रतिस्थापन के निकाली जाएँ, और (b) प्रतिस्थापन सहित निकाली जाएँ।</p>
+      <p><strong>हल:</strong></p>
+      <p>मान लीजिए \(R_1\) = "पहली गेंद लाल है", \(B_2\) = "दूसरी गेंद नीली है", और \(R_3\) = "तीसरी गेंद लाल है"।</p>
+      <ul>
+        <li><strong>(a) बिना प्रतिस्थापन के:</strong> शृंखला नियम का उपयोग करने पर,
+          \[ P(R_1 \cap B_2 \cap R_3) = P(R_1)\,P(B_2 \mid R_1)\,P(R_3 \mid R_1 \cap B_2) = \frac{5}{8} \times \frac{3}{7} \times \frac{4}{6} = \frac{60}{336} = \frac{5}{28} \]
+        </li>
+        <li><strong>(b) प्रतिस्थापन सहित:</strong> प्रत्येक निकासी पिछली निकासियों से स्वतंत्र है, अतः कलश में सदैव \(5\) लाल और \(3\) नीली गेंदें रहती हैं:
+          \[ P(R_1 \cap B_2 \cap R_3) = P(R_1)\,P(B_2)\,P(R_3) = \frac{5}{8} \times \frac{3}{8} \times \frac{5}{8} = \frac{75}{512} \]
+        </li>
+      </ul>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: TOTAL PROBABILITY AND BAYES' THEOREM -->
+    <!-- ===================================================================== -->
+    <h2>3. Law of Total Probability and Bayes' Theorem &nbsp;|&nbsp; संपूर्ण प्रायिकता का नियम और बेज़ प्रमेय</h2>
+
+    <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="badge badge-en">English</span>
+      <h3>3.1 Partition of Sample Space and Law of Total Probability</h3>
+      <p>A collection of events \(\{H_1, H_2, \dots, H_n\}\) forms a <strong>partition</strong> of the sample space \(S\) if:</p>
+      <ol>
+        <li>They are pairwise mutually exclusive: \(H_i \cap H_j = \phi\) for all \(i \ne j\).</li>
+        <li>They are exhaustive: \(\bigcup_{i=1}^n H_i = S\).</li>
+        <li>Each has strictly positive probability: \(P(H_i) > 0\) for all \(i\).</li>
+      </ol>
+      <p>For any event \(E \subseteq S\), we can decompose \(E\) into disjoint pieces \(E = \bigcup_{i=1}^n (E \cap H_i)\). Applying finite additivity and the multiplication rule gives the <strong>Law of Total Probability</strong>:</p>
+      <div class="formula-block">
+        \[ P(E) = \sum_{i=1}^n P(H_i)\,P(E \mid H_i) \]
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 540 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partition of sample space S into H1, H2, H3 intersected by event E">
+          <rect x="10" y="10" width="520" height="230" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" />
+          <line x1="183" y1="10" x2="183" y2="240" stroke="#64748B" stroke-width="2" stroke-dasharray="6,4" />
+          <line x1="356" y1="10" x2="356" y2="240" stroke="#64748B" stroke-width="2" stroke-dasharray="6,4" />
+          <text x="96" y="40" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">H₁</text>
+          <text x="270" y="40" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">H₂</text>
+          <text x="443" y="40" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">H₃</text>
+          <ellipse cx="270" cy="135" rx="190" ry="62" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="2.5" />
+          <text x="125" y="140" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">E ∩ H₁</text>
+          <text x="270" y="140" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">E ∩ H₂</text>
+          <text x="415" y="140" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">E ∩ H₃</text>
+          <text x="270" y="218" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2563EB" text-anchor="middle">Event E</text>
+        </svg>
+        <div class="svg-caption">Sample space S partitioned into mutually exclusive, exhaustive events H₁, H₂, H₃, showing E = (E ∩ H₁) ∪ (E ∩ H₂) ∪ (E ∩ H₃).</div>
+      </div>
+
+      <h3>3.2 Bayes' Theorem (Inverse Probability)</h3>
+      <p>Suppose we observe that event \(E\) has occurred (with \(P(E) > 0\)), and we wish to find the updated probability that a specific cause or hypothesis \(H_k\) occurred. Combining \(P(H_k \mid E) = \frac{P(H_k \cap E)}{P(E)}\) with the Law of Total Probability yields <strong>Bayes' Theorem</strong>:</p>
+      <div class="formula-block">
+        \[ P(H_k \mid E) = \frac{P(H_k)\,P(E \mid H_k)}{\sum_{i=1}^n P(H_i)\,P(E \mid H_i)}, \quad P(E) > 0 \]
+      </div>
+      <ul>
+        <li>\(P(H_k)\) is the <strong>prior probability</strong> of hypothesis \(H_k\) before observing \(E\).</li>
+        <li>\(P(E \mid H_k)\) is the <strong>likelihood</strong> of observing \(E\) given \(H_k\).</li>
+        <li>\(P(H_k \mid E)\) is the <strong>posterior probability</strong> of \(H_k\) after observing \(E\).</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 540 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Probability tree diagram for Bayes theorem">
+          <circle cx="50" cy="120" r="7" fill="#1E293B" />
+          <text x="22" y="125" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">S</text>
+
+          <line x1="57" y1="117" x2="210" y2="50" stroke="#2563EB" stroke-width="2" />
+          <line x1="57" y1="120" x2="210" y2="120" stroke="#2563EB" stroke-width="2" />
+          <line x1="57" y1="123" x2="210" y2="190" stroke="#2563EB" stroke-width="2" />
+
+          <text x="125" y="72" font-family="sans-serif" font-size="13" fill="#2563EB">P(H₁)</text>
+          <text x="125" y="113" font-family="sans-serif" font-size="13" fill="#2563EB">P(H₂)</text>
+          <text x="125" y="176" font-family="sans-serif" font-size="13" fill="#2563EB">P(H₃)</text>
+
+          <circle cx="215" cy="50" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="215" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">H₁</text>
+          <circle cx="215" cy="120" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="215" y="125" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">H₂</text>
+          <circle cx="215" cy="190" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="215" y="195" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">H₃</text>
+
+          <line x1="229" y1="50" x2="395" y2="50" stroke="#0D9488" stroke-width="2" />
+          <line x1="229" y1="120" x2="395" y2="120" stroke="#0D9488" stroke-width="2" />
+          <line x1="229" y1="190" x2="395" y2="190" stroke="#0D9488" stroke-width="2" />
+
+          <text x="310" y="42" font-family="sans-serif" font-size="13" fill="#0D9488" text-anchor="middle">P(E | H₁)</text>
+          <text x="310" y="112" font-family="sans-serif" font-size="13" fill="#0D9488" text-anchor="middle">P(E | H₂)</text>
+          <text x="310" y="182" font-family="sans-serif" font-size="13" fill="#0D9488" text-anchor="middle">P(E | H₃)</text>
+
+          <text x="405" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H₁ ∩ E</text>
+          <text x="405" y="125" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H₂ ∩ E</text>
+          <text x="405" y="195" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H₃ ∩ E</text>
+        </svg>
+        <div class="svg-caption">Probability tree showing paths from S through hypotheses H₁, H₂, H₃ to observed event E.</div>
+      </div>
+    </section>
+
+    <section class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>3.1 प्रतिदर्श समष्टि का विभाजन एवं संपूर्ण प्रायिकता का नियम</h3>
+      <p>घटनाओं का संग्रह \(\{H_1, H_2, \dots, H_n\}\) प्रतिदर्श समष्टि \(S\) का एक <strong>विभाजन</strong> (partition) कहलाता है यदि:</p>
+      <ol>
+        <li>वे युग्मवार परस्पर अपवर्जी हों: सभी \(i \ne j\) के लिए \(H_i \cap H_j = \phi\)।</li>
+        <li>वे निःशेष हों: \(\bigcup_{i=1}^n H_i = S\)।</li>
+        <li>प्रत्येक की प्रायिकता धनात्मक हो: सभी \(i\) के लिए \(P(H_i) > 0\)।</li>
+      </ol>
+      <p>किसी भी घटना \(E \subseteq S\) को असंयुक्त भागों \(E = \bigcup_{i=1}^n (E \cap H_i)\) में वियोजित किया जा सकता है। परिमित योगशीलता और गुणन नियम लागू करने पर <strong>संपूर्ण प्रायिकता का नियम</strong> प्राप्त होता है:</p>
+      <div class="formula-block">
+        \[ P(E) = \sum_{i=1}^n P(H_i)\,P(E \mid H_i) \]
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 540 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="प्रतिदर्श समष्टि S का H1, H2, H3 में विभाजन तथा घटना E">
+          <rect x="10" y="10" width="520" height="230" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" />
+          <line x1="183" y1="10" x2="183" y2="240" stroke="#64748B" stroke-width="2" stroke-dasharray="6,4" />
+          <line x1="356" y1="10" x2="356" y2="240" stroke="#64748B" stroke-width="2" stroke-dasharray="6,4" />
+          <text x="96" y="40" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">H₁</text>
+          <text x="270" y="40" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">H₂</text>
+          <text x="443" y="40" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B" text-anchor="middle">H₃</text>
+          <ellipse cx="270" cy="135" rx="190" ry="62" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="2.5" />
+          <text x="125" y="140" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">E ∩ H₁</text>
+          <text x="270" y="140" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">E ∩ H₂</text>
+          <text x="415" y="140" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">E ∩ H₃</text>
+          <text x="270" y="218" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2563EB" text-anchor="middle">घटना E</text>
+        </svg>
+        <div class="svg-caption">प्रतिदर्श समष्टि S का परस्पर अपवर्जी एवं निःशेष घटनाओं H₁, H₂, H₃ में विभाजन, जहाँ E = (E ∩ H₁) ∪ (E ∩ H₂) ∪ (E ∩ H₃)।</div>
+      </div>
+
+      <h3>3.2 बेज़ प्रमेय (प्रतिलोम प्रायिकता)</h3>
+      <p>मान लीजिए यह प्रेक्षित किया गया है कि घटना \(E\) घटित हो चुकी है (जहाँ \(P(E) > 0\)), और हम किसी विशेष कारण या परिकल्पना \(H_k\) के घटित होने की अद्यतन प्रायिकता ज्ञात करना चाहते हैं। \(P(H_k \mid E) = \frac{P(H_k \cap E)}{P(E)}\) को संपूर्ण प्रायिकता के नियम के साथ संयोजित करने पर <strong>बेज़ प्रमेय</strong> प्राप्त होती है:</p>
+      <div class="formula-block">
+        \[ P(H_k \mid E) = \frac{P(H_k)\,P(E \mid H_k)}{\sum_{i=1}^n P(H_i)\,P(E \mid H_i)}, \quad P(E) > 0 \]
+      </div>
+      <ul>
+        <li>\(P(H_k)\) घटना \(E\) के प्रेक्षण से पूर्व परिकल्पना \(H_k\) की <strong>पूर्व प्रायिकता</strong> (prior probability) है।</li>
+        <li>\(P(E \mid H_k)\) परिकल्पना \(H_k\) के दिए होने पर \(E\) के घटित होने की <strong>संभाव्यता</strong> (likelihood) है।</li>
+        <li>\(P(H_k \mid E)\) घटना \(E\) के प्रेक्षण के पश्चात् \(H_k\) की <strong>उत्तर प्रायिकता</strong> (posterior probability) है।</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 540 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="बेज़ प्रमेय के लिए प्रायिकता वृक्ष आरेख">
+          <circle cx="50" cy="120" r="7" fill="#1E293B" />
+          <text x="22" y="125" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">S</text>
+
+          <line x1="57" y1="117" x2="210" y2="50" stroke="#2563EB" stroke-width="2" />
+          <line x1="57" y1="120" x2="210" y2="120" stroke="#2563EB" stroke-width="2" />
+          <line x1="57" y1="123" x2="210" y2="190" stroke="#2563EB" stroke-width="2" />
+
+          <text x="125" y="72" font-family="sans-serif" font-size="13" fill="#2563EB">P(H₁)</text>
+          <text x="125" y="113" font-family="sans-serif" font-size="13" fill="#2563EB">P(H₂)</text>
+          <text x="125" y="176" font-family="sans-serif" font-size="13" fill="#2563EB">P(H₃)</text>
+
+          <circle cx="215" cy="50" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="215" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">H₁</text>
+          <circle cx="215" cy="120" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="215" y="125" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">H₂</text>
+          <circle cx="215" cy="190" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="215" y="195" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">H₃</text>
+
+          <line x1="229" y1="50" x2="395" y2="50" stroke="#0D9488" stroke-width="2" />
+          <line x1="229" y1="120" x2="395" y2="120" stroke="#0D9488" stroke-width="2" />
+          <line x1="229" y1="190" x2="395" y2="190" stroke="#0D9488" stroke-width="2" />
+
+          <text x="310" y="42" font-family="sans-serif" font-size="13" fill="#0D9488" text-anchor="middle">P(E | H₁)</text>
+          <text x="310" y="112" font-family="sans-serif" font-size="13" fill="#0D9488" text-anchor="middle">P(E | H₂)</text>
+          <text x="310" y="182" font-family="sans-serif" font-size="13" fill="#0D9488" text-anchor="middle">P(E | H₃)</text>
+
+          <text x="405" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H₁ ∩ E</text>
+          <text x="405" y="125" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H₂ ∩ E</text>
+          <text x="405" y="195" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">H₃ ∩ E</text>
+        </svg>
+        <div class="svg-caption">S से परिकल्पनाओं H₁, H₂, H₃ होते हुए प्रेक्षित घटना E तक के मार्गों को दर्शाता प्रायिकता वृक्ष आरेख।</div>
+      </div>
+    </section>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 4: Law of Total Probability in an Urn-Transfer Experiment</h3>
+      <p>Urn 1 contains \(4\) white and \(6\) black balls, while Urn 2 contains \(5\) white and \(5\) black balls. One ball is drawn at random from Urn 1 and transferred to Urn 2 without observing its color. Thereafter, one ball is drawn at random from Urn 2. Find the probability that the ball drawn from Urn 2 is white.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Partition the first stage into two mutually exclusive and exhaustive events: \(W_1\) (transferred ball is white) and \(B_1\) (transferred ball is black).</p>
+      <ul>
+        <li>\(P(W_1) = \frac{4}{10} = \frac{2}{5}\), and \(P(B_1) = \frac{6}{10} = \frac{3}{5}\).</li>
+        <li>If \(W_1\) occurs, Urn 2 has \(6\) white and \(5\) black balls (\(11\) total), so \(P(W_2 \mid W_1) = \frac{6}{11}\).</li>
+        <li>If \(B_1\) occurs, Urn 2 has \(5\) white and \(6\) black balls (\(11\) total), so \(P(W_2 \mid B_1) = \frac{5}{11}\).</li>
+      </ul>
+      <p>By the Law of Total Probability:</p>
+      \[ P(W_2) = P(W_1)\,P(W_2 \mid W_1) + P(B_1)\,P(W_2 \mid B_1) = \frac{2}{5}\cdot\frac{6}{11} + \frac{3}{5}\cdot\frac{5}{11} = \frac{12 + 15}{55} = \frac{27}{55} \]
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 4: कलश-स्थानांतरण प्रयोग में संपूर्ण प्रायिकता का नियम</h3>
+      <p>कलश 1 में \(4\) सफेद और \(6\) काली गेंदें हैं, जबकि कलश 2 में \(5\) सफेद और \(5\) काली गेंदें हैं। कलश 1 से एक गेंद यादृच्छिक रूप से निकाली जाती है और उसका रंग देखे बिना उसे कलश 2 में डाल दिया जाता है। इसके पश्चात् कलश 2 से एक गेंद यादृच्छिक रूप से निकाली जाती है। कलश 2 से निकाली गई गेंद के सफेद होने की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>प्रथम चरण को दो परस्पर अपवर्जी एवं निःशेष घटनाओं में विभाजित करें: \(W_1\) (स्थानांतरित गेंद सफेद है) और \(B_1\) (स्थानांतरित गेंद काली है)।</p>
+      <ul>
+        <li>\(P(W_1) = \frac{4}{10} = \frac{2}{5}\), तथा \(P(B_1) = \frac{6}{10} = \frac{3}{5}\)।</li>
+        <li>यदि \(W_1\) घटित होता है, तो कलश 2 में \(6\) सफेद और \(5\) काली गेंदें (कुल \(11\)) होंगी, अतः \(P(W_2 \mid W_1) = \frac{6}{11}\)।</li>
+        <li>यदि \(B_1\) घटित होता है, तो कलश 2 में \(5\) सफेद और \(6\) काली गेंदें (कुल \(11\)) होंगी, अतः \(P(W_2 \mid B_1) = \frac{5}{11}\)।</li>
+      </ul>
+      <p>संपूर्ण प्रायिकता के नियम से:</p>
+      \[ P(W_2) = P(W_1)\,P(W_2 \mid W_1) + P(B_1)\,P(W_2 \mid B_1) = \frac{2}{5}\cdot\frac{6}{11} + \frac{3}{5}\cdot\frac{5}{11} = \frac{12 + 15}{55} = \frac{27}{55} \]
+    </article>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 5: Bayes' Theorem in Quality Control</h3>
+      <p>A manufacturing plant has three machines \(M_1, M_2, M_3\) that produce \(25\%\), \(35\%\), and \(40\%\) of the total output of bolts, respectively. Of their respective outputs, \(5\%\), \(4\%\), and \(2\%\) are defective. A bolt is selected at random from the combined daily output and is found to be defective. Find the probability that it was manufactured by machine \(M_2\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(D\) be the event that the chosen bolt is defective. The prior probabilities are \(P(M_1) = 0.25\), \(P(M_2) = 0.35\), \(P(M_3) = 0.40\), and the likelihoods are \(P(D \mid M_1) = 0.05\), \(P(D \mid M_2) = 0.04\), \(P(D \mid M_3) = 0.02\).</p>
+      <p>First compute \(P(D)\) via Total Probability:</p>
+      \[ P(D) = (0.25)(0.05) + (0.35)(0.04) + (0.40)(0.02) = 0.0125 + 0.0140 + 0.0080 = 0.0345 \]
+      <p>By Bayes' Theorem:</p>
+      \[ P(M_2 \mid D) = \frac{P(M_2)\,P(D \mid M_2)}{P(D)} = \frac{0.0140}{0.0345} = \frac{140}{345} = \frac{28}{69} \]
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 5: गुणवत्ता नियंत्रण में बेज़ प्रमेय</h3>
+      <p>एक कारखाने में तीन मशीनें \(M_1, M_2, M_3\) कुल बोल्ट उत्पादन का क्रमशः \(25\%\), \(35\%\) और \(40\%\) बनाती हैं। उनके उत्पादन में से क्रमशः \(5\%\), \(4\%\) और \(2\%\) बोल्ट खराब हैं। दैनिक उत्पादन से यादृच्छिक रूप से एक बोल्ट चुना जाता है और वह खराब पाया जाता है। इसके मशीन \(M_2\) द्वारा बनाए जाने की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>मान लीजिए \(D\) वह घटना है कि चुना गया बोल्ट खराब है। पूर्व प्रायिकताएँ \(P(M_1) = 0.25\), \(P(M_2) = 0.35\), \(P(M_3) = 0.40\) हैं, तथा संभाव्यताएँ \(P(D \mid M_1) = 0.05\), \(P(D \mid M_2) = 0.04\), \(P(D \mid M_3) = 0.02\) हैं।</p>
+      <p>संपूर्ण प्रायिकता द्वारा \(P(D)\) की गणना करने पर:</p>
+      \[ P(D) = (0.25)(0.05) + (0.35)(0.04) + (0.40)(0.02) = 0.0125 + 0.0140 + 0.0080 = 0.0345 \]
+      <p>बेज़ प्रमेय से:</p>
+      \[ P(M_2 \mid D) = \frac{P(M_2)\,P(D \mid M_2)}{P(D)} = \frac{0.0140}{0.0345} = \frac{140}{345} = \frac{28}{69} \]
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: PROBABILITY USING PERMUTATIONS AND COMBINATIONS -->
+    <!-- ===================================================================== -->
+    <h2>4. Probability Calculations Using Permutations and Combinations &nbsp;|&nbsp; क्रमचय एवं संचय द्वारा प्रायिकता की गणना</h2>
+
+    <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="badge badge-en">English</span>
+      <h3>4.1 Combinatorial Counting Principles in Probability</h3>
+      <p>When a finite sample space \(S\) has equally likely outcomes, computing \(P(E) = n(E)/n(S)\) reduces to counting. To avoid subtle errors, adhere to two strict rules:</p>
+      <ol>
+        <li><strong>Consistency of Order:</strong> Both \(n(E)\) and \(n(S)\) must use the same counting model. Use combinations \(\binom{n}{r}\) in both for unordered/simultaneous selection, or permutations \(^nP_r\) (or \(n^r\) with replacement) in both for ordered/sequential selection.</li>
+        <li><strong>Equally Likely Sample Points:</strong> Even if objects are physically identical (such as two identical coins or indistinguishable balls), label them as distinct when constructing \(S\) unless a problem explicitly defines a uniform distribution over partitions.</li>
+      </ol>
+
+      <h4>Core JEE Advanced Techniques</h4>
+      <ul>
+        <li><strong>Complementary Counting:</strong> For "at least one" events, compute \(1 - P(\text{none})\).</li>
+        <li><strong>Gap Method &amp; String Method:</strong> For "no two objects together", place the remaining \(m\) objects first to create \(m + 1\) gaps (or \(m\) gaps in a circle) and arrange the restricted objects in those gaps. For "all objects together", tie them into a single block.</li>
+        <li><strong>Circular Permutations:</strong> Total circular arrangements of \(n\) distinct objects is \((n - 1)!\).</li>
+        <li><strong>Derangements (\(D_n\)):</strong> The number of permutations of \(n\) distinct objects where no object occupies its original position is:
+          \[ D_n = n!\left(1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \dots + \frac{(-1)^n}{n!}\right) \]
+          Useful small values: \(D_1 = 0\), \(D_2 = 1\), \(D_3 = 2\), \(D_4 = 9\), \(D_5 = 44\).
+        </li>
+        <li><strong>Multinomial / Stars-and-Bars Caution:</strong> When \(n\) distinct balls are placed randomly into \(r\) distinct boxes, total equally likely assignments are \(r^n\) (not \(\binom{n+r-1}{r-1}\)). To count onto distributions (no box empty), use Inclusion-Exclusion: \(\sum_{k=0}^r (-1)^k \binom{r}{k} (r - k)^n\).</li>
+      </ul>
+    </section>
+
+    <section class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>4.1 प्रायिकता में क्रमचय-संचय गणना के सिद्धांत</h3>
+      <p>जब किसी परिमित प्रतिदर्श समष्टि \(S\) के सभी परिणाम समप्रायिक हों, तो \(P(E) = n(E)/n(S)\) की गणना गिनती पर आधारित हो जाती है। सूक्ष्म त्रुटियों से बचने के लिए दो कठोर नियमों का पालन करें:</p>
+      <ol>
+        <li><strong>क्रम की एकरूपता:</strong> \(n(E)\) और \(n(S)\) दोनों में एक ही गणना मॉडल का उपयोग होना चाहिए। अक्रमित/एक साथ चयन के लिए दोनों में संचय \(\binom{n}{r}\) का प्रयोग करें, तथा क्रमिक चयन के लिए दोनों में क्रमचय \(^nP_r\) (या प्रतिस्थापन सहित \(n^r\)) का प्रयोग करें।</li>
+        <li><strong>समप्रायिक प्रतिदर्श बिंदु:</strong> भले ही वस्तुएँ भौतिक रूप से एक जैसी दिखती हों (जैसे दो समान सिक्के या एक जैसी गेंदें), \(S\) बनाते समय उन्हें भिन्न मानकर गिनें, जब तक कि प्रश्न में विभाजनों पर एकसमान बंटन स्पष्ट रूप से न दिया हो।</li>
+      </ol>
+
+      <h4>JEE Advanced की प्रमुख तकनीकें</h4>
+      <ul>
+        <li><strong>पूरक गणना:</strong> "कम से कम एक" जैसी घटनाओं के लिए \(1 - P(\)कोई नहीं\()\) का उपयोग करें।</li>
+        <li><strong>अंतराल विधि (Gap Method) एवं डोरी विधि (String Method):</strong> "कोई दो वस्तुएँ साथ न हों" के लिए पहले शेष \(m\) वस्तुओं को रखकर \(m + 1\) अंतराल (या वृत्त में \(m\) अंतराल) बनाएँ और प्रतिबंधित वस्तुओं को उन अंतरालों में व्यवस्थित करें। "सभी वस्तुएँ साथ हों" के लिए उन्हें एक इकाई मानकर बाँध दें।</li>
+        <li><strong>वृत्तीय क्रमचय:</strong> \(n\) भिन्न वस्तुओं के कुल वृत्तीय विन्यास \((n - 1)!\) होते हैं।</li>
+        <li><strong>विपथन (Derangements, \(D_n\)):</strong> \(n\) भिन्न वस्तुओं के ऐसे क्रमचयों की संख्या जिनमें कोई भी वस्तु अपने मूल स्थान पर न हो:
+          \[ D_n = n!\left(1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \dots + \frac{(-1)^n}{n!}\right) \]
+          उपयोगी छोटे मान: \(D_1 = 0\), \(D_2 = 1\), \(D_3 = 2\), \(D_4 = 9\), \(D_5 = 44\)।
+        </li>
+        <li><strong>बहुपदीय / स्टार्स-एंड-बार्स सावधानी:</strong> जब \(n\) भिन्न गेंदों को \(r\) भिन्न बक्सों में यादृच्छिक रूप से रखा जाता है, तो कुल समप्रायिक विन्यास \(r^n\) होते हैं (न कि \(\binom{n+r-1}{r-1}\))। कोई बक्सा खाली न रहे (आच्छादक वितरण) के लिए समावेशन-अपवर्जन का उपयोग करें: \(\sum_{k=0}^r (-1)^k \binom{r}{k} (r - k)^n\)।</li>
+      </ul>
+    </section>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 6: Committee Selection Using Combinations</h3>
+      <p>From a group of \(6\) boys and \(4\) girls, a committee of \(4\) members is chosen at random. Find the probability that the committee includes at least \(2\) girls.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Total number of ways to select \(4\) members out of \(10\) is \(n(S) = \binom{10}{4} = \frac{10 \times 9 \times 8 \times 7}{24} = 210\).</p>
+      <p>The event "at least \(2\) girls" consists of three mutually exclusive cases:</p>
+      <ul>
+        <li>\(2\) girls and \(2\) boys: \(\binom{4}{2}\binom{6}{2} = 6 \times 15 = 90\).</li>
+        <li>\(3\) girls and \(1\) boy: \(\binom{4}{3}\binom{6}{1} = 4 \times 6 = 24\).</li>
+        <li>\(4\) girls and \(0\) boys: \(\binom{4}{4}\binom{6}{0} = 1 \times 1 = 1\).</li>
+      </ul>
+      <p>Total favorable selections \(= 90 + 24 + 1 = 115\). Thus:</p>
+      \[ P = \frac{115}{210} = \frac{23}{42} \]
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 6: संचय का उपयोग करके समिति का चयन</h3>
+      <p>\(6\) लड़कों और \(4\) लड़कियों के एक समूह से \(4\) सदस्यों की एक समिति यादृच्छिक रूप से चुनी जाती है। समिति में कम से कम \(2\) लड़कियाँ होने की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(10\) व्यक्तियों में से \(4\) सदस्यों को चुनने के कुल तरीके \(n(S) = \binom{10}{4} = \frac{10 \times 9 \times 8 \times 7}{24} = 210\) हैं।</p>
+      <p>"कम से कम \(2\) लड़कियाँ" घटना में तीन परस्पर अपवर्जी स्थितियाँ हैं:</p>
+      <ul>
+        <li>\(2\) लड़कियाँ और \(2\) लड़के: \(\binom{4}{2}\binom{6}{2} = 6 \times 15 = 90\)।</li>
+        <li>\(3\) लड़कियाँ और \(1\) लड़का: \(\binom{4}{3}\binom{6}{1} = 4 \times 6 = 24\)।</li>
+        <li>\(4\) लड़कियाँ और \(0\) लड़के: \(\binom{4}{4}\binom{6}{0} = 1 \times 1 = 1\)।</li>
+      </ul>
+      <p>कुल अनुकूल चयन \(= 90 + 24 + 1 = 115\)। अतः:</p>
+      \[ P = \frac{115}{210} = \frac{23}{42} \]
+    </article>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 7: Circular Permutation Probability with Gap Method</h3>
+      <p>Five boys and five girls sit at random around a circular table. Find the probability that no two girls sit next to each other.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Total circular arrangements of \(10\) distinct people is \(n(S) = (10 - 1)! = 9!\).</p>
+      <p>For no two girls to be adjacent, first seat the \(5\) boys around the circle in \((5 - 1)! = 4!\) ways. This creates \(5\) distinct gaps between consecutive boys. The \(5\) girls can be arranged in these \(5\) gaps in \(5!\) ways.</p>
+      \[ P = \frac{4! \times 5!}{9!} = \frac{24 \times 5!}{9 \times 8 \times 7 \times 6 \times 5!} = \frac{24}{3024} = \frac{1}{126} \]
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 7: अंतराल विधि द्वारा वृत्तीय क्रमचय प्रायिकता</h3>
+      <p>पाँच लड़के और पाँच लड़कियाँ एक गोल मेज़ के चारों ओर यादृच्छिक रूप से बैठते हैं। किसी भी दो लड़कियों के एक साथ न बैठने की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(10\) भिन्न व्यक्तियों के कुल वृत्तीय विन्यास \(n(S) = (10 - 1)! = 9!\) हैं।</p>
+      <p>कोई भी दो लड़कियाँ पास-पास न बैठें, इसके लिए पहले \(5\) लड़कों को वृत्त में \((5 - 1)! = 4!\) तरीकों से बैठाएँ। इससे क्रमागत लड़कों के बीच \(5\) भिन्न अंतराल बनते हैं। इन \(5\) अंतरालों में \(5\) लड़कियों को \(5!\) तरीकों से बैठाया जा सकता है।</p>
+      \[ P = \frac{4! \times 5!}{9!} = \frac{24 \times 5!}{9 \times 8 \times 7 \times 6 \times 5!} = \frac{24}{3024} = \frac{1}{126} \]
+    </article>
+
+    <article class="example-box card-en" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Worked Example 8: Derangements and Fixed Points in Random Permutations</h3>
+      <p>Four letters are written to four different persons, and their corresponding addresses are typed on four envelopes. If the letters are placed into the envelopes at random (one letter per envelope), find the probability that at least two letters are placed into their correct envelopes.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Total equally likely permutations of \(4\) letters into \(4\) envelopes is \(n(S) = 4! = 24\).</p>
+      <p>Note that it is impossible for <em>exactly</em> \(3\) letters to be in their correct envelopes (if \(3\) are correct, the \(4\)th must also be correct). Thus, "at least \(2\) correct" comprises:</p>
+      <ul>
+        <li><strong>Exactly \(2\) correct:</strong> Choose which \(2\) letters are correct in \(\binom{4}{2} = 6\) ways; the remaining \(2\) letters must both be wrong, which happens in \(D_2 = 1\) way. Count \(= 6 \times 1 = 6\).</li>
+        <li><strong>All \(4\) correct:</strong> \(1\) way.</li>
+      </ul>
+      <p>Total favorable permutations \(= 6 + 1 = 7\). Therefore, \(P = \frac{7}{24}\).</p>
+    </article>
+
+    <article class="example-box card-hi" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 8: यादृच्छिक क्रमचयों में विपथन और स्थिर बिंदु</h3>
+      <p>चार अलग-अलग व्यक्तियों को चार पत्र लिखे गए हैं, और उनके पते चार लिफाफों पर टाइप किए गए हैं। यदि पत्रों को यादृच्छिक रूप से लिफाफों में रखा जाए (प्रत्येक लिफाफे में एक पत्र), तो कम से कम दो पत्रों के अपने सही लिफाफे में जाने की प्रायिकता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(4\) लिफाफों में \(4\) पत्रों के कुल समप्रायिक क्रमचय \(n(S) = 4! = 24\) हैं।</p>
+      <p>ध्यान दें कि <em>ठीक</em> \(3\) पत्रों का सही लिफाफे में जाना असंभव है (यदि \(3\) सही हैं, तो चौथा भी स्वतः सही होगा)। अतः "कम से कम \(2\) सही" में निम्न स्थितियाँ शामिल हैं:</p>
+      <ul>
+        <li><strong>ठीक \(2\) सही:</strong> \(\binom{4}{2} = 6\) तरीकों से \(2\) सही पत्र चुनें; शेष \(2\) पत्र दोनों गलत होने चाहिए, जो \(D_2 = 1\) तरीके से संभव है। संख्या \(= 6 \times 1 = 6\)।</li>
+        <li><strong>सभी \(4\) सही:</strong> \(1\) तरीका।</li>
+      </ul>
+      <p>कुल अनुकूल क्रमचय \(= 6 + 1 = 7\)। अतः \(P = \frac{7}{24}\)।</p>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: PRACTICE QUESTIONS (JEE ADVANCED) -->
+    <!-- ===================================================================== -->
+    <h2>5. Practice Questions (JEE Advanced Level) &nbsp;|&nbsp; अभ्यास प्रश्न (JEE Advanced स्तर)</h2>
+
+    <!-- Q1 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="badge badge-en">English</span>
+      <h3>Question 1 (Single-Correct MCQ)</h3>
+      <p>Two fair six-sided dice are rolled simultaneously. Let \(E_1\) be the event that the sum of the numbers is \(13\), \(E_2\) be the event that both dice show \(6\), and \(E_3\) be the event that the product of the two numbers is a prime number. Which of the following statements is true?</p>
+      <p>(A) \(E_1\) is a simple event and \(P(E_3) = \frac{1}{6}\)<br>
+         (B) \(E_2\) is a simple event and \(P(E_3) = \frac{1}{6}\)<br>
+         (C) \(E_2\) is a compound event and \(P(E_3) = \frac{5}{18}\)<br>
+         (D) \(E_1\) is an impossible event and \(P(E_3) = \frac{1}{9}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The sample space has \(n(S) = 36\) equally likely outcomes. \(E_1 = \phi\) is an impossible event since the maximum sum is \(12\). \(E_2 = \{(6,6)\}\) has exactly one sample point, so \(E_2\) is a simple event. For the product \(ij\) to be prime, one die must show \(1\) and the other must show a prime (\(2, 3,\) or \(5\)). Thus \(E_3 = \{(1,2), (2,1), (1,3), (3,1), (1,5), (5,1)\}\), giving \(n(E_3) = 6\) and \(P(E_3) = \frac{6}{36} = \frac{1}{6}\). Hence (B) is correct.
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 1 (एकल-सही बहुविकल्पीय)</h3>
+      <p>दो निष्पक्ष छह-फलकीय पासों को एक साथ फेंका जाता है। मान लीजिए \(E_1\) वह घटना है कि संख्याओं का योग \(13\) हो, \(E_2\) वह घटना है कि दोनों पासों पर \(6\) आए, और \(E_3\) वह घटना है कि दोनों संख्याओं का गुणनफल एक अभाज्य संख्या हो। निम्नलिखित में से कौन-सा कथन सत्य है?</p>
+      <p>(A) \(E_1\) एक सरल घटना है और \(P(E_3) = \frac{1}{6}\)<br>
+         (B) \(E_2\) एक सरल घटना है और \(P(E_3) = \frac{1}{6}\)<br>
+         (C) \(E_2\) एक मिश्र घटना है और \(P(E_3) = \frac{5}{18}\)<br>
+         (D) \(E_1\) एक असंभव घटना है और \(P(E_3) = \frac{1}{9}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> प्रतिदर्श समष्टि में \(n(S) = 36\) समप्रायिक परिणाम हैं। \(E_1 = \phi\) एक असंभव घटना है क्योंकि अधिकतम योग \(12\) है। \(E_2 = \{(6,6)\}\) में ठीक एक प्रतिदर्श बिंदु है, अतः \(E_2\) एक सरल घटना है। गुणनफल \(ij\) के अभाज्य होने के लिए एक पासे पर \(1\) और दूसरे पर अभाज्य अंक (\(2, 3,\) या \(5\)) आना चाहिए। अतः \(E_3 = \{(1,2), (2,1), (1,3), (3,1), (1,5), (5,1)\}\), जिससे \(n(E_3) = 6\) और \(P(E_3) = \frac{6}{36} = \frac{1}{6}\)। इसलिए (B) सही है।
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 2 (Single-Correct MCQ)</h3>
+      <p>A three-digit positive integer is chosen at random from all three-digit positive integers (\(100\) to \(999\)). What is the probability that all three of its digits are distinct and the number is divisible by \(5\)?</p>
+      <p>(A) \(\frac{34}{225}\) &nbsp;&nbsp; (B) \(\frac{17}{150}\) &nbsp;&nbsp; (C) \(\frac{2}{25}\) &nbsp;&nbsp; (D) \(\frac{32}{225}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> There are \(n(S) = 900\) equally likely three-digit integers. For divisibility by \(5\), the units digit must be \(0\) or \(5\).
+        <br>• <em>Case 1 (units digit \(0\)):</em> Hundreds digit can be chosen in \(9\) ways (\(1\)–\(9\)), and tens digit in \(8\) remaining ways. Count \(= 9 \times 8 = 72\).
+        <br>• <em>Case 2 (units digit \(5\)):</em> Hundreds digit cannot be \(0\) or \(5\) (\(8\) choices), and tens digit cannot be \(5\) or the hundreds digit (\(8\) choices). Count \(= 8 \times 8 = 64\).
+        <br>Total favorable \(= 72 + 64 = 136\). Thus \(P = \frac{136}{900} = \frac{34}{225}\).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 2 (एकल-सही बहुविकल्पीय)</h3>
+      <p>सभी तीन-अंकीय धनात्मक पूर्णांकों (\(100\) से \(999\)) में से एक तीन-अंकीय धनात्मक पूर्णांक यादृच्छिक रूप से चुना जाता है। इसके तीनों अंक भिन्न होने तथा संख्या के \(5\) से विभाज्य होने की क्या प्रायिकता है?</p>
+      <p>(A) \(\frac{34}{225}\) &nbsp;&nbsp; (B) \(\frac{17}{150}\) &nbsp;&nbsp; (C) \(\frac{2}{25}\) &nbsp;&nbsp; (D) \(\frac{32}{225}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> कुल \(n(S) = 900\) समप्रायिक तीन-अंकीय पूर्णांक हैं। \(5\) से विभाज्यता के लिए इकाई का अंक \(0\) या \(5\) होना चाहिए।
+        <br>• <em>स्थिति 1 (इकाई का अंक \(0\)):</em> सैकड़े का अंक \(9\) तरीकों (\(1\)–\(9\)) से और दहाई का अंक शेष \(8\) तरीकों से चुना जा सकता है। संख्या \(= 9 \times 8 = 72\)।
+        <br>• <em>स्थिति 2 (इकाई का अंक \(5\)):</em> सैकड़े का अंक \(0\) या \(5\) नहीं हो सकता (\(8\) विकल्प), और दहाई का अंक \(5\) या सैकड़े का अंक नहीं हो सकता (\(8\) विकल्प)। संख्या \(= 8 \times 8 = 64\)।
+        <br>कुल अनुकूल \(= 72 + 64 = 136\)। अतः \(P = \frac{136}{900} = \frac{34}{225}\)।
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-en">English</span>
+      <h3>Question 3 (Single-Correct MCQ)</h3>
+      <p>Let \(A\) and \(B\) be two events in a sample space \(S\) such that \(P(A) = \frac{1}{3}\), \(P(B) = \frac{1}{2}\), and \(P(A \mid B) + P(B \mid A) = \frac{5}{6}\). What is the value of \(P(A' \cap B')\)?</p>
+      <p>(A) \(\frac{1}{6}\) &nbsp;&nbsp; (B) \(\frac{1}{3}\) &nbsp;&nbsp; (C) \(\frac{1}{2}\) &nbsp;&nbsp; (D) \(\frac{2}{3}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(x = P(A \cap B)\). Then \(P(A \mid B) = \frac{x}{1/2} = 2x\) and \(P(B \mid A) = \frac{x}{1/3} = 3x\). Given \(2x + 3x = \frac{5}{6}\), we get \(5x = \frac{5}{6} \implies x = \frac{1}{6}\). By the addition rule, \(P(A \cup B) = \frac{1}{3} + \frac{1}{2} - \frac{1}{6} = \frac{2}{3}\). Therefore, \(P(A' \cap B') = 1 - P(A \cup B) = 1 - \frac{2}{3} = \frac{1}{3}\).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 3 (एकल-सही बहुविकल्पीय)</h3>
+      <p>मान लीजिए किसी प्रतिदर्श समष्टि \(S\) में दो घटनाएँ \(A\) और \(B\) इस प्रकार हैं कि \(P(A) = \frac{1}{3}\), \(P(B) = \frac{1}{2}\) तथा \(P(A \mid B) + P(B \mid A) = \frac{5}{6}\)। \(P(A' \cap B')\) का मान क्या है?</p>
+      <p>(A) \(\frac{1}{6}\) &nbsp;&nbsp; (B) \(\frac{1}{3}\) &nbsp;&nbsp; (C) \(\frac{1}{2}\) &nbsp;&nbsp; (D) \(\frac{2}{3}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(x = P(A \cap B)\) है। तब \(P(A \mid B) = \frac{x}{1/2} = 2x\) और \(P(B \mid A) = \frac{x}{1/3} = 3x\)। दिया है \(2x + 3x = \frac{5}{6}\), जिससे \(5x = \frac{5}{6} \implies x = \frac{1}{6}\)। योग नियम से, \(P(A \cup B) = \frac{1}{3} + \frac{1}{2} - \frac{1}{6} = \frac{2}{3}\)। अतः \(P(A' \cap B') = 1 - P(A \cup B) = 1 - \frac{2}{3} = \frac{1}{3}\)।
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-en">English</span>
+      <h3>Question 4 (Multiple-Correct MCQ — One or More Correct)</h3>
+      <p>Let \(A\) and \(B\) be two events with \(0 < P(A) < 1\) and \(0 < P(B) < 1\). Which of the following statements is/are ALWAYS true?</p>
+      <p>(A) If \(A\) and \(B\) are independent, then \(A'\) and \(B'\) are also independent.<br>
+         (B) If \(A\) and \(B\) are mutually exclusive, then they are independent.<br>
+         (C) If \(P(A \mid B) = P(A \mid B')\), then \(A\) and \(B\) are independent.<br>
+         (D) \(P(A \cup B) \le P(A) + P(B)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <br>• (A) True: \(P(A' \cap B') = 1 - P(A \cup B) = 1 - P(A) - P(B) + P(A)P(B) = (1 - P(A))(1 - P(B)) = P(A')P(B')\).
+        <br>• (B) False: Mutually exclusive means \(P(A \cap B) = 0\), whereas \(P(A)P(B) > 0\).
+        <br>• (C) True: Let \(P(A \mid B) = P(A \mid B') = k\). Then \(P(A \cap B) = k P(B)\) and \(P(A \cap B') = k P(B')\). Adding gives \(P(A) = k(P(B) + P(B')) = k\), so \(P(A \cap B) = P(A)P(B)\).
+        <br>• (D) True: By Boole's inequality (or \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\) with \(P(A \cap B) \ge 0\)).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 4 (बहु-सही बहुविकल्पीय — एक या अधिक सही)</h3>
+      <p>मान लीजिए \(A\) और \(B\) दो घटनाएँ हैं जहाँ \(0 < P(A) < 1\) और \(0 < P(B) < 1\)। निम्नलिखित में से कौन-सा/से कथन सदैव सत्य है/हैं?</p>
+      <p>(A) यदि \(A\) और \(B\) स्वतंत्र हैं, तो \(A'\) और \(B'\) भी स्वतंत्र होंगे।<br>
+         (B) यदि \(A\) और \(B\) परस्पर अपवर्जी हैं, तो वे स्वतंत्र हैं।<br>
+         (C) यदि \(P(A \mid B) = P(A \mid B')\), तो \(A\) और \(B\) स्वतंत्र हैं।<br>
+         (D) \(P(A \cup B) \le P(A) + P(B)\)।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong>
+        <br>• (A) सत्य: \(P(A' \cap B') = 1 - P(A \cup B) = 1 - P(A) - P(B) + P(A)P(B) = (1 - P(A))(1 - P(B)) = P(A')P(B')\)।
+        <br>• (B) असत्य: परस्पर अपवर्जी का अर्थ है \(P(A \cap B) = 0\), जबकि \(P(A)P(B) > 0\)।
+        <br>• (C) सत्य: मान लें \(P(A \mid B) = P(A \mid B') = k\)। तब \(P(A \cap B) = k P(B)\) और \(P(A \cap B') = k P(B')\)। जोड़ने पर \(P(A) = k(P(B) + P(B')) = k\), अतः \(P(A \cap B) = P(A)P(B)\)।
+        <br>• (D) सत्य: बूल की असमिका से (अथवा \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\) जहाँ \(P(A \cap B) \ge 0\))।
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-en">English</span>
+      <h3>Question 5 (Multiple-Correct MCQ — One or More Correct)</h3>
+      <p>A fair coin is tossed \(3\) times independently. Consider the events: \(E_1\) = Head appears on the first toss; \(E_2\) = Head appears on the second toss; \(E_3\) = The first two tosses show the same face. Which of the following statements is/are correct?</p>
+      <p>(A) \(E_1, E_2, E_3\) are pairwise independent.<br>
+         (B) \(E_1, E_2, E_3\) are mutually independent.<br>
+         (C) \(P(E_1 \cap E_2 \cap E_3) = \frac{1}{8}\).<br>
+         (D) \(P(E_3 \mid E_1 \cap E_2) = 1\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The \(8\) equally likely outcomes are \(HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\). Here \(P(E_1) = \frac{4}{8} = \frac{1}{2}\), \(P(E_2) = \frac{4}{8} = \frac{1}{2}\), and \(E_3 = \{HHH, HHT, TTH, TTT\}\) gives \(P(E_3) = \frac{4}{8} = \frac{1}{2}\).
+        <br>Now \(E_1 \cap E_2 = \{HHH, HHT\}\), \(E_1 \cap E_3 = \{HHH, HHT\}\), and \(E_2 \cap E_3 = \{HHH, HHT\}\), so each pairwise intersection has probability \(\frac{2}{8} = \frac{1}{4} = \frac{1}{2}\cdot\frac{1}{2}\). Thus \(E_1, E_2, E_3\) are pairwise independent, making (A) true.
+        <br>However, \(E_1 \cap E_2 \cap E_3 = \{HHH, HHT\}\) has probability \(\frac{2}{8} = \frac{1}{4} \ne \frac{1}{8}\), so they are not mutually independent; (B) and (C) are false.
+        <br>Finally, \(P(E_3 \mid E_1 \cap E_2) = \frac{P(E_1 \cap E_2 \cap E_3)}{P(E_1 \cap E_2)} = \frac{1/4}{1/4} = 1\), so (D) is true.
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 5 (बहु-सही बहुविकल्पीय — एक या अधिक सही)</h3>
+      <p>एक निष्पक्ष सिक्के को स्वतंत्र रूप से \(3\) बार उछाला जाता है। घटनाओं पर विचार करें: \(E_1\) = पहली उछाल पर चित (Head) आता है; \(E_2\) = दूसरी उछाल पर चित आता है; \(E_3\) = पहली दो उछालों पर समान फलक आता है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <p>(A) \(E_1, E_2, E_3\) युग्मवार स्वतंत्र हैं।<br>
+         (B) \(E_1, E_2, E_3\) पारस्परिक रूप से स्वतंत्र हैं।<br>
+         (C) \(P(E_1 \cap E_2 \cap E_3) = \frac{1}{8}\)।<br>
+         (D) \(P(E_3 \mid E_1 \cap E_2) = 1\)।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(8\) समप्रायिक परिणाम \(HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\) हैं। यहाँ \(P(E_1) = \frac{4}{8} = \frac{1}{2}\), \(P(E_2) = \frac{4}{8} = \frac{1}{2}\), तथा \(E_3 = \{HHH, HHT, TTH, TTT\}\) से \(P(E_3) = \frac{4}{8} = \frac{1}{2}\) है।
+        <br>अब \(E_1 \cap E_2 = \{HHH, HHT\}\), \(E_1 \cap E_3 = \{HHH, HHT\}\) और \(E_2 \cap E_3 = \{HHH, HHT\}\) में से प्रत्येक की प्रायिकता \(\frac{2}{8} = \frac{1}{4} = \frac{1}{2}\cdot\frac{1}{2}\) है। अतः \(E_1, E_2, E_3\) युग्मवार स्वतंत्र हैं, जिससे (A) सत्य है।
+        <br>परंतु \(E_1 \cap E_2 \cap E_3 = \{HHH, HHT\}\) की प्रायिकता \(\frac{2}{8} = \frac{1}{4} \ne \frac{1}{8}\) है, इसलिए वे पारस्परिक रूप से स्वतंत्र नहीं हैं; (B) और (C) असत्य हैं।
+        <br>अंततः, \(P(E_3 \mid E_1 \cap E_2) = \frac{P(E_1 \cap E_2 \cap E_3)}{P(E_1 \cap E_2)} = \frac{1/4}{1/4} = 1\), अतः (D) सत्य है।
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="badge badge-en">English</span>
+      <h3>Question 6 (Single-Correct MCQ)</h3>
+      <p>Bag I contains \(3\) red and \(4\) black balls, while Bag II contains \(5\) red and \(6\) black balls. One bag is chosen at random (each equally likely), and a ball drawn from it is found to be red. Find the probability that it was drawn from Bag II.</p>
+      <p>(A) \(\frac{33}{68}\) &nbsp;&nbsp; (B) \(\frac{35}{68}\) &nbsp;&nbsp; (C) \(\frac{5}{11}\) &nbsp;&nbsp; (D) \(\frac{3}{7}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(B_1, B_2\) denote choosing Bag I and Bag II respectively, with \(P(B_1) = P(B_2) = \frac{1}{2}\). Let \(R\) be drawing a red ball, so \(P(R \mid B_1) = \frac{3}{7}\) and \(P(R \mid B_2) = \frac{5}{11}\). By Bayes' theorem:
+        \[ P(B_2 \mid R) = \frac{\frac{1}{2}\cdot\frac{5}{11}}{\frac{1}{2}\cdot\frac{3}{7} + \frac{1}{2}\cdot\frac{5}{11}} = \frac{5/11}{3/7 + 5/11} = \frac{35}{33 + 35} = \frac{35}{68} \]
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 6 (एकल-सही बहुविकल्पीय)</h3>
+      <p>थैले I में \(3\) लाल और \(4\) काली गेंदें हैं, जबकि थैले II में \(5\) लाल और \(6\) काली गेंदें हैं। यादृच्छिक रूप से एक थैला चुना जाता है (प्रत्येक समप्रायिक है), और उसमें से निकाली गई एक गेंद लाल पाई जाती है। इसके थैले II से निकाले जाने की प्रायिकता ज्ञात कीजिए।</p>
+      <p>(A) \(\frac{33}{68}\) &nbsp;&nbsp; (B) \(\frac{35}{68}\) &nbsp;&nbsp; (C) \(\frac{5}{11}\) &nbsp;&nbsp; (D) \(\frac{3}{7}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(B_1, B_2\) क्रमशः थैला I और थैला II चुनने की घटनाएँ हैं, जहाँ \(P(B_1) = P(B_2) = \frac{1}{2}\)। लाल गेंद निकालने की घटना \(R\) के लिए \(P(R \mid B_1) = \frac{3}{7}\) तथा \(P(R \mid B_2) = \frac{5}{11}\) है। बेज़ प्रमेय से:
+        \[ P(B_2 \mid R) = \frac{\frac{1}{2}\cdot\frac{5}{11}}{\frac{1}{2}\cdot\frac{3}{7} + \frac{1}{2}\cdot\frac{5}{11}} = \frac{5/11}{3/7 + 5/11} = \frac{35}{33 + 35} = \frac{35}{68} \]
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 7 (Single-Correct MCQ)</h3>
+      <p>One card from a standard pack of \(52\) playing cards is lost. From the remaining \(51\) cards, two cards are drawn simultaneously at random and both are found to be spades. What is the probability that the lost card was a spade?</p>
+      <p>(A) \(\frac{11}{50}\) &nbsp;&nbsp; (B) \(\frac{13}{50}\) &nbsp;&nbsp; (C) \(\frac{11}{39}\) &nbsp;&nbsp; (D) \(\frac{1}{4}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(L_1\) be the event that the lost card is a spade (\(P(L_1) = \frac{13}{52} = \frac{1}{4}\)) and \(L_2\) that it is not a spade (\(P(L_2) = \frac{3}{4}\)). Let \(E\) be drawing \(2\) spades from the remaining \(51\) cards. Then:
+        \[ P(E \mid L_1) = \frac{\binom{12}{2}}{\binom{51}{2}} = \frac{66}{1275}, \qquad P(E \mid L_2) = \frac{\binom{13}{2}}{\binom{51}{2}} = \frac{78}{1275} \]
+        By Bayes' theorem:
+        \[ P(L_1 \mid E) = \frac{\frac{1}{4}\cdot 66}{\frac{1}{4}\cdot 66 + \frac{3}{4}\cdot 78} = \frac{66}{66 + 234} = \frac{66}{300} = \frac{11}{50} \]
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3,4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 7 (एकल-सही बहुविकल्पीय)</h3>
+      <p>\(52\) ताश के पत्तों की एक मानक गड्डी में से एक पत्ता खो जाता है। शेष \(51\) पत्तों में से दो पत्ते एक साथ यादृच्छिक रूप से निकाले जाते हैं और दोनों हुकुम (spade) के पाए जाते हैं। खोए हुए पत्ते के हुकुम होने की प्रायिकता क्या है?</p>
+      <p>(A) \(\frac{11}{50}\) &nbsp;&nbsp; (B) \(\frac{13}{50}\) &nbsp;&nbsp; (C) \(\frac{11}{39}\) &nbsp;&nbsp; (D) \(\frac{1}{4}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(L_1\) खोए हुए पत्ते के हुकुम होने की घटना है (\(P(L_1) = \frac{13}{52} = \frac{1}{4}\)) और \(L_2\) उसके हुकुम न होने की घटना है (\(P(L_2) = \frac{3}{4}\))। शेष \(51\) पत्तों से \(2\) हुकुम निकालने की घटना \(E\) के लिए:
+        \[ P(E \mid L_1) = \frac{\binom{12}{2}}{\binom{51}{2}} = \frac{66}{1275}, \qquad P(E \mid L_2) = \frac{\binom{13}{2}}{\binom{51}{2}} = \frac{78}{1275} \]
+        बेज़ प्रमेय से:
+        \[ P(L_1 \mid E) = \frac{\frac{1}{4}\cdot 66}{\frac{1}{4}\cdot 66 + \frac{3}{4}\cdot 78} = \frac{66}{66 + 234} = \frac{66}{300} = \frac{11}{50} \]
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="badge badge-en">English</span>
+      <h3>Question 8 (Numerical-Value — Exact Integer)</h3>
+      <p>In a test, an examinee either knows the answer to a multiple-choice question with probability \(\frac{3}{4}\) or guesses it with probability \(\frac{1}{4}\). If the examinee knows the answer, they answer correctly with probability \(1\); if they guess, they answer correctly with probability \(\frac{1}{4}\). Given that the examinee answered the question correctly, the probability that they actually knew the answer is \(\frac{p}{q}\), where \(p\) and \(q\) are coprime positive integers. Find the value of \(p + q\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 25</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(K\) = knows answer, \(G\) = guesses, \(C\) = answers correctly. We have \(P(K) = \frac{3}{4}\), \(P(G) = \frac{1}{4}\), \(P(C \mid K) = 1\), \(P(C \mid G) = \frac{1}{4}\). By Bayes' theorem:
+        \[ P(K \mid C) = \frac{\frac{3}{4}\cdot 1}{\frac{3}{4}\cdot 1 + \frac{1}{4}\cdot\frac{1}{4}} = \frac{12}{12 + 1} = \frac{12}{13} \]
+        Since \(\gcd(12, 13) = 1\), \(p = 12\) and \(q = 13\), so \(p + q = 25\).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 8 (संख्यात्मक मान — सटीक पूर्णांक)</h3>
+      <p>एक परीक्षा में कोई परीक्षार्थी किसी बहुविकल्पीय प्रश्न का उत्तर \(\frac{3}{4}\) प्रायिकता से जानता है या \(\frac{1}{4}\) प्रायिकता से अनुमान लगाता है। यदि वह उत्तर जानता है, तो वह \(1\) प्रायिकता से सही उत्तर देता है; यदि वह अनुमान लगाता है, तो वह \(\frac{1}{4}\) प्रायिकता से सही उत्तर देता है। यह दिए होने पर कि परीक्षार्थी ने सही उत्तर दिया है, उसके वास्तव में उत्तर जानने की प्रायिकता \(\frac{p}{q}\) है, जहाँ \(p\) और \(q\) सह-अभाज्य धनात्मक पूर्णांक हैं। \(p + q\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 25</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(K\) = उत्तर जानता है, \(G\) = अनुमान लगाता है, \(C\) = सही उत्तर देता है। यहाँ \(P(K) = \frac{3}{4}\), \(P(G) = \frac{1}{4}\), \(P(C \mid K) = 1\), \(P(C \mid G) = \frac{1}{4}\) है। बेज़ प्रमेय से:
+        \[ P(K \mid C) = \frac{\frac{3}{4}\cdot 1}{\frac{3}{4}\cdot 1 + \frac{1}{4}\cdot\frac{1}{4}} = \frac{12}{12 + 1} = \frac{12}{13} \]
+        चूँकि \(\gcd(12, 13) = 1\), अतः \(p = 12\) और \(q = 13\), इसलिए \(p + q = 25\)।
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 9 (Numerical-Value — Exact Integer)</h3>
+      <p>Six distinct integers are chosen at random from the set \(\{1, 2, 3, \dots, 20\}\). If the probability that the second smallest of the six chosen integers is \(5\) equals \(\frac{k}{\binom{20}{6}}\), find the value of \(k\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 5460</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(5\) to be the second smallest among \(6\) distinct chosen integers, exactly one integer must be chosen from \(\{1, 2, 3, 4\}\) (in \(\binom{4}{1} = 4\) ways), the integer \(5\) must be chosen (\(1\) way), and the remaining \(4\) integers must be chosen from \(\{6, 7, \dots, 20\}\), which has \(15\) elements (in \(\binom{15}{4}\) ways). Thus:
+        \[ k = 4 \times \binom{15}{4} = 4 \times \frac{15 \times 14 \times 13 \times 12}{24} = 4 \times 1365 = 5460 \]
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 9 (संख्यात्मक मान — सटीक पूर्णांक)</h3>
+      <p>समुच्चय \(\{1, 2, 3, \dots, 20\}\) से छह भिन्न पूर्णांक यादृच्छिक रूप से चुने जाते हैं। यदि चुने गए छह पूर्णांकों में से दूसरा सबसे छोटा पूर्णांक \(5\) होने की प्रायिकता \(\frac{k}{\binom{20}{6}}\) है, तो \(k\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 5460</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चुने गए \(6\) भिन्न पूर्णांकों में \(5\) के दूसरा सबसे छोटा होने के लिए, \(\{1, 2, 3, 4\}\) से ठीक एक पूर्णांक चुना जाना चाहिए (\(\binom{4}{1} = 4\) तरीके), पूर्णांक \(5\) चुना जाना चाहिए (\(1\) तरीका), और शेष \(4\) पूर्णांक \(15\) अवयवों वाले समुच्चय \(\{6, 7, \dots, 20\}\) से चुने जाने चाहिए (\(\binom{15}{4}\) तरीके)। अतः:
+        \[ k = 4 \times \binom{15}{4} = 4 \times \frac{15 \times 14 \times 13 \times 12}{24} = 4 \times 1365 = 5460 \]
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2,4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 10 (Single-Correct MCQ)</h3>
+      <p>Five distinct numbers are selected at random from \(\{1, 2, 3, \dots, 15\}\) and arranged in ascending order as \(x_1 < x_2 < x_3 < x_4 < x_5\). What is the probability that \(x_3 = 8\) given that \(x_1 = 2\)?</p>
+      <p>(A) \(\frac{21}{143}\) &nbsp;&nbsp; (B) \(\frac{35}{143}\) &nbsp;&nbsp; (C) \(\frac{15}{143}\) &nbsp;&nbsp; (D) \(\frac{21}{286}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Conditioning on \(x_1 = 2\), the remaining \(4\) numbers \(x_2 < x_3 < x_4 < x_5\) must be selected from \(\{3, 4, \dots, 15\}\) (\(13\) numbers), giving a restricted sample space of size \(\binom{13}{4} = \frac{13 \times 12 \times 11 \times 10}{24} = 715\). For \(x_3 = 8\) as well, \(x_2\) must come from \(\{3, 4, 5, 6, 7\}\) (\(5\) choices) and \(x_4, x_5\) from \(\{9, 10, \dots, 15\}\) (\(\binom{7}{2} = 21\) choices). Thus favorable count \(= 5 \times 21 = 105\), and:
+        \[ P(x_3 = 8 \mid x_1 = 2) = \frac{105}{715} = \frac{21}{143} \]
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 10 (एकल-सही बहुविकल्पीय)</h3>
+      <p>समुच्चय \(\{1, 2, 3, \dots, 15\}\) से पाँच भिन्न संख्याएँ यादृच्छिक रूप से चुनी जाती हैं और उन्हें आरोही क्रम में \(x_1 < x_2 < x_3 < x_4 < x_5\) के रूप में व्यवस्थित किया जाता है। यदि \(x_1 = 2\) दिया है, तो \(x_3 = 8\) होने की प्रायिकता क्या है?</p>
+      <p>(A) \(\frac{21}{143}\) &nbsp;&nbsp; (B) \(\frac{35}{143}\) &nbsp;&nbsp; (C) \(\frac{15}{143}\) &nbsp;&nbsp; (D) \(\frac{21}{286}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x_1 = 2\) के दिए होने पर, शेष \(4\) संख्याएँ \(x_2 < x_3 < x_4 < x_5\) समुच्चय \(\{3, 4, \dots, 15\}\) (\(13\) संख्याएँ) से चुनी जानी हैं, जिससे लघुकृत प्रतिदर्श समष्टि का आकार \(\binom{13}{4} = \frac{13 \times 12 \times 11 \times 10}{24} = 715\) होता है। \(x_3 = 8\) होने के लिए \(x_2\) को \(\{3, 4, 5, 6, 7\}\) (\(5\) विकल्प) से और \(x_4, x_5\) को \(\{9, 10, \dots, 15\}\) (\(\binom{7}{2} = 21\) विकल्प) से चुना जाना चाहिए। अतः अनुकूल संख्या \(= 5 \times 21 = 105\), और:
+        \[ P(x_3 = 8 \mid x_1 = 2) = \frac{105}{715} = \frac{21}{143} \]
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1,2,4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 11 (Multiple-Correct MCQ — One or More Correct)</h3>
+      <p>A fair die is rolled three times independently, yielding outcomes \(a, b, c \in \{1, 2, 3, 4, 5, 6\}\). Let \(E\) be the event that \(a < b < c\), and \(F\) be the event that \(a + b + c = 9\). Which of the following is/are correct?</p>
+      <p>(A) \(P(E) = \frac{5}{54}\)<br>
+         (B) \(P(F) = \frac{7}{54}\)<br>
+         (C) \(P(E \cap F) = \frac{1}{72}\)<br>
+         (D) \(P(E \mid F) = \frac{3}{25}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total outcomes \(n(S) = 6^3 = 216\).
+        <br>• For \(E\), any \(3\) distinct numbers chosen from \(\{1,\dots,6\}\) have a unique increasing order, so \(n(E) = \binom{6}{3} = 20\), giving \(P(E) = \frac{20}{216} = \frac{5}{54}\). Thus (A) is true.
+        <br>• For \(F\), \(a + b + c = 9\) with \(1 \le a, b, c \le 6\). Setting \(x = a - 1, y = b - 1, z = c - 1\) gives \(x + y + z = 6\) with \(0 \le x, y, z \le 5\). Total non-negative solutions are \(\binom{6+3-1}{2} = \binom{8}{2} = 28\). Excluding the \(3\) invalid solutions \((6,0,0), (0,6,0), (0,0,6)\) gives \(n(F) = 25\), so \(P(F) = \frac{25}{216} \ne \frac{7}{54}\). Thus (B) is false.
+        <br>• For \(E \cap F\), the triples with \(1 \le a < b < c \le 6\) and sum \(9\) are \((1,2,6)\), \((1,3,5)\), and \((2,3,4)\).
+        So \(n(E \cap F) = 3\), giving \(P(E \cap F) = \frac{3}{216} = \frac{1}{72}\) (C is true), and \(P(E \mid F) = \frac{3}{25}\) (D is true).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 11 (बहु-सही बहुविकल्पीय — एक या अधिक सही)</h3>
+      <p>एक निष्पक्ष पासे को स्वतंत्र रूप से तीन बार फेंका जाता है, जिससे परिणाम \(a, b, c \in \{1, 2, 3, 4, 5, 6\}\) प्राप्त होते हैं। मान लीजिए \(E\) वह घटना है कि \(a < b < c\), और \(F\) वह घटना है कि \(a + b + c = 9\)। निम्नलिखित में से कौन-सा/से सही है/हैं?</p>
+      <p>(A) \(P(E) = \frac{5}{54}\)<br>
+         (B) \(P(F) = \frac{7}{54}\)<br>
+         (C) \(P(E \cap F) = \frac{1}{72}\)<br>
+         (D) \(P(E \mid F) = \frac{3}{25}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> कुल परिणाम \(n(S) = 6^3 = 216\) हैं।
+        <br>• \(E\) के लिए, \(\{1,\dots,6\}\) से चुनी गई कोई भी \(3\) भिन्न संख्याएँ एक अद्वितीय आरोही क्रम बनाती हैं, अतः \(n(E) = \binom{6}{3} = 20\), जिससे \(P(E) = \frac{20}{216} = \frac{5}{54}\)। अतः (A) सत्य है।
+        <br>• \(F\) के लिए, \(a + b + c = 9\) जहाँ \(1 \le a, b, c \le 6\)। \(x = a - 1, y = b - 1, z = c - 1\) रखने पर \(x + y + z = 6\) जहाँ \(0 \le x, y, z \le 5\)। कुल ऋणेतर हल \(\binom{8}{2} = 28\) हैं। \(3\) अमान्य हलों \((6,0,0), (0,6,0), (0,0,6)\) को घटाने पर \(n(F) = 25\) और \(P(F) = \frac{25}{216} \ne \frac{7}{54}\)। अतः (B) असत्य है।
+        <br>• \(E \cap F\) के लिए, \(1 \le a < b < c \le 6\) और योग \(9\) वाले त्रिक \((1,2,6), (1,3,5), (2,3,4)\) हैं। अतः \(n(E \cap F) = 3\), जिससे \(P(E \cap F) = \frac{3}{216} = \frac{1}{72}\) ((C) सत्य) और \(P(E \mid F) = \frac{3}{25}\) ((D) सत्य)।
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 12 (Numerical-Value — Exact Integer)</h3>
+      <p>Box \(B_1\) contains \(3\) white and \(2\) red balls, while Box \(B_2\) contains \(2\) white and \(4\) red balls. Two balls are drawn simultaneously at random from \(B_1\) and transferred to \(B_2\). Then one ball is drawn at random from \(B_2\). Given that the ball drawn from \(B_2\) is white, the probability that both transferred balls were red is \(\frac{p}{q}\), where \(p\) and \(q\) are coprime positive integers. Find \(p + q\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 17</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(T_{WW}, T_{WR}, T_{RR}\) denote transferring \((2W), (1W,1R), (2R)\) from \(B_1\) (total \(\binom{5}{2} = 10\) pairs):
+        <br>• \(P(T_{WW}) = \frac{\binom{3}{2}}{10} = \frac{3}{10}\), and \(P(W \mid T_{WW}) = \frac{4}{8} = \frac{1}{2}\).
+        <br>• \(P(T_{WR}) = \frac{3 \times 2}{10} = \frac{6}{10}\), and \(P(W \mid T_{WR}) = \frac{3}{8}\).
+        <br>• \(P(T_{RR}) = \frac{\binom{2}{2}}{10} = \frac{1}{10}\), and \(P(W \mid T_{RR}) = \frac{2}{8} = \frac{1}{4}\).
+        <br>By Bayes' theorem:
+        \[ P(T_{RR} \mid W) = \frac{\frac{1}{10}\cdot\frac{2}{8}}{\frac{3}{10}\cdot\frac{4}{8} + \frac{6}{10}\cdot\frac{3}{8} + \frac{1}{10}\cdot\frac{2}{8}} = \frac{2}{12 + 18 + 2} = \frac{2}{32} = \frac{1}{16} \]
+        Thus \(p = 1, q = 16\), and \(p + q = 17\).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3,4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 12 (संख्यात्मक मान — सटीक पूर्णांक)</h3>
+      <p>बक्से \(B_1\) में \(3\) सफेद और \(2\) लाल गेंदें हैं, जबकि बक्से \(B_2\) में \(2\) सफेद और \(4\) लाल गेंदें हैं। \(B_1\) से दो गेंदें एक साथ यादृच्छिक रूप से निकाली जाती हैं और \(B_2\) में स्थानांतरित की जाती हैं। इसके बाद \(B_2\) से एक गेंद यादृच्छिक रूप से निकाली जाती है। यदि \(B_2\) से निकाली गई गेंद सफेद है, तो स्थानांतरित की गई दोनों गेंदों के लाल होने की प्रायिकता \(\frac{p}{q}\) है, जहाँ \(p\) और \(q\) सह-अभाज्य धनात्मक पूर्णांक हैं। \(p + q\) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 17</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(T_{WW}, T_{WR}, T_{RR}\) क्रमशः \(B_1\) से \((2W), (1W,1R), (2R)\) के स्थानांतरण को दर्शाते हैं (कुल \(\binom{5}{2} = 10\) युग्म):
+        <br>• \(P(T_{WW}) = \frac{\binom{3}{2}}{10} = \frac{3}{10}\), तथा \(P(W \mid T_{WW}) = \frac{4}{8} = \frac{1}{2}\)।
+        <br>• \(P(T_{WR}) = \frac{3 \times 2}{10} = \frac{6}{10}\), तथा \(P(W \mid T_{WR}) = \frac{3}{8}\)।
+        <br>• \(P(T_{RR}) = \frac{\binom{2}{2}}{10} = \frac{1}{10}\), तथा \(P(W \mid T_{RR}) = \frac{2}{8} = \frac{1}{4}\)।
+        <br>बेज़ प्रमेय से:
+        \[ P(T_{RR} \mid W) = \frac{\frac{1}{10}\cdot\frac{2}{8}}{\frac{3}{10}\cdot\frac{4}{8} + \frac{6}{10}\cdot\frac{3}{8} + \frac{1}{10}\cdot\frac{2}{8}} = \frac{2}{12 + 18 + 2} = \frac{2}{32} = \frac{1}{16} \]
+        अतः \(p = 1, q = 16\), और \(p + q = 17\)।
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2,4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 13 (Single-Correct MCQ)</h3>
+      <p>A biased coin has probability \(p\) (\(0 < p < 1\)) of showing Heads on a single toss. When tossed \(4\) times independently, the probability of getting at least one Head is \(\frac{65}{81}\). What is the probability of getting at most \(2\) Heads in \(4\) tosses?</p>
+      <p>(A) \(\frac{8}{9}\) &nbsp;&nbsp; (B) \(\frac{7}{9}\) &nbsp;&nbsp; (C) \(\frac{73}{81}\) &nbsp;&nbsp; (D) \(\frac{16}{27}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since the tosses are independent, \(P(\text{at least } 1 \text{ Head}) = 1 - (1 - p)^4 = \frac{65}{81}\), which gives \((1 - p)^4 = \frac{16}{81} \implies 1 - p = \frac{2}{3} \implies p = \frac{1}{3}\).
+        <br>Probability of at most \(2\) Heads \(= 1 - P(3 \text{ Heads}) - P(4 \text{ Heads})\):
+        \[ 1 - \binom{4}{3}\left(\frac{1}{3}\right)^3\left(\frac{2}{3}\right) - \left(\frac{1}{3}\right)^4 = 1 - \frac{8}{81} - \frac{1}{81} = \frac{72}{81} = \frac{8}{9} \]
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 13 (एकल-सही बहुविकल्पीय)</h3>
+      <p>एक अभिनत (biased) सिक्के की एक उछाल में चित (Head) आने की प्रायिकता \(p\) (\(0 < p < 1\)) है। इसे स्वतंत्र रूप से \(4\) बार उछालने पर कम से कम एक चित आने की प्रायिकता \(\frac{65}{81}\) है। \(4\) उछालों में अधिकतम \(2\) चित आने की प्रायिकता क्या है?</p>
+      <p>(A) \(\frac{8}{9}\) &nbsp;&nbsp; (B) \(\frac{7}{9}\) &nbsp;&nbsp; (C) \(\frac{73}{81}\) &nbsp;&nbsp; (D) \(\frac{16}{27}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि उछालें स्वतंत्र हैं, कम से कम \(1\) चित की प्रायिकता \(1 - (1 - p)^4 = \frac{65}{81}\) है, जिससे \((1 - p)^4 = \frac{16}{81} \implies 1 - p = \frac{2}{3} \implies p = \frac{1}{3}\)।
+        <br>अधिकतम \(2\) चित आने की प्रायिकता \(= 1 - P(3\) चित\() - P(4\) चित\()\):
+        \[ 1 - \binom{4}{3}\left(\frac{1}{3}\right)^3\left(\frac{2}{3}\right) - \left(\frac{1}{3}\right)^4 = 1 - \frac{8}{81} - \frac{1}{81} = \frac{72}{81} = \frac{8}{9} \]
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="badge badge-en">English</span>
+      <h3>Question 14 (Single-Correct MCQ)</h3>
+      <p>Person \(A\) speaks the truth with probability \(\frac{3}{4}\) and person \(B\) speaks the truth with probability \(\frac{4}{5}\), independently. A fair six-sided die is rolled. Both \(A\) and \(B\) report that the outcome is \(6\). Assume that whenever a person lies about the die outcome, they choose one of the other five faces uniformly at random. What is the probability that the die actually showed \(6\)?</p>
+      <p>(A) \(\frac{60}{61}\) &nbsp;&nbsp; (B) \(\frac{12}{13}\) &nbsp;&nbsp; (C) \(\frac{15}{16}\) &nbsp;&nbsp; (D) \(\frac{45}{46}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(E\) be the event that the die shows \(6\) (\(P(E) = \frac{1}{6}\), \(P(E') = \frac{5}{6}\)), and \(R\) be the event that both \(A\) and \(B\) report "\(6\)".
+        <br>• If \(E\) occurs, both must tell the truth: \(P(R \mid E) = \frac{3}{4} \times \frac{4}{5} = \frac{3}{5}\).
+        <br>• If \(E'\) occurs, both must lie AND specifically pick "\(6\)" among the \(5\) other faces: \(P(R \mid E') = \left(\frac{1}{4}\cdot\frac{1}{5}\right)\left(\frac{1}{5}\cdot\frac{1}{5}\right) = \frac{1}{500}\).
+        <br>By Bayes' theorem:
+        \[ P(E \mid R) = \frac{\frac{1}{6}\cdot\frac{3}{5}}{\frac{1}{6}\cdot\frac{3}{5} + \frac{5}{6}\cdot\frac{1}{500}} = \frac{3/30}{3/30 + 1/600} = \frac{60}{60 + 1} = \frac{60}{61} \]
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 14 (एकल-सही बहुविकल्पीय)</h3>
+      <p>व्यक्ति \(A\) स्वतंत्र रूप से \(\frac{3}{4}\) प्रायिकता से सत्य बोलता है और व्यक्ति \(B\) स्वतंत्र रूप से \(\frac{4}{5}\) प्रायिकता से सत्य बोलता है। एक निष्पक्ष छह-फलकीय पासा फेंका जाता है। \(A\) और \(B\) दोनों बताते हैं कि परिणाम \(6\) आया है। मान लें कि जब भी कोई व्यक्ति पासे के परिणाम के बारे में झूठ बोलता है, तो वह शेष पाँच फलकों में से किसी एक को समान रूप से यादृच्छिक चुनता है। पासे पर वास्तव में \(6\) आने की प्रायिकता क्या है?</p>
+      <p>(A) \(\frac{60}{61}\) &nbsp;&nbsp; (B) \(\frac{12}{13}\) &nbsp;&nbsp; (C) \(\frac{15}{16}\) &nbsp;&nbsp; (D) \(\frac{45}{46}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(E\) पासे पर \(6\) आने की घटना है (\(P(E) = \frac{1}{6}\), \(P(E') = \frac{5}{6}\)), तथा \(R\) वह घटना है कि \(A\) और \(B\) दोनों "\(6\)" बताते हैं।
+        <br>• यदि \(E\) घटित होता है, तो दोनों को सत्य बोलना होगा: \(P(R \mid E) = \frac{3}{4} \times \frac{4}{5} = \frac{3}{5}\)।
+        <br>• यदि \(E'\) घटित होता है, तो दोनों को झूठ बोलना होगा और शेष \(5\) फलकों में से विशेष रूप से "\(6\)" चुनना होगा: \(P(R \mid E') = \left(\frac{1}{4}\cdot\frac{1}{5}\right)\left(\frac{1}{5}\cdot\frac{1}{5}\right) = \frac{1}{500}\)।
+        <br>बेज़ प्रमेय से:
+        \[ P(E \mid R) = \frac{\frac{1}{6}\cdot\frac{3}{5}}{\frac{1}{6}\cdot\frac{3}{5} + \frac{5}{6}\cdot\frac{1}{500}} = \frac{3/30}{3/30 + 1/600} = \frac{60}{60 + 1} = \frac{60}{61} \]
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 15 (Numerical-Value — Exact Integer)</h3>
+      <p>Five distinct balls are distributed at random into three distinct boxes \(B_1, B_2, B_3\) such that each ball is equally likely to be placed in any of the three boxes. If the probability that no box remains empty is \(\frac{p}{q}\), where \(p\) and \(q\) are coprime positive integers, find the value of \(p + q\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 131</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total equally likely assignments are \(n(S) = 3^5 = 243\). Using Inclusion-Exclusion for onto functions from \(5\) balls to \(3\) boxes:
+        \[ n(E) = 3^5 - \binom{3}{1}2^5 + \binom{3}{2}1^5 = 243 - 3(32) + 3(1) = 243 - 96 + 3 = 150 \]
+        Thus \(P(E) = \frac{150}{243} = \frac{50}{81}\). Since \(\gcd(50, 81) = 1\), \(p = 50, q = 81\), giving \(p + q = 131\).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 15 (संख्यात्मक मान — सटीक पूर्णांक)</h3>
+      <p>पाँच भिन्न गेंदों को तीन भिन्न बक्सों \(B_1, B_2, B_3\) में यादृच्छिक रूप से इस प्रकार बाँटा जाता है कि प्रत्येक गेंद के किसी भी बक्से में जाने की संभावना समान है। यदि किसी भी बक्से के खाली न रहने की प्रायिकता \(\frac{p}{q}\) है, जहाँ \(p\) और \(q\) सह-अभाज्य धनात्मक पूर्णांक हैं, तो \(p + q\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 131</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> कुल समप्रायिक विन्यास \(n(S) = 3^5 = 243\) हैं। \(5\) गेंदों से \(3\) बक्सों पर आच्छादक फलनों के लिए समावेशन-अपवर्जन से:
+        \[ n(E) = 3^5 - \binom{3}{1}2^5 + \binom{3}{2}1^5 = 243 - 3(32) + 3(1) = 243 - 96 + 3 = 150 \]
+        अतः \(P(E) = \frac{150}{243} = \frac{50}{81}\)। चूँकि \(\gcd(50, 81) = 1\), इसलिए \(p = 50, q = 81\) और \(p + q = 131\)।
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-box card-en" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,4">
+      <span class="badge badge-en">English</span>
+      <h3>Question 16 (Matrix-Match — Single-Correct)</h3>
+      <p>Match each event/quantity in Column I with its exact probability in Column II.</p>
+      <table>
+        <thead>
+          <tr><th>Column I</th><th>Column II</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>(P) A leap year is selected at random; probability that it has \(53\) Sundays.</td><td>(1) \(\frac{1}{2}\)</td></tr>
+          <tr><td>(Q) Two numbers are chosen without replacement from \(\{1,2,3,4,5,6\}\); probability that their sum is odd.</td><td>(2) \(\frac{2}{5}\)</td></tr>
+          <tr><td>(R) Three fair coins are tossed; probability of getting at least \(2\) heads.</td><td>(3) \(\frac{2}{7}\)</td></tr>
+          <tr><td>(S) Events \(A, B\) satisfy \(P(A)=0.4, P(B)=0.5, P(A\cup B)=0.7\); value of \(P(A\mid B)\).</td><td>(4) \(\frac{3}{5}\)</td></tr>
+        </tbody>
+      </table>
+      <p>(A) P–3, Q–4, R–1, S–2 &nbsp;&nbsp; (B) P–3, Q–1, R–4, S–2 &nbsp;&nbsp; (C) P–2, Q–4, R–1, S–3 &nbsp;&nbsp; (D) P–3, Q–4, R–2, S–1</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <br>• (P): A leap year has \(366 = 52 \times 7 + 2\) days. The \(2\) extra consecutive days can be \(7\) equally likely pairs, of which \(2\) pairs (Sat–Sun, Sun–Mon) contain Sunday. Thus \(P = \frac{2}{7} \to (3)\).
+        <br>• (Q): Sum is odd when one number is even and one is odd: \(\frac{3 \times 3}{\binom{6}{2}} = \frac{9}{15} = \frac{3}{5} \to (4)\).
+        <br>• (R): Out of \(8\) outcomes, \(\binom{3}{2} + \binom{3}{3} = 4\) have at least \(2\) heads: \(\frac{4}{8} = \frac{1}{2} \to (1)\).
+        <br>• (S): \(P(A \cap B) = 0.4 + 0.5 - 0.7 = 0.2\), so \(P(A \mid B) = \frac{0.2}{0.5} = \frac{2}{5} \to (2)\).
+      </div>
+    </article>
+
+    <article class="question-box card-hi" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,4">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>प्रश्न 16 (मैट्रिक्स-मिलान — एकल-सही)</h3>
+      <p>स्तंभ I में दी गई प्रत्येक घटना/राशि का स्तंभ II में दी गई उसकी सटीक प्रायिकता से मिलान कीजिए।</p>
+      <table>
+        <thead>
+          <tr><th>स्तंभ I</th><th>स्तंभ II</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>(P) एक लीप वर्ष यादृच्छिक रूप से चुना जाता है; उसमें \(53\) रविवार होने की प्रायिकता।</td><td>(1) \(\frac{1}{2}\)</td></tr>
+          <tr><td>(Q) \(\{1,2,3,4,5,6\}\) से बिना प्रतिस्थापन के दो संख्याएँ चुनी जाती हैं; उनका योग विषम होने की प्रायिकता।</td><td>(2) \(\frac{2}{5}\)</td></tr>
+          <tr><td>(R) तीन निष्पक्ष सिक्के उछाले जाते हैं; कम से कम \(2\) चित आने की प्रायिकता।</td><td>(3) \(\frac{2}{7}\)</td></tr>
+          <tr><td>(S) घटनाएँ \(A, B\) इस प्रकार हैं कि \(P(A)=0.4, P(B)=0.5, P(A\cup B)=0.7\); \(P(A\mid B)\) का मान।</td><td>(4) \(\frac{3}{5}\)</td></tr>
+        </tbody>
+      </table>
+      <p>(A) P–3, Q–4, R–1, S–2 &nbsp;&nbsp; (B) P–3, Q–1, R–4, S–2 &nbsp;&nbsp; (C) P–2, Q–4, R–1, S–3 &nbsp;&nbsp; (D) P–3, Q–4, R–2, S–1</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong>
+        <br>• (P): लीप वर्ष में \(366 = 52 \times 7 + 2\) दिन होते हैं। \(2\) अतिरिक्त क्रमागत दिन \(7\) समप्रायिक युग्मों में से कोई एक हो सकते हैं, जिनमें से \(2\) युग्मों (शनि–रवि, रवि–सोम) में रविवार आता है। अतः \(P = \frac{2}{7} \to (3)\)।
+        <br>• (Q): योग विषम तब होता है जब एक संख्या सम और एक विषम हो: \(\frac{3 \times 3}{\binom{6}{2}} = \frac{9}{15} = \frac{3}{5} \to (4)\)।
+        <br>• (R): \(8\) परिणामों में से \(\binom{3}{2} + \binom{3}{3} = 4\) में कम से कम \(2\) चित हैं: \(\frac{4}{8} = \frac{1}{2} \to (1)\)।
+        <br>• (S): \(P(A \cap B) = 0.4 + 0.5 - 0.7 = 0.2\), अतः \(P(A \mid B) = \frac{0.2}{0.5} = \frac{2}{5} \to (2)\)।
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6: COMMON PITFALLS & REVISION RECAP -->
+    <!-- ===================================================================== -->
+    <h2>6. Common Pitfalls &amp; Concise Revision Recap &nbsp;|&nbsp; सामान्य त्रुटियाँ एवं संक्षिप्त पुनरावृत्ति</h2>
+
+    <section class="card card-en">
+      <span class="badge badge-en">English</span>
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Mutually Exclusive vs. Independent:</strong> Mutually exclusive events with positive probabilities are <em>strongly dependent</em> (knowing one occurred forces the other not to occur).</li>
+        <li><strong>Pairwise vs. Mutual Independence:</strong> Checking \(P(A\cap B)=P(A)P(B)\), \(P(B\cap C)=P(B)P(C)\), \(P(C\cap A)=P(C)P(A)\) is insufficient; you must also verify \(P(A\cap B\cap C) = P(A)P(B)P(C)\).</li>
+        <li><strong>Non-Equally Likely Sample Spaces:</strong> Never treat outcomes like \(\{HH, HT, TT\}\) (unordered) as \(3\) equally likely outcomes when tossing two fair coins; the ordered sample space \(\{HH, HT, TH, TT\}\) has \(4\) equally likely points.</li>
+        <li><strong>Mixing Ordered and Unordered Counting:</strong> If \(n(S) = \binom{n}{r}\), then \(n(E)\) must count unordered subsets; if \(n(S) = n^r\) or \(^nP_r\), then \(n(E)\) must count ordered tuples.</li>
+        <li><strong>Ignoring Upper Bounds in Stars-and-Bars:</strong> In die-sum problems (\(a+b+c = k\)), remember each variable is bounded above by \(6\).</li>
+      </ul>
+
+      <h3>Quick Formula Recap</h3>
+      <table>
+        <thead>
+          <tr><th>Concept</th><th>Key Formula / Condition</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Addition Rule</td><td>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</td></tr>
+          <tr><td>Conditional Probability</td><td>\(P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \; P(B) > 0\)</td></tr>
+          <tr><td>Independence</td><td>\(P(A \cap B) = P(A)P(B)\); implies \((A, B')\) independent</td></tr>
+          <tr><td>Total Probability</td><td>\(P(E) = \sum_{i=1}^n P(H_i)P(E \mid H_i)\)</td></tr>
+          <tr><td>Bayes' Theorem</td><td>\(P(H_k \mid E) = \frac{P(H_k)P(E \mid H_k)}{\sum_{i=1}^n P(H_i)P(E \mid H_i)}\)</td></tr>
+          <tr><td>Derangements</td><td>\(D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}\)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card card-hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>परस्पर अपवर्जी बनाम स्वतंत्र:</strong> धनात्मक प्रायिकता वाली परस्पर अपवर्जी घटनाएँ <em>अत्यधिक आश्रित</em> होती हैं (एक के घटित होने से दूसरी का न होना निश्चित हो जाता है)।</li>
+        <li><strong>युग्मवार बनाम पारस्परिक स्वतंत्रता:</strong> केवल \(P(A\cap B)=P(A)P(B)\), \(P(B\cap C)=P(B)P(C)\), \(P(C\cap A)=P(C)P(A)\) की जाँच पर्याप्त नहीं है; \(P(A\cap B\cap C) = P(A)P(B)P(C)\) भी जाँचना अनिवार्य है।</li>
+        <li><strong>असमान रूप से संभावित प्रतिदर्श समष्टि:</strong> दो निष्पक्ष सिक्के उछालने पर \(\{HH, HT, TT\}\) को \(3\) समप्रायिक परिणाम न मानें; क्रमित प्रतिदर्श समष्टि \(\{HH, HT, TH, TT\}\) में \(4\) समप्रायिक बिंदु होते हैं।</li>
+        <li><strong>क्रमित और अक्रमित गणना का मिश्रण:</strong> यदि \(n(S) = \binom{n}{r}\) है, तो \(n(E)\) में अक्रमित उपसमुच्चय गिनें; यदि \(n(S) = n^r\) या \(^nP_r\) है, तो \(n(E)\) में क्रमित युग्म/त्रिक गिनें।</li>
+        <li><strong>स्टार्स-एंड-बार्स में ऊपरी सीमा की अनदेखी:</strong> पासे के योग वाले प्रश्नों (\(a+b+c = k\)) में याद रखें कि प्रत्येक चर अधिकतम \(6\) हो सकता है।</li>
+      </ul>
+
+      <h3>त्वरित सूत्र पुनरावृत्ति</h3>
+      <table>
+        <thead>
+          <tr><th>अवधारणा</th><th>मुख्य सूत्र / शर्त</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>योग नियम</td><td>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</td></tr>
+          <tr><td>सप्रतिबंध प्रायिकता</td><td>\(P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \; P(B) > 0\)</td></tr>
+          <tr><td>स्वतंत्रता</td><td>\(P(A \cap B) = P(A)P(B)\); इससे \((A, B')\) भी स्वतंत्र</td></tr>
+          <tr><td>संपूर्ण प्रायिकता</td><td>\(P(E) = \sum_{i=1}^n P(H_i)P(E \mid H_i)\)</td></tr>
+          <tr><td>बेज़ प्रमेय</td><td>\(P(H_k \mid E) = \frac{P(H_k)P(E \mid H_k)}{\sum_{i=1}^n P(H_i)P(E \mid H_i)}\)</td></tr>
+          <tr><td>विपथन</td><td>\(D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}\)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 7: COVERAGE CHECKLIST -->
+    <!-- ===================================================================== -->
+    <h2>7. Syllabus Coverage Checklist &nbsp;|&nbsp; पाठ्यक्रम कवरेज जाँच-सूची</h2>
+
+    <section class="card card-en">
+      <span class="badge badge-en">English</span>
+      <h3>Concept-to-Tutorial Mapping</h3>
+      <table>
+        <thead>
+          <tr><th>Syllabus Item</th><th>Individual Concept</th><th>Teaching &amp; Examples</th><th>Practice Questions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Random experiments</td><td>Section 1.1 (c1), Example 1 (e1)</td><td>Q1, Q2</td></tr>
+          <tr><td>1</td><td>Sample spaces</td><td>Section 1.1 (c1), Example 1 (e1)</td><td>Q1, Q2, Q11</td></tr>
+          <tr><td>1</td><td>Impossible, simple, and compound events</td><td>Section 1.1 (c1), Example 1 (e1)</td><td>Q1, Q11, Q16</td></tr>
+          <tr><td>2</td><td>Addition rule</td><td>Section 2.1 (c2), Example 2 (e2)</td><td>Q3, Q4, Q16</td></tr>
+          <tr><td>2</td><td>Multiplication rule</td><td>Section 2.2 (c2), Example 3 (e3)</td><td>Q10, Q13, Q14</td></tr>
+          <tr><td>2</td><td>Conditional probability</td><td>Section 2.2 (c2), Example 2 (e2)</td><td>Q3, Q4, Q10, Q11, Q16</td></tr>
+          <tr><td>2</td><td>Independence (including pairwise vs. mutual)</td><td>Section 2.3 (c2), Examples 2–3 (e2, e3)</td><td>Q4, Q5, Q8, Q13, Q14</td></tr>
+          <tr><td>3</td><td>Law of total probability</td><td>Section 3.1 (c3), Examples 4–5 (e4, e5)</td><td>Q6, Q7, Q8, Q12, Q14</td></tr>
+          <tr><td>3</td><td>Bayes' theorem</td><td>Section 3.2 (c3), Example 5 (e5)</td><td>Q6, Q7, Q8, Q12, Q14</td></tr>
+          <tr><td>4</td><td>Probability using permutations</td><td>Section 4.1 (c4), Examples 7–8 (e7, e8)</td><td>Q2, Q15</td></tr>
+          <tr><td>4</td><td>Probability using combinations</td><td>Section 4.1 (c4), Example 6 (e6)</td><td>Q7, Q9, Q10, Q11, Q12, Q16</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card card-hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>अवधारणा-से-ट्यूटोरियल मानचित्रण</h3>
+      <table>
+        <thead>
+          <tr><th>पाठ्यक्रम मद</th><th>व्यक्तिगत अवधारणा</th><th>शिक्षण एवं उदाहरण</th><th>अभ्यास प्रश्न</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>यादृच्छिक प्रयोग</td><td>अनुभाग 1.1 (c1), उदाहरण 1 (e1)</td><td>प्रश्न 1, प्रश्न 2</td></tr>
+          <tr><td>1</td><td>प्रतिदर्श समष्टि</td><td>अनुभाग 1.1 (c1), उदाहरण 1 (e1)</td><td>प्रश्न 1, प्रश्न 2, प्रश्न 11</td></tr>
+          <tr><td>1</td><td>असंभव, सरल एवं मिश्र घटनाएँ</td><td>अनुभाग 1.1 (c1), उदाहरण 1 (e1)</td><td>प्रश्न 1, प्रश्न 11, प्रश्न 16</td></tr>
+          <tr><td>2</td><td>योग नियम</td><td>अनुभाग 2.1 (c2), उदाहरण 2 (e2)</td><td>प्रश्न 3, प्रश्न 4, प्रश्न 16</td></tr>
+          <tr><td>2</td><td>गुणन नियम</td><td>अनुभाग 2.2 (c2), उदाहरण 3 (e3)</td><td>प्रश्न 10, प्रश्न 13, प्रश्न 14</td></tr>
+          <tr><td>2</td><td>सप्रतिबंध प्रायिकता</td><td>अनुभाग 2.2 (c2), उदाहरण 2 (e2)</td><td>प्रश्न 3, प्रश्न 4, प्रश्न 10, प्रश्न 11, प्रश्न 16</td></tr>
+          <tr><td>2</td><td>स्वतंत्रता (युग्मवार बनाम पारस्परिक सहित)</td><td>अनुभाग 2.3 (c2), उदाहरण 2–3 (e2, e3)</td><td>प्रश्न 4, प्रश्न 5, प्रश्न 8, प्रश्न 13, प्रश्न 14</td></tr>
+          <tr><td>3</td><td>संपूर्ण प्रायिकता का नियम</td><td>अनुभाग 3.1 (c3), उदाहरण 4–5 (e4, e5)</td><td>प्रश्न 6, प्रश्न 7, प्रश्न 8, प्रश्न 12, प्रश्न 14</td></tr>
+          <tr><td>3</td><td>बेज़ प्रमेय</td><td>अनुभाग 3.2 (c3), उदाहरण 5 (e5)</td><td>प्रश्न 6, प्रश्न 7, प्रश्न 8, प्रश्न 12, प्रश्न 14</td></tr>
+          <tr><td>4</td><td>क्रमचय का उपयोग कर प्रायिकता</td><td>अनुभाग 4.1 (c4), उदाहरण 7–8 (e7, e8)</td><td>प्रश्न 2, प्रश्न 15</td></tr>
+          <tr><td>4</td><td>संचय का उपयोग कर प्रायिकता</td><td>अनुभाग 4.1 (c4), उदाहरण 6 (e6)</td><td>प्रश्न 7, प्रश्न 9, प्रश्न 10, प्रश्न 11, प्रश्न 12, प्रश्न 16</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

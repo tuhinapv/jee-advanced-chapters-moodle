@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complex Numbers — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", Arial, sans-serif;
+    }
+    body {
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      max-width: 920px;
+      background-color: #FFFFFF;
+    }
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h1 {
+      font-size: 1.9rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      background-color: #F8FAFC;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.18rem;
+      color: #1E3A8A;
+    }
+    h4 {
+      font-size: 1.05rem;
+      color: #0D9488;
+    }
+    p {
+      margin: 0 0 0.9em 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    ul, ol {
+      margin: 0 0 1em 0;
+      padding-left: 1.5em;
+    }
+    li {
+      margin-bottom: 0.45em;
+    }
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .badge-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+    .badge-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+    .card {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+    .concept-card {
+      border-top: 4px solid #2563EB;
+      background-color: #F8FAFC;
+    }
+    .example-card {
+      border-top: 4px solid #0D9488;
+      background-color: #FFFFFF;
+    }
+    .question-card {
+      border: 1px solid #94A3B8;
+      border-left: 5px solid #1E293B;
+      background-color: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .hi-block {
+      border-top-color: #0D9488;
+    }
+    .formula-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+    .pitfall-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #166534;
+    }
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .svg-wrap {
+      margin: 16px auto;
+      padding: 12px;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      max-width: 560px;
+      width: 100%;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      text-align: center;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      table-layout: fixed;
+      word-wrap: break-word;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .meta-grid {
+      display: block;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .q-header {
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .q-type {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: #E2E8F0;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 8px 0 12px 0;
+    }
+    .options-list li {
+      padding: 4px 0;
+    }
+    mjx-container {
+      max-width: 100% !important;
+      white-space: normal !important;
+    }
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+      body {
+        padding: 0;
+        max-width: 100%;
+        font-size: 10.5pt;
+      }
+      .card {
+        box-shadow: none;
+        margin: 12px 0;
+        padding: 12px 14px;
+      }
+      .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .svg-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <!-- ==================== SECTION 1: TITLE & OVERVIEW ==================== -->
+  <section class="card">
+    <span class="lang-badge badge-en">English</span>
+    <h1>Complex Numbers — JEE Advanced Tutorial</h1>
+    <div class="meta-grid">
+      <p><strong>Exam Standard:</strong> JEE Advanced (Class 11–12 Mathematics)</p>
+      <p><strong>Chapter Scope:</strong> (1) Addition, multiplication, conjugation, and polar representation; (2) Modulus, principal argument, and their properties; (3) Triangle inequality and geometric interpretation of complex operations; (4) Cube roots of unity.</p>
+    </div>
+    <h3>Learning Objectives &amp; Chapter Overview</h3>
+    <p>Complex numbers extend the real number system \(\mathbb{R}\) to \(\mathbb{C}\) so that polynomial equations such as \(x^2 + 1 = 0\) possess solutions. Beyond algebra, every complex number corresponds to a point or position vector in the two-dimensional Argand plane, uniting algebra, trigonometry, and Euclidean geometry.</p>
+    <ul>
+      <li>Master algebraic operations, conjugation identities, and the conversion between Cartesian and polar forms.</li>
+      <li>Compute and manipulate modulus and principal argument accurately, including quadrant-sensitive argument rules.</li>
+      <li>Apply the triangle inequality and geometric interpretations (distance, perpendicular bisector, circle, and rotation) to solve optimization and locus problems.</li>
+      <li>Use algebraic and geometric properties of the cube roots of unity (\(1, \omega, \omega^2\)) in polynomial divisibility, sums, and equilateral-triangle geometry.</li>
+    </ul>
+  </section>
+
+  <section class="card hi-block">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <h2>सम्मिश्र संख्याएँ (Complex Numbers) — JEE Advanced ट्यूटोरियल</h2>
+    <div class="meta-grid">
+      <p><strong>परीक्षा स्तर:</strong> JEE Advanced (कक्षा 11–12 गणित)</p>
+      <p><strong>अध्याय क्षेत्र:</strong> (1) योग, गुणन, संयुग्मी तथा ध्रुवीय निरूपण; (2) मापांक, मुख्य कोणांक तथा उनके गुणधर्म; (3) त्रिभुज असमिका तथा सम्मिश्र संक्रियाओं की ज्यामितीय व्याख्या; (4) इकाई के घनमूल।</p>
+    </div>
+    <h3>अधिगम उद्देश्य एवं अध्याय अवलोकन</h3>
+    <p>सम्मिश्र संख्याएँ वास्तविक संख्या निकाय \(\mathbb{R}\) का \(\mathbb{C}\) तक विस्तार करती हैं, जिससे \(x^2 + 1 = 0\) जैसे बहुपद समीकरणों का हल संभव होता है। बीजगणित के अतिरिक्त, प्रत्येक सम्मिश्र संख्या द्वि-विमीय आर्गण्ड तल में एक बिंदु या स्थिति सदिश को निरूपित करती है, जो बीजगणित, त्रिकोणमिति और यूक्लिडीय ज्यामिति को जोड़ती है।</p>
+    <ul>
+      <li>बीजीय संक्रियाओं, संयुग्मी सर्वसमिकाओं तथा कार्तीय एवं ध्रुवीय रूपों के रूपांतरण में दक्षता प्राप्त करना।</li>
+      <li>मापांक और मुख्य कोणांक की सटीक गणना करना तथा चतुर्थांश-आधारित कोणांक नियमों का सही उपयोग करना।</li>
+      <li>इष्टतमीकरण और बिंदुपथ की समस्याओं को हल करने के लिए त्रिभुज असमिका तथा ज्यामितीय व्याख्या (दूरी, लंब समद्विभाजक, वृत्त और घूर्णन) का प्रयोग करना।</li>
+      <li>बहुपद विभाज्यता, योगफलों और समबाहु त्रिभुज की ज्यामिति में इकाई के घनमूलों (\(1, \omega, \omega^2\)) के बीजीय व ज्यामितीय गुणधर्मों का उपयोग करना।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 2: CONCEPTS & WORKED EXAMPLES ==================== -->
+  <h2>Part I: Core Concepts and Worked Examples &nbsp;|&nbsp; भाग I: मूल अवधारणाएँ एवं हल किए गए उदाहरण</h2>
+
+  <!-- CONCEPT C1 (EN) -->
+  <section class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="C1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Concept 1</span>
+    <h3>1. Addition, Multiplication, Conjugation, and Polar Representation</h3>
+    <p>A complex number \(z \in \mathbb{C}\) is written in standard Cartesian form as \(z = x + iy\), where \(x = \Re(z) \in \mathbb{R}\) is the real part, \(y = \Im(z) \in \mathbb{R}\) is the imaginary part, and \(i\) satisfies \(i^2 = -1\). Two complex numbers \(z_1 = x_1 + iy_1\) and \(z_2 = x_2 + iy_2\) are equal if and only if \(x_1 = x_2\) and \(y_1 = y_2\). Unlike \(\mathbb{R}\), \(\mathbb{C}\) has no total order compatible with field operations: inequalities such as \(z_1 &gt; z_2\) are meaningless unless both numbers are real.</p>
+
+    <h4>Algebraic Operations</h4>
+    <ul>
+      <li><strong>Addition &amp; Subtraction:</strong> \(z_1 \pm z_2 = (x_1 \pm x_2) + i(y_1 \pm y_2)\).</li>
+      <li><strong>Multiplication:</strong> \(z_1 z_2 = (x_1 x_2 - y_1 y_2) + i(x_1 y_2 + y_1 x_2)\).</li>
+      <li><strong>Multiplicative Inverse &amp; Division:</strong> For \(z = x + iy \neq 0\), the inverse is \(z^{-1} = \frac{x - iy}{x^2 + y^2} = \frac{\bar{z}}{|z|^2}\). Division is performed by multiplying numerator and denominator by the conjugate of the denominator: \(\frac{z_1}{z_2} = \frac{z_1 \bar{z}_2}{|z_2|^2}\) (\(z_2 \neq 0\)).</li>
+    </ul>
+
+    <h4>Complex Conjugation</h4>
+    <p>The conjugate of \(z = x + iy\) is \(\bar{z} = x - iy\), which represents reflection across the real axis in the Argand plane.</p>
+    <div class="formula-box">
+      <p><strong>Key Conjugation Identities:</strong></p>
+      <ul>
+        <li>\(\overline{(\bar{z})} = z\), \(\quad z + \bar{z} = 2\Re(z)\), \(\quad z - \bar{z} = 2i\Im(z)\), \(\quad z\bar{z} = x^2 + y^2 = |z|^2\).</li>
+        <li>\(\overline{z_1 \pm z_2} = \bar{z}_1 \pm \bar{z}_2\), \(\quad \overline{z_1 z_2} = \bar{z}_1 \bar{z}_2\), \(\quad \overline{\left(\frac{z_1}{z_2}\right)} = \frac{\bar{z}_1}{\bar{z}_2}\) (\(z_2 \neq 0\)), \(\quad \overline{(z^n)} = (\bar{z})^n\) (\(n \in \mathbb{Z}\)).</li>
+        <li>\(z\) is purely real if and only if \(z = \bar{z}\).</li>
+        <li>\(z\) is purely imaginary if and only if \(z = -\bar{z}\) and \(z \neq 0\).</li>
+      </ul>
+    </div>
+
+    <h4>Polar Representation</h4>
+    <p>Every non-zero complex number \(z = x + iy\) can be expressed in polar (trigonometric) form as:</p>
+    \[ z = r(\cos\theta + i\sin\theta) \]
+    <p>where \(r = \sqrt{x^2 + y^2} &gt; 0\) is the modulus and \(\theta\) is an argument of \(z\) satisfying \(\cos\theta = \frac{x}{r}\) and \(\sin\theta = \frac{y}{r}\). Polar form makes multiplication, division, and integer powers transparent:</p>
+    <div class="formula-box">
+      <p>For \(z_1 = r_1(\cos\theta_1 + i\sin\theta_1)\) and \(z_2 = r_2(\cos\theta_2 + i\sin\theta_2)\):</p>
+      \[ z_1 z_2 = r_1 r_2 \left[\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)\right], \qquad \frac{z_1}{z_2} = \frac{r_1}{r_2}\left[\cos(\theta_1 - \theta_2) + i\sin(\theta_1 - \theta_2)\right] \]
+      <p><strong>De Moivre's Identity (for \(n \in \mathbb{Z}\)):</strong> \((\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)\).</p>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="130" x2="390" y2="130" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="150" y1="20" x2="150" y2="245" stroke="#64748B" stroke-width="1.5"/>
+        <polygon points="390,130 382,126 382,134" fill="#64748B"/>
+        <polygon points="150,20 146,28 154,28" fill="#64748B"/>
+        <text x="368" y="148" font-size="12" fill="#1E293B" font-family="sans-serif">Re(z)</text>
+        <text x="158" y="30" font-size="12" fill="#1E293B" font-family="sans-serif">Im(z)</text>
+        <text x="136" y="146" font-size="12" fill="#1E293B" font-family="sans-serif">O</text>
+
+        <line x1="290" y1="50" x2="290" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="150" y1="50" x2="290" y2="50" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+        <line x1="150" y1="130" x2="290" y2="50" stroke="#2563EB" stroke-width="2.4"/>
+        <line x1="150" y1="130" x2="290" y2="210" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+
+        <path d="M 190 130 A 40 40 0 0 0 184 110" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+        <path d="M 186 130 A 36 36 0 0 1 181 148" fill="none" stroke="#0D9488" stroke-width="1.6"/>
+
+        <circle cx="290" cy="50" r="4.5" fill="#2563EB"/>
+        <circle cx="290" cy="210" r="4.5" fill="#0D9488"/>
+
+        <text x="298" y="48" font-size="13" font-weight="bold" fill="#2563EB" font-family="sans-serif">z = x + iy</text>
+        <text x="298" y="214" font-size="13" font-weight="bold" fill="#0D9488" font-family="sans-serif">z̄ = x − iy</text>
+        <text x="208" y="84" font-size="13" fill="#2563EB" font-family="sans-serif">r = |z|</text>
+        <text x="196" y="122" font-size="13" fill="#2563EB" font-family="sans-serif">θ</text>
+        <text x="192" y="148" font-size="12" fill="#0D9488" font-family="sans-serif">−θ</text>
+        <text x="215" y="145" font-size="12" fill="#475569" font-family="sans-serif">x</text>
+        <text x="296" y="95" font-size="12" fill="#475569" font-family="sans-serif">y</text>
+      </svg>
+      <div class="svg-caption">Figure 1: Polar representation of \(z = x + iy\) and its conjugate \(\bar{z} = x - iy\) in the Argand plane.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT C1 (HI) -->
+  <section class="card concept-card hi-block" data-tutorial-kind="concept" data-tutorial-id="C1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 1</span>
+    <h3>1. योग, गुणन, संयुग्मी तथा ध्रुवीय निरूपण</h3>
+    <p>एक सम्मिश्र संख्या \(z \in \mathbb{C}\) को मानक कार्तीय रूप में \(z = x + iy\) लिखा जाता है, जहाँ \(x = \Re(z) \in \mathbb{R}\) वास्तविक भाग है, \(y = \Im(z) \in \mathbb{R}\) काल्पनिक भाग है, तथा \(i\) संबंध \(i^2 = -1\) को संतुष्ट करता है। दो सम्मिश्र संख्याएँ \(z_1 = x_1 + iy_1\) और \(z_2 = x_2 + iy_2\) बराबर होती हैं यदि और केवल यदि \(x_1 = x_2\) और \(y_1 = y_2\) हों। \(\mathbb{R}\) के विपरीत, \(\mathbb{C}\) में कोई पूर्ण क्रमिक संबंध नहीं होता: \(z_1 &gt; z_2\) जैसी असमिकाएँ तब तक अर्थहीन हैं जब तक दोनों संख्याएँ वास्तविक न हों।</p>
+
+    <h4>बीजीय संक्रियाएँ</h4>
+    <ul>
+      <li><strong>योग एवं व्यवकलन:</strong> \(z_1 \pm z_2 = (x_1 \pm x_2) + i(y_1 \pm y_2)\)।</li>
+      <li><strong>गुणन:</strong> \(z_1 z_2 = (x_1 x_2 - y_1 y_2) + i(x_1 y_2 + y_1 x_2)\)।</li>
+      <li><strong>गुणात्मक प्रतिलोम एवं विभाजन:</strong> \(z = x + iy \neq 0\) के लिए, प्रतिलोम \(z^{-1} = \frac{x - iy}{x^2 + y^2} = \frac{\bar{z}}{|z|^2}\) होता है। विभाजन के लिए अंश और हर को हर के संयुग्मी से गुणा करते हैं: \(\frac{z_1}{z_2} = \frac{z_1 \bar{z}_2}{|z_2|^2}\) (\(z_2 \neq 0\))।</li>
+    </ul>
+
+    <h4>सम्मिश्र संयुग्मी (Complex Conjugation)</h4>
+    <p>\(z = x + iy\) का संयुग्मी \(\bar{z} = x - iy\) होता है, जो आर्गण्ड तल में वास्तविक अक्ष के परितः परावर्तन को दर्शाता है।</p>
+    <div class="formula-box">
+      <p><strong>प्रमुख संयुग्मी सर्वसमिकाएँ:</strong></p>
+      <ul>
+        <li>\(\overline{(\bar{z})} = z\), \(\quad z + \bar{z} = 2\Re(z)\), \(\quad z - \bar{z} = 2i\Im(z)\), \(\quad z\bar{z} = x^2 + y^2 = |z|^2\)।</li>
+        <li>\(\overline{z_1 \pm z_2} = \bar{z}_1 \pm \bar{z}_2\), \(\quad \overline{z_1 z_2} = \bar{z}_1 \bar{z}_2\), \(\quad \overline{\left(\frac{z_1}{z_2}\right)} = \frac{\bar{z}_1}{\bar{z}_2}\) (\(z_2 \neq 0\)), \(\quad \overline{(z^n)} = (\bar{z})^n\) (\(n \in \mathbb{Z}\))।</li>
+        <li>\(z\) शुद्ध वास्तविक होता है यदि और केवल यदि \(z = \bar{z}\)।</li>
+        <li>\(z\) शुद्ध काल्पनिक होता है यदि और केवल यदि \(z = -\bar{z}\) तथा \(z \neq 0\)।</li>
+      </ul>
+    </div>
+
+    <h4>ध्रुवीय निरूपण (Polar Representation)</h4>
+    <p>प्रत्येक शून्येतर सम्मिश्र संख्या \(z = x + iy\) को ध्रुवीय (त्रिकोणमितीय) रूप में निम्न प्रकार लिखा जा सकता है:</p>
+    \[ z = r(\cos\theta + i\sin\theta) \]
+    <p>जहाँ \(r = \sqrt{x^2 + y^2} &gt; 0\) मापांक है तथा \(\theta\), \(z\) का कोणांक है जो \(\cos\theta = \frac{x}{r}\) और \(\sin\theta = \frac{y}{r}\) को संतुष्ट करता है। ध्रुवीय रूप गुणन, विभाजन और पूर्णांक घातों को सरल बना देता है:</p>
+    <div class="formula-box">
+      <p>\(z_1 = r_1(\cos\theta_1 + i\sin\theta_1)\) और \(z_2 = r_2(\cos\theta_2 + i\sin\theta_2)\) के लिए:</p>
+      \[ z_1 z_2 = r_1 r_2 \left[\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)\right], \qquad \frac{z_1}{z_2} = \frac{r_1}{r_2}\left[\cos(\theta_1 - \theta_2) + i\sin(\theta_1 - \theta_2)\right] \]
+      <p><strong>द मुआव्र सर्वसमिका (\(n \in \mathbb{Z}\) के लिए):</strong> \((\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)\)।</p>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="130" x2="390" y2="130" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="150" y1="20" x2="150" y2="245" stroke="#64748B" stroke-width="1.5"/>
+        <polygon points="390,130 382,126 382,134" fill="#64748B"/>
+        <polygon points="150,20 146,28 154,28" fill="#64748B"/>
+        <text x="335" y="148" font-size="11" fill="#1E293B" font-family="sans-serif">वास्तविक अक्ष</text>
+        <text x="158" y="30" font-size="11" fill="#1E293B" font-family="sans-serif">काल्पनिक अक्ष</text>
+        <text x="136" y="146" font-size="12" fill="#1E293B" font-family="sans-serif">O</text>
+
+        <line x1="290" y1="50" x2="290" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="150" y1="50" x2="290" y2="50" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+        <line x1="150" y1="130" x2="290" y2="50" stroke="#2563EB" stroke-width="2.4"/>
+        <line x1="150" y1="130" x2="290" y2="210" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+
+        <path d="M 190 130 A 40 40 0 0 0 184 110" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+        <path d="M 186 130 A 36 36 0 0 1 181 148" fill="none" stroke="#0D9488" stroke-width="1.6"/>
+
+        <circle cx="290" cy="50" r="4.5" fill="#2563EB"/>
+        <circle cx="290" cy="210" r="4.5" fill="#0D9488"/>
+
+        <text x="298" y="48" font-size="13" font-weight="bold" fill="#2563EB" font-family="sans-serif">z = x + iy</text>
+        <text x="298" y="214" font-size="13" font-weight="bold" fill="#0D9488" font-family="sans-serif">z̄ = x − iy</text>
+        <text x="208" y="84" font-size="13" fill="#2563EB" font-family="sans-serif">r = |z|</text>
+        <text x="196" y="122" font-size="13" fill="#2563EB" font-family="sans-serif">θ</text>
+        <text x="192" y="148" font-size="12" fill="#0D9488" font-family="sans-serif">−θ</text>
+        <text x="215" y="145" font-size="12" fill="#475569" font-family="sans-serif">x</text>
+        <text x="296" y="95" font-size="12" fill="#475569" font-family="sans-serif">y</text>
+      </svg>
+      <div class="svg-caption">चित्र 1: आर्गण्ड तल में \(z = x + iy\) का ध्रुवीय निरूपण तथा इसका संयुग्मी \(\bar{z} = x - iy\)।</div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE E1 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E1" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 1</span>
+    <h4>Solving a Linear-Conjugate Equation in \(\mathbb{C}\)</h4>
+    <p><strong>Problem:</strong> Find the complex number \(z\) satisfying \(2z + (1 + i)\bar{z} = 7 - 5i\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Let \(z = x + iy\) with \(x, y \in \mathbb{R}\), so \(\bar{z} = x - iy\). Substituting into the equation:</p>
+    \[ 2(x + iy) + (1 + i)(x - iy) = 7 - 5i \]
+    <p>Expand the left-hand side:</p>
+    \[ (2x + 2iy) + (x - iy + ix + y) = (3x + y) + i(x + y) = 7 - 5i \]
+    <p>Equating real and imaginary parts gives the linear system:</p>
+    \[ 3x + y = 7 \quad \text{... (1)}, \qquad x + y = -5 \quad \text{... (2)} \]
+    <p>Subtracting (2) from (1): \(2x = 12 \implies x = 6\). Substituting back into (2): \(y = -5 - 6 = -11\).</p>
+    <p>Hence, \(z = 6 - 11i\). (Verification: \(2(6 - 11i) + (1 + i)(6 + 11i) = 12 - 22i + (-5 + 17i) = 7 - 5i\).)</p>
+  </article>
+
+  <!-- EXAMPLE E1 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E1" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 1</span>
+    <h4>\(\mathbb{C}\) में रैखिक-संयुग्मी समीकरण को हल करना</h4>
+    <p><strong>प्रश्न:</strong> समीकरण \(2z + (1 + i)\bar{z} = 7 - 5i\) को संतुष्ट करने वाली सम्मिश्र संख्या \(z\) ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>माना \(z = x + iy\) जहाँ \(x, y \in \mathbb{R}\), अतः \(\bar{z} = x - iy\)। समीकरण में रखने पर:</p>
+    \[ 2(x + iy) + (1 + i)(x - iy) = 7 - 5i \]
+    <p>बाएँ पक्ष का विस्तार करने पर:</p>
+    \[ (2x + 2iy) + (x - iy + ix + y) = (3x + y) + i(x + y) = 7 - 5i \]
+    <p>वास्तविक और काल्पनिक भागों की तुलना करने पर रैखिक समीकरण निकाय प्राप्त होता है:</p>
+    \[ 3x + y = 7 \quad \text{... (1)}, \qquad x + y = -5 \quad \text{... (2)} \]
+    <p>(1) में से (2) घटाने पर: \(2x = 12 \implies x = 6\)। समीकरण (2) में रखने पर: \(y = -5 - 6 = -11\)।</p>
+    <p>अतः \(z = 6 - 11i\)। (सत्यापन: \(2(6 - 11i) + (1 + i)(6 + 11i) = 12 - 22i + (-5 + 17i) = 7 - 5i\)।)</p>
+  </article>
+
+  <!-- EXAMPLE E2 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E2" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 2</span>
+    <h4>Polar Form and Integer Powers</h4>
+    <p><strong>Problem:</strong> Express \(z = \dfrac{(1 + i\sqrt{3})^6}{(1 - i)^4}\) in polar form \(r(\cos\theta + i\sin\theta)\) with \(\theta \in (-\pi, \pi]\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Convert the numerator base and denominator base into polar form first:</p>
+    <ul>
+      <li>\(1 + i\sqrt{3} = 2\left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)\).</li>
+      <li>\(1 - i = \sqrt{2}\left(\frac{1}{\sqrt{2}} - i\frac{1}{\sqrt{2}}\right) = \sqrt{2}\left(\cos\left(-\frac{\pi}{4}\right) + i\sin\left(-\frac{\pi}{4}\right)\right)\).</li>
+    </ul>
+    <p>Apply De Moivre's identity:</p>
+    \[ (1 + i\sqrt{3})^6 = 2^6\left(\cos 2\pi + i\sin 2\pi\right) = 64 \]
+    \[ (1 - i)^4 = (\sqrt{2})^4\left(\cos(-\pi) + i\sin(-\pi)\right) = 4(-1) = -4 \]
+    <p>Therefore, \(z = \frac{64}{-4} = -16\). Since \(-16\) lies on the negative real axis, its modulus is \(16\) and its principal argument is \(\pi\):</p>
+    \[ z = 16(\cos\pi + i\sin\pi) \]
+  </article>
+
+  <!-- EXAMPLE E2 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E2" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 2</span>
+    <h4>ध्रुवीय रूप एवं पूर्णांक घातें</h4>
+    <p><strong>प्रश्न:</strong> \(z = \dfrac{(1 + i\sqrt{3})^6}{(1 - i)^4}\) को ध्रुवीय रूप \(r(\cos\theta + i\sin\theta)\) में व्यक्त कीजिए, जहाँ \(\theta \in (-\pi, \pi]\)।</p>
+    <p><strong>हल:</strong></p>
+    <p>पहले अंश और हर के आधारों को ध्रुवीय रूप में परिवर्तित करते हैं:</p>
+    <ul>
+      <li>\(1 + i\sqrt{3} = 2\left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)\)।</li>
+      <li>\(1 - i = \sqrt{2}\left(\frac{1}{\sqrt{2}} - i\frac{1}{\sqrt{2}}\right) = \sqrt{2}\left(\cos\left(-\frac{\pi}{4}\right) + i\sin\left(-\frac{\pi}{4}\right)\right)\)।</li>
+    </ul>
+    <p>द मुआव्र सर्वसमिका लागू करने पर:</p>
+    \[ (1 + i\sqrt{3})^6 = 2^6\left(\cos 2\pi + i\sin 2\pi\right) = 64 \]
+    \[ (1 - i)^4 = (\sqrt{2})^4\left(\cos(-\pi) + i\sin(-\pi)\right) = 4(-1) = -4 \]
+    <p>अतः \(z = \frac{64}{-4} = -16\)। चूँकि \(-16\) ऋणात्मक वास्तविक अक्ष पर स्थित है, इसका मापांक \(16\) और मुख्य कोणांक \(\pi\) है:</p>
+    \[ z = 16(\cos\pi + i\sin\pi) \]
+  </article>
+
+  <!-- CONCEPT C2 (EN) -->
+  <section class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="C2" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Concept 2</span>
+    <h3>2. Modulus, Principal Argument, and Their Properties</h3>
+
+    <h4>Modulus and Its Properties</h4>
+    <p>For \(z = x + iy\), the modulus is \(|z| = \sqrt{x^2 + y^2} \ge 0\), representing the Euclidean distance of \(z\) from the origin. Note that \(|z| = 0 \iff z = 0\).</p>
+    <div class="formula-box">
+      <ul>
+        <li>\(|z| = |\bar{z}| = |-z|\), \(\quad |z|^2 = z\bar{z}\), \(\quad -|z| \le \Re(z) \le |z|\), \(\quad -|z| \le \Im(z) \le |z|\).</li>
+        <li>\(|z_1 z_2| = |z_1||z_2|\), \(\quad \left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}\) (\(z_2 \neq 0\)), \(\quad |z^n| = |z|^n\) (\(n \in \mathbb{Z}\), \(z \neq 0\) if \(n &lt; 0\)).</li>
+        <li><strong>Parallelogram Identity:</strong> \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)\).</li>
+        <li><strong>Expansion of \(|z_1 \pm z_2|^2\):</strong> \(|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\Re(z_1\bar{z}_2)\).</li>
+      </ul>
+    </div>
+
+    <h4>Principal Argument</h4>
+    <p>For \(z \neq 0\), infinitely many angles \(\theta\) satisfy \(z = r(\cos\theta + i\sin\theta)\), differing by integer multiples of \(2\pi\). The unique value lying in \((-\pi, \pi]\) is called the <strong>principal argument</strong>, denoted here by \(\arg(z)\). The argument of \(z = 0\) is undefined.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Location of \(z = x + iy\)</th>
+          <th>Reference Angle \(\alpha = \arctan\left(\left|\frac{y}{x}\right|\right)\)</th>
+          <th>Principal Argument \(\arg(z) \in (-\pi, \pi]\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Quadrant I (\(x &gt; 0, y &gt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(\alpha\)</td>
+        </tr>
+        <tr>
+          <td>Quadrant II (\(x &lt; 0, y &gt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(\pi - \alpha\)</td>
+        </tr>
+        <tr>
+          <td>Quadrant III (\(x &lt; 0, y &lt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(-(\pi - \alpha) = \alpha - \pi\)</td>
+        </tr>
+        <tr>
+          <td>Quadrant IV (\(x &gt; 0, y &lt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(-\alpha\)</td>
+        </tr>
+        <tr>
+          <td>Axes (\(x = 0\) or \(y = 0\), \(z \neq 0\))</td>
+          <td>—</td>
+          <td>\(0\) (\(x&gt;0\)); \(\frac{\pi}{2}\) (\(y&gt;0\)); \(\pi\) (\(x&lt;0\)); \(-\frac{\pi}{2}\) (\(y&lt;0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="130" x2="380" y2="130" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="210" y1="20" x2="210" y2="245" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="40" y1="130" x2="204" y2="130" stroke="#DC2626" stroke-width="2.5"/>
+        <circle cx="210" cy="130" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+        <text x="275" y="65" font-size="13" font-weight="bold" fill="#2563EB" font-family="sans-serif">Q I: θ = α</text>
+        <text x="90" y="65" font-size="13" font-weight="bold" fill="#2563EB" font-family="sans-serif">Q II: θ = π − α</text>
+        <text x="72" y="198" font-size="13" font-weight="bold" fill="#0D9488" font-family="sans-serif">Q III: θ = −(π − α)</text>
+        <text x="270" y="198" font-size="13" font-weight="bold" fill="#0D9488" font-family="sans-serif">Q IV: θ = −α</text>
+        <text x="52" y="120" font-size="11" font-weight="bold" fill="#DC2626" font-family="sans-serif">Branch cut: θ = π (from above)</text>
+        <text x="345" y="122" font-size="11" fill="#1E293B" font-family="sans-serif">θ = 0</text>
+        <text x="218" y="34" font-size="11" fill="#1E293B" font-family="sans-serif">θ = π/2</text>
+        <text x="218" y="236" font-size="11" fill="#1E293B" font-family="sans-serif">θ = −π/2</text>
+      </svg>
+      <div class="svg-caption">Figure 2: Principal argument \(\arg(z) \in (-\pi, \pi]\) across the four quadrants and branch cut along the negative real axis.</div>
+    </div>
+
+    <div class="pitfall-box">
+      <p><strong>Crucial JEE Advanced Warning on Principal Argument:</strong></p>
+      <p>The identities \(\arg(z_1 z_2) = \arg(z_1) + \arg(z_2) + 2k\pi\) and \(\arg(z_1/z_2) = \arg(z_1) - \arg(z_2) + 2k\pi\) require choosing \(k \in \{-1, 0, 1\}\) so the result lies in \((-\pi, \pi]\). Similarly, \(\arg(\bar{z}) = -\arg(z)\) holds <em>only when \(z\) is not a negative real number</em>; if \(z &lt; 0\), then \(\bar{z} = z &lt; 0\) and \(\arg(\bar{z}) = \arg(z) = \pi\).</p>
+    </div>
+  </section>
+
+  <!-- CONCEPT C2 (HI) -->
+  <section class="card concept-card hi-block" data-tutorial-kind="concept" data-tutorial-id="C2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 2</span>
+    <h3>2. मापांक, मुख्य कोणांक तथा उनके गुणधर्म</h3>
+
+    <h4>मापांक और उसके गुणधर्म</h4>
+    <p>\(z = x + iy\) के लिए मापांक \(|z| = \sqrt{x^2 + y^2} \ge 0\) होता है, जो मूलबिंदु से \(z\) की यूक्लिडीय दूरी को निरूपित करता है। ध्यान दें कि \(|z| = 0 \iff z = 0\)।</p>
+    <div class="formula-box">
+      <ul>
+        <li>\(|z| = |\bar{z}| = |-z|\), \(\quad |z|^2 = z\bar{z}\), \(\quad -|z| \le \Re(z) \le |z|\), \(\quad -|z| \le \Im(z) \le |z|\)।</li>
+        <li>\(|z_1 z_2| = |z_1||z_2|\), \(\quad \left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}\) (\(z_2 \neq 0\)), \(\quad |z^n| = |z|^n\) (\(n \in \mathbb{Z}\), यदि \(n &lt; 0\) तो \(z \neq 0\))।</li>
+        <li><strong>समांतर चतुर्भुज सर्वसमिका:</strong> \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)\)।</li>
+        <li><strong>\(|z_1 \pm z_2|^2\) का विस्तार:</strong> \(|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\Re(z_1\bar{z}_2)\)।</li>
+      </ul>
+    </div>
+
+    <h4>मुख्य कोणांक (Principal Argument)</h4>
+    <p>\(z \neq 0\) के लिए, \(z = r(\cos\theta + i\sin\theta)\) को संतुष्ट करने वाले अनंत कोण \(\theta\) होते हैं, जो \(2\pi\) के पूर्णांक गुणजों से भिन्न होते हैं। अंतराल \((-\pi, \pi]\) में स्थित अद्वितीय मान को <strong>मुख्य कोणांक</strong> कहते हैं, जिसे यहाँ \(\arg(z)\) द्वारा दर्शाया गया है। \(z = 0\) का कोणांक अपरिभाषित होता है।</p>
+    <table>
+      <thead>
+        <tr>
+          <th>\(z = x + iy\) की स्थिति</th>
+          <th>संदर्भ कोण \(\alpha = \arctan\left(\left|\frac{y}{x}\right|\right)\)</th>
+          <th>मुख्य कोणांक \(\arg(z) \in (-\pi, \pi]\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>चतुर्थांश I (\(x &gt; 0, y &gt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(\alpha\)</td>
+        </tr>
+        <tr>
+          <td>चतुर्थांश II (\(x &lt; 0, y &gt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(\pi - \alpha\)</td>
+        </tr>
+        <tr>
+          <td>चतुर्थांश III (\(x &lt; 0, y &lt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(-(\pi - \alpha) = \alpha - \pi\)</td>
+        </tr>
+        <tr>
+          <td>चतुर्थांश IV (\(x &gt; 0, y &lt; 0\))</td>
+          <td>\(0 &lt; \alpha &lt; \frac{\pi}{2}\)</td>
+          <td>\(-\alpha\)</td>
+        </tr>
+        <tr>
+          <td>अक्ष (\(x = 0\) या \(y = 0\), \(z \neq 0\))</td>
+          <td>—</td>
+          <td>\(0\) (\(x&gt;0\)); \(\frac{\pi}{2}\) (\(y&gt;0\)); \(\pi\) (\(x&lt;0\)); \(-\frac{\pi}{2}\) (\(y&lt;0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="130" x2="380" y2="130" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="210" y1="20" x2="210" y2="245" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="40" y1="130" x2="204" y2="130" stroke="#DC2626" stroke-width="2.5"/>
+        <circle cx="210" cy="130" r="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+        <text x="275" y="65" font-size="13" font-weight="bold" fill="#2563EB" font-family="sans-serif">Q I: θ = α</text>
+        <text x="90" y="65" font-size="13" font-weight="bold" fill="#2563EB" font-family="sans-serif">Q II: θ = π − α</text>
+        <text x="72" y="198" font-size="13" font-weight="bold" fill="#0D9488" font-family="sans-serif">Q III: θ = −(π − α)</text>
+        <text x="270" y="198" font-size="13" font-weight="bold" fill="#0D9488" font-family="sans-serif">Q IV: θ = −α</text>
+        <text x="45" y="120" font-size="10.5" font-weight="bold" fill="#DC2626" font-family="sans-serif">शाखा विच्छेद: θ = π (ऊपर से)</text>
+        <text x="345" y="122" font-size="11" fill="#1E293B" font-family="sans-serif">θ = 0</text>
+        <text x="218" y="34" font-size="11" fill="#1E293B" font-family="sans-serif">θ = π/2</text>
+        <text x="218" y="236" font-size="11" fill="#1E293B" font-family="sans-serif">θ = −π/2</text>
+      </svg>
+      <div class="svg-caption">चित्र 2: चारों चतुर्थांशों में मुख्य कोणांक \(\arg(z) \in (-\pi, \pi]\) तथा ऋणात्मक वास्तविक अक्ष पर शाखा विच्छेद।</div>
+    </div>
+
+    <div class="pitfall-box">
+      <p><strong>मुख्य कोणांक पर JEE Advanced की महत्वपूर्ण चेतावनी:</strong></p>
+      <p>सर्वसमिकाएँ \(\arg(z_1 z_2) = \arg(z_1) + \arg(z_2) + 2k\pi\) और \(\arg(z_1/z_2) = \arg(z_1) - \arg(z_2) + 2k\pi\) में \(k \in \{-1, 0, 1\}\) का चयन इस प्रकार करना होता है कि परिणाम \((-\pi, \pi]\) में रहे। इसी प्रकार, \(\arg(\bar{z}) = -\arg(z)\) <em>केवल तभी सत्य है जब \(z\) ऋणात्मक वास्तविक संख्या न हो</em>; यदि \(z &lt; 0\), तो \(\bar{z} = z &lt; 0\) और \(\arg(\bar{z}) = \arg(z) = \pi\) होता है।</p>
+    </div>
+  </section>
+
+  <!-- EXAMPLE E3 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E3" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 3</span>
+    <h4>Using the Parallelogram Identity for Modulus and Angle</h4>
+    <p><strong>Problem:</strong> Given \(|z_1| = 2\), \(|z_2| = 3\), and \(|z_1 + z_2| = \sqrt{19}\), find \(|z_1 - z_2|\) and the angle \(\phi \in [0, \pi]\) between the position vectors of \(z_1\) and \(z_2\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>By the parallelogram identity:</p>
+    \[ |z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\left(|z_1|^2 + |z_2|^2\right) \]
+    \[ 19 + |z_1 - z_2|^2 = 2(4 + 9) = 26 \implies |z_1 - z_2|^2 = 7 \implies |z_1 - z_2| = \sqrt{7} \]
+    <p>Next, using \(|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2|z_1||z_2|\cos\phi\):</p>
+    \[ 19 = 4 + 9 + 2(2)(3)\cos\phi \implies 12\cos\phi = 6 \implies \cos\phi = \frac{1}{2} \]
+    <p>Since \(\phi \in [0, \pi]\), we obtain \(\phi = \frac{\pi}{3}\).</p>
+  </article>
+
+  <!-- EXAMPLE E3 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E3" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 3</span>
+    <h4>मापांक और कोण के लिए समांतर चतुर्भुज सर्वसमिका का उपयोग</h4>
+    <p><strong>प्रश्न:</strong> दिया गया है \(|z_1| = 2\), \(|z_2| = 3\) और \(|z_1 + z_2| = \sqrt{19}\)। \(|z_1 - z_2|\) तथा \(z_1\) और \(z_2\) के स्थिति सदिशों के बीच का कोण \(\phi \in [0, \pi]\) ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>समांतर चतुर्भुज सर्वसमिका से:</p>
+    \[ |z_1 + z_2|^2 + |z_1 - z_2|^2 = 2\left(|z_1|^2 + |z_2|^2\right) \]
+    \[ 19 + |z_1 - z_2|^2 = 2(4 + 9) = 26 \implies |z_1 - z_2|^2 = 7 \implies |z_1 - z_2| = \sqrt{7} \]
+    <p>अब, \(|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2|z_1||z_2|\cos\phi\) का उपयोग करने पर:</p>
+    \[ 19 = 4 + 9 + 2(2)(3)\cos\phi \implies 12\cos\phi = 6 \implies \cos\phi = \frac{1}{2} \]
+    <p>चूँकि \(\phi \in [0, \pi]\), हमें \(\phi = \frac{\pi}{3}\) प्राप्त होता है।</p>
+  </article>
+
+  <!-- EXAMPLE E4 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E4" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 4</span>
+    <h4>Principal Argument of Products and Conjugates</h4>
+    <p><strong>Problem:</strong> Let \(z_1 = -1 + i\sqrt{3}\) and \(z_2 = -2\). Compute \(\arg(z_1)\), \(\arg(\bar{z}_1)\), \(\arg(z_2)\), \(\arg(\bar{z}_2)\), and \(\arg(z_1^2)\), and explain why \(\arg(z_1^2) \neq 2\arg(z_1)\).</p>
+    <p><strong>Solution:</strong></p>
+    <ul>
+      <li>\(z_1 = -1 + i\sqrt{3}\) lies in Quadrant II with \(\alpha = \arctan(\sqrt{3}) = \frac{\pi}{3}\), so \(\arg(z_1) = \pi - \frac{\pi}{3} = \frac{2\pi}{3}\).</li>
+      <li>\(\bar{z}_1 = -1 - i\sqrt{3}\) lies in Quadrant III, so \(\arg(\bar{z}_1) = -\frac{2\pi}{3} = -\arg(z_1)\).</li>
+      <li>\(z_2 = -2\) lies on the negative real axis, so \(\arg(z_2) = \pi\). Since \(\bar{z}_2 = -2\) as well, \(\arg(\bar{z}_2) = \pi \neq -\arg(z_2)\).</li>
+      <li>\(z_1^2 = (-1 + i\sqrt{3})^2 = 1 - 3 - 2i\sqrt{3} = -2 - 2i\sqrt{3}\), which lies in Quadrant III with reference angle \(\frac{\pi}{3}\). Thus \(\arg(z_1^2) = -\frac{2\pi}{3}\).</li>
+    </ul>
+    <p>Here \(2\arg(z_1) = \frac{4\pi}{3} \notin (-\pi, \pi]\), so we must subtract \(2\pi\) to restore the principal range: \(\frac{4\pi}{3} - 2\pi = -\frac{2\pi}{3}\).</p>
+  </article>
+
+  <!-- EXAMPLE E4 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E4" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 4</span>
+    <h4>गुणनफलों और संयुग्मियों का मुख्य कोणांक</h4>
+    <p><strong>प्रश्न:</strong> माना \(z_1 = -1 + i\sqrt{3}\) और \(z_2 = -2\) हैं। \(\arg(z_1)\), \(\arg(\bar{z}_1)\), \(\arg(z_2)\), \(\arg(\bar{z}_2)\) और \(\arg(z_1^2)\) की गणना कीजिए, तथा समझाइए कि \(\arg(z_1^2) \neq 2\arg(z_1)\) क्यों है।</p>
+    <p><strong>हल:</strong></p>
+    <ul>
+      <li>\(z_1 = -1 + i\sqrt{3}\) चतुर्थांश II में है जहाँ \(\alpha = \arctan(\sqrt{3}) = \frac{\pi}{3}\), अतः \(\arg(z_1) = \pi - \frac{\pi}{3} = \frac{2\pi}{3}\)।</li>
+      <li>\(\bar{z}_1 = -1 - i\sqrt{3}\) चतुर्थांश III में है, अतः \(\arg(\bar{z}_1) = -\frac{2\pi}{3} = -\arg(z_1)\)।</li>
+      <li>\(z_2 = -2\) ऋणात्मक वास्तविक अक्ष पर है, अतः \(\arg(z_2) = \pi\)। चूँकि \(\bar{z}_2 = -2\) ही है, इसलिए \(\arg(\bar{z}_2) = \pi \neq -\arg(z_2)\)।</li>
+      <li>\(z_1^2 = (-1 + i\sqrt{3})^2 = 1 - 3 - 2i\sqrt{3} = -2 - 2i\sqrt{3}\), जो चतुर्थांश III में संदर्भ कोण \(\frac{\pi}{3}\) के साथ स्थित है। अतः \(\arg(z_1^2) = -\frac{2\pi}{3}\)।</li>
+    </ul>
+    <p>यहाँ \(2\arg(z_1) = \frac{4\pi}{3} \notin (-\pi, \pi]\), इसलिए मुख्य परिसर में लाने के लिए \(2\pi\) घटाना आवश्यक है: \(\frac{4\pi}{3} - 2\pi = -\frac{2\pi}{3}\)।</p>
+  </article>
+
+  <!-- CONCEPT C3 (EN) -->
+  <section class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="C3" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Concept 3</span>
+    <h3>3. Triangle Inequality and Geometric Interpretation of Complex Operations</h3>
+
+    <h4>Vector Interpretation &amp; Triangle Inequality</h4>
+    <p>Identifying \(z = x + iy\) with the point \(P(x, y)\) or position vector \(\vec{OP}\) gives immediate geometric meaning to complex arithmetic:</p>
+    <ul>
+      <li>\(z_1 + z_2\) corresponds to vector addition via the parallelogram law.</li>
+      <li>\(z_1 - z_2\) corresponds to the directed vector from \(z_2\) to \(z_1\); hence \(|z_1 - z_2|\) is the Euclidean distance between \(z_1\) and \(z_2\).</li>
+    </ul>
+    <div class="formula-box">
+      <p><strong>Triangle Inequality (for all \(z_1, z_2 \in \mathbb{C}\)):</strong></p>
+      \[ \big||z_1| - |z_2|\big| \le |z_1 + z_2| \le |z_1| + |z_2|, \qquad \big||z_1| - |z_2|\big| \le |z_1 - z_2| \le |z_1| + |z_2| \]
+      <p><strong>Equality Conditions (assuming \(z_1, z_2 \neq 0\)):</strong></p>
+      <ul>
+        <li>\(|z_1 + z_2| = |z_1| + |z_2| \iff \arg(z_1) = \arg(z_2)\) (same ray from origin; \(z_1/z_2 &gt; 0\)).</li>
+        <li>\(|z_1 + z_2| = \big||z_1| - |z_2|\big| \iff |\arg(z_1) - \arg(z_2)| = \pi\) (opposite rays from origin; \(z_1/z_2 &lt; 0\)).</li>
+        <li>\(|z_1 - z_2| = \big||z_1| - |z_2|\big| \iff \arg(z_1) = \arg(z_2)\); and \(|z_1 - z_2| = |z_1| + |z_2| \iff |\arg(z_1) - \arg(z_2)| = \pi\).</li>
+      </ul>
+    </div>
+
+    <h4>Multiplication as Scaling &amp; Rotation (Rotation Theorem)</h4>
+    <p>Multiplying \(z\) by \(w = r(\cos\theta + i\sin\theta)\) scales \(|z|\) by \(r\) and rotates \(\vec{OP}\) counterclockwise by \(\theta\) about the origin. More generally, rotating a segment \(\vec{P_0 P_1}\) (representing \(z_1 - z_0\)) counterclockwise by angle \(\theta\) about pivot \(z_0\) to align with \(\vec{P_0 P_2}\) (representing \(z_2 - z_0\)) gives:</p>
+    \[ \frac{z_2 - z_0}{z_1 - z_0} = \frac{|z_2 - z_0|}{|z_1 - z_0|}(\cos\theta + i\sin\theta) \]
+
+    <h4>Fundamental Loci in the Argand Plane</h4>
+    <ul>
+      <li>\(|z - z_0| = R\) (\(R &gt; 0\)): Circle with centre \(z_0\) and radius \(R\).</li>
+      <li>\(|z - z_1| = |z - z_2|\) (\(z_1 \neq z_2\)): Perpendicular bisector of the segment joining \(z_1\) and \(z_2\).</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="205" x2="390" y2="205" stroke="#64748B" stroke-width="1.3"/>
+        <line x1="70" y1="20" x2="70" y2="235" stroke="#64748B" stroke-width="1.3"/>
+        <text x="55" y="220" font-size="12" fill="#1E293B" font-family="sans-serif">O</text>
+
+        <line x1="70" y1="205" x2="220" y2="175" stroke="#2563EB" stroke-width="2.2"/>
+        <line x1="70" y1="205" x2="155" y2="75" stroke="#0D9488" stroke-width="2.2"/>
+        <line x1="220" y1="175" x2="305" y2="45" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <line x1="155" y1="75" x2="305" y2="45" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <line x1="70" y1="205" x2="305" y2="45" stroke="#1E293B" stroke-width="2.4"/>
+        <line x1="220" y1="175" x2="155" y2="75" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="3,3"/>
+
+        <circle cx="220" cy="175" r="4" fill="#2563EB"/>
+        <circle cx="155" cy="75" r="4" fill="#0D9488"/>
+        <circle cx="305" cy="45" r="4.5" fill="#1E293B"/>
+
+        <text x="228" y="182" font-size="12" font-weight="bold" fill="#2563EB" font-family="sans-serif">z₁</text>
+        <text x="135" y="68" font-size="12" font-weight="bold" fill="#0D9488" font-family="sans-serif">z₂</text>
+        <text x="312" y="48" font-size="12" font-weight="bold" fill="#1E293B" font-family="sans-serif">z₁ + z₂</text>
+        <text x="195" y="112" font-size="11" fill="#DC2626" font-family="sans-serif">|z₁ − z₂|</text>
+      </svg>
+      <div class="svg-caption">Figure 3: Parallelogram law for \(z_1 + z_2\), distance \(|z_1 - z_2|\), and the triangle inequality \(|z_1 + z_2| \le |z_1| + |z_2|\).</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT C3 (HI) -->
+  <section class="card concept-card hi-block" data-tutorial-kind="concept" data-tutorial-id="C3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 3</span>
+    <h3>3. त्रिभुज असमिका तथा सम्मिश्र संक्रियाओं की ज्यामितीय व्याख्या</h3>
+
+    <h4>सदिश व्याख्या एवं त्रिभुज असमिका</h4>
+    <p>\(z = x + iy\) को बिंदु \(P(x, y)\) या स्थिति सदिश \(\vec{OP}\) से जोड़ने पर सम्मिश्र अंकगणित को प्रत्यक्ष ज्यामितीय अर्थ प्राप्त होता है:</p>
+    <ul>
+      <li>\(z_1 + z_2\) समांतर चतुर्भुज नियम द्वारा सदिश योग को दर्शाता है।</li>
+      <li>\(z_1 - z_2\), \(z_2\) से \(z_1\) की ओर दिष्ट सदिश को दर्शाता है; अतः \(|z_1 - z_2|\), \(z_1\) और \(z_2\) के बीच की यूक्लिडीय दूरी है।</li>
+    </ul>
+    <div class="formula-box">
+      <p><strong>त्रिभुज असमिका (सभी \(z_1, z_2 \in \mathbb{C}\) के लिए):</strong></p>
+      \[ \big||z_1| - |z_2|\big| \le |z_1 + z_2| \le |z_1| + |z_2|, \qquad \big||z_1| - |z_2|\big| \le |z_1 - z_2| \le |z_1| + |z_2| \]
+      <p><strong>समता की शर्तें (\(z_1, z_2 \neq 0\) मानते हुए):</strong></p>
+      <ul>
+        <li>\(|z_1 + z_2| = |z_1| + |z_2| \iff \arg(z_1) = \arg(z_2)\) (मूलबिंदु से एक ही किरण पर; \(z_1/z_2 &gt; 0\))।</li>
+        <li>\(|z_1 + z_2| = \big||z_1| - |z_2|\big| \iff |\arg(z_1) - \arg(z_2)| = \pi\) (मूलबिंदु से विपरीत किरणों पर; \(z_1/z_2 &lt; 0\))।</li>
+        <li>\(|z_1 - z_2| = \big||z_1| - |z_2|\big| \iff \arg(z_1) = \arg(z_2)\); तथा \(|z_1 - z_2| = |z_1| + |z_2| \iff |\arg(z_1) - \arg(z_2)| = \pi\)।</li>
+      </ul>
+    </div>
+
+    <h4>स्केलन और घूर्णन के रूप में गुणन (घूर्णन प्रमेय)</h4>
+    <p>\(z\) को \(w = r(\cos\theta + i\sin\theta)\) से गुणा करने पर \(|z|\) का \(r\) गुना स्केलन होता है और \(\vec{OP}\) मूलबिंदु के परितः वामावर्त दिशा में \(\theta\) कोण से घूमता है। व्यापक रूप में, शीर्ष \(z_0\) के परितः रेखाखंड \(\vec{P_0 P_1}\) (जो \(z_1 - z_0\) को दर्शाता है) को वामावर्त \(\theta\) कोण से घुमाकर \(\vec{P_0 P_2}\) (जो \(z_2 - z_0\) को दर्शाता है) की दिशा में लाने पर:</p>
+    \[ \frac{z_2 - z_0}{z_1 - z_0} = \frac{|z_2 - z_0|}{|z_1 - z_0|}(\cos\theta + i\sin\theta) \]
+
+    <h4>आर्गण्ड तल में आधारभूत बिंदुपथ</h4>
+    <ul>
+      <li>\(|z - z_0| = R\) (\(R &gt; 0\)): केंद्र \(z_0\) और त्रिज्या \(R\) वाला वृत्त।</li>
+      <li>\(|z - z_1| = |z - z_2|\) (\(z_1 \neq z_2\)): \(z_1\) और \(z_2\) को मिलाने वाले रेखाखंड का लंब समद्विभाजक।</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="205" x2="390" y2="205" stroke="#64748B" stroke-width="1.3"/>
+        <line x1="70" y1="20" x2="70" y2="235" stroke="#64748B" stroke-width="1.3"/>
+        <text x="55" y="220" font-size="12" fill="#1E293B" font-family="sans-serif">O</text>
+
+        <line x1="70" y1="205" x2="220" y2="175" stroke="#2563EB" stroke-width="2.2"/>
+        <line x1="70" y1="205" x2="155" y2="75" stroke="#0D9488" stroke-width="2.2"/>
+        <line x1="220" y1="175" x2="305" y2="45" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <line x1="155" y1="75" x2="305" y2="45" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <line x1="70" y1="205" x2="305" y2="45" stroke="#1E293B" stroke-width="2.4"/>
+        <line x1="220" y1="175" x2="155" y2="75" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="3,3"/>
+
+        <circle cx="220" cy="175" r="4" fill="#2563EB"/>
+        <circle cx="155" cy="75" r="4" fill="#0D9488"/>
+        <circle cx="305" cy="45" r="4.5" fill="#1E293B"/>
+
+        <text x="228" y="182" font-size="12" font-weight="bold" fill="#2563EB" font-family="sans-serif">z₁</text>
+        <text x="135" y="68" font-size="12" font-weight="bold" fill="#0D9488" font-family="sans-serif">z₂</text>
+        <text x="312" y="48" font-size="12" font-weight="bold" fill="#1E293B" font-family="sans-serif">z₁ + z₂</text>
+        <text x="195" y="112" font-size="11" fill="#DC2626" font-family="sans-serif">|z₁ − z₂|</text>
+      </svg>
+      <div class="svg-caption">चित्र 3: \(z_1 + z_2\) के लिए समांतर चतुर्भुज नियम, दूरी \(|z_1 - z_2|\) तथा त्रिभुज असमिका \(|z_1 + z_2| \le |z_1| + |z_2|\)।</div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE E5 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E5" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 5</span>
+    <h4>Extremum via the Triangle Inequality</h4>
+    <p><strong>Problem:</strong> If \(|z - 3 + 4i| \le 2\), find the maximum and minimum values of \(|z + 1 - i|\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Rewrite \(z + 1 - i\) in terms of \(w = z - 3 + 4i\):</p>
+    \[ z + 1 - i = (z - 3 + 4i) + (4 - 5i) = w + c \]
+    <p>where \(|w| \le 2\) and \(c = 4 - 5i\), so \(|c| = \sqrt{4^2 + (-5)^2} = \sqrt{41}\).</p>
+    <ul>
+      <li><strong>Maximum value:</strong> By the triangle inequality, \(|w + c| \le |w| + |c| \le 2 + \sqrt{41}\). Equality is achieved when \(w = \frac{2}{\sqrt{41}}(4 - 5i)\) (same direction as \(c\)).</li>
+      <li><strong>Minimum value:</strong> By the reverse triangle inequality, \(|w + c| \ge \big||c| - |w|\big|\). Since \(|w| \le 2 &lt; \sqrt{41} = |c|\), we have \(|c| - |w| \ge \sqrt{41} - 2 &gt; 0\). Equality is achieved when \(w = -\frac{2}{\sqrt{41}}(4 - 5i)\) (opposite direction to \(c\)).</li>
+    </ul>
+    <p>Thus, the maximum is \(\sqrt{41} + 2\) and the minimum is \(\sqrt{41} - 2\).</p>
+  </article>
+
+  <!-- EXAMPLE E5 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E5" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 5</span>
+    <h4>त्रिभुज असमिका द्वारा चरम मान ज्ञात करना</h4>
+    <p><strong>प्रश्न:</strong> यदि \(|z - 3 + 4i| \le 2\), तो \(|z + 1 - i|\) का अधिकतम और न्यूनतम मान ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(z + 1 - i\) को \(w = z - 3 + 4i\) के पदों में लिखने पर:</p>
+    \[ z + 1 - i = (z - 3 + 4i) + (4 - 5i) = w + c \]
+    <p>जहाँ \(|w| \le 2\) और \(c = 4 - 5i\), अतः \(|c| = \sqrt{4^2 + (-5)^2} = \sqrt{41}\)।</p>
+    <ul>
+      <li><strong>अधिकतम मान:</strong> त्रिभुज असमिका से, \(|w + c| \le |w| + |c| \le 2 + \sqrt{41}\)। समता तब प्राप्त होती है जब \(w = \frac{2}{\sqrt{41}}(4 - 5i)\) (\(c\) की ही दिशा में)।</li>
+      <li><strong>न्यूनतम मान:</strong> व्युत्क्रम त्रिभुज असमिका से, \(|w + c| \ge \big||c| - |w|\big|\)। चूँकि \(|w| \le 2 &lt; \sqrt{41} = |c|\), इसलिए \(|c| - |w| \ge \sqrt{41} - 2 &gt; 0\)। समता तब प्राप्त होती है जब \(w = -\frac{2}{\sqrt{41}}(4 - 5i)\) (\(c\) के विपरीत दिशा में)।</li>
+    </ul>
+    <p>अतः अधिकतम मान \(\sqrt{41} + 2\) और न्यूनतम मान \(\sqrt{41} - 2\) है।</p>
+  </article>
+
+  <!-- EXAMPLE E6 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E6" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 6</span>
+    <h4>Applying the Rotation Theorem to an Equilateral Triangle</h4>
+    <p><strong>Problem:</strong> Two vertices of an equilateral triangle are \(z_1 = 1 + 2i\) and \(z_2 = 3 + 4i\). Find the two possible positions of the third vertex \(z_3\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>The side vector from \(z_1\) to \(z_2\) is \(z_2 - z_1 = 2 + 2i\). Rotating this vector about \(z_1\) by \(\pm \frac{\pi}{3}\) without changing its length yields \(z_3 - z_1\):</p>
+    \[ z_3 - z_1 = (z_2 - z_1)\left(\cos\frac{\pi}{3} \pm i\sin\frac{\pi}{3}\right) = (2 + 2i)\left(\frac{1}{2} \pm i\frac{\sqrt{3}}{2}\right) = (1 + i)(1 \pm i\sqrt{3}) \]
+    <ul>
+      <li><strong>Case 1 (\(+\) sign):</strong> \(z_3 - z_1 = (1 - \sqrt{3}) + i(1 + \sqrt{3})\), giving \(z_3 = (2 - \sqrt{3}) + i(3 + \sqrt{3})\).</li>
+      <li><strong>Case 2 (\(-\) sign):</strong> \(z_3 - z_1 = (1 + \sqrt{3}) + i(1 - \sqrt{3})\), giving \(z_3 = (2 + \sqrt{3}) + i(3 - \sqrt{3})\).</li>
+    </ul>
+  </article>
+
+  <!-- EXAMPLE E6 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E6" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 6</span>
+    <h4>समबाहु त्रिभुज पर घूर्णन प्रमेय का अनुप्रयोग</h4>
+    <p><strong>प्रश्न:</strong> एक समबाहु त्रिभुज के दो शीर्ष \(z_1 = 1 + 2i\) और \(z_2 = 3 + 4i\) हैं। तीसरे शीर्ष \(z_3\) की दो संभावित स्थितियाँ ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(z_1\) से \(z_2\) की ओर भुजा सदिश \(z_2 - z_1 = 2 + 2i\) है। इसकी लंबाई बदले बिना इसे \(z_1\) के परितः \(\pm \frac{\pi}{3}\) कोण से घुमाने पर \(z_3 - z_1\) प्राप्त होता है:</p>
+    \[ z_3 - z_1 = (z_2 - z_1)\left(\cos\frac{\pi}{3} \pm i\sin\frac{\pi}{3}\right) = (2 + 2i)\left(\frac{1}{2} \pm i\frac{\sqrt{3}}{2}\right) = (1 + i)(1 \pm i\sqrt{3}) \]
+    <ul>
+      <li><strong>स्थिति 1 (\(+\) चिह्न):</strong> \(z_3 - z_1 = (1 - \sqrt{3}) + i(1 + \sqrt{3})\), जिससे \(z_3 = (2 - \sqrt{3}) + i(3 + \sqrt{3})\)।</li>
+      <li><strong>स्थिति 2 (\(-\) चिह्न):</strong> \(z_3 - z_1 = (1 + \sqrt{3}) + i(1 - \sqrt{3})\), जिससे \(z_3 = (2 + \sqrt{3}) + i(3 - \sqrt{3})\)।</li>
+    </ul>
+  </article>
+
+  <!-- CONCEPT C4 (EN) -->
+  <section class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="C4" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English — Concept 4</span>
+    <h3>4. Cube Roots of Unity</h3>
+    <p>The cube roots of unity are the solutions of \(z^3 = 1\), which factors as \((z - 1)(z^2 + z + 1) = 0\). Solving the quadratic factor gives the three roots:</p>
+    \[ 1, \qquad \omega = -\frac{1}{2} + i\frac{\sqrt{3}}{2} = \cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}, \qquad \omega^2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2} = \cos\left(-\frac{2\pi}{3}\right) + i\sin\left(-\frac{2\pi}{3}\right) \]
+    <p>Note that either non-real root can be labeled \(\omega\), and the other is then \(\omega^2 = \bar{\omega} = \frac{1}{\omega}\).</p>
+
+    <div class="formula-box">
+      <p><strong>Essential Algebraic Properties:</strong></p>
+      <ul>
+        <li>\(\omega^3 = 1\) and \(1 + \omega + \omega^2 = 0\).</li>
+        <li>For \(n \in \mathbb{Z}\): \(\omega^{3n} = 1\), \(\omega^{3n+1} = \omega\), \(\omega^{3n+2} = \omega^2\).</li>
+        <li>\(1 + \omega^n + \omega^{2n} = 3\) if \(3 \mid n\), and \(1 + \omega^n + \omega^{2n} = 0\) if \(3 \nmid n\).</li>
+        <li>\(a^3 + b^3 = (a + b)(a + b\omega)(a + b\omega^2)\), \(\quad a^3 - b^3 = (a - b)(a - b\omega)(a - b\omega^2)\).</li>
+        <li>\(a^2 + b^2 + c^2 - ab - bc - ca = (a + b\omega + c\omega^2)(a + b\omega^2 + c\omega)\).</li>
+      </ul>
+    </div>
+
+    <h4>Geometric Meaning</h4>
+    <p>In the Argand plane, \(1, \omega, \omega^2\) lie on the unit circle \(|z| = 1\) at angles \(0, \frac{2\pi}{3}, -\frac{2\pi}{3}\), forming the vertices of an equilateral triangle of side \(\sqrt{3}\) with centroid and circumcentre at the origin. Consequently, any three complex numbers \(z_1, z_2, z_3\) form an equilateral triangle if and only if:</p>
+    \[ z_1^2 + z_2^2 + z_3^2 = z_1 z_2 + z_2 z_3 + z_3 z_1 \]
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 360 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="130" x2="320" y2="130" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="180" y1="20" x2="180" y2="240" stroke="#94A3B8" stroke-width="1.2"/>
+        <circle cx="180" cy="130" r="80" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+        <polygon points="260,130 140,60.7 140,199.3" fill="#EFF6FF" fill-opacity="0.6" stroke="#2563EB" stroke-width="2.2"/>
+        <line x1="180" y1="130" x2="260" y2="130" stroke="#0D9488" stroke-width="1.5"/>
+        <line x1="180" y1="130" x2="140" y2="60.7" stroke="#0D9488" stroke-width="1.5"/>
+        <line x1="180" y1="130" x2="140" y2="199.3" stroke="#0D9488" stroke-width="1.5"/>
+
+        <circle cx="260" cy="130" r="4.5" fill="#2563EB"/>
+        <circle cx="140" cy="60.7" r="4.5" fill="#2563EB"/>
+        <circle cx="140" cy="199.3" r="4.5" fill="#2563EB"/>
+
+        <text x="268" y="124" font-size="13" font-weight="bold" fill="#1E293B" font-family="sans-serif">1</text>
+        <text x="122" y="54" font-size="13" font-weight="bold" fill="#1E293B" font-family="sans-serif">ω</text>
+        <text x="116" y="214" font-size="13" font-weight="bold" fill="#1E293B" font-family="sans-serif">ω²</text>
+        <text x="192" y="116" font-size="11" fill="#0D9488" font-family="sans-serif">120°</text>
+        <text x="166" y="144" font-size="11" fill="#475569" font-family="sans-serif">O</text>
+      </svg>
+      <div class="svg-caption">Figure 4: Cube roots of unity \(1, \omega, \omega^2\) forming an equilateral triangle on the unit circle \(|z| = 1\).</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT C4 (HI) -->
+  <section class="card concept-card hi-block" data-tutorial-kind="concept" data-tutorial-id="C4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 4</span>
+    <h3>4. इकाई के घनमूल (Cube Roots of Unity)</h3>
+    <p>इकाई के घनमूल समीकरण \(z^3 = 1\) के हल होते हैं, जिसका गुणनखंडन \((z - 1)(z^2 + z + 1) = 0\) है। द्विघात गुणनखंड को हल करने पर तीन मूल प्राप्त होते हैं:</p>
+    \[ 1, \qquad \omega = -\frac{1}{2} + i\frac{\sqrt{3}}{2} = \cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}, \qquad \omega^2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2} = \cos\left(-\frac{2\pi}{3}\right) + i\sin\left(-\frac{2\pi}{3}\right) \]
+    <p>ध्यान दें कि दोनों अवास्तविक मूलों में से किसी को भी \(\omega\) कहा जा सकता है, और दूसरा मूल \(\omega^2 = \bar{\omega} = \frac{1}{\omega}\) होता है।</p>
+
+    <div class="formula-box">
+      <p><strong>प्रमुख बीजीय गुणधर्म:</strong></p>
+      <ul>
+        <li>\(\omega^3 = 1\) तथा \(1 + \omega + \omega^2 = 0\)।</li>
+        <li>\(n \in \mathbb{Z}\) के लिए: \(\omega^{3n} = 1\), \(\omega^{3n+1} = \omega\), \(\omega^{3n+2} = \omega^2\)।</li>
+        <li>\(1 + \omega^n + \omega^{2n} = 3\) यदि \(3 \mid n\), तथा \(1 + \omega^n + \omega^{2n} = 0\) यदि \(3 \nmid n\)।</li>
+        <li>\(a^3 + b^3 = (a + b)(a + b\omega)(a + b\omega^2)\), \(\quad a^3 - b^3 = (a - b)(a - b\omega)(a - b\omega^2)\)।</li>
+        <li>\(a^2 + b^2 + c^2 - ab - bc - ca = (a + b\omega + c\omega^2)(a + b\omega^2 + c\omega)\)।</li>
+      </ul>
+    </div>
+
+    <h4>ज्यामितीय अर्थ</h4>
+    <p>आर्गण्ड तल में \(1, \omega, \omega^2\) इकाई वृत्त \(|z| = 1\) पर क्रमशः \(0, \frac{2\pi}{3}, -\frac{2\pi}{3}\) कोणों पर स्थित होते हैं और \(\sqrt{3}\) भुजा वाले एक समबाहु त्रिभुज के शीर्ष बनाते हैं जिसका केंद्रक और परिकेंद्र मूलबिंदु पर होता है। परिणामस्वरूप, कोई भी तीन सम्मिश्र संख्याएँ \(z_1, z_2, z_3\) एक समबाहु त्रिभुज बनाती हैं यदि और केवल यदि:</p>
+    \[ z_1^2 + z_2^2 + z_3^2 = z_1 z_2 + z_2 z_3 + z_3 z_1 \]
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 360 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="130" x2="320" y2="130" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="180" y1="20" x2="180" y2="240" stroke="#94A3B8" stroke-width="1.2"/>
+        <circle cx="180" cy="130" r="80" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+        <polygon points="260,130 140,60.7 140,199.3" fill="#EFF6FF" fill-opacity="0.6" stroke="#2563EB" stroke-width="2.2"/>
+        <line x1="180" y1="130" x2="260" y2="130" stroke="#0D9488" stroke-width="1.5"/>
+        <line x1="180" y1="130" x2="140" y2="60.7" stroke="#0D9488" stroke-width="1.5"/>
+        <line x1="180" y1="130" x2="140" y2="199.3" stroke="#0D9488" stroke-width="1.5"/>
+
+        <circle cx="260" cy="130" r="4.5" fill="#2563EB"/>
+        <circle cx="140" cy="60.7" r="4.5" fill="#2563EB"/>
+        <circle cx="140" cy="199.3" r="4.5" fill="#2563EB"/>
+
+        <text x="268" y="124" font-size="13" font-weight="bold" fill="#1E293B" font-family="sans-serif">1</text>
+        <text x="122" y="54" font-size="13" font-weight="bold" fill="#1E293B" font-family="sans-serif">ω</text>
+        <text x="116" y="214" font-size="13" font-weight="bold" fill="#1E293B" font-family="sans-serif">ω²</text>
+        <text x="192" y="116" font-size="11" fill="#0D9488" font-family="sans-serif">120°</text>
+        <text x="166" y="144" font-size="11" fill="#475569" font-family="sans-serif">O</text>
+      </svg>
+      <div class="svg-caption">चित्र 4: इकाई वृत्त \(|z| = 1\) पर समबाहु त्रिभुज बनाते हुए इकाई के घनमूल \(1, \omega, \omega^2\)।</div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE E7 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E7" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 7</span>
+    <h4>Algebraic Sums with Cube Roots of Unity</h4>
+    <p><strong>Problem:</strong> Evaluate \((1 - \omega + \omega^2)^5 + (1 + \omega - \omega^2)^5\) and \(\sum_{k=1}^{10} (\omega^k + \omega^{2k})^2\), where \(\omega\) is a non-real cube root of unity.</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>Part 1:</strong> Using \(1 + \omega + \omega^2 = 0\), we have \(1 + \omega^2 = -\omega\) and \(1 + \omega = -\omega^2\). Thus:</p>
+    \[ (1 - \omega + \omega^2)^5 + (1 + \omega - \omega^2)^5 = (-2\omega)^5 + (-2\omega^2)^5 = -32(\omega^5 + \omega^{10}) \]
+    <p>Since \(\omega^5 = \omega^2\) and \(\omega^{10} = \omega\), this equals \(-32(\omega^2 + \omega) = -32(-1) = 32\).</p>
+    <p><strong>Part 2:</strong> For each integer \(k\), if \(3 \mid k\), then \(\omega^k = \omega^{2k} = 1\), so \((\omega^k + \omega^{2k})^2 = (1 + 1)^2 = 4\). If \(3 \nmid k\), then \(\omega^k + \omega^{2k} = -1\), so \((\omega^k + \omega^{2k})^2 = (-1)^2 = 1\). Among \(k \in \{1, 2, \dots, 10\}\), there are \(3\) multiples of \(3\) (\(3, 6, 9\)) and \(7\) non-multiples. Hence:</p>
+    \[ \sum_{k=1}^{10} (\omega^k + \omega^{2k})^2 = 3(4) + 7(1) = 19 \]
+  </article>
+
+  <!-- EXAMPLE E7 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E7" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 7</span>
+    <h4>इकाई के घनमूलों के साथ बीजीय योगफल</h4>
+    <p><strong>प्रश्न:</strong> \((1 - \omega + \omega^2)^5 + (1 + \omega - \omega^2)^5\) तथा \(\sum_{k=1}^{10} (\omega^k + \omega^{2k})^2\) का मान ज्ञात कीजिए, जहाँ \(\omega\) इकाई का एक अवास्तविक घनमूल है।</p>
+    <p><strong>हल:</strong></p>
+    <p><strong>भाग 1:</strong> \(1 + \omega + \omega^2 = 0\) का उपयोग करने पर, \(1 + \omega^2 = -\omega\) और \(1 + \omega = -\omega^2\)। अतः:</p>
+    \[ (1 - \omega + \omega^2)^5 + (1 + \omega - \omega^2)^5 = (-2\omega)^5 + (-2\omega^2)^5 = -32(\omega^5 + \omega^{10}) \]
+    <p>चूँकि \(\omega^5 = \omega^2\) और \(\omega^{10} = \omega\), यह \(-32(\omega^2 + \omega) = -32(-1) = 32\) के बराबर है।</p>
+    <p><strong>भाग 2:</strong> प्रत्येक पूर्णांक \(k\) के लिए, यदि \(3 \mid k\), तो \(\omega^k = \omega^{2k} = 1\), अतः \((\omega^k + \omega^{2k})^2 = (1 + 1)^2 = 4\)। यदि \(3 \nmid k\), तो \(\omega^k + \omega^{2k} = -1\), अतः \((\omega^k + \omega^{2k})^2 = (-1)^2 = 1\)। \(k \in \{1, 2, \dots, 10\}\) में, \(3\) के \(3\) गुणज (\(3, 6, 9\)) और \(7\) अगुणज हैं। अतः:</p>
+    \[ \sum_{k=1}^{10} (\omega^k + \omega^{2k})^2 = 3(4) + 7(1) = 19 \]
+  </article>
+
+  <!-- EXAMPLE E8 (EN) -->
+  <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="E8" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 8</span>
+    <h4>Equilateral Triangle Centred at a Given Point</h4>
+    <p><strong>Problem:</strong> If \(z_1, z_2, z_3\) are the vertices of an equilateral triangle with centroid at \(z_0 = 2 - i\) and \(z_1 = 4 + i\), find \(z_2\) and \(z_3\), and verify \(z_1^2 + z_2^2 + z_3^2 = z_1 z_2 + z_2 z_3 + z_3 z_1\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Shift the origin to the centroid by setting \(w_k = z_k - z_0\). Then \(w_1 = (4 + i) - (2 - i) = 2 + 2i\). Since \(w_1, w_2, w_3\) form an equilateral triangle centred at \(0\), they satisfy \(w_2 = w_1\omega\) and \(w_3 = w_1\omega^2\):</p>
+    \[ w_2 = (2 + 2i)\left(-\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = (1 + i)(-1 + i\sqrt{3}) = (-1 - \sqrt{3}) + i(\sqrt{3} - 1) \]
+    \[ w_3 = (2 + 2i)\left(-\frac{1}{2} - i\frac{\sqrt{3}}{2}\right) = (1 + i)(-1 - i\sqrt{3}) = (-1 + \sqrt{3}) - i(1 + \sqrt{3}) \]
+    <p>Adding \(z_0 = 2 - i\) gives \(z_2 = (1 - \sqrt{3}) + i(\sqrt{3} - 2)\) and \(z_3 = (1 + \sqrt{3}) - i(2 + \sqrt{3})\).</p>
+    <p>Finally, the identity \(z_1^2 + z_2^2 + z_3^2 - (z_1 z_2 + z_2 z_3 + z_3 z_1) = 0\) is translation-invariant, so it reduces to:</p>
+    \[ w_1^2 + w_2^2 + w_3^2 - (w_1 w_2 + w_2 w_3 + w_3 w_1) = w_1^2(1 + \omega^2 + \omega) - w_1^2(\omega + 1 + \omega^2) = 0 \]
+  </article>
+
+  <!-- EXAMPLE E8 (HI) -->
+  <article class="card example-card hi-block" data-tutorial-kind="example" data-tutorial-id="E8" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 8</span>
+    <h4>दिए गए बिंदु पर केंद्रित समबाहु त्रिभुज</h4>
+    <p><strong>प्रश्न:</strong> यदि \(z_1, z_2, z_3\) एक समबाहु त्रिभुज के शीर्ष हैं जिसका केंद्रक \(z_0 = 2 - i\) पर है तथा \(z_1 = 4 + i\) है, तो \(z_2\) और \(z_3\) ज्ञात कीजिए, और \(z_1^2 + z_2^2 + z_3^2 = z_1 z_2 + z_2 z_3 + z_3 z_1\) सत्यापित कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>\(w_k = z_k - z_0\) रखकर मूलबिंदु को केंद्रक पर स्थानांतरित करते हैं। तब \(w_1 = (4 + i) - (2 - i) = 2 + 2i\)। चूँकि \(w_1, w_2, w_3\) केंद्र \(0\) वाला एक समबाहु त्रिभुज बनाते हैं, इसलिए \(w_2 = w_1\omega\) और \(w_3 = w_1\omega^2\):</p>
+    \[ w_2 = (2 + 2i)\left(-\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = (1 + i)(-1 + i\sqrt{3}) = (-1 - \sqrt{3}) + i(\sqrt{3} - 1) \]
+    \[ w_3 = (2 + 2i)\left(-\frac{1}{2} - i\frac{\sqrt{3}}{2}\right) = (1 + i)(-1 - i\sqrt{3}) = (-1 + \sqrt{3}) - i(1 + \sqrt{3}) \]
+    <p>\(z_0 = 2 - i\) जोड़ने पर \(z_2 = (1 - \sqrt{3}) + i(\sqrt{3} - 2)\) तथा \(z_3 = (1 + \sqrt{3}) - i(2 + \sqrt{3})\) प्राप्त होता है।</p>
+    <p>अंततः, सर्वसमिका \(z_1^2 + z_2^2 + z_3^2 - (z_1 z_2 + z_2 z_3 + z_3 z_1) = 0\) स्थानांतरण-निश्चर है, अतः यह निम्न में बदल जाती है:</p>
+    \[ w_1^2 + w_2^2 + w_3^2 - (w_1 w_2 + w_2 w_3 + w_3 w_1) = w_1^2(1 + \omega^2 + \omega) - w_1^2(\omega + 1 + \omega^2) = 0 \]
+  </article>
+
+  <!-- ==================== SECTION 3: PRACTICE QUESTIONS ==================== -->
+  <h2>Part II: Practice Questions &nbsp;|&nbsp; भाग II: अभ्यास प्रश्न</h2>
+
+  <div class="card">
+    <span class="lang-badge badge-en">English — Response Instructions</span>
+    <p><strong>Question Formats:</strong> (1) <em>Single-Correct (SCQ)</em>: exactly one of (A)–(D) is correct. (2) <em>Multiple-Correct (MCQ)</em>: one or more of (A)–(D) are correct; list all correct options. (3) <em>Numerical-Value (NVQ)</em>: answer is an exact non-negative integer unless decimal precision is explicitly specified.</p>
+  </div>
+  <div class="card hi-block">
+    <span class="lang-badge badge-hi">हिन्दी — उत्तर निर्देश</span>
+    <p><strong>प्रश्न प्रारूप:</strong> (1) <em>एकल-सही (SCQ)</em>: (A)–(D) में से ठीक एक विकल्प सही है। (2) <em>बहु-सही (MCQ)</em>: (A)–(D) में से एक या अधिक विकल्प सही हैं; सभी सही विकल्प लिखें। (3) <em>संख्यात्मक मान (NVQ)</em>: उत्तर एक सटीक ऋणेतर पूर्णांक है जब तक दशमलव शुद्धता स्पष्ट रूप से न दी गई हो।</p>
+  </div>
+
+  <!-- Q1 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 1 <span class="q-type">SCQ</span></div>
+    <p>If \(z = \dfrac{1 + 2i}{1 - (1 - i)^2}\), then \(\Re(z) + \Im(z)\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(2\)</li>
+      <li>(D) \(-1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Compute \((1 - i)^2 = 1 - 2i + i^2 = -2i\). Thus the denominator is \(1 - (-2i) = 1 + 2i\). Hence \(z = \frac{1 + 2i}{1 + 2i} = 1 + 0i\), so \(\Re(z) + \Im(z) = 1 + 0 = 1\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 1 <span class="q-type">SCQ</span></div>
+    <p>यदि \(z = \dfrac{1 + 2i}{1 - (1 - i)^2}\), तो \(\Re(z) + \Im(z)\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(2\)</li>
+      <li>(D) \(-1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \((1 - i)^2 = 1 - 2i + i^2 = -2i\) की गणना करें। अतः हर \(1 - (-2i) = 1 + 2i\) है। इसलिए \(z = \frac{1 + 2i}{1 + 2i} = 1 + 0i\), जिससे \(\Re(z) + \Im(z) = 1 + 0 = 1\)।</p>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 2 <span class="q-type">SCQ</span></div>
+    <p>If \(z = \dfrac{\sqrt{3} + i}{1 - i\sqrt{3}}\), then \(z^{2025}\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(1\)</li>
+      <li>(B) \(-1\)</li>
+      <li>(C) \(i\)</li>
+      <li>(D) \(-i\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> In polar form, \(\sqrt{3} + i = 2\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right)\) and \(1 - i\sqrt{3} = 2\left(\cos\left(-\frac{\pi}{3}\right) + i\sin\left(-\frac{\pi}{3}\right)\right)\). Dividing gives \(z = \cos\left(\frac{\pi}{6} + \frac{\pi}{3}\right) + i\sin\left(\frac{\pi}{6} + \frac{\pi}{3}\right) = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2} = i\). Since \(2025 = 4(506) + 1\), we get \(z^{2025} = i^{2025} = i\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 2 <span class="q-type">SCQ</span></div>
+    <p>यदि \(z = \dfrac{\sqrt{3} + i}{1 - i\sqrt{3}}\), तो \(z^{2025}\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(1\)</li>
+      <li>(B) \(-1\)</li>
+      <li>(C) \(i\)</li>
+      <li>(D) \(-i\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> ध्रुवीय रूप में, \(\sqrt{3} + i = 2\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right)\) तथा \(1 - i\sqrt{3} = 2\left(\cos\left(-\frac{\pi}{3}\right) + i\sin\left(-\frac{\pi}{3}\right)\right)\)। विभाजन करने पर \(z = \cos\left(\frac{\pi}{6} + \frac{\pi}{3}\right) + i\sin\left(\frac{\pi}{6} + \frac{\pi}{3}\right) = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2} = i\)। चूँकि \(2025 = 4(506) + 1\), अतः \(z^{2025} = i^{2025} = i\)।</p>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q3" data-tutorial-language="english" data-syllabus-items="1,2,4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 3 <span class="q-type">MCQ</span></div>
+    <p>Let \(z\) be a non-zero complex number satisfying \(z^2 = \bar{z}\). Which of the following statements is/are TRUE?</p>
+    <ul class="options-list">
+      <li>(A) \(|z| = 1\)</li>
+      <li>(B) \(z^3 = 1\)</li>
+      <li>(C) There are exactly \(2\) non-real solutions</li>
+      <li>(D) The sum of all solutions is \(1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Taking modulus on \(z^2 = \bar{z}\) gives \(|z|^2 = |\bar{z}| = |z|\). Since \(z \neq 0\), \(|z| = 1\), so (A) is true. Then \(z\bar{z} = 1 \implies \bar{z} = 1/z\), so \(z^2 = 1/z \implies z^3 = 1\), making (B) true. The solutions of \(z^3 = 1\) are \(1, \omega, \omega^2\), of which \(\omega\) and \(\omega^2\) are non-real, so (C) is true. Their sum is \(1 + \omega + \omega^2 = 0 \neq 1\), so (D) is false.</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,4">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 3 <span class="q-type">MCQ</span></div>
+    <p>माना \(z\) एक शून्येतर सम्मिश्र संख्या है जो \(z^2 = \bar{z}\) को संतुष्ट करती है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(|z| = 1\)</li>
+      <li>(B) \(z^3 = 1\)</li>
+      <li>(C) इसके ठीक \(2\) अवास्तविक हल हैं</li>
+      <li>(D) सभी हलों का योगफल \(1\) है</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(z^2 = \bar{z}\) का मापांक लेने पर \(|z|^2 = |\bar{z}| = |z|\) प्राप्त होता है। चूँकि \(z \neq 0\), अतः \(|z| = 1\), इसलिए (A) सत्य है। तब \(z\bar{z} = 1 \implies \bar{z} = 1/z\), अतः \(z^2 = 1/z \implies z^3 = 1\), जिससे (B) सत्य है। \(z^3 = 1\) के हल \(1, \omega, \omega^2\) हैं, जिनमें से \(\omega\) और \(\omega^2\) अवास्तविक हैं, अतः (C) सत्य है। इनका योगफल \(1 + \omega + \omega^2 = 0 \neq 1\) है, अतः (D) असत्य है।</p>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q4" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 4 <span class="q-type">NVQ</span></div>
+    <p>How many complex numbers \(z\) satisfy the equation \(z^2 + 2\bar{z} = 0\)?</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Let \(z = x + iy\) (\(x, y \in \mathbb{R}\)). Then \((x^2 - y^2 + 2x) + i(2xy - 2y) = 0\). Equating the imaginary part to zero gives \(2y(x - 1) = 0\), so \(y = 0\) or \(x = 1\). If \(y = 0\), then \(x^2 + 2x = 0 \implies x = 0, -2\) (giving \(z = 0, -2\)). If \(x = 1\), then \(1 - y^2 + 2 = 0 \implies y = \pm\sqrt{3}\) (giving \(z = 1 \pm i\sqrt{3}\)). Thus there are \(4\) solutions.</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 4 <span class="q-type">NVQ</span></div>
+    <p>समीकरण \(z^2 + 2\bar{z} = 0\) को कितनी सम्मिश्र संख्याएँ \(z\) संतुष्ट करती हैं?</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 4</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> माना \(z = x + iy\) (\(x, y \in \mathbb{R}\))। तब \((x^2 - y^2 + 2x) + i(2xy - 2y) = 0\)। काल्पनिक भाग को शून्य के बराबर रखने पर \(2y(x - 1) = 0\), अतः \(y = 0\) या \(x = 1\)। यदि \(y = 0\), तो \(x^2 + 2x = 0 \implies x = 0, -2\) (अर्थात \(z = 0, -2\))। यदि \(x = 1\), तो \(1 - y^2 + 2 = 0 \implies y = \pm\sqrt{3}\) (अर्थात \(z = 1 \pm i\sqrt{3}\))। अतः कुल \(4\) हल हैं।</p>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 5 <span class="q-type">SCQ</span></div>
+    <p>If \(z_1\) and \(z_2\) are two non-zero complex numbers such that \(|z_1 + z_2| = |z_1 - z_2|\), then the principal argument of \(\dfrac{z_1}{z_2}\) can be:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(\dfrac{\pi}{4}\)</li>
+      <li>(C) \(\dfrac{\pi}{2}\)</li>
+      <li>(D) \(\pi\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Squaring \(|z_1 + z_2| = |z_1 - z_2|\) gives \(|z_1|^2 + |z_2|^2 + 2\Re(z_1\bar{z}_2) = |z_1|^2 + |z_2|^2 - 2\Re(z_1\bar{z}_2)\), so \(\Re(z_1\bar{z}_2) = 0\). Dividing by \(|z_2|^2 &gt; 0\) gives \(\Re(z_1/z_2) = 0\). Since \(z_1/z_2 \neq 0\), it is purely imaginary, so \(\arg(z_1/z_2) = \pm\frac{\pi}{2}\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 5 <span class="q-type">SCQ</span></div>
+    <p>यदि \(z_1\) और \(z_2\) दो शून्येतर सम्मिश्र संख्याएँ इस प्रकार हैं कि \(|z_1 + z_2| = |z_1 - z_2|\), तो \(\dfrac{z_1}{z_2}\) का मुख्य कोणांक हो सकता है:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(\dfrac{\pi}{4}\)</li>
+      <li>(C) \(\dfrac{\pi}{2}\)</li>
+      <li>(D) \(\pi\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(|z_1 + z_2| = |z_1 - z_2|\) का वर्ग करने पर \(|z_1|^2 + |z_2|^2 + 2\Re(z_1\bar{z}_2) = |z_1|^2 + |z_2|^2 - 2\Re(z_1\bar{z}_2)\), अतः \(\Re(z_1\bar{z}_2) = 0\)। \(|z_2|^2 &gt; 0\) से भाग देने पर \(\Re(z_1/z_2) = 0\)। चूँकि \(z_1/z_2 \neq 0\), यह शुद्ध काल्पनिक है, अतः \(\arg(z_1/z_2) = \pm\frac{\pi}{2}\)।</p>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q6" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 6 <span class="q-type">MCQ</span></div>
+    <p>Let \(z_1, z_2\) be non-zero complex numbers with principal arguments in \((-\pi, \pi]\). Which of the following statements is/are ALWAYS true?</p>
+    <ul class="options-list">
+      <li>(A) \(|\bar{z}_1 + z_2| = |z_1 + \bar{z}_2|\)</li>
+      <li>(B) \(\arg(\bar{z}_1) = -\arg(z_1)\)</li>
+      <li>(C) If \(|z_1| = |z_2| = 1\) and \(z_1 \neq \pm z_2\), then \(\Re\left(\dfrac{z_1 - z_2}{z_1 + z_2}\right) = 0\)</li>
+      <li>(D) \(\arg(z_1 z_2) = \arg(z_1) + \arg(z_2)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For (A), \(|\bar{z}_1 + z_2| = |\overline{\bar{z}_1 + z_2}| = |z_1 + \bar{z}_2|\), always true. For (B), if \(z_1 = -1\), \(\arg(\bar{z}_1) = \arg(z_1) = \pi \neq -\pi\), so false. For (C), since \(|z_1|=|z_2|=1\), \(\bar{z}_k = 1/z_k\); thus \(\overline{\left(\frac{z_1 - z_2}{z_1 + z_2}\right)} = \frac{1/z_1 - 1/z_2}{1/z_1 + 1/z_2} = \frac{z_2 - z_1}{z_2 + z_1} = -\frac{z_1 - z_2}{z_1 + z_2}\), so its real part is \(0\), always true. For (D), if \(z_1 = z_2 = i\), \(\arg(z_1 z_2) = \pi\)? Actually \(\pi/2 + \pi/2 = \pi\), while for \(z_1 = z_2 = -1 + i\) (\(\arg = 3\pi/4\)), \(\arg(z_1 z_2) = -\pi/2 \neq 3\pi/2\), so false.</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 6 <span class="q-type">MCQ</span></div>
+    <p>माना \(z_1, z_2\) शून्येतर सम्मिश्र संख्याएँ हैं जिनके मुख्य कोणांक \((-\pi, \pi]\) में हैं। निम्नलिखित में से कौन-सा/से कथन सदैव सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(|\bar{z}_1 + z_2| = |z_1 + \bar{z}_2|\)</li>
+      <li>(B) \(\arg(\bar{z}_1) = -\arg(z_1)\)</li>
+      <li>(C) यदि \(|z_1| = |z_2| = 1\) और \(z_1 \neq \pm z_2\), तो \(\Re\left(\dfrac{z_1 - z_2}{z_1 + z_2}\right) = 0\)</li>
+      <li>(D) \(\arg(z_1 z_2) = \arg(z_1) + \arg(z_2)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> (A) के लिए, \(|\bar{z}_1 + z_2| = |\overline{\bar{z}_1 + z_2}| = |z_1 + \bar{z}_2|\), जो सदैव सत्य है। (B) के लिए, यदि \(z_1 = -1\), तो \(\arg(\bar{z}_1) = \arg(z_1) = \pi \neq -\pi\), अतः असत्य है। (C) के लिए, चूँकि \(|z_1|=|z_2|=1\), \(\bar{z}_k = 1/z_k\); अतः \(\overline{\left(\frac{z_1 - z_2}{z_1 + z_2}\right)} = \frac{1/z_1 - 1/z_2}{1/z_1 + 1/z_2} = -\frac{z_1 - z_2}{z_1 + z_2}\), इसलिए इसका वास्तविक भाग \(0\) है, जो सदैव सत्य है। (D) के लिए, \(z_1 = z_2 = -1 + i\) (\(\arg = 3\pi/4\)) लेने पर \(\arg(z_1 z_2) = -\pi/2 \neq 3\pi/2\), अतः असत्य है।</p>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q7" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 7 <span class="q-type">NVQ</span></div>
+    <p>If \(z = \dfrac{(3 + 4i)(1 - i)^3}{(1 + 2i)^2}\), find \(|z|^2\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 8</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using modulus properties, \(|z| = \frac{|3 + 4i|\,|1 - i|^3}{|1 + 2i|^2}\). Here \(|3 + 4i| = \sqrt{9 + 16} = 5\), \(|1 - i| = \sqrt{2}\), and \(|1 + 2i| = \sqrt{5}\). Therefore, \(|z| = \frac{5 \cdot (\sqrt{2})^3}{(\sqrt{5})^2} = \frac{5 \cdot 2\sqrt{2}}{5} = 2\sqrt{2}\), so \(|z|^2 = 8\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 7 <span class="q-type">NVQ</span></div>
+    <p>यदि \(z = \dfrac{(3 + 4i)(1 - i)^3}{(1 + 2i)^2}\), तो \(|z|^2\) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 8</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> मापांक के गुणधर्मों से, \(|z| = \frac{|3 + 4i|\,|1 - i|^3}{|1 + 2i|^2}\)। यहाँ \(|3 + 4i| = \sqrt{9 + 16} = 5\), \(|1 - i| = \sqrt{2}\), तथा \(|1 + 2i| = \sqrt{5}\)। अतः \(|z| = \frac{5 \cdot (\sqrt{2})^3}{(\sqrt{5})^2} = 2\sqrt{2}\), जिससे \(|z|^2 = 8\)।</p>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q8" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 8 <span class="q-type">SCQ</span></div>
+    <p>For \(\alpha \in (\pi, 2\pi)\), the principal argument of \(z = (1 + \cos\alpha) + i\sin\alpha\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{\alpha}{2}\)</li>
+      <li>(B) \(\pi - \dfrac{\alpha}{2}\)</li>
+      <li>(C) \(\dfrac{\alpha}{2} - \pi\)</li>
+      <li>(D) \(-\dfrac{\alpha}{2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Factor using half-angle identities: \(z = 2\cos^2\frac{\alpha}{2} + 2i\sin\frac{\alpha}{2}\cos\frac{\alpha}{2} = 2\cos\frac{\alpha}{2}\left(\cos\frac{\alpha}{2} + i\sin\frac{\alpha}{2}\right)\). Since \(\alpha \in (\pi, 2\pi)\), we have \(\frac{\alpha}{2} \in \left(\frac{\pi}{2}, \pi\right)\), so \(\cos\frac{\alpha}{2} &lt; 0\). Writing \(r = -2\cos\frac{\alpha}{2} &gt; 0\), we get \(z = r\left(-\cos\frac{\alpha}{2} - i\sin\frac{\alpha}{2}\right) = r\left[\cos\left(\frac{\alpha}{2} - \pi\right) + i\sin\left(\frac{\alpha}{2} - \pi\right)\right]\). Since \(\frac{\alpha}{2} - \pi \in \left(-\frac{\pi}{2}, 0\right) \subset (-\pi, \pi]\), the principal argument is \(\frac{\alpha}{2} - \pi\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 8 <span class="q-type">SCQ</span></div>
+    <p>\(\alpha \in (\pi, 2\pi)\) के लिए, \(z = (1 + \cos\alpha) + i\sin\alpha\) का मुख्य कोणांक है:</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{\alpha}{2}\)</li>
+      <li>(B) \(\pi - \dfrac{\alpha}{2}\)</li>
+      <li>(C) \(\dfrac{\alpha}{2} - \pi\)</li>
+      <li>(D) \(-\dfrac{\alpha}{2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> अर्ध-कोण सर्वसमिकाओं से: \(z = 2\cos^2\frac{\alpha}{2} + 2i\sin\frac{\alpha}{2}\cos\frac{\alpha}{2} = 2\cos\frac{\alpha}{2}\left(\cos\frac{\alpha}{2} + i\sin\frac{\alpha}{2}\right)\)। चूँकि \(\alpha \in (\pi, 2\pi)\), इसलिए \(\frac{\alpha}{2} \in \left(\frac{\pi}{2}, \pi\right)\), अतः \(\cos\frac{\alpha}{2} &lt; 0\)। \(r = -2\cos\frac{\alpha}{2} &gt; 0\) लिखने पर, \(z = r\left[\cos\left(\frac{\alpha}{2} - \pi\right) + i\sin\left(\frac{\alpha}{2} - \pi\right)\right]\)। चूँकि \(\frac{\alpha}{2} - \pi \in \left(-\frac{\pi}{2}, 0\right) \subset (-\pi, \pi]\), मुख्य कोणांक \(\frac{\alpha}{2} - \pi\) है।</p>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q9" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 9 <span class="q-type">NVQ</span></div>
+    <p>If \(|z - 2 + i| \le 3\), find the maximum value of \(|z + 4 - 7i|\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 13</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Write \(z + 4 - 7i = (z - 2 + i) + (6 - 8i)\). By the triangle inequality, \(|z + 4 - 7i| \le |z - 2 + i| + |6 - 8i| \le 3 + \sqrt{36 + 64} = 3 + 10 = 13\). Equality is attained when \(z - 2 + i = \frac{3}{10}(6 - 8i)\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 9 <span class="q-type">NVQ</span></div>
+    <p>यदि \(|z - 2 + i| \le 3\), तो \(|z + 4 - 7i|\) का अधिकतम मान ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 13</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(z + 4 - 7i = (z - 2 + i) + (6 - 8i)\) लिखें। त्रिभुज असमिका से, \(|z + 4 - 7i| \le |z - 2 + i| + |6 - 8i| \le 3 + \sqrt{36 + 64} = 3 + 10 = 13\)। समता \(z - 2 + i = \frac{3}{10}(6 - 8i)\) पर प्राप्त होती है।</p>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q10" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 10 <span class="q-type">SCQ</span></div>
+    <p>Let \(z_1, z_2, z_3\) be complex numbers satisfying \(|z_1| = |z_2| = |z_3| = 1\) and \(z_1 + z_2 + z_3 = 0\). If \(A, B, C\) represent \(z_1, z_2, z_3\) in the Argand plane, then the area of triangle \(ABC\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{3\sqrt{3}}{4}\)</li>
+      <li>(B) \(\dfrac{\sqrt{3}}{2}\)</li>
+      <li>(C) \(\dfrac{3\sqrt{3}}{2}\)</li>
+      <li>(D) \(\dfrac{3}{4}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Because \(|z_1| = |z_2| = |z_3| = 1\), the circumcentre of \(\triangle ABC\) is the origin \(O\) with circumradius \(R = 1\). Because \(z_1 + z_2 + z_3 = 0\), the centroid \(\frac{z_1 + z_2 + z_3}{3}\) is also at \(O\). Since circumcentre and centroid coincide, \(\triangle ABC\) is equilateral with side \(a = \sqrt{3}R = \sqrt{3}\). Thus its area is \(\frac{\sqrt{3}}{4}a^2 = \frac{3\sqrt{3}}{4}\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 10 <span class="q-type">SCQ</span></div>
+    <p>माना \(z_1, z_2, z_3\) ऐसी सम्मिश्र संख्याएँ हैं जो \(|z_1| = |z_2| = |z_3| = 1\) और \(z_1 + z_2 + z_3 = 0\) को संतुष्ट करती हैं। यदि आर्गण्ड तल में \(A, B, C\) क्रमशः \(z_1, z_2, z_3\) को निरूपित करते हैं, तो त्रिभुज \(ABC\) का क्षेत्रफल है:</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{3\sqrt{3}}{4}\)</li>
+      <li>(B) \(\dfrac{\sqrt{3}}{2}\)</li>
+      <li>(C) \(\dfrac{3\sqrt{3}}{2}\)</li>
+      <li>(D) \(\dfrac{3}{4}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> चूँकि \(|z_1| = |z_2| = |z_3| = 1\), \(\triangle ABC\) का परिकेंद्र मूलबिंदु \(O\) है और परित्रिज्या \(R = 1\) है। चूँकि \(z_1 + z_2 + z_3 = 0\), केंद्रक \(\frac{z_1 + z_2 + z_3}{3}\) भी \(O\) पर है। परिकेंद्र और केंद्रक संपाती होने से \(\triangle ABC\) भुजा \(a = \sqrt{3}R = \sqrt{3}\) वाला समबाहु त्रिभुज है। अतः इसका क्षेत्रफल \(\frac{\sqrt{3}}{4}a^2 = \frac{3\sqrt{3}}{4}\) है।</p>
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q11" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 11 <span class="q-type">MCQ</span></div>
+    <p>Let \(z\) be a complex number satisfying \(|z - 1| = |z - i|\). Which of the following statements is/are TRUE?</p>
+    <ul class="options-list">
+      <li>(A) \(\Re(z) = \Im(z)\)</li>
+      <li>(B) The minimum value of \(|z - 2|\) is \(\sqrt{2}\)</li>
+      <li>(C) If \(|z| = 2\), then \(z\) can be \(\sqrt{2}(1 + i)\) or \(-\sqrt{2}(1 + i)\)</li>
+      <li>(D) \(\arg(z) = \dfrac{\pi}{4}\) for every \(z\) on this locus</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The equation \(|z - 1| = |z - i|\) describes the perpendicular bisector of the segment joining \((1, 0)\) and \((0, 1)\), which is the line \(y = x\), i.e., \(\Re(z) = \Im(z)\); thus (A) is true. The shortest distance from \((2, 0)\) to the line \(x - y = 0\) is \(\frac{|2 - 0|}{\sqrt{1^2 + (-1)^2}} = \sqrt{2}\), so (B) is true. Setting \(z = x(1 + i)\) with \(|z| = 2\) gives \(|x|\sqrt{2} = 2 \implies x = \pm\sqrt{2}\), so (C) is true. For (D), \(z = -1 - i\) lies on \(y = x\) with \(\arg(z) = -\frac{3\pi}{4}\), so (D) is false.</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 11 <span class="q-type">MCQ</span></div>
+    <p>माना \(z\) एक सम्मिश्र संख्या है जो \(|z - 1| = |z - i|\) को संतुष्ट करती है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(\Re(z) = \Im(z)\)</li>
+      <li>(B) \(|z - 2|\) का न्यूनतम मान \(\sqrt{2}\) है</li>
+      <li>(C) यदि \(|z| = 2\), तो \(z\) का मान \(\sqrt{2}(1 + i)\) या \(-\sqrt{2}(1 + i)\) हो सकता है</li>
+      <li>(D) इस बिंदुपथ के प्रत्येक \(z\) के लिए \(\arg(z) = \dfrac{\pi}{4}\) है</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> समीकरण \(|z - 1| = |z - i|\), \((1, 0)\) और \((0, 1)\) को मिलाने वाले रेखाखंड के लंब समद्विभाजक को निरूपित करता है, जो रेखा \(y = x\) अर्थात \(\Re(z) = \Im(z)\) है; अतः (A) सत्य है। \((2, 0)\) से रेखा \(x - y = 0\) की न्यूनतम दूरी \(\frac{|2 - 0|}{\sqrt{1^2 + (-1)^2}} = \sqrt{2}\) है, अतः (B) सत्य है। \(z = x(1 + i)\) और \(|z| = 2\) रखने पर \(|x|\sqrt{2} = 2 \implies x = \pm\sqrt{2}\), अतः (C) सत्य है। (D) के लिए, \(z = -1 - i\) रेखा \(y = x\) पर है परंतु \(\arg(z) = -\frac{3\pi}{4}\), अतः (D) असत्य है।</p>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q12" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 12 <span class="q-type">NVQ</span></div>
+    <p>If \(|z_1| = 1\), \(|z_2| = 2\), \(|z_3| = 3\), and \(|9z_1 z_2 + 4z_1 z_3 + z_2 z_3| = 12\), find \(|z_1 + z_2 + z_3|\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since \(z_k \bar{z}_k = |z_k|^2\), we have \(1 = z_1\bar{z}_1\), \(4 = z_2\bar{z}_2\), and \(9 = z_3\bar{z}_3\). Factoring \(z_1 z_2 z_3\) out:</p>
+      \[ 9z_1 z_2 + 4z_1 z_3 + z_2 z_3 = z_1 z_2 z_3\left(\frac{9}{z_3} + \frac{4}{z_2} + \frac{1}{z_1}\right) = z_1 z_2 z_3\left(\bar{z}_3 + \bar{z}_2 + \bar{z}_1\right) \]
+      <p>Taking modulus on both sides gives \(12 = |z_1||z_2||z_3|\,|\overline{z_1 + z_2 + z_3}| = (1)(2)(3)|z_1 + z_2 + z_3|\), whence \(|z_1 + z_2 + z_3| = 2\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 12 <span class="q-type">NVQ</span></div>
+    <p>यदि \(|z_1| = 1\), \(|z_2| = 2\), \(|z_3| = 3\), तथा \(|9z_1 z_2 + 4z_1 z_3 + z_2 z_3| = 12\), तो \(|z_1 + z_2 + z_3|\) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> चूँकि \(z_k \bar{z}_k = |z_k|^2\), इसलिए \(1 = z_1\bar{z}_1\), \(4 = z_2\bar{z}_2\), और \(9 = z_3\bar{z}_3\)। \(z_1 z_2 z_3\) उभयनिष्ठ लेने पर:</p>
+      \[ 9z_1 z_2 + 4z_1 z_3 + z_2 z_3 = z_1 z_2 z_3\left(\frac{9}{z_3} + \frac{4}{z_2} + \frac{1}{z_1}\right) = z_1 z_2 z_3\left(\bar{z}_3 + \bar{z}_2 + \bar{z}_1\right) \]
+      <p>दोनों पक्षों का मापांक लेने पर \(12 = |z_1||z_2||z_3|\,|\overline{z_1 + z_2 + z_3}| = (1)(2)(3)|z_1 + z_2 + z_3|\), जिससे \(|z_1 + z_2 + z_3| = 2\) प्राप्त होता है।</p>
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q13" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 13 <span class="q-type">SCQ</span></div>
+    <p>If \(\omega\) is a non-real cube root of unity, then \((1 + \omega - \omega^2)^3 - (1 - \omega + \omega^2)^3\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(-16\)</li>
+      <li>(C) \(16\)</li>
+      <li>(D) \(8\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using \(1 + \omega + \omega^2 = 0\), we get \(1 + \omega - \omega^2 = -2\omega^2\) and \(1 - \omega + \omega^2 = -2\omega\). Therefore, \((-2\omega^2)^3 - (-2\omega)^3 = -8\omega^6 - (-8\omega^3) = -8(1) + 8(1) = 0\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 13 <span class="q-type">SCQ</span></div>
+    <p>यदि \(\omega\) इकाई का एक अवास्तविक घनमूल है, तो \((1 + \omega - \omega^2)^3 - (1 - \omega + \omega^2)^3\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(-16\)</li>
+      <li>(C) \(16\)</li>
+      <li>(D) \(8\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(1 + \omega + \omega^2 = 0\) का उपयोग करने पर, \(1 + \omega - \omega^2 = -2\omega^2\) तथा \(1 - \omega + \omega^2 = -2\omega\)। अतः \((-2\omega^2)^3 - (-2\omega)^3 = -8\omega^6 - (-8\omega^3) = -8(1) + 8(1) = 0\)।</p>
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q14" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 14 <span class="q-type">NVQ</span></div>
+    <p>If \(\omega\) is a non-real cube root of unity and \((1 + \omega)^7 = A + B\omega\) with \(A, B \in \mathbb{R}\), find \(A + B\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since \(1 + \omega = -\omega^2\), we have \((1 + \omega)^7 = (-\omega^2)^7 = -\omega^{14} = -\omega^2 = 1 + \omega\). Because \(A, B \in \mathbb{R}\) and \(\omega\) is non-real, equating real and imaginary parts yields \(A = 1\) and \(B = 1\), so \(A + B = 2\).</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 14 <span class="q-type">NVQ</span></div>
+    <p>यदि \(\omega\) इकाई का एक अवास्तविक घनमूल है और \((1 + \omega)^7 = A + B\omega\) जहाँ \(A, B \in \mathbb{R}\), तो \(A + B\) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> चूँकि \(1 + \omega = -\omega^2\), इसलिए \((1 + \omega)^7 = (-\omega^2)^7 = -\omega^{14} = -\omega^2 = 1 + \omega\)। चूँकि \(A, B \in \mathbb{R}\) और \(\omega\) अवास्तविक है, वास्तविक और काल्पनिक भागों की तुलना करने पर \(A = 1\) और \(B = 1\), अतः \(A + B = 2\)।</p>
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q15" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 15 <span class="q-type">MCQ</span></div>
+    <p>Let \(\omega\) be a non-real cube root of unity and let \(P(z) = z^{10} + z^5 + 1\). Which of the following statements is/are TRUE?</p>
+    <ul class="options-list">
+      <li>(A) \(z^2 + z + 1\) is a factor of \(P(z)\)</li>
+      <li>(B) \(P(1) = 3\)</li>
+      <li>(C) \(P(\omega) = P(\omega^2) = 0\)</li>
+      <li>(D) \(z - 1\) is a factor of \(P(z)\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Evaluating at \(\omega\): \(P(\omega) = \omega^{10} + \omega^5 + 1 = \omega + \omega^2 + 1 = 0\). Similarly, \(P(\omega^2) = \omega^{20} + \omega^{10} + 1 = \omega^2 + \omega + 1 = 0\), so (C) is true. Since \(\omega\) and \(\omega^2\) are the distinct roots of \(z^2 + z + 1 = 0\), \(z^2 + z + 1\) divides \(P(z)\), so (A) is true. Also \(P(1) = 1 + 1 + 1 = 3 \neq 0\), so (B) is true and (D) is false.</p>
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 15 <span class="q-type">MCQ</span></div>
+    <p>माना \(\omega\) इकाई का एक अवास्तविक घनमूल है तथा \(P(z) = z^{10} + z^5 + 1\) है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(z^2 + z + 1\), \(P(z)\) का एक गुणनखंड है</li>
+      <li>(B) \(P(1) = 3\)</li>
+      <li>(C) \(P(\omega) = P(\omega^2) = 0\)</li>
+      <li>(D) \(z - 1\), \(P(z)\) का एक गुणनखंड है</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(\omega\) पर मान निकालने पर: \(P(\omega) = \omega^{10} + \omega^5 + 1 = \omega + \omega^2 + 1 = 0\)। इसी प्रकार, \(P(\omega^2) = \omega^{20} + \omega^{10} + 1 = \omega^2 + \omega + 1 = 0\), अतः (C) सत्य है। चूँकि \(\omega\) और \(\omega^2\), \(z^2 + z + 1 = 0\) के भिन्न मूल हैं, इसलिए \(z^2 + z + 1\), \(P(z)\) को विभाजित करता है, अतः (A) सत्य है। साथ ही \(P(1) = 1 + 1 + 1 = 3 \neq 0\), अतः (B) सत्य और (D) असत्य है।</p>
+    </div>
+  </article>
+
+  <!-- Q16 -->
+  <article class="card question-card" data-tutorial-kind="question" data-tutorial-id="Q16" data-tutorial-language="english" data-syllabus-items="3,4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-header">Question 16 <span class="q-type">NVQ</span></div>
+    <p>Let \(z_1, z_2, z_3\) be the vertices of an equilateral triangle in the Argand plane with centroid at \(z_0 = 1 + i\). If \(z_1 = 3 + i\), find \(|z_1|^2 + |z_2|^2 + |z_3|^2\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 18</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Write \(z_k = z_0 + w_k\) where \(w_1 = z_1 - z_0 = (3 + i) - (1 + i) = 2\), \(w_2 = w_1\omega = 2\omega\), and \(w_3 = w_1\omega^2 = 2\omega^2\). Since \(w_1 + w_2 + w_3 = 0\) and \(|w_1| = |w_2| = |w_3| = 2\):</p>
+      \[ \sum_{k=1}^{3} |z_k|^2 = \sum_{k=1}^{3} (z_0 + w_k)(\bar{z}_0 + \bar{w}_k) = 3|z_0|^2 + 2\Re\left(\bar{z}_0 \sum_{k=1}^{3} w_k\right) + \sum_{k=1}^{3} |w_k|^2 = 3(2) + 0 + 3(4) = 18 \]
+    </div>
+  </article>
+
+  <article class="card question-card hi-block" data-tutorial-kind="question" data-tutorial-id="Q16" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3,4">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <div class="q-header">प्रश्न 16 <span class="q-type">NVQ</span></div>
+    <p>माना आर्गण्ड तल में \(z_1, z_2, z_3\) एक समबाहु त्रिभुज के शीर्ष हैं जिसका केंद्रक \(z_0 = 1 + i\) पर है। यदि \(z_1 = 3 + i\), तो \(|z_1|^2 + |z_2|^2 + |z_3|^2\) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 18</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(z_k = z_0 + w_k\) लिखें जहाँ \(w_1 = z_1 - z_0 = (3 + i) - (1 + i) = 2\), \(w_2 = w_1\omega = 2\omega\), तथा \(w_3 = w_1\omega^2 = 2\omega^2\)। चूँकि \(w_1 + w_2 + w_3 = 0\) और \(|w_1| = |w_2| = |w_3| = 2\):</p>
+      \[ \sum_{k=1}^{3} |z_k|^2 = \sum_{k=1}^{3} (z_0 + w_k)(\bar{z}_0 + \bar{w}_k) = 3|z_0|^2 + 2\Re\left(\bar{z}_0 \sum_{k=1}^{3} w_k\right) + \sum_{k=1}^{3} |w_k|^2 = 3(2) + 0 + 3(4) = 18 \]
+    </div>
+  </article>
+
+  <!-- ==================== SECTION 4: PITFALLS & REVISION RECAP ==================== -->
+  <h2>Part III: Common Pitfalls and Revision Recap &nbsp;|&nbsp; भाग III: सामान्य त्रुटियाँ एवं पुनरावृत्ति सारांश</h2>
+
+  <section class="card">
+    <span class="lang-badge badge-en">English — Pitfalls &amp; Revision Recap</span>
+    <h3>Common Pitfalls</h3>
+    <ul>
+      <li><strong>Ordering in \(\mathbb{C}\):</strong> Never write or manipulate inequalities like \(z_1 &gt; z_2\) for non-real complex numbers; only real quantities (such as \(|z|\), \(\Re(z)\), \(\Im(z)\)) can be compared.</li>
+      <li><strong>Blindly using \(\arg(z_1 z_2) = \arg(z_1) + \arg(z_2)\):</strong> Always adjust by \(2k\pi\) (\(k \in \{-1, 0, 1\}\)) so the principal argument remains in \((-\pi, \pi]\).</li>
+      <li><strong>Negative scalar in polar form:</strong> In expressions like \(2\cos(\alpha/2)(\cos(\alpha/2) + i\sin(\alpha/2))\), check the sign of \(\cos(\alpha/2)\) first; a negative coefficient flips the direction by \(\pi\).</li>
+      <li><strong>Square-root / modulus confusion:</strong> \(z^2 = |z|^2\) is FALSE unless \(z\) is real; the correct identity is \(z\bar{z} = |z|^2\).</li>
+    </ul>
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li>\(z = x + iy = r(\cos\theta + i\sin\theta)\), \(r = |z| = \sqrt{x^2 + y^2}\), \(\theta = \arg(z) \in (-\pi, \pi]\).</li>
+      <li>\(z\bar{z} = |z|^2\); \(|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\Re(z_1\bar{z}_2)\).</li>
+      <li>\(\big||z_1| - |z_2|\big| \le |z_1 \pm z_2| \le |z_1| + |z_2|\).</li>
+      <li>\(\omega^3 = 1\), \(1 + \omega + \omega^2 = 0\), \(\bar{\omega} = \omega^2 = 1/\omega\).</li>
+    </ul>
+  </section>
+
+  <section class="card hi-block">
+    <span class="lang-badge badge-hi">हिन्दी — सामान्य त्रुटियाँ एवं पुनरावृत्ति सारांश</span>
+    <h3>सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>\(\mathbb{C}\) में क्रमिक संबंध:</strong> अवास्तविक सम्मिश्र संख्याओं के लिए \(z_1 &gt; z_2\) जैसी असमिकाएँ कभी न लिखें; केवल वास्तविक राशियों (जैसे \(|z|\), \(\Re(z)\), \(\Im(z)\)) की तुलना की जा सकती है।</li>
+      <li><strong>बिना जाँचे \(\arg(z_1 z_2) = \arg(z_1) + \arg(z_2)\) का उपयोग:</strong> मुख्य कोणांक को \((-\pi, \pi]\) में रखने के लिए सदैव \(2k\pi\) (\(k \in \{-1, 0, 1\}\)) का समायोजन करें।</li>
+      <li><strong>ध्रुवीय रूप में ऋणात्मक गुणांक:</strong> \(2\cos(\alpha/2)(\cos(\alpha/2) + i\sin(\alpha/2))\) जैसे व्यंजकों में पहले \(\cos(\alpha/2)\) का चिह्न जाँचें; ऋणात्मक गुणांक दिशा को \(\pi\) से पलट देता है।</li>
+      <li><strong>\(z^2\) और \(|z|^2\) का भ्रम:</strong> \(z^2 = |z|^2\) असत्य है जब तक कि \(z\) वास्तविक न हो; सही सर्वसमिका \(z\bar{z} = |z|^2\) है।</li>
+    </ul>
+    <h3>संक्षिप्त पुनरावृत्ति सारांश</h3>
+    <ul>
+      <li>\(z = x + iy = r(\cos\theta + i\sin\theta)\), \(r = |z| = \sqrt{x^2 + y^2}\), \(\theta = \arg(z) \in (-\pi, \pi]\)।</li>
+      <li>\(z\bar{z} = |z|^2\); \(|z_1 \pm z_2|^2 = |z_1|^2 + |z_2|^2 \pm 2\Re(z_1\bar{z}_2)\)।</li>
+      <li>\(\big||z_1| - |z_2|\big| \le |z_1 \pm z_2| \le |z_1| + |z_2|\)।</li>
+      <li>\(\omega^3 = 1\), \(1 + \omega + \omega^2 = 0\), \(\bar{\omega} = \omega^2 = 1/\omega\)।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 5: COVERAGE CHECKLIST ==================== -->
+  <h2>Part IV: Syllabus Coverage Checklist &nbsp;|&nbsp; भाग IV: पाठ्यक्रम कवरेज जाँच सूची</h2>
+
+  <section class="card">
+    <span class="lang-badge badge-en">English — Coverage Checklist</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Sub-Concept</th>
+          <th>Teaching &amp; Example Sections</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. Addition, multiplication, division &amp; inverse</td>
+          <td>Concept 1 (C1), Example 1 (E1)</td>
+          <td>Q1, Q4</td>
+        </tr>
+        <tr>
+          <td>1b. Complex conjugation &amp; identities</td>
+          <td>Concept 1 (C1), Example 1 (E1)</td>
+          <td>Q3, Q4, Q6</td>
+        </tr>
+        <tr>
+          <td>1c. Polar representation &amp; De Moivre powers</td>
+          <td>Concept 1 (C1), Example 2 (E2)</td>
+          <td>Q2, Q8</td>
+        </tr>
+        <tr>
+          <td>2a. Modulus &amp; parallelogram identity</td>
+          <td>Concept 2 (C2), Example 3 (E3)</td>
+          <td>Q3, Q5, Q7, Q12</td>
+        </tr>
+        <tr>
+          <td>2b. Principal argument &amp; quadrant/branch rules</td>
+          <td>Concept 2 (C2), Example 4 (E4)</td>
+          <td>Q5, Q6, Q8, Q11</td>
+        </tr>
+        <tr>
+          <td>3a. Triangle inequality &amp; extremum problems</td>
+          <td>Concept 3 (C3), Example 5 (E5)</td>
+          <td>Q9, Q12</td>
+        </tr>
+        <tr>
+          <td>3b. Geometric interpretation (distance, loci, rotation)</td>
+          <td>Concept 3 (C3), Example 6 (E6)</td>
+          <td>Q10, Q11, Q16</td>
+        </tr>
+        <tr>
+          <td>4a. Cube roots of unity: algebraic identities &amp; divisibility</td>
+          <td>Concept 4 (C4), Example 7 (E7)</td>
+          <td>Q3, Q13, Q14, Q15</td>
+        </tr>
+        <tr>
+          <td>4b. Cube roots of unity: equilateral triangle geometry</td>
+          <td>Concept 4 (C4), Example 8 (E8)</td>
+          <td>Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card hi-block">
+    <span class="lang-badge badge-hi">हिन्दी — कवरेज जाँच सूची</span>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम बिंदु एवं उप-अवधारणा</th>
+          <th>शिक्षण एवं उदाहरण अनुभाग</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. योग, गुणन, विभाजन एवं प्रतिलोम</td>
+          <td>अवधारणा 1 (C1), उदाहरण 1 (E1)</td>
+          <td>Q1, Q4</td>
+        </tr>
+        <tr>
+          <td>1b. सम्मिश्र संयुग्मी एवं सर्वसमिकाएँ</td>
+          <td>अवधारणा 1 (C1), उदाहरण 1 (E1)</td>
+          <td>Q3, Q4, Q6</td>
+        </tr>
+        <tr>
+          <td>1c. ध्रुवीय निरूपण एवं द मुआव्र घातें</td>
+          <td>अवधारणा 1 (C1), उदाहरण 2 (E2)</td>
+          <td>Q2, Q8</td>
+        </tr>
+        <tr>
+          <td>2a. मापांक एवं समांतर चतुर्भुज सर्वसमिका</td>
+          <td>अवधारणा 2 (C2), उदाहरण 3 (E3)</td>
+          <td>Q3, Q5, Q7, Q12</td>
+        </tr>
+        <tr>
+          <td>2b. मुख्य कोणांक एवं चतुर्थांश/शाखा नियम</td>
+          <td>अवधारणा 2 (C2), उदाहरण 4 (E4)</td>
+          <td>Q5, Q6, Q8, Q11</td>
+        </tr>
+        <tr>
+          <td>3a. त्रिभुज असमिका एवं चरम मान समस्याएँ</td>
+          <td>अवधारणा 3 (C3), उदाहरण 5 (E5)</td>
+          <td>Q9, Q12</td>
+        </tr>
+        <tr>
+          <td>3b. ज्यामितीय व्याख्या (दूरी, बिंदुपथ, घूर्णन)</td>
+          <td>अवधारणा 3 (C3), उदाहरण 6 (E6)</td>
+          <td>Q10, Q11, Q16</td>
+        </tr>
+        <tr>
+          <td>4a. इकाई के घनमूल: बीजीय सर्वसमिकाएँ एवं विभाज्यता</td>
+          <td>अवधारणा 4 (C4), उदाहरण 7 (E7)</td>
+          <td>Q3, Q13, Q14, Q15</td>
+        </tr>
+        <tr>
+          <td>4b. इकाई के घनमूल: समबाहु त्रिभुज ज्यामिति</td>
+          <td>अवधारणा 4 (C4), उदाहरण 8 (E8)</td>
+          <td>Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>

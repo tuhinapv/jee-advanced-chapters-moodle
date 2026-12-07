@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscillations — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.6em;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #1E293B;
+    }
+
+    p {
+      margin: 0.65em 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.6em 0 0.8em 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 0.4em;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .lang-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+
+    .card-hi {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .card-en {
+      border-left: 4px solid #2563EB;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .warn-box {
+      background-color: #FFFBEB;
+      border-left: 4px solid #D97706;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .svg-wrap {
+      margin: 16px auto;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      max-width: 100%;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #94A3B8;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 2px solid #E2E8F0;
+      margin: 28px 0;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm 14mm 15mm 14mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+
+      main {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .card, .svg-wrap, .formula-box, .note-box, .warn-box {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <!-- ==================== 1. HEADER & OVERVIEW ==================== -->
+  <section class="card card-en">
+    <span class="lang-badge lang-en">English</span>
+    <h1>Oscillations</h1>
+    <p><strong>Exam Context:</strong> JEE Advanced Physics &mdash; Mechanics &amp; Waves Foundation</p>
+    <p>Oscillatory motion is the repeated back-and-forth motion of a system about a stable equilibrium position. For JEE Advanced, mastering oscillations requires connecting Newton&rsquo;s second law, rotational dynamics, energy conservation, and differential equations into a unified toolkit covering linear and angular simple harmonic motion (SHM), viscous damping, and driven resonance.</p>
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Formulate and solve the equation of motion for linear and angular SHM using force/torque and energy methods.</li>
+      <li>Analyze spring-mass networks, constraint systems, two-body reduced-mass oscillations, and compound/torsional pendulums.</li>
+      <li>Classify damped one-dimensional oscillations (underdamped, critically damped, overdamped) and compute amplitude/energy decay and quality factor \(Q\).</li>
+      <li>Derive and interpret steady-state amplitude, phase lag, velocity/power resonance, and amplitude resonance in forced oscillations.</li>
+    </ul>
+    <h3>Prerequisites</h3>
+    <p>Newton&rsquo;s laws of motion, work-energy theorem, potential energy curves, moment of inertia and torque about fixed axes, and elementary differentiation and integration.</p>
+  </section>
+
+  <section class="card card-hi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी</span>
+    <h2>दोलन (Oscillations)</h2>
+    <p><strong>परीक्षा संदर्भ:</strong> JEE Advanced भौतिकी &mdash; यांत्रिकी एवं तरंग आधार</p>
+    <p>दोलन गति किसी निकाय की स्थायी साम्यावस्था के परितः बार-बार होने वाली आगे-पीछे की गति है। JEE Advanced के स्तर पर दोलनों में दक्षता के लिए न्यूटन के द्वितीय नियम, घूर्णन गतिकी, ऊर्जा संरक्षण और अवकल समीकरणों को एक साथ जोड़कर रैखिक और कोणीय सरल आवर्त गति (SHM), अवमंदित दोलन तथा प्रणोदित अनुनाद का विश्लेषण करना आवश्यक है।</p>
+    <h3>अधिगम उद्देश्य</h3>
+    <ul>
+      <li>बल/बल-आघूर्ण तथा ऊर्जा विधियों का उपयोग करके रैखिक और कोणीय SHM के गति समीकरण बनाना और हल करना।</li>
+      <li>स्प्रिंग-द्रव्यमान संयोजन, प्रतिबंधित (constraint) निकाय, द्वि-पिंड समानीत द्रव्यमान (reduced mass) दोलन तथा भौतिक/मरोड़ी लोलकों का विश्लेषण करना।</li>
+      <li>एक-विमीय अवमंदित दोलनों (अल्प-अवमंदित, क्रांतिक अवमंदित, अति-अवमंदित) का वर्गीकरण करना तथा आयाम/ऊर्जा क्षय और गुणवत्ता गुणांक \(Q\) की गणना करना।</li>
+      <li>प्रणोदित दोलनों में स्थायी-अवस्था आयाम, कला-पश्चता, वेग/शक्ति अनुनाद और आयाम अनुनाद की व्याख्या करना।</li>
+    </ul>
+    <h3>पूर्व-अपेक्षाएँ</h3>
+    <p>न्यूटन के गति के नियम, कार्य-ऊर्जा प्रमेय, स्थितिज ऊर्जा वक्र, स्थिर अक्ष के परितः जड़त्व आघूर्ण और बल-आघूर्ण, तथा प्रारंभिक अवकलन एवं समाकलन।</p>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== 2. CONCEPT 1: LINEAR SHM ==================== -->
+  <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="concept-linear-shm" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Concept 1</span>
+    <h2>1. Linear Simple Harmonic Motion: Kinematics, Dynamics, and Energy</h2>
+
+    <h3>1.1 Restoring Force and Equation of Motion</h3>
+    <p>A particle of mass \(m\) moving along the \(x\)-axis executes linear simple harmonic motion (SHM) about \(x = 0\) when the net restoring force is directly proportional to the displacement \(x\) from equilibrium and directed toward \(x = 0\):</p>
+    <div class="formula-box">
+      \[F(x) = -kx \implies m\frac{d^2x}{dt^2} + kx = 0 \implies \frac{d^2x}{dt^2} + \omega^2 x = 0, \qquad \omega = \sqrt{\frac{k}{m}}\]
+    </div>
+    <p>Here \(k > 0\) is the restoring force constant (in \(\mathrm{N/m}\)) and \(\omega\) is the angular frequency (in \(\mathrm{rad/s}\)). The time period \(T\) and frequency \(f\) are \(T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}\) and \(f = \frac{1}{T}\).</p>
+
+    <h3>1.2 Kinematic Solutions and Phasor Representation</h3>
+    <p>The general solution to \(\ddot{x} + \omega^2 x = 0\) is:</p>
+    <div class="formula-box">
+      \[x(t) = A\sin(\omega t + \phi) \quad \text{or} \quad x(t) = A\cos(\omega t + \phi_0)\]
+    </div>
+    <p>where \(A \ge 0\) is the amplitude and \(\phi\) (or \(\phi_0\)) is the initial phase determined by \(x(0)\) and \(v(0)\). Differentiating with respect to time gives velocity \(v(t)\) and acceleration \(a(t)\):</p>
+    <ul>
+      <li>\(v(t) = \omega A\cos(\omega t + \phi) = \pm\omega\sqrt{A^2 - x^2}\) (velocity leads displacement by \(\pi/2\)).</li>
+      <li>\(a(t) = -\omega^2 A\sin(\omega t + \phi) = -\omega^2 x\) (acceleration is \(\pi\) out of phase with displacement).</li>
+    </ul>
+    <p>Linear SHM is the projection onto a diameter of a particle moving in uniform circular motion (UCM) of radius \(A\) and angular speed \(\omega\). This phasor circle makes phase-difference and time-interval calculations immediate.</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6"/>
+        <!-- Phasor circle -->
+        <circle cx="150" cy="120" r="80" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="50" y1="120" x2="250" y2="120" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="150" y1="25" x2="150" y2="215" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <!-- Phasor vector at 35 deg -->
+        <line x1="150" y1="120" x2="215.5" y2="74.1" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="215.5" cy="74.1" r="5" fill="#0D9488"/>
+        <!-- Projection to horizontal axis -->
+        <line x1="215.5" y1="74.1" x2="215.5" y2="120" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <circle cx="215.5" cy="120" r="4.5" fill="#2563EB"/>
+        <!-- Angle arc -->
+        <path d="M 180 120 A 30 30 0 0 0 174.6 102.8" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="186" y="112" font-family="sans-serif" font-size="13" fill="#1E293B">θ = ωt + φ₀</text>
+        <text x="220" y="68" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">P (radius A)</text>
+        <text x="200" y="138" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">x = A cos θ</text>
+        <text x="150" y="228" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Phasor Circle</text>
+
+        <!-- Energy vs x plot -->
+        <line x1="340" y1="190" x2="590" y2="190" stroke="#1E293B" stroke-width="2"/>
+        <line x1="465" y1="35" x2="465" y2="195" stroke="#1E293B" stroke-width="2"/>
+        <!-- Total energy E -->
+        <line x1="375" y1="60" x2="555" y2="60" stroke="#1E293B" stroke-width="2" stroke-dasharray="6,4"/>
+        <!-- U(x) parabola: vertex (465, 190), at x=+-90, y=60 -->
+        <path d="M 375 60 Q 465 320 555 60" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- K(x) inverted parabola: vertex (465, 60), at x=+-90, y=190 -->
+        <path d="M 375 190 Q 465 -70 555 190" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+        <text x="368" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">−A</text>
+        <text x="465" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">0</text>
+        <text x="558" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">+A</text>
+        <text x="565" y="64" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">E</text>
+        <text x="530" y="95" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">U(x)</text>
+        <text x="490" y="140" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">K(x)</text>
+        <text x="465" y="228" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Energy vs. Displacement</text>
+      </svg>
+      <div class="svg-caption">Figure 1: UCM phasor projection for SHM kinematics (left) and kinetic/potential energy variation with displacement (right).</div>
+    </div>
+
+    <h3>1.3 Mechanical Energy and Small Oscillations</h3>
+    <p>Taking potential energy at \(x = 0\) as \(U(0) = 0\), the potential, kinetic, and total mechanical energies are:</p>
+    <div class="formula-box">
+      \[U(x) = \frac{1}{2}kx^2, \qquad K(x) = \frac{1}{2}k(A^2 - x^2), \qquad E = K + U = \frac{1}{2}kA^2 = \frac{1}{2}m\omega^2 A^2\]
+    </div>
+    <ul>
+      <li><strong>Time averages over one full cycle (or half-cycle):</strong> \(\langle K \rangle_t = \langle U \rangle_t = \frac{1}{2}E = \frac{1}{4}kA^2\), since \(\langle \sin^2(\omega t + \phi) \rangle = \langle \cos^2(\omega t + \phi) \rangle = \frac{1}{2}\).</li>
+      <li><strong>Spatial averages over \([-A, A]\):</strong> \(\langle U \rangle_x = \frac{1}{2A}\int_{-A}^{A}\frac{1}{2}kx^2\,dx = \frac{1}{6}kA^2 = \frac{1}{3}E\), so \(\langle K \rangle_x = \frac{2}{3}E\).</li>
+      <li><strong>Potential energy well (small oscillations):</strong> Near any stable equilibrium \(x_0\) where \(U'(x_0) = 0\) and \(U''(x_0) > 0\), Taylor expansion gives \(U(x) \approx U(x_0) + \frac{1}{2}U''(x_0)(x - x_0)^2\). Thus small displacements execute SHM with \(k_{\mathrm{eff}} = U''(x_0)\) and \(\omega = \sqrt{U''(x_0)/m}\).</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Common Misconception:</strong> If \(F(x) = -kx^3\) (or any nonlinear restoring force), the motion is periodic and oscillatory, but <em>not</em> simple harmonic; its time period depends on amplitude.
+    </div>
+  </section>
+
+  <section class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-linear-shm" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; अवधारणा 1</span>
+    <h2>1. रैखिक सरल आवर्त गति: शुद्धगतिकी, गतिकी और ऊर्जा</h2>
+
+    <h3>1.1 प्रत्यानयन बल और गति का समीकरण</h3>
+    <p>\(x\)-अक्ष के अनुदिश गतिशील \(m\) द्रव्यमान का एक कण \(x = 0\) के परितः रैखिक सरल आवर्त गति (SHM) करता है, यदि उस पर लगने वाला कुल प्रत्यानयन बल साम्यावस्था से विस्थापन \(x\) के समानुपाती हो और \(x = 0\) की ओर दिष्ट हो:</p>
+    <div class="formula-box">
+      \[F(x) = -kx \implies m\frac{d^2x}{dt^2} + kx = 0 \implies \frac{d^2x}{dt^2} + \omega^2 x = 0, \qquad \omega = \sqrt{\frac{k}{m}}\]
+    </div>
+    <p>यहाँ \(k > 0\) प्रत्यानयन बल नियतांक (\(\mathrm{N/m}\) में) और \(\omega\) कोणीय आवृत्ति (\(\mathrm{rad/s}\) में) है। आवर्तकाल \(T\) और आवृत्ति \(f\) क्रमशः \(T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}\) तथा \(f = \frac{1}{T}\) होते हैं।</p>
+
+    <h3>1.2 शुद्धगतिक हल और कला-आरेख (Phasor) निरूपण</h3>
+    <p>समीकरण \(\ddot{x} + \omega^2 x = 0\) का व्यापक हल है:</p>
+    <div class="formula-box">
+      \(x(t) = A\sin(\omega t + \phi)\) &emsp; या &emsp; \(x(t) = A\cos(\omega t + \phi_0)\)
+    </div>
+    <p>जहाँ \(A \ge 0\) आयाम है और \(\phi\) (या \(\phi_0\)) प्रारंभिक कला है जो \(x(0)\) तथा \(v(0)\) से निर्धारित होती है। समय के सापेक्ष अवकलन करने पर वेग \(v(t)\) और त्वरण \(a(t)\) प्राप्त होते हैं:</p>
+    <ul>
+      <li>\(v(t) = \omega A\cos(\omega t + \phi) = \pm\omega\sqrt{A^2 - x^2}\) (वेग विस्थापन से \(\pi/2\) कला में आगे रहता है)।</li>
+      <li>\(a(t) = -\omega^2 A\sin(\omega t + \phi) = -\omega^2 x\) (त्वरण विस्थापन से \(\pi\) कलांतर पर होता है)।</li>
+    </ul>
+    <p>रैखिक SHM, \(A\) त्रिज्या और \(\omega\) कोणीय चाल से एकसमान वृत्तीय गति (UCM) करते हुए कण का व्यास पर प्रक्षेप है। यह कला-वृत्त कलांतर और समय-अंतराल की गणना को अत्यंत सरल बना देता है।</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="240" fill="#F8FAFC" rx="6"/>
+        <circle cx="150" cy="120" r="80" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="50" y1="120" x2="250" y2="120" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="150" y1="25" x2="150" y2="215" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="150" y1="120" x2="215.5" y2="74.1" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="215.5" cy="74.1" r="5" fill="#0D9488"/>
+        <line x1="215.5" y1="74.1" x2="215.5" y2="120" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <circle cx="215.5" cy="120" r="4.5" fill="#2563EB"/>
+        <path d="M 180 120 A 30 30 0 0 0 174.6 102.8" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="186" y="112" font-family="sans-serif" font-size="13" fill="#1E293B">θ = ωt + φ₀</text>
+        <text x="220" y="68" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">P (त्रिज्या A)</text>
+        <text x="200" y="138" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">x = A cos θ</text>
+        <text x="150" y="228" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">कला-वृत्त (Phasor)</text>
+
+        <line x1="340" y1="190" x2="590" y2="190" stroke="#1E293B" stroke-width="2"/>
+        <line x1="465" y1="35" x2="465" y2="195" stroke="#1E293B" stroke-width="2"/>
+        <line x1="375" y1="60" x2="555" y2="60" stroke="#1E293B" stroke-width="2" stroke-dasharray="6,4"/>
+        <path d="M 375 60 Q 465 320 555 60" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <path d="M 375 190 Q 465 -70 555 190" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+        <text x="368" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">−A</text>
+        <text x="465" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">0</text>
+        <text x="558" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">+A</text>
+        <text x="565" y="64" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">E</text>
+        <text x="530" y="95" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">U(x)</text>
+        <text x="490" y="140" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">K(x)</text>
+        <text x="465" y="228" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">ऊर्जा बनाम विस्थापन</text>
+      </svg>
+      <div class="svg-caption">चित्र 1: SHM शुद्धगतिकी के लिए UCM कला-वृत्त प्रक्षेप (बाएँ) और विस्थापन के साथ गतिज/स्थितिज ऊर्जा परिवर्तन (दाएँ)।</div>
+    </div>
+
+    <h3>1.3 यांत्रिक ऊर्जा और लघु दोलन</h3>
+    <p>\(x = 0\) पर स्थितिज ऊर्जा \(U(0) = 0\) मानने पर स्थितिज, गतिज और कुल यांत्रिक ऊर्जाएँ हैं:</p>
+    <div class="formula-box">
+      \[U(x) = \frac{1}{2}kx^2, \qquad K(x) = \frac{1}{2}k(A^2 - x^2), \qquad E = K + U = \frac{1}{2}kA^2 = \frac{1}{2}m\omega^2 A^2\]
+    </div>
+    <ul>
+      <li><strong>एक पूर्ण चक्र (या अर्ध-चक्र) पर समय औसत:</strong> \(\langle K \rangle_t = \langle U \rangle_t = \frac{1}{2}E = \frac{1}{4}kA^2\), क्योंकि \(\langle \sin^2(\omega t + \phi) \rangle = \langle \cos^2(\omega t + \phi) \rangle = \frac{1}{2}\)।</li>
+      <li><strong>\([-A, A]\) पर स्थानिक औसत:</strong> \(\langle U \rangle_x = \frac{1}{2A}\int_{-A}^{A}\frac{1}{2}kx^2\,dx = \frac{1}{6}kA^2 = \frac{1}{3}E\), अतः \(\langle K \rangle_x = \frac{2}{3}E\)।</li>
+      <li><strong>स्थितिज ऊर्जा कूप (लघु दोलन):</strong> किसी भी स्थायी साम्यावस्था \(x_0\) के निकट जहाँ \(U'(x_0) = 0\) और \(U''(x_0) > 0\) हो, टेलर प्रसार से \(U(x) \approx U(x_0) + \frac{1}{2}U''(x_0)(x - x_0)^2\) प्राप्त होता है। अतः लघु विस्थापन \(k_{\mathrm{eff}} = U''(x_0)\) तथा \(\omega = \sqrt{U''(x_0)/m}\) के साथ SHM करते हैं।</li>
+    </ul>
+    <div class="warn-box">
+      <strong>सामान्य भ्रांति:</strong> यदि \(F(x) = -kx^3\) (या कोई अरेखीय प्रत्यानयन बल) हो, तो गति आवर्ती और दोलनी होती है, परंतु <em>सरल आवर्त नहीं</em>; इसका आवर्तकाल आयाम पर निर्भर करता है।
+    </div>
+  </section>
+
+  <!-- ==================== 3. CONCEPT 2: SPRING SYSTEMS ==================== -->
+  <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="concept-spring-systems" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Concept 2</span>
+    <h2>2. Spring-Mass Systems, Effective Stiffness, and Two-Body Oscillations</h2>
+
+    <h3>2.1 Series, Parallel, and Spring-Cutting Rules</h3>
+    <ul>
+      <li><strong>Series combination</strong> (same tension, extensions add): \(\frac{1}{k_{\mathrm{eq}}} = \frac{1}{k_1} + \frac{1}{k_2} + \cdots\)</li>
+      <li><strong>Parallel combination</strong> (same extension, forces add): \(k_{\mathrm{eq}} = k_1 + k_2 + \cdots\)</li>
+      <li><strong>Cutting a uniform spring:</strong> For a spring of natural length \(L\) and constant \(k\), the product \(kL\) is invariant for pieces cut from it. A segment of length \(l\) has spring constant \(k' = k\frac{L}{l}\).</li>
+    </ul>
+
+    <h3>2.2 Vertical Spring-Mass System and Massive Springs</h3>
+    <p>When a block of mass \(m\) hangs vertically from a spring of constant \(k\), gravity shifts the equilibrium position downward by \(y_0 = \frac{mg}{k}\). For displacement \(y\) measured from this new equilibrium, \(mg - k(y_0 + y) = -ky\), so the angular frequency remains \(\omega = \sqrt{k/m}\).</p>
+    <p>If the spring itself has uniform mass \(m_s\) and its velocity varies linearly from \(0\) at the fixed end to \(v\) at the block, the spring&rsquo;s kinetic energy is \(\frac{1}{2}\left(\frac{m_s}{3}\right)v^2\). Hence the effective oscillating mass is \(m_{\mathrm{eff}} = m + \frac{m_s}{3}\), giving \(\omega = \sqrt{\frac{k}{m + m_s/3}}\) (valid for small \(m_s/m\) or uniform strain).</p>
+
+    <h3>2.3 Two-Body Oscillations and Reduced Mass</h3>
+    <p>Consider two blocks of masses \(m_1\) and \(m_2\) connected by a spring of stiffness \(k\) on a smooth horizontal surface. In the absence of external horizontal forces, the center of mass moves with constant velocity. Working in the center-of-mass frame, let \(x_1\) and \(x_2\) be displacements from equilibrium with \(m_1 x_1 + m_2 x_2 = 0\) and relative extension \(x_{\mathrm{rel}} = x_2 - x_1\). The equations of motion combine to:</p>
+    <div class="formula-box">
+      \[\mu \frac{d^2 x_{\mathrm{rel}}}{dt^2} = -k x_{\mathrm{rel}}, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}, \qquad \omega = \sqrt{\frac{k}{\mu}}\]
+    </div>
+    <p>Here \(\mu\) is the reduced mass. In the center-of-mass frame, the individual amplitudes satisfy \(m_1 A_1 = m_2 A_2\) and \(A_1 + A_2 = A_{\mathrm{rel}}\).</p>
+
+    <h3>2.4 Pulley-Spring Constraint Systems (Energy Method)</h3>
+    <p>When springs, inextensible strings, and pulleys are coupled, identify a single generalized coordinate \(x\) (such as the block&rsquo;s displacement from equilibrium). Express every spring extension \(y_i = \alpha_i x\) and every moving mass speed \(v_j = \beta_j \dot{x}\) using string-length constraints. Total mechanical energy relative to equilibrium is \(E = \frac{1}{2}m_{\mathrm{eff}}\dot{x}^2 + \frac{1}{2}k_{\mathrm{eff}}x^2\), yielding \(\omega = \sqrt{k_{\mathrm{eff}}/m_{\mathrm{eff}}}\) immediately.</p>
+  </section>
+
+  <section class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-spring-systems" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; अवधारणा 2</span>
+    <h2>2. स्प्रिंग-द्रव्यमान निकाय, प्रभावी स्प्रिंग नियतांक और द्वि-पिंड दोलन</h2>
+
+    <h3>2.1 श्रेणीक्रम, समांतरक्रम और स्प्रिंग काटने के नियम</h3>
+    <ul>
+      <li><strong>श्रेणीक्रम संयोजन</strong> (समान तनाव, विस्तार जुड़ते हैं): \(\frac{1}{k_{\mathrm{eq}}} = \frac{1}{k_1} + \frac{1}{k_2} + \cdots\)</li>
+      <li><strong>समांतरक्रम संयोजन</strong> (समान विस्तार, बल जुड़ते हैं): \(k_{\mathrm{eq}} = k_1 + k_2 + \cdots\)</li>
+      <li><strong>एकसमान स्प्रिंग को काटना:</strong> प्राकृतिक लंबाई \(L\) और नियतांक \(k\) वाली स्प्रिंग से काटे गए टुकड़ों के लिए गुणनफल \(kL\) नियत रहता है। \(l\) लंबाई के टुकड़े का स्प्रिंग नियतांक \(k' = k\frac{L}{l}\) होता है।</li>
+    </ul>
+
+    <h3>2.2 ऊर्ध्वाधर स्प्रिंग-द्रव्यमान निकाय और भारी स्प्रिंग</h3>
+    <p>जब \(m\) द्रव्यमान का ब्लॉक \(k\) नियतांक की स्प्रिंग से ऊर्ध्वाधर लटकाया जाता है, तो गुरुत्व के कारण साम्यावस्था \(y_0 = \frac{mg}{k}\) नीचे खिसक जाती है। इस नई साम्यावस्था से विस्थापन \(y\) के लिए \(mg - k(y_0 + y) = -ky\), अतः कोणीय आवृत्ति \(\omega = \sqrt{k/m}\) ही रहती है।</p>
+    <p>यदि स्प्रिंग का स्वयं का एकसमान द्रव्यमान \(m_s\) हो और उसका वेग स्थिर सिरे पर \(0\) से ब्लॉक पर \(v\) तक रैखिक रूप से बदलता हो, तो स्प्रिंग की गतिज ऊर्जा \(\frac{1}{2}\left(\frac{m_s}{3}\right)v^2\) होती है। अतः प्रभावी दोलनी द्रव्यमान \(m_{\mathrm{eff}} = m + \frac{m_s}{3}\) तथा \(\omega = \sqrt{\frac{k}{m + m_s/3}}\) होता है।</p>
+
+    <h3>2.3 द्वि-पिंड दोलन और समानीत द्रव्यमान (Reduced Mass)</h3>
+    <p>चिकनी क्षैतिज सतह पर \(k\) कड़ापन वाली स्प्रिंग से जुड़े \(m_1\) और \(m_2\) द्रव्यमान के दो ब्लॉकों पर विचार करें। बाह्य क्षैतिज बल न होने पर द्रव्यमान-केंद्र नियत वेग से गति करता है। द्रव्यमान-केंद्र निर्देश तंत्र में साम्यावस्था से विस्थापन \(x_1, x_2\) के लिए \(m_1 x_1 + m_2 x_2 = 0\) तथा सापेक्ष विस्तार \(x_{\mathrm{rel}} = x_2 - x_1\) लेने पर:</p>
+    <div class="formula-box">
+      \[\mu \frac{d^2 x_{\mathrm{rel}}}{dt^2} = -k x_{\mathrm{rel}}, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}, \qquad \omega = \sqrt{\frac{k}{\mu}}\]
+    </div>
+    <p>यहाँ \(\mu\) समानीत द्रव्यमान है। द्रव्यमान-केंद्र तंत्र में दोनों ब्लॉकों के आयाम \(m_1 A_1 = m_2 A_2\) तथा \(A_1 + A_2 = A_{\mathrm{rel}}\) को संतुष्ट करते हैं।</p>
+
+    <h3>2.4 घिरनी-स्प्रिंग प्रतिबंधित निकाय (ऊर्जा विधि)</h3>
+    <p>जब स्प्रिंग, अवितान्य डोरियाँ और घिरनियाँ युग्मित हों, तो एक एकल सामान्यीकृत निर्देशांक \(x\) (जैसे ब्लॉक का साम्यावस्था से विस्थापन) चुनें। डोरी-लंबाई प्रतिबंधों से प्रत्येक स्प्रिंग का विस्तार \(y_i = \alpha_i x\) और प्रत्येक गतिशील द्रव्यमान की चाल \(v_j = \beta_j \dot{x}\) व्यक्त करें। साम्यावस्था के सापेक्ष कुल यांत्रिक ऊर्जा \(E = \frac{1}{2}m_{\mathrm{eff}}\dot{x}^2 + \frac{1}{2}k_{\mathrm{eff}}x^2\) से तुरंत \(\omega = \sqrt{k_{\mathrm{eff}}/m_{\mathrm{eff}}}\) प्राप्त होता है।</p>
+  </section>
+
+  <!-- ==================== 4. CONCEPT 3: ANGULAR SHM ==================== -->
+  <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="concept-angular-shm" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Concept 3</span>
+    <h2>3. Angular Simple Harmonic Motion and Pendulums</h2>
+
+    <h3>3.1 General Equation of Angular SHM</h3>
+    <p>A rigid body with moment of inertia \(I\) about a fixed axis executes angular SHM when the restoring torque about that axis is proportional to the angular displacement \(\theta\) from equilibrium:</p>
+    <div class="formula-box">
+      \[\tau(\theta) = -\kappa \theta \implies I\frac{d^2\theta}{dt^2} + \kappa \theta = 0 \implies \omega = \sqrt{\frac{\kappa}{I}}, \qquad T = 2\pi\sqrt{\frac{I}{\kappa}}\]
+    </div>
+
+    <h3>3.2 Simple Pendulum</h3>
+    <p>A point mass \(m\) on a light inextensible string of length \(L\) experiences restoring torque \(\tau = -mgL\sin\theta\). For small angles (\(\theta \ll 1\,\mathrm{rad}\), \(\sin\theta \approx \theta\)), \(\kappa = mgL\) and \(I = mL^2\), giving \(T = 2\pi\sqrt{L/g}\).</p>
+    <ul>
+      <li><strong>Accelerating reference frame:</strong> If the pivot accelerates with \(\vec{a}_0\), replace \(\vec{g}\) by \(\vec{g}_{\mathrm{eff}} = \vec{g} - \vec{a}_0\) so \(T = 2\pi\sqrt{L/|\vec{g}_{\mathrm{eff}}|}\). In free fall (\(|\vec{g}_{\mathrm{eff}}| = 0\)), oscillations cease.</li>
+      <li><strong>Large-amplitude correction:</strong> If the angular amplitude \(\theta_0\) is not negligible, the period increases slightly: \(T \approx T_0\left(1 + \frac{\theta_0^2}{16}\right)\).</li>
+    </ul>
+
+    <h3>3.3 Physical (Compound) Pendulum and Torsional Pendulum</h3>
+    <p>For a rigid body of mass \(M\) pivoted at distance \(d\) from its center of mass (CM), with moment of inertia \(I = I_{\mathrm{cm}} + Md^2 = M(k_g^2 + d^2)\) about the pivot (where \(k_g\) is the radius of gyration about CM), the small-angle restoring torque is \(\tau \approx -Mgd\,\theta\):</p>
+    <div class="formula-box">
+      \[T_{\mathrm{physical}} = 2\pi\sqrt{\frac{I}{Mgd}} = 2\pi\sqrt{\frac{k_g^2 + d^2}{gd}} = 2\pi\sqrt{\frac{L_{\mathrm{eq}}}{g}}, \qquad L_{\mathrm{eq}} = d + \frac{k_g^2}{d}\]
+    </div>
+    <p>By AM-GM inequality, \(L_{\mathrm{eq}} = d + \frac{k_g^2}{d} \ge 2k_g\), so the time period is <strong>minimum</strong> when \(d = k_g\), giving \(T_{\min} = 2\pi\sqrt{2k_g/g}\). For any \(T > T_{\min}\), there are two pivot distances \(d_1, d_2\) on the same side of CM with \(d_1 d_2 = k_g^2\) and \(d_1 + d_2 = L_{\mathrm{eq}}\) that yield the same period.</p>
+    <p>In a <strong>torsional pendulum</strong>, a body of moment of inertia \(I\) hangs from a wire of torsional constant \(\kappa\) (\(\tau = -\kappa\theta\)), yielding \(T = 2\pi\sqrt{I/\kappa}\) without any small-angle approximation (within the elastic limit of the wire).</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <!-- Compound pendulum -->
+        <line x1="80" y1="25" x2="200" y2="25" stroke="#1E293B" stroke-width="2.5"/>
+        <circle cx="140" cy="35" r="4.5" fill="#1E293B"/>
+        <line x1="140" y1="35" x2="140" y2="185" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <!-- Tilted rigid body -->
+        <path d="M 140 35 C 122 50, 128 135, 165 170 C 195 190, 222 150, 195 100 C 175 65, 155 40, 140 35 Z" fill="#DBEAFE" fill-opacity="0.65" stroke="#2563EB" stroke-width="2"/>
+        <line x1="140" y1="35" x2="173" y2="132" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="173" cy="132" r="4.5" fill="#0D9488"/>
+        <!-- Gravity arrow at CM -->
+        <line x1="173" y1="132" x2="173" y2="182" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="173,188 169,178 177,178" fill="#1E293B"/>
+        <text x="180" y="176" font-family="sans-serif" font-size="13" fill="#1E293B">Mg</text>
+        <text x="180" y="128" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">CM</text>
+        <text x="148" y="88" font-family="sans-serif" font-size="13" fill="#0D9488">d</text>
+        <text x="148" y="65" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+        <text x="145" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Physical Pendulum</text>
+
+        <!-- Torsional pendulum -->
+        <line x1="390" y1="25" x2="490" y2="25" stroke="#1E293B" stroke-width="2.5"/>
+        <line x1="440" y1="25" x2="440" y2="120" stroke="#1E293B" stroke-width="2"/>
+        <ellipse cx="440" cy="128" rx="68" ry="22" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <line x1="440" y1="128" x2="492" y2="139" stroke="#2563EB" stroke-width="2"/>
+        <line x1="440" y1="128" x2="508" y2="128" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="450" y="75" font-family="sans-serif" font-size="13" fill="#1E293B">κ</text>
+        <text x="480" y="155" font-family="sans-serif" font-size="13" fill="#2563EB">θ</text>
+        <text x="440" y="180" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Disc (I)</text>
+        <text x="440" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">Torsional Pendulum</text>
+      </svg>
+      <div class="svg-caption">Figure 2: Physical pendulum pivoted at distance d from CM (left) and torsional pendulum with wire constant &kappa; (right).</div>
+    </div>
+  </section>
+
+  <section class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-angular-shm" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; अवधारणा 3</span>
+    <h2>3. कोणीय सरल आवर्त गति और लोलक</h2>
+
+    <h3>3.1 कोणीय SHM का सामान्य समीकरण</h3>
+    <p>स्थिर अक्ष के परितः \(I\) जड़त्व आघूर्ण वाला एक दृढ़ पिंड कोणीय SHM करता है, जब उस अक्ष के परितः प्रत्यानयन बल-आघूर्ण साम्यावस्था से कोणीय विस्थापन \(\theta\) के समानुपाती हो:</p>
+    <div class="formula-box">
+      \[\tau(\theta) = -\kappa \theta \implies I\frac{d^2\theta}{dt^2} + \kappa \theta = 0 \implies \omega = \sqrt{\frac{\kappa}{I}}, \qquad T = 2\pi\sqrt{\frac{I}{\kappa}}\]
+    </div>
+
+    <h3>3.2 सरल लोलक</h3>
+    <p>\(L\) लंबाई की हल्की अवितान्य डोरी से बँधे \(m\) बिंदु-द्रव्यमान पर प्रत्यानयन बल-आघूर्ण \(\tau = -mgL\sin\theta\) लगता है। लघु कोणों (\(\theta \ll 1\,\mathrm{rad}\), \(\sin\theta \approx \theta\)) के लिए \(\kappa = mgL\) तथा \(I = mL^2\), जिससे \(T = 2\pi\sqrt{L/g}\) प्राप्त होता है।</p>
+    <ul>
+      <li><strong>त्वरित निर्देश तंत्र:</strong> यदि आलंब \(\vec{a}_0\) त्वरण से त्वरित हो, तो \(\vec{g}\) के स्थान पर \(\vec{g}_{\mathrm{eff}} = \vec{g} - \vec{a}_0\) रखें, अतः \(T = 2\pi\sqrt{L/|\vec{g}_{\mathrm{eff}}|}\). मुक्त पतन (\(|\vec{g}_{\mathrm{eff}}| = 0\)) में दोलन रुक जाते हैं।</li>
+      <li><strong>बड़े आयाम का संशोधन:</strong> यदि कोणीय आयाम \(\theta_0\) नगण्य न हो, तो आवर्तकाल थोड़ा बढ़ जाता है: \(T \approx T_0\left(1 + \frac{\theta_0^2}{16}\right)\)।</li>
+    </ul>
+
+    <h3>3.3 भौतिक (संयुक्त) लोलक और मरोड़ी लोलक</h3>
+    <p>\(M\) द्रव्यमान का एक दृढ़ पिंड अपने द्रव्यमान-केंद्र (CM) से \(d\) दूरी पर कीलकित है। कीलक के परितः जड़त्व आघूर्ण \(I = I_{\mathrm{cm}} + Md^2 = M(k_g^2 + d^2)\) है (जहाँ \(k_g\) CM के परितः परिभ्रमण त्रिज्या है)। लघु-कोण प्रत्यानयन बल-आघूर्ण \(\tau \approx -Mgd\,\theta\) से:</p>
+    <div class="formula-box">
+      \[T_{\mathrm{physical}} = 2\pi\sqrt{\frac{I}{Mgd}} = 2\pi\sqrt{\frac{k_g^2 + d^2}{gd}} = 2\pi\sqrt{\frac{L_{\mathrm{eq}}}{g}}, \qquad L_{\mathrm{eq}} = d + \frac{k_g^2}{d}\]
+    </div>
+    <p>AM-GM असमिका से \(L_{\mathrm{eq}} = d + \frac{k_g^2}{d} \ge 2k_g\), अतः जब \(d = k_g\) होता है तब आवर्तकाल <strong>न्यूनतम</strong> होता है: \(T_{\min} = 2\pi\sqrt{2k_g/g}\)। किसी भी \(T > T_{\min}\) के लिए CM के एक ही ओर दो कीलक दूरियाँ \(d_1, d_2\) (\(d_1 d_2 = k_g^2\) तथा \(d_1 + d_2 = L_{\mathrm{eq}}\)) समान आवर्तकाल देती हैं।</p>
+    <p><strong>मरोड़ी लोलक</strong> में \(I\) जड़त्व आघूर्ण वाला पिंड \(\kappa\) मरोड़ नियतांक के तार से लटका रहता है (\(\tau = -\kappa\theta\)), जिससे तार की प्रत्यास्थ सीमा के भीतर बिना लघु-कोण सन्निकटन के \(T = 2\pi\sqrt{I/\kappa}\) प्राप्त होता है।</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="80" y1="25" x2="200" y2="25" stroke="#1E293B" stroke-width="2.5"/>
+        <circle cx="140" cy="35" r="4.5" fill="#1E293B"/>
+        <line x1="140" y1="35" x2="140" y2="185" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <path d="M 140 35 C 122 50, 128 135, 165 170 C 195 190, 222 150, 195 100 C 175 65, 155 40, 140 35 Z" fill="#DBEAFE" fill-opacity="0.65" stroke="#2563EB" stroke-width="2"/>
+        <line x1="140" y1="35" x2="173" y2="132" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="173" cy="132" r="4.5" fill="#0D9488"/>
+        <line x1="173" y1="132" x2="173" y2="182" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="173,188 169,178 177,178" fill="#1E293B"/>
+        <text x="180" y="176" font-family="sans-serif" font-size="13" fill="#1E293B">Mg</text>
+        <text x="180" y="128" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">CM</text>
+        <text x="148" y="88" font-family="sans-serif" font-size="13" fill="#0D9488">d</text>
+        <text x="148" y="65" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+        <text x="145" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">भौतिक लोलक</text>
+
+        <line x1="390" y1="25" x2="490" y2="25" stroke="#1E293B" stroke-width="2.5"/>
+        <line x1="440" y1="25" x2="440" y2="120" stroke="#1E293B" stroke-width="2"/>
+        <ellipse cx="440" cy="128" rx="68" ry="22" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+        <line x1="440" y1="128" x2="492" y2="139" stroke="#2563EB" stroke-width="2"/>
+        <line x1="440" y1="128" x2="508" y2="128" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="450" y="75" font-family="sans-serif" font-size="13" fill="#1E293B">κ</text>
+        <text x="480" y="155" font-family="sans-serif" font-size="13" fill="#2563EB">θ</text>
+        <text x="440" y="180" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">चकती (I)</text>
+        <text x="440" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">मरोड़ी लोलक</text>
+      </svg>
+      <div class="svg-caption">चित्र 2: CM से d दूरी पर कीलकित भौतिक लोलक (बाएँ) और तार नियतांक &kappa; वाला मरोड़ी लोलक (दाएँ)।</div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CONCEPT 4: DAMPED OSCILLATIONS ==================== -->
+  <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="concept-damped-oscillations" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Concept 4</span>
+    <h2>4. Damped Oscillations in One Dimension</h2>
+
+    <h3>4.1 Equation of Motion with Linear Viscous Damping</h3>
+    <p>When a 1D oscillator of mass \(m\) and stiffness \(k\) experiences a linear resistive (viscous) drag force \(F_d = -b\dot{x}\) (with \(b > 0\) in \(\mathrm{kg/s}\)), Newton&rsquo;s second law gives:</p>
+    <div class="formula-box">
+      \[m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = 0 \implies \frac{d^2x}{dt^2} + 2\gamma\frac{dx}{dt} + \omega_0^2 x = 0\]
+    </div>
+    <p>where \(\omega_0 = \sqrt{k/m}\) is the undamped natural angular frequency and \(\gamma = \frac{b}{2m}\) is the damping coefficient (in \(\mathrm{s}^{-1}\)). Trying \(x(t) = e^{rt}\) yields the characteristic equation \(r^2 + 2\gamma r + \omega_0^2 = 0\), with roots \(r = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}\).</p>
+
+    <h3>4.2 Three Damping Regimes</h3>
+    <ol>
+      <li><strong>Underdamped (\(\gamma < \omega_0\), i.e., \(b^2 < 4mk\)):</strong> The roots are complex conjugates, giving oscillatory motion with exponentially decaying amplitude:
+        \[x(t) = A_0 e^{-\gamma t}\cos(\omega' t + \phi), \qquad \omega' = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{\frac{k}{m} - \frac{b^2}{4m^2}}\]
+        The damped angular frequency \(\omega'\) is always smaller than \(\omega_0\), so the quasi-period \(T' = 2\pi/\omega'\) is longer than \(T_0\).</li>
+      <li><strong>Critically Damped (\(\gamma = \omega_0\), i.e., \(b^2 = 4mk\)):</strong> Repeated root \(r = -\gamma\):
+        \[x(t) = (c_1 + c_2 t)e^{-\gamma t}\]
+        The system returns to equilibrium as rapidly as possible without oscillating back and forth (at most one zero-crossing).</li>
+      <li><strong>Overdamped (\(\gamma > \omega_0\), i.e., \(b^2 > 4mk\)):</strong> Two distinct negative real roots \(r_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}\):
+        \[x(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}\]
+        The system returns sluggishly to equilibrium without oscillation.</li>
+    </ol>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="50" y1="120" x2="570" y2="120" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="50" y1="25" x2="50" y2="200" stroke="#1E293B" stroke-width="1.5"/>
+        <!-- Decay envelope -->
+        <path d="M 50 40 Q 200 78 550 112" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <path d="M 50 200 Q 200 162 550 128" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <!-- Underdamped curve -->
+        <path d="M 50 40 C 80 40, 95 190, 125 186 C 155 182, 170 62, 200 66 C 230 70, 245 162, 275 158 C 305 154, 320 88, 350 92 C 380 96, 395 142, 425 138 C 455 134, 470 108, 500 112 C 525 115, 540 124, 555 120" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <!-- Critically damped curve -->
+        <path d="M 50 40 C 85 45, 115 112, 210 119 L 550 120" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <!-- Overdamped curve -->
+        <path d="M 50 40 C 110 48, 195 94, 360 113 L 550 118" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="565" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">t</text>
+        <text x="36" y="34" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+        <text x="155" y="55" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">Underdamped</text>
+        <text x="165" y="106" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">Critically damped</text>
+        <text x="275" y="96" font-family="sans-serif" font-size="12" fill="#D97706" font-weight="bold">Overdamped</text>
+      </svg>
+      <div class="svg-caption">Figure 3: Comparison of underdamped, critically damped, and overdamped 1D motion released from rest at \(x_0 > 0\).</div>
+    </div>
+
+    <h3>4.3 Energy Decay and Quality Factor \(Q\) (Weak Damping: \(\gamma \ll \omega_0\))</h3>
+    <p>When damping is light (\(\gamma \ll \omega_0\)), \(\omega' \approx \omega_0\) and the amplitude decays slowly as \(A(t) = A_0 e^{-\gamma t} = A_0 e^{-bt/(2m)}\). Over one cycle, the average mechanical energy decays at twice the amplitude rate:</p>
+    <div class="formula-box">
+      \[E(t) = E_0 e^{-2\gamma t} = E_0 e^{-bt/m}, \qquad \left|\frac{dE}{dt}\right| = 2\gamma E = \frac{b}{m}E\]
+    </div>
+    <p>The <strong>quality factor</strong> \(Q\) measures the sharpness of the oscillator (dimensionless):</p>
+    <div class="formula-box">
+      \[Q = 2\pi \frac{\text{Energy stored}}{\text{Energy lost per cycle}} = \frac{\omega_0}{2\gamma} = \frac{m\omega_0}{b} = \frac{\sqrt{km}}{b}\]
+    </div>
+    <div class="note-box">
+      <strong>Note:</strong> The logarithmic decrement \(\delta = \ln\left(\frac{A_n}{A_{n+1}}\right) = \gamma T' \approx \frac{\pi}{Q}\) gives a direct experimental measure of damping from successive peak amplitudes.
+    </div>
+  </section>
+
+  <section class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-damped-oscillations" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; अवधारणा 4</span>
+    <h2>4. एक विमा में अवमंदित दोलन</h2>
+
+    <h3>4.1 रैखिक श्यान अवमंदन के साथ गति का समीकरण</h3>
+    <p>जब \(m\) द्रव्यमान और \(k\) कड़ापन वाला 1D दोलक एक रैखिक प्रतिरोधी (श्यान) कर्षण बल \(F_d = -b\dot{x}\) (\(b > 0\), \(\mathrm{kg/s}\) में) का अनुभव करता है, तो न्यूटन के द्वितीय नियम से:</p>
+    <div class="formula-box">
+      \[m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = 0 \implies \frac{d^2x}{dt^2} + 2\gamma\frac{dx}{dt} + \omega_0^2 x = 0\]
+    </div>
+    <p>जहाँ \(\omega_0 = \sqrt{k/m}\) अनवमंदित स्वाभाविक कोणीय आवृत्ति है और \(\gamma = \frac{b}{2m}\) अवमंदन गुणांक (\(\mathrm{s}^{-1}\) में) है। \(x(t) = e^{rt}\) रखने पर अभिलक्षणिक समीकरण \(r^2 + 2\gamma r + \omega_0^2 = 0\) मिलता है, जिसके मूल \(r = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}\) हैं।</p>
+
+    <h3>4.2 अवमंदन की तीन अवस्थाएँ</h3>
+    <ol>
+      <li><strong>अल्प-अवमंदित (\(\gamma < \omega_0\), अर्थात् \(b^2 < 4mk\)):</strong> मूल सम्मिश्र संयुग्मी होते हैं, जिससे चरघातांकी रूप से घटते आयाम के साथ दोलनी गति होती है:
+        \[x(t) = A_0 e^{-\gamma t}\cos(\omega' t + \phi), \qquad \omega' = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{\frac{k}{m} - \frac{b^2}{4m^2}}\]
+        अवमंदित कोणीय आवृत्ति \(\omega'\) सदैव \(\omega_0\) से कम होती है, अतः आभासी आवर्तकाल \(T' = 2\pi/\omega'\) हमेशा \(T_0\) से अधिक होता है।</li>
+      <li><strong>क्रांतिक अवमंदित (\(\gamma = \omega_0\), अर्थात् \(b^2 = 4mk\)):</strong> पुनरावृत्त मूल \(r = -\gamma\):
+        \[x(t) = (c_1 + c_2 t)e^{-\gamma t}\]
+        निकाय बिना दोलन किए यथासंभव शीघ्रता से साम्यावस्था में लौटता है (अधिकतम एक शून्य-पार)।</li>
+      <li><strong>अति-अवमंदित (\(\gamma > \omega_0\), अर्थात् \(b^2 > 4mk\)):</strong> दो भिन्न ऋणात्मक वास्तविक मूल \(r_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}\):
+        \[x(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}\]
+        निकाय बिना दोलन के मंद गति से साम्यावस्था में लौटता है।</li>
+    </ol>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="50" y1="120" x2="570" y2="120" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="50" y1="25" x2="50" y2="200" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 50 40 Q 200 78 550 112" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <path d="M 50 200 Q 200 162 550 128" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <path d="M 50 40 C 80 40, 95 190, 125 186 C 155 182, 170 62, 200 66 C 230 70, 245 162, 275 158 C 305 154, 320 88, 350 92 C 380 96, 395 142, 425 138 C 455 134, 470 108, 500 112 C 525 115, 540 124, 555 120" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <path d="M 50 40 C 85 45, 115 112, 210 119 L 550 120" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <path d="M 50 40 C 110 48, 195 94, 360 113 L 550 118" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="565" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">t</text>
+        <text x="36" y="34" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+        <text x="155" y="55" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">अल्प-अवमंदित</text>
+        <text x="165" y="106" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">क्रांतिक अवमंदित</text>
+        <text x="275" y="96" font-family="sans-serif" font-size="12" fill="#D97706" font-weight="bold">अति-अवमंदित</text>
+      </svg>
+      <div class="svg-caption">चित्र 3: \(x_0 > 0\) से विरामावस्था से छोड़ी गई अल्प-अवमंदित, क्रांतिक अवमंदित और अति-अवमंदित 1D गति की तुलना।</div>
+    </div>
+
+    <h3>4.3 ऊर्जा क्षय और गुणवत्ता गुणांक \(Q\) (क्षीण अवमंदन: \(\gamma \ll \omega_0\))</h3>
+    <p>जब अवमंदन हल्का हो (\(\gamma \ll \omega_0\)), तो \(\omega' \approx \omega_0\) तथा आयाम धीरे-धीरे \(A(t) = A_0 e^{-\gamma t} = A_0 e^{-bt/(2m)}\) के रूप में घटता है। एक चक्र में औसत यांत्रिक ऊर्जा आयाम की दोगुनी दर से क्षय होती है:</p>
+    <div class="formula-box">
+      \[E(t) = E_0 e^{-2\gamma t} = E_0 e^{-bt/m}, \qquad \left|\frac{dE}{dt}\right| = 2\gamma E = \frac{b}{m}E\]
+    </div>
+    <p><strong>गुणवत्ता गुणांक</strong> \(Q\) दोलक की तीक्ष्णता का विमाहीन माप है:</p>
+    <div class="formula-box">
+      \[Q = 2\pi \frac{E}{\Delta E_{\mathrm{cycle}}} = \frac{\omega_0}{2\gamma} = \frac{m\omega_0}{b} = \frac{\sqrt{km}}{b}\]
+    </div>
+    <div class="note-box">
+      <strong>टिप्पणी:</strong> लघुगणकीय ह्रास \(\delta = \ln\left(\frac{A_n}{A_{n+1}}\right) = \gamma T' \approx \frac{\pi}{Q}\) क्रमागत शिखर आयामों से अवमंदन का प्रत्यक्ष प्रायोगिक माप देता है।
+    </div>
+  </section>
+
+  <!-- ==================== 6. CONCEPT 5: FORCED OSCILLATIONS & RESONANCE ==================== -->
+  <section class="card card-en" data-tutorial-kind="concept" data-tutorial-id="concept-forced-resonance" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Concept 5</span>
+    <h2>5. Forced Oscillations in One Dimension and Resonance</h2>
+
+    <h3>5.1 Driven Damped Oscillator Equation</h3>
+    <p>Suppose a damped 1D oscillator is driven by a harmonic external force \(F_{\mathrm{ext}}(t) = F_0\cos(\omega_d t)\), where \(\omega_d\) is the driving angular frequency. The equation of motion is:</p>
+    <div class="formula-box">
+      \[m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = F_0\cos(\omega_d t) \implies \ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\omega_d t)\]
+    </div>
+    <p>The general solution is \(x(t) = x_h(t) + x_p(t)\). The transient term \(x_h(t)\) decays exponentially as \(e^{-\gamma t}\), leaving the <strong>steady-state</strong> response \(x_p(t) = A(\omega_d)\cos(\omega_d t - \delta)\) at the driving frequency \(\omega_d\).</p>
+
+    <h3>5.2 Steady-State Amplitude and Phase Lag</h3>
+    <p>Substituting \(x_p(t) = A\cos(\omega_d t - \delta)\) (or using phasor/complex-impedance methods) gives:</p>
+    <div class="formula-box">
+      \[A(\omega_d) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + (2\gamma\omega_d)^2}} = \frac{F_0}{\sqrt{(k - m\omega_d^2)^2 + b^2\omega_d^2}}\]
+      \[\tan\delta = \frac{2\gamma\omega_d}{\omega_0^2 - \omega_d^2} = \frac{b\omega_d}{k - m\omega_d^2}, \qquad 0 < \delta < \pi\]
+    </div>
+    <ul>
+      <li><strong>Low-frequency limit (\(\omega_d \to 0\)):</strong> \(A \to F_0/k\) and \(\delta \to 0\) (displacement is in phase with the driving force).</li>
+      <li><strong>At \(\omega_d = \omega_0\):</strong> \(\delta = \pi/2\) (velocity is in phase with the driving force) and \(A(\omega_0) = \frac{F_0}{b\omega_0} = Q\frac{F_0}{k}\).</li>
+      <li><strong>High-frequency limit (\(\omega_d \gg \omega_0\)):</strong> \(A \approx \frac{F_0}{m\omega_d^2} \to 0\) and \(\delta \to \pi\) (inertia-dominated, out of phase).</li>
+    </ul>
+
+    <h3>5.3 Amplitude Resonance vs. Velocity / Power Resonance</h3>
+    <p>Maximizing \(A(\omega_d)\) is equivalent to minimizing \(f(\omega_d) = (\omega_0^2 - \omega_d^2)^2 + 4\gamma^2\omega_d^2\). Setting \(df/d(\omega_d^2) = 0\) gives:</p>
+    <div class="formula-box">
+      \[\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} = \sqrt{\frac{k}{m} - \frac{b^2}{2m^2}} \quad (\text{exists only if } \omega_0^2 > 2\gamma^2)\]
+    </div>
+    <p>Note the strict ordering of frequencies for weak damping: \(\omega_{\mathrm{amp}} < \omega' < \omega_0\).</p>
+    <p>By contrast, the steady-state velocity amplitude is \(v_{\max}(\omega_d) = \omega_d A(\omega_d) = \frac{F_0}{\sqrt{b^2 + (m\omega_d - k/\omega_d)^2}}\), and the average power absorbed from the driver equals the average power dissipated by damping:</p>
+    <div class="formula-box">
+      \[\langle P \rangle = \frac{1}{2} F_0 \omega_d A \sin\delta = \frac{1}{2} b v_{\max}^2 = \frac{F_0^2 b \omega_d^2}{2\left[(k - m\omega_d^2)^2 + b^2\omega_d^2\right]}\]
+    </div>
+    <p>Both \(v_{\max}\) and \(\langle P \rangle\) achieve their exact maximum at \(\omega_d = \omega_0 = \sqrt{k/m}\) (<strong>velocity/power resonance</strong>), regardless of the value of \(b > 0\), with \(\langle P \rangle_{\max} = \frac{F_0^2}{2b}\).</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="60" y1="185" x2="560" y2="185" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="60" y1="25" x2="60" y2="190" stroke="#1E293B" stroke-width="1.8"/>
+        <!-- Vertical line at omega_0 -->
+        <line x1="290" y1="30" x2="290" y2="185" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <!-- Sharp resonance (small b) -->
+        <path d="M 60 155 C 160 153, 240 130, 282 38 C 305 110, 355 162, 540 180" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Moderate damping -->
+        <path d="M 60 155 C 160 153, 225 130, 265 92 C 295 112, 355 162, 540 180" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <!-- Heavy damping (no peak) -->
+        <path d="M 60 155 C 140 157, 220 162, 320 172 L 540 182" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="550" y="189" font-family="sans-serif" font-size="13" fill="#1E293B">ω</text>
+        <text x="290" y="203" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">ω₀</text>
+        <text x="38" y="158" font-family="sans-serif" font-size="12" fill="#1E293B">F₀/k</text>
+        <text x="32" y="34" font-family="sans-serif" font-size="13" fill="#1E293B">A</text>
+        <text x="310" y="52" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">Small b (high Q)</text>
+        <text x="310" y="92" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">Moderate b</text>
+        <text x="310" y="156" font-family="sans-serif" font-size="12" fill="#D97706" font-weight="bold">Large b</text>
+      </svg>
+      <div class="svg-caption">Figure 4: Steady-state amplitude response curves vs. driving frequency for different damping levels. Peak shifts slightly left of &omega;₀ as b increases.</div>
+    </div>
+
+    <h3>5.4 Sharpness of Resonance and Bandwidth</h3>
+    <p>For light damping (\(\gamma \ll \omega_0\)), near resonance \(\omega_0^2 - \omega_d^2 \approx 2\omega_0(\omega_0 - \omega_d)\). The average power \(\langle P \rangle\) drops to half its maximum value \(\langle P \rangle_{\max}/2\) when \(|\omega_d - \omega_0| \approx \gamma\). Hence the full width at half maximum (bandwidth) is \(\Delta\omega = 2\gamma = \frac{b}{m}\), and:</p>
+    <div class="formula-box">
+      \[Q = \frac{\omega_0}{\Delta\omega}\]
+    </div>
+    <p>A higher \(Q\) means a narrower, sharper resonance peak and a larger steady-state amplitude amplification \(A(\omega_0) = Q(F_0/k)\).</p>
+  </section>
+
+  <section class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-forced-resonance" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; अवधारणा 5</span>
+    <h2>5. एक विमा में प्रणोदित दोलन और अनुनाद</h2>
+
+    <h3>5.1 प्रणोदित अवमंदित दोलक का समीकरण</h3>
+    <p>मान लीजिए एक अवमंदित 1D दोलक एक आवर्ती बाह्य बल \(F_{\mathrm{ext}}(t) = F_0\cos(\omega_d t)\) द्वारा चालित है, जहाँ \(\omega_d\) चालक कोणीय आवृत्ति है। गति का समीकरण है:</p>
+    <div class="formula-box">
+      \[m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = F_0\cos(\omega_d t) \implies \ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\omega_d t)\]
+    </div>
+    <p>व्यापक हल \(x(t) = x_h(t) + x_p(t)\) है। क्षणिक (transient) पद \(x_h(t)\) चरघातांकी रूप से \(e^{-\gamma t}\) के साथ क्षय हो जाता है, और चालक आवृत्ति \(\omega_d\) पर <strong>स्थायी-अवस्था (steady-state)</strong> अनुक्रिया \(x_p(t) = A(\omega_d)\cos(\omega_d t - \delta)\) शेष रहती है।</p>
+
+    <h3>5.2 स्थायी-अवस्था आयाम और कला-पश्चता</h3>
+    <p>\(x_p(t) = A\cos(\omega_d t - \delta)\) रखने पर (या कला-सदिश विधि से) प्राप्त होता है:</p>
+    <div class="formula-box">
+      \[A(\omega_d) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + (2\gamma\omega_d)^2}} = \frac{F_0}{\sqrt{(k - m\omega_d^2)^2 + b^2\omega_d^2}}\]
+      \[\tan\delta = \frac{2\gamma\omega_d}{\omega_0^2 - \omega_d^2} = \frac{b\omega_d}{k - m\omega_d^2}, \qquad 0 < \delta < \pi\]
+    </div>
+    <ul>
+      <li><strong>निम्न-आवृत्ति सीमा (\(\omega_d \to 0\)):</strong> \(A \to F_0/k\) और \(\delta \to 0\) (विस्थापन चालक बल के साथ समान कला में होता है)।</li>
+      <li><strong>\(\omega_d = \omega_0\) पर:</strong> \(\delta = \pi/2\) (वेग चालक बल के साथ समान कला में होता है) तथा \(A(\omega_0) = \frac{F_0}{b\omega_0} = Q\frac{F_0}{k}\)।</li>
+      <li><strong>उच्च-आवृत्ति सीमा (\(\omega_d \gg \omega_0\)):</strong> \(A \approx \frac{F_0}{m\omega_d^2} \to 0\) और \(\delta \to \pi\) (जड़त्व-प्रभावी, विपरीत कला में)।</li>
+    </ul>
+
+    <h3>5.3 आयाम अनुनाद बनाम वेग / शक्ति अनुनाद</h3>
+    <p>\(A(\omega_d)\) को अधिकतम करना \(f(\omega_d) = (\omega_0^2 - \omega_d^2)^2 + 4\gamma^2\omega_d^2\) को न्यूनतम करने के तुल्य है। \(df/d(\omega_d^2) = 0\) रखने पर:</p>
+    <div class="formula-box">
+      \[\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} = \sqrt{\frac{k}{m} - \frac{b^2}{2m^2}} \quad (\omega_0^2 > 2\gamma^2)\]
+    </div>
+    <p>क्षीण अवमंदन के लिए आवृत्तियों का क्रम \(\omega_{\mathrm{amp}} < \omega' < \omega_0\) होता है।</p>
+    <p>इसके विपरीत, स्थायी-अवस्था वेग आयाम \(v_{\max}(\omega_d) = \omega_d A(\omega_d) = \frac{F_0}{\sqrt{b^2 + (m\omega_d - k/\omega_d)^2}}\) है, और चालक से अवशोषित औसत शक्ति अवमंदन द्वारा क्षयित औसत शक्ति के बराबर होती है:</p>
+    <div class="formula-box">
+      \[\langle P \rangle = \frac{1}{2} F_0 \omega_d A \sin\delta = \frac{1}{2} b v_{\max}^2 = \frac{F_0^2 b \omega_d^2}{2\left[(k - m\omega_d^2)^2 + b^2\omega_d^2\right]}\]
+    </div>
+    <p>\(b > 0\) के किसी भी मान के लिए, \(v_{\max}\) और \(\langle P \rangle\) दोनों ठीक \(\omega_d = \omega_0 = \sqrt{k/m}\) पर अधिकतम होते हैं (<strong>वेग/शक्ति अनुनाद</strong>), जहाँ \(\langle P \rangle_{\max} = \frac{F_0^2}{2b}\) होता है।</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+        <line x1="60" y1="185" x2="560" y2="185" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="60" y1="25" x2="60" y2="190" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="290" y1="30" x2="290" y2="185" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <path d="M 60 155 C 160 153, 240 130, 282 38 C 305 110, 355 162, 540 180" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <path d="M 60 155 C 160 153, 225 130, 265 92 C 295 112, 355 162, 540 180" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <path d="M 60 155 C 140 157, 220 162, 320 172 L 540 182" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="550" y="189" font-family="sans-serif" font-size="13" fill="#1E293B">ω</text>
+        <text x="290" y="203" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">ω₀</text>
+        <text x="38" y="158" font-family="sans-serif" font-size="12" fill="#1E293B">F₀/k</text>
+        <text x="32" y="34" font-family="sans-serif" font-size="13" fill="#1E293B">A</text>
+        <text x="310" y="52" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">कम b (उच्च Q)</text>
+        <text x="310" y="92" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">मध्यम b</text>
+        <text x="310" y="156" font-family="sans-serif" font-size="12" fill="#D97706" font-weight="bold">उच्च b</text>
+      </svg>
+      <div class="svg-caption">चित्र 4: विभिन्न अवमंदन स्तरों के लिए चालक आवृत्ति के साथ स्थायी-अवस्था आयाम अनुक्रिया वक्र। b बढ़ने पर शिखर &omega;₀ से थोड़ा बाईं ओर खिसकता है।</div>
+    </div>
+
+    <h3>5.4 अनुनाद की तीक्ष्णता और बैंडविड्थ</h3>
+    <p>क्षीण अवमंदन (\(\gamma \ll \omega_0\)) के लिए, अनुनाद के निकट \(\omega_0^2 - \omega_d^2 \approx 2\omega_0(\omega_0 - \omega_d)\) होता है। औसत शक्ति \(\langle P \rangle\) अपने अधिकतम मान \(\langle P \rangle_{\max}/2\) तक तब गिरती है जब \(|\omega_d - \omega_0| \approx \gamma\) हो। अतः अर्ध-अधिकतम पर पूर्ण चौड़ाई (बैंडविड्थ) \(\Delta\omega = 2\gamma = \frac{b}{m}\) होती है, और:</p>
+    <div class="formula-box">
+      \[Q = \frac{\omega_0}{\Delta\omega}\]
+    </div>
+    <p>उच्च \(Q\) का अर्थ है अधिक संकीर्ण, तीक्ष्ण अनुनाद शिखर और बड़ा स्थायी-अवस्था आयाम प्रवर्धन \(A(\omega_0) = Q(F_0/k)\)।</p>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== 7. WORKED EXAMPLES ==================== -->
+  <section class="card card-en">
+    <span class="lang-badge lang-en">English</span>
+    <h2>Worked Examples</h2>
+  </section>
+  <section class="card card-hi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी</span>
+    <h2>हल किए गए उदाहरण</h2>
+  </section>
+
+  <!-- Example 1 -->
+  <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English &bull; Example 1</span>
+    <h3>Example 1: Phasor Method for Minimum Time Between Two Positions in Linear SHM</h3>
+    <p><strong>Problem:</strong> A particle executes linear SHM along the \(x\)-axis with amplitude \(A = 12\,\mathrm{cm}\) and time period \(T = 2.4\,\mathrm{s}\). Find the minimum time required for the particle to move from \(x_1 = +6\,\mathrm{cm}\) to \(x_2 = -6\sqrt{3}\,\mathrm{cm}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Model the SHM as \(x = A\cos\theta\), where \(\theta\) is the phasor angle measured from the positive \(x\)-axis. For the shortest time, the particle moves directly from \(x_1\) to \(x_2\) without turning back, so \(\theta\) advances monotonically from \(\theta_1\) to \(\theta_2\):</p>
+    <ul>
+      <li>At \(x_1 = +6\,\mathrm{cm} = +\frac{A}{2}\): \(\cos\theta_1 = \frac{1}{2} \implies \theta_1 = \frac{\pi}{3}\).</li>
+      <li>At \(x_2 = -6\sqrt{3}\,\mathrm{cm} = -\frac{\sqrt{3}}{2}A\): \(\cos\theta_2 = -\frac{\sqrt{3}}{2} \implies \theta_2 = \frac{5\pi}{6}\).</li>
+    </ul>
+    <p>The angular displacement on the phasor circle is \(\Delta\theta = \theta_2 - \theta_1 = \frac{5\pi}{6} - \frac{\pi}{3} = \frac{\pi}{2}\). Since \(\omega = \frac{2\pi}{T}\), the minimum time is:</p>
+    <p>\[\Delta t = \frac{\Delta\theta}{\omega} = \frac{\pi/2}{2\pi/T} = \frac{T}{4} = \frac{2.4}{4} = 0.60\,\mathrm{s}.\]</p>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी &bull; उदाहरण 1</span>
+    <h3>उदाहरण 1: रैखिक SHM में दो स्थितियों के बीच न्यूनतम समय के लिए कला-वृत्त विधि</h3>
+    <p><strong>प्रश्न:</strong> एक कण \(x\)-अक्ष के अनुदिश \(A = 12\,\mathrm{cm}\) आयाम और \(T = 2.4\,\mathrm{s}\) आवर्तकाल के साथ रैखिक SHM करता है। कण को \(x_1 = +6\,\mathrm{cm}\) से \(x_2 = -6\sqrt{3}\,\mathrm{cm}\) तक जाने में लगने वाला न्यूनतम समय ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>SHM को \(x = A\cos\theta\) मानें, जहाँ \(\theta\) धनात्मक \(x\)-अक्ष से मापा गया कला-कोण है। न्यूनतम समय के लिए कण बिना मुड़े सीधे \(x_1\) से \(x_2\) तक जाता है, अतः \(\theta\) एकदिष्ट रूप से \(\theta_1\) से \(\theta_2\) तक बढ़ता है:</p>
+    <ul>
+      <li>\(x_1 = +6\,\mathrm{cm} = +\frac{A}{2}\) पर: \(\cos\theta_1 = \frac{1}{2} \implies \theta_1 = \frac{\pi}{3}\)।</li>
+      <li>\(x_2 = -6\sqrt{3}\,\mathrm{cm} = -\frac{\sqrt{3}}{2}A\) पर: \(\cos\theta_2 = -\frac{\sqrt{3}}{2} \implies \theta_2 = \frac{5\pi}{6}\)।</li>
+    </ul>
+    <p>कला-वृत्त पर कोणीय विस्थापन \(\Delta\theta = \theta_2 - \theta_1 = \frac{5\pi}{6} - \frac{\pi}{3} = \frac{\pi}{2}\) है। चूँकि \(\omega = \frac{2\pi}{T}\), न्यूनतम समय है:</p>
+    <p>\[\Delta t = \frac{\Delta\theta}{\omega} = \frac{\pi/2}{2\pi/T} = \frac{T}{4} = \frac{2.4}{4} = 0.60\,\mathrm{s}.\]</p>
+  </article>
+
+  <!-- Example 2 -->
+  <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English &bull; Example 2</span>
+    <h3>Example 2: Two-Block Spring System and Impulse-Induced Amplitude</h3>
+    <p><strong>Problem:</strong> Two blocks of masses \(m_1 = 2\,\mathrm{kg}\) and \(m_2 = 6\,\mathrm{kg}\) are connected by a light spring of stiffness \(k = 300\,\mathrm{N/m}\) on a smooth horizontal floor. Initially the system is at rest with the spring unstretched. Block \(m_1\) is given a sharp horizontal impulse imparting an initial speed \(v_0 = 4\,\mathrm{m/s}\) toward \(m_2\). Find the angular frequency of oscillation and the maximum compression of the spring.</p>
+    <p><strong>Solution:</strong></p>
+    <p>The reduced mass of the two-block system is:</p>
+    <p>\[\mu = \frac{m_1 m_2}{m_1 + m_2} = \frac{2 \times 6}{2 + 6} = 1.5\,\mathrm{kg}\]</p>
+    <p>Hence the angular frequency of relative oscillation is:</p>
+    <p>\[\omega = \sqrt{\frac{k}{\mu}} = \sqrt{\frac{300}{1.5}} = \sqrt{200} = 10\sqrt{2}\,\mathrm{rad/s}\]</p>
+    <p>At \(t = 0\), the relative velocity is \(v_{\mathrm{rel},0} = v_0 = 4\,\mathrm{m/s}\) and relative displacement is \(x_{\mathrm{rel},0} = 0\). In the center-of-mass frame, total mechanical energy is \(\frac{1}{2}\mu v_{\mathrm{rel},0}^2 = \frac{1}{2}k A_{\mathrm{rel}}^2\), giving maximum compression:</p>
+    <p>\[A_{\mathrm{rel}} = \frac{v_0}{\omega} = \frac{4}{10\sqrt{2}} = \frac{2\sqrt{2}}{10} = \frac{\sqrt{2}}{5}\,\mathrm{m} \approx 0.283\,\mathrm{m}.\]</p>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी &bull; उदाहरण 2</span>
+    <h3>उदाहरण 2: द्वि-ब्लॉक स्प्रिंग निकाय और आवेग-जनित आयाम</h3>
+    <p><strong>प्रश्न:</strong> \(m_1 = 2\,\mathrm{kg}\) और \(m_2 = 6\,\mathrm{kg}\) द्रव्यमान के दो ब्लॉक एक चिकने क्षैतिज फर्श पर \(k = 300\,\mathrm{N/m}\) कड़ापन वाली हल्की स्प्रिंग से जुड़े हैं। प्रारंभ में निकाय विरामावस्था में है और स्प्रिंग अतानित है। ब्लॉक \(m_1\) को एक तीक्ष्ण क्षैतिज आवेग द्वारा \(m_2\) की ओर \(v_0 = 4\,\mathrm{m/s}\) चाल दी जाती है। दोलन की कोणीय आवृत्ति और स्प्रिंग का अधिकतम संपीडन ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>द्वि-ब्लॉक निकाय का समानीत द्रव्यमान है:</p>
+    <p>\[\mu = \frac{m_1 m_2}{m_1 + m_2} = \frac{2 \times 6}{2 + 6} = 1.5\,\mathrm{kg}\]</p>
+    <p>अतः सापेक्ष दोलन की कोणीय आवृत्ति है:</p>
+    <p>\[\omega = \sqrt{\frac{k}{\mu}} = \sqrt{\frac{300}{1.5}} = \sqrt{200} = 10\sqrt{2}\,\mathrm{rad/s}\]</p>
+    <p>\(t = 0\) पर सापेक्ष वेग \(v_{\mathrm{rel},0} = v_0 = 4\,\mathrm{m/s}\) और सापेक्ष विस्थापन \(x_{\mathrm{rel},0} = 0\) है। द्रव्यमान-केंद्र तंत्र में कुल यांत्रिक ऊर्जा \(\frac{1}{2}\mu v_{\mathrm{rel},0}^2 = \frac{1}{2}k A_{\mathrm{rel}}^2\) होती है, जिससे अधिकतम संपीडन:</p>
+    <p>\[A_{\mathrm{rel}} = \frac{v_0}{\omega} = \frac{4}{10\sqrt{2}} = \frac{2\sqrt{2}}{10} = \frac{\sqrt{2}}{5}\,\mathrm{m} \approx 0.283\,\mathrm{m}.\]</p>
+  </article>
+
+  <!-- Example 3 -->
+  <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English &bull; Example 3</span>
+    <h3>Example 3: Coupled Pulley-Spring Oscillation via Energy Method</h3>
+    <p><strong>Problem:</strong> A block of mass \(m\) hangs from a massless movable pulley. One end of the light inextensible string passing under the pulley is attached to a fixed ceiling, and the other end is attached to a vertical spring of stiffness \(k\) fixed to the ceiling. Find the angular frequency of small vertical oscillations of the block.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Suppose the block (and movable pulley) moves downward by \(x\) from its static equilibrium position. Because one end of the string is fixed to the ceiling and the string passes under the pulley, lowering the pulley by \(x\) requires \(2x\) of string length to come from the spring side. Therefore, the spring stretches by \(y = 2x\) relative to its equilibrium extension.</p>
+    <p>Since the pulley and spring are massless, the total mechanical energy relative to equilibrium is:</p>
+    <p>\[E = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}k(2x)^2 = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}(4k)x^2\]</p>
+    <p>Comparing with \(\frac{1}{2}m_{\mathrm{eff}}\dot{x}^2 + \frac{1}{2}k_{\mathrm{eff}}x^2\), we have \(m_{\mathrm{eff}} = m\) and \(k_{\mathrm{eff}} = 4k\), so:</p>
+    <p>\[\omega = \sqrt{\frac{4k}{m}} = 2\sqrt{\frac{k}{m}}.\]</p>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी &bull; उदाहरण 3</span>
+    <h3>उदाहरण 3: ऊर्जा विधि द्वारा युग्मित घिरनी-स्प्रिंग दोलन</h3>
+    <p><strong>प्रश्न:</strong> \(m\) द्रव्यमान का एक ब्लॉक एक द्रव्यमानहीन चल घिरनी से लटका है। घिरनी के नीचे से गुजरने वाली हल्की अवितान्य डोरी का एक सिरा स्थिर छत से बँधा है, और दूसरा सिरा छत से लगी \(k\) कड़ापन वाली ऊर्ध्वाधर स्प्रिंग से जुड़ा है। ब्लॉक के लघु ऊर्ध्वाधर दोलनों की कोणीय आवृत्ति ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>मान लीजिए ब्लॉक (और चल घिरनी) अपनी स्थैतिक साम्यावस्था से \(x\) दूरी नीचे जाता है। चूँकि डोरी का एक सिरा छत पर स्थिर है और डोरी घिरनी के नीचे से गुजरती है, घिरनी के \(x\) नीचे जाने पर स्प्रिंग की ओर से \(2x\) लंबाई की डोरी आनी होगी। अतः साम्यावस्था विस्तार के सापेक्ष स्प्रिंग \(y = 2x\) खिंचती है।</p>
+    <p>चूँकि घिरनी और स्प्रिंग द्रव्यमानहीन हैं, साम्यावस्था के सापेक्ष कुल यांत्रिक ऊर्जा है:</p>
+    <p>\[E = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}k(2x)^2 = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}(4k)x^2\]</p>
+    <p>\(\frac{1}{2}m_{\mathrm{eff}}\dot{x}^2 + \frac{1}{2}k_{\mathrm{eff}}x^2\) से तुलना करने पर \(m_{\mathrm{eff}} = m\) और \(k_{\mathrm{eff}} = 4k\) मिलता है, अतः:</p>
+    <p>\[\omega = \sqrt{\frac{4k}{m}} = 2\sqrt{\frac{k}{m}}.\]</p>
+  </article>
+
+  <!-- Example 4 -->
+  <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English &bull; Example 4</span>
+    <h3>Example 4: Minimum Period of a Uniform Rod Physical Pendulum</h3>
+    <p><strong>Problem:</strong> A uniform thin rod of length \(L = 1.2\,\mathrm{m}\) and mass \(M\) is pivoted at a distance \(d\) from its center of mass and swings in a vertical plane with small amplitude. Find the distance \(d\) that minimizes the time period, and calculate this minimum time period (take \(g = 9.8\,\mathrm{m/s}^2\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>For a uniform rod, the moment of inertia about its center of mass is \(I_{\mathrm{cm}} = \frac{1}{12}ML^2\), so its radius of gyration is \(k_g = \frac{L}{\sqrt{12}} = \frac{L}{2\sqrt{3}}\).</p>
+    <p>The time period of a physical pendulum is \(T = 2\pi\sqrt{\frac{k_g^2 + d^2}{gd}}\), which is minimized when \(d = k_g\):</p>
+    <p>\[d = \frac{L}{2\sqrt{3}} = \frac{1.2}{2\sqrt{3}} = \frac{0.6}{\sqrt{3}} = 0.2\sqrt{3}\,\mathrm{m} \approx 0.346\,\mathrm{m}\]</p>
+    <p>Since \(d = 0.346\,\mathrm{m} < L/2 = 0.60\,\mathrm{m}\), this pivot lies on the rod. The minimum equivalent length is \(L_{\mathrm{eq},\min} = 2k_g = \frac{L}{\sqrt{3}} = \frac{1.2}{\sqrt{3}} \approx 0.6928\,\mathrm{m}\), giving:</p>
+    <p>\[T_{\min} = 2\pi\sqrt{\frac{0.6928}{9.8}} \approx 2\pi\sqrt{0.0707} \approx 1.67\,\mathrm{s}.\]</p>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी &bull; उदाहरण 4</span>
+    <h3>उदाहरण 4: एकसमान छड़ वाले भौतिक लोलक का न्यूनतम आवर्तकाल</h3>
+    <p><strong>प्रश्न:</strong> \(L = 1.2\,\mathrm{m}\) लंबाई और \(M\) द्रव्यमान की एक एकसमान पतली छड़ अपने द्रव्यमान-केंद्र से \(d\) दूरी पर कीलकित है तथा ऊर्ध्वाधर तल में लघु आयाम से दोलन करती है। वह दूरी \(d\) ज्ञात कीजिए जो आवर्तकाल को न्यूनतम बनाती है, और इस न्यूनतम आवर्तकाल की गणना कीजिए (\(g = 9.8\,\mathrm{m/s}^2\) लें)।</p>
+    <p><strong>हल:</strong></p>
+    <p>एकसमान छड़ के लिए उसके द्रव्यमान-केंद्र के परितः जड़त्व आघूर्ण \(I_{\mathrm{cm}} = \frac{1}{12}ML^2\) है, अतः परिभ्रमण त्रिज्या \(k_g = \frac{L}{\sqrt{12}} = \frac{L}{2\sqrt{3}}\) है।</p>
+    <p>भौतिक लोलक का आवर्तकाल \(T = 2\pi\sqrt{\frac{k_g^2 + d^2}{gd}}\) तब न्यूनतम होता है जब \(d = k_g\) हो:</p>
+    <p>\[d = \frac{L}{2\sqrt{3}} = \frac{1.2}{2\sqrt{3}} = \frac{0.6}{\sqrt{3}} = 0.2\sqrt{3}\,\mathrm{m} \approx 0.346\,\mathrm{m}\]</p>
+    <p>चूँकि \(d = 0.346\,\mathrm{m} < L/2 = 0.60\,\mathrm{m}\), यह कीलक छड़ पर ही स्थित है। न्यूनतम तुल्य लंबाई \(L_{\mathrm{eq},\min} = 2k_g = \frac{L}{\sqrt{3}} = \frac{1.2}{\sqrt{3}} \approx 0.6928\,\mathrm{m}\) है, जिससे:</p>
+    <p>\[T_{\min} = 2\pi\sqrt{\frac{0.6928}{9.8}} \approx 2\pi\sqrt{0.0707} \approx 1.67\,\mathrm{s}.\]</p>
+  </article>
+
+  <!-- Example 5 -->
+  <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English &bull; Example 5</span>
+    <h3>Example 5: Damped Oscillator Energy Decay and Quality Factor</h3>
+    <p><strong>Problem:</strong> A \(0.50\,\mathrm{kg}\) block attached to a spring of stiffness \(k = 200\,\mathrm{N/m}\) oscillates in a viscous medium with damping constant \(b = 0.20\,\mathrm{kg/s}\). Find (a) the quality factor \(Q\), (b) the damped angular frequency \(\omega'\), and (c) the time required for the mechanical energy to drop to \(1/e^2\) of its initial value.</p>
+    <p><strong>Solution:</strong></p>
+    <ul>
+      <li><strong>(a) Natural frequency and \(Q\):</strong> \(\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{200}{0.50}} = 20\,\mathrm{rad/s}\). The damping parameter is \(\gamma = \frac{b}{2m} = \frac{0.20}{2 \times 0.50} = 0.20\,\mathrm{s}^{-1}\). Thus:
+        \[Q = \frac{\omega_0}{2\gamma} = \frac{20}{0.40} = 50.\]</li>
+      <li><strong>(b) Damped angular frequency:</strong>
+        \[\omega' = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{400 - 0.04} \approx 20\left(1 - \frac{0.04}{800}\right) = 19.999\,\mathrm{rad/s}.\]</li>
+      <li><strong>(c) Energy decay time:</strong> Mechanical energy decays as \(E(t) = E_0 e^{-2\gamma t}\). Setting \(e^{-2\gamma t} = e^{-2}\) gives \(2\gamma t = 2\), so:
+        \[t = \frac{1}{\gamma} = \frac{1}{0.20} = 5.0\,\mathrm{s}.\]</li>
+    </ul>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी &bull; उदाहरण 5</span>
+    <h3>उदाहरण 5: अवमंदित दोलक में ऊर्जा क्षय और गुणवत्ता गुणांक</h3>
+    <p><strong>प्रश्न:</strong> \(k = 200\,\mathrm{N/m}\) कड़ापन वाली स्प्रिंग से जुड़ा \(0.50\,\mathrm{kg}\) का एक ब्लॉक \(b = 0.20\,\mathrm{kg/s}\) अवमंदन नियतांक वाले श्यान माध्यम में दोलन करता है। ज्ञात कीजिए: (a) गुणवत्ता गुणांक \(Q\), (b) अवमंदित कोणीय आवृत्ति \(\omega'\), और (c) यांत्रिक ऊर्जा को अपने प्रारंभिक मान के \(1/e^2\) तक गिरने में लगा समय।</p>
+    <p><strong>हल:</strong></p>
+    <ul>
+      <li><strong>(a) स्वाभाविक आवृत्ति और \(Q\):</strong> \(\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{200}{0.50}} = 20\,\mathrm{rad/s}\)। अवमंदन गुणांक \(\gamma = \frac{b}{2m} = \frac{0.20}{2 \times 0.50} = 0.20\,\mathrm{s}^{-1}\)। अतः:
+        \[Q = \frac{\omega_0}{2\gamma} = \frac{20}{0.40} = 50.\]</li>
+      <li><strong>(b) अवमंदित कोणीय आवृत्ति:</strong>
+        \[\omega' = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{400 - 0.04} \approx 20\left(1 - \frac{0.04}{800}\right) = 19.999\,\mathrm{rad/s}.\]</li>
+      <li><strong>(c) ऊर्जा क्षय समय:</strong> यांत्रिक ऊर्जा \(E(t) = E_0 e^{-2\gamma t}\) के अनुसार घटती है। \(e^{-2\gamma t} = e^{-2}\) रखने पर \(2\gamma t = 2\), अतः:
+        \[t = \frac{1}{\gamma} = \frac{1}{0.20} = 5.0\,\mathrm{s}.\]</li>
+    </ul>
+  </article>
+
+  <!-- Example 6 -->
+  <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English &bull; Example 6</span>
+    <h3>Example 6: Forced Oscillator Steady-State Amplitude, Phase, and Power</h3>
+    <p><strong>Problem:</strong> A \(2.0\,\mathrm{kg}\) mass on a spring of stiffness \(k = 800\,\mathrm{N/m}\) with damping \(b = 12\,\mathrm{kg/s}\) is driven by a harmonic force \(F(t) = 50\cos(25t)\,\mathrm{N}\) (with \(t\) in seconds). Determine the steady-state amplitude \(A\), the phase lag \(\delta\), and the average power absorbed by the oscillator.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Here \(m = 2.0\,\mathrm{kg}\), \(k = 800\,\mathrm{N/m}\), \(b = 12\,\mathrm{kg/s}\), \(F_0 = 50\,\mathrm{N}\), and \(\omega_d = 25\,\mathrm{rad/s}\).</p>
+    <ul>
+      <li>Compute the reactive term: \(k - m\omega_d^2 = 800 - 2.0(25)^2 = 800 - 1250 = -450\,\mathrm{N/m}\).</li>
+      <li>Compute the resistive term: \(b\omega_d = 12 \times 25 = 300\,\mathrm{N/m}\).</li>
+      <li>The mechanical impedance magnitude is \(Z = \sqrt{(-450)^2 + 300^2} = 150\sqrt{9 + 4} = 150\sqrt{13}\,\mathrm{N/m} \approx 540.8\,\mathrm{N/m}\).</li>
+      <li><strong>Steady-state amplitude:</strong>
+        \[A = \frac{F_0}{Z} = \frac{50}{150\sqrt{13}} = \frac{1}{3\sqrt{13}}\,\mathrm{m} \approx 0.0925\,\mathrm{m}.\]</li>
+      <li><strong>Phase lag:</strong> \(\tan\delta = \frac{b\omega_d}{k - m\omega_d^2} = \frac{300}{-450} = -\frac{2}{3}\). Since \(k - m\omega_d^2 < 0\) (\(\omega_d > \omega_0 = 20\,\mathrm{rad/s}\)), \(\delta\) lies in the second quadrant:
+        \[\delta = \pi - \arctan\left(\frac{2}{3}\right) \approx 2.55\,\mathrm{rad}\ (146.3^\circ).\]</li>
+      <li><strong>Average power absorbed:</strong>
+        \[\langle P \rangle = \frac{1}{2} b (\omega_d A)^2 = \frac{1}{2}(12)\left(\frac{25}{3\sqrt{13}}\right)^2 = 6 \times \frac{625}{117} = \frac{1250}{39}\,\mathrm{W} \approx 32.05\,\mathrm{W}.\]</li>
+    </ul>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi">
+    <span class="lang-badge lang-hi">हिन्दी &bull; उदाहरण 6</span>
+    <h3>उदाहरण 6: प्रणोदित दोलक में स्थायी-अवस्था आयाम, कला और शक्ति</h3>
+    <p><strong>प्रश्न:</strong> \(k = 800\,\mathrm{N/m}\) कड़ापन और \(b = 12\,\mathrm{kg/s}\) अवमंदन वाली स्प्रिंग पर लगा \(2.0\,\mathrm{kg}\) का द्रव्यमान आवर्ती बल \(F(t) = 50\cos(25t)\,\mathrm{N}\) (\(t\) सेकंड में) द्वारा चालित है। स्थायी-अवस्था आयाम \(A\), कला-पश्चता \(\delta\), और दोलक द्वारा अवशोषित औसत शक्ति ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>यहाँ \(m = 2.0\,\mathrm{kg}\), \(k = 800\,\mathrm{N/m}\), \(b = 12\,\mathrm{kg/s}\), \(F_0 = 50\,\mathrm{N}\), और \(\omega_d = 25\,\mathrm{rad/s}\) है।</p>
+    <ul>
+      <li>प्रतिघाती पद: \(k - m\omega_d^2 = 800 - 2.0(25)^2 = 800 - 1250 = -450\,\mathrm{N/m}\)।</li>
+      <li>प्रतिरोधी पद: \(b\omega_d = 12 \times 25 = 300\,\mathrm{N/m}\)।</li>
+      <li>यांत्रिक प्रतिबाधा का परिमाण \(Z = \sqrt{(-450)^2 + 300^2} = 150\sqrt{9 + 4} = 150\sqrt{13}\,\mathrm{N/m} \approx 540.8\,\mathrm{N/m}\)।</li>
+      <li><strong>स्थायी-अवस्था आयाम:</strong>
+        \[A = \frac{F_0}{Z} = \frac{50}{150\sqrt{13}} = \frac{1}{3\sqrt{13}}\,\mathrm{m} \approx 0.0925\,\mathrm{m}.\]</li>
+      <li><strong>कला-पश्चता:</strong> \(\tan\delta = \frac{b\omega_d}{k - m\omega_d^2} = \frac{300}{-450} = -\frac{2}{3}\)। चूँकि \(k - m\omega_d^2 < 0\) (\(\omega_d > \omega_0 = 20\,\mathrm{rad/s}\)), अतः \(\delta\) द्वितीय चतुर्थांश में है:
+        \[\delta = \pi - \arctan\left(\frac{2}{3}\right) \approx 2.55\,\mathrm{rad}\ (146.3^\circ).\]</li>
+      <li><strong>अवशोषित औसत शक्ति:</strong>
+        \[\langle P \rangle = \frac{1}{2} b (\omega_d A)^2 = \frac{1}{2}(12)\left(\frac{25}{3\sqrt{13}}\right)^2 = 6 \times \frac{625}{117} = \frac{1250}{39}\,\mathrm{W} \approx 32.05\,\mathrm{W}.\]</li>
+    </ul>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- ==================== 8. PRACTICE QUESTIONS (15) ==================== -->
+  <section class="card card-en">
+    <span class="lang-badge lang-en">English</span>
+    <h2>Practice Questions (JEE Advanced Style)</h2>
+    <p><strong>Response Rules:</strong> Single-Correct MCQs have one best option. Multiple-Correct MCQs may have one or more than one correct option. Numerical questions require an exact integer or decimal value rounded to the specified precision.</p>
+  </section>
+  <section class="card card-hi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी</span>
+    <h2>अभ्यास प्रश्न (JEE Advanced स्तर)</h2>
+    <p><strong>उत्तर नियम:</strong> एकल-सही (Single-Correct) बहुविकल्पीय प्रश्नों में एक सर्वोत्तम विकल्प होता है। बहु-सही (Multiple-Correct) प्रश्नों में एक या एक से अधिक सही विकल्प हो सकते हैं। संख्यात्मक प्रश्नों में निर्दिष्ट परिशुद्धता तक पूर्णांक या दशमलव मान लिखें।</p>
+  </section>
+
+  <!-- Q1 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 1</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Easy</div>
+    <p>A particle of mass \(0.2\,\mathrm{kg}\) executes linear SHM along the \(x\)-axis. Its potential energy is \(U(x) = 20(x - 0.1)^2\,\mathrm{J}\), where \(x\) is in meters. If the total mechanical energy of the particle is \(0.9\,\mathrm{J}\), what is its maximum speed?</p>
+    <ol type="A">
+      <li>\(1.5\,\mathrm{m/s}\)</li>
+      <li>\(3.0\,\mathrm{m/s}\)</li>
+      <li>\(4.5\,\mathrm{m/s}\)</li>
+      <li>\(6.0\,\mathrm{m/s}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(3.0\,\mathrm{m/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The potential energy minimum is at \(x_0 = 0.1\,\mathrm{m}\), where \(U_{\min} = 0\). Therefore, the maximum kinetic energy equals the total mechanical energy \(E = 0.9\,\mathrm{J}\):
+      \[\frac{1}{2}mv_{\max}^2 = E \implies v_{\max} = \sqrt{\frac{2E}{m}} = \sqrt{\frac{2 \times 0.9}{0.2}} = \sqrt{9} = 3.0\,\mathrm{m/s}.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 1</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: सरल</div>
+    <p>\(0.2\,\mathrm{kg}\) द्रव्यमान का एक कण \(x\)-अक्ष के अनुदिश रैखिक SHM करता है। इसकी स्थितिज ऊर्जा \(U(x) = 20(x - 0.1)^2\,\mathrm{J}\) है, जहाँ \(x\) मीटर में है। यदि कण की कुल यांत्रिक ऊर्जा \(0.9\,\mathrm{J}\) है, तो इसकी अधिकतम चाल क्या है?</p>
+    <ol type="A">
+      <li>\(1.5\,\mathrm{m/s}\)</li>
+      <li>\(3.0\,\mathrm{m/s}\)</li>
+      <li>\(4.5\,\mathrm{m/s}\)</li>
+      <li>\(6.0\,\mathrm{m/s}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(3.0\,\mathrm{m/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> स्थितिज ऊर्जा का न्यूनतम मान \(x_0 = 0.1\,\mathrm{m}\) पर है, जहाँ \(U_{\min} = 0\) है। अतः अधिकतम गतिज ऊर्जा कुल यांत्रिक ऊर्जा \(E = 0.9\,\mathrm{J}\) के बराबर है:
+      \[\frac{1}{2}mv_{\max}^2 = E \implies v_{\max} = \sqrt{\frac{2E}{m}} = \sqrt{\frac{2 \times 0.9}{0.2}} = \sqrt{9} = 3.0\,\mathrm{m/s}.\]
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 2</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Easy</div>
+    <p>A particle executes SHM with amplitude \(A\). At what displacement \(x\) from the mean position is its kinetic energy equal to three times its potential energy (taking \(U = 0\) at \(x = 0\))?</p>
+    <ol type="A">
+      <li>\(\pm A/4\)</li>
+      <li>\(\pm A/2\)</li>
+      <li>\(\pm A/\sqrt{2}\)</li>
+      <li>\(\pm \sqrt{3}A/2\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\pm A/2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> \(K = \frac{1}{2}k(A^2 - x^2)\) and \(U = \frac{1}{2}kx^2\). Setting \(K = 3U\):
+      \[A^2 - x^2 = 3x^2 \implies 4x^2 = A^2 \implies x = \pm\frac{A}{2}.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 2</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: सरल</div>
+    <p>एक कण \(A\) आयाम के साथ SHM करता है। माध्य स्थिति से किस विस्थापन \(x\) पर इसकी गतिज ऊर्जा इसकी स्थितिज ऊर्जा की तीन गुनी होगी (\(x = 0\) पर \(U = 0\) मानते हुए)?</p>
+    <ol type="A">
+      <li>\(\pm A/4\)</li>
+      <li>\(\pm A/2\)</li>
+      <li>\(\pm A/\sqrt{2}\)</li>
+      <li>\(\pm \sqrt{3}A/2\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\pm A/2\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(K = \frac{1}{2}k(A^2 - x^2)\) और \(U = \frac{1}{2}kx^2\)। \(K = 3U\) रखने पर:
+      \[A^2 - x^2 = 3x^2 \implies 4x^2 = A^2 \implies x = \pm\frac{A}{2}.\]
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 3</span>
+    <div class="q-meta">Type: Numerical Value (Integer) &bull; Difficulty: Medium</div>
+    <p>A uniform spring of natural length \(L\) and spring constant \(k = 100\,\mathrm{N/m}\) is cut into two pieces of lengths \(L/3\) and \(2L/3\). The two pieces are then connected in parallel to support a block of mass \(m = 2.0\,\mathrm{kg}\). Find the angular frequency \(\omega\) (in \(\mathrm{rad/s}\)) of small vertical oscillations of the block.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 15</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(kL\) is invariant for pieces of a uniform spring:
+      \[k_1 = k\frac{L}{L/3} = 3k = 300\,\mathrm{N/m}, \qquad k_2 = k\frac{L}{2L/3} = \frac{3}{2}k = 150\,\mathrm{N/m}.\]
+      Connected in parallel, \(k_{\mathrm{eq}} = k_1 + k_2 = 300 + 150 = 450\,\mathrm{N/m}\). Thus:
+      \[\omega = \sqrt{\frac{k_{\mathrm{eq}}}{m}} = \sqrt{\frac{450}{2.0}} = \sqrt{225} = 15\,\mathrm{rad/s}.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 3</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान (पूर्णांक) &bull; कठिनाई: मध्यम</div>
+    <p>प्राकृतिक लंबाई \(L\) और स्प्रिंग नियतांक \(k = 100\,\mathrm{N/m}\) वाली एक एकसमान स्प्रिंग को \(L/3\) और \(2L/3\) लंबाई के दो टुकड़ों में काटा जाता है। फिर दोनों टुकड़ों को समांतरक्रम में जोड़कर \(m = 2.0\,\mathrm{kg}\) द्रव्यमान के एक ब्लॉक को लटकाया जाता है। ब्लॉक के लघु ऊर्ध्वाधर दोलनों की कोणीय आवृत्ति \(\omega\) (\(\mathrm{rad/s}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 15</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि एकसमान स्प्रिंग के टुकड़ों के लिए \(kL\) नियत रहता है:
+      \[k_1 = k\frac{L}{L/3} = 3k = 300\,\mathrm{N/m}, \qquad k_2 = k\frac{L}{2L/3} = \frac{3}{2}k = 150\,\mathrm{N/m}.\]
+      समांतरक्रम में जोड़ने पर \(k_{\mathrm{eq}} = k_1 + k_2 = 300 + 150 = 450\,\mathrm{N/m}\)। अतः:
+      \[\omega = \sqrt{\frac{k_{\mathrm{eq}}}{m}} = \sqrt{\frac{450}{2.0}} = \sqrt{225} = 15\,\mathrm{rad/s}.\]
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 4</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Medium</div>
+    <p>A simple pendulum of length \(L\) has time period \(T_0\) when suspended in a stationary elevator. If the elevator accelerates horizontally with constant acceleration \(a = \frac{3}{4}g\), what is the new time period of small oscillations of the pendulum?</p>
+    <ol type="A">
+      <li>\(\frac{4}{5}T_0\)</li>
+      <li>\(\frac{2}{\sqrt{5}}T_0\)</li>
+      <li>\(\frac{\sqrt{5}}{2}T_0\)</li>
+      <li>\(\frac{5}{4}T_0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{2}{\sqrt{5}}T_0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> In the elevator&rsquo;s non-inertial frame, the effective gravity vector is \(\vec{g}_{\mathrm{eff}} = \vec{g} - \vec{a}\). Since \(\vec{g}\) is vertical and \(\vec{a}\) is horizontal:
+      \[g_{\mathrm{eff}} = \sqrt{g^2 + a^2} = g\sqrt{1 + \frac{9}{16}} = \frac{5}{4}g.\]
+      Therefore, the new time period is:
+      \[T = 2\pi\sqrt{\frac{L}{g_{\mathrm{eff}}}} = T_0\sqrt{\frac{g}{g_{\mathrm{eff}}}} = T_0\sqrt{\frac{4}{5}} = \frac{2}{\sqrt{5}}T_0.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 4</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: मध्यम</div>
+    <p>\(L\) लंबाई के एक सरल लोलक का स्थिर लिफ्ट में आवर्तकाल \(T_0\) है। यदि लिफ्ट क्षैतिज दिशा में नियत त्वरण \(a = \frac{3}{4}g\) से त्वरित होती है, तो लोलक के लघु दोलनों का नया आवर्तकाल क्या होगा?</p>
+    <ol type="A">
+      <li>\(\frac{4}{5}T_0\)</li>
+      <li>\(\frac{2}{\sqrt{5}}T_0\)</li>
+      <li>\(\frac{\sqrt{5}}{2}T_0\)</li>
+      <li>\(\frac{5}{4}T_0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{2}{\sqrt{5}}T_0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> लिफ्ट के अजड़त्वीय तंत्र में प्रभावी गुरुत्वीय त्वरण \(\vec{g}_{\mathrm{eff}} = \vec{g} - \vec{a}\) है। चूँकि \(\vec{g}\) ऊर्ध्वाधर और \(\vec{a}\) क्षैतिज है:
+      \[g_{\mathrm{eff}} = \sqrt{g^2 + a^2} = g\sqrt{1 + \frac{9}{16}} = \frac{5}{4}g.\]
+      अतः नया आवर्तकाल है:
+      \[T = 2\pi\sqrt{\frac{L}{g_{\mathrm{eff}}}} = T_0\sqrt{\frac{g}{g_{\mathrm{eff}}}} = T_0\sqrt{\frac{4}{5}} = \frac{2}{\sqrt{5}}T_0.\]
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 5</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Medium</div>
+    <p>A uniform solid circular disc of mass \(M\) and radius \(R\) is pivoted at a point on its rim so that it can oscillate freely in its own vertical plane. What is the length of the equivalent simple pendulum for small oscillations?</p>
+    <ol type="A">
+      <li>\(R\)</li>
+      <li>\(\frac{3}{2}R\)</li>
+      <li>\(2R\)</li>
+      <li>\(\frac{5}{4}R\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{3}{2}R\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a uniform disc, \(I_{\mathrm{cm}} = \frac{1}{2}MR^2\), so \(k_g^2 = \frac{1}{2}R^2\). Pivoted at the rim, \(d = R\). The equivalent simple pendulum length is:
+      \[L_{\mathrm{eq}} = d + \frac{k_g^2}{d} = R + \frac{R^2/2}{R} = \frac{3}{2}R.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 5</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: मध्यम</div>
+    <p>\(M\) द्रव्यमान और \(R\) त्रिज्या की एक एकसमान ठोस वृत्ताकार चकती अपनी परिधि के एक बिंदु पर कीलकित है ताकि वह अपने स्वयं के ऊर्ध्वाधर तल में स्वतंत्र रूप से दोलन कर सके। लघु दोलनों के लिए तुल्य सरल लोलक की लंबाई क्या है?</p>
+    <ol type="A">
+      <li>\(R\)</li>
+      <li>\(\frac{3}{2}R\)</li>
+      <li>\(2R\)</li>
+      <li>\(\frac{5}{4}R\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{3}{2}R\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> एकसमान चकती के लिए \(I_{\mathrm{cm}} = \frac{1}{2}MR^2\), अतः \(k_g^2 = \frac{1}{2}R^2\)। परिधि पर कीलकित होने से \(d = R\) है। तुल्य सरल लोलक की लंबाई है:
+      \[L_{\mathrm{eq}} = d + \frac{k_g^2}{d} = R + \frac{R^2/2}{R} = \frac{3}{2}R.\]
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 6</span>
+    <div class="q-meta">Type: Multiple-Correct MCQ &bull; Difficulty: Hard</div>
+    <p>A uniform thin rod of mass \(M\) and length \(L\) is pivoted at its center so it can rotate in a horizontal plane. Two identical light springs, each of stiffness \(k\), are attached perpendicularly to the two ends of the rod (both in the horizontal plane) with their other ends fixed to rigid walls. In equilibrium, the springs are unstretched and perpendicular to the rod. For small angular displacement \(\theta\) in the horizontal plane, which of the following statements are correct?</p>
+    <ol type="A">
+      <li>The restoring torque on the rod is \(\tau = -\frac{1}{2}kL^2\theta\).</li>
+      <li>The angular frequency of small oscillations is \(\omega = \sqrt{\frac{6k}{M}}\).</li>
+      <li>If the rod is pivoted at one end instead and only one spring of stiffness \(k\) is attached at the other end, the angular frequency becomes \(\omega' = \sqrt{\frac{3k}{M}}\).</li>
+      <li>The time period of the center-pivoted system depends on the acceleration due to gravity \(g\).</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <ul>
+        <li>For small angle \(\theta\), each end moves by \(x = \frac{L}{2}\theta\), so each spring exerts a restoring force \(F = k\frac{L}{2}\theta\) at lever arm \(\frac{L}{2}\). Total restoring torque from both springs is \(\tau = -2\left(k\frac{L}{2}\theta\right)\left(\frac{L}{2}\right) = -\frac{1}{2}kL^2\theta\). Thus <strong>(A) is correct</strong>.</li>
+        <li>Moment of inertia about the center is \(I = \frac{1}{12}ML^2\). Hence \(\omega = \sqrt{\frac{\kappa}{I}} = \sqrt{\frac{kL^2/2}{ML^2/12}} = \sqrt{\frac{6k}{M}}\). Thus <strong>(B) is correct</strong>.</li>
+        <li>If pivoted at one end (\(I' = \frac{1}{3}ML^2\)) with one spring at distance \(L\), \(\tau' = -kL^2\theta\), so \(\omega' = \sqrt{\frac{kL^2}{ML^2/3}} = \sqrt{\frac{3k}{M}}\). Thus <strong>(C) is correct</strong>.</li>
+        <li>Motion is in a horizontal plane, so gravity plays no restoring role; <strong>(D) is incorrect</strong>.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 6</span>
+    <div class="q-meta">प्रकार: बहु-सही बहुविकल्पीय &bull; कठिनाई: कठिन</div>
+    <p>\(M\) द्रव्यमान और \(L\) लंबाई की एक एकसमान पतली छड़ अपने केंद्र पर कीलकित है ताकि वह क्षैतिज तल में घूम सके। \(k\) कड़ापन वाली दो समान हल्की स्प्रिंगें छड़ के दोनों सिरों से लंबवत (क्षैतिज तल में) जुड़ी हैं और उनके दूसरे सिरे दृढ़ दीवारों से स्थिर हैं। साम्यावस्था में स्प्रिंगें अतानित और छड़ के लंबवत हैं। क्षैतिज तल में लघु कोणीय विस्थापन \(\theta\) के लिए निम्नलिखित में से कौन-से कथन सही हैं?</p>
+    <ol type="A">
+      <li>छड़ पर प्रत्यानयन बल-आघूर्ण \(\tau = -\frac{1}{2}kL^2\theta\) है।</li>
+      <li>लघु दोलनों की कोणीय आवृत्ति \(\omega = \sqrt{\frac{6k}{M}}\) है।</li>
+      <li>यदि छड़ को एक सिरे पर कीलकित किया जाए और दूसरे सिरे पर \(k\) कड़ापन की केवल एक स्प्रिंग जोड़ी जाए, तो कोणीय आवृत्ति \(\omega' = \sqrt{\frac{3k}{M}}\) हो जाती है।</li>
+      <li>केंद्र-कीलकित निकाय का आवर्तकाल गुरुत्वीय त्वरण \(g\) पर निर्भर करता है।</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      <ul>
+        <li>लघु कोण \(\theta\) के लिए प्रत्येक सिरा \(x = \frac{L}{2}\theta\) चलता है, अतः प्रत्येक स्प्रिंग \(\frac{L}{2}\) भुजा पर \(F = k\frac{L}{2}\theta\) बल लगाती है। दोनों स्प्रिंगों से कुल प्रत्यानयन बल-आघूर्ण \(\tau = -2\left(k\frac{L}{2}\theta\right)\left(\frac{L}{2}\right) = -\frac{1}{2}kL^2\theta\)। अतः <strong>(A) सही है</strong>।</li>
+        <li>केंद्र के परितः जड़त्व आघूर्ण \(I = \frac{1}{12}ML^2\)। अतः \(\omega = \sqrt{\frac{\kappa}{I}} = \sqrt{\frac{kL^2/2}{ML^2/12}} = \sqrt{\frac{6k}{M}}\)। अतः <strong>(B) सही है</strong>।</li>
+        <li>यदि एक सिरे पर कीलकित हो (\(I' = \frac{1}{3}ML^2\)) और \(L\) दूरी पर एक स्प्रिंग हो, तो \(\tau' = -kL^2\theta\), जिससे \(\omega' = \sqrt{\frac{kL^2}{ML^2/3}} = \sqrt{\frac{3k}{M}}\)। अतः <strong>(C) सही है</strong>।</li>
+        <li>गति क्षैतिज तल में है, अतः गुरुत्व कोई प्रत्यानयन भूमिका नहीं निभाता; <strong>(D) गलत है</strong>।</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 7</span>
+    <div class="q-meta">Type: Numerical Value (Decimal, 2 decimal places) &bull; Difficulty: Medium</div>
+    <p>A \(1.0\,\mathrm{kg}\) block attached to a spring of stiffness \(k = 100\,\mathrm{N/m}\) oscillates in a viscous fluid. The amplitude drops to \(50\%\) of its initial value in \(10\,\mathrm{s}\). Find the damping constant \(b\) in \(\mathrm{kg/s}\) (use \(\ln 2 = 0.693\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 0.14 (exact: 0.1386)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The amplitude decays as \(A(t) = A_0 e^{-\gamma t}\), where \(\gamma = \frac{b}{2m}\). Given \(A(10)/A_0 = 0.5\):
+      \[e^{-10\gamma} = \frac{1}{2} \implies 10\gamma = \ln 2 = 0.693 \implies \gamma = 0.0693\,\mathrm{s}^{-1}.\]
+      Since \(b = 2m\gamma\):
+      \[b = 2(1.0)(0.0693) = 0.1386\,\mathrm{kg/s} \approx 0.14\,\mathrm{kg/s}.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 7</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान (दशमलव, 2 अंकों तक) &bull; कठिनाई: मध्यम</div>
+    <p>\(k = 100\,\mathrm{N/m}\) कड़ापन वाली स्प्रिंग से जुड़ा \(1.0\,\mathrm{kg}\) का ब्लॉक एक श्यान द्रव में दोलन करता है। \(10\,\mathrm{s}\) में आयाम अपने प्रारंभिक मान के \(50\%\) तक गिर जाता है। अवमंदन नियतांक \(b\) का मान \(\mathrm{kg/s}\) में ज्ञात कीजिए (\(\ln 2 = 0.693\) लें)।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 0.14 (यथार्थ: 0.1386)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> आयाम \(A(t) = A_0 e^{-\gamma t}\) के अनुसार घटता है, जहाँ \(\gamma = \frac{b}{2m}\)। दिया है \(A(10)/A_0 = 0.5\):
+      \[e^{-10\gamma} = \frac{1}{2} \implies 10\gamma = \ln 2 = 0.693 \implies \gamma = 0.0693\,\mathrm{s}^{-1}.\]
+      चूँकि \(b = 2m\gamma\):
+      \[b = 2(1.0)(0.0693) = 0.1386\,\mathrm{kg/s} \approx 0.14\,\mathrm{kg/s}.\]
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 8</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Medium</div>
+    <p>For a damped harmonic oscillator of mass \(m = 0.5\,\mathrm{kg}\) and spring constant \(k = 50\,\mathrm{N/m}\), what minimum value of the damping constant \(b\) ensures that the system returns to equilibrium without oscillating?</p>
+    <ol type="A">
+      <li>\(5\,\mathrm{kg/s}\)</li>
+      <li>\(10\,\mathrm{kg/s}\)</li>
+      <li>\(20\,\mathrm{kg/s}\)</li>
+      <li>\(25\,\mathrm{kg/s}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(10\,\mathrm{kg/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Oscillations cease at critical damping, where \(\gamma = \omega_0\), i.e., \(\frac{b}{2m} = \sqrt{\frac{k}{m}}\), or:
+      \[b_{\min} = 2\sqrt{mk} = 2\sqrt{0.5 \times 50} = 2\sqrt{25} = 10\,\mathrm{kg/s}.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 8</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: मध्यम</div>
+    <p>\(m = 0.5\,\mathrm{kg}\) द्रव्यमान और \(k = 50\,\mathrm{N/m}\) स्प्रिंग नियतांक वाले अवमंदित आवर्ती दोलक के लिए अवमंदन नियतांक \(b\) का न्यूनतम मान क्या हो कि निकाय बिना दोलन किए साम्यावस्था में लौट आए?</p>
+    <ol type="A">
+      <li>\(5\,\mathrm{kg/s}\)</li>
+      <li>\(10\,\mathrm{kg/s}\)</li>
+      <li>\(20\,\mathrm{kg/s}\)</li>
+      <li>\(25\,\mathrm{kg/s}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(10\,\mathrm{kg/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> क्रांतिक अवमंदन पर दोलन बंद हो जाते हैं, जहाँ \(\gamma = \omega_0\), अर्थात् \(\frac{b}{2m} = \sqrt{\frac{k}{m}}\), या:
+      \[b_{\min} = 2\sqrt{mk} = 2\sqrt{0.5 \times 50} = 2\sqrt{25} = 10\,\mathrm{kg/s}.\]
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 9</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Hard</div>
+    <p>A lightly damped oscillator has quality factor \(Q = 100\) and natural frequency \(f_0 = 50\,\mathrm{Hz}\). Approximately how many oscillation cycles does it take for its mechanical energy to decrease to \(1/e\) of its initial value?</p>
+    <ol type="A">
+      <li>\(16\)</li>
+      <li>\(32\)</li>
+      <li>\(50\)</li>
+      <li>\(100\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(16\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Mechanical energy decays as \(E(t) = E_0 e^{-2\gamma t}\). It drops to \(E_0/e\) at time \(\tau_E = \frac{1}{2\gamma}\). Since \(Q = \frac{\omega_0}{2\gamma}\), we have \(\tau_E = \frac{Q}{\omega_0} = \frac{Q}{2\pi f_0}\). The number of cycles in time \(\tau_E\) is:
+      \[N = f_0 \tau_E = \frac{Q}{2\pi} = \frac{100}{2\pi} \approx 15.9 \approx 16.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 9</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: कठिन</div>
+    <p>एक हल्के अवमंदित दोलक का गुणवत्ता गुणांक \(Q = 100\) और स्वाभाविक आवृत्ति \(f_0 = 50\,\mathrm{Hz}\) है। इसकी यांत्रिक ऊर्जा को प्रारंभिक मान के \(1/e\) तक घटने में लगभग कितने दोलन चक्र लगेंगे?</p>
+    <ol type="A">
+      <li>\(16\)</li>
+      <li>\(32\)</li>
+      <li>\(50\)</li>
+      <li>\(100\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(16\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> यांत्रिक ऊर्जा \(E(t) = E_0 e^{-2\gamma t}\) के अनुसार घटती है। यह \(\tau_E = \frac{1}{2\gamma}\) समय पर \(E_0/e\) हो जाती है। चूँकि \(Q = \frac{\omega_0}{2\gamma}\), अतः \(\tau_E = \frac{Q}{\omega_0} = \frac{Q}{2\pi f_0}\)। इस समय में चक्रों की संख्या:
+      \[N = f_0 \tau_E = \frac{Q}{2\pi} = \frac{100}{2\pi} \approx 15.9 \approx 16.\]
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 10</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Medium</div>
+    <p>A damped 1D oscillator with natural angular frequency \(\omega_0 = 10\,\mathrm{rad/s}\) and damping parameter \(\gamma = 3\,\mathrm{s}^{-1}\) is driven by a harmonic force \(F_0\cos(\omega_d t)\). At what driving angular frequency \(\omega_d\) is the steady-state <strong>displacement amplitude</strong> maximum?</p>
+    <ol type="A">
+      <li>\(\sqrt{82}\,\mathrm{rad/s}\)</li>
+      <li>\(\sqrt{91}\,\mathrm{rad/s}\)</li>
+      <li>\(10\,\mathrm{rad/s}\)</li>
+      <li>\(\sqrt{109}\,\mathrm{rad/s}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\sqrt{82}\,\mathrm{rad/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Amplitude resonance occurs at:
+      \[\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} = \sqrt{10^2 - 2(3)^2} = \sqrt{100 - 18} = \sqrt{82}\,\mathrm{rad/s}.\]
+      (Note that \(\sqrt{91}\,\mathrm{rad/s}\) is the free damped frequency \(\omega' = \sqrt{\omega_0^2 - \gamma^2}\), while \(10\,\mathrm{rad/s}\) is the velocity/power resonance frequency.)
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 10</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: मध्यम</div>
+    <p>\(\omega_0 = 10\,\mathrm{rad/s}\) स्वाभाविक कोणीय आवृत्ति और \(\gamma = 3\,\mathrm{s}^{-1}\) अवमंदन गुणांक वाला एक अवमंदित 1D दोलक आवर्ती बल \(F_0\cos(\omega_d t)\) द्वारा चालित है। किस चालक कोणीय आवृत्ति \(\omega_d\) पर स्थायी-अवस्था <strong>विस्थापन आयाम</strong> अधिकतम होगा?</p>
+    <ol type="A">
+      <li>\(\sqrt{82}\,\mathrm{rad/s}\)</li>
+      <li>\(\sqrt{91}\,\mathrm{rad/s}\)</li>
+      <li>\(10\,\mathrm{rad/s}\)</li>
+      <li>\(\sqrt{109}\,\mathrm{rad/s}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\sqrt{82}\,\mathrm{rad/s}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> आयाम अनुनाद इस आवृत्ति पर होता है:
+      \[\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} = \sqrt{10^2 - 2(3)^2} = \sqrt{100 - 18} = \sqrt{82}\,\mathrm{rad/s}.\]
+      (ध्यान दें कि \(\sqrt{91}\,\mathrm{rad/s}\) मुक्त अवमंदित आवृत्ति \(\omega' = \sqrt{\omega_0^2 - \gamma^2}\) है, जबकि \(10\,\mathrm{rad/s}\) वेग/शक्ति अनुनाद आवृत्ति है।)
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 11</span>
+    <div class="q-meta">Type: Multiple-Correct MCQ &bull; Difficulty: Hard</div>
+    <p>A damped oscillator (\(m, k, b\)) is driven by \(F(t) = F_0\cos(\omega_d t)\) in steady state. Which of the following statements are always true?</p>
+    <ol type="A">
+      <li>The average power absorbed from the external force is maximum when \(\omega_d = \sqrt{k/m}\).</li>
+      <li>At \(\omega_d = \sqrt{k/m}\), the displacement \(x(t)\) lags the driving force \(F(t)\) by \(\pi/2\).</li>
+      <li>An amplitude resonance peak at \(\omega_d > 0\) exists for every positive value of \(b\).</li>
+      <li>As \(\omega_d \to \infty\), the phase lag \(\delta \to \pi\).</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <ul>
+        <li><strong>(A) is true:</strong> \(\langle P \rangle = \frac{F_0^2 b \omega_d^2}{2[(k - m\omega_d^2)^2 + b^2\omega_d^2]}\) peaks at \(\omega_d = \sqrt{k/m} = \omega_0\) for any \(b > 0\).</li>
+        <li><strong>(B) is true:</strong> At \(\omega_d = \omega_0\), \(\tan\delta = \frac{b\omega_0}{0} \to +\infty\), so \(\delta = \pi/2\).</li>
+        <li><strong>(C) is false:</strong> Amplitude resonance at \(\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} > 0\) exists only if \(\gamma < \omega_0/\sqrt{2}\), i.e., \(b < \sqrt{2mk}\).</li>
+        <li><strong>(D) is true:</strong> For \(\omega_d \gg \omega_0\), \(k - m\omega_d^2 < 0\) and \(\tan\delta \to 0^-\), giving \(\delta \to \pi\).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 11</span>
+    <div class="q-meta">प्रकार: बहु-सही बहुविकल्पीय &bull; कठिनाई: कठिन</div>
+    <p>एक अवमंदित दोलक (\(m, k, b\)) स्थायी अवस्था में \(F(t) = F_0\cos(\omega_d t)\) द्वारा चालित है। निम्नलिखित में से कौन-से कथन सदैव सत्य हैं?</p>
+    <ol type="A">
+      <li>बाह्य बल से अवशोषित औसत शक्ति अधिकतम होती है जब \(\omega_d = \sqrt{k/m}\) हो।</li>
+      <li>\(\omega_d = \sqrt{k/m}\) पर विस्थापन \(x(t)\) चालक बल \(F(t)\) से \(\pi/2\) कला पीछे रहता है।</li>
+      <li>\(b\) के प्रत्येक धनात्मक मान के लिए \(\omega_d > 0\) पर एक आयाम अनुनाद शिखर विद्यमान होता है।</li>
+      <li>जैसे-जैसे \(\omega_d \to \infty\), कला-पश्चता \(\delta \to \pi\) होती है।</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      <ul>
+        <li><strong>(A) सत्य है:</strong> किसी भी \(b > 0\) के लिए \(\langle P \rangle = \frac{F_0^2 b \omega_d^2}{2[(k - m\omega_d^2)^2 + b^2\omega_d^2]}\) का मान \(\omega_d = \sqrt{k/m} = \omega_0\) पर अधिकतम होता है।</li>
+        <li><strong>(B) सत्य है:</strong> \(\omega_d = \omega_0\) पर \(\tan\delta = \frac{b\omega_0}{0} \to +\infty\), अतः \(\delta = \pi/2\)।</li>
+        <li><strong>(C) असत्य है:</strong> \(\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} > 0\) पर आयाम अनुनाद केवल तभी होता है जब \(\gamma < \omega_0/\sqrt{2}\), अर्थात् \(b < \sqrt{2mk}\)।</li>
+        <li><strong>(D) सत्य है:</strong> \(\omega_d \gg \omega_0\) के लिए \(k - m\omega_d^2 < 0\) और \(\tan\delta \to 0^-\), जिससे \(\delta \to \pi\)।</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 12</span>
+    <div class="q-meta">Type: Numerical Value (Integer) &bull; Difficulty: Hard</div>
+    <p>A \(1.0\,\mathrm{kg}\) block on a spring of stiffness \(k = 100\,\mathrm{N/m}\) with damping constant \(b = 0.50\,\mathrm{kg/s}\) is driven by a harmonic force of amplitude \(F_0 = 10\,\mathrm{N}\) at \(\omega_d = 10\,\mathrm{rad/s}\). Find the maximum average power (in \(\mathrm{W}\)) absorbed by the oscillator in steady state.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 100</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Here \(\omega_0 = \sqrt{k/m} = \sqrt{100/1.0} = 10\,\mathrm{rad/s} = \omega_d\), so the oscillator is at velocity/power resonance. At \(\omega_d = \omega_0\):
+      \[\langle P \rangle_{\max} = \frac{F_0^2}{2b} = \frac{10^2}{2 \times 0.50} = \frac{100}{1.0} = 100\,\mathrm{W}.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 12</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान (पूर्णांक) &bull; कठिनाई: कठिन</div>
+    <p>\(k = 100\,\mathrm{N/m}\) कड़ापन और \(b = 0.50\,\mathrm{kg/s}\) अवमंदन नियतांक वाली स्प्रिंग पर \(1.0\,\mathrm{kg}\) का ब्लॉक \(\omega_d = 10\,\mathrm{rad/s}\) पर \(F_0 = 10\,\mathrm{N}\) आयाम के आवर्ती बल द्वारा चालित है। स्थायी अवस्था में दोलक द्वारा अवशोषित अधिकतम औसत शक्ति (\(\mathrm{W}\) में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 100</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> यहाँ \(\omega_0 = \sqrt{k/m} = \sqrt{100/1.0} = 10\,\mathrm{rad/s} = \omega_d\), अतः दोलक वेग/शक्ति अनुनाद पर है। \(\omega_d = \omega_0\) पर:
+      \[\langle P \rangle_{\max} = \frac{F_0^2}{2b} = \frac{10^2}{2 \times 0.50} = \frac{100}{1.0} = 100\,\mathrm{W}.\]
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 13</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Hard</div>
+    <p>A block of mass \(m\) rests on a horizontal plank that executes vertical SHM of frequency \(f\). What is the maximum amplitude \(A_{\max}\) of the plank&rsquo;s oscillation so that the block never loses contact with the plank?</p>
+    <ol type="A">
+      <li>\(\frac{g}{4\pi^2 f^2}\)</li>
+      <li>\(\frac{g}{2\pi^2 f^2}\)</li>
+      <li>\(\frac{g}{\pi^2 f^2}\)</li>
+      <li>\(\frac{2g}{\pi^2 f^2}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{g}{4\pi^2 f^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The block loses contact when the normal force \(N = m(g + a_y)\) drops to zero, where \(a_y\) is the upward acceleration. At the highest point of the plank&rsquo;s SHM, the downward acceleration is maximum and equals \(\omega^2 A = (2\pi f)^2 A\). Thus contact is maintained provided:
+      \[(2\pi f)^2 A \le g \implies A_{\max} = \frac{g}{4\pi^2 f^2}.\]
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 13</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: कठिन</div>
+    <p>\(m\) द्रव्यमान का एक ब्लॉक एक क्षैतिज तख्ते पर रखा है जो \(f\) आवृत्ति के साथ ऊर्ध्वाधर SHM करता है। तख्ते के दोलन का अधिकतम आयाम \(A_{\max}\) क्या हो ताकि ब्लॉक तख्ते से कभी संपर्क न खोए?</p>
+    <ol type="A">
+      <li>\(\frac{g}{4\pi^2 f^2}\)</li>
+      <li>\(\frac{g}{2\pi^2 f^2}\)</li>
+      <li>\(\frac{g}{\pi^2 f^2}\)</li>
+      <li>\(\frac{2g}{\pi^2 f^2}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\frac{g}{4\pi^2 f^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> जब अभिलंब बल \(N = m(g + a_y)\) शून्य हो जाता है तब ब्लॉक संपर्क खो देता है, जहाँ \(a_y\) ऊर्ध्वमुखी त्वरण है। तख्ते की SHM के उच्चतम बिंदु पर अधोमुखी त्वरण अधिकतम होता है और \(\omega^2 A = (2\pi f)^2 A\) के बराबर होता है। अतः संपर्क बनाए रखने के लिए:
+      \[(2\pi f)^2 A \le g \implies A_{\max} = \frac{g}{4\pi^2 f^2}.\]
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 14</span>
+    <div class="q-meta">Type: Numerical Value (2 decimal places) &bull; Difficulty: Hard</div>
+    <p>A torsional pendulum consists of a uniform solid sphere of mass \(M = 2.0\,\mathrm{kg}\) and radius \(R = 0.50\,\mathrm{m}\) suspended from a wire of torsional constant \(\kappa = 2\pi^2\,\mathrm{N\cdot m/rad}\). Find the time period \(T\) (in seconds) of its angular oscillations.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 0.63 (\(\sqrt{0.4}\,\mathrm{s}\))</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The moment of inertia of a solid sphere about a diameter is:
+      \[I = \frac{2}{5}MR^2 = \frac{2}{5}(2.0)(0.50)^2 = \frac{2}{5}(2.0)(0.25) = 0.20\,\mathrm{kg\cdot m^2}.\]
+      The period is \(T = 2\pi\sqrt{\frac{I}{\kappa}} = \sqrt{0.4}\,\mathrm{s} \approx 0.63\,\mathrm{s}\).
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 14</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान (दशमलव, 2 अंकों तक) &bull; कठिनाई: कठिन</div>
+    <p>एक मरोड़ी लोलक में \(M = 2.0\,\mathrm{kg}\) द्रव्यमान और \(R = 0.50\,\mathrm{m}\) त्रिज्या का एक एकसमान ठोस गोला \(\kappa = 2\pi^2\,\mathrm{N\cdot m/rad}\) मरोड़ नियतांक वाले तार से लटका है। इसके कोणीय दोलनों का आवर्तकाल \(T\) (सेकंड में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 0.63 (\(\sqrt{0.4}\,\mathrm{s}\))</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> व्यास के परितः ठोस गोले का जड़त्व आघूर्ण है:
+      \[I = \frac{2}{5}MR^2 = \frac{2}{5}(2.0)(0.50)^2 = 0.20\,\mathrm{kg\cdot m^2}.\]
+      अतः आवर्तकाल:
+      \[T = 2\pi\sqrt{\frac{I}{\kappa}} = 2\pi\sqrt{\frac{0.20}{2\pi^2}} = 2\sqrt{0.10} = \sqrt{0.4} \approx 0.63\,\mathrm{s}.\]
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English &bull; Question 15</span>
+    <div class="q-meta">Type: Single-Correct MCQ &bull; Difficulty: Hard</div>
+    <p>A particle of mass \(m\) moves in a 1D potential \(U(x) = U_0\left(\frac{a^2}{x^2} + \frac{x^2}{a^2}\right)\) for \(x > 0\), where \(U_0 > 0\) and \(a > 0\) are constants. What is the angular frequency \(\omega\) of small oscillations of the particle about its stable equilibrium position?</p>
+    <ol type="A">
+      <li>\(\sqrt{\frac{2U_0}{ma^2}}\)</li>
+      <li>\(\sqrt{\frac{4U_0}{ma^2}}\)</li>
+      <li>\(\sqrt{\frac{8U_0}{ma^2}}\)</li>
+      <li>\(\sqrt{\frac{16U_0}{ma^2}}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\sqrt{\frac{8U_0}{ma^2}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Differentiate \(U(x)\) to find equilibrium:
+      \[U'(x) = U_0\left(-\frac{2a^2}{x^3} + \frac{2x}{a^2}\right) = 0 \implies x^4 = a^4 \implies x_0 = a\ (x > 0).\]
+      Compute the second derivative at \(x_0 = a\):
+      \[U''(x) = U_0\left(\frac{6a^2}{x^4} + \frac{2}{a^2}\right) \implies k_{\mathrm{eff}} = U''(a) = U_0\left(\frac{6}{a^2} + \frac{2}{a^2}\right) = \frac{8U_0}{a^2} > 0.\]
+      Therefore, \(\omega = \sqrt{\frac{k_{\mathrm{eff}}}{m}} = \sqrt{\frac{8U_0}{ma^2}}\).
+    </div>
+  </article>
+
+  <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge lang-hi">हिन्दी &bull; प्रश्न 15</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय &bull; कठिनाई: कठिन</div>
+    <p>\(m\) द्रव्यमान का एक कण \(x > 0\) के लिए 1D स्थितिज ऊर्जा \(U(x) = U_0\left(\frac{a^2}{x^2} + \frac{x^2}{a^2}\right)\) में गति करता है, जहाँ \(U_0 > 0\) और \(a > 0\) नियतांक हैं। अपनी स्थायी साम्यावस्था के परितः कण के लघु दोलनों की कोणीय आवृत्ति \(\omega\) क्या है?</p>
+    <ol type="A">
+      <li>\(\sqrt{\frac{2U_0}{ma^2}}\)</li>
+      <li>\(\sqrt{\frac{4U_0}{ma^2}}\)</li>
+      <li>\(\sqrt{\frac{8U_0}{ma^2}}\)</li>
+      <li>\(\sqrt{\frac{16U_0}{ma^2}}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(\sqrt{\frac{8U_0}{ma^2}}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> साम्यावस्था ज्ञात करने के लिए \(U(x)\) का अवकलन करें:
+      \[U'(x) = U_0\left(-\frac{2a^2}{x^3} + \frac{2x}{a^2}\right) = 0 \implies x^4 = a^4 \implies x_0 = a\ (x > 0).\]
+      \(x_0 = a\) पर द्वितीय अवकलज की गणना करें:
+      \[U''(x) = U_0\left(\frac{6a^2}{x^4} + \frac{2}{a^2}\right) \implies k_{\mathrm{eff}} = U''(a) = U_0\left(\frac{6}{a^2} + \frac{2}{a^2}\right) = \frac{8U_0}{a^2} > 0.\]
+      अतः, \(\omega = \sqrt{\frac{k_{\mathrm{eff}}}{m}} = \sqrt{\frac{8U_0}{ma^2}}\)।
+    </div>
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- ==================== 9. COMMON PITFALLS & REVISION RECAP ==================== -->
+  <section class="card card-en">
+    <span class="lang-badge lang-en">English</span>
+    <h2>Common Pitfalls and Concise Revision Recap</h2>
+    <h3>Common Pitfalls</h3>
+    <ul>
+      <li><strong>Confusing \(\omega'\), \(\omega_{\mathrm{amp}}\), and \(\omega_0\):</strong> In damped/forced motion, \(\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} < \omega' = \sqrt{\omega_0^2 - \gamma^2} < \omega_0\). Velocity and power always resonate at \(\omega_0\), not at \(\omega_{\mathrm{amp}}\).</li>
+      <li><strong>Using \(\tan\delta\) blindly:</strong> When \(\omega_d > \omega_0\), \(k - m\omega_d^2 < 0\) and \(\tan\delta < 0\); the phase lag \(\delta\) is in \((\pi/2, \pi)\), not negative!</li>
+      <li><strong>Forgetting reduced mass in two-body SHM:</strong> Both blocks oscillate about their common center of mass with \(\mu = \frac{m_1 m_2}{m_1 + m_2}\), never with \(m_1\) or \(m_2\) alone unless one mass is infinite.</li>
+      <li><strong>Applying \(T = 2\pi\sqrt{L/g}\) to a physical pendulum:</strong> Always include \(I_{\mathrm{cm}}\) via \(L_{\mathrm{eq}} = d + k_g^2/d\).</li>
+    </ul>
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li><strong>Linear SHM:</strong> \(\ddot{x} + \omega^2 x = 0\), \(T = 2\pi\sqrt{m/k}\), \(E = \frac{1}{2}kA^2\), \(k_{\mathrm{eff}} = U''(x_0)\).</li>
+      <li><strong>Angular SHM:</strong> \(\ddot{\theta} + (\kappa/I)\theta = 0\), \(T_{\mathrm{physical}} = 2\pi\sqrt{(k_g^2 + d^2)/(gd)}\), \(T_{\min}\) at \(d = k_g\).</li>
+      <li><strong>Damped 1D:</strong> \(\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0\), \(\gamma = b/(2m)\), \(\omega' = \sqrt{\omega_0^2 - \gamma^2}\), \(E \propto e^{-2\gamma t}\), \(Q = \omega_0/(2\gamma)\).</li>
+      <li><strong>Forced 1D &amp; Resonance:</strong> \(A(\omega_d) = \frac{F_0}{\sqrt{(k - m\omega_d^2)^2 + b^2\omega_d^2}}\), \(\langle P \rangle_{\max} = \frac{F_0^2}{2b}\) at \(\omega_d = \omega_0\), \(\Delta\omega = 2\gamma\).</li>
+    </ul>
+  </section>
+
+  <section class="card card-hi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी</span>
+    <h2>सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+    <h3>सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>\(\omega'\), \(\omega_{\mathrm{amp}}\), और \(\omega_0\) में भ्रम:</strong> अवमंदित/प्रणोदित गति में \(\omega_{\mathrm{amp}} = \sqrt{\omega_0^2 - 2\gamma^2} < \omega' = \sqrt{\omega_0^2 - \gamma^2} < \omega_0\)। वेग और शक्ति सदैव \(\omega_0\) पर अनुनादित होते हैं, \(\omega_{\mathrm{amp}}\) पर नहीं।</li>
+      <li><strong>\(\tan\delta\) का बिना विचारे उपयोग:</strong> जब \(\omega_d > \omega_0\), तो \(k - m\omega_d^2 < 0\) और \(\tan\delta < 0\); कला-पश्चता \(\delta\) का मान \((\pi/2, \pi)\) में होता है, ऋणात्मक नहीं।</li>
+      <li><strong>द्वि-पिंड SHM में समानीत द्रव्यमान भूलना:</strong> दोनों ब्लॉक अपने उभयनिष्ठ द्रव्यमान-केंद्र के परितः \(\mu = \frac{m_1 m_2}{m_1 + m_2}\) के साथ दोलन करते हैं।</li>
+      <li><strong>भौतिक लोलक में \(T = 2\pi\sqrt{L/g}\) लगाना:</strong> सदैव \(L_{\mathrm{eq}} = d + k_g^2/d\) के माध्यम से \(I_{\mathrm{cm}}\) को सम्मिलित करें।</li>
+    </ul>
+    <h3>संक्षिप्त पुनरावृत्ति</h3>
+    <ul>
+      <li><strong>रैखिक SHM:</strong> \(\ddot{x} + \omega^2 x = 0\), \(T = 2\pi\sqrt{m/k}\), \(E = \frac{1}{2}kA^2\), \(k_{\mathrm{eff}} = U''(x_0)\)।</li>
+      <li><strong>कोणीय SHM:</strong> \(\ddot{\theta} + (\kappa/I)\theta = 0\), \(T_{\mathrm{physical}} = 2\pi\sqrt{(k_g^2 + d^2)/(gd)}\), \(T_{\min}\) पर \(d = k_g\)।</li>
+      <li><strong>अवमंदित 1D:</strong> \(\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0\), \(\gamma = b/(2m)\), \(\omega' = \sqrt{\omega_0^2 - \gamma^2}\), \(E \propto e^{-2\gamma t}\), \(Q = \omega_0/(2\gamma)\)।</li>
+      <li><strong>प्रणोदित 1D और अनुनाद:</strong> \(A(\omega_d) = \frac{F_0}{\sqrt{(k - m\omega_d^2)^2 + b^2\omega_d^2}}\), \(\omega_d = \omega_0\) पर \(\langle P \rangle_{\max} = \frac{F_0^2}{2b}\), \(\Delta\omega = 2\gamma\)।</li>
+    </ul>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== 10. COVERAGE CHECKLIST ==================== -->
+  <section class="card card-en">
+    <span class="lang-badge lang-en">English</span>
+    <h2>Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Concept (Item 1)</th>
+          <th>Teaching Section(s)</th>
+          <th>Worked Example(s)</th>
+          <th>Practice Question(s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Linear SHM (kinematics, dynamics, energy, potential well)</td>
+          <td>Concept 1, Concept 2</td>
+          <td>Example 1, Example 2, Example 3</td>
+          <td>Q1, Q2, Q3, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>Angular SHM (simple, physical, torsional pendulums)</td>
+          <td>Concept 3</td>
+          <td>Example 4</td>
+          <td>Q4, Q5, Q6, Q14</td>
+        </tr>
+        <tr>
+          <td>Damped oscillation in one dimension (regimes, decay, Q)</td>
+          <td>Concept 4</td>
+          <td>Example 5</td>
+          <td>Q7, Q8, Q9</td>
+        </tr>
+        <tr>
+          <td>Forced oscillation in one dimension and resonance</td>
+          <td>Concept 5</td>
+          <td>Example 6</td>
+          <td>Q10, Q11, Q12</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card card-hi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी</span>
+    <h2>पाठ्यक्रम कवरेज जाँच-सूची</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम अवधारणा (मद 1)</th>
+          <th>शिक्षण अनुभाग</th>
+          <th>हल उदाहरण</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>रैखिक SHM (शुद्धगतिकी, गतिकी, ऊर्जा, स्थितिज कूप)</td>
+          <td>अवधारणा 1, अवधारणा 2</td>
+          <td>उदाहरण 1, उदाहरण 2, उदाहरण 3</td>
+          <td>प्रश्न 1, 2, 3, 13, 15</td>
+        </tr>
+        <tr>
+          <td>कोणीय SHM (सरल, भौतिक, मरोड़ी लोलक)</td>
+          <td>अवधारणा 3</td>
+          <td>उदाहरण 4</td>
+          <td>प्रश्न 4, 5, 6, 14</td>
+        </tr>
+        <tr>
+          <td>एक विमा में अवमंदित दोलन (अवस्थाएँ, क्षय, Q)</td>
+          <td>अवधारणा 4</td>
+          <td>उदाहरण 5</td>
+          <td>प्रश्न 7, 8, 9</td>
+        </tr>
+        <tr>
+          <td>एक विमा में प्रणोदित दोलन और अनुनाद</td>
+          <td>अवधारणा 5</td>
+          <td>उदाहरण 6</td>
+          <td>प्रश्न 10, 11, 12</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+</body>
+</html>

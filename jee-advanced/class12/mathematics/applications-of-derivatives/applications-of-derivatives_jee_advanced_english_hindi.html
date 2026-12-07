@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applications of Derivatives | अवकलज के अनुप्रयोग — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+    header.doc-header {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 5px solid #2563EB;
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .badge.hi {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin: 6px 0 10px 0;
+      color: #0F172A;
+    }
+    h2 {
+      font-size: 1.38rem;
+      line-height: 1.3;
+      margin: 28px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #CBD5E1;
+      color: #0F172A;
+    }
+    h3 {
+      font-size: 1.14rem;
+      line-height: 1.35;
+      margin: 0 0 10px 0;
+      color: #1E293B;
+    }
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin: 12px 0 6px 0;
+      color: #1E293B;
+    }
+    p {
+      margin: 0 0 12px 0;
+    }
+    ul, ol {
+      margin: 0 0 12px 0;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .lang-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+    .lang-block.en {
+      border-left: 4px solid #2563EB;
+    }
+    .lang-block.hi {
+      border-left: 4px solid #0D9488;
+    }
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .lang-block.en .lang-tag {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+    .lang-block.hi .lang-tag {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #334155;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+    .q-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+    .options-list li {
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+    }
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 12px 12px 4px 12px;
+      margin-top: 8px;
+    }
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .svg-wrap {
+      margin: 16px auto;
+      padding: 10px;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      max-width: 560px;
+      width: 100%;
+    }
+    .svg-caption {
+      font-size: 0.86rem;
+      color: #475569;
+      text-align: center;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    @page {
+      size: A4;
+      margin: 14mm 12mm;
+    }
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .lang-block, .example-card, .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+      }
+      h2 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- DOCUMENT HEADER & OVERVIEW (ENGLISH) -->
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced</span>
+        <span class="badge">English</span>
+        <span class="badge hi">हिन्दी</span>
+      </div>
+      <h1>Applications of Derivatives | अवकलज के अनुप्रयोग</h1>
+      <p><strong>Exam Scope:</strong> Geometric interpretation of derivatives, tangents and normals, increasing and decreasing functions, and maximum and minimum values.</p>
+      <p><strong>परीक्षा क्षेत्र:</strong> अवकलज की ज्यामितीय व्याख्या, स्पर्श रेखा और अभिलंब, वर्धमान और ह्रासमान फलन, तथा उच्चिष्ठ और निम्निष्ठ मान।</p>
+    </header>
+
+    <section class="lang-block en">
+      <span class="lang-tag">English — Overview &amp; Objectives</span>
+      <h3>Learning Objectives</h3>
+      <p>Differential calculus provides a local linear model for smooth functions. In JEE Advanced, this chapter tests how geometric properties of curves, algebraic inequalities, root counting, and constrained optimization all emerge from the sign and magnitude of the first and higher derivatives.</p>
+      <ul>
+        <li>Interpret \(f'(a)\) geometrically as the limiting slope of secants and physically as an instantaneous rate of change, including vertical tangents and corners.</li>
+        <li>Formulate equations of tangents and normals in Cartesian and parametric forms, compute angles of intersection, subtangent/subnormal lengths, tangents from external points, and shortest distances via common normals.</li>
+        <li>Classify monotonicity using \(f'(x)\), handle isolated zeros and points of discontinuity, and prove inequalities or count real roots.</li>
+        <li>Find local and global extrema using the First Derivative Test, Second/Higher Derivative Test, endpoint comparison, and constrained optimization.</li>
+      </ul>
+    </section>
+
+    <section class="lang-block hi">
+      <span class="lang-tag">हिन्दी — परिचय एवं उद्देश्य</span>
+      <h3>अधिगम उद्देश्य</h3>
+      <p>अवकल गणित चिकने (smooth) फलनों के लिए एक स्थानीय रैखिक प्रतिरूप प्रदान करता है। JEE Advanced में यह अध्याय इस बात का परीक्षण करता है कि वक्रों के ज्यामितीय गुण, बीजीय असमिकाएँ, मूलों की संख्या ज्ञात करना, और प्रतिबंधित इष्टतमीकरण (constrained optimization) प्रथम और उच्चतर अवकलजों के चिह्न तथा परिमाण से कैसे प्राप्त होते हैं।</p>
+      <ul>
+        <li>\(f'(a)\) की ज्यामितीय व्याख्या छेदक रेखाओं की सीमांत ढाल के रूप में तथा भौतिक व्याख्या तात्कालिक परिवर्तन दर के रूप में करना, जिसमें ऊर्ध्वाधर स्पर्श रेखा और कोने (corners) शामिल हैं।</li>
+        <li>कार्तीय और प्राचलिक रूपों में स्पर्श रेखा और अभिलंब के समीकरण बनाना, प्रतिच्छेदन कोण, अधःस्पर्शी/अधोलंब की लंबाई, बाह्य बिंदु से स्पर्श रेखाएँ, तथा उभयनिष्ठ अभिलंब द्वारा न्यूनतम दूरी ज्ञात करना।</li>
+        <li>\(f'(x)\) के उपयोग से एकदिष्टता (monotonicity) का वर्गीकरण करना, विलगित शून्यों (isolated zeros) तथा असंततता के बिंदुओं को संभालना, और असमिकाएँ सिद्ध करना या वास्तविक मूलों की गणना करना।</li>
+        <li>प्रथम अवकलज परीक्षण, द्वितीय/उच्चतर अवकलज परीक्षण, अंत्य-बिंदु तुलना, और प्रतिबंधित इष्टतमीकरण का उपयोग करके स्थानीय एवं सार्वत्रिक चरम मान (extrema) ज्ञात करना।</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: GEOMETRIC INTERPRETATION OF DERIVATIVES                  -->
+    <!-- =================================================================== -->
+    <h2>Section 1: Geometric Interpretation of Derivatives | खंड 1: अवकलज की ज्यामितीय व्याख्या</h2>
+
+    <section class="lang-block en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag">English — Concept c1</span>
+      <h3>Secant Limits, Tangents, and Instantaneous Rates</h3>
+      <p>Let \(y = f(x)\) be a real-valued function defined on an open interval containing \(a\). Take a fixed point \(P(a, f(a))\) and a nearby point \(Q(a + h, f(a + h))\) with \(h \ne 0\). The slope of the secant line \(PQ\) is the average rate of change:</p>
+      <div class="formula-box">
+        \[m_{PQ} = \frac{f(a + h) - f(a)}{h}\]
+      </div>
+      <p>As \(h \to 0\), the point \(Q\) slides along the curve toward \(P\). If the finite limit</p>
+      <div class="formula-box">
+        \[f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}\]
+      </div>
+      <p>exists, the secant \(PQ\) rotates toward a unique limiting line called the <strong>tangent</strong> at \(P\), and \(f'(a) = \tan \psi\), where \(\psi \in (-\pi/2, \pi/2)\) is the angle of inclination of the tangent with the positive \(x\)-axis. In Leibniz notation, \(f'(a) = \left.\frac{dy}{dx}\right|_{x=a}\) represents the instantaneous rate of change of \(y\) with respect to \(x\).</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 480 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="260" fill="#F8FAFC" />
+          <!-- Axes -->
+          <line x1="40" y1="220" x2="450" y2="220" stroke="#1E293B" stroke-width="1.8" />
+          <line x1="60" y1="240" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" />
+          <text x="442" y="236" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="45" y="30" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="45" y="235" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <!-- Curve -->
+          <path d="M 85 205 Q 200 185 370 50" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <!-- Secant PQ -->
+          <line x1="120" y1="206" x2="385" y2="48" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4" />
+          <!-- Tangent at P -->
+          <line x1="90" y1="220" x2="340" y2="95" stroke="#0D9488" stroke-width="2" />
+          <!-- Points P and Q -->
+          <circle cx="170" cy="180" r="4.5" fill="#1E293B" />
+          <circle cx="320" cy="87" r="4.5" fill="#1E293B" />
+          <!-- Right triangle for dx, dy -->
+          <line x1="170" y1="180" x2="320" y2="180" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3" />
+          <line x1="320" y1="180" x2="320" y2="87" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3" />
+          <!-- Labels -->
+          <text x="135" y="168" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P(a, f(a))</text>
+          <text x="328" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Q(a + h, f(a + h))</text>
+          <text x="235" y="196" font-family="sans-serif" font-size="12" fill="#475569">h = Δx</text>
+          <text x="326" y="140" font-family="sans-serif" font-size="12" fill="#475569">Δy</text>
+          <text x="115" y="216" font-family="sans-serif" font-size="12" fill="#0D9488">ψ</text>
+          <text x="295" y="114" font-family="sans-serif" font-size="12" fill="#0D9488">Tangent</text>
+          <text x="348" y="54" font-family="sans-serif" font-size="12" fill="#64748B">Secant</text>
+        </svg>
+        <div class="svg-caption">Figure 1: Secant line PQ approaching the tangent at P as h → 0.</div>
+      </div>
+
+      <h4>Important Geometric Cases at \(x = a\)</h4>
+      <ul>
+        <li><strong>Horizontal tangent:</strong> \(f'(a) = 0\). The tangent is parallel to the \(x\)-axis.</li>
+        <li><strong>Vertical tangent (non-differentiable):</strong> \(f\) is continuous at \(a\) and both one-sided difference quotients diverge to \(+\infty\) (or both to \(-\infty\)). The curve has a vertical tangent \(x = a\), even though \(f'(a)\) does not exist as a finite number.</li>
+        <li><strong>Sharp corner or cusp:</strong> If the left-hand and right-hand derivatives are finite and unequal (corner), or diverge with opposite signs \(+\infty\) and \(-\infty\) (cusp), no unique tangent line exists at \(P\).</li>
+        <li><strong>Related rates &amp; differentials:</strong> If \(x = x(t)\) and \(y = f(x)\), then by the chain rule \(\frac{dy}{dt} = f'(x)\frac{dx}{dt}\). For small increments \(\Delta x\), \(\Delta y \approx f'(a)\Delta x\).</li>
+      </ul>
+    </section>
+
+    <section class="lang-block hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-tag">हिन्दी — अवधारणा c1</span>
+      <h3>छेदक रेखा की सीमा, स्पर्श रेखा और तात्कालिक दर</h3>
+      <p>मान लीजिए \(y = f(x)\) एक वास्तविक मान फलन है जो बिंदु \(a\) को समाहित करने वाले एक खुले अंतराल पर परिभाषित है। एक स्थिर बिंदु \(P(a, f(a))\) तथा एक निकटवर्ती बिंदु \(Q(a + h, f(a + h))\) (\(h \ne 0\)) लीजिए। छेदक रेखा \(PQ\) की ढाल परिवर्तन की औसत दर है:</p>
+      <div class="formula-box">
+        \[m_{PQ} = \frac{f(a + h) - f(a)}{h}\]
+      </div>
+      <p>जैसे-जैसे \(h \to 0\) होता है, बिंदु \(Q\) वक्र के अनुदिश \(P\) की ओर अग्रसर होता है। यदि परिमित सीमा</p>
+      <div class="formula-box">
+        \[f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}\]
+      </div>
+      <p>का अस्तित्व है, तो छेदक रेखा \(PQ\) एक अद्वितीय सीमांत रेखा की ओर घूमती है जिसे \(P\) पर <strong>स्पर्श रेखा</strong> कहते हैं, और \(f'(a) = \tan \psi\), जहाँ \(\psi \in (-\pi/2, \pi/2)\) धनात्मक \(x\)-अक्ष के साथ स्पर्श रेखा का झुकाव कोण है। लाइबनिज संकेतन में, \(f'(a) = \left.\frac{dy}{dx}\right|_{x=a}\) \(x\) के सापेक्ष \(y\) के परिवर्तन की तात्कालिक दर को दर्शाता है।</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 480 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="260" fill="#F8FAFC" />
+          <line x1="40" y1="220" x2="450" y2="220" stroke="#1E293B" stroke-width="1.8" />
+          <line x1="60" y1="240" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" />
+          <text x="442" y="236" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="45" y="30" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="45" y="235" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <path d="M 85 205 Q 200 185 370 50" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <line x1="120" y1="206" x2="385" y2="48" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4" />
+          <line x1="90" y1="220" x2="340" y2="95" stroke="#0D9488" stroke-width="2" />
+          <circle cx="170" cy="180" r="4.5" fill="#1E293B" />
+          <circle cx="320" cy="87" r="4.5" fill="#1E293B" />
+          <line x1="170" y1="180" x2="320" y2="180" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3" />
+          <line x1="320" y1="180" x2="320" y2="87" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3" />
+          <text x="135" y="168" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P(a, f(a))</text>
+          <text x="328" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Q(a + h, f(a + h))</text>
+          <text x="235" y="196" font-family="sans-serif" font-size="12" fill="#475569">h = Δx</text>
+          <text x="326" y="140" font-family="sans-serif" font-size="12" fill="#475569">Δy</text>
+          <text x="115" y="216" font-family="sans-serif" font-size="12" fill="#0D9488">ψ</text>
+          <text x="295" y="114" font-family="sans-serif" font-size="12" fill="#0D9488">स्पर्श रेखा</text>
+          <text x="348" y="54" font-family="sans-serif" font-size="12" fill="#64748B">छेदक रेखा</text>
+        </svg>
+        <div class="svg-caption">चित्र 1: h → 0 होने पर P पर स्पर्श रेखा की ओर अग्रसर छेदक रेखा PQ।</div>
+      </div>
+
+      <h4>\(x = a\) पर महत्वपूर्ण ज्यामितीय स्थितियाँ</h4>
+      <ul>
+        <li><strong>क्षैतिज स्पर्श रेखा:</strong> \(f'(a) = 0\)। स्पर्श रेखा \(x\)-अक्ष के समानांतर होती है।</li>
+        <li><strong>ऊर्ध्वाधर स्पर्श रेखा (अवकलनीय नहीं):</strong> \(f\) बिंदु \(a\) पर संतत है और दोनों एक-पक्षीय अंतर भागफल \(+\infty\) (या दोनों \(-\infty\)) की ओर अपसरित होते हैं। यद्यपि \(f'(a)\) का परिमित अस्तित्व नहीं है, फिर भी वक्र की एक ऊर्ध्वाधर स्पर्श रेखा \(x = a\) होती है।</li>
+        <li><strong>तीक्ष्ण कोना या उभयाग्र (cusp):</strong> यदि बायाँ और दायाँ अवकलज परिमित तथा असमान हों (कोना), या विपरीत चिह्नों \(+\infty\) और \(-\infty\) के साथ अपसरित हों (उभयाग्र), तो \(P\) पर कोई अद्वितीय स्पर्श रेखा नहीं होती।</li>
+        <li><strong>संबंधित दरें एवं अवकल:</strong> यदि \(x = x(t)\) और \(y = f(x)\), तो शृंखला नियम से \(\frac{dy}{dt} = f'(x)\frac{dx}{dt}\)। लघु वृद्धि \(\Delta x\) के लिए, \(\Delta y \approx f'(a)\Delta x\)।</li>
+      </ul>
+    </section>
+
+    <!-- Worked Example 1 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 1</span>
+      <h3>Distinguishing Vertical Tangents from Corners</h3>
+      <p><strong>Problem:</strong> Examine the geometric behavior of \(f(x) = (x - 2)^{1/3} + 1\) and \(g(x) = |x^2 - 4|\) at \(x = 2\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>For \(f(x)\) at \(x = 2\), we have \(f(2) = 1\), and \(f\) is continuous at \(x = 2\). Evaluating the difference quotient:</p>
+      \[
+      \lim_{h \to 0} \frac{f(2 + h) - f(2)}{h} = \lim_{h \to 0} \frac{h^{1/3}}{h} = \lim_{h \to 0} \frac{1}{h^{2/3}} = +\infty
+      \]
+      <p>Both left-hand and right-hand limits equal \(+\infty\). Therefore, \(f\) is not differentiable at \(x = 2\), but the curve \(y = f(x)\) possesses a <strong>vertical tangent</strong> \(x = 2\) at \((2, 1)\).</p>
+      <p>For \(g(x) = |x^2 - 4|\) at \(x = 2\), we have \(g(2) = 0\). Computing one-sided derivatives:</p>
+      \[
+      g'_+(2) = \lim_{h \to 0^+} \frac{|(2 + h)^2 - 4| - 0}{h} = \lim_{h \to 0^+} \frac{4h + h^2}{h} = 4
+      \]
+      \[
+      g'_-(2) = \lim_{h \to 0^-} \frac{|(2 + h)^2 - 4| - 0}{h} = \lim_{h \to 0^-} \frac{-(4h + h^2)}{h} = -4
+      \]
+      <p>Since \(g'_+(2) \ne g'_-(2)\) and both are finite, \(y = g(x)\) has a <strong>sharp corner</strong> at \((2, 0)\) and no tangent line exists there.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 1</span>
+      <h3>ऊर्ध्वाधर स्पर्श रेखा और कोनों के बीच अंतर स्पष्ट करना</h3>
+      <p><strong>प्रश्न:</strong> \(x = 2\) पर \(f(x) = (x - 2)^{1/3} + 1\) और \(g(x) = |x^2 - 4|\) के ज्यामितीय व्यवहार की जाँच कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(x = 2\) पर \(f(x)\) के लिए, \(f(2) = 1\) है, तथा \(f\) बिंदु \(x = 2\) पर संतत है। अंतर भागफल का मान निकालने पर:</p>
+      \[
+      \lim_{h \to 0} \frac{f(2 + h) - f(2)}{h} = \lim_{h \to 0} \frac{h^{1/3}}{h} = \lim_{h \to 0} \frac{1}{h^{2/3}} = +\infty
+      \]
+      <p>बाईं और दाईं दोनों सीमाएँ \(+\infty\) के बराबर हैं। अतः \(f\) बिंदु \(x = 2\) पर अवकलनीय नहीं है, परंतु वक्र \(y = f(x)\) के बिंदु \((2, 1)\) पर एक <strong>ऊर्ध्वाधर स्पर्श रेखा</strong> \(x = 2\) है।</p>
+      <p>\(x = 2\) पर \(g(x) = |x^2 - 4|\) के लिए, \(g(2) = 0\) है। एक-पक्षीय अवकलजों की गणना करने पर:</p>
+      \[
+      g'_+(2) = \lim_{h \to 0^+} \frac{|(2 + h)^2 - 4| - 0}{h} = \lim_{h \to 0^+} \frac{4h + h^2}{h} = 4
+      \]
+      \[
+      g'_-(2) = \lim_{h \to 0^-} \frac{|(2 + h)^2 - 4| - 0}{h} = \lim_{h \to 0^-} \frac{-(4h + h^2)}{h} = -4
+      \]
+      <p>चूँकि \(g'_+(2) \ne g'_-(2)\) और दोनों परिमित हैं, इसलिए \(y = g(x)\) के बिंदु \((2, 0)\) पर एक <strong>तीक्ष्ण कोना</strong> है और वहाँ कोई स्पर्श रेखा नहीं है।</p>
+    </article>
+
+    <!-- Worked Example 2 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 2</span>
+      <h3>Angle Between Intersecting Curves and Related Rates</h3>
+      <p><strong>Problem:</strong> Find the acute angle of intersection between the parabolas \(y^2 = 4x\) and \(x^2 = 4y\) at \((4, 4)\). Also, if a point moves along \(y^2 = 4x\) such that its abscissa increases at \(2\) units/s when passing through \((4, 4)\), find the rate of change of its ordinate at that instant.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiating \(y^2 = 4x\) with respect to \(x\) gives \(2y\frac{dy}{dx} = 4\), so at \((4, 4)\), the slope is \(m_1 = \frac{2}{4} = \frac{1}{2}\).</p>
+      <p>Differentiating \(x^2 = 4y\) with respect to \(x\) gives \(2x = 4\frac{dy}{dx}\), so at \((4, 4)\), the slope is \(m_2 = \frac{4}{2} = 2\).</p>
+      <p>The acute angle \(\theta\) between the tangents at \((4, 4)\) satisfies:</p>
+      \[
+      \tan \theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right| = \left|\frac{\frac{1}{2} - 2}{1 + \frac{1}{2}(2)}\right| = \frac{3/2}{2} = \frac{3}{4} \implies \theta = \arctan\left(\frac{3}{4}\right)
+      \]
+      <p>For the rate of change along \(y^2 = 4x\), given \(\frac{dx}{dt} = 2\) units/s at \((4, 4)\):</p>
+      \[
+      \frac{dy}{dt} = \left.\frac{dy}{dx}\right|_{(4,4)} \cdot \frac{dx}{dt} = \frac{1}{2} \times 2 = 1\text{ unit/s}
+      \]
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 2</span>
+      <h3>प्रतिच्छेदी वक्रों के बीच का कोण और संबंधित दरें</h3>
+      <p><strong>प्रश्न:</strong> परवलयों \(y^2 = 4x\) और \(x^2 = 4y\) के बीच \((4, 4)\) पर प्रतिच्छेदन का न्यून कोण ज्ञात कीजिए। साथ ही, यदि कोई बिंदु \(y^2 = 4x\) के अनुदिश इस प्रकार गति करता है कि \((4, 4)\) से गुजरते समय उसका भुज \(2\) इकाई/से की दर से बढ़ता है, तो उस क्षण उसकी कोटि के परिवर्तन की दर ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(y^2 = 4x\) का \(x\) के सापेक्ष अवकलन करने पर \(2y\frac{dy}{dx} = 4\) प्राप्त होता है, अतः \((4, 4)\) पर ढाल \(m_1 = \frac{2}{4} = \frac{1}{2}\) है।</p>
+      <p>\(x^2 = 4y\) का \(x\) के सापेक्ष अवकलन करने पर \(2x = 4\frac{dy}{dx}\) प्राप्त होता है, अतः \((4, 4)\) पर ढाल \(m_2 = \frac{4}{2} = 2\) है।</p>
+      <p>\((4, 4)\) पर स्पर्श रेखाओं के बीच का न्यून कोण \(\theta\) निम्नलिखित को संतुष्ट करता है:</p>
+      \[
+      \tan \theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right| = \left|\frac{\frac{1}{2} - 2}{1 + \frac{1}{2}(2)}\right| = \frac{3/2}{2} = \frac{3}{4} \implies \theta = \arctan\left(\frac{3}{4}\right)
+      \]
+      <p>\(y^2 = 4x\) के अनुदिश परिवर्तन की दर के लिए, \((4, 4)\) पर \(\frac{dx}{dt} = 2\) इकाई/से दिया है:</p>
+      \[
+      \frac{dy}{dt} = \left.\frac{dy}{dx}\right|_{(4,4)} \cdot \frac{dx}{dt} = \frac{1}{2} \times 2 = 1
+      \] इकाई/से
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: TANGENTS AND NORMALS                                     -->
+    <!-- =================================================================== -->
+    <h2>Section 2: Tangents and Normals | खंड 2: स्पर्श रेखा और अभिलंब</h2>
+
+    <section class="lang-block en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English — Concept c2</span>
+      <h3>Equations, Angle of Intersection, and Subtangent/Subnormal Lengths</h3>
+      <p>Let \(P(x_1, y_1)\) be a point on the differentiable curve \(y = f(x)\), and let \(m = f'(x_1)\).</p>
+      <ul>
+        <li><strong>Tangent at \(P\):</strong> \(y - y_1 = m(x - x_1)\). If \(m = 0\), the tangent is \(y = y_1\). If the curve has a vertical tangent at \(P\) (\(\left|\frac{dy}{dx}\right| \to \infty\)), the tangent is \(x = x_1\).</li>
+        <li><strong>Normal at \(P\):</strong> The line perpendicular to the tangent passing through \(P\). If \(m \ne 0\), its equation is \(y - y_1 = -\frac{1}{m}(x - x_1)\), or equivalently \((x - x_1) + m(y - y_1) = 0\) (which remains valid even when \(m = 0\), giving \(x = x_1\)). For a vertical tangent, the normal is \(y = y_1\).</li>
+        <li><strong>Parametric form:</strong> For \(x = x(t)\), \(y = y(t)\) with \(x'(t) \ne 0\), the slope is \(m = \frac{y'(t)}{x'(t)}\).</li>
+        <li><strong>Angle of intersection of two curves:</strong> If two curves intersect at \(P\) with tangent slopes \(m_1\) and \(m_2\), the acute angle \(\theta\) between them is \(\tan \theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|\) (provided \(m_1 m_2 \ne -1\)). If \(m_1 m_2 = -1\), the curves are <strong>orthogonal</strong> (\(\theta = 90^\circ\)).</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 480 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="260" fill="#F8FAFC" />
+          <line x1="30" y1="210" x2="450" y2="210" stroke="#1E293B" stroke-width="1.8" />
+          <line x1="60" y1="240" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" />
+          <text x="442" y="226" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="45" y="30" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <!-- Curve -->
+          <path d="M 110 205 Q 210 155 340 45" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <!-- Tangent PT: P=(240,120), T=(120,210) -->
+          <line x1="95" y1="229" x2="320" y2="60" stroke="#0D9488" stroke-width="2" />
+          <!-- Normal PN: P=(240,120), slope -4/3 => at y=210, x = 240 + 90*(3/4) = 307.5 -->
+          <line x1="210" y1="80" x2="322" y2="230" stroke="#DC2626" stroke-width="2" />
+          <!-- Perpendicular PM -->
+          <line x1="240" y1="120" x2="240" y2="210" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3" />
+          <circle cx="240" cy="120" r="4.5" fill="#1E293B" />
+          <circle cx="120" cy="210" r="3.5" fill="#0D9488" />
+          <circle cx="240" cy="210" r="3.5" fill="#1E293B" />
+          <circle cx="307.5" cy="210" r="3.5" fill="#DC2626" />
+          <text x="248" y="114" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P(x₁, y₁)</text>
+          <text x="112" y="228" font-family="sans-serif" font-size="12" fill="#0D9488">T</text>
+          <text x="235" y="228" font-family="sans-serif" font-size="12" fill="#1E293B">M</text>
+          <text x="303" y="228" font-family="sans-serif" font-size="12" fill="#DC2626">N</text>
+          <text x="160" y="244" font-family="sans-serif" font-size="11.5" fill="#0D9488">Subtangent (TM)</text>
+          <text x="252" y="244" font-family="sans-serif" font-size="11.5" fill="#DC2626">Subnormal (MN)</text>
+          <text x="292" y="88" font-family="sans-serif" font-size="12" fill="#0D9488">Tangent</text>
+          <text x="295" y="168" font-family="sans-serif" font-size="12" fill="#DC2626">Normal</text>
+        </svg>
+        <div class="svg-caption">Figure 2: Tangent PT, normal PN, subtangent TM, and subnormal MN at P(x₁, y₁).</div>
+      </div>
+
+      <div class="formula-box">
+        <p><strong>Lengths at \(P(x_1, y_1)\) (valid for \(m \ne 0\), \(y_1 \ne 0\)):</strong></p>
+        \[
+        \text{Subtangent } TM = \left|\frac{y_1}{m}\right|, \qquad \text{Subnormal } MN = |y_1 m|
+        \]
+        \[
+        \text{Length of Tangent } PT = \left|\frac{y_1\sqrt{1 + m^2}}{m}\right|, \qquad \text{Length of Normal } PN = |y_1\sqrt{1 + m^2}|
+        \]
+      </div>
+    </section>
+
+    <section class="lang-block hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी — अवधारणा c2</span>
+      <h3>समीकरण, प्रतिच्छेदन कोण और अधःस्पर्शी/अधोलंब की लंबाइयाँ</h3>
+      <p>मान लीजिए \(P(x_1, y_1)\) अवकलनीय वक्र \(y = f(x)\) पर एक बिंदु है, और \(m = f'(x_1)\) है।</p>
+      <ul>
+        <li><strong>\(P\) पर स्पर्श रेखा:</strong> \(y - y_1 = m(x - x_1)\)। यदि \(m = 0\), तो स्पर्श रेखा \(y = y_1\) है। यदि \(P\) पर ऊर्ध्वाधर स्पर्श रेखा है (\(\left|\frac{dy}{dx}\right| \to \infty\)), तो स्पर्श रेखा \(x = x_1\) है।</li>
+        <li><strong>\(P\) पर अभिलंब:</strong> \(P\) से गुजरने वाली स्पर्श रेखा के लंबवत रेखा। यदि \(m \ne 0\), तो इसका समीकरण \(y - y_1 = -\frac{1}{m}(x - x_1)\), या समतुल्य रूप से \((x - x_1) + m(y - y_1) = 0\) है (जो \(m = 0\) पर भी मान्य है और \(x = x_1\) देता है)। ऊर्ध्वाधर स्पर्श रेखा के लिए अभिलंब \(y = y_1\) होता है।</li>
+        <li><strong>प्राचलिक रूप:</strong> \(x = x(t)\), \(y = y(t)\) के लिए जहाँ \(x'(t) \ne 0\), ढाल \(m = \frac{y'(t)}{x'(t)}\) होती है।</li>
+        <li><strong>दो वक्रों का प्रतिच्छेदन कोण:</strong> यदि दो वक्र \(P\) पर स्पर्श रेखा की ढालों \(m_1\) और \(m_2\) के साथ प्रतिच्छेद करते हैं, तो उनके बीच का न्यून कोण \(\theta\) समीकरण \(\tan \theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|\) (जहाँ \(m_1 m_2 \ne -1\)) से प्राप्त होता है। यदि \(m_1 m_2 = -1\), तो वक्र <strong>लांबिक (orthogonal)</strong> (\(\theta = 90^\circ\)) होते हैं।</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 480 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="260" fill="#F8FAFC" />
+          <line x1="30" y1="210" x2="450" y2="210" stroke="#1E293B" stroke-width="1.8" />
+          <line x1="60" y1="240" x2="60" y2="20" stroke="#1E293B" stroke-width="1.8" />
+          <text x="442" y="226" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="45" y="30" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <path d="M 110 205 Q 210 155 340 45" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <line x1="95" y1="229" x2="320" y2="60" stroke="#0D9488" stroke-width="2" />
+          <line x1="210" y1="80" x2="322" y2="230" stroke="#DC2626" stroke-width="2" />
+          <line x1="240" y1="120" x2="240" y2="210" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3" />
+          <circle cx="240" cy="120" r="4.5" fill="#1E293B" />
+          <circle cx="120" cy="210" r="3.5" fill="#0D9488" />
+          <circle cx="240" cy="210" r="3.5" fill="#1E293B" />
+          <circle cx="307.5" cy="210" r="3.5" fill="#DC2626" />
+          <text x="248" y="114" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P(x₁, y₁)</text>
+          <text x="112" y="228" font-family="sans-serif" font-size="12" fill="#0D9488">T</text>
+          <text x="235" y="228" font-family="sans-serif" font-size="12" fill="#1E293B">M</text>
+          <text x="303" y="228" font-family="sans-serif" font-size="12" fill="#DC2626">N</text>
+          <text x="148" y="244" font-family="sans-serif" font-size="11.5" fill="#0D9488">अधःस्पर्शी (TM)</text>
+          <text x="256" y="244" font-family="sans-serif" font-size="11.5" fill="#DC2626">अधोलंब (MN)</text>
+          <text x="292" y="88" font-family="sans-serif" font-size="12" fill="#0D9488">स्पर्श रेखा</text>
+          <text x="295" y="168" font-family="sans-serif" font-size="12" fill="#DC2626">अभिलंब</text>
+        </svg>
+        <div class="svg-caption">चित्र 2: P(x₁, y₁) पर स्पर्श रेखा PT, अभिलंब PN, अधःस्पर्शी TM और अधोलंब MN।</div>
+      </div>
+
+      <div class="formula-box">
+        <p><strong>\(P(x_1, y_1)\) पर लंबाइयाँ (\(m \ne 0\), \(y_1 \ne 0\) के लिए मान्य):</strong></p>
+        <p>अधःस्पर्शी \(TM = \left|\frac{y_1}{m}\right|\), &nbsp;&nbsp; अधोलंब \(MN = |y_1 m|\)</p>
+        <p>स्पर्श रेखा की लंबाई \(PT = \left|\frac{y_1\sqrt{1 + m^2}}{m}\right|\), &nbsp;&nbsp; अभिलंब की लंबाई \(PN = |y_1\sqrt{1 + m^2}|\)</p>
+      </div>
+    </section>
+
+    <section class="lang-block en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag">English — Concept c3</span>
+      <h3>Tangents from an External Point and Shortest Distance Between Curves</h3>
+      <p><strong>1. Tangents from a given point \((h, k)\):</strong> A common mistake is to substitute \((h, k)\) into \(f'(x)\) directly. Unless \((h, k)\) lies on the curve, \(f'(h)\) is <em>not</em> the slope of the tangent. Instead, assume a general point of tangency \((t, f(t))\) on the curve, write the tangent equation</p>
+      <div class="formula-box">
+        \[y - f(t) = f'(t)(x - t)\]
+      </div>
+      <p>and impose the condition that it passes through \((h, k)\): \(k - f(t) = f'(t)(h - t)\). Each distinct real root \(t\) (giving a distinct line) yields one tangent from \((h, k)\) to the curve. Always check separately whether a vertical tangent through \((h, k)\) exists.</p>
+      <p><strong>2. Shortest distance between two non-intersecting smooth curves:</strong> If \(P\) on \(C_1\) and \(Q\) on \(C_2\) minimize the distance \(PQ\) (and are interior points of the curves), then the segment \(PQ\) is <strong>normal to both curves</strong> at \(P\) and \(Q\). Consequently, the tangents at \(P\) and \(Q\) are parallel. When one curve is a line \(ax + by + c = 0\), the closest point \(P\) on \(C_1\) is found by setting the tangent slope at \(P\) equal to \(-a/b\).</p>
+    </section>
+
+    <section class="lang-block hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="lang-tag">हिन्दी — अवधारणा c3</span>
+      <h3>बाह्य बिंदु से स्पर्श रेखाएँ और वक्रों के बीच न्यूनतम दूरी</h3>
+      <p><strong>1. किसी दिए गए बिंदु \((h, k)\) से स्पर्श रेखाएँ:</strong> एक सामान्य त्रुटि यह होती है कि \((h, k)\) को सीधे \(f'(x)\) में रख दिया जाता है। जब तक \((h, k)\) वक्र पर स्थित न हो, तब तक \(f'(h)\) स्पर्श रेखा की ढाल <em>नहीं</em> होती। इसके बजाय, वक्र पर एक व्यापक स्पर्श बिंदु \((t, f(t))\) मानिए, स्पर्श रेखा का समीकरण लिखिए:</p>
+      <div class="formula-box">
+        \[y - f(t) = f'(t)(x - t)\]
+      </div>
+      <p>और यह शर्त लगाइए कि यह \((h, k)\) से गुजरती है: \(k - f(t) = f'(t)(h - t)\)। प्रत्येक भिन्न वास्तविक मूल \(t\) (जो एक भिन्न रेखा देता है) \((h, k)\) से वक्र पर एक स्पर्श रेखा प्रदान करता है। हमेशा अलग से जाँच करें कि क्या \((h, k)\) से गुजरने वाली कोई ऊर्ध्वाधर स्पर्श रेखा मौजूद है।</p>
+      <p><strong>2. दो अप्रतिच्छेदी चिकने वक्रों के बीच न्यूनतम दूरी:</strong> यदि \(C_1\) पर \(P\) और \(C_2\) पर \(Q\) दूरी \(PQ\) को न्यूनतम करते हैं (और वक्रों के आंतरिक बिंदु हैं), तो रेखाखंड \(PQ\) बिंदुओं \(P\) और \(Q\) पर <strong>दोनों वक्रों के अभिलंब</strong> होता है। परिणामस्वरूप, \(P\) और \(Q\) पर स्पर्श रेखाएँ समानांतर होती हैं। जब एक वक्र रेखा \(ax + by + c = 0\) हो, तो \(C_1\) पर निकटतम बिंदु \(P\) को \(P\) पर स्पर्श रेखा की ढाल को \(-a/b\) के बराबर रखकर ज्ञात किया जाता है।</p>
+    </section>
+
+    <!-- Worked Example 3 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 3</span>
+      <h3>Counting Tangents from an External Point</h3>
+      <p><strong>Problem:</strong> Find the total number of distinct tangents that can be drawn from the point \((1, -1)\) to the cubic curve \(y = x^3 - 3x\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First check if \((1, -1)\) lies on the curve: \(1^3 - 3(1) = -2 \ne -1\), so it is an external point. Let \((t, t^3 - 3t)\) be a point of tangency. Since \(y' = 3x^2 - 3\), the tangent at \(t\) is:</p>
+      \[
+      y - (t^3 - 3t) = (3t^2 - 3)(x - t)
+      \]
+      <p>Passing through \((1, -1)\) gives:</p>
+      \[
+      -1 - t^3 + 3t = (3t^2 - 3)(1 - t) = 3t^2 - 3t^3 - 3 + 3t
+      \]
+      <p>Simplifying yields \(2t^3 - 3t^2 + 2 = 0\). Let \(h(t) = 2t^3 - 3t^2 + 2\). Then \(h'(t) = 6t(t - 1)\), which has critical points \(t = 0\) (local maximum, \(h(0) = 2 > 0\)) and \(t = 1\) (local minimum, \(h(1) = 1 > 0\)).</p>
+      <p>Since \(h(t) \to -\infty\) as \(t \to -\infty\), \(h(t) \to +\infty\) as \(t \to +\infty\), and the local minimum value is \(1 > 0\), the cubic \(h(t) = 0\) crosses the \(t\)-axis <strong>exactly once</strong> (for some \(t < 0\)). Hence, exactly <strong>1</strong> tangent can be drawn from \((1, -1)\) to the curve.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 3</span>
+      <h3>बाह्य बिंदु से खींची जा सकने वाली स्पर्श रेखाओं की संख्या ज्ञात करना</h3>
+      <p><strong>प्रश्न:</strong> बिंदु \((1, -1)\) से त्रिघातीय वक्र \(y = x^3 - 3x\) पर खींची जा सकने वाली भिन्न स्पर्श रेखाओं की कुल संख्या ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>पहले जाँच करें कि क्या \((1, -1)\) वक्र पर स्थित है: \(1^3 - 3(1) = -2 \ne -1\), अतः यह एक बाह्य बिंदु है। मान लीजिए \((t, t^3 - 3t)\) एक स्पर्श बिंदु है। चूँकि \(y' = 3x^2 - 3\), \(t\) पर स्पर्श रेखा है:</p>
+      \[
+      y - (t^3 - 3t) = (3t^2 - 3)(x - t)
+      \]
+      <p>\((1, -1)\) से गुजरने पर प्राप्त होता है:</p>
+      \[
+      -1 - t^3 + 3t = (3t^2 - 3)(1 - t) = 3t^2 - 3t^3 - 3 + 3t
+      \]
+      <p>सरल करने पर \(2t^3 - 3t^2 + 2 = 0\) प्राप्त होता है। मान लीजिए \(h(t) = 2t^3 - 3t^2 + 2\)। तब \(h'(t) = 6t(t - 1)\), जिसके क्रांतिक बिंदु \(t = 0\) (स्थानीय उच्चिष्ठ, \(h(0) = 2 > 0\)) और \(t = 1\) (स्थानीय निम्निष्ठ, \(h(1) = 1 > 0\)) हैं।</p>
+      <p>चूँकि \(t \to -\infty\) पर \(h(t) \to -\infty\), \(t \to +\infty\) पर \(h(t) \to +\infty\), और स्थानीय निम्निष्ठ मान \(1 > 0\) है, इसलिए त्रिघातीय समीकरण \(h(t) = 0\) \(t\)-अक्ष को <strong>ठीक एक बार</strong> (किसी \(t < 0\) के लिए) काटता है। अतः \((1, -1)\) से वक्र पर ठीक <strong>1</strong> स्पर्श रेखा खींची जा सकती है।</p>
+    </article>
+
+    <!-- Worked Example 4 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 4</span>
+      <h3>Shortest Distance Between Two Curves via Common Normal</h3>
+      <p><strong>Problem:</strong> Find the shortest distance between the curves \(y = e^x\) and \(y = \ln x\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Note that \(y = e^x\) and \(y = \ln x\) are inverse functions, so their graphs are reflections of each other across the line \(y = x\), and they do not intersect (since \(e^x > x > \ln x\) for all \(x > 0\)).</p>
+      <p>By symmetry, the shortest segment \(PQ\) connecting \(P\) on \(y = e^x\) to \(Q\) on \(y = \ln x\) is perpendicular to \(y = x\), meaning the tangents at \(P\) and \(Q\) are parallel to \(y = x\) (slope \(1\)).</p>
+      <p>For \(y = e^x\), setting \(y' = e^x = 1\) gives \(x = 0\) and \(y = 1\), so \(P = (0, 1)\). By reflection across \(y = x\), \(Q = (1, 0)\). Notice that the slope of \(PQ\) is \(\frac{0 - 1}{1 - 0} = -1\), confirming \(PQ\) is normal to both curves.</p>
+      <p>Therefore, the shortest distance is:</p>
+      \[
+      PQ = \sqrt{(1 - 0)^2 + (0 - 1)^2} = \sqrt{2}
+      \]
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 4</span>
+      <h3>उभयनिष्ठ अभिलंब द्वारा दो वक्रों के बीच न्यूनतम दूरी</h3>
+      <p><strong>प्रश्न:</strong> वक्रों \(y = e^x\) और \(y = \ln x\) के बीच न्यूनतम दूरी ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>ध्यान दें कि \(y = e^x\) और \(y = \ln x\) प्रतिलोम फलन हैं, इसलिए उनके आलेख रेखा \(y = x\) के परितः एक-दूसरे के प्रतिबिंब हैं, और वे प्रतिच्छेद नहीं करते हैं (क्योंकि सभी \(x > 0\) के लिए \(e^x > x > \ln x\))।</p>
+      <p>सममिति से, \(y = e^x\) पर \(P\) को \(y = \ln x\) पर \(Q\) से जोड़ने वाला न्यूनतम रेखाखंड \(y = x\) के लंबवत होता है, जिसका अर्थ है कि \(P\) और \(Q\) पर स्पर्श रेखाएँ \(y = x\) के समानांतर (ढाल \(1\)) हैं।</p>
+      <p>\(y = e^x\) के लिए, \(y' = e^x = 1\) रखने पर \(x = 0\) और \(y = 1\) प्राप्त होता है, अतः \(P = (0, 1)\) है। \(y = x\) के परितः परावर्तन से \(Q = (1, 0)\) प्राप्त होता है। ध्यान दें कि \(PQ\) की ढाल \(\frac{0 - 1}{1 - 0} = -1\) है, जो पुष्टि करती है कि \(PQ\) दोनों वक्रों पर अभिलंब है।</p>
+      <p>अतः न्यूनतम दूरी है:</p>
+      \[
+      PQ = \sqrt{(1 - 0)^2 + (0 - 1)^2} = \sqrt{2}
+      \]
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: INCREASING AND DECREASING FUNCTIONS                      -->
+    <!-- =================================================================== -->
+    <h2>Section 3: Increasing and Decreasing Functions | खंड 3: वर्धमान और ह्रासमान फलन</h2>
+
+    <section class="lang-block en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag">English — Concept c4</span>
+      <h3>Definitions and First-Derivative Monotonicity Criteria</h3>
+      <p>Let \(f\) be defined on an interval \(I \subseteq \mathbb{R}\). For all \(x_1, x_2 \in I\) with \(x_1 < x_2\):</p>
+      <ul>
+        <li>\(f\) is <strong>strictly increasing</strong> on \(I\) if \(f(x_1) < f(x_2)\).</li>
+        <li>\(f\) is <strong>non-decreasing (increasing)</strong> on \(I\) if \(f(x_1) \le f(x_2)\).</li>
+        <li>\(f\) is <strong>strictly decreasing</strong> on \(I\) if \(f(x_1) > f(x_2)\).</li>
+        <li>\(f\) is <strong>non-increasing (decreasing)</strong> on \(I\) if \(f(x_1) \ge f(x_2)\).</li>
+      </ul>
+      <h4>Derivative Test on an Interval</h4>
+      <p>Suppose \(f\) is continuous on \([a, b]\) and differentiable on \((a, b)\):</p>
+      <ul>
+        <li>If \(f'(x) > 0\) for all \(x \in (a, b)\), then \(f\) is <strong>strictly increasing</strong> on \([a, b]\).</li>
+        <li>More generally, if \(f'(x) \ge 0\) for all \(x \in (a, b)\) and \(f'(x) = 0\) holds <strong>only at isolated points</strong> (not on any non-empty open subinterval), then \(f\) is still <strong>strictly increasing</strong> on \([a, b]\) (for example, \(f(x) = x^3\) on \(\mathbb{R}\), where \(f'(0) = 0\)).</li>
+        <li>Analogously, \(f'(x) \le 0\) with equality only at isolated points implies \(f\) is <strong>strictly decreasing</strong> on \([a, b]\).</li>
+      </ul>
+      <div class="note-box">
+        <strong>Crucial Warning on Disconnected Domains:</strong> Monotonicity must be checked on connected intervals. For example, \(f(x) = -1/x\) has \(f'(x) = 1/x^2 > 0\) for all \(x \ne 0\), so \(f\) is strictly increasing on \((-\infty, 0)\) and on \((0, \infty)\) separately, <em>not</em> on \(\mathbb{R} \setminus \{0\}\) as a whole (since \(f(-1) = 1 > f(1) = -1\)).
+      </div>
+    </section>
+
+    <section class="lang-block hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <span class="lang-tag">हिन्दी — अवधारणा c4</span>
+      <h3>परिभाषाएँ और प्रथम-अवकलज एकदिष्टता मानदंड</h3>
+      <p>मान लीजिए \(f\) एक अंतराल \(I \subseteq \mathbb{R}\) पर परिभाषित है। \(x_1 < x_2\) वाले सभी \(x_1, x_2 \in I\) के लिए:</p>
+      <ul>
+        <li>\(f\) अंतराल \(I\) पर <strong>निरंतर वर्धमान (strictly increasing)</strong> है यदि \(f(x_1) < f(x_2)\)।</li>
+        <li>\(f\) अंतराल \(I\) पर <strong>अह्रासमान (वर्धमान)</strong> है यदि \(f(x_1) \le f(x_2)\)।</li>
+        <li>\(f\) अंतराल \(I\) पर <strong>निरंतर ह्रासमान (strictly decreasing)</strong> है यदि \(f(x_1) > f(x_2)\)।</li>
+        <li>\(f\) अंतराल \(I\) पर <strong>अवर्धमान (ह्रासमान)</strong> है यदि \(f(x_1) \ge f(x_2)\)।</li>
+      </ul>
+      <h4>अंतराल पर अवकलज परीक्षण</h4>
+      <p>मान लीजिए \(f\), \([a, b]\) पर संतत और \((a, b)\) पर अवकलनीय है:</p>
+      <ul>
+        <li>यदि सभी \(x \in (a, b)\) के लिए \(f'(x) > 0\), तो \(f\), \([a, b]\) पर <strong>निरंतर वर्धमान</strong> है।</li>
+        <li>अधिक व्यापक रूप से, यदि सभी \(x \in (a, b)\) के लिए \(f'(x) \ge 0\) और \(f'(x) = 0\) <strong>केवल विलगित बिंदुओं पर</strong> होता है (किसी भी अरिक्त खुले उप-अंतराल पर नहीं), तब भी \(f\), \([a, b]\) पर <strong>निरंतर वर्धमान</strong> होता है (उदाहरण के लिए, \(\mathbb{R}\) पर \(f(x) = x^3\), जहाँ \(f'(0) = 0\))।</li>
+        <li>इसी प्रकार, केवल विलगित बिंदुओं पर समता के साथ \(f'(x) \le 0\) का अर्थ है कि \(f\), \([a, b]\) पर <strong>निरंतर ह्रासमान</strong> है।</li>
+      </ul>
+      <div class="note-box">
+        <strong>असंबद्ध प्रांतों पर महत्वपूर्ण चेतावनी:</strong> एकदिष्टता की जाँच संबद्ध अंतरालों पर की जानी चाहिए। उदाहरण के लिए, \(f(x) = -1/x\) के लिए सभी \(x \ne 0\) पर \(f'(x) = 1/x^2 > 0\) है, अतः \(f\) अलग-अलग \((-\infty, 0)\) और \((0, \infty)\) पर निरंतर वर्धमान है, न कि संपूर्ण \(\mathbb{R} \setminus \{0\}\) पर (क्योंकि \(f(-1) = 1 > f(1) = -1\))।
+      </div>
+    </section>
+
+    <section class="lang-block en" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag">English — Concept c5</span>
+      <h3>Proving Inequalities and Counting Roots Using Monotonicity</h3>
+      <p>Monotonicity is one of the sharpest tools in JEE Advanced for proving transcendental inequalities and determining the exact number of real roots of an equation \(g(x) = 0\):</p>
+      <ol>
+        <li><strong>Proving \(f(x) > g(x)\) on \([a, b)\):</strong> Define \(h(x) = f(x) - g(x)\). If \(h(a) \ge 0\) and \(h'(x) > 0\) on \((a, b)\), then \(h(x) > h(a) \ge 0\) for all \(x \in (a, b)\).</li>
+        <li><strong>Counting real roots of \(h(x) = 0\):</strong> Factor \(h'(x)\) to partition the domain into maximal intervals of strict monotonicity. On each such interval, a continuous function can cross the \(x\)-axis <strong>at most once</strong>. Check the sign of \(h\) at the endpoints (or limits at \(\pm\infty\) and asymptotes) of each monotonic interval to count exact crossings.</li>
+        <li><strong>At a point:</strong> \(f\) is strictly increasing at \(x_0\) if there exists \(\delta > 0\) such that \(f(x) < f(x_0)\) on \((x_0 - \delta, x_0)\) and \(f(x) > f(x_0)\) on \((x_0, x_0 + \delta)\).</li>
+      </ol>
+    </section>
+
+    <section class="lang-block hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <span class="lang-tag">हिन्दी — अवधारणा c5</span>
+      <h3>एकदिष्टता का उपयोग करके असमिकाएँ सिद्ध करना और मूलों की गणना करना</h3>
+      <p>अबीजीय असमिकाओं (transcendental inequalities) को सिद्ध करने और समीकरण \(g(x) = 0\) के वास्तविक मूलों की सटीक संख्या ज्ञात करने के लिए JEE Advanced में एकदिष्टता सबसे प्रभावी साधनों में से एक है:</p>
+      <ol>
+        <li><strong>\([a, b)\) पर \(f(x) > g(x)\) सिद्ध करना:</strong> \(h(x) = f(x) - g(x)\) परिभाषित करें। यदि \(h(a) \ge 0\) और \((a, b)\) पर \(h'(x) > 0\), तो सभी \(x \in (a, b)\) के लिए \(h(x) > h(a) \ge 0\) होगा।</li>
+        <li><strong>\(h(x) = 0\) के वास्तविक मूलों की गणना:</strong> प्रांत को निरंतर एकदिष्टता के अधिकतम अंतरालों में विभाजित करने के लिए \(h'(x)\) के गुणनखंड करें। ऐसे प्रत्येक अंतराल पर, एक संतत फलन \(x\)-अक्ष को <strong>अधिक से अधिक एक बार</strong> काट सकता है। सटीक कटान गिनने के लिए प्रत्येक एकदिष्ट अंतराल के अंत्य-बिंदुओं (या \(\pm\infty\) और अनंतस्पर्शियों पर सीमाओं) पर \(h\) के चिह्न की जाँच करें।</li>
+        <li><strong>एक बिंदु पर:</strong> \(f\) बिंदु \(x_0\) पर निरंतर वर्धमान होता है यदि कोई \(\delta > 0\) ऐसा हो कि \((x_0 - \delta, x_0)\) पर \(f(x) < f(x_0)\) और \((x_0, x_0 + \delta)\) पर \(f(x) > f(x_0)\) हो।</li>
+      </ol>
+    </section>
+
+    <!-- Worked Example 5 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 5</span>
+      <h3>Monotonicity of \(\frac{\ln x}{x}\) and Comparing \(e^\pi\) with \(\pi^e\)</h3>
+      <p><strong>Problem:</strong> Find the intervals of monotonicity of \(f(x) = \frac{\ln x}{x}\) for \(x > 0\), and hence determine which is larger: \(e^\pi\) or \(\pi^e\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiating \(f(x)\) for \(x > 0\):</p>
+      \[
+      f'(x) = \frac{x \cdot \frac{1}{x} - \ln x \cdot 1}{x^2} = \frac{1 - \ln x}{x^2}
+      \]
+      <p>Since \(x^2 > 0\), the sign of \(f'(x)\) depends on \(1 - \ln x\):</p>
+      <ul>
+        <li>For \(0 < x < e\), \(\ln x < 1 \implies f'(x) > 0\), so \(f\) is strictly increasing on \((0, e]\).</li>
+        <li>For \(x > e\), \(\ln x > 1 \implies f'(x) < 0\), so \(f\) is strictly decreasing on \([e, \infty)\).</li>
+      </ul>
+      <p>Since \(\pi > e\) and \(f\) is strictly decreasing on \([e, \infty)\), we have \(f(e) > f(\pi)\):</p>
+      \[
+      \frac{\ln e}{e} > \frac{\ln \pi}{\pi} \implies \pi \ln e > e \ln \pi \implies \ln(e^\pi) > \ln(\pi^e) \implies e^\pi > \pi^e
+      \]
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 5</span>
+      <h3>\(\frac{\ln x}{x}\) की एकदिष्टता और \(e^\pi\) तथा \(\pi^e\) की तुलना</h3>
+      <p><strong>प्रश्न:</strong> \(x > 0\) के लिए \(f(x) = \frac{\ln x}{x}\) के एकदिष्टता के अंतराल ज्ञात कीजिए, और इसके आधार पर निर्धारित कीजिए कि \(e^\pi\) और \(\pi^e\) में से कौन बड़ा है।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(x > 0\) के लिए \(f(x)\) का अवकलन करने पर:</p>
+      \[
+      f'(x) = \frac{x \cdot \frac{1}{x} - \ln x \cdot 1}{x^2} = \frac{1 - \ln x}{x^2}
+      \]
+      <p>चूँकि \(x^2 > 0\), \(f'(x)\) का चिह्न \(1 - \ln x\) पर निर्भर करता है:</p>
+      <ul>
+        <li>\(0 < x < e\) के लिए, \(\ln x < 1 \implies f'(x) > 0\), अतः \(f\) अंतराल \((0, e]\) पर निरंतर वर्धमान है।</li>
+        <li>\(x > e\) के लिए, \(\ln x > 1 \implies f'(x) < 0\), अतः \(f\) अंतराल \([e, \infty)\) पर निरंतर ह्रासमान है।</li>
+      </ul>
+      <p>चूँकि \(\pi > e\) और \(f\) अंतराल \([e, \infty)\) पर निरंतर ह्रासमान है, इसलिए \(f(e) > f(\pi)\):</p>
+      \[
+      \frac{\ln e}{e} > \frac{\ln \pi}{\pi} \implies \pi \ln e > e \ln \pi \implies \ln(e^\pi) > \ln(\pi^e) \implies e^\pi > \pi^e
+      \]
+    </article>
+
+    <!-- Worked Example 6 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 6</span>
+      <h3>Parameter Range for Global Strict Monotonicity</h3>
+      <p><strong>Problem:</strong> Find all real values of \(a\) for which \(f(x) = \frac{1}{3}x^3 + (a - 1)x^2 + (a^2 - 1)x + 5\) is strictly increasing on \(\mathbb{R}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiating gives \(f'(x) = x^2 + 2(a - 1)x + (a^2 - 1)\). For \(f\) to be strictly increasing on \(\mathbb{R}\), we need \(f'(x) \ge 0\) for all \(x \in \mathbb{R}\), with \(f'(x) = 0\) at most at isolated points.</p>
+      <p>Since the leading coefficient of the quadratic \(f'(x)\) is \(1 > 0\), the condition \(f'(x) \ge 0\) for all \(x \in \mathbb{R}\) holds if and only if its discriminant \(\Delta \le 0\):</p>
+      \[
+      \Delta = 4(a - 1)^2 - 4(a^2 - 1) = 4(a^2 - 2a + 1 - a^2 + 1) = 8(1 - a) \le 0 \implies a \ge 1
+      \]
+      <p>When \(a = 1\), \(f'(x) = x^2 \ge 0\), which vanishes only at the isolated point \(x = 0\); hence \(f\) is still strictly increasing on \(\mathbb{R}\). Thus, \(a \in [1, \infty)\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 6</span>
+      <h3>सार्वत्रिक निरंतर एकदिष्टता के लिए प्राचल का परिसर</h3>
+      <p><strong>प्रश्न:</strong> \(a\) के वे सभी वास्तविक मान ज्ञात कीजिए जिनके लिए \(f(x) = \frac{1}{3}x^3 + (a - 1)x^2 + (a^2 - 1)x + 5\) संपूर्ण \(\mathbb{R}\) पर निरंतर वर्धमान है।</p>
+      <p><strong>हल:</strong></p>
+      <p>अवकलन करने पर \(f'(x) = x^2 + 2(a - 1)x + (a^2 - 1)\) प्राप्त होता है। \(f\) के \(\mathbb{R}\) पर निरंतर वर्धमान होने के लिए, सभी \(x \in \mathbb{R}\) के लिए \(f'(x) \ge 0\) होना चाहिए, जहाँ \(f'(x) = 0\) अधिक से अधिक विलगित बिंदुओं पर हो।</p>
+      <p>चूँकि द्विघात व्यंजक \(f'(x)\) का अग्र गुणांक \(1 > 0\) है, सभी \(x \in \mathbb{R}\) के लिए \(f'(x) \ge 0\) तभी और केवल तभी होगा जब इसका विविक्तकर \(\Delta \le 0\) हो:</p>
+      \[
+      \Delta = 4(a - 1)^2 - 4(a^2 - 1) = 4(a^2 - 2a + 1 - a^2 + 1) = 8(1 - a) \le 0 \implies a \ge 1
+      \]
+      <p>जब \(a = 1\), तब \(f'(x) = x^2 \ge 0\), जो केवल विलगित बिंदु \(x = 0\) पर शून्य होता है; अतः \(f\) अब भी \(\mathbb{R}\) पर निरंतर वर्धमान है। इसलिए, \(a \in [1, \infty)\) है।</p>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: MAXIMUM AND MINIMUM VALUES                               -->
+    <!-- =================================================================== -->
+    <h2>Section 4: Maximum and Minimum Values | खंड 4: उच्चिष्ठ और निम्निष्ठ मान</h2>
+
+    <section class="lang-block en" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag">English — Concept c6</span>
+      <h3>Local Extrema, Critical Points, and Derivative Tests</h3>
+      <p>A function \(f\) has a <strong>local maximum</strong> at \(c\) if \(f(c) \ge f(x)\) for all \(x\) in some open neighborhood \((c - \delta, c + \delta)\) (intersected with the domain), and a <strong>local minimum</strong> if \(f(c) \le f(x)\) in such a neighborhood.</p>
+      <p><strong>Fermat's Theorem &amp; Critical Points:</strong> If \(f\) has a local extremum at an interior point \(c\) and \(f'(c)\) exists, then \(f'(c) = 0\). Points in the interior of the domain where \(f'(c) = 0\) or \(f'(c)\) does not exist are called <strong>critical points</strong>. Note that \(f'(c) = 0\) is <em>neither necessary</em> (e.g., \(|x|\) at \(0\)) <em>nor sufficient</em> (e.g., \(x^3\) at \(0\)) for a local extremum.</p>
+      <ul>
+        <li><strong>First Derivative Test:</strong> Suppose \(f\) is continuous at \(c\). If \(f'(x)\) changes sign from \(+\) to \(-\) as \(x\) crosses \(c\) from left to right, \(c\) is a local maximum. If \(f'(x)\) changes from \(-\) to \(+\), \(c\) is a local minimum. If \(f'(x)\) does not change sign, \(c\) is neither (a point of inflection if \(f\) is smooth and concavity changes).</li>
+        <li><strong>Second Derivative Test:</strong> If \(f'(c) = 0\) and \(f''(c)\) exists:
+          \(f''(c) < 0 \implies\) local maximum; \(f''(c) > 0 \implies\) local minimum; \(f''(c) = 0 \implies\) test is inconclusive.</li>
+        <li><strong>Higher-Order Derivative Test:</strong> If \(f'(c) = f''(c) = \dots = f^{(n-1)}(c) = 0\) and \(f^{(n)}(c) \ne 0\) (with \(f^{(n)}\) continuous at \(c\)): if \(n\) is <strong>even</strong>, \(c\) is a local maximum when \(f^{(n)}(c) < 0\) and a local minimum when \(f^{(n)}(c) > 0\); if \(n\) is <strong>odd</strong>, \(c\) is a point of inflection (no extremum).</li>
+      </ul>
+    </section>
+
+    <section class="lang-block hi" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="lang-tag">हिन्दी — अवधारणा c6</span>
+      <h3>स्थानीय चरम मान, क्रांतिक बिंदु और अवकलज परीक्षण</h3>
+      <p>किसी फलन \(f\) का बिंदु \(c\) पर <strong>स्थानीय उच्चिष्ठ</strong> होता है यदि किसी खुले प्रतिवेश \((c - \delta, c + \delta)\) (प्रांत के साथ सर्वनिष्ठ) में सभी \(x\) के लिए \(f(c) \ge f(x)\) हो, और यदि ऐसे प्रतिवेश में \(f(c) \le f(x)\) हो तो <strong>स्थानीय निम्निष्ठ</strong> होता है।</p>
+      <p><strong>फ़र्मा का प्रमेय और क्रांतिक बिंदु:</strong> यदि \(f\) का एक आंतरिक बिंदु \(c\) पर स्थानीय चरम मान है और \(f'(c)\) का अस्तित्व है, तो \(f'(c) = 0\)। प्रांत के आंतरिक भाग में वे बिंदु जहाँ \(f'(c) = 0\) हो या \(f'(c)\) का अस्तित्व न हो, <strong>क्रांतिक बिंदु</strong> कहलाते हैं। ध्यान दें कि स्थानीय चरम मान के लिए \(f'(c) = 0\) न तो <em>आवश्यक</em> है (जैसे \(0\) पर \(|x|\)) और न ही <em>पर्याप्त</em> है (जैसे \(0\) पर \(x^3\))।</p>
+      <ul>
+        <li><strong>प्रथम अवकलज परीक्षण:</strong> मान लीजिए \(f\), \(c\) पर संतत है। यदि \(x\) के बाएँ से दाएँ \(c\) को पार करने पर \(f'(x)\) का चिह्न \(+\) से \(-\) में बदलता है, तो \(c\) स्थानीय उच्चिष्ठ है। यदि \(f'(x)\) का चिह्न \(-\) से \(+\) में बदलता है, तो \(c\) स्थानीय निम्निष्ठ है। यदि \(f'(x)\) का चिह्न नहीं बदलता है, तो \(c\) न तो उच्चिष्ठ है और न ही निम्निष्ठ (यदि \(f\) चिकना है और अवतलता बदलती है तो नति परिवर्तन बिंदु)।</li>
+        <li><strong>द्वितीय अवकलज परीक्षण:</strong> यदि \(f'(c) = 0\) और \(f''(c)\) का अस्तित्व है:
+          \(f''(c) < 0 \implies\) स्थानीय उच्चिष्ठ; \(f''(c) > 0 \implies\) स्थानीय निम्निष्ठ; \(f''(c) = 0 \implies\) परीक्षण अनिर्णायक है।</li>
+        <li><strong>उच्चतर-कोटि अवकलज परीक्षण:</strong> यदि \(f'(c) = f''(c) = \dots = f^{(n-1)}(c) = 0\) और \(f^{(n)}(c) \ne 0\) (\(c\) पर \(f^{(n)}\) संतत हो): यदि \(n\) <strong>सम</strong> है, तो \(f^{(n)}(c) < 0\) होने पर \(c\) स्थानीय उच्चिष्ठ है और \(f^{(n)}(c) > 0\) होने पर स्थानीय निम्निष्ठ है; यदि \(n\) <strong>विषम</strong> है, तो \(c\) एक नति परिवर्तन बिंदु है (कोई चरम मान नहीं)।</li>
+      </ul>
+    </section>
+
+    <section class="lang-block en" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag">English — Concept c7</span>
+      <h3>Global Extrema on Closed Intervals and Optimization</h3>
+      <p>By the Extreme Value Theorem, a continuous function \(f\) on a closed, bounded interval \([a, b]\) attains both a <strong>global maximum</strong> and a <strong>global minimum</strong>. To find them:</p>
+      <ol>
+        <li>Find all critical points \(c \in (a, b)\) where \(f'(c) = 0\) or \(f'(c)\) does not exist.</li>
+        <li>Evaluate \(f(a)\), \(f(b)\), and \(f(c)\) at all critical points.</li>
+        <li>The largest value is the global maximum; the smallest is the global minimum.</li>
+      </ol>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 480 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="250" fill="#F8FAFC" />
+          <line x1="35" y1="215" x2="450" y2="215" stroke="#1E293B" stroke-width="1.8" />
+          <line x1="55" y1="230" x2="55" y2="20" stroke="#1E293B" stroke-width="1.8" />
+          <text x="442" y="230" font-family="sans-serif" font-size="12" fill="#1E293B">x</text>
+          <text x="40" y="30" font-family="sans-serif" font-size="12" fill="#1E293B">y</text>
+          <!-- Curve on [a, b]: a=80, b=410 -->
+          <!-- (80,150) -> local max (145,80) -> cusp local min (215,175) -> inflection (290,115) -> global max at b (410,45) -->
+          <path d="M 80 150 Q 115 70 145 80 Q 180 92 215 175" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <path d="M 215 175 C 245 115, 270 115, 290 115 C 325 115, 365 95, 410 45" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <!-- Endpoint guides -->
+          <line x1="80" y1="150" x2="80" y2="215" stroke="#94A3B8" stroke-dasharray="3,3" />
+          <line x1="410" y1="45" x2="410" y2="215" stroke="#94A3B8" stroke-dasharray="3,3" />
+          <!-- Points -->
+          <circle cx="80" cy="150" r="4" fill="#1E293B" />
+          <circle cx="145" cy="80" r="4.5" fill="#0D9488" />
+          <circle cx="215" cy="175" r="4.5" fill="#DC2626" />
+          <circle cx="290" cy="115" r="4" fill="#64748B" />
+          <circle cx="410" cy="45" r="4.5" fill="#0D9488" />
+          <!-- Labels -->
+          <text x="76" y="230" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="406" y="230" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="115" y="65" font-family="sans-serif" font-size="11.5" fill="#0D9488">Local Max</text>
+          <text x="165" y="196" font-family="sans-serif" font-size="11.5" fill="#DC2626">Global Min (Cusp)</text>
+          <text x="262" y="102" font-family="sans-serif" font-size="11.5" fill="#64748B">Inflection</text>
+          <text x="342" y="38" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0D9488">Global Max</text>
+        </svg>
+        <div class="svg-caption">Figure 3: Local extrema, a non-differentiable cusp minimum, an inflection point, and global maximum at an endpoint.</div>
+      </div>
+
+      <p><strong>Optimization Strategy:</strong> For geometric or physical optimization, express the objective quantity \(Q\) as a function of a single independent variable \(x\) using the given constraints, determine the valid domain of \(x\) (open or closed), and locate the global extremum using calculus and endpoint checks.</p>
+    </section>
+
+    <section class="lang-block hi" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="lang-tag">हिन्दी — अवधारणा c7</span>
+      <h3>संवृत अंतरालों पर सार्वत्रिक चरम मान और इष्टतमीकरण</h3>
+      <p>चरम मान प्रमेय (Extreme Value Theorem) के अनुसार, एक संवृत, परिबद्ध अंतराल \([a, b]\) पर एक संतत फलन \(f\) एक <strong>सार्वत्रिक उच्चिष्ठ</strong> और एक <strong>सार्वत्रिक निम्निष्ठ</strong> दोनों प्राप्त करता है। इन्हें ज्ञात करने के लिए:</p>
+      <ol>
+        <li>\((a, b)\) में वे सभी क्रांतिक बिंदु \(c\) ज्ञात करें जहाँ \(f'(c) = 0\) हो या \(f'(c)\) का अस्तित्व न हो।</li>
+        <li>सभी क्रांतिक बिंदुओं तथा अंत्य-बिंदुओं पर \(f(a)\), \(f(b)\), और \(f(c)\) के मान निकालें।</li>
+        <li>सबसे बड़ा मान सार्वत्रिक उच्चिष्ठ है; सबसे छोटा मान सार्वत्रिक निम्निष्ठ है।</li>
+      </ol>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 480 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="480" height="250" fill="#F8FAFC" />
+          <line x1="35" y1="215" x2="450" y2="215" stroke="#1E293B" stroke-width="1.8" />
+          <line x1="55" y1="230" x2="55" y2="20" stroke="#1E293B" stroke-width="1.8" />
+          <text x="442" y="230" font-family="sans-serif" font-size="12" fill="#1E293B">x</text>
+          <text x="40" y="30" font-family="sans-serif" font-size="12" fill="#1E293B">y</text>
+          <path d="M 80 150 Q 115 70 145 80 Q 180 92 215 175" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <path d="M 215 175 C 245 115, 270 115, 290 115 C 325 115, 365 95, 410 45" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <line x1="80" y1="150" x2="80" y2="215" stroke="#94A3B8" stroke-dasharray="3,3" />
+          <line x1="410" y1="45" x2="410" y2="215" stroke="#94A3B8" stroke-dasharray="3,3" />
+          <circle cx="80" cy="150" r="4" fill="#1E293B" />
+          <circle cx="145" cy="80" r="4.5" fill="#0D9488" />
+          <circle cx="215" cy="175" r="4.5" fill="#DC2626" />
+          <circle cx="290" cy="115" r="4" fill="#64748B" />
+          <circle cx="410" cy="45" r="4.5" fill="#0D9488" />
+          <text x="76" y="230" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="406" y="230" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="108" y="65" font-family="sans-serif" font-size="11.5" fill="#0D9488">स्थानीय उच्चिष्ठ</text>
+          <text x="152" y="196" font-family="sans-serif" font-size="11.5" fill="#DC2626">सार्वत्रिक निम्निष्ठ (उभयाग्र)</text>
+          <text x="255" y="102" font-family="sans-serif" font-size="11.5" fill="#64748B">नति परिवर्तन</text>
+          <text x="330" y="38" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0D9488">सार्वत्रिक उच्चिष्ठ</text>
+        </svg>
+        <div class="svg-caption">चित्र 3: स्थानीय चरम मान, अनवकलनीय उभयाग्र निम्निष्ठ, नति परिवर्तन बिंदु और अंत्य-बिंदु पर सार्वत्रिक उच्चिष्ठ।</div>
+      </div>
+
+      <p><strong>इष्टतमीकरण रणनीति:</strong> ज्यामितीय या भौतिक इष्टतमीकरण के लिए, दिए गए प्रतिबंधों का उपयोग करके उद्देश्य राशि \(Q\) को एकल स्वतंत्र चर \(x\) के फलन के रूप में व्यक्त करें, \(x\) का मान्य प्रांत (खुला या संवृत) निर्धारित करें, तथा अवकलन और अंत्य-बिंदु जाँच द्वारा सार्वत्रिक चरम मान ज्ञात करें।</p>
+    </section>
+
+    <!-- Worked Example 7 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 7</span>
+      <h3>Classifying Critical Points and Non-Differentiable Extrema</h3>
+      <p><strong>Problem:</strong> (a) Classify all critical points of \(f(x) = (x - 1)^3(x + 2)^4\) on \(\mathbb{R}\). (b) Find the global maximum and global minimum of \(g(x) = |x^2 - 1| + 2x\) on \([-2, 2]\).</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>(a)</strong> Differentiating \(f(x)\):</p>
+      \[
+      f'(x) = 3(x - 1)^2(x + 2)^4 + 4(x - 1)^3(x + 2)^3 = (x - 1)^2(x + 2)^3(7x + 2)
+      \]
+      <p>The critical points are \(x = -2\), \(x = -2/7\), and \(x = 1\). Checking the sign of \(f'(x)\) (noting \((x - 1)^2 \ge 0\)):</p>
+      <ul>
+        <li>\(x < -2\): \(f'(x) > 0\); \(-2 < x < -2/7\): \(f'(x) < 0\) \(\implies x = -2\) is a <strong>local maximum</strong>.</li>
+        <li>\(-2 < x < -2/7\): \(f'(x) < 0\); \(-2/7 < x < 1\): \(f'(x) > 0\) \(\implies x = -2/7\) is a <strong>local minimum</strong>.</li>
+        <li>\(x > 1\): \(f'(x) > 0\) \(\implies\) no sign change at \(x = 1\), so \(x = 1\) is a <strong>point of inflection</strong>.</li>
+      </ul>
+      <p><strong>(b)</strong> Writing \(g(x)\) piecewise on \([-2, 2]\):</p>
+      <ul>
+        <li>On \([-2, -1]\): \(g(x) = x^2 + 2x - 1\), \(g'(x) = 2x + 2 \le 0\) (decreases from \(g(-2) = -1\) to \(g(-1) = -2\)).</li>
+        <li>On \([-1, 1]\): \(g(x) = 1 - x^2 + 2x\), \(g'(x) = 2 - 2x \ge 0\) (increases from \(g(-1) = -2\) to \(g(1) = 2\)).</li>
+        <li>On \([1, 2]\): \(g(x) = x^2 + 2x - 1\), \(g'(x) = 2x + 2 > 0\) (increases from \(g(1) = 2\) to \(g(2) = 7\)).</li>
+      </ul>
+      <p>Thus, the global minimum is \(-2\) (attained at the non-differentiable point \(x = -1\)) and the global maximum is \(7\) (attained at the endpoint \(x = 2\)).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 7</span>
+      <h3>क्रांतिक बिंदुओं और अनवकलनीय चरम मानों का वर्गीकरण</h3>
+      <p><strong>प्रश्न:</strong> (a) \(\mathbb{R}\) पर \(f(x) = (x - 1)^3(x + 2)^4\) के सभी क्रांतिक बिंदुओं का वर्गीकरण कीजिए। (b) \([-2, 2]\) पर \(g(x) = |x^2 - 1| + 2x\) का सार्वत्रिक उच्चिष्ठ और सार्वत्रिक निम्निष्ठ ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p><strong>(a)</strong> \(f(x)\) का अवकलन करने पर:</p>
+      \[
+      f'(x) = 3(x - 1)^2(x + 2)^4 + 4(x - 1)^3(x + 2)^3 = (x - 1)^2(x + 2)^3(7x + 2)
+      \]
+      <p>क्रांतिक बिंदु \(x = -2\), \(x = -2/7\), और \(x = 1\) हैं। \(f'(x)\) के चिह्न की जाँच करने पर (जहाँ \((x - 1)^2 \ge 0\)):</p>
+      <ul>
+        <li>\(x < -2\): \(f'(x) > 0\); \(-2 < x < -2/7\): \(f'(x) < 0\) \(\implies x = -2\) एक <strong>स्थानीय उच्चिष्ठ</strong> है।</li>
+        <li>\(-2 < x < -2/7\): \(f'(x) < 0\); \(-2/7 < x < 1\): \(f'(x) > 0\) \(\implies x = -2/7\) एक <strong>स्थानीय निम्निष्ठ</strong> है।</li>
+        <li>\(x > 1\): \(f'(x) > 0\) \(\implies x = 1\) पर चिह्न नहीं बदलता, अतः \(x = 1\) एक <strong>नति परिवर्तन बिंदु</strong> है।</li>
+      </ul>
+      <p><strong>(b)</strong> \([-2, 2]\) पर \(g(x)\) को खंडशः लिखने पर:</p>
+      <ul>
+        <li>\([-2, -1]\) पर: \(g(x) = x^2 + 2x - 1\), \(g'(x) = 2x + 2 \le 0\) (\(g(-2) = -1\) से \(g(-1) = -2\) तक घटता है)।</li>
+        <li>\([-1, 1]\) पर: \(g(x) = 1 - x^2 + 2x\), \(g'(x) = 2 - 2x \ge 0\) (\(g(-1) = -2\) से \(g(1) = 2\) तक बढ़ता है)।</li>
+        <li>\([1, 2]\) पर: \(g(x) = x^2 + 2x - 1\), \(g'(x) = 2x + 2 > 0\) (\(g(1) = 2\) से \(g(2) = 7\) तक बढ़ता है)।</li>
+      </ul>
+      <p>अतः सार्वत्रिक निम्निष्ठ \(-2\) है (जो अनवकलनीय बिंदु \(x = -1\) पर प्राप्त होता है) और सार्वत्रिक उच्चिष्ठ \(7\) है (जो अंत्य-बिंदु \(x = 2\) पर प्राप्त होता है)।</p>
+    </article>
+
+    <!-- Worked Example 8 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex8" data-tutorial-language="english">
+      <span class="lang-tag">English — Worked Example 8</span>
+      <h3>Constrained Geometric Optimization</h3>
+      <p><strong>Problem:</strong> Find the maximum possible volume of a right circular cylinder inscribed in a right circular cone of fixed base radius \(R\) and height \(H\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let the inscribed cylinder have radius \(r\) and height \(h\), with \(0 < r < R\). By similar triangles in the axial cross-section of the cone:</p>
+      \[
+      \frac{H - h}{H} = \frac{r}{R} \implies h = H\left(1 - \frac{r}{R}\right)
+      \]
+      <p>The volume of the cylinder as a function of \(r \in (0, R)\) is:</p>
+      \[
+      V(r) = \pi r^2 h = \pi H\left(r^2 - \frac{r^3}{R}\right)
+      \]
+      <p>Differentiating with respect to \(r\):</p>
+      \[
+      V'(r) = \pi H\left(2r - \frac{3r^2}{R}\right) = \pi H r \left(2 - \frac{3r}{R}\right)
+      \]
+      <p>Setting \(V'(r) = 0\) for \(r \in (0, R)\) gives \(r = \frac{2R}{3}\). Checking the second derivative:</p>
+      \[
+      V''(r) = \pi H\left(2 - \frac{6r}{R}\right) \implies V''\left(\frac{2R}{3}\right) = -2\pi H < 0
+      \]
+      <p>Since \(r = \frac{2R}{3}\) is the unique critical point in \((0, R)\) and \(V'' < 0\), it gives the global maximum on \((0, R)\). The corresponding height is \(h = \frac{H}{3}\), and the maximum volume is:</p>
+      \[
+      V_{\max} = \pi\left(\frac{2R}{3}\right)^2\left(\frac{H}{3}\right) = \frac{4}{27}\pi R^2 H
+      \]
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex8" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag">हिन्दी — हल किया गया उदाहरण 8</span>
+      <h3>प्रतिबंधित ज्यामितीय इष्टतमीकरण</h3>
+      <p><strong>प्रश्न:</strong> निश्चित आधार त्रिज्या \(R\) और ऊँचाई \(H\) वाले एक लंब वृत्तीय शंकु के अंतर्गत बने लंब वृत्तीय बेलन का अधिकतम संभव आयतन ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>मान लीजिए अंतर्गत बेलन की त्रिज्या \(r\) और ऊँचाई \(h\) है, जहाँ \(0 < r < R\)। शंकु के अक्षीय अनुप्रस्थ काट में समरूप त्रिभुजों से:</p>
+      \[
+      \frac{H - h}{H} = \frac{r}{R} \implies h = H\left(1 - \frac{r}{R}\right)
+      \]
+      <p>\(r \in (0, R)\) के फलन के रूप में बेलन का आयतन है:</p>
+      \[
+      V(r) = \pi r^2 h = \pi H\left(r^2 - \frac{r^3}{R}\right)
+      \]
+      <p>\(r\) के सापेक्ष अवकलन करने पर:</p>
+      \[
+      V'(r) = \pi H\left(2r - \frac{3r^2}{R}\right) = \pi H r \left(2 - \frac{3r}{R}\right)
+      \]
+      <p>\(r \in (0, R)\) के लिए \(V'(r) = 0\) रखने पर \(r = \frac{2R}{3}\) प्राप्त होता है। द्वितीय अवकलज की जाँच करने पर:</p>
+      \[
+      V''(r) = \pi H\left(2 - \frac{6r}{R}\right) \implies V''\left(\frac{2R}{3}\right) = -2\pi H < 0
+      \]
+      <p>चूँकि \(r = \frac{2R}{3}\), \((0, R)\) में एकमात्र क्रांतिक बिंदु है और \(V'' < 0\) है, यह \((0, R)\) पर सार्वत्रिक उच्चिष्ठ देता है। संगत ऊँचाई \(h = \frac{H}{3}\) है, और अधिकतम आयतन है:</p>
+      \[
+      V_{\max} = \pi\left(\frac{2R}{3}\right)^2\left(\frac{H}{3}\right) = \frac{4}{27}\pi R^2 H
+      \]
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: PRACTICE QUESTIONS (JEE ADVANCED STYLE)                  -->
+    <!-- =================================================================== -->
+    <h2>Section 5: Practice Questions | खंड 5: अभ्यास प्रश्न</h2>
+
+    <section class="lang-block en">
+      <span class="lang-tag">English — Response Rules</span>
+      <p><strong>Questions 1–8 (Single-Correct):</strong> Choose the single best option among (A), (B), (C), (D).<br />
+      <strong>Questions 9–12 (Multiple-Correct):</strong> One or more than one option among (A), (B), (C), (D) may be correct.<br />
+      <strong>Questions 13–16 (Numerical Value):</strong> Determine the exact integer value.</p>
+    </section>
+
+    <section class="lang-block hi">
+      <span class="lang-tag">हिन्दी — उत्तर के नियम</span>
+      <p><strong>प्रश्न 1–8 (एकल-सही):</strong> (A), (B), (C), (D) में से एकमात्र सर्वश्रेष्ठ विकल्प चुनें।<br />
+      <strong>प्रश्न 9–12 (बहु-सही):</strong> (A), (B), (C), (D) में से एक या एक से अधिक विकल्प सही हो सकते हैं।<br />
+      <strong>प्रश्न 13–16 (संख्यात्मक मान):</strong> सटीक पूर्णांक मान ज्ञात करें।</p>
+    </section>
+
+    <!-- Q1 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 1 | Single-Correct | Syllabus Item: 1</div>
+      <p>Let \(f(x) = x^{1/3}(x - 3)\) for \(x \in \mathbb{R}\). At which point on the graph of \(y = f(x)\) does a vertical tangent exist?</p>
+      <ul class="options-list">
+        <li>(A) \((0, 0)\) only</li>
+        <li>(B) \((3, 0)\) only</li>
+        <li>(C) \((3/4, f(3/4))\) only</li>
+        <li>(D) No vertical tangent exists</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> At \(x = 0\), \(f(0) = 0\) and \(f\) is continuous. The difference quotient is \(\frac{f(h) - f(0)}{h} = \frac{h^{1/3}(h - 3)}{h} = \frac{h - 3}{h^{2/3}}\). As \(h \to 0\) from either side, \(h^{2/3} > 0\) and \(h - 3 \to -3\), so the limit is \(-\infty\) from both sides. Hence \(x = 0\) is a vertical tangent at \((0, 0)\). For \(x \ne 0\), \(f'(x) = \frac{4x - 3}{3x^{2/3}}\) is finite, giving a horizontal tangent at \(x = 3/4\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 1 | एकल-सही | पाठ्यक्रम बिंदु: 1</div>
+      <p>मान लीजिए \(x \in \mathbb{R}\) के लिए \(f(x) = x^{1/3}(x - 3)\) है। \(y = f(x)\) के आलेख पर किस बिंदु पर एक ऊर्ध्वाधर स्पर्श रेखा का अस्तित्व है?</p>
+      <ul class="options-list">
+        <li>(A) केवल \((0, 0)\)</li>
+        <li>(B) केवल \((3, 0)\)</li>
+        <li>(C) केवल \((3/4, f(3/4))\)</li>
+        <li>(D) कोई ऊर्ध्वाधर स्पर्श रेखा मौजूद नहीं है</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> \(x = 0\) पर, \(f(0) = 0\) और \(f\) संतत है। अंतर भागफल \(\frac{f(h) - f(0)}{h} = \frac{h^{1/3}(h - 3)}{h} = \frac{h - 3}{h^{2/3}}\) है। दोनों ओर से \(h \to 0\) होने पर, \(h^{2/3} > 0\) और \(h - 3 \to -3\), अतः दोनों ओर से सीमा \(-\infty\) है। इसलिए \((0, 0)\) पर \(x = 0\) एक ऊर्ध्वाधर स्पर्श रेखा है। \(x \ne 0\) के लिए \(f'(x) = \frac{4x - 3}{3x^{2/3}}\) परिमित है, जो \(x = 3/4\) पर एक क्षैतिज स्पर्श रेखा देता है।</p>
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 2 | Single-Correct | Syllabus Item: 1</div>
+      <p>A particle moves along the curve \(y = x^3 - 3x^2 + 4x + 1\). At a certain instant, its \(x\)-coordinate increases at \(2\) units/s and its \(y\)-coordinate increases at \(8\) units/s. The sum of all possible values of \(x\) at this instant is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating with respect to time \(t\): \(\frac{dy}{dt} = (3x^2 - 6x + 4)\frac{dx}{dt}\). Substituting \(\frac{dy}{dt} = 8\) and \(\frac{dx}{dt} = 2\) gives \(8 = (3x^2 - 6x + 4)(2) \implies 3x^2 - 6x + 4 = 4 \implies 3x(x - 2) = 0\). Thus \(x = 0\) or \(x = 2\), and their sum is \(0 + 2 = 2\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 2 | एकल-सही | पाठ्यक्रम बिंदु: 1</div>
+      <p>एक कण वक्र \(y = x^3 - 3x^2 + 4x + 1\) के अनुदिश गति करता है। एक निश्चित क्षण पर, इसका \(x\)-निर्देशांक \(2\) इकाई/से की दर से बढ़ता है और इसका \(y\)-निर्देशांक \(8\) इकाई/से की दर से बढ़ता है। इस क्षण पर \(x\) के सभी संभावित मानों का योग है:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> समय \(t\) के सापेक्ष अवकलन करने पर: \(\frac{dy}{dt} = (3x^2 - 6x + 4)\frac{dx}{dt}\)। \(\frac{dy}{dt} = 8\) और \(\frac{dx}{dt} = 2\) रखने पर \(8 = (3x^2 - 6x + 4)(2) \implies 3x^2 - 6x + 4 = 4 \implies 3x(x - 2) = 0\) प्राप्त होता है। अतः \(x = 0\) या \(x = 2\), और इनका योग \(0 + 2 = 2\) है।</p>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 3 | Single-Correct | Syllabus Item: 2</div>
+      <p>If the tangent to the curve \(y = x^3 + ax + b\) at the point \((1, -6)\) is parallel to the line \(x - y + 5 = 0\), then the value of \(a - b\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-7\)</li>
+        <li>(B) \(-3\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since \((1, -6)\) lies on the curve, \(-6 = 1 + a + b \implies a + b = -7\). The line \(x - y + 5 = 0\) has slope \(1\). At \(x = 1\), the curve has slope \(y'(1) = 3(1)^2 + a = 3 + a\). Equating slopes: \(3 + a = 1 \implies a = -2\). Then \(b = -7 - (-2) = -5\), so \(a - b = -2 - (-5) = 3\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 3 | एकल-सही | पाठ्यक्रम बिंदु: 2</div>
+      <p>यदि वक्र \(y = x^3 + ax + b\) के बिंदु \((1, -6)\) पर स्पर्श रेखा, रेखा \(x - y + 5 = 0\) के समानांतर है, तो \(a - b\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(-7\)</li>
+        <li>(B) \(-3\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(7\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> चूँकि \((1, -6)\) वक्र पर स्थित है, \(-6 = 1 + a + b \implies a + b = -7\)। रेखा \(x - y + 5 = 0\) की ढाल \(1\) है। \(x = 1\) पर वक्र की ढाल \(y'(1) = 3(1)^2 + a = 3 + a\) है। ढालों को बराबर रखने पर: \(3 + a = 1 \implies a = -2\)। तब \(b = -7 - (-2) = -5\), अतः \(a - b = -2 - (-5) = 3\)।</p>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 4 | Single-Correct | Syllabus Item: 2</div>
+      <p>For the parametric curve \(x = a(\cos t + t \sin t)\), \(y = a(\sin t - t \cos t)\), where \(a > 0\) and \(t \in (0, \pi/2)\), the perpendicular distance from the origin to the normal at any parameter \(t\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(a\)</li>
+        <li>(B) \(a t\)</li>
+        <li>(C) \(a \sin t\)</li>
+        <li>(D) \(a \sec t\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Computing derivatives: \(\frac{dx}{dt} = a(-\sin t + \sin t + t\cos t) = a t \cos t\) and \(\frac{dy}{dt} = a(\cos t - \cos t + t\sin t) = a t \sin t\). Thus \(\frac{dy}{dx} = \tan t\), so the normal has slope \(-\cot t\). Its equation is \(Y - a(\sin t - t\cos t) = -\frac{\cos t}{\sin t}[X - a(\cos t + t\sin t)]\). Multiplying by \(\sin t\) and rearranging gives \(X \cos t + Y \sin t = a(\sin^2 t + \cos^2 t) = a\). The distance from \((0, 0)\) to this line is \(\frac{|a|}{\sqrt{\cos^2 t + \sin^2 t}} = a\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 4 | एकल-सही | पाठ्यक्रम बिंदु: 2</div>
+      <p>प्राचलिक वक्र \(x = a(\cos t + t \sin t)\), \(y = a(\sin t - t \cos t)\) के लिए, जहाँ \(a > 0\) और \(t \in (0, \pi/2)\), किसी भी प्राचल \(t\) पर अभिलंब की मूलबिंदु से लंबवत दूरी है:</p>
+      <ul class="options-list">
+        <li>(A) \(a\)</li>
+        <li>(B) \(a t\)</li>
+        <li>(C) \(a \sin t\)</li>
+        <li>(D) \(a \sec t\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> अवकलज निकालने पर: \(\frac{dx}{dt} = a(-\sin t + \sin t + t\cos t) = a t \cos t\) और \(\frac{dy}{dt} = a(\cos t - \cos t + t\sin t) = a t \sin t\)। अतः \(\frac{dy}{dx} = \tan t\), इसलिए अभिलंब की ढाल \(-\cot t\) है। इसका समीकरण \(Y - a(\sin t - t\cos t) = -\frac{\cos t}{\sin t}[X - a(\cos t + t\sin t)]\) है। \(\sin t\) से गुणा करके व्यवस्थित करने पर \(X \cos t + Y \sin t = a(\sin^2 t + \cos^2 t) = a\) प्राप्त होता है। \((0, 0)\) से इस रेखा की दूरी \(\frac{|a|}{\sqrt{\cos^2 t + \sin^2 t}} = a\) है।</p>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 5 | Single-Correct | Syllabus Item: 3</div>
+      <p>The maximal interval on which the function \(f(x) = (x^2 - 7x + 11)e^x\) is strictly decreasing is:</p>
+      <ul class="options-list">
+        <li>(A) \((-\infty, 1]\)</li>
+        <li>(B) \([1, 4]\)</li>
+        <li>(C) \([4, \infty)\)</li>
+        <li>(D) \((-\infty, 1] \cup [4, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating gives \(f'(x) = (x^2 - 7x + 11 + 2x - 7)e^x = (x^2 - 5x + 4)e^x = (x - 1)(x - 4)e^x\). Since \(e^x > 0\) for all \(x\), we have \(f'(x) < 0\) on \((1, 4)\). Because \(f\) is continuous on \([1, 4]\), \(f\) is strictly decreasing on \([1, 4]\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <div class="q-meta">प्रश्न 5 | एकल-सही | पाठ्यक्रम बिंदु: 3</div>
+      <p>वह अधिकतम अंतराल जिस पर फलन \(f(x) = (x^2 - 7x + 11)e^x\) निरंतर ह्रासमान है, है:</p>
+      <ul class="options-list">
+        <li>(A) \((-\infty, 1]\)</li>
+        <li>(B) \([1, 4]\)</li>
+        <li>(C) \([4, \infty)\)</li>
+        <li>(D) \((-\infty, 1] \cup [4, \infty)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> अवकलन करने पर \(f'(x) = (x^2 - 7x + 11 + 2x - 7)e^x = (x^2 - 5x + 4)e^x = (x - 1)(x - 4)e^x\) प्राप्त होता है। चूँकि सभी \(x\) के लिए \(e^x > 0\), \((1, 4)\) पर \(f'(x) < 0\) है। चूँकि \(f\), \([1, 4]\) पर संतत है, इसलिए \(f\) अंतराल \([1, 4]\) पर निरंतर ह्रासमान है।</p>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 6 | Single-Correct | Syllabus Item: 3</div>
+      <p>If \(f(x) = \sin x - \cos x - ax + b\) is strictly decreasing for all \(x \in \mathbb{R}\), then the complete set of values of \(a\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(a > \sqrt{2}\)</li>
+        <li>(B) \(a \ge \sqrt{2}\)</li>
+        <li>(C) \(a \le -\sqrt{2}\)</li>
+        <li>(D) \(a \ge 2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(f'(x) = \cos x + \sin x - a\). For \(f\) to be strictly decreasing on \(\mathbb{R}\), we require \(f'(x) \le 0\) for all \(x \in \mathbb{R}\) with equality only at isolated points. Since \(\max_{x \in \mathbb{R}}(\cos x + \sin x) = \sqrt{2}\), we need \(a \ge \sqrt{2}\). At \(a = \sqrt{2}\), \(f'(x) = 0\) only at isolated points \(x = 2n\pi + \pi/4\) (\(n \in \mathbb{Z}\)), so \(f\) remains strictly decreasing.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <div class="q-meta">प्रश्न 6 | एकल-सही | पाठ्यक्रम बिंदु: 3</div>
+      <p>यदि \(f(x) = \sin x - \cos x - ax + b\) सभी \(x \in \mathbb{R}\) के लिए निरंतर ह्रासमान है, तो \(a\) के मानों का संपूर्ण समुच्चय है:</p>
+      <ul class="options-list">
+        <li>(A) \(a > \sqrt{2}\)</li>
+        <li>(B) \(a \ge \sqrt{2}\)</li>
+        <li>(C) \(a \le -\sqrt{2}\)</li>
+        <li>(D) \(a \ge 2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> \(f'(x) = \cos x + \sin x - a\)। \(f\) के \(\mathbb{R}\) पर निरंतर ह्रासमान होने के लिए, सभी \(x \in \mathbb{R}\) हेतु \(f'(x) \le 0\) होना चाहिए जहाँ समता केवल विलगित बिंदुओं पर हो। चूँकि \(\max_{x \in \mathbb{R}}(\cos x + \sin x) = \sqrt{2}\), हमें \(a \ge \sqrt{2}\) चाहिए। \(a = \sqrt{2}\) पर, \(f'(x) = 0\) केवल विलगित बिंदुओं \(x = 2n\pi + \pi/4\) (\(n \in \mathbb{Z}\)) पर होता है, अतः \(f\) निरंतर ह्रासमान रहता है।</p>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 7 | Single-Correct | Syllabus Item: 4</div>
+      <p>The global maximum value of \(f(x) = 2x^3 - 9x^2 + 12x - 5\) on the closed interval \([0, 3]\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(5\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(f'(x) = 6x^2 - 18x + 12 = 6(x - 1)(x - 2)\). The critical points in \((0, 3)\) are \(x = 1, 2\). Evaluating \(f\) at critical points and endpoints: \(f(0) = -5\), \(f(1) = 0\), \(f(2) = -1\), and \(f(3) = 54 - 81 + 36 - 5 = 4\). The global maximum value is \(4\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <div class="q-meta">प्रश्न 7 | एकल-सही | पाठ्यक्रम बिंदु: 4</div>
+      <p>संवृत अंतराल \([0, 3]\) पर \(f(x) = 2x^3 - 9x^2 + 12x - 5\) का सार्वत्रिक उच्चिष्ठ मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(5\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> \(f'(x) = 6x^2 - 18x + 12 = 6(x - 1)(x - 2)\)। \((0, 3)\) में क्रांतिक बिंदु \(x = 1, 2\) हैं। क्रांतिक बिंदुओं और अंत्य-बिंदुओं पर \(f\) का मान निकालने पर: \(f(0) = -5\), \(f(1) = 0\), \(f(2) = -1\), और \(f(3) = 54 - 81 + 36 - 5 = 4\)। सार्वत्रिक उच्चिष्ठ मान \(4\) है।</p>
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 8 | Single-Correct | Syllabus Item: 4</div>
+      <p>A wire of length \(20\) cm is cut into two pieces. One piece is bent into a square and the other into a circle. To minimize the sum of their areas, the side length of the square (in cm) must be:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{20}{\pi + 4}\)</li>
+        <li>(B) \(\dfrac{10}{\pi + 4}\)</li>
+        <li>(C) \(\dfrac{20}{\pi + 2}\)</li>
+        <li>(D) \(\dfrac{5}{\pi}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let the side of the square be \(s\) and the radius of the circle be \(r\). Then \(4s + 2\pi r = 20 \implies r = \frac{10 - 2s}{\pi}\) for \(s \in (0, 5)\). The combined area is \(A(s) = s^2 + \pi r^2 = s^2 + \frac{(10 - 2s)^2}{\pi}\). Setting \(A'(s) = 2s - \frac{4(10 - 2s)}{\pi} = 0\) gives \(s(2\pi + 8) = 40 \implies s = \frac{20}{\pi + 4}\). Since \(A''(s) = 2 + \frac{8}{\pi} > 0\), this gives the minimum area.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <div class="q-meta">प्रश्न 8 | एकल-सही | पाठ्यक्रम बिंदु: 4</div>
+      <p>\(20\) cm लंबाई के एक तार को दो टुकड़ों में काटा जाता है। एक टुकड़े को मोड़कर एक वर्ग और दूसरे को मोड़कर एक वृत्त बनाया जाता है। उनके क्षेत्रफलों के योग को न्यूनतम करने के लिए, वर्ग की भुजा की लंबाई (cm में) होनी चाहिए:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{20}{\pi + 4}\)</li>
+        <li>(B) \(\dfrac{10}{\pi + 4}\)</li>
+        <li>(C) \(\dfrac{20}{\pi + 2}\)</li>
+        <li>(D) \(\dfrac{5}{\pi}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> मान लीजिए वर्ग की भुजा \(s\) और वृत्त की त्रिज्या \(r\) है। तब \(s \in (0, 5)\) के लिए \(4s + 2\pi r = 20 \implies r = \frac{10 - 2s}{\pi}\)। कुल क्षेत्रफल \(A(s) = s^2 + \pi r^2 = s^2 + \frac{(10 - 2s)^2}{\pi}\) है। \(A'(s) = 2s - \frac{4(10 - 2s)}{\pi} = 0\) रखने पर \(s(2\pi + 8) = 40 \implies s = \frac{20}{\pi + 4}\) प्राप्त होता है। चूँकि \(A''(s) = 2 + \frac{8}{\pi} > 0\), यह न्यूनतम क्षेत्रफल देता है।</p>
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="q-meta">Question 9 | Multiple-Correct | Syllabus Items: 1, 3</div>
+      <p>Let \(f(x) = |x - 1| + |x - 3|\) for \(x \in \mathbb{R}\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) is non-differentiable at \(x = 1\) and \(x = 3\)</li>
+        <li>(B) \(f'(x) = 0\) for all \(x \in (1, 3)\)</li>
+        <li>(C) \(f\) is strictly increasing on \([3, \infty)\)</li>
+        <li>(D) \(f\) has a unique point of global minimum</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Piecewise: \(f(x) = 4 - 2x\) for \(x < 1\), \(f(x) = 2\) for \(1 \le x \le 3\), and \(f(x) = 2x - 4\) for \(x > 3\). At \(x = 1\), \(f'_-(1) = -2 \ne 0 = f'_+(1)\); at \(x = 3\), \(f'_-(3) = 0 \ne 2 = f'_+(3)\). Thus (A) is true. On \((1, 3)\), \(f\) is constant, so \(f'(x) = 0\), making (B) true. On \([3, \infty)\), \(f'(x) = 2 > 0\), so (C) is true. The global minimum value \(2\) is attained at every point in \([1, 3]\), so (D) is false.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,3">
+      <div class="q-meta">प्रश्न 9 | बहु-सही | पाठ्यक्रम बिंदु: 1, 3</div>
+      <p>मान लीजिए \(x \in \mathbb{R}\) के लिए \(f(x) = |x - 1| + |x - 3|\) है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) बिंदु \(x = 1\) और \(x = 3\) पर अवकलनीय नहीं है</li>
+        <li>(B) सभी \(x \in (1, 3)\) के लिए \(f'(x) = 0\)</li>
+        <li>(C) \(f\) अंतराल \([3, \infty)\) पर निरंतर वर्धमान है</li>
+        <li>(D) \(f\) का सार्वत्रिक निम्निष्ठ का एक अद्वितीय बिंदु है</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> खंडशः रूप में: \(x < 1\) के लिए \(f(x) = 4 - 2x\), \(1 \le x \le 3\) के लिए \(f(x) = 2\), और \(x > 3\) के लिए \(f(x) = 2x - 4\)। \(x = 1\) पर \(f'_-(1) = -2 \ne 0 = f'_+(1)\); \(x = 3\) पर \(f'_-(3) = 0 \ne 2 = f'_+(3)\) है। अतः (A) सत्य है। \((1, 3)\) पर \(f\) अचर है, इसलिए \(f'(x) = 0\), जिससे (B) सत्य है। \([3, \infty)\) पर \(f'(x) = 2 > 0\), अतः (C) सत्य है। सार्वत्रिक निम्निष्ठ मान \(2\) अंतराल \([1, 3]\) के प्रत्येक बिंदु पर प्राप्त होता है, इसलिए (D) असत्य है।</p>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-meta">Question 10 | Multiple-Correct | Syllabus Items: 1, 2</div>
+      <p>Consider the curves \(C_1: y = x^2\) and \(C_2: y = \frac{1}{x}\) (\(x \ne 0\)). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(C_1\) and \(C_2\) intersect at \((1, 1)\) at an acute angle \(\arctan(3)\)</li>
+        <li>(B) \(C_1\) and \(C_2\) intersect orthogonally</li>
+        <li>(C) The line \(4x + y + 4 = 0\) is a common tangent to \(C_1\) and \(C_2\)</li>
+        <li>(D) At \((1, 1)\), the length of the subtangent to \(C_1\) is \(1/2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Solving \(x^2 = 1/x\) gives \(x = 1, y = 1\). At \((1, 1)\), \(m_1 = 2(1) = 2\) and \(m_2 = -1/1^2 = -1\). Since \(m_1 m_2 = -2 \ne -1\), (B) is false, and \(\tan\theta = \left|\frac{2 - (-1)}{1 + 2(-1)}\right| = 3\), so (A) is true. For (C), at \((-2, 4)\) on \(C_1\), the tangent is \(y - 4 = -4(x + 2) \implies 4x + y + 4 = 0\); substituting \(y = -4x - 4\) into \(xy = 1\) gives \(4x^2 + 4x + 1 = (2x + 1)^2 = 0\), showing tangency to \(C_2\) at \((-1/2, -2)\), so (C) is true. For (D), subtangent at \((1, 1)\) on \(C_1\) is \(\left|\frac{y_1}{m_1}\right| = \frac{1}{2}\), so (D) is true.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+      <div class="q-meta">प्रश्न 10 | बहु-सही | पाठ्यक्रम बिंदु: 1, 2</div>
+      <p>वक्रों \(C_1: y = x^2\) और \(C_2: y = \frac{1}{x}\) (\(x \ne 0\)) पर विचार कीजिए। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(C_1\) और \(C_2\) बिंदु \((1, 1)\) पर न्यून कोण \(\arctan(3)\) पर प्रतिच्छेद करते हैं</li>
+        <li>(B) \(C_1\) और \(C_2\) लांबिक रूप से प्रतिच्छेद करते हैं</li>
+        <li>(C) रेखा \(4x + y + 4 = 0\), \(C_1\) और \(C_2\) की एक उभयनिष्ठ स्पर्श रेखा है</li>
+        <li>(D) \((1, 1)\) पर, \(C_1\) की अधःस्पर्शी की लंबाई \(1/2\) है</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> \(x^2 = 1/x\) हल करने पर \(x = 1, y = 1\) मिलता है। \((1, 1)\) पर, \(m_1 = 2(1) = 2\) और \(m_2 = -1/1^2 = -1\)। चूँकि \(m_1 m_2 = -2 \ne -1\), (B) असत्य है, और \(\tan\theta = \left|\frac{2 - (-1)}{1 + 2(-1)}\right| = 3\), अतः (A) सत्य है। (C) के लिए, \(C_1\) पर \((-2, 4)\) पर स्पर्श रेखा \(y - 4 = -4(x + 2) \implies 4x + y + 4 = 0\) है; \(y = -4x - 4\) को \(xy = 1\) में रखने पर \(4x^2 + 4x + 1 = (2x + 1)^2 = 0\) मिलता है, जो \((-1/2, -2)\) पर \(C_2\) से स्पर्श दर्शाता है, अतः (C) सत्य है। (D) के लिए, \(C_1\) पर \((1, 1)\) पर अधःस्पर्शी \(\left|\frac{y_1}{m_1}\right| = \frac{1}{2}\) है, अतः (D) सत्य है।</p>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="q-meta">Question 11 | Multiple-Correct | Syllabus Items: 3, 4</div>
+      <p>Let \(f(x) = x^3 - 3x^2 + 3x + 2\) for \(x \in \mathbb{R}\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) is strictly increasing on \(\mathbb{R}\)</li>
+        <li>(B) \(x = 1\) is a point of local minimum of \(f\)</li>
+        <li>(C) \(x = 1\) is a point of inflection of \(f\)</li>
+        <li>(D) The equation \(f(x) = 0\) has exactly one real root</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(f'(x) = 3x^2 - 6x + 3 = 3(x - 1)^2 \ge 0\) for all \(x \in \mathbb{R}\), vanishing only at the isolated point \(x = 1\). Hence \(f\) is strictly increasing on \(\mathbb{R}\), so (A) is true. Because \(f'(x)\) does not change sign at \(x = 1\), \(x = 1\) is not a local extremum, so (B) is false. Since \(f''(x) = 6(x - 1)\) changes sign at \(x = 1\), \(x = 1\) is an inflection point, so (C) is true. Finally, as \(f\) is continuous, strictly increasing, and maps \(\mathbb{R}\) onto \(\mathbb{R}\), \(f(x) = 0\) has a unique real root, making (D) true.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3,4">
+      <div class="q-meta">प्रश्न 11 | बहु-सही | पाठ्यक्रम बिंदु: 3, 4</div>
+      <p>मान लीजिए \(x \in \mathbb{R}\) के लिए \(f(x) = x^3 - 3x^2 + 3x + 2\) है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) संपूर्ण \(\mathbb{R}\) पर निरंतर वर्धमान है</li>
+        <li>(B) \(x = 1\), \(f\) के स्थानीय निम्निष्ठ का एक बिंदु है</li>
+        <li>(C) \(x = 1\), \(f\) का एक नति परिवर्तन बिंदु है</li>
+        <li>(D) समीकरण \(f(x) = 0\) का ठीक एक वास्तविक मूल है</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> सभी \(x \in \mathbb{R}\) के लिए \(f'(x) = 3x^2 - 6x + 3 = 3(x - 1)^2 \ge 0\) है, जो केवल विलगित बिंदु \(x = 1\) पर शून्य होता है। अतः \(f\), \(\mathbb{R}\) पर निरंतर वर्धमान है, इसलिए (A) सत्य है। चूँकि \(x = 1\) पर \(f'(x)\) का चिह्न नहीं बदलता है, \(x = 1\) स्थानीय चरम मान नहीं है, अतः (B) असत्य है। चूँकि \(f''(x) = 6(x - 1)\) का चिह्न \(x = 1\) पर बदलता है, \(x = 1\) एक नति परिवर्तन बिंदु है, इसलिए (C) सत्य है। अंततः, चूँकि \(f\) संतत, निरंतर वर्धमान है और \(\mathbb{R}\) से \(\mathbb{R}\) पर आच्छादक है, \(f(x) = 0\) का एक अद्वितीय वास्तविक मूल है, जिससे (D) सत्य है।</p>
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="q-meta">Question 12 | Multiple-Correct | Syllabus Items: 3, 4</div>
+      <p>Let \(f(x) = x^4 - 4x^3 + 4x^2 + 1\) for \(x \in \mathbb{R}\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) has two points of local minimum and one point of local maximum</li>
+        <li>(B) The global minimum value of \(f\) on \(\mathbb{R}\) is \(1\)</li>
+        <li>(C) \(f\) is strictly increasing on the set \([0, 1] \cup [2, \infty)\)</li>
+        <li>(D) The equation \(f(x) = 3/2\) has exactly four distinct real roots</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(f'(x) = 4x^3 - 12x^2 + 8x = 4x(x - 1)(x - 2)\). Sign of \(f'(x)\) is \(-\) on \((-\infty, 0)\), \(+\) on \((0, 1)\), \(-\) on \((1, 2)\), and \(+\) on \((2, \infty)\). Thus \(x = 0, 2\) are local minima with \(f(0) = f(2) = 1\), and \(x = 1\) is a local maximum with \(f(1) = 2\). Since \(f(x) \to +\infty\) as \(|x| \to \infty\), (A) and (B) are true. For (C), \(f\) is strictly increasing on \([0, 1]\) and \([2, \infty)\) separately, but on the union \([0, 1] \cup [2, \infty)\) we have \(1 < 2\) while \(f(1) = 2 > f(2) = 1\), so (C) is false. For (D), the horizontal line \(y = 3/2\) lies strictly between \(1\) and \(2\), intersecting all four monotonic branches once each, giving 4 distinct real roots; (D) is true.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3,4">
+      <div class="q-meta">प्रश्न 12 | बहु-सही | पाठ्यक्रम बिंदु: 3, 4</div>
+      <p>मान लीजिए \(x \in \mathbb{R}\) के लिए \(f(x) = x^4 - 4x^3 + 4x^2 + 1\) है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(f\) के स्थानीय निम्निष्ठ के दो बिंदु और स्थानीय उच्चिष्ठ का एक बिंदु है</li>
+        <li>(B) \(\mathbb{R}\) पर \(f\) का सार्वत्रिक निम्निष्ठ मान \(1\) है</li>
+        <li>(C) \(f\) समुच्चय \([0, 1] \cup [2, \infty)\) पर निरंतर वर्धमान है</li>
+        <li>(D) समीकरण \(f(x) = 3/2\) के ठीक चार भिन्न वास्तविक मूल हैं</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> \(f'(x) = 4x^3 - 12x^2 + 8x = 4x(x - 1)(x - 2)\)। \(f'(x)\) का चिह्न \((-\infty, 0)\) पर \(-\), \((0, 1)\) पर \(+\), \((1, 2)\) पर \(-\), और \((2, \infty)\) पर \(+\) है। अतः \(x = 0, 2\) स्थानीय निम्निष्ठ हैं जहाँ \(f(0) = f(2) = 1\), और \(x = 1\) स्थानीय उच्चिष्ठ है जहाँ \(f(1) = 2\)। चूँकि \(|x| \to \infty\) पर \(f(x) \to +\infty\), (A) और (B) सत्य हैं। (C) के लिए, \(f\) अलग-अलग \([0, 1]\) और \([2, \infty)\) पर निरंतर वर्धमान है, परंतु सम्मिलन \([0, 1] \cup [2, \infty)\) पर \(1 < 2\) जबकि \(f(1) = 2 > f(2) = 1\) है, अतः (C) असत्य है। (D) के लिए, क्षैतिज रेखा \(y = 3/2\) ठीक \(1\) और \(2\) के बीच स्थित है और चारों एकदिष्ट शाखाओं को एक-एक बार काटती है, जिससे 4 भिन्न वास्तविक मूल मिलते हैं; (D) सत्य है।</p>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 13 | Numerical Value | Syllabus Item: 1</div>
+      <p>Find the number of points on the curve \(y = x^3 - 6x^2 + 11x - 6\) where the tangent makes an angle of \(45^\circ\) with the positive direction of the \(x\)-axis.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The slope of the tangent is \(y' = 3x^2 - 12x + 11\). Since the inclination is \(45^\circ\), we set \(3x^2 - 12x + 11 = \tan 45^\circ = 1\), giving \(3x^2 - 12x + 10 = 0\). Its discriminant is \(\Delta = (-12)^2 - 4(3)(10) = 144 - 120 = 24 > 0\). Hence there are \(2\) distinct points.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 13 | संख्यात्मक मान | पाठ्यक्रम बिंदु: 1</div>
+      <p>वक्र \(y = x^3 - 6x^2 + 11x - 6\) पर उन बिंदुओं की संख्या ज्ञात कीजिए जहाँ स्पर्श रेखा \(x\)-अक्ष की धनात्मक दिशा के साथ \(45^\circ\) का कोण बनाती है।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> स्पर्श रेखा की ढाल \(y' = 3x^2 - 12x + 11\) है। चूँकि झुकाव \(45^\circ\) है, हम \(3x^2 - 12x + 11 = \tan 45^\circ = 1\) रखते हैं, जिससे \(3x^2 - 12x + 10 = 0\) प्राप्त होता है। इसका विविक्तकर \(\Delta = (-12)^2 - 4(3)(10) = 144 - 120 = 24 > 0\) है। अतः \(2\) भिन्न बिंदु हैं।</p>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 14 | Numerical Value | Syllabus Item: 2</div>
+      <p>The normal to the curve \(y = x^2 - 4x + 5\) at the point \((3, 2)\) intersects the \(x\)-axis at \((a, 0)\). Find the value of \(a\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 7</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> At \((3, 2)\), the tangent slope is \(y'(3) = 2(3) - 4 = 2\). Thus the normal has slope \(-\frac{1}{2}\), and its equation is \(y - 2 = -\frac{1}{2}(x - 3)\). Setting \(y = 0\) gives \(-2 = -\frac{1}{2}(a - 3) \implies a - 3 = 4 \implies a = 7\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 14 | संख्यात्मक मान | पाठ्यक्रम बिंदु: 2</div>
+      <p>वक्र \(y = x^2 - 4x + 5\) के बिंदु \((3, 2)\) पर अभिलंब, \(x\)-अक्ष को \((a, 0)\) पर प्रतिच्छेद करता है। \(a\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 7</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> \((3, 2)\) पर, स्पर्श रेखा की ढाल \(y'(3) = 2(3) - 4 = 2\) है। अतः अभिलंब की ढाल \(-\frac{1}{2}\) है, और इसका समीकरण \(y - 2 = -\frac{1}{2}(x - 3)\) है। \(y = 0\) रखने पर \(-2 = -\frac{1}{2}(a - 3) \implies a - 3 = 4 \implies a = 7\) प्राप्त होता है।</p>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 15 | Numerical Value | Syllabus Item: 3</div>
+      <p>Find the total number of real roots of the equation \(x^5 + 5x - 3 = 0\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(f(x) = x^5 + 5x - 3\). Then \(f'(x) = 5x^4 + 5 \ge 5 > 0\) for all \(x \in \mathbb{R}\), so \(f\) is strictly increasing on \(\mathbb{R}\). Since \(f(0) = -3 < 0\) and \(f(1) = 3 > 0\), the continuous strictly increasing function crosses the \(x\)-axis exactly \(1\) time.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <div class="q-meta">प्रश्न 15 | संख्यात्मक मान | पाठ्यक्रम बिंदु: 3</div>
+      <p>समीकरण \(x^5 + 5x - 3 = 0\) के वास्तविक मूलों की कुल संख्या ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> मान लीजिए \(f(x) = x^5 + 5x - 3\)। तब सभी \(x \in \mathbb{R}\) के लिए \(f'(x) = 5x^4 + 5 \ge 5 > 0\), अतः \(f\), \(\mathbb{R}\) पर निरंतर वर्धमान है। चूँकि \(f(0) = -3 < 0\) और \(f(1) = 3 > 0\), यह संतत और निरंतर वर्धमान फलन \(x\)-अक्ष को ठीक \(1\) बार काटता है।</p>
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2,4">
+      <div class="q-meta">Question 16 | Numerical Value | Syllabus Items: 2, 4</div>
+      <p>Let \(d\) be the shortest distance between the line \(y = 2x - 5\) and the parabola \(y = x^2\). Find the value of \(5d^2\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 16</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The point on \(y = x^2\) closest to \(y = 2x - 5\) has its tangent parallel to the line, so \(y' = 2x = 2 \implies x = 1\), giving \(P = (1, 1)\). The perpendicular distance from \((1, 1)\) to \(2x - y - 5 = 0\) is \(d = \frac{|2(1) - 1 - 5|}{\sqrt{2^2 + (-1)^2}} = \frac{4}{\sqrt{5}}\). Thus \(5d^2 = 5 \cdot \frac{16}{5} = 16\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,4">
+      <div class="q-meta">प्रश्न 16 | संख्यात्मक मान | पाठ्यक्रम बिंदु: 2, 4</div>
+      <p>मान लीजिए रेखा \(y = 2x - 5\) और परवलय \(y = x^2\) के बीच न्यूनतम दूरी \(d\) है। \(5d^2\) का मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 16</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>हल:</strong> \(y = x^2\) पर \(y = 2x - 5\) के निकटतम बिंदु पर स्पर्श रेखा, दी गई रेखा के समानांतर होती है, अतः \(y' = 2x = 2 \implies x = 1\), जिससे \(P = (1, 1)\) प्राप्त होता है। \((1, 1)\) से \(2x - y - 5 = 0\) की लंबवत दूरी \(d = \frac{|2(1) - 1 - 5|}{\sqrt{2^2 + (-1)^2}} = \frac{4}{\sqrt{5}}\) है। अतः \(5d^2 = 5 \cdot \frac{16}{5} = 16\)।</p>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 6: COMMON PITFALLS & REVISION RECAP                         -->
+    <!-- =================================================================== -->
+    <h2>Section 6: Common Pitfalls &amp; Revision Recap | खंड 6: सामान्य त्रुटियाँ एवं पुनरावलोकन</h2>
+
+    <section class="lang-block en">
+      <span class="lang-tag">English — Pitfalls &amp; Summary</span>
+      <h3>Common JEE Advanced Pitfalls</h3>
+      <ul>
+        <li><strong>Using \(f'(h)\) for external-point tangents:</strong> Always parameterize the point of tangency \((t, f(t))\) first; never plug an external point \((h, k)\) into \(f'(x)\).</li>
+        <li><strong>Ignoring vertical tangents and non-differentiable extrema:</strong> Extrema frequently occur at corners, cusps, or endpoints where \(f'(c)\) does not exist.</li>
+        <li><strong>Misapplying monotonicity across gaps:</strong> \(f'(x) > 0\) on \((a, b) \cup (c, d)\) does not imply \(f\) is increasing on the union.</li>
+        <li><strong>Stopping at \(f''(c) = 0\):</strong> When \(f''(c) = 0\), use the First Derivative Test or the Higher-Order Derivative Test rather than assuming an inflection point (e.g., \(x^4\) at \(0\) is a minimum).</li>
+      </ul>
+    </section>
+
+    <section class="lang-block hi">
+      <span class="lang-tag">हिन्दी — सामान्य त्रुटियाँ एवं सारांश</span>
+      <h3>JEE Advanced में सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>बाह्य-बिंदु स्पर्श रेखाओं के लिए \(f'(h)\) का उपयोग करना:</strong> हमेशा पहले स्पर्श बिंदु \((t, f(t))\) को प्राचलित करें; बाह्य बिंदु \((h, k)\) को कभी भी सीधे \(f'(x)\) में न रखें।</li>
+        <li><strong>ऊर्ध्वाधर स्पर्श रेखाओं और अनवकलनीय चरम मानों की अनदेखी करना:</strong> चरम मान अक्सर कोनों, उभयाग्रों या अंत्य-बिंदुओं पर होते हैं जहाँ \(f'(c)\) का अस्तित्व नहीं होता।</li>
+        <li><strong>अंतरालों के पार एकदिष्टता का गलत अनुप्रयोग:</strong> \((a, b) \cup (c, d)\) पर \(f'(x) > 0\) होने का अर्थ यह नहीं है कि \(f\) उनके सम्मिलन पर वर्धमान है।</li>
+        <li><strong>\(f''(c) = 0\) पर रुक जाना:</strong> जब \(f''(c) = 0\) हो, तो नति परिवर्तन बिंदु मान लेने के बजाय प्रथम अवकलज परीक्षण या उच्चतर-कोटि अवकलज परीक्षण का उपयोग करें (जैसे \(0\) पर \(x^4\) एक निम्निष्ठ है)।</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 7: SYLLABUS COVERAGE CHECKLIST                              -->
+    <!-- =================================================================== -->
+    <h2>Section 7: Syllabus Coverage Checklist | खंड 7: पाठ्यक्रम आवरण जाँच-सूची</h2>
+
+    <section class="lang-block en">
+      <span class="lang-tag">English — Coverage Checklist</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Sub-concept Covered</th>
+            <th>Concept Blocks</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Geometric interpretation of derivatives</td>
+            <td>Secant limit, inclination angle, vertical tangents &amp; corners, instantaneous rate of change</td>
+            <td>c1</td>
+            <td>ex1, ex2</td>
+            <td>q1, q2, q9, q10, q13</td>
+          </tr>
+          <tr>
+            <td>2. Tangents and normals</td>
+            <td>Cartesian &amp; parametric tangent/normal equations, angle of intersection, subtangent/subnormal, external tangents, common normal</td>
+            <td>c2, c3</td>
+            <td>ex2, ex3, ex4</td>
+            <td>q3, q4, q10, q14, q16</td>
+          </tr>
+          <tr>
+            <td>3. Increasing and decreasing functions</td>
+            <td>Strict vs non-strict monotonicity, derivative test &amp; isolated zeros, inequalities, root counting</td>
+            <td>c4, c5</td>
+            <td>ex5, ex6</td>
+            <td>q5, q6, q9, q11, q12, q15</td>
+          </tr>
+          <tr>
+            <td>4. Maximum and minimum values</td>
+            <td>Critical points, 1st/2nd/higher derivative tests, global extrema on \([a, b]\), constrained optimization</td>
+            <td>c6, c7</td>
+            <td>ex7, ex8</td>
+            <td>q7, q8, q11, q12, q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="lang-block hi">
+      <span class="lang-tag">हिन्दी — पाठ्यक्रम आवरण जाँच-सूची</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम बिंदु</th>
+            <th>शामिल उप-अवधारणाएँ</th>
+            <th>अवधारणा खंड</th>
+            <th>हल उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. अवकलज की ज्यामितीय व्याख्या</td>
+            <td>छेदक सीमा, झुकाव कोण, ऊर्ध्वाधर स्पर्श रेखा और कोने, तात्कालिक परिवर्तन दर</td>
+            <td>c1</td>
+            <td>ex1, ex2</td>
+            <td>q1, q2, q9, q10, q13</td>
+          </tr>
+          <tr>
+            <td>2. स्पर्श रेखा और अभिलंब</td>
+            <td>कार्तीय एवं प्राचलिक समीकरण, प्रतिच्छेदन कोण, अधःस्पर्शी/अधोलंब, बाह्य स्पर्श रेखाएँ, उभयनिष्ठ अभिलंब</td>
+            <td>c2, c3</td>
+            <td>ex2, ex3, ex4</td>
+            <td>q3, q4, q10, q14, q16</td>
+          </tr>
+          <tr>
+            <td>3. वर्धमान और ह्रासमान फलन</td>
+            <td>निरंतर बनाम साधारण एकदिष्टता, अवकलज परीक्षण एवं विलगित शून्य, असमिकाएँ, मूल गणना</td>
+            <td>c4, c5</td>
+            <td>ex5, ex6</td>
+            <td>q5, q6, q9, q11, q12, q15</td>
+          </tr>
+          <tr>
+            <td>4. उच्चिष्ठ और निम्निष्ठ मान</td>
+            <td>क्रांतिक बिंदु, प्रथम/द्वितीय/उच्चतर अवकलज परीक्षण, \([a, b]\) पर सार्वत्रिक चरम मान, प्रतिबंधित इष्टतमीकरण</td>
+            <td>c6, c7</td>
+            <td>ex7, ex8</td>
+            <td>q7, q8, q11, q12, q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

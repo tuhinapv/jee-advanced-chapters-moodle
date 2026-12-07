@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relations and Functions — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      chtml: {
+        scale: 1
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: #F8FAFC;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      padding: 36px 40px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 6px 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+      margin-top: 34px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin-top: 22px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #0D9488;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #2563EB;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+      max-width: 100%;
+    }
+
+    .callout-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-left: 4px solid #0D9488;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+    }
+
+    .warning-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #0D9488;
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: #0F766E;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      break-inside: avoid;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .question-stem {
+      margin-bottom: 12px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 8px;
+      margin-bottom: 14px;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 8px 14px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+
+    .diagram-figure {
+      margin: 18px 0;
+      padding: 14px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .diagram-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    .response-guide {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+        font-size: 11pt;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+      }
+
+      .concept-block, .example-card, .question-card, .diagram-figure, table, tr {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="tutorial-header">
+      <span class="exam-badge">JEE Advanced Mathematics • Class 11 &amp; 12</span>
+      <h1>Relations and Functions</h1>
+      <p>A rigorous, exam-oriented treatment of Cartesian products, relations, mappings, elementary and special functions, functional composition, and logarithmic theory.</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Learning Objectives and Chapter Overview</h3>
+      <p>Relations and functions form the structural backbone of JEE Advanced algebra and calculus. Mastery of this chapter requires moving seamlessly between set-theoretic definitions, algebraic manipulations, and geometric graph transformations. By working through this tutorial, you will learn to:</p>
+      <ul>
+        <li>Construct Cartesian products of finite sets and analyze subsets as relations with precise domains, codomains, and ranges.</li>
+        <li>Verify and count reflexive, symmetric, transitive, and equivalence relations, and connect equivalence relations to set partitions.</li>
+        <li>Classify mappings as one-one (injective), many-one, onto (surjective), into, bijective, invertible, even, or odd, using algebraic, combinatorial, and calculus-based tests.</li>
+        <li>Analyze polynomial, trigonometric, exponential, logarithmic, power, absolute-value, and greatest-integer functions, including their domains, ranges, and piecewise behavior.</li>
+        <li>Form sums, differences, products, quotients, and compositions of functions while tracking domain restrictions and invertibility.</li>
+        <li>Apply the laws of logarithms, base-change identities, and monotonicity to solve logarithmic equations and variable-base inequalities.</li>
+      </ul>
+    </section>
+
+    <h2>1. Cartesian Products and Relations</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Ordered Pairs and Cartesian Products of Finite Sets</h3>
+      <p>An <strong>ordered pair</strong> \((a, b)\) consists of two objects \(a\) and \(b\) in a designated order: \(a\) is the first coordinate and \(b\) is the second coordinate. Unlike an unordered set \(\{a, b\}\), order matters:</p>
+      <div class="formula-box">
+        \[
+        (a, b) = (c, d) \iff a = c \text{ and } b = d
+        \]
+      </div>
+      <p>In particular, \((a, b) \neq (b, a)\) whenever \(a \neq b\).</p>
+
+      <p>Given two non-empty finite sets \(A\) and \(B\), their <strong>Cartesian product</strong> \(A \times B\) is the set of all ordered pairs whose first coordinate belongs to \(A\) and second coordinate belongs to \(B\):</p>
+      <div class="formula-box">
+        \[
+        A \times B = \{ (a, b) : a \in A,\; b \in B \}
+        \]
+      </div>
+      <p>If either \(A = \emptyset\) or \(B = \emptyset\), no ordered pairs can be formed, so \(A \times B = \emptyset\). For finite sets with cardinalities \(n(A) = m\) and \(n(B) = n\):</p>
+      <ul>
+        <li><strong>Cardinality:</strong> \(n(A \times B) = m \cdot n\). Extending to \(k\) finite sets, \(n(A_1 \times A_2 \times \dots \times A_k) = \prod_{i=1}^k n(A_i)\).</li>
+        <li><strong>Non-commutativity:</strong> \(A \times B \neq B \times A\) unless \(A = B\) or at least one of \(A, B\) is empty.</li>
+        <li><strong>Distributive properties over set operations:</strong>
+          <ul>
+            <li>\(A \times (B \cup C) = (A \times B) \cup (A \times C)\)</li>
+            <li>\(A \times (B \cap C) = (A \times B) \cap (A \times C)\)</li>
+            <li>\(A \times (B \setminus C) = (A \times B) \setminus (A \times C)\)</li>
+            <li>\((A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)\)</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="callout-box">
+        <strong>Geometric Intuition:</strong> If \(A = \{x_1, \dots, x_m\}\) and \(B = \{y_1, \dots, y_n\}\) are subsets of \(\mathbb{R}\), then \(A \times B\) corresponds to a rectangular grid of \(m \times n\) lattice points in the coordinate plane. Any relation from \(A\) to \(B\) is simply a chosen subset of these grid points.
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>1.2 Relations, Domains, Codomains, Ranges, and Equivalence Relations</h3>
+      <p>A <strong>relation</strong> \(R\) from a set \(A\) to a set \(B\) is any subset of the Cartesian product \(A \times B\). If \((a, b) \in R\), we write \(a \, R \, b\) and say "\(a\) is related to \(b\)". Since \(A \times B\) has \(mn\) elements when \(n(A) = m\) and \(n(B) = n\), the total number of relations from \(A\) to \(B\) is \(2^{mn}\).</p>
+      <ul>
+        <li><strong>Domain of \(R\):</strong> \(\{a \in A : (a, b) \in R \text{ for some } b \in B\} \subseteq A\).</li>
+        <li><strong>Codomain of \(R\):</strong> The target set \(B\).</li>
+        <li><strong>Range of \(R\):</strong> \(\{b \in B : (a, b) \in R \text{ for some } a \in A\} \subseteq B\).</li>
+        <li><strong>Inverse relation \(R^{-1}\):</strong> \(R^{-1} = \{(b, a) \in B \times A : (a, b) \in R\}\). Clearly, the domain of \(R^{-1}\) is the range of \(R\), and the range of \(R^{-1}\) is the domain of \(R\).</li>
+      </ul>
+
+      <h4>Relations on a Set \(A\)</h4>
+      <p>When \(B = A\), we say \(R \subseteq A \times A\) is a relation on \(A\). Let \(n(A) = n\). Key structural properties are:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Formal Condition</th>
+            <th>Count on \(n\)-element set \(A\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Reflexive</strong></td>
+            <td>\((a, a) \in R\) for every \(a \in A\)</td>
+            <td>\(2^{n(n-1)}\)</td>
+          </tr>
+          <tr>
+            <td><strong>Symmetric</strong></td>
+            <td>\((a, b) \in R \implies (b, a) \in R\) for all \(a, b \in A\)</td>
+            <td>\(2^{n(n+1)/2}\)</td>
+          </tr>
+          <tr>
+            <td><strong>Transitive</strong></td>
+            <td>\((a, b) \in R\) and \((b, c) \in R \implies (a, c) \in R\) for all \(a, b, c \in A\)</td>
+            <td>No closed-form elementary formula</td>
+          </tr>
+          <tr>
+            <td><strong>Antisymmetric</strong></td>
+            <td>\((a, b) \in R\) and \((b, a) \in R \implies a = b\)</td>
+            <td>\(2^n \cdot 3^{n(n-1)/2}\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warning-box">
+        <strong>Vacuous Truth Edge Case:</strong> On a non-empty set \(A\), the empty relation \(R = \emptyset\) is <em>not</em> reflexive (since \((a, a) \notin \emptyset\)), but it <em>is</em> both symmetric and transitive vacuously because the hypothesis "\((a, b) \in \emptyset\)" is never satisfied!
+      </div>
+
+      <h4>Equivalence Relations and Partitions</h4>
+      <p>A relation \(R\) on \(A\) is an <strong>equivalence relation</strong> if it is simultaneously reflexive, symmetric, and transitive. For each \(a \in A\), its <strong>equivalence class</strong> is \([a] = \{x \in A : (x, a) \in R\}\).</p>
+      <p><strong>Fundamental Theorem of Equivalence Relations:</strong> An equivalence relation \(R\) on \(A\) partitions \(A\) into pairwise disjoint, non-empty subsets (the distinct equivalence classes) whose union is \(A\). Conversely, every partition of \(A\) defines a unique equivalence relation where two elements are related if and only if they lie in the same block of the partition.</p>
+      <p>Consequently, the number of equivalence relations on an \(n\)-element set equals the \(n\)-th <strong>Bell number</strong> \(B_n\), computed recursively via \(B_0 = 1\) and \(B_{n+1} = \sum_{k=0}^n \binom{n}{k} B_k\). The first few values are \(B_1 = 1\), \(B_2 = 2\), \(B_3 = 5\), \(B_4 = 15\), and \(B_5 = 52\).</p>
+    </section>
+
+    <h2>2. Functions as Mappings and Their Classification</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>2.1 Functions: One-One, Into, Onto, and Invertible Mappings</h3>
+      <p>A <strong>function</strong> (or mapping) \(f: A \to B\) is a relation from \(A\) to \(B\) such that every element \(x \in A\) is associated with a <em>unique</em> element \(y \in B\), denoted \(y = f(x)\). Here \(A\) is the domain, \(B\) is the codomain, and \(f(A) = \{f(x) : x \in A\} \subseteq B\) is the range. If \(n(A) = m\) and \(n(B) = n\), there are \(n^m\) functions from \(A\) to \(B\).</p>
+      <p>Geometrically, a curve in \(\mathbb{R}^2\) represents the graph of a function \(y = f(x)\) if and only if every vertical line \(x = c\) (for \(c\) in the domain) intersects the curve at most once (<strong>vertical line test</strong>).</p>
+
+      <h4>Classification by Mapping Behavior</h4>
+      <ul>
+        <li><strong>One-One (Injective):</strong> Distinct inputs give distinct outputs:
+          \[
+          x_1 \neq x_2 \implies f(x_1) \neq f(x_2) \quad \text{or equivalently} \quad f(x_1) = f(x_2) \implies x_1 = x_2.
+          \]
+          <em>Tests for injectivity:</em> (i) Every horizontal line \(y = c\) cuts the graph at most once (<strong>horizontal line test</strong>). (ii) Any strictly increasing or strictly decreasing function on an interval is one-one. For a differentiable function on an interval \(I\), if \(f'(x) \ge 0\) (or \(f'(x) \le 0\)) on \(I\) with \(f'(x) = 0\) at most at isolated points (e.g., \(f(x) = x^3\)), then \(f\) is strictly monotonic and hence injective.
+          <br><em>Count:</em> For finite sets with \(n(A) = m \le n = n(B)\), the number of one-one functions is \({}^n P_m = \frac{n!}{(n-m)!}\). If \(m > n\), the count is \(0\).</li>
+        <li><strong>Many-One:</strong> A function that is not one-one; there exist \(x_1 \neq x_2\) with \(f(x_1) = f(x_2)\).</li>
+        <li><strong>Onto (Surjective):</strong> Every element of the codomain is hit: \(\text{Range}(f) = \text{Codomain}(f)\), i.e., \(f(A) = B\).
+          <br><em>Count:</em> Using the Principle of Inclusion–Exclusion, the number of onto functions from an \(m\)-element set to an \(n\)-element set (\(m \ge n\)) is:
+          \[
+          \sum_{k=0}^{n} (-1)^k \binom{n}{k} (n - k)^m.
+          \]</li>
+        <li><strong>Into:</strong> \(\text{Range}(f) \subsetneq \text{Codomain}(f)\) (at least one element of \(B\) has no preimage in \(A\)).</li>
+      </ul>
+
+      <h4>Bijective and Invertible Functions</h4>
+      <p>A function \(f: A \to B\) is <strong>bijective</strong> if it is both one-one and onto. A function \(f: A \to B\) is <strong>invertible</strong> if and only if it is bijective. When \(f\) is bijective, its inverse \(f^{-1}: B \to A\) is uniquely defined by:</p>
+      <div class="formula-box">
+        \[
+        f^{-1}(y) = x \iff f(x) = y, \qquad (f^{-1} \circ f)(x) = x \;\; (\forall x \in A), \qquad (f \circ f^{-1})(y) = y \;\; (\forall y \in B).
+        \]
+      </div>
+      <p>Geometrically, the graph of \(y = f^{-1}(x)\) is the reflection of the graph of \(y = f(x)\) across the line \(y = x\).</p>
+      <div class="warning-box">
+        <strong>Critical JEE Advanced Trap (Intersections of \(f\) and \(f^{-1}\)):</strong> Any solution to \(f(x) = x\) is automatically a solution to \(f(x) = f^{-1}(x)\). However, the converse is <em>false</em> in general! If \(f\) is strictly increasing, all intersections of \(y = f(x)\) and \(y = f^{-1}(x)\) must lie on \(y = x\). If \(f\) is strictly decreasing, intersections can occur <em>off</em> the line \(y = x\) in symmetric pairs \((a, b)\) and \((b, a)\) where \(f(a) = b\) and \(f(b) = a\).
+      </div>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four types of mappings between finite sets">
+        <!-- Panel 1: One-one Into -->
+        <rect x="10" y="10" width="175" height="200" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="97" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">One-One &amp; Into</text>
+        <ellipse cx="52" cy="118" rx="24" ry="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <ellipse cx="142" cy="118" rx="24" ry="62" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <circle cx="52" cy="88" r="3.5" fill="#1E293B"/><circle cx="52" cy="148" r="3.5" fill="#1E293B"/>
+        <circle cx="142" cy="78" r="3.5" fill="#1E293B"/><circle cx="142" cy="118" r="3.5" fill="#1E293B"/><circle cx="142" cy="158" r="3.5" fill="#1E293B"/>
+        <line x1="56" y1="88" x2="137" y2="79" stroke="#2563EB" stroke-width="1.6"/>
+        <line x1="56" y1="148" x2="137" y2="119" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="52" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">A</text>
+        <text x="142" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">B</text>
+
+        <!-- Panel 2: One-one Onto (Bijective) -->
+        <rect x="198" y="10" width="175" height="200" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="285" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">One-One &amp; Onto</text>
+        <ellipse cx="240" cy="118" rx="24" ry="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <ellipse cx="330" cy="118" rx="24" ry="62" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <circle cx="240" cy="78" r="3.5" fill="#1E293B"/><circle cx="240" cy="118" r="3.5" fill="#1E293B"/><circle cx="240" cy="158" r="3.5" fill="#1E293B"/>
+        <circle cx="330" cy="78" r="3.5" fill="#1E293B"/><circle cx="330" cy="118" r="3.5" fill="#1E293B"/><circle cx="330" cy="158" r="3.5" fill="#1E293B"/>
+        <line x1="244" y1="78" x2="325" y2="118" stroke="#0D9488" stroke-width="1.6"/>
+        <line x1="244" y1="118" x2="325" y2="78" stroke="#0D9488" stroke-width="1.6"/>
+        <line x1="244" y1="158" x2="325" y2="158" stroke="#0D9488" stroke-width="1.6"/>
+        <text x="240" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">A</text>
+        <text x="330" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">B</text>
+
+        <!-- Panel 3: Many-one Onto -->
+        <rect x="386" y="10" width="175" height="200" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="473" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">Many-One &amp; Onto</text>
+        <ellipse cx="428" cy="118" rx="24" ry="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <ellipse cx="518" cy="118" rx="24" ry="62" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <circle cx="428" cy="78" r="3.5" fill="#1E293B"/><circle cx="428" cy="118" r="3.5" fill="#1E293B"/><circle cx="428" cy="158" r="3.5" fill="#1E293B"/>
+        <circle cx="518" cy="94" r="3.5" fill="#1E293B"/><circle cx="518" cy="144" r="3.5" fill="#1E293B"/>
+        <line x1="432" y1="78" x2="513" y2="94" stroke="#2563EB" stroke-width="1.6"/>
+        <line x1="432" y1="118" x2="513" y2="94" stroke="#2563EB" stroke-width="1.6"/>
+        <line x1="432" y1="158" x2="513" y2="144" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="428" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">A</text>
+        <text x="518" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">B</text>
+
+        <!-- Panel 4: Many-one Into -->
+        <rect x="574" y="10" width="176" height="200" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="662" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">Many-One &amp; Into</text>
+        <ellipse cx="616" cy="118" rx="24" ry="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <ellipse cx="706" cy="118" rx="24" ry="62" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+        <circle cx="616" cy="78" r="3.5" fill="#1E293B"/><circle cx="616" cy="118" r="3.5" fill="#1E293B"/><circle cx="616" cy="158" r="3.5" fill="#1E293B"/>
+        <circle cx="706" cy="78" r="3.5" fill="#1E293B"/><circle cx="706" cy="118" r="3.5" fill="#1E293B"/><circle cx="706" cy="158" r="3.5" fill="#1E293B"/>
+        <line x1="620" y1="78" x2="701" y2="118" stroke="#64748B" stroke-width="1.6"/>
+        <line x1="620" y1="118" x2="701" y2="118" stroke="#64748B" stroke-width="1.6"/>
+        <line x1="620" y1="158" x2="701" y2="118" stroke="#64748B" stroke-width="1.6"/>
+        <text x="616" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">A</text>
+        <text x="706" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">B</text>
+      </svg>
+      <figcaption class="diagram-caption">Figure: Visual classification of mappings from domain A to codomain B. Only one-one &amp; onto (bijective) functions are invertible.</figcaption>
+    </figure>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>2.2 Even and Odd Functions</h3>
+      <p>Let \(f: D \to \mathbb{R}\) have a <strong>symmetric domain</strong> about the origin, meaning \(x \in D \implies -x \in D\).</p>
+      <ul>
+        <li>\(f\) is <strong>even</strong> if \(f(-x) = f(x)\) for all \(x \in D\). Its graph is symmetric about the \(y\)-axis.</li>
+        <li>\(f\) is <strong>odd</strong> if \(f(-x) = -f(x)\) for all \(x \in D\). Its graph is symmetric about the origin. If \(0 \in D\) and \(f\) is odd, then \(f(0) = -f(0) \implies f(0) = 0\).</li>
+      </ul>
+      <p>If \(D\) is not symmetric about \(0\) (for example, \(D = [0, \infty)\)), \(f\) is neither even nor odd.</p>
+
+      <h4>Unique Even–Odd Decomposition</h4>
+      <p>Every function \(f\) on a symmetric domain \(D\) can be uniquely expressed as the sum of an even function \(f_e\) and an odd function \(f_o\):</p>
+      <div class="formula-box">
+        \[
+        f(x) = f_e(x) + f_o(x), \qquad f_e(x) = \frac{f(x) + f(-x)}{2}, \qquad f_o(x) = \frac{f(x) - f(-x)}{2}.
+        \]
+      </div>
+      <ul>
+        <li><strong>Only function that is both even and odd:</strong> \(f(x) = 0\) for all \(x \in D\).</li>
+        <li><strong>Algebraic rules:</strong> Sum/difference of two even (or two odd) functions is even (or odd). Product/quotient of two functions of the same parity is even; of opposite parity is odd. For composition \(g(f(x))\): if \(f\) is even, then \(g \circ f\) is even regardless of \(g\); if \(f\) and \(g\) are both odd, \(g \circ f\) is odd.</li>
+        <li><strong>Injectivity check:</strong> An even function on a symmetric domain containing at least one non-zero point \(a\) satisfies \(f(a) = f(-a)\) with \(a \neq -a\), so it can <em>never</em> be one-one.</li>
+      </ul>
+    </section>
+
+    <h2>3. Elementary and Special Functions</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>3.1 Polynomial, Power, Absolute-Value, and Greatest-Integer Functions</h3>
+      <ul>
+        <li><strong>Polynomial Functions:</strong> \(P(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0\) with \(a_n \neq 0\), \(n \in \mathbb{N} \cup \{0\}\). Domain is \(\mathbb{R}\).
+          <ul>
+            <li>If \(n\) is <em>odd</em>, \(\lim_{x \to \pm\infty} P(x) = \pm \infty\) (or \(\mp \infty\)), so by continuity its range is \(\mathbb{R}\); hence every odd-degree polynomial \(P: \mathbb{R} \to \mathbb{R}\) is onto.</li>
+            <li>If \(n \ge 2\) is <em>even</em>, \(P(x)\) attains a global minimum (if \(a_n &gt; 0\)) or global maximum (if \(a_n &lt; 0\)), so its range is \([m, \infty)\) or \((-\infty, M]\). Thus an even-degree polynomial from \(\mathbb{R}\) to \(\mathbb{R}\) is never onto and never one-one.</li>
+          </ul>
+        </li>
+        <li><strong>Power Functions:</strong> \(f(x) = x^\alpha\). Its maximal real domain depends strictly on \(\alpha\):
+          <ul>
+            <li>If \(\alpha \in \mathbb{Z}^+\), domain is \(\mathbb{R}\); if \(\alpha \in \mathbb{Z}^-\), domain is \(\mathbb{R} \setminus \{0\}\).</li>
+            <li>If \(\alpha = p/q \in \mathbb{Q}\) in lowest terms (\(q &gt; 0\)): when \(q\) is odd, \(x\) may be negative (so domain is \(\mathbb{R}\) if \(\alpha &gt; 0\), \(\mathbb{R}\setminus\{0\}\) if \(\alpha &lt; 0\)); when \(q\) is even, domain is \([0, \infty)\) if \(\alpha &gt; 0\) and \((0, \infty)\) if \(\alpha &lt; 0\).</li>
+            <li>If \(\alpha\) is irrational, domain is \((0, \infty)\) for \(\alpha &lt; 0\) and \([0, \infty)\) for \(\alpha &gt; 0\).</li>
+          </ul>
+        </li>
+        <li><strong>Absolute-Value Function:</strong>
+          \[
+          |x| = \begin{cases} x, &amp; x \ge 0 \\ -x, &amp; x &lt; 0 \end{cases}
+          \]
+          Domain \(\mathbb{R}\), range \([0, \infty)\), even, continuous everywhere, non-differentiable at \(x = 0\). Key inequalities:
+          <div class="formula-box">
+            \[
+            |x + y| \le |x| + |y| \quad (\text{equality iff } xy \ge 0), \qquad \big||x| - |y|\big| \le |x - y|.
+            \]
+          </div>
+        </li>
+        <li><strong>Greatest-Integer Function (Floor) and Fractional-Part Function:</strong> \(\lfloor x \rfloor\) (also written \([x]\)) denotes the greatest integer less than or equal to \(x\). The fractional part is \(\{x\} = x - \lfloor x \rfloor\).
+          <div class="formula-box">
+            \[
+            \lfloor x \rfloor \le x &lt; \lfloor x \rfloor + 1, \qquad 0 \le \{x\} &lt; 1, \qquad x = \lfloor x \rfloor + \{x\}.
+            \]
+          </div>
+          Essential properties:
+          <ul>
+            <li>\(\lfloor x + n \rfloor = \lfloor x \rfloor + n\) and \(\{x + n\} = \{x\}\) for every \(n \in \mathbb{Z}\).</li>
+            <li>\(\lfloor x \rfloor + \lfloor -x \rfloor = \begin{cases} 0, &amp; x \in \mathbb{Z} \\ -1, &amp; x \notin \mathbb{Z} \end{cases}\) and \(\{x\} + \{-x\} = \begin{cases} 0, &amp; x \in \mathbb{Z} \\ 1, &amp; x \notin \mathbb{Z}. \end{cases}\)</li>
+            <li>\(\lfloor x \rfloor \ge n \iff x \ge n\), and \(\lfloor x \rfloor \le n \iff x &lt; n + 1\) (for \(n \in \mathbb{Z}\)).</li>
+            <li><strong>Hermite's Identity:</strong> \(\sum_{k=0}^{n-1} \left\lfloor x + \frac{k}{n} \right\rfloor = \lfloor nx \rfloor\) for \(n \in \mathbb{Z}^+\).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 700 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphs of absolute value and greatest integer functions">
+        <!-- Left Panel: y = |x| -->
+        <rect x="15" y="12" width="320" height="236" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="175" y="34" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">Absolute-Value Function: y = |x|</text>
+        <!-- Axes -->
+        <line x1="45" y1="205" x2="305" y2="205" stroke="#64748B" stroke-width="1.3"/>
+        <line x1="175" y1="50" x2="175" y2="230" stroke="#64748B" stroke-width="1.3"/>
+        <text x="308" y="209" font-family="sans-serif" font-size="11" fill="#475569">x</text>
+        <text x="180" y="55" font-family="sans-serif" font-size="11" fill="#475569">y</text>
+        <text x="165" y="218" font-family="sans-serif" font-size="10" fill="#475569">0</text>
+        <!-- V-shape -->
+        <polyline points="65,95 175,205 285,95" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="175" cy="205" r="3.5" fill="#2563EB"/>
+
+        <!-- Right Panel: y = floor(x) -->
+        <rect x="365" y="12" width="320" height="236" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="525" y="34" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">Greatest-Integer Function: y = ⌊x⌋</text>
+        <!-- Axes -->
+        <line x1="395" y1="150" x2="655" y2="150" stroke="#64748B" stroke-width="1.3"/>
+        <line x1="525" y1="50" x2="525" y2="235" stroke="#64748B" stroke-width="1.3"/>
+        <text x="658" y="154" font-family="sans-serif" font-size="11" fill="#475569">x</text>
+        <text x="530" y="55" font-family="sans-serif" font-size="11" fill="#475569">y</text>
+        <!-- Ticks on x: step = 35px -->
+        <text x="452" y="164" font-family="sans-serif" font-size="10" fill="#475569">-2</text>
+        <text x="487" y="164" font-family="sans-serif" font-size="10" fill="#475569">-1</text>
+        <text x="558" y="164" font-family="sans-serif" font-size="10" fill="#475569">1</text>
+        <text x="593" y="164" font-family="sans-serif" font-size="10" fill="#475569">2</text>
+        <!-- Steps: y-step = 30px -->
+        <!-- [-2, -1) -> y = -2 (y_px = 210) -->
+        <line x1="455" y1="210" x2="490" y2="210" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="455" cy="210" r="3.5" fill="#0D9488"/>
+        <circle cx="490" cy="210" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <!-- [-1, 0) -> y = -1 (y_px = 180) -->
+        <line x1="490" y1="180" x2="525" y2="180" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="490" cy="180" r="3.5" fill="#0D9488"/>
+        <circle cx="525" cy="180" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <!-- [0, 1) -> y = 0 (y_px = 150) -->
+        <line x1="525" y1="150" x2="560" y2="150" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="525" cy="150" r="3.5" fill="#0D9488"/>
+        <circle cx="560" cy="150" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <!-- [1, 2) -> y = 1 (y_px = 120) -->
+        <line x1="560" y1="120" x2="595" y2="120" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="560" cy="120" r="3.5" fill="#0D9488"/>
+        <circle cx="595" cy="120" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <!-- [2, 3) -> y = 2 (y_px = 90) -->
+        <line x1="595" y1="90" x2="630" y2="90" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="595" cy="90" r="3.5" fill="#0D9488"/>
+        <circle cx="630" cy="90" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+      </svg>
+      <figcaption class="diagram-caption">Figure: Graphs of y = |x| (continuous, corner at 0) and y = ⌊x⌋ (piecewise constant with jump discontinuities at integers).</figcaption>
+    </figure>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>3.2 Trigonometric, Exponential, and Logarithmic Functions</h3>
+      <h4>Trigonometric Functions</h4>
+      <p>Because all six trigonometric functions are periodic on their natural domains, they are many-one over \(\mathbb{R}\) and require domain restrictions (principal value branches) to be invertible.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Domain</th>
+            <th>Range</th>
+            <th>Period &amp; Parity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin x\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>\([-1, 1]\)</td>
+            <td>Period \(2\pi\), odd</td>
+          </tr>
+          <tr>
+            <td>\(\cos x\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>\([-1, 1]\)</td>
+            <td>Period \(2\pi\), even</td>
+          </tr>
+          <tr>
+            <td>\(\tan x\)</td>
+            <td>\(\mathbb{R} \setminus \{(2n+1)\pi/2 : n \in \mathbb{Z}\}\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>Period \(\pi\), odd</td>
+          </tr>
+          <tr>
+            <td>\(\cot x\)</td>
+            <td>\(\mathbb{R} \setminus \{n\pi : n \in \mathbb{Z}\}\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>Period \(\pi\), odd</td>
+          </tr>
+          <tr>
+            <td>\(\sec x\)</td>
+            <td>\(\mathbb{R} \setminus \{(2n+1)\pi/2 : n \in \mathbb{Z}\}\)</td>
+            <td>\((-\infty, -1] \cup [1, \infty)\)</td>
+            <td>Period \(2\pi\), even</td>
+          </tr>
+          <tr>
+            <td>\(\csc x\)</td>
+            <td>\(\mathbb{R} \setminus \{n\pi : n \in \mathbb{Z}\}\)</td>
+            <td>\((-\infty, -1] \cup [1, \infty)\)</td>
+            <td>Period \(2\pi\), odd</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Exponential and Logarithmic Functions</h4>
+      <ul>
+        <li><strong>Exponential Function:</strong> \(f(x) = a^x\) with base \(a &gt; 0\), \(a \neq 1\). Domain \(\mathbb{R}\), range \((0, \infty)\). It is strictly increasing for \(a &gt; 1\) and strictly decreasing for \(0 &lt; a &lt; 1\). As a mapping \(\mathbb{R} \to (0, \infty)\), it is always bijective.</li>
+        <li><strong>Logarithmic Function:</strong> \(g(x) = \log_a x\) (\(a &gt; 0\), \(a \neq 1\)) is the inverse of \(f(x) = a^x\). Domain \((0, \infty)\), range \(\mathbb{R}\). It is strictly increasing for \(a &gt; 1\) and strictly decreasing for \(0 &lt; a &lt; 1\), passing through \((1, 0)\).</li>
+      </ul>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 540 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphs of a^x and log_a(x) for a > 1 reflected across y = x">
+        <rect x="10" y="10" width="520" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="270" y="32" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">Inverse Symmetry (a &gt; 1): y = aˣ and y = logₐ(x)</text>
+        <!-- Axes -->
+        <line x1="60" y1="165" x2="480" y2="165" stroke="#64748B" stroke-width="1.3"/>
+        <line x1="210" y1="45" x2="210" y2="245" stroke="#64748B" stroke-width="1.3"/>
+        <text x="485" y="169" font-family="sans-serif" font-size="11" fill="#475569">x</text>
+        <text x="215" y="52" font-family="sans-serif" font-size="11" fill="#475569">y</text>
+        <!-- Line y = x -->
+        <line x1="130" y1="245" x2="330" y2="45" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="334" y="58" font-family="sans-serif" font-size="11" fill="#64748B">y = x</text>
+        <!-- y = a^x: passes through (0,1) -> (210, 130) -->
+        <path d="M 80 162 Q 165 158 210 130 T 268 48" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="210" cy="130" r="3.5" fill="#2563EB"/>
+        <text x="217" y="127" font-family="sans-serif" font-size="11" fill="#2563EB">(0, 1)</text>
+        <text x="274" y="58" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">y = aˣ</text>
+        <!-- y = log_a(x): passes through (1,0) -> (245, 165) -->
+        <path d="M 214 242 Q 222 192 245 165 T 445 88" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+        <circle cx="245" cy="165" r="3.5" fill="#0D9488"/>
+        <text x="250" y="180" font-family="sans-serif" font-size="11" fill="#0D9488">(1, 0)</text>
+        <text x="400" y="80" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">y = logₐ(x)</text>
+      </svg>
+      <figcaption class="diagram-caption">Figure: For a &gt; 1, y = aˣ and y = logₐ(x) are strictly increasing reflections of each other across y = x.</figcaption>
+    </figure>
+
+    <h2>4. Logarithms and Their Properties</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="english" data-syllabus-items="6">
+      <h3>4.1 Laws of Logarithms, Base Change, and Logarithmic Inequalities</h3>
+      <p>For \(N &gt; 0\), \(a &gt; 0\), and \(a \neq 1\), the logarithm \(\log_a N\) is the unique real exponent \(x\) such that \(a^x = N\). Thus \(a^{\log_a N} = N\) and \(\log_a(a^x) = x\).</p>
+
+      <h4>Core Identities (Valid for \(M &gt; 0, N &gt; 0, a &gt; 0, a \neq 1, b &gt; 0, b \neq 1, c &gt; 0, c \neq 1\))</h4>
+      <div class="formula-box">
+        \[
+        \log_a(MN) = \log_a M + \log_a N, \qquad \log_a\!\left(\frac{M}{N}\right) = \log_a M - \log_a N, \qquad \log_a(M^k) = k \log_a M
+        \]
+        \[
+        \log_{a^q}(M^p) = \frac{p}{q} \log_a M \;\; (q \neq 0), \qquad \log_b a = \frac{\log_c a}{\log_c b}, \qquad \log_b a \cdot \log_a b = 1, \qquad a^{\log_c b} = b^{\log_c a}.
+        \]
+      </div>
+
+      <div class="warning-box">
+        <strong>Domain Preservation Warning:</strong> Writing \(\log_a(x^2) = 2\log_a x\) is <em>wrong</em> when \(x &lt; 0\) because the left-hand side is defined for all \(x \neq 0\) while the right-hand side requires \(x &gt; 0\). The exact identity for all \(x \neq 0\) is:
+        \[
+        \log_a(x^2) = 2\log_a |x|.
+        \]
+      </div>
+
+      <h4>Logarithmic Inequalities</h4>
+      <p>When solving \(\log_{b(x)} f(x) &gt; \log_{b(x)} g(x)\), always enforce the domain first (\(f(x) &gt; 0\), \(g(x) &gt; 0\), \(b(x) &gt; 0\), \(b(x) \neq 1\)) and split into two cases for the base:</p>
+      <ul>
+        <li>If \(b(x) &gt; 1\) (strictly increasing): \(\log_{b(x)} f(x) &gt; \log_{b(x)} g(x) \iff f(x) &gt; g(x) &gt; 0\).</li>
+        <li>If \(0 &lt; b(x) &lt; 1\) (strictly decreasing): \(\log_{b(x)} f(x) &gt; \log_{b(x)} g(x) \iff 0 &lt; f(x) &lt; g(x)\).</li>
+      </ul>
+    </section>
+
+    <h2>5. Algebra and Composition of Functions</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-8" data-tutorial-language="english" data-syllabus-items="5">
+      <h3>5.1 Sum, Difference, Product, Quotient, and Composition of Functions</h3>
+      <p>Let \(f: D_f \to \mathbb{R}\) and \(g: D_g \to \mathbb{R}\) be two real-valued functions. Pointwise algebraic combinations are defined on the common domain \(D_f \cap D_g\):</p>
+      <ul>
+        <li>\((f \pm g)(x) = f(x) \pm g(x)\) on \(D_f \cap D_g\).</li>
+        <li>\((fg)(x) = f(x)g(x)\) on \(D_f \cap D_g\).</li>
+        <li>\(\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}\) on \((D_f \cap D_g) \setminus \{x : g(x) = 0\}\).</li>
+      </ul>
+
+      <h4>Composition of Functions</h4>
+      <p>Given \(f: A \to B\) and \(g: B \to C\), the <strong>composition</strong> \(g \circ f: A \to C\) is defined by \((g \circ f)(x) = g(f(x))\). More generally, for real functions \(f\) and \(g\), \(g \circ f\) is defined on:</p>
+      <div class="formula-box">
+        \[
+        D_{g \circ f} = \{ x \in D_f : f(x) \in D_g \}.
+        \]
+      </div>
+      <ul>
+        <li><strong>Non-commutativity:</strong> In general, \(g \circ f \neq f \circ g\).</li>
+        <li><strong>Associativity:</strong> \(h \circ (g \circ f) = (h \circ g) \circ f\) whenever the compositions are defined.</li>
+        <li><strong>Injectivity and Surjectivity under Composition:</strong>
+          <ul>
+            <li>If \(f\) and \(g\) are both one-one (respectively onto), then \(g \circ f\) is one-one (respectively onto).</li>
+            <li>If \(g \circ f\) is one-one, then \(f\) (the inner function) <em>must</em> be one-one, whereas \(g\) need not be.</li>
+            <li>If \(g \circ f\) is onto, then \(g\) (the outer function) <em>must</em> be onto, whereas \(f\) need not be.</li>
+          </ul>
+        </li>
+        <li><strong>Inverse of a Composition:</strong> If \(f: A \to B\) and \(g: B \to C\) are both invertible, then \(g \circ f\) is invertible and \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\) (shoes-and-socks rule).</li>
+      </ul>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 600 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Composition of functions g o f from A to C through B">
+        <rect x="10" y="10" width="580" height="145" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <ellipse cx="105" cy="85" rx="45" ry="48" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+        <ellipse cx="300" cy="85" rx="45" ry="48" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+        <ellipse cx="495" cy="85" rx="45" ry="48" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.6"/>
+        <text x="105" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">A</text>
+        <text x="300" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">B</text>
+        <text x="495" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">C</text>
+        <circle cx="105" cy="85" r="4" fill="#1E293B"/><text x="105" y="104" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">x</text>
+        <circle cx="300" cy="85" r="4" fill="#1E293B"/><text x="300" y="104" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">f(x)</text>
+        <circle cx="495" cy="85" r="4" fill="#1E293B"/><text x="495" y="104" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">g(f(x))</text>
+        <line x1="112" y1="85" x2="290" y2="85" stroke="#2563EB" stroke-width="1.8"/>
+        <polygon points="290,81 296,85 290,89" fill="#2563EB"/>
+        <text x="200" y="77" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">f</text>
+        <line x1="307" y1="85" x2="485" y2="85" stroke="#0D9488" stroke-width="1.8"/>
+        <polygon points="485,81 491,85 485,89" fill="#0D9488"/>
+        <text x="395" y="77" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">g</text>
+        <path d="M 110 92 Q 300 150 488 92" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <polygon points="485,89 491,91 487,96" fill="#1E293B"/>
+        <text x="300" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">g ∘ f</text>
+      </svg>
+      <figcaption class="diagram-caption">Figure: Composition g ∘ f maps x ∈ A to g(f(x)) ∈ C, requiring f(x) ∈ Domain(g).</figcaption>
+    </figure>
+
+    <h2>6. Worked Examples</h2>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <div class="example-title">Example 1: Counting Equivalence Relations with Membership Constraints</div>
+      <p><strong>Problem:</strong> Let \(A = \{1, 2, 3, 4, 5\}\). Find the number of equivalence relations \(R\) on \(A\) such that \((1, 2) \in R\) and \((3, 4) \notin R\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>An equivalence relation on \(A\) corresponds uniquely to a partition of \(A\) into non-empty disjoint blocks.</p>
+      <ol>
+        <li>Since \((1, 2) \in R\), elements \(1\) and \(2\) must lie in the same equivalence class. Treat \(\{1, 2\}\) as a single fused element \(X\). Partitioning the \(4\)-element set \(\{X, 3, 4, 5\}\) gives \(B_4 = 15\) equivalence relations in which \((1, 2) \in R\).</li>
+        <li>Among these \(15\) relations, we must exclude those where \((3, 4) \in R\) (meaning \(3\) and \(4\) also lie in the same block). Fusing \(\{3, 4\}\) into a single element \(Y\), we partition the \(3\)-element set \(\{X, Y, 5\}\), which gives \(B_3 = 5\) equivalence relations.</li>
+      </ol>
+      <p>Therefore, the required number of equivalence relations is \(15 - 5 = 10\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <div class="example-title">Example 2: Domain of a Composite Logarithmic and Greatest-Integer Function</div>
+      <p><strong>Problem:</strong> Find the domain of the real-valued function \(f(x) = \log_{\lfloor x \rfloor - 1}(4 - |x - 2|)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>For the logarithm \(\log_b N\) to be defined as a real number, we require \(b &gt; 0\), \(b \neq 1\), and \(N &gt; 0\).</p>
+      <ol>
+        <li><strong>Base conditions:</strong> \(\lfloor x \rfloor - 1 &gt; 0\) and \(\lfloor x \rfloor - 1 \neq 1\). Thus \(\lfloor x \rfloor &gt; 1\) and \(\lfloor x \rfloor \neq 2\). Since \(\lfloor x \rfloor\) is an integer, this is equivalent to \(\lfloor x \rfloor \ge 3\), which holds if and only if \(x \ge 3\).</li>
+        <li><strong>Argument condition:</strong> \(4 - |x - 2| &gt; 0 \iff |x - 2| &lt; 4 \iff -4 &lt; x - 2 &lt; 4 \iff -2 &lt; x &lt; 6\).</li>
+      </ol>
+      <p>Intersecting \([3, \infty)\) with \((-2, 6)\), the domain of \(f\) is \([3, 6)\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <div class="example-title">Example 3: Verifying Bijectivity and Finding the Inverse of a Rational Function</div>
+      <p><strong>Problem:</strong> Show that \(f: \mathbb{R} \setminus \{2\} \to \mathbb{R} \setminus \{1\}\) defined by \(f(x) = \dfrac{x + 3}{x - 2}\) is bijective, and find \(f^{-1}(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite \(f(x) = \frac{(x - 2) + 5}{x - 2} = 1 + \frac{5}{x - 2}\).</p>
+      <ul>
+        <li><strong>One-One:</strong> Suppose \(f(x_1) = f(x_2)\) for \(x_1, x_2 \in \mathbb{R} \setminus \{2\}\). Then \(1 + \frac{5}{x_1 - 2} = 1 + \frac{5}{x_2 - 2} \implies x_1 - 2 = x_2 - 2 \implies x_1 = x_2\). Thus \(f\) is one-one.</li>
+        <li><strong>Onto:</strong> Let \(y \in \mathbb{R} \setminus \{1\}\). Solving \(y = 1 + \frac{5}{x - 2}\) for \(x\) yields \(x = 2 + \frac{5}{y - 1} = \frac{2y + 3}{y - 1}\). Since \(y \neq 1\), \(x\) is well-defined and \(\frac{5}{y - 1} \neq 0\), so \(x \neq 2\). Thus \(x \in \mathbb{R} \setminus \{2\}\) and \(f(x) = y\), proving \(f\) is onto.</li>
+      </ul>
+      <p>Hence \(f\) is bijective, and its inverse is \(f^{-1}(x) = \dfrac{2x + 3}{x - 1}\) for \(x \in \mathbb{R} \setminus \{1\}\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <div class="example-title">Example 4: Intersections of \(y = f(x)\) and \(y = f^{-1}(x)\) for a Decreasing Function</div>
+      <p><strong>Problem:</strong> Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = 2 - (x - 2)^3\). Find all real solutions to \(f(x) = f^{-1}(x)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(f'(x) = -3(x - 2)^2 \le 0\) with \(f'(x) = 0\) only at \(x = 2\), \(f\) is strictly decreasing on \(\mathbb{R}\) and its range is \(\mathbb{R}\). Thus \(f\) is bijective, with inverse \(f^{-1}(x) = 2 + (2 - x)^{1/3}\).</p>
+      <p>Set \(f(x) = f^{-1}(x)\):</p>
+      \[
+      2 - (x - 2)^3 = 2 + (2 - x)^{1/3} \iff -(x - 2)^3 = -(x - 2)^{1/3} \iff (x - 2)^3 = (x - 2)^{1/3}.
+      \]
+      <p>Let \(t = (x - 2)^{1/3}\). Then \(t^9 = t \iff t(t^8 - 1) = 0\). Since \(t \in \mathbb{R}\), we get \(t = 0\) or \(t = 1\) or \(t = -1\):</p>
+      <ul>
+        <li>\(t = 0 \implies x = 2\) (lies on \(y = x\), point \((2, 2)\)).</li>
+        <li>\(t = 1 \implies x - 2 = 1 \implies x = 3\) (gives \(f(3) = 1 = f^{-1}(3)\), point \((3, 1)\) off \(y = x\)).</li>
+        <li>\(t = -1 \implies x - 2 = -1 \implies x = 1\) (gives \(f(1) = 3 = f^{-1}(1)\), point \((1, 3)\) off \(y = x\)).</li>
+      </ul>
+      <p>The real solutions are \(x = 1, 2, 3\). Notice that two of the three intersections do not lie on the line \(y = x\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <div class="example-title">Example 5: Even–Odd Decomposition in a Functional Equation</div>
+      <p><strong>Problem:</strong> A function \(f: \mathbb{R} \to \mathbb{R}\) satisfies \(2f(x) + 3f(-x) = x^2 + 5x + 1\) for all \(x \in \mathbb{R}\). Find the even and odd parts of \(f(x)\), and evaluate \(f(2)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Replace \(x\) with \(-x\) in the given identity:</p>
+      \[
+      2f(-x) + 3f(x) = x^2 - 5x + 1.
+      \]
+      <p>Adding the two equations gives \(5(f(x) + f(-x)) = 2x^2 + 2\), so the even part is:</p>
+      \[
+      f_e(x) = \frac{f(x) + f(-x)}{2} = \frac{x^2 + 1}{5}.
+      \]
+      <p>Subtracting the first equation from the second gives \(f(x) - f(-x) = -10x\), so the odd part is:</p>
+      \[
+      f_o(x) = \frac{f(x) - f(-x)}{2} = -5x.
+      \]
+      <p>Hence \(f(x) = f_e(x) + f_o(x) = \frac{x^2 + 1}{5} - 5x\), and \(f(2) = \frac{5}{5} - 10 = -9\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <div class="example-title">Example 6: Solving an Equation with \(\lfloor x \rfloor\), \(\{x\}\), and \(|x - 1|\)</div>
+      <p><strong>Problem:</strong> Find all real solutions to \(2\lfloor x \rfloor + |x - 1| = 5\{x\} + 3\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Write \(x = n + f\), where \(n = \lfloor x \rfloor \in \mathbb{Z}\) and \(f = \{x\} \in [0, 1)\).</p>
+      <ul>
+        <li><strong>Case 1 (\(x \ge 1\), i.e., \(n \ge 1\)):</strong> Here \(|x - 1| = n + f - 1\). Substituting into the equation:
+          \[
+          2n + n + f - 1 = 5f + 3 \implies 4f = 3n - 4 \implies f = \frac{3n - 4}{4}.
+          \]
+          Since \(0 \le f &lt; 1\), we need \(0 \le 3n - 4 &lt; 4 \implies \frac{4}{3} \le n &lt; \frac{8}{3}\). The only integer in this range is \(n = 2\), giving \(f = \frac{6 - 4}{4} = \frac{1}{2}\), so \(x = 2.5\).</li>
+        <li><strong>Case 2 (\(x &lt; 1\), i.e., \(n \le 0\)):</strong> Here \(|x - 1| = 1 - n - f\). Substituting:
+          \[
+          2n + 1 - n - f = 5f + 3 \implies 6f = n - 2 \implies f = \frac{n - 2}{6}.
+          \]
+          Since \(n \le 0\), \(n - 2 \le -2 &lt; 0\), so \(f &lt; 0\), which violates \(f \in [0, 1)\). No solutions arise here.</li>
+      </ul>
+      <p>Thus, the unique real solution is \(x = \frac{5}{2}\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <div class="example-title">Example 7: Logarithmic Inequality with a Variable Base</div>
+      <p><strong>Problem:</strong> Solve the inequality \(\log_{x - 1}(x^2 - 5x + 7) \le 0\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First establish the domain: base \(x - 1 &gt; 0\) and \(x - 1 \neq 1 \implies x \in (1, 2) \cup (2, \infty)\). The argument \(x^2 - 5x + 7 = (x - \frac{5}{2})^2 + \frac{3}{4} &gt; 0\) for all \(x \in \mathbb{R}\).</p>
+      <ul>
+        <li><strong>Case 1 (\(1 &lt; x &lt; 2\), base in \((0, 1)\)):</strong> The inequality reverses when exponentiating:
+          \[
+          x^2 - 5x + 7 \ge (x - 1)^0 = 1 \implies x^2 - 5x + 6 \ge 0 \implies (x - 2)(x - 3) \ge 0,
+          \]
+          giving \(x \le 2\) or \(x \ge 3\). Intersecting with \((1, 2)\) yields \((1, 2)\).</li>
+        <li><strong>Case 2 (\(x &gt; 2\), base \(&gt; 1\)):</strong> The inequality direction is preserved:
+          \[
+          x^2 - 5x + 7 \le 1 \implies (x - 2)(x - 3) \le 0 \implies 2 \le x \le 3.
+          \]
+          Intersecting with \((2, \infty)\) yields \((2, 3]\).</li>
+      </ul>
+      <p>Combining both cases, the solution set is \((1, 2) \cup (2, 3]\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-8" data-tutorial-language="english">
+      <div class="example-title">Example 8: Composition of Piecewise Functions and Invertibility</div>
+      <p><strong>Problem:</strong> Let \(f: \mathbb{R} \to \mathbb{R}\) and \(g: \mathbb{R} \to \mathbb{R}\) be defined by:
+      \[
+      f(x) = \begin{cases} x + 1, &amp; x &lt; 0 \\ x^2, &amp; x \ge 0 \end{cases}, \qquad g(x) = \begin{cases} x - 1, &amp; x &lt; 1 \\ \sqrt{x}, &amp; x \ge 1 \end{cases}.
+      \]
+      Determine \((g \circ f)(x)\) explicitly and check whether \(g \circ f: \mathbb{R} \to \mathbb{R}\) is invertible.</p>
+      <p><strong>Solution:</strong></p>
+      <p>We evaluate \(g(f(x))\) by splitting \(x\) according to \(f(x) &lt; 1\) versus \(f(x) \ge 1\):</p>
+      <ul>
+        <li>For \(x &lt; 0\): \(f(x) = x + 1 &lt; 1\), so \(g(f(x)) = (x + 1) - 1 = x\).</li>
+        <li>For \(0 \le x &lt; 1\): \(f(x) = x^2 \in [0, 1)\), so \(g(f(x)) = x^2 - 1\).</li>
+        <li>For \(x \ge 1\): \(f(x) = x^2 \ge 1\), so \(g(f(x)) = \sqrt{x^2} = x\).</li>
+      </ul>
+      <p>Thus:
+      \[
+      (g \circ f)(x) = \begin{cases} x, &amp; x &lt; 0 \\ x^2 - 1, &amp; 0 \le x &lt; 1 \\ x, &amp; x \ge 1 \end{cases}.
+      \]
+      Notice that \((g \circ f)(-0.5) = -0.5\) and \((g \circ f)(1/\sqrt{2}) = \frac{1}{2} - 1 = -0.5\). Since two distinct inputs produce the same output \(-0.5\), \(g \circ f\) is not one-one, and therefore it is <strong>not invertible</strong>.</p>
+    </article>
+
+    <h2>7. Practice Questions</h2>
+
+    <div class="response-guide">
+      <strong>Practice Question Formats &amp; Response Rules:</strong>
+      <ul>
+        <li><strong>Single-Correct MCQ:</strong> Exactly one of the four options (A, B, C, D) is correct.</li>
+        <li><strong>Multiple-Correct MCQ:</strong> One or more of the four options (A, B, C, D) may be correct; select all correct options.</li>
+        <li><strong>Numerical-Value:</strong> Answer is an exact integer or decimal number (exact value requested unless rounding is specified).</li>
+      </ul>
+      <p style="margin-bottom: 0;"><em>Note: All problems below are original practice questions designed for JEE Advanced preparation.</em></p>
+    </div>
+
+    <!-- Question 1 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">Question 1 • Single-Correct MCQ • Difficulty: Easy</div>
+      <div class="question-stem">
+        Let \(A = \{1, 2, 3\}\) and \(B = \{2, 4, 6, 8\}\). How many subsets of \(A \times B\) contain at least one ordered pair of the form \((x, x)\)?
+      </div>
+      <ul class="options-list">
+        <li>(A) \(1024\)</li>
+        <li>(B) \(2048\)</li>
+        <li>(C) \(4095\)</li>
+        <li>(D) \(4096\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2048\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(n(A) = 3\) and \(n(B) = 4\), we have \(n(A \times B) = 12\), so \(A \times B\) has \(2^{12}\) total subsets. The only element of the form \((x, x)\) in \(A \times B\) is \((2, 2)\) because \(A \cap B = \{2\}\). The number of subsets of \(A \times B\) that do <em>not</em> contain \((2, 2)\) is \(2^{11}\). Hence, the number of subsets containing at least one \((x, x)\) is \(2^{12} - 2^{11} = 2^{11} = 2048\).
+      </div>
+    </article>
+
+    <!-- Question 2 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-meta">Question 2 • Multiple-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        Let \(A = \{1, 2, 3, 4\}\) and consider the relation \(R \subseteq A \times A\) defined by
+        \[
+        R = \{(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (3, 4)\}.
+        \]
+        Which of the following statements are true?
+      </div>
+      <ul class="options-list">
+        <li>(A) \(R\) is reflexive.</li>
+        <li>(B) \(R\) is symmetric.</li>
+        <li>(C) \(R\) is transitive.</li>
+        <li>(D) \(R \cup \{(4, 3)\}\) is an equivalence relation on \(A\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) Every \((a, a)\) for \(a \in \{1, 2, 3, 4\}\) is in \(R\), so \(R\) is reflexive.</li>
+          <li>(B) \((3, 4) \in R\) but \((4, 3) \notin R\), so \(R\) is not symmetric.</li>
+          <li>(C) Checking non-diagonal pairs: \((1, 2)\) and \((2, 1)\) compose to \((1, 1), (2, 2) \in R\); \((3, 4)\) can only compose with \((4, 4)\) to give \((3, 4) \in R\). Thus \(R\) is transitive.</li>
+          <li>(D) Adding \((4, 3)\) makes \(R \cup \{(4, 3)\}\) correspond to the partition \(\{\{1, 2\}, \{3, 4\}\}\), which is an equivalence relation.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Question 3 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-meta">Question 3 • Numerical-Value • Difficulty: Hard</div>
+      <div class="question-stem">
+        Let \(S = \{1, 2, 3, 4, 5\}\). Find the number of equivalence relations \(R\) on \(S\) such that \((1, 2) \in R\), \((2, 3) \in R\), and \((3, 4) \notin R\).
+      </div>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(R\) is transitive and \((1, 2), (2, 3) \in R\), the elements \(1, 2, 3\) must belong to the same equivalence class \(X = \{1, 2, 3\}\) (or a superset thereof). Fusing \(\{1, 2, 3\}\) into \(X\), the total number of partitions of \(\{X, 4, 5\}\) is \(B_3 = 5\). Subtracting the partitions in which \(4\) is in the same block as \(X\) (i.e., partitions of \(\{\{1, 2, 3, 4\}, 5\}\), of which there are \(B_2 = 2\)) leaves \(5 - 2 = 3\) valid equivalence relations, corresponding to the partitions \(\{\{1,2,3\}, \{4\}, \{5\}\}\), \(\{\{1,2,3\}, \{4,5\}\}\), and \(\{\{1,2,3,5\}, \{4\}\}\).
+      </div>
+    </article>
+
+    <!-- Question 4 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">Question 4 • Single-Correct MCQ • Difficulty: Easy</div>
+      <div class="question-stem">
+        Let \(A = \{1, 2, 3, 4\}\) and \(B = \{a, b, c\}\). What is the total number of onto (surjective) functions from \(A\) to \(B\)?
+      </div>
+      <ul class="options-list">
+        <li>(A) \(24\)</li>
+        <li>(B) \(36\)</li>
+        <li>(C) \(64\)</li>
+        <li>(D) \(81\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(36\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the Principle of Inclusion–Exclusion for surjections from a \(4\)-element set to a \(3\)-element set:
+        \[
+        3^4 - \binom{3}{1} 2^4 + \binom{3}{2} 1^4 = 81 - 3(16) + 3(1) = 81 - 48 + 3 = 36.
+        \]
+      </div>
+    </article>
+
+    <!-- Question 5 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-meta">Question 5 • Multiple-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        Consider the polynomial function \(f: \mathbb{R} \to \mathbb{R}\) given by \(f(x) = x^3 + ax^2 + 3x + 5\), where \(a \in \mathbb{R}\). Which of the following statements are true?
+      </div>
+      <ul class="options-list">
+        <li>(A) \(f\) is onto \(\mathbb{R}\) for every \(a \in \mathbb{R}\).</li>
+        <li>(B) \(f\) is one-one on \(\mathbb{R}\) if and only if \(|a| \le 3\).</li>
+        <li>(C) For \(a = 0\), \(f\) is an odd function.</li>
+        <li>(D) For \(a = 0\), \(f\) is invertible on \(\mathbb{R}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) Every odd-degree polynomial is continuous with \(\lim_{x \to \pm\infty} f(x) = \pm\infty\), so its range is \(\mathbb{R}\); thus \(f\) is always onto.</li>
+          <li>(B) \(f'(x) = 3x^2 + 2ax + 3\). For \(f\) to be one-one on \(\mathbb{R}\), the cubic must be strictly monotonic, so \(f'(x) \ge 0\) for all \(x \in \mathbb{R}\) (since leading coefficient is positive). This requires the discriminant \(\Delta = 4a^2 - 36 \le 0 \iff |a| \le 3\) (at \(|a| = 3\), \(f'(x) = 3(x \pm 1)^2\) vanishes at only one point, preserving strict monotonicity).</li>
+          <li>(C) At \(a = 0\), \(f(0) = 5 \neq 0\), so \(f\) cannot be odd.</li>
+          <li>(D) For \(a = 0\), \(|a| \le 3\) holds, so \(f\) is both one-one and onto, hence invertible.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Question 6 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-meta">Question 6 • Numerical-Value • Difficulty: Hard</div>
+      <div class="question-stem">
+        Let \(f: \mathbb{R} \to \mathbb{R}\) satisfy \(f(x) + 2f(-x) = 3x^2 - 6x + 9\) for all \(x \in \mathbb{R}\). Find the value of \(f(3) - f(-3)\).
+      </div>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(36\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Replacing \(x\) with \(-x\) gives \(f(-x) + 2f(x) = 3x^2 + 6x + 9\). Subtracting the original equation from this new equation yields:
+        \[
+        (f(-x) + 2f(x)) - (f(x) + 2f(-x)) = (3x^2 + 6x + 9) - (3x^2 - 6x + 9) \implies f(x) - f(-x) = 12x.
+        \]
+        Evaluating at \(x = 3\) gives \(f(3) - f(-3) = 12(3) = 36\).
+      </div>
+    </article>
+
+    <!-- Question 7 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-meta">Question 7 • Single-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        What is the maximal real domain of the function \(f(x) = (9 - x^2)^{-1/2} + (\lfloor x \rfloor^2 - 3\lfloor x \rfloor + 2)^{-1/2}\)?
+      </div>
+      <ul class="options-list">
+        <li>(A) \((-3, 1)\)</li>
+        <li>(B) \((-3, 1] \cup [3, \infty)\)</li>
+        <li>(C) \((-3, 1) \cup (2, 3)\)</li>
+        <li>(D) \([-3, 1)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((-3, 1)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Because the power exponent is \(-1/2\) (even denominator, negative exponent), both bases must be strictly positive:
+        <ol>
+          <li>\(9 - x^2 &gt; 0 \iff x \in (-3, 3)\).</li>
+          <li>\(\lfloor x \rfloor^2 - 3\lfloor x \rfloor + 2 &gt; 0 \iff (\lfloor x \rfloor - 1)(\lfloor x \rfloor - 2) &gt; 0\). Since \(\lfloor x \rfloor \in \mathbb{Z}\), this requires \(\lfloor x \rfloor \le 0\) (i.e., \(x &lt; 1\)) or \(\lfloor x \rfloor \ge 3\) (i.e., \(x \ge 3\)).</li>
+        </ol>
+        Intersecting \((-3, 3)\) with \((-\infty, 1) \cup [3, \infty)\) gives \((-3, 1)\).
+      </div>
+    </article>
+
+    <!-- Question 8 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-meta">Question 8 • Numerical-Value • Difficulty: Hard</div>
+      <div class="question-stem">
+        Find the sum of all real solutions to the equation \(\lfloor x \rfloor + 2\{x\} = \dfrac{x}{2} + 1\), where \(\lfloor x \rfloor\) denotes the greatest integer less than or equal to \(x\) and \(\{x\} = x - \lfloor x \rfloor\).
+      </div>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(4\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(n = \lfloor x \rfloor \in \mathbb{Z}\) and \(f = \{x\} \in [0, 1)\), so \(x = n + f\). Substituting into the equation:
+        \[
+        n + 2f = \frac{n + f}{2} + 1 \implies 2n + 4f = n + f + 2 \implies 3f = 2 - n \implies f = \frac{2 - n}{3}.
+        \]
+        Since \(0 \le f &lt; 1\), we require \(0 \le \frac{2 - n}{3} &lt; 1 \implies 0 \le 2 - n &lt; 3 \implies -1 &lt; n \le 2\). Thus \(n \in \{0, 1, 2\}\):
+        <ul>
+          <li>\(n = 0 \implies f = \frac{2}{3} \implies x = \frac{2}{3}\).</li>
+          <li>\(n = 1 \implies f = \frac{1}{3} \implies x = \frac{4}{3}\).</li>
+          <li>\(n = 2 \implies f = 0 \implies x = 2\).</li>
+        </ul>
+        The sum of all real solutions is \(\frac{2}{3} + \frac{4}{3} + 2 = 4\).
+      </div>
+    </article>
+
+    <!-- Question 9 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="4,6">
+      <div class="question-meta">Question 9 • Single-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        How many real solutions does the equation \(\log_2(x - 1) + \log_2(x - 3) = 3\) have?
+      </div>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) Infinitely many</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The domain requires \(x - 1 &gt; 0\) and \(x - 3 &gt; 0\), i.e., \(x &gt; 3\). Combining the logarithms on this domain:
+        \[
+        \log_2\big((x - 1)(x - 3)\big) = 3 \implies (x - 1)(x - 3) = 8 \implies x^2 - 4x - 5 = 0 \implies (x - 5)(x + 1) = 0.
+        \]
+        Thus \(x = 5\) or \(x = -1\). Since \(x = -1\) violates \(x &gt; 3\), only \(x = 5\) is valid. Hence there is \(1\) real solution.
+      </div>
+    </article>
+
+    <!-- Question 10 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="4,6">
+      <div class="question-meta">Question 10 • Multiple-Correct MCQ • Difficulty: Hard</div>
+      <div class="question-stem">
+        Consider the logarithmic inequality \(\log_{1/2}(x^2 - 5x + 6) \ge -1\). Which of the following statements are true?
+      </div>
+      <ul class="options-list">
+        <li>(A) The solution set is \([1, 2) \cup (3, 4]\).</li>
+        <li>(B) There are exactly \(2\) integers in the solution set.</li>
+        <li>(C) \(x = 2\) belongs to the solution set.</li>
+        <li>(D) The sum of all integers in the solution set is \(5\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ol>
+          <li><strong>Domain:</strong> \(x^2 - 5x + 6 &gt; 0 \implies (x - 2)(x - 3) &gt; 0 \implies x \in (-\infty, 2) \cup (3, \infty)\).</li>
+          <li><strong>Inequality:</strong> Since the base \(1/2 \in (0, 1)\), exponentiating reverses the inequality:
+            \[
+            x^2 - 5x + 6 \le \left(\frac{1}{2}\right)^{-1} = 2 \implies x^2 - 5x + 4 \le 0 \implies (x - 1)(x - 4) \le 0 \implies x \in [1, 4].
+            \]</li>
+        </ol>
+        Intersecting \([1, 4]\) with \((-\infty, 2) \cup (3, \infty)\) gives \([1, 2) \cup (3, 4]\). The integers in this set are \(1\) and \(4\) (count \(= 2\), sum \(= 5\)), and \(x = 2\) is excluded. Thus (A), (B), and (D) are true.
+      </div>
+    </article>
+
+    <!-- Question 11 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="5,6">
+      <div class="question-meta">Question 11 • Single-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        If \(\log_3 2 = a\) and \(\log_5 3 = b\), what is \(\log_{15} 12\) in terms of \(a\) and \(b\)?
+      </div>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{b(2a + 1)}{b + 1}\)</li>
+        <li>(B) \(\dfrac{2a + 1}{b + 1}\)</li>
+        <li>(C) \(\dfrac{a(2b + 1)}{a + 1}\)</li>
+        <li>(D) \(\dfrac{b(a + 2)}{b + 1}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\dfrac{b(2a + 1)}{b + 1}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Change the base to \(3\):
+        \[
+        \log_{15} 12 = \frac{\log_3 12}{\log_3 15} = \frac{\log_3(2^2 \cdot 3)}{\log_3(3 \cdot 5)} = \frac{2\log_3 2 + 1}{1 + \log_3 5}.
+        \]
+        Since \(\log_3 5 = \frac{1}{\log_5 3} = \frac{1}{b}\), we get:
+        \[
+        \log_{15} 12 = \frac{2a + 1}{1 + \frac{1}{b}} = \frac{b(2a + 1)}{b + 1}.
+        \]
+      </div>
+    </article>
+
+    <!-- Question 12 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="question-meta">Question 12 • Numerical-Value • Difficulty: Hard</div>
+      <div class="question-stem">
+        Evaluate the product \(P = (\log_2 3)(\log_3 4)(\log_4 5)\cdots(\log_{63} 64)\).
+      </div>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the base-change formula \(\log_k(k+1) = \frac{\ln(k+1)}{\ln k}\), the product telescopes:
+        \[
+        P = \frac{\ln 3}{\ln 2} \cdot \frac{\ln 4}{\ln 3} \cdot \frac{\ln 5}{\ln 4} \cdots \frac{\ln 64}{\ln 63} = \frac{\ln 64}{\ln 2} = \log_2 64 = \log_2(2^6) = 6.
+        \]
+      </div>
+    </article>
+
+    <!-- Question 13 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="question-meta">Question 13 • Single-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        Let \(f(x) = \sqrt{x - 1}\) and \(g(x) = \ln(4 - x^2)\). Find the domain of the composite function \((g \circ f)(x)\).
+      </div>
+      <ul class="options-list">
+        <li>(A) \([1, 2)\)</li>
+        <li>(B) \([1, 5)\)</li>
+        <li>(C) \((-2, 2)\)</li>
+        <li>(D) \((1, 5]\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \([1, 5)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The domain of \(g \circ f\) consists of all \(x \in D_f\) such that \(f(x) \in D_g\):
+        <ol>
+          <li>\(x \in D_f \implies x - 1 \ge 0 \implies x \ge 1\).</li>
+          <li>\(f(x) \in D_g \implies 4 - (f(x))^2 &gt; 0 \implies 4 - (\sqrt{x - 1})^2 &gt; 0 \implies 4 - (x - 1) &gt; 0 \implies x &lt; 5\).</li>
+        </ol>
+        Intersecting \(x \ge 1\) and \(x &lt; 5\) gives \([1, 5)\).
+      </div>
+    </article>
+
+    <!-- Question 14 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="3,5">
+      <div class="question-meta">Question 14 • Multiple-Correct MCQ • Difficulty: Hard</div>
+      <div class="question-stem">
+        Let \(f: A \to B\) and \(g: B \to C\) be two functions. Which of the following statements are <em>always</em> true?
+      </div>
+      <ul class="options-list">
+        <li>(A) If \(g \circ f\) is one-one, then \(f\) must be one-one.</li>
+        <li>(B) If \(g \circ f\) is one-one, then \(g\) must be one-one.</li>
+        <li>(C) If \(g \circ f\) is onto, then \(g\) must be onto.</li>
+        <li>(D) If \(g \circ f\) is onto, then \(f\) must be onto.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) True: Suppose \(f(x_1) = f(x_2)\). Applying \(g\) gives \(g(f(x_1)) = g(f(x_2))\), and since \(g \circ f\) is one-one, \(x_1 = x_2\).</li>
+          <li>(B) False: Take \(A = \{1\}\), \(B = \{1, 2\}\), \(C = \{1\}\), \(f(1) = 1\), and \(g(1) = g(2) = 1\). Here \(g \circ f\) is one-one, but \(g\) is not.</li>
+          <li>(C) True: For any \(c \in C\), since \(g \circ f\) is onto, there exists \(a \in A\) with \(g(f(a)) = c\). Taking \(b = f(a) \in B\) gives \(g(b) = c\), so \(g\) is onto.</li>
+          <li>(D) False: Take \(A = \{1\}\), \(B = \{1, 2\}\), \(C = \{1\}\), \(f(1) = 1\), and \(g(1) = g(2) = 1\). Here \(g \circ f\) is onto, but \(f\) is not onto \(B\).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Question 15 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="3,4,5">
+      <div class="question-meta">Question 15 • Numerical-Value • Difficulty: Hard</div>
+      <div class="question-stem">
+        Let \(f: \mathbb{R} \to \mathbb{R}\) be defined by \(f(x) = 2x + |x|\). Find the value of \(f^{-1}(6) + f^{-1}(-3)\).
+      </div>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(-1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Writing \(f(x)\) piecewise:
+        \[
+        f(x) = \begin{cases} 3x, &amp; x \ge 0 \\ x, &amp; x &lt; 0 \end{cases}.
+        \]
+        Since \(f\) is strictly increasing on \(\mathbb{R}\) with range \(\mathbb{R}\), it is bijective.
+        <ul>
+          <li>For \(f(x) = 6 &gt; 0\), we must have \(x \ge 0\), so \(3x = 6 \implies x = 2 = f^{-1}(6)\).</li>
+          <li>For \(f(x) = -3 &lt; 0\), we must have \(x &lt; 0\), so \(x = -3 = f^{-1}(-3)\).</li>
+        </ul>
+        Therefore, \(f^{-1}(6) + f^{-1}(-3) = 2 + (-3) = -1\).
+      </div>
+    </article>
+
+    <!-- Question 16 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-meta">Question 16 • Single-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        Consider \(f: [0, \pi] \to [-1, 1]\) defined by \(f(x) = \cos x\), and \(g: \mathbb{R} \to \mathbb{R}\) defined by \(g(x) = \sin x\). Which of the following statements is correct?
+      </div>
+      <ul class="options-list">
+        <li>(A) \(f\) is bijective, and \(g\) is neither one-one nor onto.</li>
+        <li>(B) \(f\) is one-one and into, and \(g\) is onto.</li>
+        <li>(C) Both \(f\) and \(g\) are invertible on their given domains and codomains.</li>
+        <li>(D) \(f\) is an odd function on \([0, \pi]\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(f\) is bijective, and \(g\) is neither one-one nor onto.</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> On \([0, \pi]\), \(\cos x\) is strictly decreasing from \(1\) to \(-1\), so its range equals its codomain \([-1, 1]\); hence \(f\) is both one-one and onto (bijective). In contrast, \(g(x) = \sin x\) on \(\mathbb{R}\) is periodic (e.g., \(g(0) = g(\pi) = 0\)), so it is many-one, and its range \([-1, 1]\) is a proper subset of \(\mathbb{R}\), so it is into. Also, \([0, \pi]\) is not symmetric about \(0\), so (D) is false.
+      </div>
+    </article>
+
+    <!-- Question 17 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-17" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-meta">Question 17 • Single-Correct MCQ • Difficulty: Medium</div>
+      <div class="question-stem">
+        Let \(f: \mathbb{R} \to (-1, 1)\) be defined by \(f(x) = \dfrac{e^x - e^{-x}}{e^x + e^{-x}}\). Then \(f\) is:
+      </div>
+      <ul class="options-list">
+        <li>(A) One-one, onto, and odd</li>
+        <li>(B) One-one, into, and even</li>
+        <li>(C) Many-one, onto, and odd</li>
+        <li>(D) Neither one-one nor onto</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) One-one, onto, and odd</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Rewrite \(f(x) = \frac{e^{2x} - 1}{e^{2x} + 1} = 1 - \frac{2}{e^{2x} + 1}\).
+        <ul>
+          <li><strong>Parity:</strong> \(f(-x) = \frac{e^{-x} - e^x}{e^{-x} + e^x} = -f(x)\), so \(f\) is odd.</li>
+          <li><strong>One-One:</strong> Differentiating gives \(f'(x) = \frac{4e^{2x}}{(e^{2x} + 1)^2} &gt; 0\) for all \(x \in \mathbb{R}\), so \(f\) is strictly increasing and hence one-one.</li>
+          <li><strong>Onto:</strong> Since \(f\) is continuous with \(\lim_{x \to -\infty} f(x) = -1\) and \(\lim_{x \to \infty} f(x) = 1\), its range is \((-1, 1)\), which equals the codomain.</li>
+        </ul>
+      </div>
+    </article>
+
+    <h2>8. Common Pitfalls and Concise Revision Recap</h2>
+    <section class="overview-box">
+      <h3>High-Yield Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Intersections of \(f\) and \(f^{-1}\):</strong> Never assume \(f(x) = f^{-1}(x)\) only has solutions on \(y = x\). Always check for symmetric pairs \((a, b)\) and \((b, a)\) when \(f\) is decreasing.</li>
+        <li><strong>Logarithmic Domain Shrinkage/Expansion:</strong> \(\log_a(x^2) = 2\log_a |x|\), not \(2\log_a x\). Similarly, \(\log_a(f(x)g(x)) = \log_a f(x) + \log_a g(x)\) holds only when <em>both</em> \(f(x) &gt; 0\) and \(g(x) &gt; 0\).</li>
+        <li><strong>Variable Base in Logarithms:</strong> When solving \(\log_{b(x)} f(x) \le c\), always split into \(0 &lt; b(x) &lt; 1\) (reverse sign) and \(b(x) &gt; 1\) (preserve sign).</li>
+        <li><strong>Greatest-Integer Negation:</strong> \(\lfloor -x \rfloor = -\lfloor x \rfloor\) holds <em>only</em> when \(x \in \mathbb{Z}\); for non-integers, \(\lfloor -x \rfloor = -\lfloor x \rfloor - 1\).</li>
+        <li><strong>Empty Relation on Non-Empty Set:</strong> Vacuously symmetric and transitive, but not reflexive.</li>
+        <li><strong>Domain of Composition:</strong> \(D_{g \circ f} = \{x \in D_f : f(x) \in D_g\}\), not simply the domain of the simplified algebraic expression.</li>
+      </ul>
+    </section>
+
+    <h2>9. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples &amp; Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Ordered pairs &amp; Cartesian products of finite sets</td>
+          <td>Section 1.1 (concept-1)</td>
+          <td>Example 1; Questions 1, 2, 3</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Relations, domains, codomains, ranges</td>
+          <td>Section 1.2 (concept-2)</td>
+          <td>Questions 2, 3</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Equivalence relations &amp; partitions</td>
+          <td>Section 1.2 (concept-2)</td>
+          <td>Example 1; Questions 2, 3</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>One-one, into, onto, invertible mappings</td>
+          <td>Section 2.1 (concept-3)</td>
+          <td>Examples 3, 4, 8; Questions 4, 5, 14, 15, 16, 17</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Even and odd functions</td>
+          <td>Section 2.2 (concept-4)</td>
+          <td>Example 5; Questions 5, 6, 17</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Polynomial &amp; power functions</td>
+          <td>Section 3.1 (concept-5)</td>
+          <td>Examples 3, 4; Questions 5, 6, 7</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Absolute-value &amp; greatest-integer functions</td>
+          <td>Section 3.1 (concept-5)</td>
+          <td>Examples 2, 6; Questions 7, 8, 15</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Trigonometric functions</td>
+          <td>Section 3.2 (concept-6)</td>
+          <td>Question 16</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Exponential &amp; logarithmic functions</td>
+          <td>Section 3.2 (concept-6)</td>
+          <td>Examples 2, 7; Questions 9, 10, 17</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Sum, difference, product, quotient of functions</td>
+          <td>Section 5.1 (concept-8)</td>
+          <td>Questions 11, 15</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Composition of functions</td>
+          <td>Section 5.1 (concept-8)</td>
+          <td>Example 8; Questions 13, 14</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Logarithms and their properties</td>
+          <td>Section 4.1 (concept-7)</td>
+          <td>Examples 2, 7; Questions 9, 10, 11, 12</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuclei — JEE Advanced Physics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: #0F172A;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #475569;
+      font-size: 1rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 34px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 22px 0 10px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #0D9488;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border-left: 3px solid #2563EB;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 4px 4px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin: 14px 0;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: #1D4ED8;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: #0F172A;
+      font-size: 1.05rem;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .diagram-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .pitfalls-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .recap-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 10.5pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .concept-block, .example-block, .question-block, .diagram-wrap, .pitfalls-box, .recap-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <span class="badge">JEE Advanced Physics</span>
+      <h1>Nuclei</h1>
+      <p class="subtitle">Nuclear structure, binding energy, radioactive decay kinetics, and energy release in nuclear reactions</p>
+    </header>
+
+    <section class="overview-box" id="sec-overview">
+      <h3>Exam Context &amp; Learning Objectives</h3>
+      <p>Nuclear physics at the JEE Advanced level bridges conservation laws (mass-energy, linear momentum, charge, and nucleon number) with statistical kinetics. Questions frequently integrate \(Q\)-value calculations using atomic masses, recoil energy sharing in two-body decays, and multi-channel or production-coupled radioactive decay.</p>
+      <p>After studying this tutorial, you should be able to:</p>
+      <ul>
+        <li>Determine nuclear size, constant nuclear density, and electrostatic energy differences in mirror nuclei, and characterize the strong nuclear force.</li>
+        <li>Compute mass defect, total binding energy, binding energy per nucleon, and separation energies using atomic masses without double-counting electron masses.</li>
+        <li>Analyze \(\alpha\), \(\beta^-\), \(\beta^+\), electron capture, and \(\gamma\) decays, including threshold conditions, continuous vs. discrete spectra, and recoil kinetic energies.</li>
+        <li>Apply the exponential decay law, decay constant, half-life, mean life, parallel decay channels, sequential decay, and constant-rate production with simultaneous decay.</li>
+        <li>Evaluate energy release (\(Q\)-value) and threshold kinetic energies in nuclear fission, nuclear fusion, and general two-body nuclear reactions.</li>
+      </ul>
+    </section>
+
+    <h2 id="sec-1">1. Structure and Properties of the Atomic Nucleus</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>Nucleons, Nuclear Size, Density, and the Nuclear Force</h3>
+      <p>An atomic nucleus consists of \(Z\) protons (charge \(+e\), mass \(m_p \approx 1.007276\,\mathrm{u}\)) and \(N\) neutrons (electrically neutral, mass \(m_n \approx 1.008665\,\mathrm{u}\)), collectively called <strong>nucleons</strong>. The mass number is \(A = Z + N\), and a nuclide of element \(X\) is denoted \(^A_Z X\). Here \(1\,\mathrm{u} = \frac{1}{12}\) of the mass of a neutral \(^{12}_{6}\mathrm{C}\) atom, equal to \(1.66054 \times 10^{-27}\,\mathrm{kg}\).</p>
+      <ul>
+        <li><strong>Isotopes:</strong> Same \(Z\), different \(N\) and \(A\) (for example, \(^{12}_6\mathrm{C}\) and \(^{14}_6\mathrm{C}\)).</li>
+        <li><strong>Isobars:</strong> Same \(A\), different \(Z\) and \(N\) (for example, \(^{14}_6\mathrm{C}\) and \(^{14}_7\mathrm{N}\)).</li>
+        <li><strong>Isotones:</strong> Same \(N = A - Z\), different \(Z\) (for example, \(^{13}_6\mathrm{C}\) and \(^{14}_7\mathrm{N}\)).</li>
+        <li><strong>Mirror nuclei:</strong> Isobars in which \(Z\) and \(N\) are interchanged (for example, \(^{13}_6\mathrm{C}\) with \(Z=6, N=7\) and \(^{13}_7\mathrm{N}\) with \(Z=7, N=6\)).</li>
+      </ul>
+
+      <p>Scattering experiments show that the nuclear radius \(R\) scales with the cube root of the mass number:</p>
+      <div class="formula-box">
+        \[ R = R_0 A^{1/3}, \quad R_0 \approx 1.2 \times 10^{-15}\,\mathrm{m} = 1.2\,\mathrm{fm} \]
+      </div>
+      <p>Because the nuclear volume \(V = \frac{4}{3}\pi R^3 = \frac{4}{3}\pi R_0^3 A\) is directly proportional to \(A\), and the nuclear mass is approximately \(A m_u\) (neglecting the small binding-energy correction), the <strong>nuclear mass density</strong> is independent of \(A\):</p>
+      <div class="formula-box">
+        \[ \rho = \frac{A m_u}{\frac{4}{3}\pi R_0^3 A} = \frac{3 m_u}{4\pi R_0^3} \approx 2.3 \times 10^{17}\,\mathrm{kg/m^3} \]
+      </div>
+
+      <p><strong>Strong Nuclear Force:</strong> Inside the nucleus, protons repel one another electrostatically, yet the nucleus remains bound because of the strong nuclear interaction, which has four key properties:</p>
+      <ol>
+        <li><strong>Short range:</strong> Effective only up to a few femtometers (\(\sim 1\text{–}3\,\mathrm{fm}\)); it vanishes rapidly beyond this range.</li>
+        <li><strong>Charge independence:</strong> The nuclear interaction between \(p\text{–}p\), \(n\text{–}n\), and \(p\text{–}n\) pairs (in the same spin-orbital state) is nearly identical.</li>
+        <li><strong>Attractive with a repulsive core:</strong> Strongly attractive at separations around \(1\text{–}2\,\mathrm{fm}\), but becomes strongly repulsive below \(\sim 0.5\,\mathrm{fm}\), preventing nuclear collapse.</li>
+        <li><strong>Saturation:</strong> A nucleon interacts only with its immediate neighbors, so binding energy is roughly proportional to \(A\) rather than \(A(A-1)/2\).</li>
+      </ol>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <div class="example-title">Worked Example 1: Nuclear Radius Ratio and Electrostatic Energy in Mirror Nuclei</div>
+      <p><strong>Problem:</strong> (a) The nuclear radius of \(^{27}_{13}\mathrm{Al}\) is measured to be \(3.6\,\mathrm{fm}\). Estimate the nuclear radius of \(^{125}_{52}\mathrm{Te}\) and the ratio of their nuclear densities. (b) Modeling a nucleus of radius \(R\) and atomic number \(Z\) as a uniformly charged sphere whose electrostatic self-energy is \(U_C = \frac{3}{5}\frac{k e^2 Z(Z-1)}{R}\) (where \(k e^2 = 1.44\,\mathrm{MeV\cdot fm}\)), calculate the difference in electrostatic energy between the mirror nuclei \(^{13}_{7}\mathrm{N}\) and \(^{13}_{6}\mathrm{C}\). Take \(R_0 = 1.2\,\mathrm{fm}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Using \(R = R_0 A^{1/3}\):</p>
+      \[ \frac{R_{\mathrm{Te}}}{R_{\mathrm{Al}}} = \left(\frac{125}{27}\right)^{1/3} = \frac{5}{3} \implies R_{\mathrm{Te}} = \frac{5}{3} \times 3.6\,\mathrm{fm} = 6.0\,\mathrm{fm} \]
+      <p>Since nuclear density \(\rho = \frac{3 m_u}{4\pi R_0^3}\) is independent of \(A\), the ratio of their nuclear densities is \(\rho_{\mathrm{Te}}/\rho_{\mathrm{Al}} = 1\) (to within \(\sim 1\%\) due to small differences in binding energy per nucleon).</p>
+      <p>(b) Both \(^{13}_{7}\mathrm{N}\) and \(^{13}_{6}\mathrm{C}\) have \(A = 13\), so they share the same radius:</p>
+      \[ R = 1.2 \times 13^{1/3} \approx 1.2 \times 2.351 = 2.82\,\mathrm{fm} \]
+      <p>The electrostatic energy difference is:</p>
+      \[ \Delta U_C = \frac{3}{5}\frac{k e^2}{R}\left[7(6) - 6(5)\right] = \frac{3}{5}\frac{1.44\,\mathrm{MeV\cdot fm}}{2.82\,\mathrm{fm}} \times 12 \approx 3.68\,\mathrm{MeV} \]
+      <p><strong>Answer:</strong> (a) \(R_{\mathrm{Te}} = 6.0\,\mathrm{fm}\), density ratio \(= 1\); (b) \(\Delta U_C \approx 3.68\,\mathrm{MeV}\).</p>
+    </article>
+
+    <h2 id="sec-2">2. Mass Defect and Nuclear Binding Energy</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="6">
+      <h3>Mass-Energy Equivalence, Binding Energy, and the Stability Curve</h3>
+      <p>The rest mass of a bound nucleus \(M_{\mathrm{nuc}}\) is always less than the sum of the rest masses of its \(Z\) free protons and \(N = A - Z\) free neutrons. This difference is the <strong>mass defect</strong> \(\Delta m\):</p>
+      <div class="formula-box">
+        \[ \Delta m = Z m_p + (A - Z) m_n - M_{\mathrm{nuc}} \]
+      </div>
+      <p>Nuclear mass tables almost always list <strong>atomic masses</strong> \(M_{\mathrm{atom}}(^A_Z X)\) rather than bare nuclear masses. Since a neutral atom contains \(Z\) electrons, \(M_{\mathrm{atom}}(^A_Z X) \approx M_{\mathrm{nuc}} + Z m_e\) (neglecting the tiny atomic electron binding energy, which is on the order of \(\mathrm{eV}\) to \(\mathrm{keV}\) compared to \(\mathrm{MeV}\) nuclear energies). Using the mass of a neutral hydrogen atom \(m_{\mathrm{H}} \approx m_p + m_e\), the electron masses cancel cleanly:</p>
+      <div class="formula-box">
+        \[ \Delta m = Z m_{\mathrm{H}} + (A - Z) m_n - M_{\mathrm{atom}}(^A_Z X) \]
+      </div>
+      <p>The <strong>nuclear binding energy</strong> \(BE\) is the energy required to separate the nucleus completely into its constituent free nucleons (or equivalently, the energy released when the nucleus is assembled from free nucleons):</p>
+      <div class="formula-box">
+        \[ BE = \Delta m \, c^2, \quad 1\,\mathrm{u} \cdot c^2 \approx 931.5\,\mathrm{MeV} \]
+      </div>
+      <p>A key measure of nuclear stability is the <strong>binding energy per nucleon</strong>, \(BE/A\). Plotting \(BE/A\) against \(A\) reveals fundamental trends:</p>
+      <ul>
+        <li>\(BE/A\) rises rapidly for light nuclei (with sharp local peaks at \(^4\mathrm{He}\), \(^{12}\mathrm{C}\), and \(^{16}\mathrm{O}\) due to stable closed-shell/alpha-cluster structures).</li>
+        <li>\(BE/A\) reaches a broad maximum of about \(8.8\,\mathrm{MeV}\) near \(A \approx 56\text{–}62\) (iron and nickel region).</li>
+        <li>For heavy nuclei (\(A > 62\)), \(BE/A\) decreases gradually to about \(7.6\,\mathrm{MeV}\) at \(^{238}\mathrm{U}\) because long-range electrostatic repulsion among protons grows as \(Z^2\), whereas the short-range nuclear force saturates.</li>
+      </ul>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 640 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binding energy per nucleon versus mass number A">
+          <rect x="0" y="0" width="640" height="270" fill="#F8FAFC"/>
+          <!-- Axes -->
+          <line x1="65" y1="225" x2="605" y2="225" stroke="#1E293B" stroke-width="2"/>
+          <line x1="65" y1="225" x2="65" y2="25" stroke="#1E293B" stroke-width="2"/>
+          <!-- Grid lines -->
+          <line x1="65" y1="185" x2="605" y2="185" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="65" y1="145" x2="605" y2="145" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="65" y1="105" x2="605" y2="105" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="65" y1="65" x2="605" y2="65" stroke="#E2E8F0" stroke-width="1"/>
+          <!-- Y-axis ticks & labels -->
+          <text x="55" y="229" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#475569">0</text>
+          <text x="55" y="189" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#475569">2</text>
+          <text x="55" y="149" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#475569">4</text>
+          <text x="55" y="109" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#475569">6</text>
+          <text x="55" y="69" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#475569">8</text>
+          <text x="55" y="34" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#475569">10</text>
+          <text x="20" y="125" text-anchor="middle" transform="rotate(-90, 20, 125)" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#1E293B">BE / A (MeV)</text>
+          <!-- X-axis ticks & labels -->
+          <text x="65" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">0</text>
+          <text x="175" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">50</text>
+          <text x="285" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">100</text>
+          <text x="395" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">150</text>
+          <text x="505" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">200</text>
+          <text x="588" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">240</text>
+          <text x="335" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Mass Number (A)</text>
+          <!-- Curve -->
+          <path d="M 69 203 L 74 83 L 78 112 L 91 71 L 100 66 L 125 60 L 188 49 L 285 54 L 395 61 L 505 68 L 585 74" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Key points -->
+          <circle cx="74" cy="83" r="4" fill="#0D9488"/>
+          <text x="82" y="82" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#0D9488">⁴He</text>
+          <circle cx="188" cy="49" r="4.5" fill="#DC2626"/>
+          <text x="188" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">⁵⁶Fe (Peak ~8.8 MeV)</text>
+          <circle cx="585" cy="74" r="4" fill="#1E293B"/>
+          <text x="578" y="92" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">²³⁸U (~7.6 MeV)</text>
+          <!-- Arrows indicating fusion & fission -->
+          <line x1="85" y1="150" x2="145" y2="150" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="145,146 153,150 145,154" fill="#0D9488"/>
+          <text x="115" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#0D9488">Fusion</text>
+          <line x1="560" y1="150" x2="465" y2="150" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="465,146 457,150 465,154" fill="#2563EB"/>
+          <text x="512" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#2563EB">Fission</text>
+        </svg>
+        <div class="diagram-caption">Binding energy per nucleon (\(BE/A\)) as a function of mass number \(A\). Moving upward on either side of the \(^{56}\mathrm{Fe}\) peak releases energy.</div>
+      </div>
+
+      <div class="note-box">
+        <strong>Common Misconception:</strong> A higher total binding energy \(BE\) does not automatically mean greater stability per nucleon. For example, \(^{238}\mathrm{U}\) has a much larger total \(BE\) (\(\sim 1800\,\mathrm{MeV}\)) than \(^{56}\mathrm{Fe}\) (\(\sim 492\,\mathrm{MeV}\)), yet \(^{56}\mathrm{Fe}\) is far more tightly bound per nucleon. Stability against breakup depends on \(BE/A\) and specific \(Q\)-values.
+      </div>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <div class="example-title">Worked Example 2: Total Binding Energy and Neutron Separation Energy</div>
+      <p><strong>Problem:</strong> Using the assumed atomic masses \(m(^{1}_{1}\mathrm{H}) = 1.007825\,\mathrm{u}\), \(m_n = 1.008665\,\mathrm{u}\), \(M(^{16}_{8}\mathrm{O}) = 15.994915\,\mathrm{u}\), and \(M(^{15}_{8}\mathrm{O}) = 15.003065\,\mathrm{u}\), calculate (a) the binding energy per nucleon of \(^{16}_{8}\mathrm{O}\), and (b) the minimum energy required to remove one neutron from \(^{16}_{8}\mathrm{O}\) (the neutron separation energy \(S_n\)). Take \(1\,\mathrm{u} = 931.5\,\mathrm{MeV}/c^2\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) For \(^{16}_{8}\mathrm{O}\), \(Z = 8\) and \(N = 16 - 8 = 8\). The mass defect using atomic masses is:</p>
+      \[ \Delta m = 8 m(^{1}_{1}\mathrm{H}) + 8 m_n - M(^{16}_{8}\mathrm{O}) = 8(1.007825) + 8(1.008665) - 15.994915 \]
+      \[ \Delta m = 16.131920 - 15.994915 = 0.137005\,\mathrm{u} \]
+      \[ BE = 0.137005 \times 931.5 = 127.620\,\mathrm{MeV} \implies \frac{BE}{A} = \frac{127.620}{16} = 7.976\,\mathrm{MeV} \]
+      <p>(b) Removing one neutron corresponds to the process \(^{16}_{8}\mathrm{O} \to ^{15}_{8}\mathrm{O} + ^{1}_{0}\mathrm{n}\). Because both \(^{16}_{8}\mathrm{O}\) and \(^{15}_{8}\mathrm{O}\) have 8 electrons, the electron masses cancel directly:</p>
+      \[ S_n = \left[M(^{15}_{8}\mathrm{O}) + m_n - M(^{16}_{8}\mathrm{O})\right]c^2 = (15.003065 + 1.008665 - 15.994915) \times 931.5 \]
+      \[ S_n = 0.016815 \times 931.5 = 15.663\,\mathrm{MeV} \]
+      <p>Note that \(S_n = 15.663\,\mathrm{MeV}\) is nearly twice the average \(BE/A\) (\(7.976\,\mathrm{MeV}\)) because \(^{16}_{8}\mathrm{O}\) is a doubly magic, exceptionally tightly bound nucleus.</p>
+      <p><strong>Answer:</strong> (a) \(7.976\,\mathrm{MeV}\); (b) \(15.663\,\mathrm{MeV}\).</p>
+    </article>
+
+    <h2 id="sec-3">3. Radioactive Radiations: \(\alpha\), \(\beta\), and \(\gamma\) Decays</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2,8">
+      <h3>Mechanisms, Conservation Laws, Spectra, and \(Q\)-Values</h3>
+      <p>Unstable nuclei spontaneously transform into more stable configurations by emitting \(\alpha\), \(\beta\), or \(\gamma\) radiation. Every nuclear decay obeys conservation of total relativistic energy, linear momentum, angular momentum, electric charge (\(Z\)), and nucleon number (\(A\)).</p>
+
+      <p><strong>1. Alpha (\(\alpha\)) Decay:</strong> Emission of a \(^4_2\mathrm{He}\) nucleus via quantum tunneling through the Coulomb barrier:</p>
+      <div class="formula-box">
+        \[ ^A_Z X \to ^{A-4}_{Z-2} Y + ^4_2\mathrm{He} + Q_\alpha, \quad Q_\alpha = \left[M(^A_Z X) - M(^{A-4}_{Z-2} Y) - M(^4_2\mathrm{He})\right]c^2 \]
+      </div>
+      <p>Since \(Z\) decreases by 2 and \(^4_2\mathrm{He}\) carries 2 electrons in atomic mass tables, atomic masses cancel electron masses exactly. If the parent nucleus is at rest and decays directly to the ground state of \(Y\), momentum conservation gives \(p_\alpha = p_Y\), so the kinetic energy splits inversely with mass:</p>
+      <div class="formula-box">
+        \[ K_\alpha \approx \frac{A - 4}{A} Q_\alpha, \quad K_Y \approx \frac{4}{A} Q_\alpha \]
+      </div>
+      <p>Because it is a two-body decay, \(\alpha\)-particles from a given transition are <strong>monoenergetic</strong> (discrete line spectrum). \(\alpha\)-particles have high ionizing power and very low penetrating power (stopped by a sheet of paper or a few centimeters of air).</p>
+
+      <p><strong>2. Beta (\(\beta^-\), \(\beta^+\)) Decay and Electron Capture (EC):</strong> Weak-interaction processes that adjust the \(N/Z\) ratio without changing \(A\):</p>
+      <ul>
+        <li><strong>\(\beta^-\)-decay</strong> (neutron-rich nuclei): \(n \to p + e^- + \bar{\nu}_e\), so \(^A_Z X \to ^A_{Z+1} Y + e^- + \bar{\nu}_e\).
+          <br>Using atomic masses, the \(Z+1\) electrons in \(M(^A_{Z+1}Y)\) account for the \(Z\) electrons of \(X\) plus the emitted \(e^-\):
+          \[ Q_{\beta^-} = \left[M(^A_Z X) - M(^A_{Z+1} Y)\right]c^2 > 0 \]
+        </li>
+        <li><strong>\(\beta^+\)-decay</strong> (proton-rich nuclei): \(p \to n + e^+ + \nu_e\), so \(^A_Z X \to ^A_{Z-1} Y + e^+ + \nu_e\).
+          <br>Since \(M(^A_{Z-1}Y)\) has \(Z-1\) electrons whereas \(M(^A_Z X)\) has \(Z\) electrons, and an extra positron \(e^+\) is created, two electron masses remain uncancelled:
+          \[ Q_{\beta^+} = \left[M(^A_Z X) - M(^A_{Z-1} Y) - 2m_e\right]c^2 > 0 \]
+          Thus \(\beta^+\)-decay requires \(M(^A_Z X) - M(^A_{Z-1} Y) > 2m_e \approx 1.022\,\mathrm{MeV}/c^2\).
+        </li>
+        <li><strong>Electron Capture (K-capture):</strong> An inner atomic electron is captured by a proton: \(^A_Z X + e^- \to ^A_{Z-1} Y + \nu_e\).
+          <br>Here the electron masses cancel completely (neglecting the small atomic binding energy):
+          \[ Q_{\mathrm{EC}} = \left[M(^A_Z X) - M(^A_{Z-1} Y)\right]c^2 > 0 \]
+          Electron capture can occur even when \(0 < [M(^A_Z X) - M(^A_{Z-1} Y)]c^2 < 1.022\,\mathrm{MeV}\) and \(\beta^+\)-decay is energetically forbidden.
+        </li>
+      </ul>
+      <p>In \(\beta^-\) and \(\beta^+\) decays, three particles emerge, so the \(\beta\)-particle shares the available energy with the neutrino/antineutrino, producing a <strong>continuous energy spectrum</strong> up to \(K_{\max} \approx Q\). \(\beta\)-particles have moderate ionizing and penetrating power (stopped by a few millimeters of aluminum).</p>
+
+      <p><strong>3. Gamma (\(\gamma\)) Decay:</strong> Following \(\alpha\) or \(\beta\) decay, the daughter nucleus is often left in an excited state \(^A_Z X^*\) and de-excites to a lower level by emitting a high-energy photon (\(\gamma\)-ray) with \(Z\) and \(A\) unchanged. The photon spectrum is <strong>discrete</strong>. If the level spacing is \(\Delta E\), momentum conservation gives a tiny nuclear recoil energy \(E_{\mathrm{recoil}} = \frac{E_\gamma^2}{2 M c^2}\), so \(E_\gamma = \Delta E - \frac{E_\gamma^2}{2Mc^2} \approx \Delta E\). \(\gamma\)-rays are uncharged, have the lowest ionizing power, and the highest penetrating power (attenuated exponentially by thick lead or concrete).</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of alpha discrete spectrum and beta continuous spectrum">
+          <rect x="0" y="0" width="640" height="220" fill="#F8FAFC"/>
+          <!-- Left plot: Alpha -->
+          <text x="160" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#1E293B">α-Decay: Discrete Spectrum</text>
+          <line x1="45" y1="180" x2="275" y2="180" stroke="#1E293B" stroke-width="2"/>
+          <line x1="45" y1="180" x2="45" y2="45" stroke="#1E293B" stroke-width="2"/>
+          <line x1="170" y1="180" x2="170" y2="75" stroke="#2563EB" stroke-width="3"/>
+          <line x1="215" y1="180" x2="215" y2="55" stroke="#2563EB" stroke-width="3"/>
+          <text x="160" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kinetic Energy (Kα)</text>
+          <text x="25" y="115" text-anchor="middle" transform="rotate(-90, 25, 115)" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Intensity</text>
+          <text x="215" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#2563EB">Monoenergetic lines</text>
+
+          <!-- Right plot: Beta -->
+          <text x="475" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#1E293B">β-Decay: Continuous Spectrum</text>
+          <line x1="360" y1="180" x2="590" y2="180" stroke="#1E293B" stroke-width="2"/>
+          <line x1="360" y1="180" x2="360" y2="45" stroke="#1E293B" stroke-width="2"/>
+          <path d="M 360 180 Q 410 60 465 85 T 555 180" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <circle cx="555" cy="180" r="3.5" fill="#DC2626"/>
+          <text x="555" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">Kmax ≈ Q</text>
+          <text x="455" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Kinetic Energy (Kβ)</text>
+          <text x="340" y="115" text-anchor="middle" transform="rotate(-90, 340, 115)" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Number of β</text>
+        </svg>
+        <div class="diagram-caption">Two-body \(\alpha\)-decay yields discrete energies, whereas three-body \(\beta\)-decay yields a continuous energy distribution up to \(K_{\max}\).</div>
+      </div>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <div class="example-title">Worked Example 3: Kinetic Energy Sharing in \(\alpha\)-Decay and \(\gamma\)-Recoil</div>
+      <p><strong>Problem:</strong> A stationary \(^{226}_{88}\mathrm{Ra}\) nucleus undergoes \(\alpha\)-decay to \(^{222}_{86}\mathrm{Rn}\) with a ground-state \(Q\)-value of \(4.87\,\mathrm{MeV}\) (assumed). (a) Find the kinetic energy of the \(\alpha\)-particle if \(^{222}\mathrm{Rn}\) is formed in its ground state. (b) If \(^{222}\mathrm{Rn}\) is instead formed in an excited state \(0.186\,\mathrm{MeV}\) above its ground state, find the kinetic energy of the \(\alpha\)-particle and estimate the recoil energy of the \(^{222}\mathrm{Rn}\) nucleus when it subsequently emits a \(\gamma\)-photon to reach the ground state. (Take \(1\,\mathrm{u} = 931.5\,\mathrm{MeV}/c^2\).)</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Using momentum and energy conservation for decay to the ground state:</p>
+      \[ K_\alpha = \frac{A - 4}{A} Q = \frac{222}{226} \times 4.87\,\mathrm{MeV} \approx 4.784\,\mathrm{MeV} \]
+      <p>(b) When the daughter is left in an excited state at \(\Delta E = 0.186\,\mathrm{MeV}\), the available kinetic energy is \(Q' = Q - \Delta E = 4.87 - 0.186 = 4.684\,\mathrm{MeV}\). Thus:</p>
+      \[ K'_\alpha = \frac{222}{226} \times 4.684\,\mathrm{MeV} \approx 4.601\,\mathrm{MeV} \]
+      <p>When the excited \(^{222}\mathrm{Rn}^*\) emits a \(\gamma\)-photon of energy \(E_\gamma \approx \Delta E = 0.186\,\mathrm{MeV}\), the photon momentum is \(p_\gamma = E_\gamma / c\). By momentum conservation, the recoil kinetic energy of \(^{222}\mathrm{Rn}\) is:</p>
+      \[ E_{\mathrm{recoil}} = \frac{p_\gamma^2}{2 M_{\mathrm{Rn}}} = \frac{E_\gamma^2}{2 M_{\mathrm{Rn}} c^2} \approx \frac{(0.186\,\mathrm{MeV})^2}{2 \times 222 \times 931.5\,\mathrm{MeV}} \approx 8.36 \times 10^{-8}\,\mathrm{MeV} = 0.0836\,\mathrm{eV} \]
+      <p><strong>Answer:</strong> (a) \(4.784\,\mathrm{MeV}\); (b) \(K'_\alpha \approx 4.601\,\mathrm{MeV}\), \(E_{\mathrm{recoil}} \approx 0.0836\,\mathrm{eV}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <div class="example-title">Worked Example 4: Distinguishing \(\beta^+\)-Decay and Electron Capture Thresholds</div>
+      <p><strong>Problem:</strong> The assumed atomic masses of \(^{22}_{11}\mathrm{Na}\) and \(^{22}_{10}\mathrm{Ne}\) are \(21.994437\,\mathrm{u}\) and \(21.991385\,\mathrm{u}\), respectively. Determine whether \(^{22}_{11}\mathrm{Na}\) can decay to \(^{22}_{10}\mathrm{Ne}\) via (a) electron capture and (b) \(\beta^+\)-emission, and find the maximum kinetic energy of the emitted positron. Take \(m_e c^2 = 0.511\,\mathrm{MeV}\) and \(1\,\mathrm{u} = 931.5\,\mathrm{MeV}/c^2\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First compute the atomic mass difference:</p>
+      \[ \Delta M = M(^{22}_{11}\mathrm{Na}) - M(^{22}_{10}\mathrm{Ne}) = 21.994437 - 21.991385 = 0.003052\,\mathrm{u} \]
+      \[ \Delta M \, c^2 = 0.003052 \times 931.5 = 2.843\,\mathrm{MeV} \]
+      <p>(a) For electron capture, \(Q_{\mathrm{EC}} = \Delta M\,c^2 = 2.843\,\mathrm{MeV} > 0\), so electron capture is energetically allowed.</p>
+      <p>(b) For \(\beta^+\)-decay, we must subtract \(2m_e c^2 = 1.022\,\mathrm{MeV}\):</p>
+      \[ Q_{\beta^+} = \Delta M\,c^2 - 2m_e c^2 = 2.843 - 1.022 = 1.821\,\mathrm{MeV} > 0 \]
+      <p>Since \(Q_{\beta^+} > 0\), \(\beta^+\)-decay is also energetically allowed, and the maximum kinetic energy of the positron (when the neutrino takes negligible energy and daughter recoil is neglected) is \(K_{\max} \approx 1.821\,\mathrm{MeV}\).</p>
+      <p><strong>Answer:</strong> Both processes are allowed; \(Q_{\mathrm{EC}} = 2.843\,\mathrm{MeV}\) and \(K_{\max}(\beta^+) \approx 1.821\,\mathrm{MeV}\).</p>
+    </article>
+
+    <h2 id="sec-4">4. Law of Radioactive Decay, Decay Constant, Half-Life, and Mean Life</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3,4,5">
+      <h3>Exponential Decay Law, Activity, Half-Life, and Mean Life</h3>
+      <p>Radioactive decay is a spontaneous, memoryless, quantum-statistical process. The <strong>decay constant</strong> \(\lambda\) is the probability per unit time that any given undecayed nucleus will decay. It is a purely nuclear property and is <strong>completely independent</strong> of temperature, pressure, chemical combination, or external electromagnetic fields.</p>
+
+      <p>If a large sample contains \(N(t)\) undecayed nuclei at time \(t\), the rate of decay is proportional to \(N(t)\):</p>
+      <div class="formula-box">
+        \[ \frac{dN}{dt} = -\lambda N \implies N(t) = N_0 e^{-\lambda t} \]
+      </div>
+      <p>The <strong>activity</strong> \(A(t)\) (number of decays per unit time) is:</p>
+      <div class="formula-box">
+        \[ A(t) = \left|\frac{dN}{dt}\right| = \lambda N(t) = A_0 e^{-\lambda t}, \quad A_0 = \lambda N_0 \]
+      </div>
+      <p>Common units of activity are the SI unit <strong>becquerel</strong> (\(1\,\mathrm{Bq} = 1\,\mathrm{decay/s}\)), the <strong>curie</strong> (\(1\,\mathrm{Ci} = 3.7 \times 10^{10}\,\mathrm{Bq}\)), and the <strong>rutherford</strong> (\(1\,\mathrm{Rd} = 10^6\,\mathrm{Bq}\)).</p>
+
+      <p><strong>Half-life (\(T_{1/2}\)):</strong> The time required for half of the undecayed nuclei (or activity) to decay:</p>
+      <div class="formula-box">
+        \[ \frac{N_0}{2} = N_0 e^{-\lambda T_{1/2}} \implies T_{1/2} = \frac{\ln 2}{\lambda} \approx \frac{0.693}{\lambda} \]
+      </div>
+      <p>After \(n = t / T_{1/2}\) half-lives, the remaining fraction is \(N(t)/N_0 = (1/2)^n\).</p>
+
+      <p><strong>Mean life (\(\tau\)):</strong> The average lifetime of a nucleus in the sample. Since \(|dN| = \lambda N_0 e^{-\lambda t}\,dt\) nuclei decay between \(t\) and \(t + dt\), the mean life is:</p>
+      <div class="formula-box">
+        \[ \tau = \frac{1}{N_0} \int_0^\infty t \, \lambda N_0 e^{-\lambda t}\,dt = \frac{1}{\lambda} = \frac{T_{1/2}}{\ln 2} \approx 1.443 \, T_{1/2} \]
+      </div>
+      <p>At \(t = \tau\), the number of remaining nuclei is \(N(\tau) = N_0 e^{-1} \approx 0.368 N_0\), meaning \(1 - e^{-1} \approx 63.2\%\) of the sample has decayed.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exponential radioactive decay curve showing half-life and mean life">
+          <rect x="0" y="0" width="600" height="220" fill="#F8FAFC"/>
+          <!-- Axes -->
+          <line x1="60" y1="185" x2="560" y2="185" stroke="#1E293B" stroke-width="2"/>
+          <line x1="60" y1="185" x2="60" y2="25" stroke="#1E293B" stroke-width="2"/>
+          <text x="310" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Time (t)</text>
+          <text x="22" y="105" text-anchor="middle" transform="rotate(-90, 22, 105)" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#1E293B">N(t) / N₀</text>
+          <!-- Exponential curve: N0 at y=40 (height=145), t=0 at x=60, T1/2=120px -->
+          <path d="M 60 40 Q 150 118 260 152 T 540 180" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- T1/2 marker at x=180, y=112.5 -->
+          <line x1="180" y1="185" x2="180" y2="112.5" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="60" y1="112.5" x2="180" y2="112.5" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="180" cy="112.5" r="4" fill="#0D9488"/>
+          <text x="180" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#0D9488">T₁/₂</text>
+          <text x="52" y="116" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#0D9488">0.50</text>
+          <!-- Mean life tau marker at x=233 (1.44*120 + 60), y=131.6 -->
+          <line x1="233" y1="185" x2="233" y2="132" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="60" y1="132" x2="233" y2="132" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="233" cy="132" r="4" fill="#DC2626"/>
+          <text x="233" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">τ</text>
+          <text x="52" y="136" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#DC2626">1/e</text>
+          <!-- N0 label -->
+          <text x="52" y="44" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#1E293B">1.00</text>
+        </svg>
+        <div class="diagram-caption">Exponential decay showing that the mean life \(\tau = T_{1/2}/\ln 2 \approx 1.443\,T_{1/2}\) is always longer than the half-life.</div>
+      </div>
+    </article>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3,4,5">
+      <h3>Multi-Channel, Sequential, and Production-Coupled Decay</h3>
+      <p>JEE Advanced problems frequently go beyond single-step decay. Three standard generalizations are essential:</p>
+
+      <p><strong>1. Simultaneous (Parallel) Decay:</strong> If a nuclide \(X\) can decay into \(Y\) (decay constant \(\lambda_1\)) and \(Z\) (decay constant \(\lambda_2\)) independently, the total rate of depletion is:</p>
+      <div class="formula-box">
+        \[ \frac{dN_X}{dt} = -(\lambda_1 + \lambda_2)N_X = -\lambda_{\mathrm{eff}} N_X \implies \lambda_{\mathrm{eff}} = \lambda_1 + \lambda_2 \]
+        \[ \frac{1}{T_{\mathrm{eff}}} = \frac{1}{T_1} + \frac{1}{T_2}, \quad \frac{1}{\tau_{\mathrm{eff}}} = \frac{1}{\tau_1} + \frac{1}{\tau_2} \]
+      </div>
+      <p>The branching ratios (fractions decaying via channel 1 and channel 2) are \(f_1 = \lambda_1 / \lambda_{\mathrm{eff}}\) and \(f_2 = \lambda_2 / \lambda_{\mathrm{eff}}\), so at all times \(N_Y(t) / N_Z(t) = \lambda_1 / \lambda_2\).</p>
+
+      <p><strong>2. Sequential (Series) Decay:</strong> Consider \(A \xrightarrow{\lambda_1} B \xrightarrow{\lambda_2} C\) (stable), with \(N_A(0) = N_0\) and \(N_B(0) = 0\). Then \(N_A(t) = N_0 e^{-\lambda_1 t}\), and \(N_B(t)\) satisfies \(\frac{dN_B}{dt} = \lambda_1 N_A - \lambda_2 N_B\). Solving this linear differential equation gives:</p>
+      <div class="formula-box">
+        \[ N_B(t) = \frac{\lambda_1 N_0}{\lambda_2 - \lambda_1}\left(e^{-\lambda_1 t} - e^{-\lambda_2 t}\right) \quad (\lambda_1 \neq \lambda_2) \]
+      </div>
+      <p>\(N_B(t)\) reaches a maximum when \(\frac{dN_B}{dt} = 0\), which occurs when \(\lambda_1 N_A = \lambda_2 N_B\) (activities equal) at:</p>
+      <div class="formula-box">
+        \[ t_{\max} = \frac{\ln(\lambda_2 / \lambda_1)}{\lambda_2 - \lambda_1} \]
+      </div>
+      <p>In the special limit \(\lambda_1 \ll \lambda_2\) (long-lived parent) and \(t \gg 1/\lambda_2\), \(e^{-\lambda_2 t} \to 0\), yielding <strong>secular equilibrium</strong> where \(\lambda_2 N_B(t) \approx \lambda_1 N_A(t)\).</p>
+
+      <p><strong>3. Constant Production with Simultaneous Decay:</strong> If a nuclide is produced at a constant rate \(R\) (for example, by neutron irradiation in a reactor) and decays with constant \(\lambda\), then \(\frac{dN}{dt} = R - \lambda N\). Starting from \(N(0) = 0\):</p>
+      <div class="formula-box">
+        \[ N(t) = \frac{R}{\lambda}\left(1 - e^{-\lambda t}\right), \quad A(t) = \lambda N(t) = R\left(1 - e^{-\lambda t}\right) \]
+      </div>
+      <p>As \(t \to \infty\), the population saturates at \(N_{\max} = R/\lambda\) and the activity approaches \(R\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <div class="example-title">Worked Example 5: Parallel Decay Modes and Effective Half-Life</div>
+      <p><strong>Problem:</strong> A radioactive nuclide \(X\) decays simultaneously by \(\alpha\)-emission with partial half-life \(T_1 = 40\,\mathrm{days}\) and \(\beta^-\)-emission with partial half-life \(T_2 = 60\,\mathrm{days}\). Starting with a pure sample of \(X\), find (a) the effective half-life of \(X\), (b) the percentage of decayed nuclei that followed the \(\alpha\)-channel, and (c) the time required for the total activity of \(X\) to drop to \(1/8\) of its initial value.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Using \(\frac{1}{T_{\mathrm{eff}}} = \frac{1}{T_1} + \frac{1}{T_2}\):</p>
+      \[ \frac{1}{T_{\mathrm{eff}}} = \frac{1}{40} + \frac{1}{60} = \frac{3 + 2}{120} = \frac{1}{24} \implies T_{\mathrm{eff}} = 24\,\mathrm{days} \]
+      <p>(b) The fraction decaying via the \(\alpha\)-channel is:</p>
+      \[ f_\alpha = \frac{\lambda_1}{\lambda_1 + \lambda_2} = \frac{T_{\mathrm{eff}}}{T_1} = \frac{24}{40} = 0.60 \quad (60\%) \]
+      <p>(c) Since \(A(t) = A_0 (1/2)^{t/T_{\mathrm{eff}}} = A_0 / 8 = A_0 (1/2)^3\), we need \(3\) effective half-lives:</p>
+      \[ t = 3 T_{\mathrm{eff}} = 3 \times 24 = 72\,\mathrm{days} \]
+      <p><strong>Answer:</strong> (a) \(24\,\mathrm{days}\); (b) \(60\%\); (c) \(72\,\mathrm{days}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <div class="example-title">Worked Example 6: Constant Production Rate with Simultaneous Decay</div>
+      <p><strong>Problem:</strong> A radioisotope \(B\) of half-life \(T_{1/2} = 10\,\mathrm{h}\) is produced in a nuclear reactor at a constant rate \(R = 1.0 \times 10^{10}\,\mathrm{nuclei/s}\). Initially \(N_B(0) = 0\). Find (a) the activity of \(B\) after \(20\,\mathrm{h}\), and (b) the maximum (saturation) number of nuclei of \(B\) that can accumulate.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) The activity at time \(t\) is \(A_B(t) = R(1 - e^{-\lambda t}) = R\left[1 - (1/2)^{t/T_{1/2}}\right]\). At \(t = 20\,\mathrm{h} = 2 T_{1/2}\):</p>
+      \[ A_B(20\,\mathrm{h}) = (1.0 \times 10^{10}\,\mathrm{s}^{-1})\left(1 - \frac{1}{4}\right) = 7.5 \times 10^9\,\mathrm{Bq} \]
+      <p>(b) Saturation occurs as \(t \to \infty\), where production balances decay (\(R = \lambda N_{\max}\)):</p>
+      \[ N_{\max} = \frac{R}{\lambda} = \frac{R\,T_{1/2}}{\ln 2} = \frac{1.0 \times 10^{10}\,\mathrm{s}^{-1} \times (10 \times 3600\,\mathrm{s})}{0.69315} \approx 5.19 \times 10^{14}\,\mathrm{nuclei} \]
+      <p><strong>Answer:</strong> (a) \(7.5 \times 10^9\,\mathrm{Bq}\); (b) \(5.19 \times 10^{14}\,\mathrm{nuclei}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <div class="example-title">Worked Example 7: Sequential Decay and Maximum Daughter Population</div>
+      <p><strong>Problem:</strong> In the decay chain \(A \xrightarrow{\lambda_1} B \xrightarrow{\lambda_2} C\), \(\lambda_1 = 2.0 \times 10^{-3}\,\mathrm{s}^{-1}\) and \(\lambda_2 = 6.0 \times 10^{-3}\,\mathrm{s}^{-1}\). At \(t = 0\), \(N_A(0) = N_0\) and \(N_B(0) = 0\). Find the time \(t_{\max}\) at which \(N_B\) is maximum, and express \(N_{B,\max}\) as a fraction of \(N_0\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Setting \(\frac{dN_B}{dt} = 0\) gives:</p>
+      \[ t_{\max} = \frac{\ln(\lambda_2 / \lambda_1)}{\lambda_2 - \lambda_1} = \frac{\ln(6.0 / 2.0)}{(6.0 - 2.0) \times 10^{-3}\,\mathrm{s}^{-1}} = \frac{\ln 3}{4.0 \times 10^{-3}} \approx 274.7\,\mathrm{s} \]
+      <p>At \(t = t_{\max}\), \(\lambda_1 N_A(t_{\max}) = \lambda_2 N_{B,\max}\). Note that \(\lambda_1 t_{\max} = \frac{\lambda_1}{\lambda_2 - \lambda_1}\ln\left(\frac{\lambda_2}{\lambda_1}\right) = \frac{1}{2}\ln 3\). Therefore:</p>
+      \[ N_{B,\max} = \frac{\lambda_1}{\lambda_2} N_0 e^{-\lambda_1 t_{\max}} = \frac{1}{3} N_0 e^{-\frac{1}{2}\ln 3} = \frac{N_0}{3\sqrt{3}} \approx 0.192 N_0 \]
+      <p><strong>Answer:</strong> \(t_{\max} \approx 274.7\,\mathrm{s}\); \(N_{B,\max} = \frac{N_0}{3\sqrt{3}} \approx 0.192 N_0\).</p>
+    </article>
+
+    <h2 id="sec-5">5. Nuclear Fission, Fusion, and Reaction Energy Calculations</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="7,8">
+      <h3>Fission, Fusion, \(Q\)-Values, and Threshold Energy</h3>
+      <p><strong>Nuclear Fission:</strong> A heavy nucleus (such as \(^{235}_{92}\mathrm{U}\)) absorbs a slow (thermal) neutron, becomes an unstable compound nucleus \(^{236}_{92}\mathrm{U}^*\), and splits into two medium-mass fragments plus \(2\text{–}3\) fast neutrons. A representative channel is:</p>
+      <div class="formula-box">
+        \[ ^{235}_{92}\mathrm{U} + ^1_0\mathrm{n} \to ^{141}_{56}\mathrm{Ba} + ^{92}_{36}\mathrm{Kr} + 3^1_0\mathrm{n} + Q \quad (Q \approx 200\,\mathrm{MeV}) \]
+      </div>
+      <p>Because the neutrons emitted can trigger further fissions, a self-sustaining <strong>chain reaction</strong> occurs if the neutron reproduction factor \(k \ge 1\). In a controlled nuclear reactor (\(k = 1\)), a <strong>moderator</strong> (such as heavy water or graphite) slows fast neutrons to thermal energies via elastic collisions, while <strong>control rods</strong> (cadmium or boron) absorb excess neutrons.</p>
+
+      <p><strong>Nuclear Fusion:</strong> Two light nuclei combine to form a heavier, more tightly bound nucleus. Examples include the deuterium-tritium (D–T) reaction and the stellar proton-proton cycle:</p>
+      <div class="formula-box">
+        \[ ^2_1\mathrm{H} + ^3_1\mathrm{H} \to ^4_2\mathrm{He} + ^1_0\mathrm{n} + 17.6\,\mathrm{MeV} \]
+      </div>
+      <p>To bring positively charged nuclei within the \(\sim 1\text{–}2\,\mathrm{fm}\) range of the strong nuclear force, they must overcome a large electrostatic <strong>Coulomb barrier</strong>, requiring extreme temperatures (\(\sim 10^7\text{–}10^8\,\mathrm{K}\), hence <em>thermonuclear fusion</em>). Fusion releases much more energy per unit mass of fuel than fission.</p>
+
+      <p><strong>General \(Q\)-Value and Threshold Energy:</strong> For any nuclear reaction \(a + A \to b + B\), the \(Q\)-value is the net kinetic energy gained (if \(Q > 0\), exothermic) or lost (if \(Q < 0\), endothermic):</p>
+      <div class="formula-box">
+        \[ Q = \left(M_a + M_A - M_b - M_B\right)c^2 = \left(BE_b + BE_B\right) - \left(BE_a + BE_A\right) \]
+      </div>
+      <p>For an <strong>endothermic reaction</strong> (\(Q < 0\)) with projectile \(a\) hitting a stationary target \(A\), not all of the projectile's laboratory kinetic energy \(K_a\) is available to drive the reaction because momentum conservation requires the final products to carry kinetic energy. In the center-of-mass (CM) frame, the available kinetic energy is \(K_{\mathrm{CM}} = \frac{M_A}{m_a + M_A} K_a\). Setting \(K_{\mathrm{CM}} \ge |Q|\) gives the <strong>threshold kinetic energy</strong> in the laboratory frame:</p>
+      <div class="formula-box">
+        \[ K_{\mathrm{th}} = |Q|\left(1 + \frac{m_a}{M_A}\right) \]
+      </div>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <div class="example-title">Worked Example 8: Fission Fuel Consumption and Endothermic Threshold Energy</div>
+      <p><strong>Problem:</strong> (a) A nuclear power reactor generates \(900\,\mathrm{MW}\) of thermal power via \(^{235}\mathrm{U}\) fission, with \(200\,\mathrm{MeV}\) released per fission. Calculate the mass of \(^{235}\mathrm{U}\) consumed per day (\(1\,\mathrm{day} = 86400\,\mathrm{s}\)). (b) Find the minimum laboratory kinetic energy of an \(\alpha\)-particle incident on a stationary \(^{14}_{7}\mathrm{N}\) nucleus to initiate the endothermic reaction \(^{14}_{7}\mathrm{N} + ^4_2\mathrm{He} \to ^{17}_{8}\mathrm{O} + ^1_1\mathrm{H}\), given \(Q = -1.19\,\mathrm{MeV}\) (assumed).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Energy per fission is \(E_1 = 200 \times 1.6 \times 10^{-13}\,\mathrm{J} = 3.2 \times 10^{-11}\,\mathrm{J}\). The fission rate is:</p>
+      \[ \text{Rate} = \frac{900 \times 10^6\,\mathrm{W}}{3.2 \times 10^{-11}\,\mathrm{J}} = 2.8125 \times 10^{19}\,\mathrm{s}^{-1} \]
+      <p>In one day, the number of \(^{235}\mathrm{U}\) nuclei fissioned is \(N = 2.8125 \times 10^{19} \times 86400 = 2.43 \times 10^{24}\). The mass consumed is:</p>
+      \[ m = \frac{N}{N_A} \times 235\,\mathrm{g} = \frac{2.43 \times 10^{24}}{6.022 \times 10^{23}} \times 235\,\mathrm{g} \approx 948.3\,\mathrm{g} \approx 0.948\,\mathrm{kg} \]
+      <p>(b) Using \(K_{\mathrm{th}} = |Q|\left(1 + \frac{m_\alpha}{M_{\mathrm{N}}}\right)\) with \(m_\alpha / M_{\mathrm{N}} \approx 4/14\):</p>
+      \[ K_{\mathrm{th}} = 1.19\left(1 + \frac{4}{14}\right) = 1.19 \times \frac{18}{14} = 1.53\,\mathrm{MeV} \]
+      <p><strong>Answer:</strong> (a) \(0.948\,\mathrm{kg/day}\); (b) \(1.53\,\mathrm{MeV}\).</p>
+    </article>
+
+    <h2 id="sec-practice">6. Practice Questions (JEE Advanced Level)</h2>
+    <p><em>Response Rules:</em> Questions 1–6 are Single-Correct MCQs. Questions 7–11 are Multiple-Correct MCQs (one or more options may be correct). Questions 12–15 are Numerical-Value questions (round to two decimal places where applicable). Question 16 is a Matching-Style single-correct question. Note: All numerical data in these practice questions are constructed for exercise purposes.</p>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-num">Question 1</span>
+        <span class="q-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>If the nuclear radius of \(^{27}_{13}\mathrm{Al}\) is \(R\), what are the approximate nuclear radius of \(^{125}_{52}\mathrm{Te}\) and the ratio of their nuclear densities \(\rho_{\mathrm{Te}} / \rho_{\mathrm{Al}}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{5}{3}R,\; 1\)</li>
+        <li>(B) \(\frac{5}{3}R,\; \frac{125}{27}\)</li>
+        <li>(C) \(\frac{25}{9}R,\; 1\)</li>
+        <li>(D) \(\frac{125}{27}R,\; \frac{27}{125}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(R = R_0 A^{1/3}\), we have \(R_{\mathrm{Te}} / R_{\mathrm{Al}} = (125/27)^{1/3} = 5/3\), so \(R_{\mathrm{Te}} = \frac{5}{3}R\). Nuclear mass density \(\rho = \frac{3 m_u}{4\pi R_0^3}\) is independent of mass number \(A\), giving \(\rho_{\mathrm{Te}}/\rho_{\mathrm{Al}} = 1\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="2,8">
+      <div class="q-header">
+        <span class="q-num">Question 2</span>
+        <span class="q-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>A stationary \(^{210}_{84}\mathrm{Po}\) nucleus undergoes \(\alpha\)-decay to \(^{206}_{82}\mathrm{Pb}\), releasing total kinetic energy \(Q = 5.40\,\mathrm{MeV}\). The kinetic energy of the recoiling \(^{206}_{82}\mathrm{Pb}\) nucleus is closest to:</p>
+      <ul class="options-list">
+        <li>(A) \(5.30\,\mathrm{MeV}\)</li>
+        <li>(B) \(103\,\mathrm{keV}\)</li>
+        <li>(C) \(2.70\,\mathrm{MeV}\)</li>
+        <li>(D) \(206\,\mathrm{keV}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By linear momentum conservation, \(K_{\mathrm{Pb}} = \frac{4}{210} Q = \frac{4}{210} \times 5.40\,\mathrm{MeV} \approx 0.1029\,\mathrm{MeV} \approx 103\,\mathrm{keV}\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="q-header">
+        <span class="q-num">Question 3</span>
+        <span class="q-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>At \(t = 0\), two radioactive samples \(P\) and \(Q\) have equal activities. Sample \(P\) has decay constant \(3\lambda\) and sample \(Q\) has decay constant \(\lambda\). At \(t = \frac{\ln 2}{\lambda}\), what is the ratio of the number of remaining nuclei \(N_P / N_Q\)?</p>
+      <ul class="options-list">
+        <li>(A) \(1/4\)</li>
+        <li>(B) \(1/12\)</li>
+        <li>(C) \(1/6\)</li>
+        <li>(D) \(3/4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Equal initial activities give \(3\lambda N_{P0} = \lambda N_{Q0} \implies N_{P0}/N_{Q0} = 1/3\). At \(t = \frac{\ln 2}{\lambda}\), \(e^{-3\lambda t} = e^{-3\ln 2} = 1/8\) and \(e^{-\lambda t} = e^{-\ln 2} = 1/2\). Hence \(\frac{N_P}{N_Q} = \frac{1}{3} \times \frac{1/8}{1/2} = \frac{1}{12}\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="q-header">
+        <span class="q-num">Question 4</span>
+        <span class="q-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>What fraction of a pure radioactive sample decays during a time interval equal to one mean life \(\tau\)?</p>
+      <ul class="options-list">
+        <li>(A) \(1/e\)</li>
+        <li>(B) \(1 - 1/e\)</li>
+        <li>(C) \(1/2\)</li>
+        <li>(D) \(1 - 1/e^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At \(t = \tau = 1/\lambda\), the remaining nuclei are \(N(\tau) = N_0 e^{-\lambda(1/\lambda)} = N_0 / e\). Thus the fraction that has decayed is \(\frac{N_0 - N(\tau)}{N_0} = 1 - \frac{1}{e}\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="6,8">
+      <div class="q-header">
+        <span class="q-num">Question 5</span>
+        <span class="q-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>The binding energy per nucleon of \(^2_1\mathrm{H}\) is \(1.1\,\mathrm{MeV}\) and that of \(^4_2\mathrm{He}\) is \(7.0\,\mathrm{MeV}\). In the fusion reaction \(^2_1\mathrm{H} + ^2_1\mathrm{H} \to ^4_2\mathrm{He} + Q\), the energy \(Q\) released is:</p>
+      <ul class="options-list">
+        <li>(A) \(5.9\,\mathrm{MeV}\)</li>
+        <li>(B) \(11.8\,\mathrm{MeV}\)</li>
+        <li>(C) \(23.6\,\mathrm{MeV}\)</li>
+        <li>(D) \(32.4\,\mathrm{MeV}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(Q = BE_{\mathrm{products}} - BE_{\mathrm{reactants}} = 4(7.0) - 2 \times [2(1.1)] = 28.0 - 4.4 = 23.6\,\mathrm{MeV}\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="7,8">
+      <div class="q-header">
+        <span class="q-num">Question 6</span>
+        <span class="q-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>In a nuclear reactor using \(^{235}\mathrm{U}\), each fission releases \(200\,\mathrm{MeV}\) of usable thermal energy. If the reactor operates at a steady thermal power of \(160\,\mathrm{MW}\), how many fissions occur per second? (Take \(1\,\mathrm{MeV} = 1.6 \times 10^{-13}\,\mathrm{J}\).) </p>
+      <ul class="options-list">
+        <li>(A) \(5.0 \times 10^{18}\)</li>
+        <li>(B) \(5.0 \times 10^{19}\)</li>
+        <li>(C) \(3.2 \times 10^{18}\)</li>
+        <li>(D) \(8.0 \times 10^{17}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Energy per fission \(= 200 \times 1.6 \times 10^{-13}\,\mathrm{J} = 3.2 \times 10^{-11}\,\mathrm{J}\). Fission rate \(= \frac{160 \times 10^6\,\mathrm{J/s}}{3.2 \times 10^{-11}\,\mathrm{J}} = 5.0 \times 10^{18}\,\mathrm{s}^{-1}\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-num">Question 7</span>
+        <span class="q-meta">Multiple-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Which of the following statements regarding the atomic nucleus and the strong nuclear force are correct?</p>
+      <ul class="options-list">
+        <li>(A) For a given nuclide, the nuclear volume is directly proportional to its mass number \(A\).</li>
+        <li>(B) The strong nuclear force between two protons is significantly weaker than that between two neutrons at the same separation.</li>
+        <li>(C) The strong nuclear force exhibits saturation, meaning a nucleon interacts strongly only with its nearest neighbors.</li>
+        <li>(D) Isotones have the same atomic number \(Z\) but different neutron numbers \(N\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> (A) is correct because \(V = \frac{4}{3}\pi R_0^3 A \propto A\). (B) is false because the strong nuclear force is charge-independent (the total force differs due to Coulomb repulsion, not the nuclear force). (C) is correct and explains why \(BE \propto A\). (D) is false because isotones have the same neutron number \(N\), whereas isotopes have the same \(Z\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,6">
+      <div class="q-header">
+        <span class="q-num">Question 8</span>
+        <span class="q-meta">Multiple-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Consider a parent nuclide \(^A_Z X\) transforming into a daughter nuclide \(^A_{Z-1} Y\). Let \(M\) denote neutral atomic mass. Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(\beta^+\)-emission is energetically possible only if \(\left[M(^A_Z X) - M(^A_{Z-1} Y)\right]c^2 > 2m_e c^2\).</li>
+        <li>(B) Electron capture is energetically possible whenever \(M(^A_Z X) > M(^A_{Z-1} Y)\) (neglecting atomic electron binding energy).</li>
+        <li>(C) In \(\beta^+\)-decay, all emitted positrons carry the same kinetic energy.</li>
+        <li>(D) For spontaneous decay to occur, the total binding energy of the daughter nucleus must be less than that of the parent nucleus.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> (A) and (B) follow directly from \(Q_{\beta^+} = [M(^A_Z X) - M(^A_{Z-1}Y) - 2m_e]c^2 > 0\) and \(Q_{\mathrm{EC}} = [M(^A_Z X) - M(^A_{Z-1}Y)]c^2 > 0\). (C) is false because \(\beta^+\)-decay is a three-body process with a neutrino, giving a continuous positron energy spectrum. (D) is false because spontaneous decay releases energy (\(Q > 0\)), which generally corresponds to the daughter being more tightly bound (larger binding energy, smaller mass).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3,4,5">
+      <div class="q-header">
+        <span class="q-num">Question 9</span>
+        <span class="q-meta">Multiple-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>A radioactive nuclide \(X\) decays simultaneously by two independent parallel channels into \(Y\) and \(Z\) with decay constants \(\lambda_1\) and \(\lambda_2\), respectively. At \(t = 0\), there are \(N_0\) nuclei of \(X\) and none of \(Y\) or \(Z\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) The effective half-life of \(X\) is \(\frac{\ln 2}{\lambda_1 + \lambda_2}\).</li>
+        <li>(B) The effective mean life of \(X\) is \(\frac{1}{\lambda_1} + \frac{1}{\lambda_2}\).</li>
+        <li>(C) At any time \(t > 0\), the ratio of the number of \(Y\) nuclei to \(Z\) nuclei is \(\lambda_1 / \lambda_2\).</li>
+        <li>(D) The total activity of \(X\) at time \(t\) is \((\lambda_1 + \lambda_2)N_0 e^{-(\lambda_1 + \lambda_2)t}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The effective decay constant is \(\lambda_{\mathrm{eff}} = \lambda_1 + \lambda_2\), so \(T_{\mathrm{eff}} = \frac{\ln 2}{\lambda_1 + \lambda_2}\) and \(\tau_{\mathrm{eff}} = \frac{1}{\lambda_1 + \lambda_2}\) (making (A) true and (B) false). Since \(\frac{dN_Y}{dt} = \lambda_1 N_X\) and \(\frac{dN_Z}{dt} = \lambda_2 N_X\) with zero initial values, \(N_Y(t)/N_Z(t) = \lambda_1/\lambda_2\) at all \(t > 0\) ((C) is true). Total activity is \(\lambda_{\mathrm{eff}} N_X(t) = (\lambda_1 + \lambda_2)N_0 e^{-(\lambda_1 + \lambda_2)t}\) ((D) is true).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4,5">
+      <div class="q-header">
+        <span class="q-num">Question 10</span>
+        <span class="q-meta">Multiple-Correct MCQ | Difficulty: Hard</span>
+      </div>
+      <p>Two radioactive species \(A\) and \(B\) form a sequential decay chain \(A \xrightarrow{\lambda_A} B \xrightarrow{\lambda_B} C\) (stable). At \(t = 0\), \(N_A(0) = N_0\) and \(N_B(0) = 0\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) If \(\lambda_A \ll \lambda_B\) and \(t \gg 1/\lambda_B\), then \(\lambda_A N_A(t) \approx \lambda_B N_B(t)\).</li>
+        <li>(B) The population \(N_B(t)\) reaches its maximum at the instant when the activity of \(A\) equals the activity of \(B\).</li>
+        <li>(C) The decay constant \(\lambda_A\) increases significantly if the sample is heated to \(1000\,\mathrm{K}\).</li>
+        <li>(D) At \(t = T_{1/2, A}\), exactly \(N_0 / 2\) nuclei of \(C\) have been formed.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> (A) is the condition for secular equilibrium. (B) is true because \(\frac{dN_B}{dt} = \lambda_A N_A - \lambda_B N_B = 0\) at the maximum of \(N_B\). (C) is false because nuclear decay constants are unaffected by temperature. (D) is false because at \(t = T_{1/2, A}\), \(N_0/2\) nuclei of \(A\) have decayed, but they are distributed between \(B\) and \(C\) (\(N_B + N_C = N_0/2\)), so \(N_C < N_0/2\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="6,7,8">
+      <div class="q-header">
+        <span class="q-num">Question 11</span>
+        <span class="q-meta">Multiple-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Which of the following statements about nuclear binding energy, fission, and fusion are correct?</p>
+      <ul class="options-list">
+        <li>(A) The binding energy per nucleon (\(BE/A\)) peaks near \(A \approx 56\text{–}62\) at roughly \(8.8\,\mathrm{MeV}\).</li>
+        <li>(B) Energy is released in the fission of \(^{235}\mathrm{U}\) because the fission fragments have a higher \(BE/A\) than \(^{235}\mathrm{U}\).</li>
+        <li>(C) Nuclear fusion of two protons occurs readily at room temperature because the strong nuclear force exceeds electrostatic repulsion at all separations.</li>
+        <li>(D) For any nuclear reaction \(a + A \to b + B\), the \(Q\)-value equals \((BE_b + BE_B) - (BE_a + BE_A)\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> (A), (B), and (D) are standard properties of the \(BE/A\) curve and mass-energy conservation. (C) is false because the strong nuclear force is short-range (\(\sim 1\text{–}2\,\mathrm{fm}\)); at larger separations, electrostatic repulsion dominates and creates a high Coulomb barrier.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2,8">
+      <div class="q-header">
+        <span class="q-num">Question 12</span>
+        <span class="q-meta">Numerical-Value | Difficulty: Medium</span>
+      </div>
+      <p>A stationary \(^{220}_{86}\mathrm{Rn}\) nucleus undergoes \(\alpha\)-decay with a ground-state \(Q\)-value of \(6.40\,\mathrm{MeV}\), leaving the daughter \(^{216}_{84}\mathrm{Po}\) nucleus in an excited state \(0.55\,\mathrm{MeV}\) above its ground state. Calculate the kinetic energy of the emitted \(\alpha\)-particle in \(\mathrm{MeV}\) (round to two decimal places).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 5.74</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The available kinetic energy is \(Q' = 6.40 - 0.55 = 5.85\,\mathrm{MeV}\). By momentum conservation:
+        \[ K_\alpha = \frac{216}{220} Q' = \frac{54}{55} \times 5.85 = 5.7436\,\mathrm{MeV} \approx 5.74\,\mathrm{MeV} \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3,4,5">
+      <div class="q-header">
+        <span class="q-num">Question 13</span>
+        <span class="q-meta">Numerical-Value | Difficulty: Medium</span>
+      </div>
+      <p>A freshly prepared radioactive source of a single nuclide has an initial activity of \(6.4 \times 10^8\,\mathrm{Bq}\). After \(6.0\,\mathrm{hours}\), its activity drops to \(2.0 \times 10^7\,\mathrm{Bq}\). Calculate the mean life \(\tau\) of the nuclide in hours, using \(\ln 2 \approx 0.693\) (round to two decimal places).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1.73</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The activity ratio is \(\frac{A_0}{A} = \frac{6.4 \times 10^8}{2.0 \times 10^7} = 32 = 2^5\). Thus \(5\) half-lives have elapsed in \(6.0\,\mathrm{hours}\), giving \(T_{1/2} = \frac{6.0}{5} = 1.20\,\mathrm{h}\). The mean life is:
+        \[ \tau = \frac{T_{1/2}}{\ln 2} = \frac{1.20}{0.693} \approx 1.7316\,\mathrm{h} \approx 1.73\,\mathrm{h} \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3,8">
+      <div class="q-header">
+        <span class="q-num">Question 14</span>
+        <span class="q-meta">Numerical-Value | Difficulty: Medium</span>
+      </div>
+      <p>A medical sample of \(^{131}\mathrm{I}\) with an initial activity of \(3.7 \times 10^7\,\mathrm{Bq}\) is administered to a patient. Each \(\beta^-\)-decay deposits an average energy of \(0.20\,\mathrm{MeV}\) in the surrounding tissue. Calculate the initial rate of energy deposition (power absorbed) in microwatts (\(\mu\mathrm{W}\)), rounded to two decimal places. (Take \(1\,\mathrm{MeV} = 1.6 \times 10^{-13}\,\mathrm{J}\).) </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1.18</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The initial power absorbed is:
+        \[ P_0 = A_0 E_{\mathrm{avg}} = (3.7 \times 10^7\,\mathrm{s}^{-1}) \times (0.20 \times 1.6 \times 10^{-13}\,\mathrm{J}) = 1.184 \times 10^{-6}\,\mathrm{W} = 1.184\,\mu\mathrm{W} \approx 1.18\,\mu\mathrm{W} \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="6,8">
+      <div class="q-header">
+        <span class="q-num">Question 15</span>
+        <span class="q-meta">Numerical-Value | Difficulty: Hard</span>
+      </div>
+      <p>Calculate the threshold kinetic energy (in \(\mathrm{MeV}\), rounded to two decimal places) of a proton incident on a stationary \(^7_3\mathrm{Li}\) target to initiate the endothermic reaction \(^1_1\mathrm{H} + ^7_3\mathrm{Li} \to ^7_4\mathrm{Be} + ^1_0\mathrm{n}\). Use the assumed atomic masses \(M(^1_1\mathrm{H}) = 1.007825\,\mathrm{u}\), \(M(^7_3\mathrm{Li}) = 7.016004\,\mathrm{u}\), \(M(^7_4\mathrm{Be}) = 7.016929\,\mathrm{u}\), \(m_n = 1.008665\,\mathrm{u}\), \(1\,\mathrm{u} = 931.5\,\mathrm{MeV}/c^2\), and take the mass ratio \(m_p / M_{\mathrm{Li}} = 1/7\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1.88</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> First find the \(Q\)-value:
+        \[ \Delta m = (1.007825 + 7.016004) - (7.016929 + 1.008665) = 8.023829 - 8.025594 = -0.001765\,\mathrm{u} \]
+        \[ Q = -0.001765 \times 931.5 = -1.6441\,\mathrm{MeV} \]
+        <p>Using the laboratory threshold formula:</p>
+        \[ K_{\mathrm{th}} = |Q|\left(1 + \frac{m_p}{M_{\mathrm{Li}}}\right) = 1.6441 \times \left(1 + \frac{1}{7}\right) = 1.6441 \times \frac{8}{7} \approx 1.879\,\mathrm{MeV} \approx 1.88\,\mathrm{MeV} \]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,5,7">
+      <div class="q-header">
+        <span class="q-num">Question 16</span>
+        <span class="q-meta">Matching-Style (Single-Correct) | Difficulty: Medium</span>
+      </div>
+      <p>Match each item in List I with its characteristic property in List II:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>List I</th>
+            <th>List II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) \(\gamma\)-decay</td>
+            <td>(1) Requires overcoming a Coulomb barrier at high temperature</td>
+          </tr>
+          <tr>
+            <td>(Q) Nuclear fusion</td>
+            <td>(2) Independent of mass number \(A\) (\(\approx 2.3 \times 10^{17}\,\mathrm{kg/m^3}\))</td>
+          </tr>
+          <tr>
+            <td>(R) Mean life \(\tau\)</td>
+            <td>(3) No change in \(Z\) or \(A\); discrete photon energy</td>
+          </tr>
+          <tr>
+            <td>(S) Nuclear density</td>
+            <td>(4) Time for undecayed nuclei to drop to \(1/e\) of initial value</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P–3, Q–1, R–4, S–2</li>
+        <li>(B) P–3, Q–2, R–4, S–1</li>
+        <li>(C) P–4, Q–1, R–3, S–2</li>
+        <li>(D) P–1, Q–3, R–4, S–2</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(\gamma\)-decay is nuclear de-excitation with \(\Delta Z = \Delta A = 0\) (P–3). Nuclear fusion requires high thermal kinetic energy to overcome electrostatic repulsion (Q–1). Mean life \(\tau = 1/\lambda\) corresponds to \(N(\tau) = N_0 e^{-1}\) (R–4). Nuclear density is nearly constant across all nuclides (S–2).
+      </div>
+    </article>
+
+    <h2 id="sec-pitfalls-recap">7. Common Pitfalls &amp; Concise Revision Recap</h2>
+
+    <section class="pitfalls-box">
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Electron mass accounting in \(\beta^+\)-decay:</strong> Always subtract \(2m_e c^2 \approx 1.022\,\mathrm{MeV}\) when computing \(Q_{\beta^+}\) from neutral atomic masses, whereas \(Q_{\beta^-}\) and \(Q_{\mathrm{EC}}\) require no \(2m_e\) subtraction.</li>
+        <li><strong>Confusing \(Q\) with \(K_\alpha\):</strong> In \(\alpha\)-decay of a stationary nucleus, the \(\alpha\)-particle receives \(\frac{A-4}{A}Q\), not the entire \(Q\)-value.</li>
+        <li><strong>Lab energy vs. CM energy in endothermic reactions:</strong> Setting \(K_{\mathrm{lab}} = |Q|\) underestimates the threshold energy; always include the factor \((1 + m_a/M_A)\).</li>
+        <li><strong>Parallel mean life addition:</strong> Decay constants add (\(\lambda_{\mathrm{eff}} = \lambda_1 + \lambda_2\)), so half-lives and mean lives combine reciprocally (\(\frac{1}{\tau_{\mathrm{eff}}} = \frac{1}{\tau_1} + \frac{1}{\tau_2}\)), never directly.</li>
+      </ul>
+    </section>
+
+    <section class="recap-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Size &amp; Density:</strong> \(R = R_0 A^{1/3}\) (\(R_0 \approx 1.2\,\mathrm{fm}\)); \(\rho \approx 2.3 \times 10^{17}\,\mathrm{kg/m^3}\) (constant).</li>
+        <li><strong>Binding Energy:</strong> \(\Delta m = Z m_{\mathrm{H}} + (A - Z) m_n - M_{\mathrm{atom}}\); \(BE = \Delta m\,c^2\) (\(1\,\mathrm{u} \approx 931.5\,\mathrm{MeV}/c^2\)).</li>
+        <li><strong>Decay Kinetics:</strong> \(N = N_0 e^{-\lambda t}\), \(A = \lambda N\), \(T_{1/2} = \frac{\ln 2}{\lambda}\), \(\tau = \frac{1}{\lambda} = \frac{T_{1/2}}{\ln 2}\).</li>
+        <li><strong>Parallel / Series / Production:</strong> \(\lambda_{\mathrm{eff}} = \lambda_1 + \lambda_2\); \(t_{\max} = \frac{\ln(\lambda_2/\lambda_1)}{\lambda_2 - \lambda_1}\); \(N(t) = \frac{R}{\lambda}(1 - e^{-\lambda t})\).</li>
+        <li><strong>Reaction \(Q\)-value:</strong> \(Q = (\Sigma M_{\mathrm{reactants}} - \Sigma M_{\mathrm{products}})c^2 = \Sigma BE_{\mathrm{products}} - \Sigma BE_{\mathrm{reactants}}\).</li>
+      </ul>
+    </section>
+
+    <h2 id="sec-checklist">8. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Sub-Concept</th>
+          <th>Teaching Section</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Atomic nucleus:</strong> Nucleons, \(Z, N, A\), isotopes/isobars/isotones/mirror nuclei, \(R = R_0 A^{1/3}\), nuclear density, nuclear force</td>
+          <td>Section 1 (c1), Example 1</td>
+          <td>Q1, Q7, Q16</td>
+        </tr>
+        <tr>
+          <td><strong>2. \(\alpha, \beta\) and \(\gamma\) radiations:</strong> \(\alpha\)-decay, \(\beta^-\)-decay, \(\beta^+\)-decay, electron capture, \(\gamma\)-decay, spectra, ionizing/penetrating power</td>
+          <td>Section 3 (c3), Examples 3, 4</td>
+          <td>Q2, Q8, Q12, Q16</td>
+        </tr>
+        <tr>
+          <td><strong>3. Law of radioactive decay:</strong> \(N = N_0 e^{-\lambda t}\), activity, parallel/series decay, production + decay</td>
+          <td>Section 4 (c4, c5), Examples 5, 6, 7</td>
+          <td>Q3, Q9, Q13, Q14</td>
+        </tr>
+        <tr>
+          <td><strong>4. Decay constant:</strong> Definition of \(\lambda\), environmental independence, \(\lambda_{\mathrm{eff}} = \lambda_1 + \lambda_2\)</td>
+          <td>Section 4 (c4, c5), Examples 5, 7</td>
+          <td>Q3, Q9, Q10, Q13</td>
+        </tr>
+        <tr>
+          <td><strong>5. Half-life and mean life:</strong> \(T_{1/2} = \ln 2/\lambda\), \(\tau = 1/\lambda\), effective half-life</td>
+          <td>Section 4 (c4, c5), Examples 5, 6</td>
+          <td>Q4, Q9, Q10, Q13, Q16</td>
+        </tr>
+        <tr>
+          <td><strong>6. Binding energy and its calculation:</strong> Mass defect (atomic vs. nuclear), \(BE\), \(BE/A\) curve, separation energy</td>
+          <td>Section 2 (c2), Example 2</td>
+          <td>Q5, Q8, Q11, Q15</td>
+        </tr>
+        <tr>
+          <td><strong>7. Fission and fusion processes:</strong> Chain reaction, moderator, control rods, Coulomb barrier, thermonuclear fusion</td>
+          <td>Section 5 (c6), Example 8</td>
+          <td>Q6, Q11, Q16</td>
+        </tr>
+        <tr>
+          <td><strong>8. Energy calculation in these processes:</strong> \(Q\)-value from masses and \(BE\), kinetic energy sharing, threshold energy \(K_{\mathrm{th}}\)</td>
+          <td>Sections 3, 5 (c3, c6), Examples 3, 4, 8</td>
+          <td>Q2, Q5, Q6, Q11, Q12, Q14, Q15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

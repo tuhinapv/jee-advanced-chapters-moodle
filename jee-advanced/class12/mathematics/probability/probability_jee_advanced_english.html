@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Probability — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    body {
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      max-width: 920px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #1E293B;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.6em;
+      margin-bottom: 0.6em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      background-color: #F8FAFC;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #1E3A8A;
+    }
+
+    p {
+      margin: 0.7em 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.6em 0 1em;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.4em;
+    }
+
+    .meta-banner {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .meta-banner p {
+      margin: 4px 0;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .card {
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .concept-card {
+      border-left: 4px solid #2563EB;
+      background-color: #FFFFFF;
+    }
+
+    .example-card {
+      border: 1px solid #99F6E4;
+      border-left: 4px solid #0D9488;
+      background-color: #F0FDFA;
+    }
+
+    .question-card {
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #475569;
+      background-color: #FFFFFF;
+      margin: 20px 0;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .diagram-wrap {
+      margin: 16px auto;
+      padding: 10px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .q-header {
+      font-weight: 600;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .q-type {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background-color: #E2E8F0;
+      color: #334155;
+      margin-left: 6px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+      padding-left: 4px;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.96rem;
+    }
+
+    .mjx-container {
+      max-width: 100%;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm 14mm;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+        font-size: 10.5pt;
+      }
+
+      .card, .diagram-wrap, .formula-box, .note-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .question-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        font-size: 9.5pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header>
+    <h1>Probability</h1>
+    <div class="meta-banner">
+      <p><span class="badge">Exam Standard</span> JEE Advanced (Class 11–12 Mathematics)</p>
+      <p><span class="badge">Scope</span> Conditional Probability, Independence, Addition &amp; Multiplication Rules, Total Probability, Bayes' Theorem, Random Variables, Mean &amp; Variance</p>
+      <p><span class="badge">Prerequisites</span> Set operations, sample space, equally likely outcomes, and basic combinatorics (permutations and combinations)</p>
+    </div>
+  </header>
+
+  <section id="overview">
+    <h2>Learning Objectives &amp; Chapter Overview</h2>
+    <p>Probability theory provides a rigorous mathematical framework for quantifying uncertainty. At the JEE Advanced level, problems rarely test isolated formulas; instead, they combine counting arguments, conditional conditioning, sequential updating, and expectations of random variables.</p>
+    <p>By working through this tutorial, you will master:</p>
+    <ul>
+      <li>Interpreting conditional probability \(P(A \mid B)\) as a restriction of the sample space and applying the addition and multiplication rules accurately.</li>
+      <li>Distinguishing between mutually exclusive events, pairwise independent events, and mutually independent events.</li>
+      <li>Partitioning a sample space to compute unconditional probabilities via the Law of Total Probability and updating beliefs via Bayes' theorem.</li>
+      <li>Defining discrete random variables, constructing probability mass functions (PMFs), and computing expectations, variances, and transformed moments.</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 1: SYLLABUS ITEM 1 -->
+  <section id="sec-conditional-independence">
+    <h2>1. Conditional Probability, Independence, Addition &amp; Multiplication Rules</h2>
+
+    <div class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Sample Space Restriction and Conditional Probability</h3>
+      <p>Consider a random experiment with sample space \(\Omega\) and probability measure \(P\). Suppose we learn that an event \(B\) (with \(P(B) &gt; 0\)) has occurred. Any outcome outside \(B\) is now impossible. Consequently, \(B\) becomes the <strong>new reduced sample space</strong>, and the probability of another event \(A\) occurring given that \(B\) has occurred is the ratio of the probability of the shared outcomes \(A \cap B\) to the probability of \(B\).</p>
+
+      <div class="formula-box">
+        <p><strong>Definition (Conditional Probability):</strong> For events \(A, B \subseteq \Omega\) with \(P(B) &gt; 0\),</p>
+        \[
+          P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+        \]
+      </div>
+
+      <p>When all outcomes in a finite sample space \(\Omega\) are equally likely, this simplifies to counting: \(P(A \mid B) = \frac{n(A \cap B)}{n(B)}\), where \(n(\cdot)\) denotes the number of outcomes.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram of conditional probability P(A given B)">
+          <rect x="10" y="10" width="440" height="200" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+          <text x="26" y="34" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Ω</text>
+          <!-- Event B (Reduced sample space) -->
+          <circle cx="275" cy="115" r="72" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Event A -->
+          <circle cx="185" cy="115" r="72" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <!-- Intersection A ∩ B -->
+          <path d="M 230 58.6 A 72 72 0 0 1 230 171.4 A 72 72 0 0 1 230 58.6 Z" fill="#0D9488" fill-opacity="0.35" stroke="#0F766E" stroke-width="2"/>
+          <text x="145" y="118" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F766E">A</text>
+          <text x="308" y="118" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1D4ED8">B</text>
+          <text x="230" y="118" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0F172A">A ∩ B</text>
+          <text x="230" y="198" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#475569">Conditioning on B restricts the sample space from Ω to B</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Conditional probability measures the fraction of \(B\) occupied by \(A \cap B\).</div>
+      </div>
+
+      <p><strong>Key Properties of \(P(\cdot \mid B)\):</strong> For a fixed event \(B\) with \(P(B) &gt; 0\), the function \(A \mapsto P(A \mid B)\) satisfies all axioms of a valid probability measure:</p>
+      <ul>
+        <li>\(0 \le P(A \mid B) \le 1\), and \(P(B \mid B) = P(\Omega \mid B) = 1\).</li>
+        <li>Complement rule under conditioning: \(P(A' \mid B) = 1 - P(A \mid B)\).</li>
+        <li>Addition rule under conditioning: \(P(A_1 \cup A_2 \mid B) = P(A_1 \mid B) + P(A_2 \mid B) - P(A_1 \cap A_2 \mid B)\).</li>
+      </ul>
+      <div class="note-box">
+        <strong>Common Misconception:</strong> \(P(A \mid B)\) is generally <em>not</em> equal to \(P(B \mid A)\), and \(P(A \mid B')\) is <em>not</em> \(1 - P(A \mid B)\). Always apply the complement rule to the <em>first</em> argument: \(P(A' \mid B) = 1 - P(A \mid B)\).
+      </div>
+    </div>
+
+    <div class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.2 Addition Rule and Inclusion–Exclusion Principle</h3>
+      <p>To find the probability that <em>at least one</em> of several events occurs, we sum their individual probabilities and correct for overcounting overlaps using the Inclusion–Exclusion Principle.</p>
+
+      <div class="formula-box">
+        <p><strong>Two Events:</strong></p>
+        \[
+          P(A \cup B) = P(A) + P(B) - P(A \cap B)
+        \]
+        <p><strong>Three Events:</strong></p>
+        \[
+          P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(B \cap C) - P(C \cap A) + P(A \cap B \cap C)
+        \]
+      </div>
+
+      <p><strong>Special Cases and Derived Identities:</strong></p>
+      <ul>
+        <li><strong>Mutually Exclusive (Disjoint) Events:</strong> If \(A \cap B = \emptyset\), then \(P(A \cap B) = 0\), so \(P(A \cup B) = P(A) + P(B)\).</li>
+        <li><strong>De Morgan's Laws:</strong> \(P(A' \cap B') = P((A \cup B)') = 1 - P(A \cup B)\), and \(P(A' \cup B') = 1 - P(A \cap B)\).</li>
+        <li><strong>Probability of "Exactly One" of \(A, B\):</strong> \(P((A \cap B') \cup (A' \cap B)) = P(A) + P(B) - 2P(A \cap B)\).</li>
+        <li><strong>Probability of "Exactly Two" of \(A, B, C\):</strong> \(P(A \cap B) + P(B \cap C) + P(C \cap A) - 3P(A \cap B \cap C)\).</li>
+        <li><strong>Probability of "Exactly One" of \(A, B, C\):</strong> \(P(A) + P(B) + P(C) - 2\big[P(A \cap B) + P(B \cap C) + P(C \cap A)\big] + 3P(A \cap B \cap C)\).</li>
+      </ul>
+    </div>
+
+    <div class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.3 Multiplication Rule and Independence of Events</h3>
+      <p>Rearranging the definition of conditional probability gives the <strong>Multiplication Rule</strong>, which computes the probability of the joint occurrence of events in sequence:</p>
+
+      <div class="formula-box">
+        <p><strong>Multiplication Rule (Two Events):</strong> If \(P(A) &gt; 0\) and \(P(B) &gt; 0\),</p>
+        \[
+          P(A \cap B) = P(A) P(B \mid A) = P(B) P(A \mid B)
+        \]
+        <p><strong>Chain Rule (\(n\) Events):</strong> Provided \(P(A_1 \cap \dots \cap A_{n-1}) &gt; 0\),</p>
+        \[
+          P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1)\, P(A_2 \mid A_1)\, P(A_3 \mid A_1 \cap A_2) \cdots P(A_n \mid A_1 \cap \dots \cap A_{n-1})
+        \]
+      </div>
+
+      <p><strong>Independence of Two Events:</strong> Two events \(A\) and \(B\) are <strong>independent</strong> if knowing that one occurred does not change the probability of the other: \(P(A \mid B) = P(A)\) (when \(P(B) &gt; 0\)). Equivalently, without requiring non-zero probabilities:</p>
+      \[
+        P(A \cap B) = P(A) P(B)
+      \]
+      <p>If \(A\) and \(B\) are independent, then \((A, B')\), \((A', B)\), and \((A', B')\) are also independent pairs.</p>
+
+      <p><strong>Pairwise vs. Mutual Independence (Three or More Events):</strong></p>
+      <ul>
+        <li>Events \(A, B, C\) are <strong>pairwise independent</strong> if \(P(A \cap B) = P(A)P(B)\), \(P(B \cap C) = P(B)P(C)\), and \(P(C \cap A) = P(C)P(A)\).</li>
+        <li>Events \(A, B, C\) are <strong>mutually independent</strong> if they are pairwise independent <em>and</em> satisfy the triple product condition:
+          \[
+            P(A \cap B \cap C) = P(A)P(B)P(C)
+          \]
+        </li>
+      </ul>
+      <div class="note-box">
+        <strong>Critical Distinctions:</strong>
+        <ul>
+          <li>Mutual independence implies pairwise independence, but <strong>pairwise independence does not imply mutual independence</strong>.</li>
+          <li><strong>Mutually exclusive vs. Independent:</strong> Mutually exclusive is a set-theoretic property (\(A \cap B = \emptyset\)), whereas independence is a probability-measure property (\(P(A \cap B) = P(A)P(B)\)). If \(P(A) &gt; 0\) and \(P(B) &gt; 0\), mutually exclusive events <em>cannot</em> be independent because \(0 \ne P(A)P(B)\).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Worked Examples: Conditional Probability, Independence &amp; Rules</h3>
+
+    <div class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <p><strong>Example 1: Conditional Probability via Reduced Sample Space</strong></p>
+      <p>A fair six-sided die is rolled three times independently. Given that the three outcomes are all distinct, find the probability that the sum of the three outcomes is \(9\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(B\) be the event that all three outcomes are distinct, and \(A\) be the event that the sum of the three outcomes is \(9\). Since all \(6^3 = 216\) ordered triples are equally likely, we can count outcomes directly in the reduced sample space \(B\).</p>
+      <p>The number of ordered triples with three distinct faces is:</p>
+      \[
+        n(B) = 6 \times 5 \times 4 = 120
+      \]
+      <p>Next, we list all unordered sets of three distinct integers \(\{a, b, c\} \subset \{1, 2, 3, 4, 5, 6\}\) satisfying \(a + b + c = 9\) (with \(a &lt; b &lt; c\)):</p>
+      <ul>
+        <li>If \(a = 1\): \(b + c = 8\) with \(1 &lt; b &lt; c \le 6\) gives \(\{1, 2, 6\}\) and \(\{1, 3, 5\}\).</li>
+        <li>If \(a = 2\): \(b + c = 7\) with \(2 &lt; b &lt; c \le 6\) gives \(\{2, 3, 4\}\).</li>
+        <li>If \(a \ge 3\): the minimum possible sum of three distinct integers is \(3 + 4 + 5 = 12 &gt; 9\), so no solutions exist.</li>
+      </ul>
+      <p>Each of the \(3\) valid unordered sets can be ordered in \(3! = 6\) ways. Hence, \(n(A \cap B) = 3 \times 6 = 18\).</p>
+      \[
+        P(A \mid B) = \frac{n(A \cap B)}{n(B)} = \frac{18}{120} = \frac{3}{20} = 0.15
+      \]
+    </div>
+
+    <div class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <p><strong>Example 2: Pairwise Independence Without Mutual Independence</strong></p>
+      <p>Two fair coins are tossed independently. Let \(E_1\) be the event that the first toss shows Heads, \(E_2\) be the event that the second toss shows Heads, and \(E_3\) be the event that both tosses yield the same face. Determine whether \(E_1, E_2, E_3\) are pairwise independent and whether they are mutually independent.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The sample space is \(\Omega = \{HH, HT, TH, TT\}\), with each outcome having probability \(1/4\).</p>
+      <ul>
+        <li>\(E_1 = \{HH, HT\} \implies P(E_1) = 1/2\)</li>
+        <li>\(E_2 = \{HH, TH\} \implies P(E_2) = 1/2\)</li>
+        <li>\(E_3 = \{HH, TT\} \implies P(E_3) = 1/2\)</li>
+      </ul>
+      <p>Checking pairwise intersections:</p>
+      \[
+        E_1 \cap E_2 = \{HH\} \implies P(E_1 \cap E_2) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = P(E_1)P(E_2)
+      \]
+      \[
+        E_2 \cap E_3 = \{HH\} \implies P(E_2 \cap E_3) = \frac{1}{4} = P(E_2)P(E_3)
+      \]
+      \[
+        E_1 \cap E_3 = \{HH\} \implies P(E_1 \cap E_3) = \frac{1}{4} = P(E_1)P(E_3)
+      \]
+      <p>All three pairs satisfy the product rule, so \(E_1, E_2, E_3\) are <strong>pairwise independent</strong>.</p>
+      <p>Checking the triple intersection:</p>
+      \[
+        E_1 \cap E_2 \cap E_3 = \{HH\} \implies P(E_1 \cap E_2 \cap E_3) = \frac{1}{4} \ne \left(\frac{1}{2}\right)^3 = \frac{1}{8}
+      \]
+      <p>Therefore, \(E_1, E_2, E_3\) are <strong>not mutually independent</strong>.</p>
+    </div>
+
+    <div class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <p><strong>Example 3: Multiplication Rule and Complement in Sequential Sampling</strong></p>
+      <p>A box contains \(5\) defective and \(10\) non-defective resistors. Three resistors are drawn sequentially without replacement. Find the probability that at least one drawn resistor is defective, and find the conditional probability that the first two are non-defective given that at least one of the three is defective.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(A\) be the event that at least one of the three resistors is defective, and \(B\) be the event that the first two resistors drawn are non-defective.</p>
+      <p>The complement \(A'\) is the event that all three resistors are non-defective. By the multiplication rule:</p>
+      \[
+        P(A') = \frac{10}{15} \times \frac{9}{14} \times \frac{8}{13} = \frac{2}{3} \times \frac{9}{14} \times \frac{8}{13} = \frac{24}{91}
+      \]
+      <p>Hence, the probability that at least one is defective is:</p>
+      \[
+        P(A) = 1 - P(A') = 1 - \frac{24}{91} = \frac{67}{91}
+      \]
+      <p>Now, the event \(A \cap B\) means the first two are non-defective and the third is defective:</p>
+      \[
+        P(A \cap B) = \frac{10}{15} \times \frac{9}{14} \times \frac{5}{13} = \frac{15}{91}
+      \]
+      <p>Therefore, the required conditional probability is:</p>
+      \[
+        P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{15/91}{67/91} = \frac{15}{67}
+      \]
+    </div>
+  </section>
+
+  <!-- SECTION 2: SYLLABUS ITEM 2 -->
+  <section id="sec-total-bayes">
+    <h2>2. Law of Total Probability and Bayes' Theorem</h2>
+
+    <div class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.1 Partition of a Sample Space and the Law of Total Probability</h3>
+      <p>A collection of events \(\{E_1, E_2, \dots, E_n\}\) forms a <strong>partition</strong> of the sample space \(\Omega\) if:</p>
+      <ol>
+        <li>They are pairwise mutually exclusive: \(E_i \cap E_j = \emptyset\) for all \(i \ne j\).</li>
+        <li>They are exhaustive: \(E_1 \cup E_2 \cup \dots \cup E_n = \Omega\).</li>
+        <li>Each event has positive probability: \(P(E_i) &gt; 0\) for all \(i = 1, 2, \dots, n\).</li>
+      </ol>
+      <p>Any arbitrary event \(A \subseteq \Omega\) can be decomposed into mutually exclusive pieces \(A = (A \cap E_1) \cup (A \cap E_2) \cup \dots \cup (A \cap E_n)\). Applying the addition rule and then the multiplication rule to each piece yields the <strong>Law of Total Probability</strong>:</p>
+
+      <div class="formula-box">
+        \[
+          P(A) = \sum_{i=1}^{n} P(A \cap E_i) = \sum_{i=1}^{n} P(E_i)\, P(A \mid E_i)
+        \]
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partition of sample space and Law of Total Probability">
+          <rect x="20" y="20" width="420" height="170" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+          <!-- Partition lines -->
+          <line x1="125" y1="20" x2="125" y2="190" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="230" y1="20" x2="230" y2="190" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <line x1="335" y1="20" x2="335" y2="190" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <!-- Labels for E1..E4 -->
+          <text x="72" y="42" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B">E₁</text>
+          <text x="177" y="42" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B">E₂</text>
+          <text x="282" y="42" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B">E₃</text>
+          <text x="387" y="42" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1E293B">E₄</text>
+          <!-- Event A -->
+          <ellipse cx="230" cy="115" rx="165" ry="48" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="72" y="120" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1E40AF">A ∩ E₁</text>
+          <text x="177" y="120" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1E40AF">A ∩ E₂</text>
+          <text x="282" y="120" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1E40AF">A ∩ E₃</text>
+          <text x="387" y="120" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1E40AF">A ∩ E₄</text>
+          <text x="424" y="180" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Ω</text>
+        </svg>
+        <div class="diagram-caption">Figure 2: Event \(A\) is sliced into disjoint intersections \(A \cap E_i\) across the partition \(\{E_1, E_2, E_3, E_4\}\).</div>
+      </div>
+    </div>
+
+    <div class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.2 Bayes' Theorem and Posterior Probability</h3>
+      <p>While the Law of Total Probability moves forward from causes \(E_i\) to an observed effect \(A\), <strong>Bayes' Theorem</strong> reverses the conditioning: given that effect \(A\) has occurred (with \(P(A) &gt; 0\)), it computes the updated probability that a specific cause \(E_k\) was responsible.</p>
+
+      <div class="formula-box">
+        <p><strong>Bayes' Theorem:</strong> For a partition \(\{E_1, E_2, \dots, E_n\}\) of \(\Omega\) and an event \(A\) with \(P(A) &gt; 0\),</p>
+        \[
+          P(E_k \mid A) = \frac{P(E_k \cap A)}{P(A)} = \frac{P(E_k)\, P(A \mid E_k)}{\sum_{i=1}^{n} P(E_i)\, P(A \mid E_i)}
+        \]
+      </div>
+
+      <p>In Bayesian terminology:</p>
+      <ul>
+        <li>\(P(E_k)\) is the <strong>prior probability</strong> of hypothesis \(E_k\) before observing \(A\).</li>
+        <li>\(P(A \mid E_k)\) is the <strong>likelihood</strong> of observing \(A\) under hypothesis \(E_k\).</li>
+        <li>\(P(E_k \mid A)\) is the <strong>posterior probability</strong> of \(E_k\) after observing \(A\).</li>
+      </ul>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Probability tree for Total Probability and Bayes Theorem">
+          <!-- Root -->
+          <circle cx="40" cy="110" r="5" fill="#1E293B"/>
+          <!-- First level branches -->
+          <line x1="45" y1="110" x2="175" y2="60" stroke="#2563EB" stroke-width="2"/>
+          <line x1="45" y1="110" x2="175" y2="160" stroke="#0D9488" stroke-width="2"/>
+          <text x="98" y="72" font-family="sans-serif" font-size="12" fill="#1D4ED8">P(E₁)</text>
+          <text x="98" y="156" font-family="sans-serif" font-size="12" fill="#0F766E">P(E₂)</text>
+          <!-- Nodes E1, E2 -->
+          <circle cx="180" cy="60" r="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="180" y="64" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1E3A8A">E₁</text>
+          <circle cx="180" cy="160" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="180" y="164" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#115E59">E₂</text>
+          <!-- Second level branches from E1 -->
+          <line x1="194" y1="60" x2="340" y2="32" stroke="#2563EB" stroke-width="2"/>
+          <line x1="194" y1="60" x2="340" y2="88" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="266" y="38" font-family="sans-serif" font-size="12" fill="#1D4ED8">P(A | E₁)</text>
+          <text x="266" y="88" font-family="sans-serif" font-size="12" fill="#64748B">P(A' | E₁)</text>
+          <!-- Second level branches from E2 -->
+          <line x1="194" y1="160" x2="340" y2="132" stroke="#0D9488" stroke-width="2"/>
+          <line x1="194" y1="160" x2="340" y2="188" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="266" y="138" font-family="sans-serif" font-size="12" fill="#0F766E">P(A | E₂)</text>
+          <text x="266" y="188" font-family="sans-serif" font-size="12" fill="#64748B">P(A' | E₂)</text>
+          <!-- Leaf labels -->
+          <text x="352" y="36" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A (via E₁)</text>
+          <text x="352" y="92" font-family="sans-serif" font-size="12" fill="#64748B">A' (via E₁)</text>
+          <text x="352" y="136" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A (via E₂)</text>
+          <text x="352" y="192" font-family="sans-serif" font-size="12" fill="#64748B">A' (via E₂)</text>
+        </svg>
+        <div class="diagram-caption">Figure 3: Probability tree for a two-event partition. Bayes' theorem divides the highlighted path \(E_1 \to A\) by the sum of all paths ending in \(A\).</div>
+      </div>
+
+      <div class="note-box">
+        <strong>Base-Rate Fallacy:</strong> Even when a diagnostic test has a very high sensitivity \(P(A \mid E_1)\) (say \(99\%\)), if the prior probability \(P(E_1)\) is very small (say \(0.1\%\)), the posterior probability \(P(E_1 \mid A)\) can still be quite small because false positives from the large \(E_2\) group dominate the denominator \(P(A)\).
+      </div>
+    </div>
+
+    <h3>Worked Examples: Total Probability and Bayes' Theorem</h3>
+
+    <div class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <p><strong>Example 4: Law of Total Probability in a Two-Stage Transfer</strong></p>
+      <p>Urn 1 contains \(4\) red and \(6\) blue balls. Urn 2 contains \(5\) red and \(3\) blue balls. One ball is drawn at random from Urn 1 and transferred into Urn 2 without observing its color. A ball is then drawn at random from Urn 2. Find the probability that the ball drawn from Urn 2 is red.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(E_1\) be the event that the transferred ball is red, and \(E_2\) be the event that the transferred ball is blue. Clearly \(\{E_1, E_2\}\) partitions the sample space of the first draw:</p>
+      \[
+        P(E_1) = \frac{4}{10} = \frac{2}{5}, \qquad P(E_2) = \frac{6}{10} = \frac{3}{5}
+      \]
+      <p>Let \(R\) be the event that the ball drawn from Urn 2 is red.</p>
+      <ul>
+        <li>If \(E_1\) occurs, Urn 2 has \(6\) red and \(3\) blue balls (\(9\) total), so \(P(R \mid E_1) = \frac{6}{9} = \frac{2}{3}\).</li>
+        <li>If \(E_2\) occurs, Urn 2 has \(5\) red and \(4\) blue balls (\(9\) total), so \(P(R \mid E_2) = \frac{5}{9}\).</li>
+      </ul>
+      <p>By the Law of Total Probability:</p>
+      \[
+        P(R) = P(E_1)P(R \mid E_1) + P(E_2)P(R \mid E_2) = \frac{2}{5}\cdot\frac{2}{3} + \frac{3}{5}\cdot\frac{5}{9} = \frac{4}{15} + \frac{1}{3} = \frac{9}{15} = \frac{3}{5} = 0.6
+      \]
+    </div>
+
+    <div class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <p><strong>Example 5: Posterior Probability via Bayes' Theorem</strong></p>
+      <p>A factory operates three machines \(M_1, M_2, M_3\) that produce \(50\%\), \(30\%\), and \(20\%\) of the total output, respectively. The proportions of defective items produced by \(M_1, M_2, M_3\) are \(2\%\), \(4\%\), and \(5\%\), respectively. An item selected at random from the combined output is found to be defective. Find the probability that it was manufactured by machine \(M_2\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(E_1, E_2, E_3\) be the events that the selected item was produced by \(M_1, M_2, M_3\) respectively, and let \(D\) be the event that the item is defective. We are given:</p>
+      \[
+        P(E_1) = 0.50, \quad P(E_2) = 0.30, \quad P(E_3) = 0.20
+      \]
+      \[
+        P(D \mid E_1) = 0.02, \quad P(D \mid E_2) = 0.04, \quad P(D \mid E_3) = 0.05
+      \]
+      <p>First, compute the total probability of a defective item:</p>
+      \[
+        P(D) = (0.50)(0.02) + (0.30)(0.04) + (0.20)(0.05) = 0.010 + 0.012 + 0.010 = 0.032
+      \]
+      <p>By Bayes' Theorem:</p>
+      \[
+        P(E_2 \mid D) = \frac{P(E_2)P(D \mid E_2)}{P(D)} = \frac{0.012}{0.032} = \frac{12}{32} = \frac{3}{8} = 0.375
+      \]
+    </div>
+  </section>
+
+  <!-- SECTION 3: SYLLABUS ITEM 3 -->
+  <section id="sec-random-variables">
+    <h2>3. Random Variables, Mean, and Variance</h2>
+
+    <div class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.1 Discrete Random Variables and Probability Distributions</h3>
+      <p>A <strong>random variable</strong> \(X\) is a real-valued function \(X: \Omega \to \mathbb{R}\) that assigns a numerical value to each outcome of a random experiment. A random variable is <strong>discrete</strong> if it takes a finite or countably infinite set of distinct values \(\{x_1, x_2, \dots\}\).</p>
+
+      <div class="formula-box">
+        <p><strong>Probability Mass Function (PMF):</strong> \(p(x_i) = P(X = x_i)\), satisfying:</p>
+        \[
+          p(x_i) \ge 0 \quad \text{for all } i, \qquad \sum_{i} p(x_i) = 1
+        \]
+        <p><strong>Cumulative Distribution Function (CDF):</strong> \(F(x) = P(X \le x) = \sum_{x_i \le x} p(x_i)\)</p>
+      </div>
+
+      <p><strong>Bernoulli and Binomial Random Variables (Key Discrete Models):</strong></p>
+      <ul>
+        <li><strong>Bernoulli Trial:</strong> An experiment with two outcomes, success (\(X = 1\)) with probability \(p\) and failure (\(X = 0\)) with probability \(q = 1 - p\).</li>
+        <li><strong>Binomial Distribution \(X \sim B(n, p)\):</strong> The total number of successes in \(n\) independent Bernoulli trials, each with success probability \(p\). Its PMF is:
+          \[
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}, \qquad k \in \{0, 1, \dots, n\}
+          \]
+        </li>
+      </ul>
+    </div>
+
+    <div class="card concept-card" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.2 Mean (Expected Value), Variance, and Standard Deviation</h3>
+      <p>The <strong>mean</strong> (or <strong>expected value</strong>) of a discrete random variable \(X\) is the probability-weighted average of its values. Physically, if we place point masses \(p(x_i)\) at positions \(x_i\) on a weightless rod, \(E(X)\) is the center of mass (balance point).</p>
+
+      <div class="formula-box">
+        <p><strong>Mean (Expected Value):</strong></p>
+        \[
+          \mu = E(X) = \sum_{i} x_i\, p(x_i)
+        \]
+        <p><strong>Expectation of a Function \(g(X)\):</strong></p>
+        \[
+          E[g(X)] = \sum_{i} g(x_i)\, p(x_i)
+        \]
+        <p><strong>Variance and Standard Deviation:</strong></p>
+        \[
+          \sigma^2 = \mathrm{Var}(X) = E\big[(X - \mu)^2\big] = \sum_{i} (x_i - \mu)^2 p(x_i) = E(X^2) - \big[E(X)\big]^2
+        \]
+        \[
+          \sigma = \sqrt{\mathrm{Var}(X)}
+        \]
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 460 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PMF bar chart showing expected value as balance point">
+          <!-- Axes -->
+          <line x1="45" y1="150" x2="425" y2="150" stroke="#1E293B" stroke-width="2"/>
+          <line x1="45" y1="25" x2="45" y2="150" stroke="#1E293B" stroke-width="2"/>
+          <text x="20" y="34" font-family="sans-serif" font-size="12" fill="#475569">P(X)</text>
+          <!-- Bars for X = 0, 1, 2, 3 with probs 1/8, 2/8, 3/8, 2/8 -->
+          <rect x="85" y="120" width="36" height="30" fill="#2563EB" fill-opacity="0.8"/>
+          <rect x="165" y="90" width="36" height="60" fill="#2563EB" fill-opacity="0.8"/>
+          <rect x="245" y="60" width="36" height="90" fill="#2563EB" fill-opacity="0.8"/>
+          <rect x="325" y="90" width="36" height="60" fill="#2563EB" fill-opacity="0.8"/>
+          <!-- Bar value labels -->
+          <text x="103" y="114" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1E293B">1/8</text>
+          <text x="183" y="84" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1E293B">2/8</text>
+          <text x="263" y="54" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1E293B">3/8</text>
+          <text x="343" y="84" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1E293B">2/8</text>
+          <!-- X ticks -->
+          <text x="103" y="168" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1E293B">0</text>
+          <text x="183" y="168" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1E293B">1</text>
+          <text x="263" y="168" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1E293B">2</text>
+          <text x="343" y="168" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1E293B">3</text>
+          <!-- Fulcrum at E(X) = 1.75 (between 183 and 263, 75% of way = 243) -->
+          <polygon points="243,152 233,172 253,172" fill="#0D9488"/>
+          <text x="243" y="190" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F766E">μ = E(X) = 1.75</text>
+        </svg>
+        <div class="diagram-caption">Figure 4: PMF bar chart for a discrete random variable; the mean \(\mu = E(X)\) acts as the center of mass.</div>
+      </div>
+
+      <p><strong>Essential Properties of Expectation and Variance:</strong></p>
+      <ul>
+        <li><strong>Linearity of Expectation (Always Valid):</strong> For constants \(a, b \in \mathbb{R}\), \(E(aX + b) = a E(X) + b\). Furthermore, for <em>any</em> two random variables \(X\) and \(Y\) (even if dependent),
+          \[
+            E(X + Y) = E(X) + E(Y)
+          \]
+        </li>
+        <li><strong>Scaling and Shifting Variance:</strong> Adding a constant shifts the distribution without changing its spread, while multiplying by \(a\) scales the spread by \(|a|\) and the variance by \(a^2\):
+          \[
+            \mathrm{Var}(aX + b) = a^2 \mathrm{Var}(X)
+          \]
+        </li>
+        <li><strong>Non-negativity:</strong> \(\mathrm{Var}(X) \ge 0\), with \(\mathrm{Var}(X) = 0\) if and only if \(X\) is constant with probability \(1\).</li>
+        <li><strong>Sums of Independent Random Variables:</strong> If \(X\) and \(Y\) are independent, then \(E(XY) = E(X)E(Y)\) and
+          \[
+            \mathrm{Var}(X \pm Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)
+          \]
+          (Notice the \(+\) sign on the right even for \(X - Y\), because \(\mathrm{Var}(-Y) = (-1)^2 \mathrm{Var}(Y) = \mathrm{Var}(Y)\).)
+        </li>
+        <li><strong>Mean and Variance of Binomial \(X \sim B(n, p)\):</strong> Writing \(X = \sum_{i=1}^n I_i\) where \(I_i\) are independent Bernoulli(\(p\)) indicators with \(E(I_i) = p\) and \(\mathrm{Var}(I_i) = p(1-p)\), we obtain:
+          \[
+            E(X) = np, \qquad \mathrm{Var}(X) = np(1 - p)
+          \]
+        </li>
+      </ul>
+    </div>
+
+    <h3>Worked Examples: Random Variables, Mean, and Variance</h3>
+
+    <div class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <p><strong>Example 6: Computing Mean, Variance, and Linearly Transformed Variance</strong></p>
+      <p>A discrete random variable \(X\) takes values in \(\{0, 1, 2, 3\}\) with \(P(X = x) = c(x + 1)\) for \(x \in \{0, 1, 2\}\) and \(P(X = 3) = 2c\). Find the constant \(c\), \(E(X)\), \(\mathrm{Var}(X)\), and \(\mathrm{Var}(3X - 5)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since total probability must equal \(1\):</p>
+      \[
+        c(1) + c(2) + c(3) + 2c = 8c = 1 \implies c = \frac{1}{8}
+      \]
+      <p>Thus \(p(0) = \frac{1}{8}\), \(p(1) = \frac{2}{8}\), \(p(2) = \frac{3}{8}\), and \(p(3) = \frac{2}{8}\).</p>
+      <p>Computing the first and second moments:</p>
+      \[
+        E(X) = 0\left(\frac{1}{8}\right) + 1\left(\frac{2}{8}\right) + 2\left(\frac{3}{8}\right) + 3\left(\frac{2}{8}\right) = \frac{14}{8} = \frac{7}{4} = 1.75
+      \]
+      \[
+        E(X^2) = 0^2\left(\frac{1}{8}\right) + 1^2\left(\frac{2}{8}\right) + 2^2\left(\frac{3}{8}\right) + 3^2\left(\frac{2}{8}\right) = \frac{2 + 12 + 18}{8} = \frac{32}{8} = 4
+      \]
+      <p>Therefore:</p>
+      \[
+        \mathrm{Var}(X) = E(X^2) - \big[E(X)\big]^2 = 4 - \left(\frac{7}{4}\right)^2 = 4 - \frac{49}{16} = \frac{15}{16} = 0.9375
+      \]
+      <p>Finally, using \(\mathrm{Var}(aX + b) = a^2 \mathrm{Var}(X)\):</p>
+      \[
+        \mathrm{Var}(3X - 5) = 3^2 \mathrm{Var}(X) = 9 \times \frac{15}{16} = \frac{135}{16} = 8.4375
+      \]
+    </div>
+
+    <div class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+      <p><strong>Example 7: Mean and Variance in Sampling Without Replacement</strong></p>
+      <p>An urn contains \(4\) white and \(6\) black balls. Three balls are drawn at random without replacement. Let \(X\) denote the number of white balls drawn. Find \(E(X)\) and \(\mathrm{Var}(X)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>There are \(\binom{10}{3} = 120\) equally likely selections. The PMF of \(X\) is:</p>
+      \[
+        P(X = 0) = \frac{\binom{6}{3}}{120} = \frac{20}{120} = \frac{1}{6}, \qquad P(X = 1) = \frac{\binom{4}{1}\binom{6}{2}}{120} = \frac{60}{120} = \frac{1}{2}
+      \]
+      \[
+        P(X = 2) = \frac{\binom{4}{2}\binom{6}{1}}{120} = \frac{36}{120} = \frac{3}{10}, \qquad P(X = 3) = \frac{\binom{4}{3}}{120} = \frac{4}{120} = \frac{1}{30}
+      \]
+      <p>Computing \(E(X)\) and \(E(X^2)\):</p>
+      \[
+        E(X) = 0\left(\frac{1}{6}\right) + 1\left(\frac{1}{2}\right) + 2\left(\frac{3}{10}\right) + 3\left(\frac{1}{30}\right) = 0.5 + 0.6 + 0.1 = 1.2 = \frac{6}{5}
+      \]
+      \[
+        E(X^2) = 0 + 1\left(\frac{1}{2}\right) + 4\left(\frac{3}{10}\right) + 9\left(\frac{1}{30}\right) = 0.5 + 1.2 + 0.3 = 2.0
+      \]
+      \[
+        \mathrm{Var}(X) = E(X^2) - \big[E(X)\big]^2 = 2 - (1.2)^2 = 2 - 1.44 = 0.56 = \frac{14}{25}
+      \]
+      <p><em>Alternative Check for \(E(X)\):</em> Let \(I_k = 1\) if the \(k\)-th ball drawn is white and \(0\) otherwise (\(k = 1, 2, 3\)). By symmetry, \(E(I_k) = P(I_k = 1) = \frac{4}{10} = 0.4\). By linearity of expectation (valid even though \(I_1, I_2, I_3\) are dependent!), \(E(X) = E(I_1) + E(I_2) + E(I_3) = 3(0.4) = 1.2\).</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PRACTICE QUESTIONS -->
+  <section id="sec-practice">
+    <h2>4. Practice Questions</h2>
+    <p><em>Note:</em> These are original practice questions designed for JEE Advanced preparation. Read the response type specified for each question carefully before solving. For numerical-value questions, give the exact integer or decimal value as requested.</p>
+
+    <!-- Q1 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">Question 1 <span class="q-type">Single-Correct MCQ</span></div>
+      <p>Two fair six-sided dice are rolled. Given that the sum of the two numbers is at least \(9\), what is the probability that at least one die shows a \(6\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{3}{5}\)</li>
+        <li>(B) \(\frac{7}{10}\)</li>
+        <li>(C) \(\frac{2}{3}\)</li>
+        <li>(D) \(\frac{5}{9}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{7}{10}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(B\) be the event that the sum is at least \(9\), and \(A\) be the event that at least one die shows \(6\). Listing ordered pairs \((d_1, d_2)\) in \(B\):
+        <ul>
+          <li>Sum \(9\): \((3,6), (4,5), (5,4), (6,3)\) — \(4\) outcomes (\(2\) with a \(6\)).</li>
+          <li>Sum \(10\): \((4,6), (5,5), (6,4)\) — \(3\) outcomes (\(2\) with a \(6\)).</li>
+          <li>Sum \(11\): \((5,6), (6,5)\) — \(2\) outcomes (\(2\) with a \(6\)).</li>
+          <li>Sum \(12\): \((6,6)\) — \(1\) outcome (\(1\) with a \(6\)).</li>
+        </ul>
+        Thus \(n(B) = 4 + 3 + 2 + 1 = 10\) and \(n(A \cap B) = 2 + 2 + 2 + 1 = 7\). Hence \(P(A \mid B) = \frac{7}{10}\).
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">Question 2 <span class="q-type">Single-Correct MCQ</span></div>
+      <p>Three students \(S_1, S_2, S_3\) independently attempt a mathematics problem with probabilities of success \(\frac{1}{2}, \frac{1}{3}, \frac{1}{4}\), respectively. Given that the problem is solved, what is the probability that it was solved by <em>exactly one</em> student?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{11}{24}\)</li>
+        <li>(B) \(\frac{11}{18}\)</li>
+        <li>(C) \(\frac{5}{12}\)</li>
+        <li>(D) \(\frac{13}{18}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{11}{18}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(A\) be the event that the problem is solved, and \(B\) be the event that exactly one student solves it (note \(B \subseteq A\)).
+        \[
+          P(A) = 1 - \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{4}\right) = 1 - \frac{1}{2}\cdot\frac{2}{3}\cdot\frac{3}{4} = 1 - \frac{1}{4} = \frac{3}{4}
+        \]
+        \[
+          P(B) = \frac{1}{2}\cdot\frac{2}{3}\cdot\frac{3}{4} + \frac{1}{2}\cdot\frac{1}{3}\cdot\frac{3}{4} + \frac{1}{2}\cdot\frac{2}{3}\cdot\frac{1}{4} = \frac{6 + 3 + 2}{24} = \frac{11}{24}
+        \]
+        Therefore, \(P(B \mid A) = \frac{P(B)}{P(A)} = \frac{11/24}{3/4} = \frac{11}{18}\).
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">Question 3 <span class="q-type">Multiple-Correct MCQ (One or more than one correct)</span></div>
+      <p>Let \(A\) and \(B\) be two events such that \(0 &lt; P(A) &lt; 1\) and \(0 &lt; P(B) &lt; 1\). Which of the following statements is/are necessarily true?</p>
+      <ul class="options-list">
+        <li>(A) If \(A\) and \(B\) are mutually exclusive, they cannot be independent.</li>
+        <li>(B) If \(A\) and \(B\) are independent, then \(A'\) and \(B'\) are also independent.</li>
+        <li>(C) If \(P(A \mid B) = P(A \mid B')\), then \(A\) and \(B\) are independent.</li>
+        <li>(D) If \(P(A \cup B) = P(A) + P(B)\), then \(P(A \mid B) = P(A)\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li><strong>(A) True:</strong> Mutually exclusive means \(P(A \cap B) = 0\), whereas \(P(A)P(B) &gt; 0\). Thus \(P(A \cap B) \ne P(A)P(B)\).</li>
+          <li><strong>(B) True:</strong> \(P(A' \cap B') = 1 - P(A \cup B) = 1 - P(A) - P(B) + P(A)P(B) = (1 - P(A))(1 - P(B)) = P(A')P(B')\).</li>
+          <li><strong>(C) True:</strong> Let \(P(A \mid B) = P(A \mid B') = k\). Then \(P(A) = P(A \cap B) + P(A \cap B') = kP(B) + kP(B') = k = P(A \mid B)\), so \(A\) and \(B\) are independent.</li>
+          <li><strong>(D) False:</strong> \(P(A \cup B) = P(A) + P(B) \implies P(A \cap B) = 0 \implies P(A \mid B) = 0 \ne P(A)\).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">Question 4 <span class="q-type">Numerical Value (Exact Integer)</span></div>
+      <p>A fair six-sided die is rolled \(4\) times independently. Let \(p\) be the probability that the maximum number appearing on the \(4\) rolls is \(5\). Find the exact integer value of \(1296 p\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(369\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total equally likely outcomes \(= 6^4 = 1296\). Let \(M\) be the maximum of the \(4\) rolls.
+        <ul>
+          <li>Outcomes with \(M \le 5\) (all \(4\) rolls in \(\{1, 2, 3, 4, 5\}\)): \(5^4 = 625\).</li>
+          <li>Outcomes with \(M \le 4\) (all \(4\) rolls in \(\{1, 2, 3, 4\}\)): \(4^4 = 256\).</li>
+        </ul>
+        The event \(\{M = 5\}\) is \(\{M \le 5\} \setminus \{M \le 4\}\), so the number of favorable outcomes is \(625 - 256 = 369\). Therefore, \(1296 p = 369\).
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">Question 5 <span class="q-type">Single-Correct MCQ</span></div>
+      <p>An electrical circuit consists of three switches \(S_1, S_2, S_3\) that operate independently, each closing with probability \(p\) (\(0 &lt; p &lt; 1\)). Switches \(S_1\) and \(S_2\) are connected in parallel, and this parallel combination is connected in series with \(S_3\). If the probability that current flows through the circuit is \(\frac{7}{64}\), find \(p\).</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{8}\)</li>
+        <li>(B) \(\frac{1}{4}\)</li>
+        <li>(C) \(\frac{1}{2}\)</li>
+        <li>(D) \(\frac{3}{4}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{4}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Current flows through the parallel block \((S_1, S_2)\) with probability \(1 - (1 - p)^2 = 2p - p^2\). Since this block is in series with \(S_3\) and all switches are independent:
+        \[
+          P(\text{flow}) = (2p - p^2)p = 2p^2 - p^3 = \frac{7}{64}
+        \]
+        Rearranging gives \(64p^3 - 128p^2 + 7 = 0\). Testing \(p = \frac{1}{4}\): \(64\left(\frac{1}{64}\right) - 128\left(\frac{1}{16}\right) + 7 = 1 - 8 + 7 = 0\). Factoring out \((4p - 1)\) gives \((4p - 1)(16p^2 - 28p - 7) = 0\). The quadratic factor has roots \(\frac{7 \pm \sqrt{77}}{8}\), neither of which lies in \((0, 1)\). Hence \(p = \frac{1}{4}\) is the unique solution.
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">Question 6 <span class="q-type">Single-Correct MCQ</span></div>
+      <p>Bag A contains \(3\) white and \(2\) black balls, while Bag B contains \(2\) white and \(4\) black balls. A fair coin is tossed. If it lands Heads, a ball is drawn at random from Bag A; if it lands Tails, a ball is drawn at random from Bag B. Find the probability that the drawn ball is white.</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{7}{15}\)</li>
+        <li>(B) \(\frac{8}{15}\)</li>
+        <li>(C) \(\frac{1}{2}\)</li>
+        <li>(D) \(\frac{11}{30}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{7}{15}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(E_A\) and \(E_B\) be the events of choosing Bag A and Bag B, so \(P(E_A) = P(E_B) = \frac{1}{2}\). By the Law of Total Probability:
+        \[
+          P(W) = P(E_A)P(W \mid E_A) + P(E_B)P(W \mid E_B) = \frac{1}{2}\cdot\frac{3}{5} + \frac{1}{2}\cdot\frac{2}{6} = \frac{3}{10} + \frac{1}{6} = \frac{14}{30} = \frac{7}{15}
+        \]
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">Question 7 <span class="q-type">Single-Correct MCQ</span></div>
+      <p>From a standard \(52\)-card deck, one card is lost. From the remaining \(51\) cards, two cards are drawn simultaneously at random and both are found to be spades. Find the probability that the lost card was a spade.</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{11}{50}\)</li>
+        <li>(B) \(\frac{13}{50}\)</li>
+        <li>(C) \(\frac{11}{39}\)</li>
+        <li>(D) \(\frac{1}{4}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{11}{50}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(E_1\) be the event that the lost card is a spade (\(P(E_1) = \frac{13}{52} = \frac{1}{4}\)) and \(E_2\) be the event that it is not a spade (\(P(E_2) = \frac{3}{4}\)). Let \(A\) be the event that both drawn cards are spades.
+        \[
+          P(A \mid E_1) = \frac{\binom{12}{2}}{\binom{51}{2}} = \frac{66}{\binom{51}{2}}, \qquad P(A \mid E_2) = \frac{\binom{13}{2}}{\binom{51}{2}} = \frac{78}{\binom{51}{2}}
+        \]
+        By Bayes' Theorem:
+        \[
+          P(E_1 \mid A) = \frac{\frac{1}{4}\cdot 66}{\frac{1}{4}\cdot 66 + \frac{3}{4}\cdot 78} = \frac{66}{66 + 234} = \frac{66}{300} = \frac{11}{50}
+        \]
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">Question 8 <span class="q-type">Numerical Value (Exact Integer)</span></div>
+      <p>A box contains \(3\) coins: two are fair, and one is two-headed (always lands Heads). A coin is selected at random and tossed twice, landing Heads both times. If the probability that the selected coin is the two-headed coin is \(\frac{p}{q}\) in lowest terms (with \(\gcd(p, q) = 1\)), find \(p + q\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(T\) be the event that the two-headed coin is chosen (\(P(T) = \frac{1}{3}\)), and \(F\) be the event that a fair coin is chosen (\(P(F) = \frac{2}{3}\)). Let \(H_2\) be the event of getting two Heads. Then \(P(H_2 \mid T) = 1\) and \(P(H_2 \mid F) = \frac{1}{4}\). By Bayes' Theorem:
+        \[
+          P(T \mid H_2) = \frac{\frac{1}{3}\cdot 1}{\frac{2}{3}\cdot\frac{1}{4} + \frac{1}{3}\cdot 1} = \frac{1/3}{1/6 + 1/3} = \frac{1/3}{1/2} = \frac{2}{3}
+        \]
+        Thus \(p = 2, q = 3\), giving \(p + q = 5\).
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-header">Question 9 <span class="q-type">Multiple-Correct MCQ (One or more than one correct)</span></div>
+      <p>A binary communication channel transmits bit \(0\) with probability \(0.6\) and bit \(1\) with probability \(0.4\). Due to channel noise, a transmitted \(0\) is received as \(0\) with probability \(0.9\) (and as \(1\) with probability \(0.1\)), while a transmitted \(1\) is received as \(1\) with probability \(0.8\) (and as \(0\) with probability \(0.2\)). Which of the following statements is/are true?</p>
+      <ul class="options-list">
+        <li>(A) The probability that a received bit is \(1\) is \(0.38\).</li>
+        <li>(B) Given that a received bit is \(1\), the probability that \(1\) was transmitted is \(\frac{16}{19}\).</li>
+        <li>(C) Given that a received bit is \(0\), the probability that \(0\) was transmitted is \(\frac{27}{31}\).</li>
+        <li>(D) The probability of a transmission error is \(0.15\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(T_0, T_1\) denote transmitting \(0, 1\), and \(R_0, R_1\) denote receiving \(0, 1\).
+        <ul>
+          <li><strong>(A) True:</strong> \(P(R_1) = P(T_0)P(R_1 \mid T_0) + P(T_1)P(R_1 \mid T_1) = 0.6(0.1) + 0.4(0.8) = 0.06 + 0.32 = 0.38\).</li>
+          <li><strong>(B) True:</strong> \(P(T_1 \mid R_1) = \frac{0.32}{0.38} = \frac{32}{38} = \frac{16}{19}\).</li>
+          <li><strong>(C) True:</strong> \(P(R_0) = 1 - 0.38 = 0.62\), and \(P(T_0 \cap R_0) = 0.6(0.9) = 0.54\). Thus \(P(T_0 \mid R_0) = \frac{0.54}{0.62} = \frac{27}{31}\).</li>
+          <li><strong>(D) False:</strong> \(P(\text{error}) = P(T_0 \cap R_1) + P(T_1 \cap R_0) = 0.6(0.1) + 0.4(0.2) = 0.06 + 0.08 = 0.14 \ne 0.15\).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">Question 10 <span class="q-type">Single-Correct MCQ</span></div>
+      <p>An urn initially contains \(2\) red and \(2\) blue balls. A ball is drawn at random; if it is red, it is returned to the urn along with one additional red ball; if it is blue, it is returned along with one additional blue ball. A second ball is then drawn at random and found to be red. Find the probability that the first ball drawn was blue.</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{5}\)</li>
+        <li>(B) \(\frac{2}{5}\)</li>
+        <li>(C) \(\frac{3}{5}\)</li>
+        <li>(D) \(\frac{1}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{2}{5}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(R_1, B_1\) be the events that the first ball is red or blue, respectively (\(P(R_1) = P(B_1) = \frac{1}{2}\)), and \(R_2\) be the event that the second ball is red.
+        <ul>
+          <li>Given \(R_1\), the urn has \(3\) red and \(2\) blue balls, so \(P(R_2 \mid R_1) = \frac{3}{5}\).</li>
+          <li>Given \(B_1\), the urn has \(2\) red and \(3\) blue balls, so \(P(R_2 \mid B_1) = \frac{2}{5}\).</li>
+        </ul>
+        By Bayes' Theorem:
+        \[
+          P(B_1 \mid R_2) = \frac{\frac{1}{2}\cdot\frac{2}{5}}{\frac{1}{2}\cdot\frac{3}{5} + \frac{1}{2}\cdot\frac{2}{5}} = \frac{2}{3 + 2} = \frac{2}{5}
+        \]
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">Question 11 <span class="q-type">Single-Correct MCQ</span></div>
+      <p>A discrete random variable \(X\) has probability mass function \(P(X = k) = \frac{k}{10}\) for \(k \in \{1, 2, 3, 4\}\) and \(0\) otherwise. Find the ordered pair \(\big(E(X),\, \mathrm{Var}(X)\big)\).</p>
+      <ul class="options-list">
+        <li>(A) \((3,\, 1)\)</li>
+        <li>(B) \((2.5,\, 1.25)\)</li>
+        <li>(C) \((3,\, 2)\)</li>
+        <li>(D) \((2.5,\, 1)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((3,\, 1)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> First verify \(\sum_{k=1}^4 \frac{k}{10} = \frac{1 + 2 + 3 + 4}{10} = 1\). Now compute the moments:
+        \[
+          E(X) = \sum_{k=1}^{4} k\cdot\frac{k}{10} = \frac{1 + 4 + 9 + 16}{10} = \frac{30}{10} = 3
+        \]
+        \[
+          E(X^2) = \sum_{k=1}^{4} k^2\cdot\frac{k}{10} = \frac{1 + 8 + 27 + 64}{10} = \frac{100}{10} = 10
+        \]
+        \[
+          \mathrm{Var}(X) = E(X^2) - \big[E(X)\big]^2 = 10 - 3^2 = 1
+        \]
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">Question 12 <span class="q-type">Numerical Value (Exact Integer)</span></div>
+      <p>For a Binomial random variable \(X \sim B(n, p)\) with \(0 &lt; p &lt; 1\), the sum of its mean and variance is \(\frac{10}{3}\), and the product of its mean and variance is \(\frac{8}{3}\). Find the value of \(n\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(\mu = np\) and \(\sigma^2 = npq\) where \(q = 1 - p\). Since \(0 &lt; p &lt; 1\), we have \(0 &lt; q &lt; 1\), so \(\sigma^2 &lt; \mu\). The numbers \(\mu\) and \(\sigma^2\) are roots of:
+        \[
+          t^2 - \frac{10}{3}t + \frac{8}{3} = 0 \implies 3t^2 - 10t + 8 = 0 \implies (3t - 4)(t - 2) = 0
+        \]
+        Since \(\mu &gt; \sigma^2\), we must have \(\mu = 2\) and \(\sigma^2 = \frac{4}{3}\). Dividing gives \(q = \frac{\sigma^2}{\mu} = \frac{4/3}{2} = \frac{2}{3}\), so \(p = 1 - q = \frac{1}{3}\). Finally, \(np = 2 \implies n\left(\frac{1}{3}\right) = 2 \implies n = 6\).
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">Question 13 <span class="q-type">Multiple-Correct MCQ (One or more than one correct)</span></div>
+      <p>Let \(X\) be a discrete random variable with \(E(X) = 4\) and \(\mathrm{Var}(X) = 9\). Define \(Y = 2X - 3\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(E(Y) = 5\)</li>
+        <li>(B) \(\mathrm{Var}(Y) = 36\)</li>
+        <li>(C) \(E(X^2) = 25\)</li>
+        <li>(D) \(E(Y^2) = 58\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li><strong>(A) True:</strong> \(E(Y) = 2E(X) - 3 = 2(4) - 3 = 5\).</li>
+          <li><strong>(B) True:</strong> \(\mathrm{Var}(Y) = 2^2 \mathrm{Var}(X) = 4 \times 9 = 36\).</li>
+          <li><strong>(C) True:</strong> \(E(X^2) = \mathrm{Var}(X) + [E(X)]^2 = 9 + 4^2 = 25\).</li>
+          <li><strong>(D) False:</strong> \(E(Y^2) = \mathrm{Var}(Y) + [E(Y)]^2 = 36 + 5^2 = 61 \ne 58\).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="q-header">Question 14 <span class="q-type">Numerical Value (Exact Integer)</span></div>
+      <p>A fair coin is tossed repeatedly until a Head appears or until \(4\) tosses have been completed, whichever occurs first. Let \(X\) be the total number of tosses performed. Find the exact integer value of \(16\, E(X)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(30\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The possible values of \(X\) and their probabilities are:
+        <ul>
+          <li>\(X = 1\) (outcome \(H\)): \(P(X = 1) = \frac{1}{2}\)</li>
+          <li>\(X = 2\) (outcome \(TH\)): \(P(X = 2) = \frac{1}{4}\)</li>
+          <li>\(X = 3\) (outcome \(TTH\)): \(P(X = 3) = \frac{1}{8}\)</li>
+          <li>\(X = 4\) (outcomes \(TTTH\) or \(TTTT\)): \(P(X = 4) = \frac{1}{16} + \frac{1}{16} = \frac{1}{8}\)</li>
+        </ul>
+        Computing the expected value:
+        \[
+          E(X) = 1\left(\frac{1}{2}\right) + 2\left(\frac{1}{4}\right) + 3\left(\frac{1}{8}\right) + 4\left(\frac{1}{8}\right) = \frac{4 + 4 + 3 + 4}{8} = \frac{15}{8}
+        \]
+        Therefore, \(16\, E(X) = 16 \times \frac{15}{8} = 30\).
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+      <div class="q-header">Question 15 <span class="q-type">Numerical Value (Exact Integer)</span></div>
+      <p>A player rolls a fair six-sided die once. If the outcome \(k\) is prime (\(2, 3, 5\)), the player wins \(k\) rupees; if \(k\) is composite (\(4, 6\)), the player loses \(k\) rupees; if \(k = 1\), the player neither wins nor loses (\(0\) rupees). Let \(X\) be the net gain in rupees. Find \(\mathrm{Var}(X)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(15\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Each face occurs with probability \(\frac{1}{6}\), mapping to \(X \in \{0, +2, +3, -4, +5, -6\}\).
+        \[
+          E(X) = \frac{0 + 2 + 3 - 4 + 5 - 6}{6} = \frac{0}{6} = 0
+        \]
+        \[
+          E(X^2) = \frac{0^2 + 2^2 + 3^2 + (-4)^2 + 5^2 + (-6)^2}{6} = \frac{0 + 4 + 9 + 16 + 25 + 36}{6} = \frac{90}{6} = 15
+        \]
+        Hence \(\mathrm{Var}(X) = E(X^2) - [E(X)]^2 = 15 - 0 = 15\).
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="card question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,3">
+      <div class="q-header">Question 16 <span class="q-type">Matching-List Question</span></div>
+      <p>Match each quantity in <strong>Column I</strong> with its exact value in <strong>Column II</strong>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column I</th>
+            <th>Column II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>(P)</strong> Two fair dice are rolled. Probability that the sum is \(7\), given that the two dice show different numbers.</td>
+            <td><strong>(1)</strong> \(\frac{1}{5}\)</td>
+          </tr>
+          <tr>
+            <td><strong>(Q)</strong> Variance of the number of Heads obtained in \(3\) independent tosses of a fair coin.</td>
+            <td><strong>(2)</strong> \(\frac{1}{4}\)</td>
+          </tr>
+          <tr>
+            <td><strong>(R)</strong> Urn I has \(1\) white, \(2\) black balls; Urn II has \(2\) white, \(1\) black ball. An urn is chosen at random and a drawn ball is white. Probability it came from Urn II.</td>
+            <td><strong>(3)</strong> \(\frac{2}{3}\)</td>
+          </tr>
+          <tr>
+            <td><strong>(S)</strong> Events \(A, B\) are independent with \(P(A) = \frac{1}{3}\) and \(P(A \cup B) = \frac{1}{2}\). Value of \(P(B)\).</td>
+            <td><strong>(4)</strong> \(\frac{3}{4}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="answer-box" data-tutorial-part="answer">Answer: P → (1), Q → (4), R → (3), S → (2)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li><strong>(P) → (1):</strong> There are \(36 - 6 = 30\) outcomes with distinct faces. All \(6\) outcomes summing to \(7\) — \((1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\) — have distinct faces. Thus the conditional probability is \(\frac{6}{30} = \frac{1}{5}\).</li>
+          <li><strong>(Q) → (4):</strong> \(X \sim B(3, 1/2)\), so \(\mathrm{Var}(X) = 3 \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{3}{4}\).</li>
+          <li><strong>(R) → (3):</strong> By Bayes' Theorem, \(P(\text{Urn II} \mid W) = \frac{\frac{1}{2}\cdot\frac{2}{3}}{\frac{1}{2}\cdot\frac{1}{3} + \frac{1}{2}\cdot\frac{2}{3}} = \frac{2}{1 + 2} = \frac{2}{3}\).</li>
+          <li><strong>(S) → (2):</strong> \(P(A \cup B) = P(A) + P(B) - P(A)P(B) \implies \frac{1}{2} = \frac{1}{3} + P(B)\left(1 - \frac{1}{3}\right) \implies \frac{1}{6} = \frac{2}{3}P(B) \implies P(B) = \frac{1}{4}\).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PITFALLS AND RECAP -->
+  <section id="sec-recap">
+    <h2>5. Common Pitfalls &amp; Revision Recap</h2>
+    <ul>
+      <li><strong>Never confuse \(P(A \mid B)\) with \(P(B \mid A)\):</strong> They are related by Bayes' Theorem, \(P(A \mid B)P(B) = P(B \mid A)P(A)\), and are equal only when \(P(A) = P(B)\).</li>
+      <li><strong>Mutually exclusive \(\ne\) independent:</strong> For events with positive probability, mutual exclusivity implies strong negative dependence (\(P(A \mid B) = 0 \ne P(A)\)).</li>
+      <li><strong>Pairwise \(\ne\) mutual independence:</strong> Always verify \(P(A \cap B \cap C) = P(A)P(B)P(C)\) in addition to the three pairwise equations.</li>
+      <li><strong>Linearity of expectation vs. variance:</strong> \(E(X + Y) = E(X) + E(Y)\) holds unconditionally, whereas \(\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)\) requires independence (or zero covariance).</li>
+      <li><strong>Scaling variance:</strong> \(\mathrm{Var}(aX + b) = a^2 \mathrm{Var}(X)\); the additive constant \(b\) drops out, and \(a\) is squared.</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 6: COVERAGE CHECKLIST -->
+  <section id="sec-checklist">
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Item 1</td>
+          <td>Conditional probability</td>
+          <td>Section 1.1 (c1)</td>
+          <td>Example 1, Example 3</td>
+          <td>Q1, Q2, Q3, Q9, Q14, Q15, Q16</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Independence (pairwise &amp; mutual)</td>
+          <td>Section 1.3 (c3)</td>
+          <td>Example 2</td>
+          <td>Q2, Q3, Q5, Q16</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Addition rule &amp; inclusion–exclusion</td>
+          <td>Section 1.2 (c2)</td>
+          <td>Example 3</td>
+          <td>Q3, Q4, Q16</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Multiplication rule &amp; chain rule</td>
+          <td>Section 1.3 (c3)</td>
+          <td>Example 3</td>
+          <td>Q2, Q5, Q14</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Partition &amp; Law of Total Probability</td>
+          <td>Section 2.1 (c4)</td>
+          <td>Example 4, Example 5</td>
+          <td>Q6, Q9, Q10, Q15</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Bayes' theorem &amp; posterior probability</td>
+          <td>Section 2.2 (c5)</td>
+          <td>Example 5</td>
+          <td>Q7, Q8, Q9, Q10, Q16</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Discrete random variables &amp; PMF/CDF</td>
+          <td>Section 3.1 (c6)</td>
+          <td>Example 6, Example 7</td>
+          <td>Q11, Q12, Q14, Q15</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Mean (expected value) &amp; linearity</td>
+          <td>Section 3.2 (c7)</td>
+          <td>Example 6, Example 7</td>
+          <td>Q11, Q12, Q13, Q14, Q15</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Variance, standard deviation &amp; properties</td>
+          <td>Section 3.2 (c7)</td>
+          <td>Example 6, Example 7</td>
+          <td>Q11, Q12, Q13, Q15, Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>

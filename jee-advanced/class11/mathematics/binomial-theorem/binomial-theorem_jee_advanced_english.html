@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binomial Theorem — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      margin: 6px 0 10px 0;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    h2 {
+      margin: 34px 0 14px 0;
+      padding-bottom: 6px;
+      font-size: 1.42rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    h3 {
+      margin: 22px 0 10px 0;
+      font-size: 1.14rem;
+      line-height: 1.35;
+      color: #1E293B;
+    }
+
+    h4 {
+      margin: 14px 0 6px 0;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: #334155;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .intro-box, .formula-box, .note-box, .pitfall-box, .recap-box {
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .intro-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #2563EB;
+      border-top: 1px solid #E2E8F0;
+      border-right: 1px solid #E2E8F0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .formula-box {
+      background-color: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      border-top: 1px solid #DBEAFE;
+      border-right: 1px solid #DBEAFE;
+      border-bottom: 1px solid #DBEAFE;
+    }
+
+    .note-box {
+      background-color: #F0FDFA;
+      border-left: 4px solid #0D9488;
+      border-top: 1px solid #CCFBF1;
+      border-right: 1px solid #CCFBF1;
+      border-bottom: 1px solid #CCFBF1;
+    }
+
+    .pitfall-box {
+      background-color: #FFFBEB;
+      border-left: 4px solid #D97706;
+      border-top: 1px solid #FDE68A;
+      border-right: 1px solid #FDE68A;
+      border-bottom: 1px solid #FDE68A;
+    }
+
+    .recap-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #0D9488;
+    }
+
+    .concept-block {
+      margin: 24px 0;
+      padding: 18px 20px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .example-card {
+      margin: 18px 0;
+      padding: 16px 20px;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .question-card {
+      margin: 20px 0;
+      padding: 16px 20px;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #2563EB;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-block {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background-color: #F0FDFA;
+      border-left: 3px solid #0D9488;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .solution-block {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .figure-wrap {
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .figure-caption {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #475569;
+      text-align: center;
+    }
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .math-display {
+      max-width: 100%;
+      margin: 10px 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .example-card, .question-card, .figure-wrap, .formula-box, .pitfall-box, .recap-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced</span>
+        <span class="badge badge-teal">Algebra</span>
+        <span class="badge">Class 11 / 12</span>
+      </div>
+      <h1>Binomial Theorem</h1>
+      <p><strong>Exam Context &amp; Scope:</strong> This tutorial develops the binomial theorem for a positive integral index and the algebraic, calculus-based, and combinatorial properties of binomial coefficients at JEE Advanced level. Results are derived from first principles, tested on boundary cases, and integrated with counting, divisibility, inequalities, and roots of unity.</p>
+    </header>
+
+    <section class="intro-box">
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Derive and apply the binomial expansion of \((x+a)^n\) for any positive integer \(n\), including general, middle, and numerically greatest terms.</li>
+        <li>Extend positive-integral expansions to multinomials, remainder problems, integral-part identities, and elementary inequalities.</li>
+        <li>Prove and use Pascal's identity, symmetry, absorption, hockey-stick, and Vandermonde-type identities.</li>
+        <li>Evaluate weighted and alternating binomial sums via algebraic reduction, differentiation, integration, and multisection with roots of unity.</li>
+      </ul>
+      <p><strong>Prerequisites:</strong> Basic factorial notation \(n!\), combinations \(\binom{n}{r} = \frac{n!}{r!(n-r)!}\) for integers \(0 \le r \le n\), mathematical induction, elementary derivatives and definite integrals of polynomials, and cube roots of unity \(1, \omega, \omega^2\).</p>
+    </section>
+
+    <h2>1. Core Concepts and Theory</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Binomial Theorem for a Positive Integral Index</h3>
+      <p>Consider the product of \(n\) identical binomial factors, where \(n \in \mathbb{N}\):</p>
+      <div class="math-display">
+        \[
+          (x + a)^n = \underbrace{(x + a)(x + a)\cdots(x + a)}_{n \text{ factors}}
+        \]
+      </div>
+      <p>When we expand this product without collecting like terms, each resulting monomial is formed by choosing either \(x\) or \(a\) from each of the \(n\) brackets. To obtain a term containing \(x^{n-r}a^r\) (for \(0 \le r \le n\)), we must choose \(a\) from exactly \(r\) of the \(n\) brackets and \(x\) from the remaining \(n-r\) brackets. The number of ways to select those \(r\) brackets out of \(n\) is \(\binom{n}{r}\). Collecting all such identical terms yields the binomial theorem.</p>
+
+      <div class="formula-box">
+        <h4>Statement (Positive Integral Index)</h4>
+        <p>For any \(x, a \in \mathbb{C}\) and any positive integer \(n\):</p>
+        <div class="math-display">
+          \[
+            (x + a)^n = \sum_{r=0}^{n} \binom{n}{r} x^{n-r} a^r = \binom{n}{0}x^n + \binom{n}{1}x^{n-1}a + \binom{n}{2}x^{n-2}a^2 + \dots + \binom{n}{n}a^n
+          \]
+        </div>
+        <p>Setting \(x = 1\) and replacing \(a\) by \(x\) (or \(-x\)) gives the standard forms:</p>
+        <div class="math-display">
+          \[
+            (1 + x)^n = \sum_{r=0}^{n} \binom{n}{r} x^r, \qquad (1 - x)^n = \sum_{r=0}^{n} (-1)^r \binom{n}{r} x^r
+          \]
+        </div>
+      </div>
+
+      <h4>Proof by Mathematical Induction</h4>
+      <p>For \(n = 1\), \((x+a)^1 = \binom{1}{0}x^1 + \binom{1}{1}a^1 = x + a\), which holds. Assume the identity holds for \(n = k \ge 1\). Multiplying both sides by \((x+a)\):</p>
+      <div class="math-display">
+        \[
+          (x+a)^{k+1} = (x+a) \sum_{r=0}^{k} \binom{k}{r} x^{k-r} a^r = \sum_{r=0}^{k} \binom{k}{r} x^{k+1-r} a^r + \sum_{r=0}^{k} \binom{k}{r} x^{k-r} a^{r+1}
+        \]
+      </div>
+      <p>Shifting the index in the second sum via \(j = r+1\) and recombining terms with the same power \(x^{k+1-r}a^r\) for \(1 \le r \le k\) using Pascal's identity \(\binom{k}{r} + \binom{k}{r-1} = \binom{k+1}{r}\) gives:</p>
+      <div class="math-display">
+        \[
+          (x+a)^{k+1} = \binom{k+1}{0} x^{k+1} + \sum_{r=1}^{k} \binom{k+1}{r} x^{k+1-r} a^r + \binom{k+1}{k+1} a^{k+1} = \sum_{r=0}^{k+1} \binom{k+1}{r} x^{k+1-r} a^r
+        \]
+      </div>
+      <p>By induction, the theorem holds for all \(n \in \mathbb{N}\). Notice that the expansion contains \(n + 1\) terms, the sum of the exponents of \(x\) and \(a\) in every term is \(n\), and the coefficients equidistant from the beginning and the end are equal because \(\binom{n}{r} = \binom{n}{n-r}\).</p>
+
+      <div class="note-box">
+        <strong>Scope Boundary:</strong> For \(n = 0\), \((x+a)^0 = 1\) whenever \(x+a \neq 0\), which agrees with the single term \(r=0\). Expansions for negative or non-integral indices involve infinite series with convergence restrictions (\(|x| &lt; 1\)) and lie outside the positive-integral-index scope of this chapter.
+      </div>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Combinatorial selection paths for expanding (x+a)^3">
+          <rect x="0" y="0" width="680" height="230" fill="#F8FAFC" rx="6" />
+          <text x="340" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">Combinatorial Paths for (x + a)³: Choosing x or a from 3 Brackets</text>
+
+          <!-- Level labels -->
+          <text x="55" y="55" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">Bracket 1</text>
+          <text x="55" y="105" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">Bracket 2</text>
+          <text x="55" y="155" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">Bracket 3</text>
+          <text x="55" y="205" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">Collected</text>
+
+          <!-- Root to Level 1 -->
+          <circle cx="380" cy="40" r="5" fill="#1E293B" />
+          <line x1="380" y1="40" x2="230" y2="75" stroke="#2563EB" stroke-width="2" />
+          <line x1="380" y1="40" x2="530" y2="75" stroke="#0D9488" stroke-width="2" />
+          <text x="295" y="54" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">x</text>
+          <text x="460" y="54" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">a</text>
+
+          <!-- Level 1 to Level 2 -->
+          <line x1="230" y1="75" x2="160" y2="115" stroke="#2563EB" stroke-width="1.8" />
+          <line x1="230" y1="75" x2="300" y2="115" stroke="#0D9488" stroke-width="1.8" />
+          <line x1="530" y1="75" x2="460" y2="115" stroke="#2563EB" stroke-width="1.8" />
+          <line x1="530" y1="75" x2="600" y2="115" stroke="#0D9488" stroke-width="1.8" />
+
+          <!-- Level 2 to Level 3 -->
+          <line x1="160" y1="115" x2="125" y2="155" stroke="#2563EB" stroke-width="1.5" />
+          <line x1="160" y1="115" x2="195" y2="155" stroke="#0D9488" stroke-width="1.5" />
+          <line x1="300" y1="115" x2="265" y2="155" stroke="#2563EB" stroke-width="1.5" />
+          <line x1="300" y1="115" x2="335" y2="155" stroke="#0D9488" stroke-width="1.5" />
+          <line x1="460" y1="115" x2="425" y2="155" stroke="#2563EB" stroke-width="1.5" />
+          <line x1="460" y1="115" x2="495" y2="155" stroke="#0D9488" stroke-width="1.5" />
+          <line x1="600" y1="115" x2="565" y2="155" stroke="#2563EB" stroke-width="1.5" />
+          <line x1="600" y1="115" x2="635" y2="155" stroke="#0D9488" stroke-width="1.5" />
+
+          <!-- Nodes -->
+          <circle cx="230" cy="75" r="4" fill="#1E293B" />
+          <circle cx="530" cy="75" r="4" fill="#1E293B" />
+          <circle cx="160" cy="115" r="4" fill="#1E293B" />
+          <circle cx="300" cy="115" r="4" fill="#1E293B" />
+          <circle cx="460" cy="115" r="4" fill="#1E293B" />
+          <circle cx="600" cy="115" r="4" fill="#1E293B" />
+
+          <!-- Leaves -->
+          <text x="125" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">xxx</text>
+          <text x="195" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">xxa</text>
+          <text x="265" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">xax</text>
+          <text x="335" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">xaa</text>
+          <text x="425" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">axx</text>
+          <text x="495" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">axa</text>
+          <text x="565" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">aax</text>
+          <text x="635" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">aaa</text>
+
+          <!-- Summary Pills -->
+          <rect x="115" y="188" width="60" height="24" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="145" y="204" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">1 · x³</text>
+
+          <rect x="225" y="188" width="80" height="24" rx="4" fill="#F0FDFA" stroke="#0D9488" />
+          <text x="265" y="204" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">3 · x²a</text>
+
+          <rect x="385" y="188" width="80" height="24" rx="4" fill="#F0FDFA" stroke="#0D9488" />
+          <text x="425" y="204" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">3 · xa²</text>
+
+          <rect x="575" y="188" width="60" height="24" rx="4" fill="#EFF6FF" stroke="#2563EB" />
+          <text x="605" y="204" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">1 · a³</text>
+        </svg>
+        <div class="figure-caption">Figure 1: Each of the \(2^3 = 8\) selection paths corresponds to choosing \(x\) (blue) or \(a\) (teal) from each bracket; paths with \(r\) choices of \(a\) combine into \(\binom{3}{r}x^{3-r}a^r\).</div>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.2 General Term, Middle Term, and Numerically Greatest Term</h3>
+
+      <h4>General Term and Term from the End</h4>
+      <p>The \((r+1)\)-th term from the beginning in the expansion of \((x+a)^n\) is called the <strong>general term</strong>:</p>
+      <div class="math-display">
+        \[
+          T_{r+1} = \binom{n}{r} x^{n-r} a^r, \qquad r \in \{0, 1, 2, \dots, n\}
+        \]
+      </div>
+      <ul>
+        <li><strong>\(k\)-th term from the end:</strong> Since there are \(n+1\) terms, the \(k\)-th term from the end is the \((n - k + 2)\)-th term from the beginning, which equals \(\binom{n}{k-1} x^{k-1} a^{n-k+1}\). Equivalently, it is the \(k\)-th term from the beginning in \((a+x)^n\).</li>
+        <li><strong>Coefficient of \(x^m\) and term independent of \(x\):</strong> Express \(T_{r+1}\) in the form \(C_r x^{f(r)}\) and solve \(f(r) = m\) (or \(f(r) = 0\) for the term independent of \(x\)). A valid term exists if and only if the solution \(r\) is an integer satisfying \(0 \le r \le n\).</li>
+        <li><strong>Rational and irrational terms:</strong> In \((\alpha^{1/p} + \beta^{1/q})^n\) where \(\alpha, \beta\) are prime-power-free integers (or coprime integers whose \(p\)-th and \(q\)-th roots are irrational), \(T_{r+1}\) is rational if and only if both \(\frac{n-r}{p}\) and \(\frac{r}{q}\) are integers.</li>
+      </ul>
+
+      <h4>Middle Term(s)</h4>
+      <p>Because \((x+a)^n\) has \(n+1\) terms:</p>
+      <ul>
+        <li>If \(n\) is <strong>even</strong>, \(n+1\) is odd, so there is a unique middle term: \(T_{\frac{n}{2} + 1} = \binom{n}{n/2} x^{n/2} a^{n/2}\).</li>
+        <li>If \(n\) is <strong>odd</strong>, \(n+1\) is even, so there are two middle terms: \(T_{\frac{n+1}{2}} = \binom{n}{(n-1)/2} x^{(n+1)/2} a^{(n-1)/2}\) and \(T_{\frac{n+3}{2}} = \binom{n}{(n+1)/2} x^{(n-1)/2} a^{(n+1)/2}\).</li>
+      </ul>
+
+      <h4>Numerically Greatest Term (NGT)</h4>
+      <p>For real, nonzero \(x\) and \(a\), we seek the term(s) with the largest absolute value \(|T_{r+1}|\) in \((x+a)^n\). Compare consecutive magnitudes for \(1 \le r \le n\):</p>
+      <div class="math-display">
+        \[
+          \frac{|T_{r+1}|}{|T_r|} = \frac{\binom{n}{r} |x|^{n-r} |a|^r}{\binom{n}{r-1} |x|^{n-r+1} |a|^{r-1}} = \frac{n - r + 1}{r} \left| \frac{a}{x} \right|
+        \]
+      </div>
+      <p>The sequence \(|T_1|, |T_2|, \dots, |T_{n+1}|\) increases as long as \(\frac{|T_{r+1}|}{|T_r|} \ge 1\):</p>
+      <div class="math-display">
+        \[
+          \frac{n - r + 1}{r} \left| \frac{a}{x} \right| \ge 1 \iff (n + 1)\left|\frac{a}{x}\right| \ge r \left(1 + \left|\frac{a}{x}\right|\right) \iff r \le \frac{(n+1)|a|}{|x| + |a|} = m
+        \]
+      </div>
+      <div class="formula-box">
+        <h4>Decision Rule for the Numerically Greatest Term</h4>
+        <p>Let \(m = \frac{(n+1)|a|}{|x|+|a|}\). Note that \(0 &lt; m &lt; n+1\).</p>
+        <ul>
+          <li>If \(m\) is <strong>not an integer</strong>, then \(|T_{r+1}| &gt; |T_r|\) for \(r \le \lfloor m \rfloor\) and \(|T_{r+1}| &lt; |T_r|\) for \(r &gt; \lfloor m \rfloor\). Thus, \(T_{\lfloor m \rfloor + 1}\) is the <strong>unique</strong> numerically greatest term.</li>
+          <li>If \(m\) <strong>is an integer</strong>, then \(|T_{m+1}| = |T_m|\), and both \(T_m\) and \(T_{m+1}\) are numerically greatest terms (with equal absolute value).</li>
+        </ul>
+      </div>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 680 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of binomial coefficients for n=6 and n=5 showing middle terms">
+          <rect x="0" y="0" width="680" height="210" fill="#F8FAFC" rx="6" />
+          <!-- Left Chart: n=6 -->
+          <text x="175" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">n = 6 (Even): Unique Middle Peak</text>
+          <line x1="35" y1="165" x2="315" y2="165" stroke="#94A3B8" stroke-width="1.5" />
+          <!-- Bars for 1, 6, 15, 20, 15, 6, 1 (scale: 6px per unit) -->
+          <rect x="45" y="159" width="28" height="6" fill="#93C5FD" />
+          <text x="59" y="154" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">1</text>
+          <text x="59" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">r=0</text>
+
+          <rect x="83" y="129" width="28" height="36" fill="#60A5FA" />
+          <text x="97" y="124" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">6</text>
+          <text x="97" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">1</text>
+
+          <rect x="121" y="75" width="28" height="90" fill="#3B82F6" />
+          <text x="135" y="70" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">15</text>
+          <text x="135" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">2</text>
+
+          <rect x="159" y="45" width="28" height="120" fill="#2563EB" />
+          <text x="173" y="40" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">20</text>
+          <text x="173" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1D4ED8">3</text>
+
+          <rect x="197" y="75" width="28" height="90" fill="#3B82F6" />
+          <text x="211" y="70" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">15</text>
+          <text x="211" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">4</text>
+
+          <rect x="235" y="129" width="28" height="36" fill="#60A5FA" />
+          <text x="249" y="124" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">6</text>
+          <text x="249" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">5</text>
+
+          <rect x="273" y="159" width="28" height="6" fill="#93C5FD" />
+          <text x="287" y="154" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">1</text>
+          <text x="287" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">6</text>
+
+          <!-- Divider -->
+          <line x1="340" y1="20" x2="340" y2="195" stroke="#CBD5E1" stroke-dasharray="4 4" />
+
+          <!-- Right Chart: n=5 -->
+          <text x="510" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">n = 5 (Odd): Two Equal Middle Peaks</text>
+          <line x1="370" y1="165" x2="650" y2="165" stroke="#94A3B8" stroke-width="1.5" />
+          <!-- Bars for 1, 5, 10, 10, 5, 1 (scale: 10px per unit) -->
+          <rect x="385" y="155" width="32" height="10" fill="#99F6E4" />
+          <text x="401" y="150" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">1</text>
+          <text x="401" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">r=0</text>
+
+          <rect x="427" y="115" width="32" height="50" fill="#5EEAD4" />
+          <text x="443" y="110" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">5</text>
+          <text x="443" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">1</text>
+
+          <rect x="469" y="65" width="32" height="100" fill="#0D9488" />
+          <text x="485" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">10</text>
+          <text x="485" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">2</text>
+
+          <rect x="511" y="65" width="32" height="100" fill="#0D9488" />
+          <text x="527" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">10</text>
+          <text x="527" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0F766E">3</text>
+
+          <rect x="553" y="115" width="32" height="50" fill="#5EEAD4" />
+          <text x="569" y="110" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">5</text>
+          <text x="569" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">4</text>
+
+          <rect x="595" y="155" width="32" height="10" fill="#99F6E4" />
+          <text x="611" y="150" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E293B">1</text>
+          <text x="611" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">5</text>
+        </svg>
+        <div class="figure-caption">Figure 2: Symmetry \(\binom{n}{r} = \binom{n}{n-r}\) produces a single middle maximum at \(r = n/2\) for even \(n\) (left) and two equal middle maxima at \(r = (n \mp 1)/2\) for odd \(n\) (right).</div>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.3 Multinomial Expansion and Algebraic Applications</h3>
+
+      <h4>Multinomial Theorem for Positive Integral Index</h4>
+      <p>Extending the bracket-selection argument to \(k\) variables \(x_1, x_2, \dots, x_k\) raised to a positive integer \(n\), a monomial \(x_1^{r_1} x_2^{r_2} \cdots x_k^{r_k}\) with \(r_1 + r_2 + \dots + r_k = n\) arises by partitioning the \(n\) brackets into groups of sizes \(r_1, r_2, \dots, r_k\):</p>
+      <div class="formula-box">
+        <div class="math-display">
+          \[
+            (x_1 + x_2 + \dots + x_k)^n = \sum_{\substack{r_1 + r_2 + \dots + r_k = n \\ r_i \ge 0}} \frac{n!}{r_1! r_2! \cdots r_k!} x_1^{r_1} x_2^{r_2} \cdots x_k^{r_k}
+          \]
+        </div>
+        <p>When \(x_1, \dots, x_k\) are algebraically independent, the total number of distinct terms is the number of non-negative integer solutions to \(r_1 + \dots + r_k = n\), which equals \(\binom{n+k-1}{k-1}\).</p>
+      </div>
+
+      <h4>Divisibility, Remainders, and Last Digits</h4>
+      <p>To find the remainder when \(a^n\) is divided by \(m\), rewrite \(a^n\) (after factoring out a small power if needed) in the form \((km \pm 1)^n\) or \((km \pm c)^n\). Expanding via the binomial theorem makes every term containing \(km\) to a power \(\ge 1\) (or \(\ge 2\) when dividing by \(m^2\)) divisible by the modulus, leaving only one or two boundary terms to evaluate.</p>
+
+      <h4>Integral and Fractional Parts</h4>
+      <p>Suppose \(N = (a + \sqrt{b})^n = I + f\), where \(I \in \mathbb{Z}\), \(0 \le f &lt; 1\), \(a, b, n \in \mathbb{N}\), and \(\sqrt{b} \notin \mathbb{Q}\). If the conjugate satisfies \(0 &lt; a - \sqrt{b} &lt; 1\), define \(f' = (a - \sqrt{b})^n\), so \(0 &lt; f' &lt; 1\). Adding \(N\) and \(f'\) cancels all odd powers of \(\sqrt{b}\):</p>
+      <div class="math-display">
+        \[
+          I + f + f' = (a+\sqrt{b})^n + (a-\sqrt{b})^n = 2 \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n}{2k} a^{n-2k} b^k
+        \]
+      </div>
+      <p>Because the right-hand side is an even integer and \(0 &lt; f + f' &lt; 2\) (with \(f &gt; 0\) since \(N\) is irrational), we must have \(f + f' = 1\). Consequently, \(I\) is an <strong>odd</strong> integer, \(1 - f = f'\), and \((I+f)(1-f) = (a^2 - b)^n\).</p>
+
+      <h4>Elementary Binomial Inequalities</h4>
+      <p>For any \(x &gt; 0\) and \(n \in \mathbb{N}\), every term in \((1+x)^n = 1 + nx + \binom{n}{2}x^2 + \dots + x^n\) is positive, giving Bernoulli's inequality \((1+x)^n \ge 1 + nx\) (strict for \(n \ge 2\)). Furthermore, for \(n \ge 1\):</p>
+      <div class="math-display">
+        \[
+          \left(1 + \frac{1}{n}\right)^n = 1 + 1 + \sum_{r=2}^{n} \frac{1}{r!} \cdot \frac{n(n-1)\cdots(n-r+1)}{n^r} &lt; 2 + \sum_{r=2}^{n} \frac{1}{r!} \le 2 + \sum_{r=2}^{n} \frac{1}{2^{r-1}} &lt; 3
+        \]
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>1.4 Fundamental Identities of Binomial Coefficients</h3>
+      <p>For integers \(n \ge 0\) and \(0 \le r \le n\), the binomial coefficient \(\binom{n}{r} = \frac{n!}{r!(n-r)!}\) satisfies several structural identities (we adopt the standard convention \(\binom{n}{r} = 0\) if \(r &lt; 0\) or \(r &gt; n\)):</p>
+      <ul>
+        <li><strong>Symmetry:</strong> \(\binom{n}{r} = \binom{n}{n-r}\).</li>
+        <li><strong>Pascal's Identity:</strong> \(\binom{n}{r} + \binom{n}{r-1} = \binom{n+1}{r}\) for \(1 \le r \le n\). Combinatorially, selecting \(r\) objects from \(n+1\) either includes a fixed object (\(\binom{n}{r-1}\) ways) or excludes it (\(\binom{n}{r}\) ways).</li>
+        <li><strong>Ratio of Consecutive Coefficients:</strong> \(\frac{\binom{n}{r}}{\binom{n}{r-1}} = \frac{n - r + 1}{r}\).</li>
+        <li><strong>Absorption (Committee) Identity:</strong> \(r \binom{n}{r} = n \binom{n-1}{r-1}\) for \(r \ge 1\), and equivalently \(\frac{1}{r+1}\binom{n}{r} = \frac{1}{n+1}\binom{n+1}{r+1}\).</li>
+        <li><strong>Hockey-Stick Identity:</strong> Repeatedly applying Pascal's identity telescopes the column sum:
+          <div class="math-display">
+            \[
+              \sum_{k=r}^{n} \binom{k}{r} = \binom{r}{r} + \binom{r+1}{r} + \dots + \binom{n}{r} = \binom{n+1}{r+1}
+            \]
+          </div>
+        </li>
+      </ul>
+
+      <div class="formula-box">
+        <h4>Basic Sums of Binomial Coefficients</h4>
+        <p>Setting \(x = 1\) and \(x = -1\) in \((1+x)^n = \sum_{r=0}^n \binom{n}{r} x^r\) yields:</p>
+        <div class="math-display">
+          \[
+            \sum_{r=0}^{n} \binom{n}{r} = 2^n \quad (n \ge 0), \qquad \sum_{r=0}^{n} (-1)^r \binom{n}{r} = 0 \quad (n \ge 1)
+          \]
+        </div>
+        <p>Adding and subtracting these two equations for \(n \ge 1\) separates even-indexed and odd-indexed coefficients:</p>
+        <div class="math-display">
+          \[
+            \binom{n}{0} + \binom{n}{2} + \binom{n}{4} + \dots = \binom{n}{1} + \binom{n}{3} + \binom{n}{5} + \dots = 2^{n-1} \quad (n \ge 1)
+          \]
+        </div>
+      </div>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pascal's Triangle illustrating Pascal's identity and the Hockey-Stick identity">
+          <rect x="0" y="0" width="640" height="245" fill="#F8FAFC" rx="6" />
+          <text x="320" y="22" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">Pascal's Triangle: Pascal's Identity &amp; Hockey-Stick Identity</text>
+
+          <!-- Row labels -->
+          <text x="50" y="54" font-family="sans-serif" font-size="11" fill="#475569">n = 0</text>
+          <text x="50" y="88" font-family="sans-serif" font-size="11" fill="#475569">n = 1</text>
+          <text x="50" y="122" font-family="sans-serif" font-size="11" fill="#475569">n = 2</text>
+          <text x="50" y="156" font-family="sans-serif" font-size="11" fill="#475569">n = 3</text>
+          <text x="50" y="190" font-family="sans-serif" font-size="11" fill="#475569">n = 4</text>
+          <text x="50" y="224" font-family="sans-serif" font-size="11" fill="#475569">n = 5</text>
+
+          <!-- Row 0 -->
+          <circle cx="340" cy="50" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="340" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+
+          <!-- Row 1 -->
+          <circle cx="305" cy="84" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="305" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="375" cy="84" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="375" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+
+          <!-- Row 2 (highlight 1 for hockey stick: C(2,2) + C(3,2) + C(4,2) = C(5,3)) -->
+          <circle cx="270" cy="118" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="270" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="340" cy="118" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="340" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">2</text>
+          <circle cx="410" cy="118" r="13" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="410" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">1</text>
+
+          <!-- Row 3 -->
+          <circle cx="235" cy="152" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="235" y="156" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="305" cy="152" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="305" y="156" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">3</text>
+          <circle cx="375" cy="152" r="13" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="375" y="156" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">3</text>
+          <circle cx="445" cy="152" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="445" y="156" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+
+          <!-- Row 4 -->
+          <circle cx="200" cy="186" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="200" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="270" cy="186" r="13" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+          <text x="270" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">4</text>
+          <circle cx="340" cy="186" r="13" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="340" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">6</text>
+          <circle cx="410" cy="186" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="410" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">4</text>
+          <circle cx="480" cy="186" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="480" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+
+          <!-- Row 5 -->
+          <circle cx="165" cy="220" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="165" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+          <circle cx="235" cy="220" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="235" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">5</text>
+          <circle cx="305" cy="220" r="13" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+          <text x="305" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">10</text>
+          <circle cx="375" cy="220" r="13" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+          <text x="375" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">10</text>
+          <circle cx="445" cy="220" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="445" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">5</text>
+          <circle cx="515" cy="220" r="13" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="515" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">1</text>
+
+          <!-- Connecting lines for Pascal (4 + 6 = 10) and Hockey Stick (1 + 3 + 6 = 10) -->
+          <line x1="278" y1="197" x2="297" y2="210" stroke="#2563EB" stroke-width="2" />
+          <line x1="332" y1="197" x2="313" y2="210" stroke="#2563EB" stroke-width="2" />
+          <line x1="402" y1="129" x2="383" y2="141" stroke="#0D9488" stroke-width="2" />
+          <line x1="367" y1="163" x2="348" y2="175" stroke="#0D9488" stroke-width="2" />
+          <line x1="348" y1="197" x2="367" y2="210" stroke="#0D9488" stroke-width="2" />
+
+          <!-- Legend -->
+          <text x="530" y="75" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">Blue: 4 + 6 = 10</text>
+          <text x="530" y="95" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">Teal: 1 + 3 + 6 = 10</text>
+        </svg>
+        <div class="figure-caption">Figure 3: Pascal's identity \(\binom{4}{1} + \binom{4}{2} = \binom{5}{2}\) (blue) and the hockey-stick identity \(\binom{2}{2} + \binom{3}{2} + \binom{4}{2} = \binom{5}{3}\) (teal).</div>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>1.5 Weighted Sums, Vandermonde Convolution, and Roots of Unity</h3>
+
+      <h4>Method 1: Differentiation and Integration</h4>
+      <p>Starting from \((1+x)^n = \sum_{r=0}^n \binom{n}{r} x^r\), differentiating both sides with respect to \(x\) gives \(n(1+x)^{n-1} = \sum_{r=1}^n r\binom{n}{r} x^{r-1}\). Setting \(x = 1\) and \(x = -1\) yields:</p>
+      <div class="math-display">
+        \[
+          \sum_{r=0}^{n} r \binom{n}{r} = n 2^{n-1} \quad (n \ge 1), \qquad \sum_{r=0}^{n} (-1)^r r \binom{n}{r} = 0 \quad (n \ge 2)
+        \]
+      </div>
+      <p>Multiplying \(n(1+x)^{n-1} = \sum_{r=1}^n r\binom{n}{r} x^{r-1}\) by \(x\) gives \(nx(1+x)^{n-1} = \sum_{r=1}^n r\binom{n}{r} x^r\). Differentiating a second time and setting \(x=1\) produces:</p>
+      <div class="math-display">
+        \[
+          \sum_{r=0}^{n} r^2 \binom{n}{r} = n(n+1)2^{n-2} \quad (n \ge 1)
+        \]
+      </div>
+      <p>Conversely, integrating \((1+t)^n = \sum_{r=0}^n \binom{n}{r} t^r\) from \(t=0\) to \(t=x\) yields \(\frac{(1+x)^{n+1}-1}{n+1} = \sum_{r=0}^n \frac{\binom{n}{r}}{r+1} x^{r+1}\). Setting \(x=1\) gives:</p>
+      <div class="math-display">
+        \[
+          \sum_{r=0}^{n} \frac{\binom{n}{r}}{r+1} = \frac{2^{n+1} - 1}{n+1} \quad (n \ge 0)
+        \]
+      </div>
+      <p><em>Alternative (Algebraic Absorption):</em> The same identities follow without calculus by writing \(r\binom{n}{r} = n\binom{n-1}{r-1}\), \(r^2\binom{n}{r} = [r(r-1)+r]\binom{n}{r} = n(n-1)\binom{n-2}{r-2} + n\binom{n-1}{r-1}\), and \(\frac{1}{r+1}\binom{n}{r} = \frac{1}{n+1}\binom{n+1}{r+1}\).</p>
+
+      <h4>Method 2: Vandermonde's Identity and Product Sums</h4>
+      <p>Comparing the coefficient of \(x^k\) on both sides of \((1+x)^m (1+x)^n = (1+x)^{m+n}\) gives <strong>Vandermonde's identity</strong>:</p>
+      <div class="formula-box">
+        <div class="math-display">
+          \[
+            \sum_{r=0}^{k} \binom{m}{r} \binom{n}{k-r} = \binom{m+n}{k}
+          \]
+        </div>
+        <p>Setting \(m = n = k\) and using \(\binom{n}{n-r} = \binom{n}{r}\) gives the sum of squares:</p>
+        <div class="math-display">
+          \[
+            \sum_{r=0}^{n} \binom{n}{r}^2 = \binom{2n}{n}
+          \]
+        </div>
+        <p>Comparing the coefficient of \(x^n\) in \((1+x)^n(1-x)^n = (1-x^2)^n\) gives the alternating sum of squares:</p>
+        <div class="math-display">
+          \[
+            \sum_{r=0}^{n} (-1)^r \binom{n}{r}^2 = \begin{cases} 0 &amp; \text{if } n \text{ is odd}, \\ (-1)^{n/2} \binom{n}{n/2} &amp; \text{if } n \text{ is even}. \end{cases}
+          \]
+        </div>
+      </div>
+
+      <h4>Method 3: Multisection Using Roots of Unity</h4>
+      <p>To sum every third binomial coefficient \(\binom{n}{0} + \binom{n}{3} + \binom{n}{6} + \dots\), let \(\omega = e^{2\pi i / 3}\) be a non-real cube root of unity, so \(\omega^3 = 1\) and \(1 + \omega + \omega^2 = 0\). Because \(1 + \omega^r + \omega^{2r}\) equals \(3\) when \(3 \mid r\) and \(0\) otherwise, substituting \(x = 1, \omega, \omega^2\) into \(f(x) = (1+x)^n\) and averaging isolates the multiples of \(3\):</p>
+      <div class="math-display">
+        \[
+          \sum_{k \ge 0} \binom{n}{3k} = \frac{f(1) + f(\omega) + f(\omega^2)}{3} = \frac{2^n + (-\omega^2)^n + (-\omega)^n}{3} = \frac{2^n + 2(-1)^n \cos\!\left(\frac{n\pi}{3}\right)}{3}
+        \]
+      </div>
+      <p>Similarly, multiplying \(f(\omega)\) by \(\omega^2\) and \(f(\omega^2)\) by \(\omega\) before averaging isolates \(\sum_{k \ge 0} \binom{n}{3k+1}\).</p>
+    </section>
+
+    <h2>2. Worked Examples</h2>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <h3>Worked Example 1: Finding the Term Independent of \(x\)</h3>
+      <p><strong>Problem:</strong> Find the term independent of \(x\) in the expansion of \(\left(2x^2 - \frac{1}{x^3}\right)^{10}\).</p>
+      <p><strong>Solution:</strong> The general term in the expansion is:</p>
+      <div class="math-display">
+        \[
+          T_{r+1} = \binom{10}{r} (2x^2)^{10-r} \left(-x^{-3}\right)^r = (-1)^r \binom{10}{r} 2^{10-r} x^{20 - 5r}
+        \]
+      </div>
+      <p>For the term to be independent of \(x\), the exponent of \(x\) must be \(0\):</p>
+      <div class="math-display">
+        \[
+          20 - 5r = 0 \implies r = 4
+        \]
+      </div>
+      <p>Since \(r = 4\) is an integer in \([0, 10]\), the required term is \(T_5\):</p>
+      <div class="math-display">
+        \[
+          T_5 = (-1)^4 \binom{10}{4} 2^{10-4} = 210 \times 64 = 13440
+        \]
+      </div>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <h3>Worked Example 2: Identifying Equal Numerically Greatest Terms</h3>
+      <p><strong>Problem:</strong> Find the numerically greatest term(s) in the expansion of \((3 - 5x)^{11}\) when \(x = \frac{1}{5}\).</p>
+      <p><strong>Solution:</strong> Write \((3 - 5x)^{11}\) with \(a = -5x\) and first term \(3\). At \(x = \frac{1}{5}\), we have \(|a| = |{-5} \cdot \frac{1}{5}| = 1\) and \(|3| = 3\). Compute the threshold parameter \(m\):</p>
+      <div class="math-display">
+        \[
+          m = \frac{(n+1)|a|}{3 + |a|} = \frac{(11+1) \cdot 1}{3 + 1} = \frac{12}{4} = 3
+        \]
+      </div>
+      <p>Since \(m = 3\) is an exact integer, \(|T_3| = |T_4|\), so both the 3rd and 4th terms are numerically greatest. Let us verify their values:</p>
+      <div class="math-display">
+        \[
+          |T_3| = \binom{11}{2} 3^9 (1)^2 = 55 \cdot 3^9, \qquad |T_4| = \binom{11}{3} 3^8 (1)^3 = 165 \cdot 3^8 = 55 \cdot 3^9
+        \]
+      </div>
+      <p>Considering signs, \(T_3 = 55 \cdot 3^9\) and \(T_4 = -55 \cdot 3^9\); both have the maximum magnitude \(55 \cdot 3^9\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <h3>Worked Example 3: Coefficient Extraction via Multinomial Expansion</h3>
+      <p><strong>Problem:</strong> Find the coefficient of \(x^4\) in the expansion of \((1 + 2x - x^2)^5\).</p>
+      <p><strong>Solution:</strong> By the multinomial theorem, the general term is:</p>
+      <div class="math-display">
+        \[
+          \frac{5!}{r_1! r_2! r_3!} (1)^{r_1} (2x)^{r_2} (-x^2)^{r_3} = \frac{5!}{r_1! r_2! r_3!} 2^{r_2} (-1)^{r_3} x^{r_2 + 2r_3}
+        \]
+      </div>
+      <p>where \(r_1, r_2, r_3 \ge 0\) are integers satisfying \(r_1 + r_2 + r_3 = 5\). We need \(r_2 + 2r_3 = 4\):</p>
+      <ul>
+        <li>Case 1 (\(r_3 = 0\)): \(r_2 = 4, r_1 = 1\). Contribution: \(\frac{5!}{1!4!0!} 2^4 (-1)^0 = 5 \times 16 = 80\).</li>
+        <li>Case 2 (\(r_3 = 1\)): \(r_2 = 2, r_1 = 2\). Contribution: \(\frac{5!}{2!2!1!} 2^2 (-1)^1 = 30 \times 4 \times (-1) = -120\).</li>
+        <li>Case 3 (\(r_3 = 2\)): \(r_2 = 0, r_1 = 3\). Contribution: \(\frac{5!}{3!0!2!} 2^0 (-1)^2 = 10 \times 1 \times 1 = 10\).</li>
+      </ul>
+      <p>Adding all contributions gives \(80 - 120 + 10 = -30\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <h3>Worked Example 4: Remainder Using Binomial Expansion</h3>
+      <p><strong>Problem:</strong> Find the remainder when \(7^{103}\) is divided by \(25\).</p>
+      <p><strong>Solution:</strong> Notice that \(7^2 = 49 = 50 - 1\). Splitting off one factor of \(7\):</p>
+      <div class="math-display">
+        \[
+          7^{103} = 7 \cdot (7^2)^{51} = 7 \cdot (50 - 1)^{51} = 7 \sum_{r=0}^{51} \binom{51}{r} 50^{51-r} (-1)^r
+        \]
+      </div>
+      <p>Every term with \(51 - r \ge 1\) contains a factor of \(50\) and is therefore divisible by \(25\). Only the last term (\(r = 51\)) contributes to the remainder modulo \(25\):</p>
+      <div class="math-display">
+        \[
+          7^{103} \equiv 7 \cdot (-1)^{51} = -7 \equiv 18 \pmod{25}
+        \]
+      </div>
+      <p>Hence, the remainder is \(18\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <h3>Worked Example 5: Evaluating a Quadratic Weighted Binomial Sum</h3>
+      <p><strong>Problem:</strong> Evaluate \(S = \sum_{r=0}^{n} (r+1)^2 \binom{n}{r}\) for any integer \(n \ge 0\).</p>
+      <p><strong>Solution:</strong> Expand \((r+1)^2 = r(r-1) + 3r + 1\). Using the absorption identity \(r\binom{n}{r} = n\binom{n-1}{r-1}\) and \(r(r-1)\binom{n}{r} = n(n-1)\binom{n-2}{r-2}\):</p>
+      <div class="math-display">
+        \[
+          S = \sum_{r=2}^{n} n(n-1)\binom{n-2}{r-2} + 3 \sum_{r=1}^{n} n\binom{n-1}{r-1} + \sum_{r=0}^{n} \binom{n}{r}
+        \]
+      </div>
+      <p>For \(n \ge 2\), this simplifies to:</p>
+      <div class="math-display">
+        \[
+          S = n(n-1)2^{n-2} + 3n \cdot 2^{n-1} + 2^n = 2^{n-2}\left[n^2 - n + 6n + 4\right] = (n+1)(n+4)2^{n-2}
+        \]
+      </div>
+      <p>Checking \(n = 0\) and \(n = 1\): at \(n=0\), \(S = 1\) and \((1)(4)2^{-2} = 1\); at \(n=1\), \(S = 1 + 4 = 5\) and \((2)(5)2^{-1} = 5\). Thus, \(S = (n+1)(n+4)2^{n-2}\) holds for all \(n \ge 0\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <h3>Worked Example 6: Symmetry Pairing in a Squared Binomial Sum</h3>
+      <p><strong>Problem:</strong> Evaluate \(S = \sum_{r=0}^{n} (2r+1) \binom{n}{r}^2\).</p>
+      <p><strong>Solution:</strong> Replace \(r\) by \(n - r\) and use \(\binom{n}{n-r} = \binom{n}{r}\):</p>
+      <div class="math-display">
+        \[
+          S = \sum_{r=0}^{n} (2(n-r)+1) \binom{n}{r}^2
+        \]
+      </div>
+      <p>Adding the two expressions for \(S\) cancels \(r\):</p>
+      <div class="math-display">
+        \[
+          2S = \sum_{r=0}^{n} (2n + 2)\binom{n}{r}^2 = 2(n+1) \sum_{r=0}^{n} \binom{n}{r}^2 = 2(n+1)\binom{2n}{n}
+        \]
+      </div>
+      <p>Dividing by \(2\) gives \(S = (n+1)\binom{2n}{n}\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <h3>Worked Example 7: Multisection Using Cube Roots of Unity</h3>
+      <p><strong>Problem:</strong> Evaluate \(S = \binom{12}{0} + \binom{12}{3} + \binom{12}{6} + \binom{12}{9} + \binom{12}{12}\).</p>
+      <p><strong>Solution:</strong> Let \(f(x) = (1+x)^{12}\) and let \(\omega\) be a non-real cube root of unity (\(1 + \omega + \omega^2 = 0\), \(\omega^3 = 1\)). Using the multisection formula:</p>
+      <div class="math-display">
+        \[
+          S = \frac{f(1) + f(\omega) + f(\omega^2)}{3} = \frac{2^{12} + (1+\omega)^{12} + (1+\omega^2)^{12}}{3}
+        \]
+      </div>
+      <p>Since \(1 + \omega = -\omega^2\) and \(1 + \omega^2 = -\omega\), we have \((-\omega^2)^{12} = \omega^{24} = 1\) and \((-\omega)^{12} = \omega^{12} = 1\). Therefore:</p>
+      <div class="math-display">
+        \[
+          S = \frac{4096 + 1 + 1}{3} = \frac{4098}{3} = 1366
+        \]
+      </div>
+    </article>
+
+    <h2>3. Practice Questions</h2>
+    <p><em>Response Rules:</em> For <strong>Single-Correct</strong> and <strong>Matching</strong> questions, choose the single best option (A, B, C, or D). For <strong>Multiple-Correct</strong> questions, select all correct options among (A), (B), (C), and (D). For <strong>Numerical-Value</strong> questions, provide the exact integer value.</p>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Practice Question 1</span>
+        <span class="q-meta">Single-Correct | Easy | Item 1</span>
+      </div>
+      <p>The coefficient of \(x^{15}\) in the expansion of \((x - x^2)^{10}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(252\)</li>
+        <li>(B) \(-252\)</li>
+        <li>(C) \(120\)</li>
+        <li>(D) \(-120\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Factor out \(x^{10}\): \((x - x^2)^{10} = x^{10}(1 - x)^{10}\). The coefficient of \(x^{15}\) in \((x - x^2)^{10}\) equals the coefficient of \(x^5\) in \((1 - x)^{10}\), which is \(\binom{10}{5}(-1)^5 = -252\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Practice Question 2</span>
+        <span class="q-meta">Single-Correct | Medium | Item 1</span>
+      </div>
+      <p>If the middle term in the expansion of \(\left(\frac{1}{x} + x \sin x\right)^{10}\) is equal to \(\frac{63}{8}\) for \(x \in (0, \pi)\), then the sum of all possible values of \(x\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{\pi}{6}\)</li>
+        <li>(B) \(\frac{\pi}{2}\)</li>
+        <li>(C) \(\pi\)</li>
+        <li>(D) \(\frac{4\pi}{3}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(n = 10\) is even, the unique middle term is \(T_6\):
+        \[
+          T_6 = \binom{10}{5}\left(\frac{1}{x}\right)^5 (x \sin x)^5 = 252 \sin^5 x
+        \]
+        Setting \(252 \sin^5 x = \frac{63}{8}\) gives \(\sin^5 x = \frac{63}{8 \times 252} = \frac{1}{32}\), so \(\sin x = \frac{1}{2}\). In \((0, \pi)\), the solutions are \(x = \frac{\pi}{6}\) and \(x = \frac{5\pi}{6}\), whose sum is \(\pi\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Practice Question 3</span>
+        <span class="q-meta">Numerical Value | Medium | Item 1</span>
+      </div>
+      <p>Find the number of irrational terms in the expansion of \(\left(5^{1/6} + 2^{1/8}\right)^{100}\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 97</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> There are \(101\) terms in total, with general term \(T_{r+1} = \binom{100}{r} 5^{(100-r)/6} 2^{r/8}\) for \(0 \le r \le 100\). Since \(5\) and \(2\) are distinct primes, \(T_{r+1}\) is rational if and only if \(8 \mid r\) and \(6 \mid (100 - r)\). The condition \(6 \mid (100 - r)\) means \(r \equiv 4 \pmod{6}\). Testing multiples of \(8\) in \([0, 100]\) (\(0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96\)), the values congruent to \(4 \pmod{6}\) are \(r = 16, 40, 64, 88\), giving \(4\) rational terms. Hence, there are \(101 - 4 = 97\) irrational terms.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Practice Question 4</span>
+        <span class="q-meta">Single-Correct | Medium-Hard | Item 1</span>
+      </div>
+      <p>The remainder when \(3^{2026} + 5^{2026}\) is divided by \(13\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(11\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Note that \(3^3 = 27 = 26 + 1\) and \(5^2 = 25 = 26 - 1\). Since \(2026 = 3 \times 675 + 1 = 2 \times 1013\):
+        \[
+          3^{2026} = 3 \cdot (26 + 1)^{675} \equiv 3 \cdot 1^{675} = 3 \pmod{13}
+        \]
+        \[
+          5^{2026} = (26 - 1)^{1013} \equiv (-1)^{1013} = -1 \pmod{13}
+        \]
+        Therefore, \(3^{2026} + 5^{2026} \equiv 3 - 1 = 2 \pmod{13}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Practice Question 5</span>
+        <span class="q-meta">Multiple-Correct | Hard | Item 1</span>
+      </div>
+      <p>Let \((5 + 2\sqrt{6})^n = I + f\), where \(n \in \mathbb{N}\), \(I \in \mathbb{N}\), and \(0 \le f &lt; 1\). Let \(f' = (5 - 2\sqrt{6})^n\). Which of the following statements is/are ALWAYS true?</p>
+      <ul class="options-list">
+        <li>(A) \(f + f' = 1\)</li>
+        <li>(B) \(I\) is an odd integer</li>
+        <li>(C) \((I + f)(1 - f) = 1\)</li>
+        <li>(D) \(I + f'\) is an even integer</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(0 &lt; 5 - 2\sqrt{6} &lt; 1\), we have \(0 &lt; f' &lt; 1\), and \((5+2\sqrt{6})^n\) is irrational so \(0 &lt; f &lt; 1\). Adding the conjugate expansions cancels odd powers of \(\sqrt{6}\):
+        \[
+          I + f + f' = (5 + 2\sqrt{6})^n + (5 - 2\sqrt{6})^n = 2 \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n}{2k} 5^{n-2k} (24)^k
+        \]
+        which is an even integer. Since \(0 &lt; f + f' &lt; 2\) and \(f + f'\) must be an integer, \(f + f' = 1\), proving (A). Then \(I + 1\) is even, so \(I\) is odd, proving (B). Substituting \(1 - f = f'\) gives \((I+f)(1-f) = (5+2\sqrt{6})^n(5-2\sqrt{6})^n = (25 - 24)^n = 1\), proving (C). Finally, \(I + f'\) is non-integral because \(0 &lt; f' &lt; 1\), so (D) is false.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Practice Question 6</span>
+        <span class="q-meta">Single-Correct | Medium | Item 1</span>
+      </div>
+      <p>In the expansion of \((1 + x + x^2)^8 = \sum_{r=0}^{16} a_r x^r\), the value of \(a_3\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(56\)</li>
+        <li>(B) \(84\)</li>
+        <li>(C) \(112\)</li>
+        <li>(D) \(168\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the multinomial expansion, \(a_3\) sums \(\frac{8!}{r_1! r_2! r_3!}\) over non-negative integers with \(r_1 + r_2 + r_3 = 8\) and \(r_2 + 2r_3 = 3\). The valid triples \((r_1, r_2, r_3)\) are \((5, 3, 0)\) and \((6, 1, 1)\):
+        \[
+          a_3 = \frac{8!}{5!3!0!} + \frac{8!}{6!1!1!} = 56 + 56 = 112
+        \]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Practice Question 7</span>
+        <span class="q-meta">Numerical Value | Hard | Item 1</span>
+      </div>
+      <p>If the numerically greatest term in the expansion of \((2 + 3x)^9\) when \(x = \frac{3}{2}\) is \(T_k\), find the value of \(k\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 7</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(n = 9\), first term \(2\), and second term \(3x = \frac{9}{2}\). The threshold parameter is:
+        \[
+          m = \frac{(9+1)\cdot \frac{9}{2}}{2 + \frac{9}{2}} = \frac{45}{13/2} = \frac{90}{13} \approx 6.923
+        \]
+        Since \(m\) is not an integer, the unique numerically greatest term is \(T_{\lfloor m \rfloor + 1} = T_{6 + 1} = T_7\), so \(k = 7\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 8</span>
+        <span class="q-meta">Single-Correct | Easy | Item 2</span>
+      </div>
+      <p>If \(\binom{n}{4}, \binom{n}{5}, \binom{n}{6}\) are in arithmetic progression, then the sum of all possible values of \(n\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(14\)</li>
+        <li>(B) \(21\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(28\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> From \(2\binom{n}{5} = \binom{n}{4} + \binom{n}{6}\), divide by \(\binom{n}{5}\):
+        \[
+          2 = \frac{5}{n-4} + \frac{n-5}{6} \implies 12(n-4) = 30 + (n-5)(n-4) \implies n^2 - 21n + 98 = 0
+        \]
+        Factoring gives \((n - 7)(n - 14) = 0\). Both \(n = 7\) and \(n = 14\) satisfy \(n \ge 6\), so their sum is \(7 + 14 = 21\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 9</span>
+        <span class="q-meta">Numerical Value | Medium | Item 2</span>
+      </div>
+      <p>Evaluate \(\sum_{r=0}^{10} (r+1) \binom{10}{r}\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 6144</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Split the sum into two standard sums:
+        \[
+          \sum_{r=0}^{10} r\binom{10}{r} + \sum_{r=0}^{10} \binom{10}{r} = 10 \cdot 2^9 + 2^{10} = 2^9(10 + 2) = 512 \times 12 = 6144
+        \]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 10</span>
+        <span class="q-meta">Single-Correct | Medium | Item 2</span>
+      </div>
+      <p>The value of \(\sum_{k=5}^{12} \binom{k}{5}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\binom{12}{6}\)</li>
+        <li>(B) \(\binom{13}{5}\)</li>
+        <li>(C) \(\binom{13}{6}\)</li>
+        <li>(D) \(\binom{14}{6}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the hockey-stick identity \(\sum_{k=r}^{n} \binom{k}{r} = \binom{n+1}{r+1}\) with \(r = 5\) and \(n = 12\), the sum equals \(\binom{13}{6}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 11</span>
+        <span class="q-meta">Single-Correct | Medium-Hard | Item 2</span>
+      </div>
+      <p>The value of \(\sum_{r=0}^{10} (-1)^r \binom{10}{r} \binom{10}{10-r}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(252\)</li>
+        <li>(C) \(-252\)</li>
+        <li>(D) \(1024\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(\binom{10}{10-r} = \binom{10}{r}\), the sum is \(\sum_{r=0}^{10} (-1)^r \binom{10}{r}^2\), which is the coefficient of \(x^{10}\) in \((1-x)^{10}(1+x)^{10} = (1-x^2)^{10}\). The \(x^{10}\) term in \((1-x^2)^{10}\) is \(\binom{10}{5}(-x^2)^5\), whose coefficient is \(-\binom{10}{5} = -252\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 12</span>
+        <span class="q-meta">Multiple-Correct | Hard | Item 2</span>
+      </div>
+      <p>Let \(S_n = \sum_{r=0}^{n} \frac{1}{\binom{n}{r}}\) and \(T_n = \sum_{r=0}^{n} \frac{r}{\binom{n}{r}}\) for \(n \ge 1\). Which of the following statements is/are true?</p>
+      <ul class="options-list">
+        <li>(A) \(T_n = \frac{n}{2} S_n\)</li>
+        <li>(B) \(T_{10} = 5 S_{10}\)</li>
+        <li>(C) \(S_{n+1} = \frac{n+2}{2(n+1)} S_n + 1\)</li>
+        <li>(D) \(S_4 = \frac{11}{4}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Replacing \(r\) by \(n-r\) in \(T_n\) and adding gives \(2T_n = n S_n\), so \(T_n = \frac{n}{2} S_n\), proving (A) and (B). For (C), note that for \(0 \le r \le n\):
+        \[
+          \frac{1}{\binom{n+1}{r}} + \frac{1}{\binom{n+1}{r+1}} = \frac{r!(n+1-r)! + (r+1)!(n-r)!}{(n+1)!} = \frac{(n+2) r!(n-r)!}{(n+1)!} = \frac{n+2}{n+1} \cdot \frac{1}{\binom{n}{r}}
+        \]
+        Summing from \(r = 0\) to \(n\) gives \((S_{n+1} - 1) + (S_{n+1} - 1) = \frac{n+2}{n+1} S_n\), hence \(S_{n+1} = \frac{n+2}{2(n+1)}S_n + 1\), proving (C). Finally, \(S_4 = 1 + \frac{1}{4} + \frac{1}{6} + \frac{1}{4} + 1 = \frac{8}{3} \neq \frac{11}{4}\), so (D) is false.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 13</span>
+        <span class="q-meta">Single-Correct | Hard | Item 2</span>
+      </div>
+      <p>For any positive integer \(n\), the value of \(\sum_{r=0}^{n} \frac{(-1)^r}{r+1} \binom{n}{r}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{n}\)</li>
+        <li>(B) \(\frac{1}{n+1}\)</li>
+        <li>(C) \(\frac{2^{n+1}-1}{n+1}\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Integrating \((1 - x)^n = \sum_{r=0}^{n} (-1)^r \binom{n}{r} x^r\) from \(x = 0\) to \(x = 1\) gives:
+        \[
+          \sum_{r=0}^{n} \frac{(-1)^r}{r+1}\binom{n}{r} = \int_0^1 (1 - x)^n \, dx = \left[-\frac{(1-x)^{n+1}}{n+1}\right]_0^1 = \frac{1}{n+1}
+        \]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 14</span>
+        <span class="q-meta">Numerical Value | Hard | Item 2</span>
+      </div>
+      <p>Find the remainder when \(\sum_{k=0}^{5} \binom{15}{3k}\) is divided by \(1000\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 922</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(f(x) = (1+x)^{15}\) and cube roots of unity \(1, \omega, \omega^2\):
+        \[
+          \sum_{k=0}^{5} \binom{15}{3k} = \frac{2^{15} + (-\omega^2)^{15} + (-\omega)^{15}}{3} = \frac{32768 - 1 - 1}{3} = \frac{32766}{3} = 10922
+        \]
+        Dividing \(10922\) by \(1000\) leaves remainder \(922\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 15</span>
+        <span class="q-meta">Matching | Medium-Hard | Items 1 &amp; 2</span>
+      </div>
+      <p>Match each expression in List-I with its exact numerical value in List-II:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>List-I</th>
+            <th>List-II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) Sum of all coefficients in \((2x - 1)^6\)</td>
+            <td>(1) \(192\)</td>
+          </tr>
+          <tr>
+            <td>(Q) Coefficient of \(x^4\) in \((1+x)^6(1-x)^6\)</td>
+            <td>(2) \(1\)</td>
+          </tr>
+          <tr>
+            <td>(R) \(\sum_{r=0}^{6} r \binom{6}{r}\)</td>
+            <td>(3) \(924\)</td>
+          </tr>
+          <tr>
+            <td>(S) \(\sum_{r=0}^{6} \binom{6}{r}^2\)</td>
+            <td>(4) \(15\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P-2, Q-4, R-1, S-3</li>
+        <li>(B) P-2, Q-1, R-4, S-3</li>
+        <li>(C) P-4, Q-2, R-1, S-3</li>
+        <li>(D) P-2, Q-4, R-3, S-1</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(P) Set \(x = 1\) in \((2x-1)^6\): \((2-1)^6 = 1\) (matches 2).</li>
+          <li>(Q) \((1+x)^6(1-x)^6 = (1-x^2)^6\); the \(x^4\) coefficient is \(\binom{6}{2}(-1)^2 = 15\) (matches 4).</li>
+          <li>(R) \(\sum_{r=0}^6 r\binom{6}{r} = 6 \cdot 2^5 = 192\) (matches 1).</li>
+          <li>(S) \(\sum_{r=0}^6 \binom{6}{r}^2 = \binom{12}{6} = 924\) (matches 3).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-header">
+        <span class="q-title">Practice Question 16</span>
+        <span class="q-meta">Single-Correct | Hard | Items 1 &amp; 2</span>
+      </div>
+      <p>If \((1 + x + x^2)^6 = \sum_{r=0}^{12} a_r x^r\), then the value of \(a_0 + a_3 + a_6 + a_9 + a_{12}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(81\)</li>
+        <li>(B) \(243\)</li>
+        <li>(C) \(729\)</li>
+        <li>(D) \(244\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(f(x) = (1 + x + x^2)^6\). Using cube roots of unity \(1, \omega, \omega^2\):
+        \[
+          f(1) = 3^6 = 729, \qquad f(\omega) = (1 + \omega + \omega^2)^6 = 0, \qquad f(\omega^2) = (1 + \omega^2 + \omega)^6 = 0
+        \]
+        By multisection, \(a_0 + a_3 + a_6 + a_9 + a_{12} = \frac{f(1) + f(\omega) + f(\omega^2)}{3} = \frac{729 + 0 + 0}{3} = 243\).
+      </div>
+    </article>
+
+    <h2>4. Common Pitfalls and Revision Recap</h2>
+
+    <div class="pitfall-box">
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Index Shift in General Term:</strong> Remember that \(T_{r+1}\) has \(\binom{n}{r}\), NOT \(\binom{n}{r+1}\). Asking for the 5th term means setting \(r = 4\).</li>
+        <li><strong>Sum of Coefficients vs. Sum of Binomial Coefficients:</strong> In \((2x - 3y)^n\), the sum of <em>all</em> coefficients is \((2-3)^n = (-1)^n\) (set \(x=y=1\)), whereas the sum of <em>binomial</em> coefficients \(\sum \binom{n}{r}\) is always \(2^n\).</li>
+        <li><strong>Two Equal Numerically Greatest Terms:</strong> When \(m = \frac{(n+1)|a|}{|x|+|a|}\) is an integer, \(|T_m| = |T_{m+1}|\); never discard \(T_m\) in favor of \(T_{m+1}\) alone.</li>
+        <li><strong>Domain of Even/Odd Coefficient Sums:</strong> \(\sum \binom{n}{2k} = \sum \binom{n}{2k+1} = 2^{n-1}\) holds for \(n \ge 1\); at \(n = 0\), the even sum is \(1\) and the odd sum is \(0\).</li>
+        <li><strong>Sign Error in Alternating Squared Sums:</strong> \(\sum_{r=0}^n (-1)^r \binom{n}{r}^2\) is \(0\) for odd \(n\), and \((-1)^{n/2}\binom{n}{n/2}\) for even \(n\) — do not omit the \((-1)^{n/2}\) factor.</li>
+      </ul>
+    </div>
+
+    <div class="recap-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li>\((x+a)^n = \sum_{r=0}^n \binom{n}{r} x^{n-r}a^r\) (\(n \in \mathbb{N}\)); general term \(T_{r+1} = \binom{n}{r}x^{n-r}a^r\).</li>
+        <li>Middle term: \(T_{\frac{n}{2}+1}\) (even \(n\)); \(T_{\frac{n+1}{2}}, T_{\frac{n+3}{2}}\) (odd \(n\)).</li>
+        <li>NGT: compute \(m = \frac{(n+1)|a|}{|x|+|a|}\); unique \(T_{\lfloor m \rfloor + 1}\) if \(m \notin \mathbb{Z}\), both \(T_m, T_{m+1}\) if \(m \in \mathbb{Z}\).</li>
+        <li>Key coefficient sums: \(\sum \binom{n}{r} = 2^n\), \(\sum r\binom{n}{r} = n2^{n-1}\), \(\sum r^2\binom{n}{r} = n(n+1)2^{n-2}\), \(\sum \frac{\binom{n}{r}}{r+1} = \frac{2^{n+1}-1}{n+1}\), \(\sum \binom{n}{r}^2 = \binom{2n}{n}\), \(\sum_{k=r}^n \binom{k}{r} = \binom{n+1}{r+1}\).</li>
+      </ul>
+    </div>
+
+    <h2>5. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples &amp; Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Binomial theorem statement &amp; induction proof (\(n \in \mathbb{N}\))</td>
+          <td>Section 1.1</td>
+          <td>Worked Example 1; Practice Q1, Q15</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>General term, middle term(s), rational/irrational terms</td>
+          <td>Section 1.2</td>
+          <td>Worked Example 1; Practice Q1, Q2, Q3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Numerically greatest term</td>
+          <td>Section 1.2</td>
+          <td>Worked Example 2; Practice Q7</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Multinomial expansion for positive integral index</td>
+          <td>Section 1.3</td>
+          <td>Worked Example 3; Practice Q6, Q16</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Divisibility, remainders, integral/fractional parts &amp; inequalities</td>
+          <td>Section 1.3</td>
+          <td>Worked Example 4; Practice Q4, Q5</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Symmetry, Pascal's identity, ratio, absorption &amp; hockey-stick</td>
+          <td>Section 1.4</td>
+          <td>Practice Q8, Q10, Q12</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Basic &amp; even/odd sums of binomial coefficients</td>
+          <td>Section 1.4</td>
+          <td>Practice Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Weighted sums via differentiation, integration &amp; absorption</td>
+          <td>Section 1.5</td>
+          <td>Worked Example 5; Practice Q9, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Vandermonde's identity &amp; squared coefficient sums</td>
+          <td>Section 1.5</td>
+          <td>Worked Example 6; Practice Q11, Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Multisection of binomial sums using roots of unity</td>
+          <td>Section 1.5</td>
+          <td>Worked Example 7; Practice Q14, Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theory of Equations: Quadratic Equations and Roots — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --accent-blue: #2563EB;
+      --accent-teal: #0D9488;
+      --accent-red: #DC2626;
+      --bg-page: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --bg-tint: #EFF6FF;
+      --bg-teal: #F0FDFA;
+      --bg-warn: #FEF2F2;
+      --border-light: #CBD5E1;
+      --border-soft: #E2E8F0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-top: 0;
+      border-bottom: 3px solid var(--accent-blue);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      border-left: 4px solid var(--accent-blue);
+      padding-left: 12px;
+      margin-top: 2em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--accent-blue);
+    }
+
+    p {
+      margin: 0 0 1em 0;
+    }
+
+    ul, ol {
+      margin: 0 0 1em 0;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.4em;
+    }
+
+    .meta-banner {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .meta-banner p {
+      margin: 0.25em 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .callout {
+      background-color: var(--bg-tint);
+      border-left: 4px solid var(--accent-blue);
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .callout-teal {
+      background-color: var(--bg-teal);
+      border-left: 4px solid var(--accent-teal);
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .callout-warn {
+      background-color: var(--bg-warn);
+      border-left: 4px solid var(--accent-red);
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .formula-block {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .diagram-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 14px;
+      margin: 18px 0;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-box svg {
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-light);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--bg-soft);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .example-card {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-teal);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 20px 0;
+    }
+
+    .example-card h3 {
+      margin-top: 0;
+      color: var(--accent-teal);
+    }
+
+    .question-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 22px 0;
+    }
+
+    .question-header {
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .q-meta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+      padding: 4px 8px;
+      background-color: var(--bg-soft);
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: var(--bg-teal);
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 12px 0 8px 0;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+        color: #000000;
+      }
+      main {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .example-card, .question-card, .diagram-box, .callout, .callout-teal, .callout-warn {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .question-card {
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+      .answer-box {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      a {
+        color: #000000;
+        text-decoration: none;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <main>
+    <header>
+      <h1>Theory of Equations: Quadratic Equations and Roots</h1>
+      <div class="meta-banner">
+        <p><strong>Target Standard:</strong> JEE Advanced (Class 11–12 Algebra)</p>
+        <p><strong>Scope:</strong> Fundamental Theorem of Algebra (statement), quadratic equations with real coefficients, relations between roots and coefficients, symmetric functions of roots, and formation of quadratic equations from given or transformed roots.</p>
+      </div>
+    </header>
+
+    <section id="overview">
+      <h2>Overview and Learning Objectives</h2>
+      <p>Polynomial equations lie at the heart of algebra, and quadratic equations form the first nonlinear class where the interplay between algebraic coefficients, geometric parabolas, and complex numbers becomes completely transparent. At the JEE Advanced level, success depends not merely on memorizing the quadratic formula, but on understanding when a polynomial is an identity, how coefficient fields (\(\mathbb{C}\), \(\mathbb{R}\), \(\mathbb{Q}\), \(\mathbb{Z}\)) constrain roots, and how symmetric expressions and root transformations bypass tedious root extraction.</p>
+      <p><strong>Learning Objectives:</strong></p>
+      <ul>
+        <li>State the Fundamental Theorem of Algebra (FTA), interpret its exact root-count corollary with multiplicity, and apply the Identity Theorem to parameterized equations.</li>
+        <li>Analyze quadratic equations with real, rational, and integer coefficients using the discriminant \(D\), parity conditions, and the Complex Conjugate Pair Theorem.</li>
+        <li>Derive and apply Vieta's relations, evaluate symmetric and power-sum expressions using algebraic identities and Newton-type recurrences, and handle sign-sensitive expressions carefully.</li>
+        <li>Construct quadratic equations from given roots or transformed roots using both Vieta's method and direct algebraic substitution, while checking domain exclusions.</li>
+      </ul>
+      <p><strong>Brief Prerequisites:</strong> Familiarity with complex numbers (\(i^2 = -1\), complex conjugate \(\overline{p + iq} = p - iq\)), modular arithmetic for integers, and the Remainder and Factor Theorems for polynomials.</p>
+    </section>
+
+    <h2>Core Concepts and Principles</h2>
+
+    <section id="concept-1" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1. Fundamental Theorem of Algebra and Polynomial Identities</h3>
+      <p>Why do we need complex numbers to solve polynomial equations? Over the real numbers \(\mathbb{R}\), a simple quadratic such as \(x^2 + 1 = 0\) has no solution because \(x^2 \ge 0\) for all \(x \in \mathbb{R}\). Extending the number system to \(\mathbb{C}\) resolves this completely—and remarkably, no further extension is ever needed for any polynomial equation.</p>
+
+      <div class="callout">
+        <p><strong>Fundamental Theorem of Algebra (Statement):</strong> Every non-constant single-variable polynomial</p>
+        \[P(z) = a_n z^n + a_{n-1} z^{n-1} + \dots + a_1 z + a_0\]
+        <p>of degree \(n \ge 1\) with complex coefficients (\(a_n, \dots, a_0 \in \mathbb{C}\) and \(a_n \neq 0\)) has at least one root in \(\mathbb{C}\).</p>
+      </div>
+
+      <p><strong>Exact Root-Count Corollary:</strong> By combining the FTA with the Factor Theorem, if \(z_1 \in \mathbb{C}\) is a root of \(P(z)\), then \(P(z) = (z - z_1)Q_1(z)\) where \(\deg Q_1 = n - 1\). Repeating this step \(n\) times yields the complete linear factorization over \(\mathbb{C}\):</p>
+      <div class="formula-block">
+        \[P(z) = a_n (z - z_1)(z - z_2)\cdots(z - z_n)\]
+      </div>
+      <p>Consequently, every polynomial equation \(P(z) = 0\) of degree \(n \ge 1\) has <strong>exactly \(n\) roots in \(\mathbb{C}\) when counted with multiplicity</strong>. For a quadratic polynomial (\(n = 2\)), the equation \(az^2 + bz + c = 0\) (\(a \neq 0\)) always has exactly two roots in \(\mathbb{C}\): either two distinct roots, or one root of multiplicity \(2\).</p>
+
+      <p><strong>The Identity Theorem (Vanishing Principle):</strong> Suppose \(P(x) = a_2 x^2 + a_1 x + a_0\) is a polynomial of degree at most \(2\). If \(P(x) = 0\) is satisfied by <em>three or more distinct values</em> of \(x\), then \(P(x)\) cannot have degree \(2\) or \(1\) (because a nonzero polynomial of degree \(k \le 2\) has at most \(2\) distinct roots). Therefore, \(P(x)\) must be the zero polynomial:</p>
+      <div class="formula-block">
+        \[a_2 = 0,\quad a_1 = 0,\quad a_0 = 0\]
+      </div>
+      <p>In general, a polynomial of degree at most \(n\) that vanishes at \(n + 1\) or more distinct points in \(\mathbb{C}\) is identically zero. This is a frequent JEE Advanced tool: whenever a quadratic-looking equation holds for more than two values of \(x\), all coefficients must vanish simultaneously.</p>
+
+      <div class="callout-warn">
+        <p><strong>Common Misconception:</strong> "Every quadratic equation \(ax^2 + bx + c = 0\) has two roots." This is true <em>only</em> if \(a \neq 0\) and we count roots in \(\mathbb{C}\) with multiplicity. If \(a\) depends on a parameter \(\lambda\), setting \(a(\lambda) = 0\) reduces the degree to \(1\) (one root) or \(0\) (either no root or infinitely many roots if \(a = b = c = 0\)). Always check the leading coefficient \(a = 0\) separately!</p>
+      </div>
+    </section>
+
+    <div class="example-card" id="example-1" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <h3>Worked Example 1: Applying the Identity Theorem to a Parameterized Equation</h3>
+      <p><strong>Problem:</strong> Find all real values of \(\lambda\) for which the equation</p>
+      \[(\lambda^2 - 3\lambda + 2)x^2 + (\lambda^2 - 5\lambda + 4)x + (\lambda^2 - 1) = 0\]
+      <p>has more than two distinct roots in \(\mathbb{C}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(P(x) = (\lambda^2 - 3\lambda + 2)x^2 + (\lambda^2 - 5\lambda + 4)x + (\lambda^2 - 1)\). This is a polynomial in \(x\) of degree at most \(2\).</p>
+      <p>By the Fundamental Theorem of Algebra and its Identity Theorem corollary, a nonzero polynomial of degree at most \(2\) can have at most \(2\) distinct roots. Thus, \(P(x) = 0\) has more than two distinct roots if and only if \(P(x)\) is identically zero, meaning all three coefficients vanish simultaneously:</p>
+      <ol>
+        <li>\(\lambda^2 - 3\lambda + 2 = 0 \implies (\lambda - 1)(\lambda - 2) = 0 \implies \lambda \in \{1, 2\}\)</li>
+        <li>\(\lambda^2 - 5\lambda + 4 = 0 \implies (\lambda - 1)(\lambda - 4) = 0 \implies \lambda \in \{1, 4\}\)</li>
+        <li>\(\lambda^2 - 1 = 0 \implies (\lambda - 1)(\lambda + 1) = 0 \implies \lambda \in \{1, -1\}\)</li>
+      </ol>
+      <p>The intersection of the three solution sets is \(\lambda = 1\). For \(\lambda = 1\), the equation becomes \(0 \cdot x^2 + 0 \cdot x + 0 = 0\), which is satisfied by every \(x \in \mathbb{C}\).</p>
+      <p><strong>Answer:</strong> \(\lambda = 1\).</p>
+    </div>
+
+    <section id="concept-2" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2. Quadratic Equations with Real Coefficients</h3>
+      <p>Consider a quadratic equation with <strong>real</strong> coefficients:</p>
+      <div class="formula-block">
+        \[ax^2 + bx + c = 0, \qquada, b, c \in \mathbb{R}, \quad a \neq 0\]
+      </div>
+      <p>To solve this without guessing, we complete the square. Dividing by \(a\) (valid since \(a \neq 0\)):</p>
+      \[x^2 + \frac{b}{a}x + \frac{c}{a} = 0 \implies \left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}\]
+      <p>Defining the <strong>discriminant</strong> \(D = b^2 - 4ac\) (which is real because \(a, b, c \in \mathbb{R}\)), taking square roots gives the quadratic formula:</p>
+      <div class="formula-block">
+        \[x = \frac{-b \pm \sqrt{D}}{2a}, \qquad D = b^2 - 4ac\]
+      </div>
+
+      <p><strong>Nature of Roots (for \(a, b, c \in \mathbb{R},\ a \neq 0\)):</strong> Because \(D \in \mathbb{R}\), its sign completely determines the nature of the two roots \(\alpha\) and \(\beta\):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Discriminant Condition</th>
+            <th>Nature of Roots</th>
+            <th>Geometric Meaning of \(y = ax^2 + bx + c\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(D &gt; 0\)</td>
+            <td>Two distinct real roots</td>
+            <td>Parabola crosses the \(x\)-axis at two distinct points</td>
+          </tr>
+          <tr>
+            <td>\(D = 0\)</td>
+            <td>Two equal real roots (\(\alpha = \beta = -\frac{b}{2a}\))</td>
+            <td>Parabola touches (is tangent to) the \(x\)-axis at its vertex</td>
+          </tr>
+          <tr>
+            <td>\(D &lt; 0\)</td>
+            <td>Two non-real complex conjugate roots (\(p \pm iq,\ q \neq 0\))</td>
+            <td>Parabola lies strictly above (\(a &gt; 0\)) or strictly below (\(a &lt; 0\)) the \(x\)-axis</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 660 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three parabolas illustrating D > 0, D = 0, and D < 0 for a > 0">
+          <!-- Panel 1: D > 0 -->
+          <rect x="10" y="10" width="200" height="195" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="25" y1="135" x2="195" y2="135" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 45 40 Q 110 225 175 40" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="72" cy="135" r="4" fill="#0D9488"/>
+          <circle cx="148" cy="135" r="4" fill="#0D9488"/>
+          <text x="110" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">D &gt; 0 (a &gt; 0)</text>
+          <text x="64" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">&#945;</text>
+          <text x="156" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">&#946;</text>
+          <text x="110" y="190" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">2 distinct real roots</text>
+
+          <!-- Panel 2: D = 0 -->
+          <rect x="230" y="10" width="200" height="195" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="245" y1="135" x2="415" y2="135" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 265 40 Q 330 230 395 40" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="330" cy="135" r="4.5" fill="#0D9488"/>
+          <text x="330" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">D = 0 (a &gt; 0)</text>
+          <text x="330" y="156" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">&#945; = &#946; = -b/(2a)</text>
+          <text x="330" y="190" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">1 repeated real root</text>
+
+          <!-- Panel 3: D < 0 -->
+          <rect x="450" y="10" width="200" height="195" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="465" y1="135" x2="635" y2="135" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 485 35 Q 550 185 615 35" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="550" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">D &lt; 0 (a &gt; 0)</text>
+          <text x="550" y="156" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">No x-intercepts</text>
+          <text x="550" y="190" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">Complex conjugate roots</text>
+        </svg>
+        <p class="diagram-caption"><strong>Figure 1:</strong> Geometric interpretation of the discriminant \(D = b^2 - 4ac\) for \(y = ax^2 + bx + c\) with \(a &gt; 0\).</p>
+      </div>
+
+      <p><strong>Complex Conjugate Pair Theorem:</strong> If \(P(z) = az^2 + bz + c\) has <em>real</em> coefficients (\(a, b, c \in \mathbb{R}\)) and \(z_1 = p + iq\) (\(p, q \in \mathbb{R},\ q \neq 0\)) is a root, then taking the complex conjugate of \(a z_1^2 + b z_1 + c = 0\) gives:</p>
+      \[\overline{a z_1^2 + b z_1 + c} = \overline{0} \implies \overline{a}\,\overline{z_1}^2 + \overline{b}\,\overline{z_1} + \overline{c} = 0 \implies a\overline{z_1}^2 + b\overline{z_1} + c = 0\]
+      <p>because \(\overline{a} = a\), \(\overline{b} = b\), \(\overline{c} = c\) for real numbers. Thus \(\overline{z_1} = p - iq\) is automatically the second root. Notice that this proof <em>fails</em> if \(a, b, c\) are non-real complex numbers! For example, \(z^2 - (1 + i)z + i = 0\) has roots \(1\) and \(i\), which are not conjugates.</p>
+
+      <p><strong>Rational Coefficients and Surd Conjugate Pairs:</strong> Suppose \(a, b, c \in \mathbb{Q}\) (\(a \neq 0\)) and \(D &gt; 0\). Then:</p>
+      <ul>
+        <li>The roots are <strong>rational</strong> if and only if \(D\) is the square of a rational number.</li>
+        <li>If \(D\) is not a square in \(\mathbb{Q}\), the roots are irrational and occur in a <strong>surd conjugate pair</strong> \(p + \sqrt{q}\) and \(p - \sqrt{q}\), where \(p = -\frac{b}{2a} \in \mathbb{Q}\) and \(q = \frac{D}{4a^2} \in \mathbb{Q}^+\) is not a rational square. Again, if coefficients are irrational (e.g., \(x^2 - (\sqrt{2} + 1)x + \sqrt{2} = 0\)), irrational roots need not be conjugates.</li>
+      </ul>
+
+      <p><strong>Integer Coefficients and Parity of \(D\):</strong> Suppose \(a, b, c \in \mathbb{Z}\) (\(a \neq 0\)). For the roots to be rational, \(D = b^2 - 4ac\) must be a perfect square of an integer, say \(D = k^2\) (\(k \in \mathbb{Z}_{\ge 0}\)). Moreover, since \(4ac\) is always divisible by \(4\):</p>
+      <ul>
+        <li>If \(b\) is even, \(b^2 \equiv 0 \pmod{4}\), so \(D \equiv 0 \pmod{4}\).</li>
+        <li>If \(b\) is odd, \(b^2 \equiv 1 \pmod{4}\), so \(D \equiv 1 \pmod{4}\).</li>
+      </ul>
+      <p>Hence, for any quadratic with integer coefficients, \(D\) can only leave remainder \(0\) or \(1\) upon division by \(4\) (never \(2\) or \(3\)). Also, if \(a = 1\) and \(b, c \in \mathbb{Z}\) (a monic integer quadratic), any rational root must be an <strong>integer</strong> (by the Rational Root Theorem).</p>
+    </section>
+
+    <div class="example-card" id="example-2" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <h3>Worked Example 2: Conjugate Roots vs. Non-Real Coefficients</h3>
+      <p><strong>Problem:</strong> Suppose \(1 + 2i\) is a root of the quadratic equation \(ax^2 + bx + c = 0\).</p>
+      <ol>
+        <li>If \(a, b, c \in \mathbb{R}\) and \(a = 2\), find \(b\) and \(c\).</li>
+        <li>If \(a = 1\), \(b \in \mathbb{C}\), \(c \in \mathbb{R}\), and the other root is \(3 - i\), find \(b\) and \(c\) or show that no such equation exists.</li>
+      </ol>
+      <p><strong>Solution:</strong></p>
+      <p><strong>Part 1:</strong> Since \(a, b, c \in \mathbb{R}\), non-real roots occur in conjugate pairs. Thus the second root must be \(1 - 2i\). With \(a = 2\):</p>
+      \[2(x - (1 + 2i))(x - (1 - 2i)) = 2\big((x - 1)^2 - (2i)^2\big) = 2(x^2 - 2x + 1 + 4) = 2x^2 - 4x + 10\]
+      <p>Comparing coefficients gives \(b = -4\) and \(c = 10\).</p>
+      <p><strong>Part 2:</strong> Here \(a = 1\) and the roots are \(\alpha = 1 + 2i\) and \(\beta = 3 - i\). The product of the roots is:</p>
+      \[c = \alpha\beta = (1 + 2i)(3 - i) = 3 - i + 6i - 2i^2 = 5 + 5i\]
+      <p>Since \(5 + 5i \notin \mathbb{R}\), this contradicts the requirement that \(c \in \mathbb{R}\). Hence, <strong>no such quadratic equation exists</strong>.</p>
+      <p><strong>Answer:</strong> (1) \(b = -4,\ c = 10\); (2) No such equation exists because \(\alpha\beta = 5 + 5i \notin \mathbb{R}\).</p>
+    </div>
+
+    <div class="example-card" id="example-3" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <h3>Worked Example 3: Odd Integer Coefficients and Irrational Roots</h3>
+      <p><strong>Problem:</strong> Prove that if \(a, b, c\) are all odd integers, then the quadratic equation \(ax^2 + bx + c = 0\) cannot have any rational roots.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(a, b, c \in \mathbb{Z}\) and \(a \neq 0\) (an odd integer cannot be \(0\)), the equation has rational roots if and only if its discriminant \(D = b^2 - 4ac\) is the square of an integer, say \(D = k^2\) for some \(k \in \mathbb{Z}\).</p>
+      <p>Because \(a, b, c\) are odd, we can write \(a = 2m + 1\), \(b = 2n + 1\), \(c = 2p + 1\) for integers \(m, n, p\).</p>
+      <p>Compute \(b^2\) modulo \(8\):</p>
+      \[b^2 = (2n + 1)^2 = 4n(n + 1) + 1\]
+      <p>Since \(n(n + 1)\) is the product of two consecutive integers, it is always even, so \(4n(n + 1) \equiv 0 \pmod{8}\). Thus \(b^2 \equiv 1 \pmod{8}\).</p>
+      <p>Next, since \(a\) and \(c\) are both odd, their product \(ac\) is odd, say \(ac = 2q + 1\). Therefore:</p>
+      \[4ac = 4(2q + 1) = 8q + 4 \equiv 4 \pmod{8}\]
+      <p>Combining these results:</p>
+      \[D = b^2 - 4ac \equiv 1 - 4 \equiv -3 \equiv 5 \pmod{8}\]
+      <p>However, the square of any integer modulo \(8\) can only be \(0, 1,\) or \(4\) (checking \(k \equiv 0, \pm 1, \pm 2, \pm 3, 4 \pmod{8}\) gives \(k^2 \equiv 0, 1, 4, 1, 0 \pmod{8}\)). Since \(D \equiv 5 \pmod{8}\), \(D\) can never be a perfect square. Therefore, \(ax^2 + bx + c = 0\) has no rational roots.</p>
+    </div>
+
+    <section id="concept-3" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3. Relations Between Roots and Coefficients; Symmetric Functions of Roots</h3>
+      <p>Let \(\alpha, \beta \in \mathbb{C}\) be the two roots (counted with multiplicity) of \(ax^2 + bx + c = 0\) (\(a \neq 0\)). By the Fundamental Theorem of Algebra, we have the polynomial identity:</p>
+      \[ax^2 + bx + c \equiv a(x - \alpha)(x - \beta) = a\big(x^2 - (\alpha + \beta)x + \alpha\beta\big)\]
+      <p>Equating coefficients of like powers of \(x\) yields <strong>Vieta's formulas</strong>:</p>
+      <div class="formula-block">
+        \[S = \alpha + \beta = -\frac{b}{a}, \qquad P = \alpha\beta = \frac{c}{a}\]
+      </div>
+      <p>Notice that Vieta's formulas hold for <em>all</em> complex coefficients \(a, b, c \in \mathbb{C}\) (\(a \neq 0\)) and for both distinct and repeated roots (\(\alpha = \beta\)).</p>
+
+      <p><strong>Symmetric Functions of Roots:</strong> An expression \(E(\alpha, \beta)\) is called <em>symmetric</em> in \(\alpha\) and \(\beta\) if swapping \(\alpha\) and \(\beta\) leaves the expression unchanged: \(E(\beta, \alpha) = E(\alpha, \beta)\). By the Fundamental Theorem of Symmetric Polynomials, every symmetric polynomial in \(\alpha\) and \(\beta\) can be expressed uniquely in terms of the elementary symmetric sums \(S = \alpha + \beta\) and \(P = \alpha\beta\):</p>
+      <ul>
+        <li><strong>Sum of squares:</strong> \(\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = S^2 - 2P\)</li>
+        <li><strong>Sum of cubes:</strong> \(\alpha^3 + \beta^3 = (\alpha + \beta)^3 - 3\alpha\beta(\alpha + \beta) = S^3 - 3PS\)</li>
+        <li><strong>Sum of fourth powers:</strong> \(\alpha^4 + \beta^4 = (\alpha^2 + \beta^2)^2 - 2\alpha^2\beta^2 = (S^2 - 2P)^2 - 2P^2\)</li>
+        <li><strong>Difference of roots (magnitude):</strong> \(|\alpha - \beta| = \sqrt{(\alpha + \beta)^2 - 4\alpha\beta} = \frac{\sqrt{D}}{|a|}\) (when \(a, b, c \in \mathbb{R}\) and \(D \ge 0\); more generally \((\alpha - \beta)^2 = S^2 - 4P = \frac{b^2 - 4ac}{a^2}\)).</li>
+      </ul>
+
+      <div class="callout-teal">
+        <p><strong>Power-Sum Recurrence (Newton's Identity for Quadratics):</strong> Let \(S_n = \alpha^n + \beta^n\) for \(n \in \mathbb{Z}\). Since \(\alpha\) and \(\beta\) satisfy \(ax^2 + bx + c = 0\), multiplying by \(x^{n-2}\) gives \(ax^n + bx^{n-1} + cx^{n-2} = 0\) for \(x \in \{\alpha, \beta\}\) (valid for all \(n \in \mathbb{Z}\) if \(c \neq 0\), and for \(n \ge 2\) if \(c = 0\)). Adding the two equations for \(\alpha\) and \(\beta\) yields:</p>
+        \[a S_n + b S_{n-1} + c S_{n-2} = 0\]
+        <p>This linear recurrence lets us compute \(S_n\) rapidly without expanding high-degree binomials or computing \(\alpha, \beta\) explicitly!</p>
+      </div>
+
+      <p><strong>Asymmetric Expressions and Sign Ambiguities:</strong> Expressions such as \(\alpha - \beta\), \(\alpha^2 - \beta^2\), or \(\alpha^3 - \beta^3\) are <em>antisymmetric</em>: swapping \(\alpha\) and \(\beta\) flips their sign. They cannot be determined uniquely from \(a, b, c\) unless an ordering (such as \(\alpha \ge \beta\)) is specified, or only their square/absolute value is asked.</p>
+    </section>
+
+    <div class="example-card" id="example-4" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <h3>Worked Example 4: Power-Sum Recurrence and Symmetric Reduction</h3>
+      <p><strong>Problem:</strong> Let \(\alpha\) and \(\beta\) be the roots of \(x^2 - 3x + 1 = 0\). Without finding \(\alpha\) and \(\beta\), evaluate:</p>
+      \[\frac{\alpha^5 + \beta^5}{\alpha^3 + \beta^3}\]
+      <p><strong>Solution:</strong></p>
+      <p>Here \(a = 1, b = -3, c = 1\). Let \(S_n = \alpha^n + \beta^n\).</p>
+      <p>We have \(S_0 = \alpha^0 + \beta^0 = 2\) and \(S_1 = \alpha + \beta = 3\).</p>
+      <p>Since \(\alpha\) and \(\beta\) satisfy \(x^2 - 3x + 1 = 0\), the recurrence \(S_n - 3S_{n-1} + S_{n-2} = 0\) gives \(S_n = 3S_{n-1} - S_{n-2}\) for \(n \ge 2\):</p>
+      <ul>
+        <li>\(S_2 = 3S_1 - S_0 = 3(3) - 2 = 7\)</li>
+        <li>\(S_3 = 3S_2 - S_1 = 3(7) - 3 = 18\)</li>
+        <li>\(S_4 = 3S_3 - S_2 = 3(18) - 7 = 47\)</li>
+        <li>\(S_5 = 3S_4 - S_3 = 3(47) - 18 = 141 - 18 = 123\)</li>
+      </ul>
+      <p>Therefore:</p>
+      \[\frac{\alpha^5 + \beta^5}{\alpha^3 + \beta^3} = \frac{S_5}{S_3} = \frac{123}{18} = \frac{41}{6}\]
+      <p><strong>Answer:</strong> \(\frac{41}{6}\).</p>
+    </div>
+
+    <section id="concept-4" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4. Formation of a Quadratic Equation from Given Roots</h3>
+      <p>If \(\alpha\) and \(\beta\) are given roots, any quadratic equation having \(\alpha\) and \(\beta\) as its roots is a nonzero constant multiple of:</p>
+      <div class="formula-block">
+        \[(x - \alpha)(x - \beta) = 0 \iff x^2 - (\alpha + \beta)x + \alpha\beta = 0\]
+      </div>
+      <p>In words: \(x^2 - (\text{sum of roots})x + (\text{product of roots}) = 0\), which we write algebraically as \(x^2 - Sx + P = 0\).</p>
+
+      <p><strong>Transformation of Roots:</strong> A classic JEE Advanced problem gives a quadratic \(ax^2 + bx + c = 0\) with roots \(\alpha, \beta\) and asks for the quadratic whose roots are \(f(\alpha), f(\beta)\). There are two complementary methods:</p>
+      <ol>
+        <li><strong>Vieta's Method (Always Works):</strong> Compute \(S' = f(\alpha) + f(\beta)\) and \(P' = f(\alpha)f(\beta)\) in terms of \(S = \alpha + \beta\) and \(P = \alpha\beta\), then write \(y^2 - S'y + P' = 0\).</li>
+        <li><strong>Direct Substitution Method (Fastest when \(f\) is invertible):</strong> Let \(y = f(x)\) for \(x \in \{\alpha, \beta\}\). Solve for \(x\) in terms of \(y\) as \(x = f^{-1}(y)\) and substitute into \(ax^2 + bx + c = 0\), clearing denominators.</li>
+      </ol>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Desired New Roots</th>
+            <th>Substitution \(x = f^{-1}(y)\)</th>
+            <th>Transformed Equation (from \(ax^2 + bx + c = 0\))</th>
+            <th>Validity Condition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(-\alpha,\ -\beta\)</td>
+            <td>\(x = -y\)</td>
+            <td>\(ay^2 - by + c = 0\)</td>
+            <td>Always valid</td>
+          </tr>
+          <tr>
+            <td>\(\frac{1}{\alpha},\ \frac{1}{\beta}\)</td>
+            <td>\(x = \frac{1}{y}\)</td>
+            <td>\(cy^2 + by + a = 0\)</td>
+            <td>\(c \neq 0\) (i.e., \(0\) is not a root)</td>
+          </tr>
+          <tr>
+            <td>\(\alpha + k,\ \beta + k\)</td>
+            <td>\(x = y - k\)</td>
+            <td>\(a(y - k)^2 + b(y - k) + c = 0\)</td>
+            <td>Always valid</td>
+          </tr>
+          <tr>
+            <td>\(k\alpha,\ k\beta\)</td>
+            <td>\(x = \frac{y}{k}\)</td>
+            <td>\(ay^2 + kby + k^2c = 0\)</td>
+            <td>\(k \neq 0\)</td>
+          </tr>
+          <tr>
+            <td>\(\alpha^2,\ \beta^2\)</td>
+            <td>\(x = \pm\sqrt{y}\)</td>
+            <td>\(a^2y^2 - (b^2 - 2ac)y + c^2 = 0\)</td>
+            <td>Always valid (via \(ay + c = \mp b\sqrt{y}\), squared)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-warn">
+        <p><strong>Caution on Squaring and Repeated Roots:</strong> When transforming roots by a non-injective map like \(y = x^2\), if \(\alpha = -\beta \neq 0\) (i.e., \(b = 0\)), then \(\alpha^2 = \beta^2\), so the new equation has a repeated root \(y = \alpha^2\) of multiplicity \(2\). The formula \(a^2y^2 - (b^2 - 2ac)y + c^2 = 0\) still holds! However, if you use a transformation like \(y = \frac{1}{x - 1}\), you must first verify that \(1\) is not a root of the original equation (\(a + b + c \neq 0\)).</p>
+      </div>
+    </section>
+
+    <div class="example-card" id="example-5" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <h3>Worked Example 5: Transforming Roots by Substitution and Vieta's Method</h3>
+      <p><strong>Problem:</strong> If \(\alpha\) and \(\beta\) are the roots of \(2x^2 - 5x + 4 = 0\), find the monic quadratic equation whose roots are \(\frac{\alpha}{\alpha - 1}\) and \(\frac{\beta}{\beta - 1}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First check that \(x = 1\) is not a root of \(2x^2 - 5x + 4 = 0\): at \(x = 1\), \(2(1)^2 - 5(1) + 4 = 1 \neq 0\). Hence \(\alpha \neq 1\) and \(\beta \neq 1\), so the new roots are well-defined.</p>
+      <p><strong>Using Direct Substitution:</strong> Set \(y = \frac{x}{x - 1}\). Solving for \(x\):</p>
+      \[y(x - 1) = x \implies xy - y = x \implies x(y - 1) = y \implies x = \frac{y}{y - 1}\]
+      <p>(Note \(y \neq 1\) since \(\frac{x}{x-1} = 1\) has no solution.) Substitute \(x = \frac{y}{y - 1}\) into \(2x^2 - 5x + 4 = 0\):</p>
+      \[2\left(\frac{y}{y - 1}\right)^2 - 5\left(\frac{y}{y - 1}\right) + 4 = 0\]
+      <p>Multiply by \((y - 1)^2\):</p>
+      \[2y^2 - 5y(y - 1) + 4(y - 1)^2 = 0\]
+      \[2y^2 - 5y^2 + 5y + 4(y^2 - 2y + 1) = 0\]
+      \[y^2 - 3y + 4 = 0\]
+      <p><strong>Verification by Vieta's Method:</strong> Here \(\alpha + \beta = \frac{5}{2}\) and \(\alpha\beta = 2\).</p>
+      \[P' = \frac{\alpha\beta}{(\alpha - 1)(\beta - 1)} = \frac{\alpha\beta}{\alpha\beta - (\alpha + \beta) + 1} = \frac{2}{2 - \frac{5}{2} + 1} = \frac{2}{\frac{1}{2}} = 4\]
+      \[S' = \frac{\alpha(\beta - 1) + \beta(\alpha - 1)}{(\alpha - 1)(\beta - 1)} = \frac{2\alpha\beta - (\alpha + \beta)}{\frac{1}{2}} = \frac{4 - \frac{5}{2}}{\frac{1}{2}} = 3\]
+      <p>Thus the monic quadratic is \(y^2 - 3y + 4 = 0\).</p>
+      <p><strong>Answer:</strong> \(x^2 - 3x + 4 = 0\).</p>
+    </div>
+
+    <div class="example-card" id="example-6" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <h3>Worked Example 6: Integrated JEE Advanced Application (Conjugate Roots + Symmetric Function + Formation)</h3>
+      <p><strong>Problem:</strong> Let \(p, q \in \mathbb{R}\) be such that \(2 + i\sqrt{3}\) is a root of \(x^2 + px + q = 0\). If \(\alpha\) and \(\beta\) are the roots of \(x^2 - (p + q)x + (pq + 1) = 0\), find the quadratic equation with integer coefficients whose roots are \(\alpha^2 + 1\) and \(\beta^2 + 1\).</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>Step 1:</strong> Since \(p, q \in \mathbb{R}\), the non-real root \(2 + i\sqrt{3}\) implies the other root is its conjugate \(2 - i\sqrt{3}\). By Vieta's formulas:</p>
+      \[-p = (2 + i\sqrt{3}) + (2 - i\sqrt{3}) = 4 \implies p = -4\]
+      \[q = (2 + i\sqrt{3})(2 - i\sqrt{3}) = 4 + 3 = 7\]
+      <p><strong>Step 2:</strong> Substitute \(p = -4\) and \(q = 7\) into the second equation:</p>
+      \[p + q = 3, \qquad pq + 1 = -28 + 1 = -27\]
+      <p>So \(\alpha\) and \(\beta\) are the roots of \(x^2 - 3x - 27 = 0\), giving \(\alpha + \beta = 3\) and \(\alpha\beta = -27\).</p>
+      <p><strong>Step 3:</strong> Form the equation with roots \(u = \alpha^2 + 1\) and \(v = \beta^2 + 1\):</p>
+      \[u + v = (\alpha^2 + \beta^2) + 2 = \big((\alpha + \beta)^2 - 2\alpha\beta\big) + 2 = (9 - 2(-27)) + 2 = 63 + 2 = 65\]
+      \[uv = (\alpha^2 + 1)(\beta^2 + 1) = \alpha^2\beta^2 + (\alpha^2 + \beta^2) + 1 = (-27)^2 + 63 + 1 = 729 + 64 = 793\]
+      <p>Hence the required quadratic equation is \(x^2 - 65x + 793 = 0\).</p>
+      <p><strong>Answer:</strong> \(x^2 - 65x + 793 = 0\).</p>
+    </div>
+
+    <section id="practice-section">
+      <h2>Exam-Style Practice Questions</h2>
+      <p>Solve each question independently. Questions include Single-Correct MCQ, Multiple-Correct (One or More than One Correct), and Numerical Value types aligned with JEE Advanced standards. For numerical questions, enter the exact integer or decimal rounded to two decimal places as specified.</p>
+
+      <!-- Q1 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="question-header">Question 1 (Single-Correct MCQ — Easy)</div>
+        <p>The number of real values of \(k\) for which the equation \((k^2 - 4)x^2 + (k^2 - 3k + 2)x + (k^2 - 7k + 10) = 0\) has more than two roots in \(\mathbb{C}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(0\)</li>
+          <li>(B) \(1\)</li>
+          <li>(C) \(2\)</li>
+          <li>(D) Infinitely many</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> By the Fundamental Theorem of Algebra, a nonzero polynomial of degree at most \(2\) has at most \(2\) roots in \(\mathbb{C}\). For the equation to have more than two roots, it must be an identity, so all three coefficients must vanish simultaneously:</p>
+          <ul>
+            <li>\(k^2 - 4 = 0 \implies k \in \{2, -2\}\)</li>
+            <li>\(k^2 - 3k + 2 = 0 \implies (k - 1)(k - 2) = 0 \implies k \in \{1, 2\}\)</li>
+            <li>\(k^2 - 7k + 10 = 0 \implies (k - 2)(k - 5) = 0 \implies k \in \{2, 5\}\)</li>
+          </ul>
+          <p>The unique common value is \(k = 2\). Thus there is exactly \(1\) such real value of \(k\).</p>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,2">
+        <div class="question-header">Question 2 (Multiple-Correct MCQ — Medium)</div>
+        <p>Consider the equation \((a - 1)x^2 - (a^2 + 1)x + (a^2 + a) = 0\), where \(a \in \mathbb{R}\). Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) For \(a = 1\), the equation has exactly one root in \(\mathbb{C}\).</li>
+          <li>(B) For every \(a \in \mathbb{R} \setminus \{1\}\), the equation has two real roots (counting multiplicity).</li>
+          <li>(C) There is no real value of \(a\) for which the equation has non-real complex roots.</li>
+          <li>(D) For \(a = 0\), the roots are \(0\) and \(1\).</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong></p>
+          <p>For \(a = 1\), the coefficient of \(x^2\) is \(0\), and the equation reduces to \(-2x + 2 = 0 \implies x = 1\), which has degree \(1\) and hence exactly one root in \(\mathbb{C}\). So (A) is correct.</p>
+          <p>For \(a \neq 1\), the equation is quadratic with real coefficients. Its discriminant is:</p>
+          \[D = (a^2 + 1)^2 - 4(a - 1)(a^2 + a) = a^4 + 2a^2 + 1 - 4a(a^2 - 1) = a^4 - 4a^3 + 2a^2 + 4a + 1\]
+          <p>Notice that \((a^2 - 2a - 1)^2 = a^4 + 4a^2 + 1 - 4a^3 - 2a^2 + 4a = a^4 - 4a^3 + 2a^2 + 4a + 1 = D\). Since \(D = (a^2 - 2a - 1)^2 \ge 0\) for all \(a \in \mathbb{R}\), the roots are always real for \(a \neq 1\), and for \(a = 1\) the unique root \(x = 1\) is also real. Thus (B) and (C) are correct.</p>
+          <p>For \(a = 0\), the equation is \(-x^2 - x = 0 \implies x(x + 1) = 0\), whose roots are \(0\) and \(-1\), not \(0\) and \(1\). So (D) is incorrect.</p>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-header">Question 3 (Single-Correct MCQ — Easy)</div>
+        <p>If \(x^2 + bx + c = 0\) has \(b, c \in \mathbb{R}\) and one of its roots is \(\frac{2}{1 - i}\), then the value of \(b + c\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(0\)</li>
+          <li>(B) \(-4\)</li>
+          <li>(C) \(4\)</li>
+          <li>(D) \(2\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Simplify the given root:</p>
+          \[\alpha = \frac{2}{1 - i} \cdot \frac{1 + i}{1 + i} = \frac{2(1 + i)}{2} = 1 + i\]
+          <p>Since the coefficients \(1, b, c\) are real, the other root is the complex conjugate \(\beta = 1 - i\). Thus:</p>
+          \[b = -(\alpha + \beta) = -2, \qquad c = \alpha\beta = (1 + i)(1 - i) = 2\]
+          <p>Therefore, \(b + c = -2 + 2 = 0\).</p>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="question-header">Question 4 (Single-Correct MCQ — Medium)</div>
+        <p>Let \(a, b, c \in \mathbb{Q}\) with \(a \neq 0\). If \(3 - \sqrt{5}\) is a root of \(ax^2 + bx + c = 0\), then the value of \(\frac{b^2}{ac}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(9\)</li>
+          <li>(B) \(\frac{9}{2}\)</li>
+          <li>(C) \(18\)</li>
+          <li>(D) \(12\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(9\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since \(a, b, c \in \mathbb{Q}\) and \(3 - \sqrt{5}\) is irrational, the other root must be its surd conjugate \(3 + \sqrt{5}\). Therefore:</p>
+          \[-\frac{b}{a} = (3 - \sqrt{5}) + (3 + \sqrt{5}) = 6 \implies \frac{b}{a} = -6\]
+          \[\frac{c}{a} = (3 - \sqrt{5})(3 + \sqrt{5}) = 9 - 5 = 4\]
+          <p>Hence:</p>
+          \[\frac{b^2}{ac} = \frac{(b/a)^2}{c/a} = \frac{(-6)^2}{4} = \frac{36}{4} = 9\]
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2,3">
+        <div class="question-header">Question 5 (Numerical Value — Hard)</div>
+        <p>Let \(p\) and \(q\) be prime numbers such that the quadratic equation \(x^2 - px + q = 0\) has two distinct positive integer roots. Find the value of \(p^2 + q^2\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(13\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Let the two distinct positive integer roots be \(\alpha\) and \(\beta\) with \(\alpha &lt; \beta\). By Vieta's formulas:</p>
+          \[\alpha + \beta = p, \qquad \alpha\beta = q\]
+          <p>Since \(q\) is a prime number and \(\alpha, \beta\) are positive integers with \(\alpha &lt; \beta\), the only factorization of \(q\) into two distinct positive integers is \(\alpha = 1\) and \(\beta = q\).</p>
+          <p>Then \(p = \alpha + \beta = 1 + q\). Since \(p\) and \(q\) are both primes and differ by \(1\), the only pair of consecutive primes is \(q = 2\) and \(p = 3\).</p>
+          <p>Check: \(x^2 - 3x + 2 = 0\) has roots \(1\) and \(2\), which are distinct positive integers. Thus \(p^2 + q^2 = 3^2 + 2^2 = 9 + 4 = 13\).</p>
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="question-header">Question 6 (Single-Correct MCQ — Easy)</div>
+        <p>If \(\alpha\) and \(\beta\) are the roots of \(3x^2 - 6x + 2 = 0\), then the value of \(\frac{1}{\alpha^2} + \frac{1}{\beta^2}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(3\)</li>
+          <li>(B) \(6\)</li>
+          <li>(C) \(9\)</li>
+          <li>(D) \(12\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(6\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> By Vieta's formulas, \(\alpha + \beta = \frac{6}{3} = 2\) and \(\alpha\beta = \frac{2}{3}\). Note \(\alpha\beta \neq 0\), so \(\alpha, \beta \neq 0\). Then:</p>
+          \[\frac{1}{\alpha^2} + \frac{1}{\beta^2} = \frac{\alpha^2 + \beta^2}{(\alpha\beta)^2} = \frac{(\alpha + \beta)^2 - 2\alpha\beta}{(\alpha\beta)^2} = \frac{2^2 - 2\left(\frac{2}{3}\right)}{\left(\frac{2}{3}\right)^2} = \frac{4 - \frac{4}{3}}{\frac{4}{9}} = \frac{\frac{8}{3}}{\frac{4}{9}} = 6\]
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="question-header">Question 7 (Numerical Value — Medium)</div>
+        <p>Let \(\alpha\) and \(\beta\) be the roots of \(x^2 - 5x + 3 = 0\). Define \(a_n = \alpha^n + \beta^n\) for \(n \ge 0\). Find the value of \(\frac{a_{10} + 3a_8}{a_9}\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(5\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since \(\alpha\) and \(\beta\) are roots of \(x^2 - 5x + 3 = 0\), we have \(\alpha^2 + 3 = 5\alpha\) and \(\beta^2 + 3 = 5\beta\).</p>
+          <p>Multiply the first by \(\alpha^8\) and the second by \(\beta^8\):</p>
+          \[\alpha^{10} + 3\alpha^8 = 5\alpha^9, \qquad \beta^{10} + 3\beta^8 = 5\beta^9\]
+          <p>Adding these two equations gives \(a_{10} + 3a_8 = 5a_9\). Note that \(a_9 \neq 0\) because \(\alpha, \beta = \frac{5 \pm \sqrt{13}}{2} &gt; 0\), so \(a_9 &gt; 0\). Therefore:</p>
+          \[\frac{a_{10} + 3a_8}{a_9} = 5\]
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+        <div class="question-header">Question 8 (Multiple-Correct MCQ — Medium)</div>
+        <p>Let \(\alpha, \beta\) be the roots of \(x^2 - kx + (k - 1) = 0\), where \(k \in \mathbb{R}\). Which of the following is/are true?</p>
+        <ul class="options-list">
+          <li>(A) \(|\alpha - \beta| = |k - 2|\)</li>
+          <li>(B) Both roots are real for all \(k \in \mathbb{R}\).</li>
+          <li>(C) The minimum value of \(\alpha^2 + \beta^2\) as \(k\) varies over \(\mathbb{R}\) is \(1\).</li>
+          <li>(D) One root is always \(1\) regardless of \(k\).</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong></p>
+          <p>Substituting \(x = 1\) into \(x^2 - kx + (k - 1)\) gives \(1 - k + k - 1 = 0\), so \(x = 1\) is always a root. Thus (D) is true, and the other root is \(k - 1\) (since their sum is \(k\)).</p>
+          <p>Since \(1\) and \(k - 1\) are both real for all \(k \in \mathbb{R}\), (B) is true.</p>
+          <p>Also \(|\alpha - \beta| = |1 - (k - 1)| = |2 - k| = |k - 2|\), so (A) is true.</p>
+          <p>Finally, \(\alpha^2 + \beta^2 = 1^2 + (k - 1)^2 = 1 + (k - 1)^2 \ge 1\), with equality at \(k = 1\). Thus the minimum value is \(1\), so (C) is true.</p>
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3,4">
+        <div class="question-header">Question 9 (Single-Correct MCQ — Medium)</div>
+        <p>If \(\alpha\) and \(\beta\) are the roots of \(x^2 + px + q = 0\) (\(q \neq 0\)), then the quadratic equation whose roots are \(\alpha + \frac{1}{\beta}\) and \(\beta + \frac{1}{\alpha}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(qx^2 + p(q + 1)x + (q + 1)^2 = 0\)</li>
+          <li>(B) \(qx^2 - p(q + 1)x + (q + 1)^2 = 0\)</li>
+          <li>(C) \(qx^2 + p(q - 1)x + (q - 1)^2 = 0\)</li>
+          <li>(D) \(x^2 + p(q + 1)x + q(q + 1)^2 = 0\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(qx^2 + p(q + 1)x + (q + 1)^2 = 0\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Here \(\alpha + \beta = -p\) and \(\alpha\beta = q \neq 0\). Let the new roots be \(u = \alpha + \frac{1}{\beta}\) and \(v = \beta + \frac{1}{\alpha}\).</p>
+          \[u + v = (\alpha + \beta) + \frac{\alpha + \beta}{\alpha\beta} = -p + \frac{-p}{q} = -\frac{p(q + 1)}{q}\]
+          \[uv = \left(\alpha + \frac{1}{\beta}\right)\left(\beta + \frac{1}{\alpha}\right) = \alpha\beta + 1 + 1 + \frac{1}{\alpha\beta} = q + 2 + \frac{1}{q} = \frac{(q + 1)^2}{q}\]
+          <p>The equation is \(x^2 - (u + v)x + uv = 0\), which becomes:</p>
+          \[x^2 + \frac{p(q + 1)}{q}x + \frac{(q + 1)^2}{q} = 0 \implies qx^2 + p(q + 1)x + (q + 1)^2 = 0\]
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="question-header">Question 10 (Numerical Value — Medium)</div>
+        <p>Two students solve a monic quadratic equation \(x^2 + bx + c = 0\). The first student makes a mistake in copying the constant term \(c\) and obtains roots \(4\) and \(6\). The second student makes a mistake in copying the coefficient \(b\) and obtains roots \(-2\) and \(-9\). Find the absolute difference between the actual roots of the correct equation.</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(2\sqrt{7} \approx 5.29\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> The first student copied \(b\) correctly, so the true sum of roots is \(-b = 4 + 6 = 10 \implies b = -10\).</p>
+          <p>The second student copied \(c\) correctly, so the true product of roots is \(c = (-2)(-9) = 18\).</p>
+          <p>Thus the correct equation is \(x^2 - 10x + 18 = 0\). Let its roots be \(\alpha\) and \(\beta\). Then:</p>
+          \[|\alpha - \beta| = \sqrt{(\alpha + \beta)^2 - 4\alpha\beta} = \sqrt{100 - 72} = 2\sqrt{7} \approx 5.29.\]
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3,4">
+        <div class="question-header">Question 11 (Single-Correct MCQ — Hard)</div>
+        <p>Let \(\alpha\) and \(\beta\) be the roots of \(x^2 - 2x + 3 = 0\). The quadratic equation whose roots are \(P = \alpha^3 - 3\alpha^2 + 5\alpha - 2\) and \(Q = \beta^3 - 3\beta^2 + 5\beta - 2\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(x^2 - 2x + 1 = 0\)</li>
+          <li>(B) \(x^2 + 3x + 2 = 0\)</li>
+          <li>(C) \(x^2 - 2x + 3 = 0\)</li>
+          <li>(D) \(x^2 - 3x - 2 = 0\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(x^2 - 2x + 1 = 0\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since \(\alpha\) is a root of \(x^2 - 2x + 3 = 0\), we have \(\alpha^2 = 2\alpha - 3\), or equivalently \((\alpha - 1)^2 = -2\).</p>
+          <p>Divide \(\alpha^3 - 3\alpha^2 + 5\alpha - 2\) by \(\alpha^2 - 2\alpha + 3\):</p>
+          \[\alpha^3 - 3\alpha^2 + 5\alpha - 2 = (\alpha - 1)(\alpha^2 - 2\alpha + 3) + 1 = (\alpha - 1)(0) + 1 = 1\]
+          <p>Similarly, \(Q = 1\). The required equation is therefore \((x - 1)^2 = x^2 - 2x + 1 = 0\), option (A).</p>
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1,3">
+        <div class="question-header">Question 12 (Single-Correct MCQ — Medium)</div>
+        <p>Let \(f(x) = ax^2 + bx + c\) (\(a \neq 0\)) be a quadratic polynomial such that \(f(1) = f(2) = 0\) and \(f(3) = 4\). Then the value of \(f(0)\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(2\)</li>
+          <li>(B) \(4\)</li>
+          <li>(C) \(6\)</li>
+          <li>(D) \(8\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(4\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> By the Fundamental Theorem of Algebra (factorization corollary), since \(1\) and \(2\) are roots of the quadratic \(f(x)\), we can write:</p>
+          \[f(x) = a(x - 1)(x - 2)\]
+          <p>Using \(f(3) = 4\):</p>
+          \[a(3 - 1)(3 - 2) = 4 \implies 2a = 4 \implies a = 2\]
+          <p>Therefore, \(f(0) = 2(0 - 1)(0 - 2) = 4\).</p>
+        </div>
+      </article>
+
+      <!-- Q13 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2,4">
+        <div class="question-header">Question 13 (Multiple-Correct MCQ — Hard)</div>
+        <p>Suppose \(a, b, c \in \mathbb{R}\) with \(a \neq 0\), and the equation \(ax^2 + bx + c = 0\) has two distinct real roots \(\alpha\) and \(\beta\) satisfying \(\alpha &lt; 0 &lt; \beta\) and \(|\alpha| &gt; \beta\). Which of the following must be true?</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{b}{a} &gt; 0\)</li>
+          <li>(B) \(\frac{c}{a} &lt; 0\)</li>
+          <li>(C) The quadratic equation with roots \(\frac{1}{\alpha}\) and \(\frac{1}{\beta}\) has positive sum of roots.</li>
+          <li>(D) \(b^2 - 4ac &gt; 0\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li>Since \(\alpha\) and \(\beta\) are distinct real roots of a quadratic with real coefficients, \(D = b^2 - 4ac &gt; 0\). Thus (D) is true.</li>
+            <li>Since \(\alpha &lt; 0 &lt; \beta\), their product is negative: \(\alpha\beta = \frac{c}{a} &lt; 0\). Thus (B) is true.</li>
+            <li>Since \(\alpha &lt; 0\) and \(|\alpha| &gt; \beta &gt; 0\), we have \(\alpha + \beta = \beta - |\alpha| &lt; 0\). Thus \(-\frac{b}{a} &lt; 0 \implies \frac{b}{a} &gt; 0\). Thus (A) is true.</li>
+            <li>For the reciprocal roots, \(\frac{1}{\alpha} + \frac{1}{\beta} = \frac{\alpha + \beta}{\alpha\beta}\). Since both the numerator (\(\alpha + \beta &lt; 0\)) and the denominator (\(\alpha\beta &lt; 0\)) are negative, their ratio is positive. Thus (C) is true.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q14 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+        <div class="question-header">Question 14 (Numerical Value — Hard)</div>
+        <p>Let \(\alpha\) and \(\beta\) be the roots of \(x^2 - 6x - 2 = 0\), with \(\alpha &gt; \beta\). If \(a_n = \alpha^n - \beta^n\) for \(n \ge 1\), find the value of \(\frac{a_{10} - 2a_8}{2a_9}\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(3\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since \(\alpha\) and \(\beta\) are roots of \(x^2 - 6x - 2 = 0\), we have \(\alpha^2 - 2 = 6\alpha\) and \(\beta^2 - 2 = 6\beta\).</p>
+          <p>Multiplying by \(\alpha^8\) and \(\beta^8\) respectively:</p>
+          \[\alpha^{10} - 2\alpha^8 = 6\alpha^9, \qquad \beta^{10} - 2\beta^8 = 6\beta^9\]
+          <p>Subtracting the second equation from the first:</p>
+          \[(\alpha^{10} - \beta^{10}) - 2(\alpha^8 - \beta^8) = 6(\alpha^9 - \beta^9) \implies a_{10} - 2a_8 = 6a_9\]
+          <p>Since \(\alpha &gt; \beta\) and \(\alpha, \beta\) are real with \(D = 36 + 8 = 44 &gt; 0\) (in fact \(\alpha &gt; 0 &gt; \beta\), so \(\alpha^9 &gt; 0 &gt; \beta^9\)), we have \(a_9 \neq 0\). Dividing by \(2a_9\) gives:</p>
+          \[\frac{a_{10} - 2a_8}{2a_9} = \frac{6a_9}{2a_9} = 3\]
+        </div>
+      </article>
+
+      <!-- Q15 -->
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3,4">
+        <div class="question-header">Question 15 (Single-Correct MCQ — Hard)</div>
+        <p>Let \(P(x) = x^2 + ax + b\) where \(a, b \in \mathbb{R}\). Suppose \(P(x) = 0\) has two distinct roots \(\alpha, \beta \in \mathbb{C}\) such that \(|\alpha| = |\beta| = 2\) and \(\alpha + \beta = 2\). Which of the following is the quadratic equation whose roots are \(\alpha^2\) and \(\beta^2\)?</p>
+        <ul class="options-list">
+          <li>(A) \(x^2 + 4x + 16 = 0\)</li>
+          <li>(B) \(x^2 - 4x + 16 = 0\)</li>
+          <li>(C) \(x^2 + 4x - 16 = 0\)</li>
+          <li>(D) \(x^2 - 4x - 16 = 0\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(x^2 + 4x + 16 = 0\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since \(a, b \in \mathbb{R}\), the roots \(\alpha\) and \(\beta\) are either both real or complex conjugates.</p>
+          <p>If \(\alpha, \beta \in \mathbb{R}\), then \(|\alpha| = |\beta| = 2\) and \(\alpha \neq \beta\) would force \(\{\alpha, \beta\} = \{2, -2\}\), giving \(\alpha + \beta = 0 \neq 2\). Hence \(\alpha\) and \(\beta\) must be non-real complex conjugates: \(\beta = \overline{\alpha}\).</p>
+          <p>Therefore, \(\alpha\beta = \alpha\overline{\alpha} = |\alpha|^2 = 2^2 = 4\). Now compute the sum and product of \(\alpha^2\) and \(\beta^2\):</p>
+          \[\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = 2^2 - 2(4) = 4 - 8 = -4\]
+          \[\alpha^2\beta^2 = (\alpha\beta)^2 = 4^2 = 16\]
+          <p>Thus the quadratic equation with roots \(\alpha^2\) and \(\beta^2\) is:</p>
+          \[x^2 - (-4)x + 16 = 0 \implies x^2 + 4x + 16 = 0\]
+        </div>
+      </article>
+    </section>
+
+    <section id="pitfalls-recap">
+      <h2>Common Pitfalls and Concise Revision Recap</h2>
+      <div class="callout-warn">
+        <p><strong>Top Pitfalls to Avoid:</strong></p>
+        <ul>
+          <li><strong>Forgetting \(a = 0\):</strong> A parameterized equation \(a(\lambda)x^2 + b(\lambda)x + c(\lambda) = 0\) is quadratic only when \(a(\lambda) \neq 0\). Always check \(a(\lambda) = 0\) separately.</li>
+          <li><strong>Assuming conjugate pairs without checking coefficients:</strong> Non-real roots occur in conjugate pairs only when \(a, b, c \in \mathbb{R}\); surd roots \(p \pm \sqrt{q}\) occur in conjugate pairs only when \(a, b, c \in \mathbb{Q}\).</li>
+          <li><strong>Dividing by zero in symmetric expressions:</strong> Expressions such as \(\frac{1}{\alpha} + \frac{1}{\beta}\) or reciprocal-root equations \(cx^2 + bx + a = 0\) require \(c \neq 0\).</li>
+          <li><strong>Sign ambiguity in \(\alpha - \beta\):</strong> Vieta's formulas determine \((\alpha - \beta)^2 = \frac{D}{a^2}\) and \(|\alpha - \beta|\), not the sign of \(\alpha - \beta\) unless an ordering of roots is given.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <p><strong>Concise Revision Recap:</strong></p>
+        <ul>
+          <li><strong>FTA &amp; Identity:</strong> Degree \(n \ge 1\) polynomial over \(\mathbb{C}\) has \(n\) roots (with multiplicity). A quadratic vanishing at \(\ge 3\) distinct points is identically zero.</li>
+          <li><strong>Discriminant \(D = b^2 - 4ac\) (\(a, b, c \in \mathbb{R}\)):</strong> \(D &gt; 0\) (two distinct real roots), \(D = 0\) (equal real roots), \(D &lt; 0\) (complex conjugate pair).</li>
+          <li><strong>Vieta &amp; Newton Recurrence:</strong> \(\alpha + \beta = -\frac{b}{a}\), \(\alpha\beta = \frac{c}{a}\), and \(aS_n + bS_{n-1} + cS_{n-2} = 0\) for \(S_n = \alpha^n + \beta^n\).</li>
+          <li><strong>Formation:</strong> \(x^2 - (\alpha + \beta)x + \alpha\beta = 0\); use \(x = f^{-1}(y)\) for invertible root transformations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="coverage-checklist">
+      <h2>Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Concept</th>
+            <th>Teaching Section(s)</th>
+            <th>Worked Example(s)</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Fundamental Theorem of Algebra (statement, root-count corollary, Identity Theorem)</td>
+            <td>Section 1 (c1)</td>
+            <td>Example 1 (e1)</td>
+            <td>Q1, Q2, Q12, Q15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Quadratic equations with real coefficients (discriminant, nature of roots, conjugate pairs, rational/integer cases)</td>
+            <td>Section 2 (c2)</td>
+            <td>Example 2 (e2), Example 3 (e3), Example 6 (e6)</td>
+            <td>Q2, Q3, Q4, Q5, Q8, Q13, Q14, Q15</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Relations between roots and coefficients (Vieta's formulas)</td>
+            <td>Section 3 (c3)</td>
+            <td>Example 4 (e4), Example 5 (e5), Example 6 (e6)</td>
+            <td>Q5, Q6, Q8, Q9, Q11, Q12, Q13, Q15</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Symmetric functions of roots (algebraic identities and power-sum recurrence)</td>
+            <td>Section 3 (c3)</td>
+            <td>Example 4 (e4), Example 6 (e6)</td>
+            <td>Q6, Q7, Q8, Q9, Q14, Q15</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Formation of a quadratic equation from given and transformed roots</td>
+            <td>Section 4 (c4)</td>
+            <td>Example 5 (e5), Example 6 (e6)</td>
+            <td>Q9, Q10, Q11, Q13, Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

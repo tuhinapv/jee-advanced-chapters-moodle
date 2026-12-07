@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Determinants — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-hi: #F0FDF4;
+      --border: #CBD5E1;
+      --accent-soft: #EFF6FF;
+      --warn-soft: #FEF2F2;
+      --warn-border: #EF4444;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--primary);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 20px 0 10px;
+      color: var(--ink);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 14px 0 6px;
+      color: var(--teal);
+    }
+
+    p {
+      margin: 0 0 12px;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-pair {
+      margin-bottom: 28px;
+    }
+
+    .block-en, .block-hi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      max-width: 100%;
+    }
+
+    .block-hi {
+      background: var(--surface-hi);
+      border-left-color: var(--teal);
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .block-hi .lang-badge {
+      background: var(--teal);
+    }
+
+    .meta-line {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #FECACA;
+      border-left: 4px solid var(--warn-border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .formula-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .svg-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 16px 0;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background: #E2E8F0;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .question-meta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-box {
+      background: #FFFFFF;
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .block-en, .block-hi {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .svg-wrap, .formula-box, .callout, .callout-warn {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- HEADER & OVERVIEW -->
+    <header class="doc-header">
+      <h1>Determinants / सारणिक</h1>
+      <p class="meta-line">Target Standard: JEE Advanced &bull; Languages: English &amp; Hindi (Interleaved)</p>
+    </header>
+
+    <section class="lang-pair" aria-label="Overview and Learning Objectives">
+      <div class="block-en" lang="en">
+        <span class="lang-badge">English</span>
+        <h2>1. Exam Context, Learning Objectives, and Prerequisites</h2>
+        <p>In the JEE Advanced syllabus, <strong>Determinants</strong> connects algebraic structure with linear geometry. Rather than treating a determinant merely as a number produced by a rule, you must understand how row and column operations preserve or scale it, how the adjoint links a matrix to its inverse, and how determinant criteria classify systems of linear equations in two and three variables.</p>
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Evaluate determinants of orders 1, 2, and 3 using minors, cofactors, and Laplace expansion along any row or column.</li>
+          <li>Apply determinant properties to factor, simplify, and evaluate parametric and algebraic determinants without brute-force expansion.</li>
+          <li>Compute the adjoint and inverse of square matrices of order up to 3, and apply adjoint identities to matrix equations.</li>
+          <li>Analyze and solve simultaneous linear equations in two and three variables using the matrix inversion method and Cramer's rule, including parameter-dependent cases of unique, infinite, and no solutions.</li>
+        </ul>
+        <p><strong>Brief Prerequisites:</strong> Familiarity with square matrices of order up to 3, matrix addition, scalar multiplication, matrix multiplication (associative, non-commutative), transpose \((A^T)\), and the identity matrix \((I_n)\).</p>
+      </div>
+
+      <div class="block-hi" lang="hi">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>1. परीक्षा संदर्भ, अधिगम उद्देश्य और पूर्व-अपेक्षाएँ</h2>
+        <p>JEE Advanced पाठ्यक्रम में, <strong>सारणिक (Determinants)</strong> बीजगणितीय संरचना को रैखिक ज्यामिति से जोड़ता है। किसी सारणिक को केवल एक नियम से प्राप्त संख्या मानने के बजाय, आपको यह समझना होगा कि पंक्ति और स्तंभ संक्रियाएँ इसे कैसे संरक्षित या स्केल करती हैं, सहखंडज (adjoint) किसी आव्यूह को उसके व्युत्क्रम (inverse) से कैसे जोड़ता है, और सारणिक की कसौटियाँ दो तथा तीन चरों वाले रैखिक समीकरण निकायों का वर्गीकरण कैसे करती हैं।</p>
+        <h3>अधिगम उद्देश्य</h3>
+        <ul>
+          <li>किसी भी पंक्ति या स्तंभ के अनुदिश उपसारणिक (minors), सहखंड (cofactors) और लाप्लास प्रसार का उपयोग करके कोटि 1, 2 और 3 के सारणिकों का मान ज्ञात करना।</li>
+          <li>बिना सीधे कठिन प्रसार किए प्राचलिक और बीजीय सारणिकों के गुणनखंड करने, उन्हें सरल बनाने और उनका मान निकालने के लिए सारणिक गुणधर्मों का उपयोग करना।</li>
+          <li>कोटि 3 तक के वर्ग आव्यूहों का सहखंडज और व्युत्क्रम ज्ञात करना, तथा आव्यूह समीकरणों पर सहखंडज सर्वसमिकाओं का अनुप्रयोग करना।</li>
+          <li>आव्यूह व्युत्क्रम विधि और क्रैमर नियम का उपयोग करके दो तथा तीन चरों में युगपत रैखिक समीकरणों का विश्लेषण करना और उन्हें हल करना, जिसमें अद्वितीय हल, अपरिमित हल और कोई हल नहीं के प्राचल-आधारित प्रकरण शामिल हैं।</li>
+        </ul>
+        <p><strong>संक्षिप्त पूर्व-अपेक्षाएँ:</strong> कोटि 3 तक के वर्ग आव्यूहों, आव्यूह योग, अदिश गुणन, आव्यूह गुणन (साहचर्य, अक्रमविनिमेय), परिवर्त \((A^T)\), और तत्समक आव्यूह \((I_n)\) की सामान्य समझ।</p>
+      </div>
+    </section>
+
+    <!-- CONCEPT 1 -->
+    <section class="lang-pair" aria-label="Concept 1">
+      <div class="block-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <h2>2. Definition and Evaluation of Determinants (Orders 1, 2, and 3)</h2>
+        <p>Every square matrix \(A = [a_{ij}]_{n \times n}\) over the real or complex numbers is associated with a unique scalar called its <strong>determinant</strong>, denoted \(\det(A)\) or \(|A|\). A non-square matrix does not have a determinant.</p>
+        <ul>
+          <li><strong>Order 1:</strong> For \(A = [a_{11}]\), \(|A| = a_{11}\). (Note: \(|a_{11}|\) here denotes a determinant, not absolute value; for example, \(|-5| = -5\).)</li>
+          <li><strong>Order 2:</strong> For \(A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}\), \(|A| = a_{11}a_{22} - a_{12}a_{21}\).</li>
+        </ul>
+
+        <h3>Minors and Cofactors</h3>
+        <p>For an \(n \times n\) matrix \(A = [a_{ij}]\) with \(n \ge 2\):</p>
+        <ul>
+          <li>The <strong>minor</strong> \(M_{ij}\) of element \(a_{ij}\) is the determinant of the \((n-1) \times (n-1)\) submatrix obtained by deleting the \(i\)-th row and \(j\)-th column.</li>
+          <li>The <strong>cofactor</strong> \(C_{ij}\) of element \(a_{ij}\) is the signed minor:
+            \[C_{ij} = (-1)^{i+j} M_{ij}.\]
+          </li>
+        </ul>
+
+        <h3>Laplace Expansion for Order 3</h3>
+        <p>The determinant of a \(3 \times 3\) matrix \(A\) is the sum of the products of elements of any single row (or any single column) with their corresponding cofactors. For instance, expanding along the \(i\)-th row:</p>
+        <div class="formula-box">
+          \[|A| = a_{i1}C_{i1} + a_{i2}C_{i2} + a_{i3}C_{i3} \quad (i \in \{1, 2, 3\}).\]
+        </div>
+        <p><strong>Crucial Orthogonal Property:</strong> If elements of one row (or column) are multiplied by the cofactors of a <em>different</em> row (or column), the sum is always zero:</p>
+        <div class="formula-box">
+          \[a_{i1}C_{k1} + a_{i2}C_{k2} + a_{i3}C_{k3} = 0 \quad (i \neq k).\]
+        </div>
+        <p><em>Why?</em> This sum equals the determinant of a modified matrix in which the \(k\)-th row has been replaced by a copy of the \(i\)-th row, producing two identical rows and hence a zero determinant.</p>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cofactor sign pattern and minor submatrix for a 3 by 3 determinant">
+            <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6" />
+            <!-- Left: Sign Grid -->
+            <text x="145" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Cofactor Sign Pattern (-1)^(i+j)</text>
+            <g transform="translate(55, 45)">
+              <rect x="0" y="0" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="60" y="0" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="120" y="0" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="0" y="48" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="60" y="48" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="120" y="48" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="0" y="96" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="60" y="96" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="120" y="96" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+
+              <text x="28" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="88" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="148" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="28" y="76" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="88" y="76" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="148" y="76" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="28" y="124" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="88" y="124" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="148" y="124" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+            </g>
+
+            <!-- Divider -->
+            <line x1="305" y1="20" x2="305" y2="190" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4" />
+
+            <!-- Right: Minor M_12 -->
+            <text x="475" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Minor M₁₂ (Delete Row 1, Col 2)</text>
+            <g transform="translate(360, 45)">
+              <rect x="0" y="0" width="220" height="140" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" rx="4" />
+              <!-- Row 1 strike -->
+              <rect x="6" y="6" width="208" height="38" fill="#E2E8F0" opacity="0.7" />
+              <!-- Col 2 strike -->
+              <rect x="78" y="6" width="64" height="128" fill="#E2E8F0" opacity="0.7" />
+              <!-- Highlighted minor cells -->
+              <rect x="10" y="52" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+              <rect x="150" y="52" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+              <rect x="10" y="96" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+              <rect x="150" y="96" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+
+              <text x="40" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₁₁</text>
+              <text x="110" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">a₁₂</text>
+              <text x="180" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₁₃</text>
+
+              <text x="40" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₂₁</text>
+              <text x="110" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₂₂</text>
+              <text x="180" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₂₃</text>
+
+              <text x="40" y="119" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₃₁</text>
+              <text x="110" y="119" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₃₂</text>
+              <text x="180" y="119" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₃₃</text>
+            </g>
+          </svg>
+          <p class="svg-caption">Checkerboard cofactor signs and extraction of the 2×2 minor \(M_{12} = a_{21}a_{33} - a_{23}a_{31}\).</p>
+        </div>
+
+        <div class="callout-warn">
+          <strong>Common Misconception:</strong> Sarrus's diagonal rule works <em>only</em> for \(3 \times 3\) determinants. Never apply it to \(2 \times 2\) or \(4 \times 4\) matrices. Always prefer cofactor expansion along the row or column containing the most zeros.
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>2. सारणिकों की परिभाषा और मान ज्ञात करना (कोटि 1, 2 और 3)</h2>
+        <p>वास्तविक या सम्मिश्र संख्याओं पर परिभाषित प्रत्येक वर्ग आव्यूह \(A = [a_{ij}]_{n \times n}\) से एक अद्वितीय अदिश संबद्ध होता है, जिसे उसका <strong>सारणिक (determinant)</strong> कहते हैं और \(\det(A)\) या \(|A|\) से निरूपित करते हैं। अ-वर्ग आव्यूह का सारणिक नहीं होता।</p>
+        <ul>
+          <li><strong>कोटि 1:</strong> \(A = [a_{11}]\) के लिए, \(|A| = a_{11}\)। (ध्यान दें: यहाँ \(|a_{11}|\) सारणिक को दर्शाता है, निरपेक्ष मान को नहीं; उदाहरण के लिए, \(|-5| = -5\)।)</li>
+          <li><strong>कोटि 2:</strong> \(A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}\) के लिए, \(|A| = a_{11}a_{22} - a_{12}a_{21}\)।</li>
+        </ul>
+
+        <h3>उपसारणिक (Minors) और सहखंड (Cofactors)</h3>
+        <p>\(n \ge 2\) वाले \(n \times n\) आव्यूह \(A = [a_{ij}]\) के लिए:</p>
+        <ul>
+          <li>अवयव \(a_{ij}\) का <strong>उपसारणिक</strong> \(M_{ij}\), \(i\)-वीं पंक्ति और \(j\)-वें स्तंभ को हटाने पर प्राप्त \((n-1) \times (n-1)\) उप-आव्यूह का सारणिक होता है।</li>
+          <li>अवयव \(a_{ij}\) का <strong>सहखंड</strong> \(C_{ij}\) चिह्नित उपसारणिक होता है:
+            \[C_{ij} = (-1)^{i+j} M_{ij}.\]
+          </li>
+        </ul>
+
+        <h3>कोटि 3 के लिए लाप्लास प्रसार</h3>
+        <p>\(3 \times 3\) आव्यूह \(A\) का सारणिक किसी भी एक पंक्ति (या किसी भी एक स्तंभ) के अवयवों और उनके संगत सहखंडों के गुणनफलों का योग होता है। उदाहरण के लिए, \(i\)-वीं पंक्ति के अनुदिश प्रसार करने पर:</p>
+        <div class="formula-box">
+          \[|A| = a_{i1}C_{i1} + a_{i2}C_{i2} + a_{i3}C_{i3} \quad (i \in \{1, 2, 3\}).\]
+        </div>
+        <p><strong>महत्वपूर्ण लांबिक गुणधर्म:</strong> यदि किसी एक पंक्ति (या स्तंभ) के अवयवों को किसी <em>अन्य</em> पंक्ति (या स्तंभ) के सहखंडों से गुणा करके जोड़ा जाए, तो योगफल सदैव शून्य होता है:</p>
+        <div class="formula-box">
+          \[a_{i1}C_{k1} + a_{i2}C_{k2} + a_{i3}C_{k3} = 0 \quad (i \neq k).\]
+        </div>
+        <p><em>क्यों?</em> यह योग एक ऐसे परिवर्तित आव्यूह के सारणिक के बराबर होता है जिसमें \(k\)-वीं पंक्ति को \(i\)-वीं पंक्ति की प्रति से बदल दिया गया है, जिससे दो समान पंक्तियाँ बन जाती हैं और परिणामतः सारणिक शून्य हो जाता है।</p>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3x3 सारणिक के लिए सहखंड चिह्न प्रतिरूप और उपसारणिक">
+            <rect x="0" y="0" width="640" height="210" fill="#F8FAFC" rx="6" />
+            <text x="145" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">सहखंड चिह्न (-1)^(i+j)</text>
+            <g transform="translate(55, 45)">
+              <rect x="0" y="0" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="60" y="0" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="120" y="0" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="0" y="48" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="60" y="48" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="120" y="48" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="0" y="96" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+              <rect x="60" y="96" width="56" height="44" fill="#FEF2F2" stroke="#1E293B" stroke-width="1.5" />
+              <rect x="120" y="96" width="56" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+
+              <text x="28" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="88" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="148" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="28" y="76" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="88" y="76" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="148" y="76" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="28" y="124" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+              <text x="88" y="124" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B">-</text>
+              <text x="148" y="124" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2563EB">+</text>
+            </g>
+
+            <line x1="305" y1="20" x2="305" y2="190" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4" />
+
+            <text x="475" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">उपसारणिक M₁₂ (पंक्ति 1, स्तंभ 2 हटाएँ)</text>
+            <g transform="translate(360, 45)">
+              <rect x="0" y="0" width="220" height="140" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" rx="4" />
+              <rect x="6" y="6" width="208" height="38" fill="#E2E8F0" opacity="0.7" />
+              <rect x="78" y="6" width="64" height="128" fill="#E2E8F0" opacity="0.7" />
+              <rect x="10" y="52" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+              <rect x="150" y="52" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+              <rect x="10" y="96" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+              <rect x="150" y="96" width="60" height="36" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+
+              <text x="40" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₁₁</text>
+              <text x="110" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">a₁₂</text>
+              <text x="180" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₁₃</text>
+
+              <text x="40" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₂₁</text>
+              <text x="110" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₂₂</text>
+              <text x="180" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₂₃</text>
+
+              <text x="40" y="119" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₃₁</text>
+              <text x="110" y="119" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">a₃₂</text>
+              <text x="180" y="119" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">a₃₃</text>
+            </g>
+          </svg>
+          <p class="svg-caption">शतरंज-पट्ट सहखंड चिह्न और 2×2 उपसारणिक \(M_{12} = a_{21}a_{33} - a_{23}a_{31}\) का निष्कर्षण।</p>
+        </div>
+
+        <div class="callout-warn">
+          <strong>सामान्य भ्रांति:</strong> सारस का विकर्ण नियम <em>केवल</em> \(3 \times 3\) सारणिकों के लिए कार्य करता है। इसे कभी भी \(2 \times 2\) या \(4 \times 4\) आव्यूहों पर लागू न करें। सदैव उस पंक्ति या स्तंभ के अनुदिश सहखंड प्रसार को प्राथमिकता दें जिसमें सर्वाधिक शून्य हों।
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 2 -->
+    <section class="lang-pair" aria-label="Concept 2">
+      <div class="block-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <h2>3. Properties of Determinants and Standard Identities</h2>
+        <p>Using properties reduces large algebraic determinants to triangular or factored forms before expanding:</p>
+        <ol>
+          <li><strong>Transpose Invariance:</strong> \(|A^T| = |A|\). Hence every property valid for rows is equally valid for columns.</li>
+          <li><strong>Row/Column Swap:</strong> Interchanging any two rows (or columns) multiplies the determinant by \(-1\).</li>
+          <li><strong>Identical or Proportional Lines:</strong> If any two rows (or columns) are identical or proportional, then \(|A| = 0\).</li>
+          <li><strong>Scalar Multiplication:</strong> Multiplying every entry of a single row (or column) by a scalar \(k\) multiplies the determinant by \(k\). Consequently, for an \(n \times n\) matrix \(A\):
+            \[|kA| = k^n |A|.\]
+          </li>
+          <li><strong>Splitting a Sum:</strong> If every entry in one row (or column) is a sum of two terms, the determinant splits into a sum of two determinants:
+            \[\begin{vmatrix} a_1+x_1 & a_2+x_2 & a_3+x_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix} = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix} + \begin{vmatrix} x_1 & x_2 & x_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}.\]
+          </li>
+          <li><strong>Elementary Shear Operation:</strong> Replacing \(R_i \to R_i + \lambda R_j\) (with \(i \neq j\)) or \(C_i \to C_i + \lambda C_j\) leaves the determinant <em>unchanged</em>. (Warning: \(R_i \to \alpha R_i + \lambda R_j\) scales the determinant by \(\alpha\); always keep the coefficient of the target row as \(1\) to preserve \(|A|\).)</li>
+          <li><strong>Product Rule:</strong> For square matrices \(A, B\) of the same order, \(|AB| = |A|\,|B|\). In particular, \(|A^m| = |A|^m\) for any positive integer \(m\).</li>
+          <li><strong>Triangular and Diagonal Matrices:</strong> The determinant of an upper triangular, lower triangular, or diagonal matrix equals the product of its main diagonal entries: \(|A| = a_{11}a_{22}\cdots a_{nn}\).</li>
+          <li><strong>Skew-Symmetric Matrix of Odd Order:</strong> If \(A^T = -A\) and \(n\) is odd, then \(|A| = |A^T| = |-A| = (-1)^n|A| = -|A|\), which forces \(|A| = 0\).</li>
+        </ol>
+
+        <h3>High-Yield Standard Determinants (Orders 2 and 3)</h3>
+        <ul>
+          <li><strong>Vandermonde (Order 3):</strong>
+            \[\begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{vmatrix} = (b-a)(c-b)(c-a) = -(a-b)(b-c)(c-a).\]
+          </li>
+          <li><strong>Circulant (Order 3):</strong>
+            \[\begin{vmatrix} a & b & c \\ b & c & a \\ c & a & b \end{vmatrix} = -(a+b+c)(a^2+b^2+c^2-ab-bc-ca) = 3abc - a^3 - b^3 - c^3.\]
+          </li>
+        </ul>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>3. सारणिकों के गुणधर्म और मानक सर्वसमिकाएँ</h2>
+        <p>गुणधर्मों के उपयोग से बड़े बीजीय सारणिकों को प्रसार से पहले ही त्रिभुजाकार या गुणनखंडित रूप में लाया जा सकता है:</p>
+        <ol>
+          <li><strong>परिवर्त निश्चरता:</strong> \(|A^T| = |A|\)। अतः पंक्तियों के लिए सत्य प्रत्येक गुणधर्म स्तंभों के लिए भी समान रूप से सत्य होता है।</li>
+          <li><strong>पंक्ति/स्तंभ विनिमय:</strong> किन्हीं दो पंक्तियों (या स्तंभों) को परस्पर बदलने पर सारणिक का मान \(-1\) से गुणा हो जाता है।</li>
+          <li><strong>समान या समानुपाती पंक्तियाँ/स्तंभ:</strong> यदि कोई दो पंक्तियाँ (या स्तंभ) सर्वसम या समानुपाती हों, तो \(|A| = 0\)।</li>
+          <li><strong>अदिश गुणन:</strong> किसी एक पंक्ति (या स्तंभ) के प्रत्येक अवयव को अदिश \(k\) से गुणा करने पर सारणिक \(k\) से गुणा हो जाता है। फलतः \(n \times n\) आव्यूह \(A\) के लिए:
+            \[|kA| = k^n |A|.\]
+          </li>
+          <li><strong>योगफल का विभाजन:</strong> यदि किसी एक पंक्ति (या स्तंभ) का प्रत्येक अवयव दो पदों का योग हो, तो सारणिक दो सारणिकों के योग में विभाजित हो जाता है:
+            \[\begin{vmatrix} a_1+x_1 & a_2+x_2 & a_3+x_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix} = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix} + \begin{vmatrix} x_1 & x_2 & x_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}.\]
+          </li>
+          <li><strong>प्रारंभिक अपरूपण संक्रिया:</strong> \(R_i \to R_i + \lambda R_j\) (जहाँ \(i \neq j\)) या \(C_i \to C_i + \lambda C_j\) लागू करने पर सारणिक <em>अपरिवर्तित</em> रहता है। (चेतावनी: \(R_i \to \alpha R_i + \lambda R_j\) सारणिक को \(\alpha\) से स्केल कर देता है; \(|A|\) को सुरक्षित रखने के लिए लक्ष्य पंक्ति का गुणांक सदैव \(1\) रखें।)</li>
+          <li><strong>गुणनफल नियम:</strong> समान कोटि के वर्ग आव्यूहों \(A, B\) के लिए, \(|AB| = |A|\,|B|\)। विशेष रूप से, किसी भी धनात्मक पूर्णांक \(m\) के लिए \(|A^m| = |A|^m\)।</li>
+          <li><strong>त्रिभुजाकार और विकर्ण आव्यूह:</strong> किसी उपरि त्रिभुजाकार, निम्न त्रिभुजाकार या विकर्ण आव्यूह का सारणिक उसके मुख्य विकर्ण के अवयवों के गुणनफल के बराबर होता है: \(|A| = a_{11}a_{22}\cdots a_{nn}\)।</li>
+          <li><strong>विषम कोटि का विषम सममित आव्यूह:</strong> यदि \(A^T = -A\) और \(n\) विषम है, तो \(|A| = |A^T| = |-A| = (-1)^n|A| = -|A|\), जिससे \(|A| = 0\) प्राप्त होता है।</li>
+        </ol>
+
+        <h3>महत्वपूर्ण मानक सारणिक (कोटि 3)</h3>
+        <ul>
+          <li><strong>वान्डरमोन्डे (कोटि 3):</strong>
+            \[\begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{vmatrix} = (b-a)(c-b)(c-a) = -(a-b)(b-c)(c-a).\]
+          </li>
+          <li><strong>चक्रीय (कोटि 3):</strong>
+            \[\begin{vmatrix} a & b & c \\ b & c & a \\ c & a & b \end{vmatrix} = -(a+b+c)(a^2+b^2+c^2-ab-bc-ca) = 3abc - a^3 - b^3 - c^3.\]
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONCEPT 3 -->
+    <section class="lang-pair" aria-label="Concept 3">
+      <div class="block-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <h2>4. Adjoint of a Square Matrix and Its Properties</h2>
+        <p>Let \(A = [a_{ij}]\) be a square matrix of order \(n\), and let \(C_{ij}\) be the cofactor of \(a_{ij}\). The <strong>adjoint</strong> (or adjugate) of \(A\), denoted \(\mathrm{adj}(A)\), is the <em>transpose</em> of the matrix of cofactors:</p>
+        <div class="formula-box">
+          \[\mathrm{adj}(A) = [C_{ij}]^T = [C_{ji}].\]
+        </div>
+        <p><strong>Shortcut for Order 2:</strong> For \(A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\), swap the main diagonal entries and negate the off-diagonal entries:
+        \[\mathrm{adj}(A) = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.\]</p>
+
+        <h3>Fundamental Adjoint Identity</h3>
+        <p>Multiplying \(A\) by \(\mathrm{adj}(A)\) places \(a_{i1}C_{i1} + \cdots + a_{in}C_{in} = |A|\) on the diagonal and \(a_{i1}C_{k1} + \cdots + a_{in}C_{kn} = 0\) (\(i \neq k\)) off the diagonal. Thus, for <em>every</em> square matrix \(A\) of order \(n\) (whether \(|A| = 0\) or \(|A| \neq 0\)):</p>
+        <div class="formula-box">
+          \[A(\mathrm{adj}(A)) = (\mathrm{adj}(A))A = |A|I_n.\]
+        </div>
+
+        <h3>Key Properties of the Adjoint (Order \(n \ge 2\))</h3>
+        <p>Taking determinants on \(A(\mathrm{adj}(A)) = |A|I_n\) gives \(|A|\,|\mathrm{adj}(A)| = |A|^n\). When \(|A| \neq 0\), cancelling \(|A|\) yields \(|\mathrm{adj}(A)| = |A|^{n-1}\); by continuity, this also holds when \(|A| = 0\). Below are the core identities:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Formula</th>
+              <th>Validity / Condition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Determinant of adjoint</td>
+              <td>\(|\mathrm{adj}(A)| = |A|^{n-1}\)</td>
+              <td>All \(n \times n\) matrices (\(n \ge 2\))</td>
+            </tr>
+            <tr>
+              <td>Adjoint of adjoint</td>
+              <td>\(\mathrm{adj}(\mathrm{adj}(A)) = |A|^{n-2}A\)</td>
+              <td>\(|A| \neq 0\) (also \(n=2\) gives \(A\))</td>
+            </tr>
+            <tr>
+              <td>Determinant of double adjoint</td>
+              <td>\(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\)</td>
+              <td>All \(n \times n\) matrices (\(n \ge 2\))</td>
+            </tr>
+            <tr>
+              <td>Reversal law for products</td>
+              <td>\(\mathrm{adj}(AB) = \mathrm{adj}(B)\,\mathrm{adj}(A)\)</td>
+              <td>All \(n \times n\) matrices \(A, B\)</td>
+            </tr>
+            <tr>
+              <td>Transpose and powers</td>
+              <td>\(\mathrm{adj}(A^T) = (\mathrm{adj}(A))^T\), \(\mathrm{adj}(A^m) = (\mathrm{adj}(A))^m\)</td>
+              <td>All \(n \times n\) matrices, \(m \in \mathbb{Z}^+\)</td>
+            </tr>
+            <tr>
+              <td>Scalar multiple</td>
+              <td>\(\mathrm{adj}(kA) = k^{n-1}\mathrm{adj}(A)\)</td>
+              <td>Any scalar \(k\)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>4. वर्ग आव्यूह का सहखंडज और इसके गुणधर्म</h2>
+        <p>मान लीजिए \(A = [a_{ij}]\) कोटि \(n\) का एक वर्ग आव्यूह है, और \(C_{ij}\) अवयव \(a_{ij}\) का सहखंड है। \(A\) का <strong>सहखंडज (adjoint)</strong>, जिसे \(\mathrm{adj}(A)\) से निरूपित करते हैं, सहखंडों के आव्यूह का <em>परिवर्त</em> होता है:</p>
+        <div class="formula-box">
+          \[\mathrm{adj}(A) = [C_{ij}]^T = [C_{ji}].\]
+        </div>
+        <p><strong>कोटि 2 के लिए संक्षिप्त विधि:</strong> \(A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\) के लिए, मुख्य विकर्ण के अवयवों को परस्पर बदलें और अन्य विकर्ण के अवयवों के चिह्न बदलें:
+        \[\mathrm{adj}(A) = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.\]</p>
+
+        <h3>आधारभूत सहखंडज सर्वसमिका</h3>
+        <p>\(A\) को \(\mathrm{adj}(A)\) से गुणा करने पर मुख्य विकर्ण पर \(a_{i1}C_{i1} + \cdots + a_{in}C_{in} = |A|\) तथा विकर्ण से बाहर \(a_{i1}C_{k1} + \cdots + a_{in}C_{kn} = 0\) (\(i \neq k\)) प्राप्त होता है। इस प्रकार, कोटि \(n\) के <em>प्रत्येक</em> वर्ग आव्यूह \(A\) के लिए (चाहे \(|A| = 0\) हो या \(|A| \neq 0\)):</p>
+        <div class="formula-box">
+          \[A(\mathrm{adj}(A)) = (\mathrm{adj}(A))A = |A|I_n.\]
+        </div>
+
+        <h3>सहखंडज के प्रमुख गुणधर्म (कोटि \(n \ge 2\))</h3>
+        <p>\(A(\mathrm{adj}(A)) = |A|I_n\) के दोनों पक्षों का सारणिक लेने पर \(|A|\,|\mathrm{adj}(A)| = |A|^n\) प्राप्त होता है। जब \(|A| \neq 0\), तब \(|A|\) से भाग देने पर \(|\mathrm{adj}(A)| = |A|^{n-1}\) मिलता है; सांतत्य द्वारा यह \(|A| = 0\) के लिए भी सत्य है। प्रमुख सर्वसमिकाएँ नीचे दी गई हैं:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>गुणधर्म</th>
+              <th>सूत्र</th>
+              <th>वैधता / शर्त</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>सहखंडज का सारणिक</td>
+              <td>\(|\mathrm{adj}(A)| = |A|^{n-1}\)</td>
+              <td>सभी \(n \times n\) आव्यूह (\(n \ge 2\))</td>
+            </tr>
+            <tr>
+              <td>सहखंडज का सहखंडज</td>
+              <td>\(\mathrm{adj}(\mathrm{adj}(A)) = |A|^{n-2}A\)</td>
+              <td>\(|A| \neq 0\) (\(n=2\) पर \(A\) देता है)</td>
+            </tr>
+            <tr>
+              <td>द्वि-सहखंडज का सारणिक</td>
+              <td>\(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\)</td>
+              <td>सभी \(n \times n\) आव्यूह (\(n \ge 2\))</td>
+            </tr>
+            <tr>
+              <td>गुणनफल का उत्क्रमण नियम</td>
+              <td>\(\mathrm{adj}(AB) = \mathrm{adj}(B)\,\mathrm{adj}(A)\)</td>
+              <td>सभी \(n \times n\) आव्यूह \(A, B\)</td>
+            </tr>
+            <tr>
+              <td>परिवर्त और घात</td>
+              <td>\(\mathrm{adj}(A^T) = (\mathrm{adj}(A))^T\), \(\mathrm{adj}(A^m) = (\mathrm{adj}(A))^m\)</td>
+              <td>सभी \(n \times n\) आव्यूह, \(m \in \mathbb{Z}^+\)</td>
+            </tr>
+            <tr>
+              <td>अदिश गुणज</td>
+              <td>\(\mathrm{adj}(kA) = k^{n-1}\mathrm{adj}(A)\)</td>
+              <td>कोई भी अदिश \(k\)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONCEPT 4 -->
+    <section class="lang-pair" aria-label="Concept 4">
+      <div class="block-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <h2>5. Inverse of a Square Matrix</h2>
+        <p>A square matrix \(A\) of order \(n\) is called <strong>invertible</strong> (or <strong>non-singular</strong>) if there exists a square matrix \(B\) of order \(n\) such that \(AB = BA = I_n\). Such a matrix \(B\) is unique and is called the <strong>inverse</strong> of \(A\), denoted \(A^{-1}\).</p>
+        <p><em>Uniqueness proof:</em> If \(B\) and \(C\) are both inverses of \(A\), then \(B = BI_n = B(AC) = (BA)C = I_n C = C\).</p>
+
+        <h3>Existence Criterion and Formula</h3>
+        <p>A square matrix \(A\) is invertible <strong>if and only if</strong> \(|A| \neq 0\) (i.e., \(A\) is non-singular). When \(|A| \neq 0\), dividing \(A(\mathrm{adj}(A)) = |A|I_n\) by \(|A|\) yields:</p>
+        <div class="formula-box">
+          \[A^{-1} = \frac{1}{|A|}\,\mathrm{adj}(A).\]
+        </div>
+        <p>If \(|A| = 0\), \(A\) is called <strong>singular</strong> and \(A^{-1}\) does not exist.</p>
+
+        <h3>Properties of the Inverse</h3>
+        <ul>
+          <li>\((A^{-1})^{-1} = A\)</li>
+          <li><strong>Reversal Law:</strong> \((AB)^{-1} = B^{-1}A^{-1}\) (when \(A, B\) are invertible of the same order).</li>
+          <li>\((A^T)^{-1} = (A^{-1})^T\) and \((A^m)^{-1} = (A^{-1})^m\).</li>
+          <li>\(|A^{-1}| = \frac{1}{|A|}\).</li>
+          <li>\((kA)^{-1} = \frac{1}{k}A^{-1}\) for any nonzero scalar \(k\).</li>
+          <li>\((\mathrm{adj}(A))^{-1} = \mathrm{adj}(A^{-1}) = \frac{A}{|A|}\) (for \(|A| \neq 0\)).</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Solving Matrix Equations:</strong> Because matrix multiplication is non-commutative, preserve order when multiplying by inverses:
+          <br />&bull; \(AX = B \implies X = A^{-1}B\) (left-multiply by \(A^{-1}\))
+          <br />&bull; \(XA = B \implies X = BA^{-1}\) (right-multiply by \(A^{-1}\))
+          <br />&bull; \(AXB = C \implies X = A^{-1}CB^{-1}\) (when \(A, B\) are invertible).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>5. वर्ग आव्यूह का व्युत्क्रम (Inverse)</h2>
+        <p>कोटि \(n\) का एक वर्ग आव्यूह \(A\) <strong>व्युत्क्रमणीय</strong> (या <strong>व्युत्क्रमणीय / अ-अव्युत्क्रमणीय, non-singular</strong>) कहलाता है यदि कोटि \(n\) का एक ऐसा वर्ग आव्यूह \(B\) विद्यमान हो कि \(AB = BA = I_n\)। ऐसा आव्यूह \(B\) अद्वितीय होता है और इसे \(A\) का <strong>व्युत्क्रम</strong> कहते हैं तथा \(A^{-1}\) से निरूपित करते हैं।</p>
+        <p><em>अद्वितीयता की उपपत्ति:</em> यदि \(B\) और \(C\) दोनों \(A\) के व्युत्क्रम हैं, तो \(B = BI_n = B(AC) = (BA)C = I_n C = C\)।</p>
+
+        <h3>अस्तित्व की कसौटी और सूत्र</h3>
+        <p>एक वर्ग आव्यूह \(A\) व्युत्क्रमणीय होता है <strong>यदि और केवल यदि</strong> \(|A| \neq 0\) (अर्थात् \(A\) व्युत्क्रमणीय / non-singular है)। जब \(|A| \neq 0\), तब \(A(\mathrm{adj}(A)) = |A|I_n\) को \(|A|\) से भाग देने पर प्राप्त होता है:</p>
+        <div class="formula-box">
+          \[A^{-1} = \frac{1}{|A|}\,\mathrm{adj}(A).\]
+        </div>
+        <p>यदि \(|A| = 0\), तो \(A\) को <strong>अव्युत्क्रमणीय (singular)</strong> कहते हैं और \(A^{-1}\) का अस्तित्व नहीं होता।</p>
+
+        <h3>व्युत्क्रम के गुणधर्म</h3>
+        <ul>
+          <li>\((A^{-1})^{-1} = A\)</li>
+          <li><strong>उत्क्रमण नियम:</strong> \((AB)^{-1} = B^{-1}A^{-1}\) (जब \(A, B\) समान कोटि के व्युत्क्रमणीय आव्यूह हों)।</li>
+          <li>\((A^T)^{-1} = (A^{-1})^T\) तथा \((A^m)^{-1} = (A^{-1})^m\)।</li>
+          <li>\(|A^{-1}| = \frac{1}{|A|}\)।</li>
+          <li>किसी भी अशून्य अदिश \(k\) के लिए \((kA)^{-1} = \frac{1}{k}A^{-1}\)।</li>
+          <li>\((\mathrm{adj}(A))^{-1} = \mathrm{adj}(A^{-1}) = \frac{A}{|A|}\) (\(|A| \neq 0\) के लिए)।</li>
+        </ul>
+
+        <div class="callout">
+          <strong>आव्यूह समीकरणों को हल करना:</strong> चूँकि आव्यूह गुणन क्रमविनिमेय नहीं होता, अतः व्युत्क्रम से गुणा करते समय क्रम बनाए रखें:
+          <br />&bull; \(AX = B \implies X = A^{-1}B\) (\(A^{-1}\) से बाएँ गुणा)
+          <br />&bull; \(XA = B \implies X = BA^{-1}\) (\(A^{-1}\) से दाएँ गुणा)
+          <br />&bull; \(AXB = C \implies X = A^{-1}CB^{-1}\) (जब \(A, B\) व्युत्क्रमणीय हों)।
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 5 -->
+    <section class="lang-pair" aria-label="Concept 5">
+      <div class="block-en" lang="en" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge">English</span>
+        <h2>6. Solutions of Simultaneous Linear Equations in Two and Three Variables</h2>
+        <p>A system of \(n\) linear equations in \(n\) variables (\(n = 2\) or \(3\)) can be written in matrix form as \(AX = B\), where \(A\) is the \(n \times n\) coefficient matrix, \(X\) is the column vector of unknowns, and \(B\) is the column vector of constants.</p>
+
+        <h3>Method 1: Matrix Inversion Method (When \(|A| \neq 0\))</h3>
+        <p>If \(|A| \neq 0\), then \(A^{-1}\) exists and the system has a <strong>unique solution</strong> given by:</p>
+        <div class="formula-box">
+          \[X = A^{-1}B = \frac{1}{|A|}(\mathrm{adj}(A))B.\]
+        </div>
+
+        <h3>Method 2: Cramer's Rule (When \(\Delta = |A| \neq 0\))</h3>
+        <p>For a \(3 \times 3\) system, let \(\Delta = |A|\), and let \(\Delta_1, \Delta_2, \Delta_3\) be the determinants obtained by replacing the 1st, 2nd, and 3rd columns of \(A\), respectively, with the constant column \(B\). When \(\Delta \neq 0\):</p>
+        <div class="formula-box">
+          \[x = \frac{\Delta_1}{\Delta}, \qquad y = \frac{\Delta_2}{\Delta}, \qquad z = \frac{\Delta_3}{\Delta}.\]
+        </div>
+        <p>(For two variables, \(x = \Delta_1/\Delta\) and \(y = \Delta_2/\Delta\).)</p>
+
+        <h3>Consistency and Inconsistency Analysis (When \(\Delta = 0\))</h3>
+        <p>A system is <strong>consistent</strong> if it has at least one solution, and <strong>inconsistent</strong> if it has no solution.</p>
+        <ul>
+          <li><strong>Two variables (\(a_1x+b_1y=c_1,\; a_2x+b_2y=c_2\)):</strong>
+            <br />&bull; \(\Delta \neq 0\): Intersecting lines \(\implies\) <strong>Unique solution</strong>.
+            <br />&bull; \(\Delta = 0\) and at least one of \(\Delta_1, \Delta_2 \neq 0\): Parallel distinct lines \(\implies\) <strong>No solution</strong>.
+            <br />&bull; \(\Delta = \Delta_1 = \Delta_2 = 0\) (assuming not all coefficients of an equation are zero with nonzero RHS): Coincident lines \(\implies\) <strong>Infinitely many solutions</strong>.
+          </li>
+          <li><strong>Three variables (\(AX = B\)):</strong>
+            <br />&bull; If \(\Delta \neq 0\): <strong>Unique solution</strong>.
+            <br />&bull; If \(\Delta = 0\) and \((\mathrm{adj}(A))B \neq O\) (equivalently, at least one of \(\Delta_1, \Delta_2, \Delta_3\) is nonzero): <strong>No solution</strong>.
+            <br />&bull; If \(\Delta = 0\) and \((\mathrm{adj}(A))B = O\) (so \(\Delta_1 = \Delta_2 = \Delta_3 = 0\)): The system usually has <strong>infinitely many solutions</strong>, <em>except</em> in the parallel-planes case where \(\mathrm{adj}(A) = O\) (for example, \(x+y+z=1,\; x+y+z=2,\; x+y+z=3\)), which still has <strong>no solution</strong>! Always inspect the actual equations when \(\mathrm{adj}(A) = O\).
+          </li>
+        </ul>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 660 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flowchart for 3x3 linear system AX = B">
+            <rect x="0" y="0" width="660" height="220" fill="#F8FAFC" rx="6" />
+            <!-- Root -->
+            <rect x="230" y="14" width="200" height="36" fill="#2563EB" rx="5" />
+            <text x="330" y="37" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">System AX = B: Check Δ = |A|</text>
+
+            <!-- Branches from Root -->
+            <line x1="280" y1="50" x2="140" y2="90" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="380" y1="50" x2="480" y2="90" stroke="#1E293B" stroke-width="1.5" />
+
+            <text x="190" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Δ ≠ 0</text>
+            <text x="450" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Δ = 0</text>
+
+            <!-- Left Leaf: Unique -->
+            <rect x="40" y="90" width="200" height="44" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" rx="5" />
+            <text x="140" y="109" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Unique Solution</text>
+            <text x="140" y="126" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">X = A⁻¹B (Consistent)</text>
+
+            <!-- Right Node: Check (adj A)B -->
+            <rect x="370" y="90" width="220" height="36" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="5" />
+            <text x="480" y="113" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Check (adj A)B and Δ₁, Δ₂, Δ₃</text>
+
+            <!-- Sub-branches -->
+            <line x1="420" y1="126" x2="310" y2="162" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="540" y1="126" x2="555" y2="162" stroke="#1E293B" stroke-width="1.5" />
+
+            <text x="345" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#EF4444">(adj A)B ≠ O</text>
+            <text x="575" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">(adj A)B = O</text>
+
+            <!-- No solution -->
+            <rect x="200" y="162" width="210" height="42" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" rx="5" />
+            <text x="305" y="180" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">No Solution</text>
+            <text x="305" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#EF4444">(Inconsistent)</text>
+
+            <!-- Infinite or check parallel planes -->
+            <rect x="430" y="162" width="215" height="42" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="5" />
+            <text x="537" y="180" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Infinitely Many Solutions</text>
+            <text x="537" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">(Verify if adj A = O: parallel planes)</text>
+          </svg>
+          <p class="svg-caption">Complete consistency decision tree for \(3 \times 3\) linear systems.</p>
+        </div>
+
+        <h3>Homogeneous Linear Systems (\(AX = O\))</h3>
+        <p>When \(B = O\), the system is always consistent because \(x = y = z = 0\) (the <strong>trivial solution</strong>) always satisfies \(AX = O\).</p>
+        <ul>
+          <li>If \(\Delta \neq 0\): Only the trivial solution \(x = y = z = 0\) exists.</li>
+          <li>If \(\Delta = 0\): Infinitely many <strong>non-trivial solutions</strong> exist.</li>
+        </ul>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="hindi" data-syllabus-items="2">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>6. दो और तीन चरों में युगपत रैखिक समीकरणों के हल</h2>
+        <p>\(n\) चरों (\(n = 2\) या \(3\)) में \(n\) रैखिक समीकरणों के एक निकाय को आव्यूह रूप में \(AX = B\) लिखा जा सकता है, जहाँ \(A\) एक \(n \times n\) गुणांक आव्यूह है, \(X\) अज्ञात चरों का स्तंभ सदिश है, और \(B\) अचरों का स्तंभ सदिश है।</p>
+
+        <h3>विधि 1: आव्यूह व्युत्क्रम विधि (जब \(|A| \neq 0\))</h3>
+        <p>यदि \(|A| \neq 0\), तो \(A^{-1}\) का अस्तित्व होता है और निकाय का एक <strong>अद्वितीय हल</strong> होता है:</p>
+        <div class="formula-box">
+          \[X = A^{-1}B = \frac{1}{|A|}(\mathrm{adj}(A))B.\]
+        </div>
+
+        <h3>विधि 2: क्रैमर नियम (जब \(\Delta = |A| \neq 0\))</h3>
+        <p>\(3 \times 3\) निकाय के लिए, मान लें \(\Delta = |A|\), तथा \(\Delta_1, \Delta_2, \Delta_3\) क्रमशः \(A\) के प्रथम, द्वितीय और तृतीय स्तंभ को अचर स्तंभ \(B\) से प्रतिस्थापित करने पर प्राप्त सारणिक हैं। जब \(\Delta \neq 0\):</p>
+        <div class="formula-box">
+          \[x = \frac{\Delta_1}{\Delta}, \qquad y = \frac{\Delta_2}{\Delta}, \qquad z = \frac{\Delta_3}{\Delta}.\]
+        </div>
+        <p>(दो चरों के लिए, \(x = \Delta_1/\Delta\) तथा \(y = \Delta_2/\Delta\)।)</p>
+
+        <h3>संगतता और असंगतता का विश्लेषण (जब \(\Delta = 0\))</h3>
+        <p>एक निकाय <strong>संगत (consistent)</strong> कहलाता है यदि उसका कम से कम एक हल हो, और <strong>असंगत (inconsistent)</strong> कहलाता है यदि उसका कोई हल न हो।</p>
+        <ul>
+          <li><strong>दो चर (\(a_1x+b_1y=c_1,\; a_2x+b_2y=c_2\)):</strong>
+            <br />&bull; \(\Delta \neq 0\): प्रतिच्छेदी रेखाएँ \(\implies\) <strong>अद्वितीय हल</strong>।
+            <br />&bull; \(\Delta = 0\) तथा \(\Delta_1, \Delta_2\) में से कम से कम एक \(\neq 0\): समांतर भिन्न रेखाएँ \(\implies\) <strong>कोई हल नहीं</strong>।
+            <br />&bull; \(\Delta = \Delta_1 = \Delta_2 = 0\) (यह मानते हुए कि किसी समीकरण के सभी गुणांक शून्य और दायाँ पक्ष अशून्य नहीं है): संपाती रेखाएँ \(\implies\) <strong>अपरिमित रूप से अनेक हल</strong>।
+          </li>
+          <li><strong>तीन चर (\(AX = B\)):</strong>
+            <br />&bull; यदि \(\Delta \neq 0\): <strong>अद्वितीय हल</strong>।
+            <br />&bull; यदि \(\Delta = 0\) और \((\mathrm{adj}(A))B \neq O\) (समतुल्यतः \(\Delta_1, \Delta_2, \Delta_3\) में से कम से कम एक अशून्य हो): <strong>कोई हल नहीं</strong>।
+            <br />&bull; यदि \(\Delta = 0\) और \((\mathrm{adj}(A))B = O\) (अर्थात् \(\Delta_1 = \Delta_2 = \Delta_3 = 0\)): सामान्यतः निकाय के <strong>अपरिमित रूप से अनेक हल</strong> होते हैं, <em>सिवाय</em> समांतर समतलों के उस प्रकरण के जहाँ \(\mathrm{adj}(A) = O\) हो (उदाहरण के लिए, \(x+y+z=1,\; x+y+z=2,\; x+y+z=3\)), जिसमें फिर भी <strong>कोई हल नहीं</strong> होता! जब \(\mathrm{adj}(A) = O\) हो तो सदैव वास्तविक समीकरणों की जाँच करें।
+          </li>
+        </ul>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 660 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3x3 रैखिक निकाय AX = B के लिए निर्णय प्रवाह-चित्र">
+            <rect x="0" y="0" width="660" height="220" fill="#F8FAFC" rx="6" />
+            <rect x="230" y="14" width="200" height="36" fill="#2563EB" rx="5" />
+            <text x="330" y="37" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">निकाय AX = B: जाँचें Δ = |A|</text>
+
+            <line x1="280" y1="50" x2="140" y2="90" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="380" y1="50" x2="480" y2="90" stroke="#1E293B" stroke-width="1.5" />
+
+            <text x="190" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Δ ≠ 0</text>
+            <text x="450" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Δ = 0</text>
+
+            <rect x="40" y="90" width="200" height="44" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" rx="5" />
+            <text x="140" y="109" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">अद्वितीय हल</text>
+            <text x="140" y="126" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">X = A⁻¹B (संगत)</text>
+
+            <rect x="370" y="90" width="220" height="36" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="5" />
+            <text x="480" y="113" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">जाँचें (adj A)B तथा Δ₁, Δ₂, Δ₃</text>
+
+            <line x1="420" y1="126" x2="310" y2="162" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="540" y1="126" x2="555" y2="162" stroke="#1E293B" stroke-width="1.5" />
+
+            <text x="345" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#EF4444">(adj A)B ≠ O</text>
+            <text x="575" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">(adj A)B = O</text>
+
+            <rect x="200" y="162" width="210" height="42" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" rx="5" />
+            <text x="305" y="180" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">कोई हल नहीं</text>
+            <text x="305" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#EF4444">(असंगत)</text>
+
+            <rect x="430" y="162" width="215" height="42" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="5" />
+            <text x="537" y="180" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">अपरिमित रूप से अनेक हल</text>
+            <text x="537" y="196" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">(यदि adj A = O हो तो समांतर समतल जाँचें)</text>
+          </svg>
+          <p class="svg-caption">\(3 \times 3\) रैखिक निकायों के लिए पूर्ण संगतता निर्णय वृक्ष।</p>
+        </div>
+
+        <h3>समघातीय रैखिक निकाय (\(AX = O\))</h3>
+        <p>जब \(B = O\), तब निकाय सदैव संगत होता है क्योंकि \(x = y = z = 0\) (<strong>तुच्छ हल</strong>) सदैव \(AX = O\) को संतुष्ट करता है।</p>
+        <ul>
+          <li>यदि \(\Delta \neq 0\): केवल तुच्छ हल \(x = y = z = 0\) विद्यमान होता है।</li>
+          <li>यदि \(\Delta = 0\): अपरिमित रूप से अनेक <strong>अतुच्छ हल</strong> विद्यमान होते हैं।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLES SECTION -->
+    <h2>7. Worked Examples / हल किए गए उदाहरण</h2>
+
+    <!-- Example 1 -->
+    <section class="lang-pair" aria-label="Worked Example 1">
+      <div class="block-en" lang="en" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+        <span class="lang-badge">English</span>
+        <h3>Example 1: Cofactor Expansion and Orthogonal Row-Cofactor Sum</h3>
+        <p>Let \(A = \begin{pmatrix} 2 & -1 & 3 \\ 1 & 4 & -2 \\ 3 & 0 & 5 \end{pmatrix}\). Evaluate \(|A|\) by expanding along the second row, and verify that \(\sum_{j=1}^3 a_{1j} C_{3j} = 0\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>First, compute the cofactors of the second row:</p>
+        \[C_{21} = (-1)^{2+1}\begin{vmatrix} -1 & 3 \\ 0 & 5 \end{vmatrix} = -(-5 - 0) = 5,\]
+        \[C_{22} = (-1)^{2+2}\begin{vmatrix} 2 & 3 \\ 3 & 5 \end{vmatrix} = +(10 - 9) = 1,\]
+        \[C_{23} = (-1)^{2+3}\begin{vmatrix} 2 & -1 \\ 3 & 0 \end{vmatrix} = -(0 - (-3)) = -3.\]
+        <p>Expanding along Row 2:</p>
+        \[|A| = a_{21}C_{21} + a_{22}C_{22} + a_{23}C_{23} = 1(5) + 4(1) + (-2)(-3) = 5 + 4 + 6 = 15.\]
+        <p>Next, compute the cofactors of the third row:</p>
+        \[C_{31} = +\begin{vmatrix} -1 & 3 \\ 4 & -2 \end{vmatrix} = 2 - 12 = -10, \quad C_{32} = -\begin{vmatrix} 2 & 3 \\ 1 & -2 \end{vmatrix} = -(-4-3) = 7, \quad C_{33} = +\begin{vmatrix} 2 & -1 \\ 1 & 4 \end{vmatrix} = 8 + 1 = 9.\]
+        <p>Multiplying Row 1 elements by Row 3 cofactors:</p>
+        \[a_{11}C_{31} + a_{12}C_{32} + a_{13}C_{33} = 2(-10) + (-1)(7) + 3(9) = -20 - 7 + 27 = 0.\]
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi">
+        <span class="lang-badge">हिन्दी</span>
+        <h3>उदाहरण 1: सहखंड प्रसार और लांबिक पंक्ति-सहखंड योग</h3>
+        <p>मान लीजिए \(A = \begin{pmatrix} 2 & -1 & 3 \\ 1 & 4 & -2 \\ 3 & 0 & 5 \end{pmatrix}\)। द्वितीय पंक्ति के अनुदिश प्रसार करके \(|A|\) का मान ज्ञात कीजिए, और सत्यापित कीजिए कि \(\sum_{j=1}^3 a_{1j} C_{3j} = 0\)।</p>
+        <p><strong>हल:</strong></p>
+        <p>सर्वप्रथम, द्वितीय पंक्ति के सहखंड ज्ञात कीजिए:</p>
+        \[C_{21} = (-1)^{2+1}\begin{vmatrix} -1 & 3 \\ 0 & 5 \end{vmatrix} = -(-5 - 0) = 5,\]
+        \[C_{22} = (-1)^{2+2}\begin{vmatrix} 2 & 3 \\ 3 & 5 \end{vmatrix} = +(10 - 9) = 1,\]
+        \[C_{23} = (-1)^{2+3}\begin{vmatrix} 2 & -1 \\ 3 & 0 \end{vmatrix} = -(0 - (-3)) = -3.\]
+        <p>पंक्ति 2 के अनुदिश प्रसार करने पर:</p>
+        \[|A| = a_{21}C_{21} + a_{22}C_{22} + a_{23}C_{23} = 1(5) + 4(1) + (-2)(-3) = 5 + 4 + 6 = 15.\]
+        <p>अब, तृतीय पंक्ति के सहखंड ज्ञात कीजिए:</p>
+        \[C_{31} = +\begin{vmatrix} -1 & 3 \\ 4 & -2 \end{vmatrix} = 2 - 12 = -10, \quad C_{32} = -\begin{vmatrix} 2 & 3 \\ 1 & -2 \end{vmatrix} = -(-4-3) = 7, \quad C_{33} = +\begin{vmatrix} 2 & -1 \\ 1 & 4 \end{vmatrix} = 8 + 1 = 9.\]
+        <p>पंक्ति 1 के अवयवों को पंक्ति 3 के सहखंडों से गुणा करने पर:</p>
+        \[a_{11}C_{31} + a_{12}C_{32} + a_{13}C_{33} = 2(-10) + (-1)(7) + 3(9) = -20 - 7 + 27 = 0.\]
+      </div>
+    </section>
+
+    <!-- Example 2 -->
+    <section class="lang-pair" aria-label="Worked Example 2">
+      <div class="block-en" lang="en" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+        <span class="lang-badge">English</span>
+        <h3>Example 2: Factoring a Determinant via Column Operations</h3>
+        <p>Evaluate \(\Delta = \begin{vmatrix} 1+a^2-b^2 & 2ab & -2b \\ 2ab & 1-a^2+b^2 & 2a \\ 2b & -2a & 1-a^2-b^2 \end{vmatrix}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Apply the column operations \(C_1 \to C_1 - b C_3\) and \(C_2 \to C_2 + a C_3\), which leave \(\Delta\) unchanged:</p>
+        \[\Delta = \begin{vmatrix} 1+a^2+b^2 & 0 & -2b \\ 0 & 1+a^2+b^2 & 2a \\ b(1+a^2+b^2) & -a(1+a^2+b^2) & 1-a^2-b^2 \end{vmatrix}.\]
+        <p>Factor out \((1+a^2+b^2)\) from both \(C_1\) and \(C_2\):</p>
+        \[\Delta = (1+a^2+b^2)^2 \begin{vmatrix} 1 & 0 & -2b \\ 0 & 1 & 2a \\ b & -a & 1-a^2-b^2 \end{vmatrix}.\]
+        <p>Expanding along the first row:</p>
+        \[\Delta = (1+a^2+b^2)^2 \left[ 1\cdot(1-a^2-b^2+2a^2) - 0 + (-2b)(0-b) \right] = (1+a^2+b^2)^2 (1+a^2+b^2) = (1+a^2+b^2)^3.\]
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi">
+        <span class="lang-badge">हिन्दी</span>
+        <h3>उदाहरण 2: स्तंभ संक्रियाओं द्वारा सारणिक का गुणनखंडन</h3>
+        <p>\(\Delta = \begin{vmatrix} 1+a^2-b^2 & 2ab & -2b \\ 2ab & 1-a^2+b^2 & 2a \\ 2b & -2a & 1-a^2-b^2 \end{vmatrix}\) का मान ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>स्तंभ संक्रियाएँ \(C_1 \to C_1 - b C_3\) और \(C_2 \to C_2 + a C_3\) लागू कीजिए, जिनसे \(\Delta\) अपरिवर्तित रहता है:</p>
+        \[\Delta = \begin{vmatrix} 1+a^2+b^2 & 0 & -2b \\ 0 & 1+a^2+b^2 & 2a \\ b(1+a^2+b^2) & -a(1+a^2+b^2) & 1-a^2-b^2 \end{vmatrix}.\]
+        <p>\(C_1\) और \(C_2\) दोनों से \((1+a^2+b^2)\) उभयनिष्ठ लेने पर:</p>
+        \[\Delta = (1+a^2+b^2)^2 \begin{vmatrix} 1 & 0 & -2b \\ 0 & 1 & 2a \\ b & -a & 1-a^2-b^2 \end{vmatrix}.\]
+        <p>प्रथम पंक्ति के अनुदिश प्रसार करने पर:</p>
+        \[\Delta = (1+a^2+b^2)^2 \left[ 1\cdot(1-a^2-b^2+2a^2) - 0 + (-2b)(0-b) \right] = (1+a^2+b^2)^2 (1+a^2+b^2) = (1+a^2+b^2)^3.\]
+      </div>
+    </section>
+
+    <!-- Example 3 -->
+    <section class="lang-pair" aria-label="Worked Example 3">
+      <div class="block-en" lang="en" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+        <span class="lang-badge">English</span>
+        <h3>Example 3: Solving a Determinant Equation by Eliminating Variables</h3>
+        <p>Find all real values of \(x\) satisfying \(\Delta(x) = \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ x-4 & 2x-9 & 3x-16 \\ x-8 & 2x-27 & 3x-64 \end{vmatrix} = 0\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Apply \(R_2 \to R_2 - R_1\) and \(R_3 \to R_3 - R_1\) to eliminate \(x\) from the second and third rows:</p>
+        \[\Delta(x) = \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ -2 & -6 & -12 \\ -6 & -24 & -60 \end{vmatrix}.\]
+        <p>Factor \(-2\) from \(R_2\) and \(-6\) from \(R_3\):</p>
+        \[\Delta(x) = 12 \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ 1 & 3 & 6 \\ 1 & 4 & 10 \end{vmatrix}.\]
+        <p>Apply \(R_3 \to R_3 - R_2\):</p>
+        \[\Delta(x) = 12 \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ 1 & 3 & 6 \\ 0 & 1 & 4 \end{vmatrix}.\]
+        <p>Expand along \(R_1\):</p>
+        \[\Delta(x) = 12 \left[ (x-2)(12-6) - (2x-3)(4-0) + (3x-4)(1-0) \right] = 12(6x-12-8x+12+3x-4) = 12(x-4).\]
+        <p>Setting \(\Delta(x) = 0\) gives \(x = 4\).</p>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi">
+        <span class="lang-badge">हिन्दी</span>
+        <h3>उदाहरण 3: चर को विलुप्त करके सारणिक समीकरण हल करना</h3>
+        <p>\(\Delta(x) = \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ x-4 & 2x-9 & 3x-16 \\ x-8 & 2x-27 & 3x-64 \end{vmatrix} = 0\) को संतुष्ट करने वाले \(x\) के सभी वास्तविक मान ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>द्वितीय और तृतीय पंक्तियों से \(x\) को विलुप्त करने के लिए \(R_2 \to R_2 - R_1\) तथा \(R_3 \to R_3 - R_1\) लागू कीजिए:</p>
+        \[\Delta(x) = \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ -2 & -6 & -12 \\ -6 & -24 & -60 \end{vmatrix}.\]
+        <p>\(R_2\) से \(-2\) और \(R_3\) से \(-6\) उभयनिष्ठ लेने पर:</p>
+        \[\Delta(x) = 12 \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ 1 & 3 & 6 \\ 1 & 4 & 10 \end{vmatrix}.\]
+        <p>\(R_3 \to R_3 - R_2\) लागू कीजिए:</p>
+        \[\Delta(x) = 12 \begin{vmatrix} x-2 & 2x-3 & 3x-4 \\ 1 & 3 & 6 \\ 0 & 1 & 4 \end{vmatrix}.\]
+        <p>\(R_1\) के अनुदिश प्रसार करने पर:</p>
+        \[\Delta(x) = 12 \left[ (x-2)(12-6) - (2x-3)(4-0) + (3x-4)(1-0) \right] = 12(6x-12-8x+12+3x-4) = 12(x-4).\]
+        <p>\(\Delta(x) = 0\) रखने पर \(x = 4\) प्राप्त होता है।</p>
+      </div>
+    </section>
+
+    <!-- Example 4 -->
+    <section class="lang-pair" aria-label="Worked Example 4">
+      <div class="block-en" lang="en" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+        <span class="lang-badge">English</span>
+        <h3>Example 4: Applying Adjoint Determinant Identities</h3>
+        <p>Let \(A\) be a \(3 \times 3\) matrix with \(|A| = 3\). Find \(|\mathrm{adj}(2A^{-1})|\) and \(|\mathrm{adj}(\mathrm{adj}(A))|\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Here the order of the matrix is \(n = 3\).</p>
+        <ol>
+          <li>Using \(|\mathrm{adj}(M)| = |M|^{n-1}\) with \(M = 2A^{-1}\):
+            \[|\mathrm{adj}(2A^{-1})| = |2A^{-1}|^{3-1} = |2A^{-1}|^2.\]
+            Since \(|kB| = k^n |B|\) for \(n=3\), we have:
+            \[|2A^{-1}| = 2^3 |A^{-1}| = 8 \cdot \frac{1}{|A|} = \frac{8}{3}.\]
+            Therefore, \(|\mathrm{adj}(2A^{-1})| = \left(\frac{8}{3}\right)^2 = \frac{64}{9}\).
+          </li>
+          <li>Using \(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\):
+            \[|\mathrm{adj}(\mathrm{adj}(A))| = 3^{(3-1)^2} = 3^4 = 81.\]
+          </li>
+        </ol>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi">
+        <span class="lang-badge">हिन्दी</span>
+        <h3>उदाहरण 4: सहखंडज सारणिक सर्वसमिकाओं का अनुप्रयोग</h3>
+        <p>मान लीजिए \(A\) एक \(3 \times 3\) आव्यूह है जिसका \(|A| = 3\) है। \(|\mathrm{adj}(2A^{-1})|\) और \(|\mathrm{adj}(\mathrm{adj}(A))|\) के मान ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>यहाँ आव्यूह की कोटि \(n = 3\) है।</p>
+        <ol>
+          <li>\(M = 2A^{-1}\) के साथ \(|\mathrm{adj}(M)| = |M|^{n-1}\) का उपयोग करने पर:
+            \[|\mathrm{adj}(2A^{-1})| = |2A^{-1}|^{3-1} = |2A^{-1}|^2.\]
+            चूँकि \(n=3\) के लिए \(|kB| = k^n |B|\), अतः:
+            \[|2A^{-1}| = 2^3 |A^{-1}| = 8 \cdot \frac{1}{|A|} = \frac{8}{3}.\]
+            इसलिए, \(|\mathrm{adj}(2A^{-1})| = \left(\frac{8}{3}\right)^2 = \frac{64}{9}\)।
+          </li>
+          <li>\(|\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\) का उपयोग करने पर:
+            \[|\mathrm{adj}(\mathrm{adj}(A))| = 3^{(3-1)^2} = 3^4 = 81.\]
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Example 5 -->
+    <section class="lang-pair" aria-label="Worked Example 5">
+      <div class="block-en" lang="en" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+        <span class="lang-badge">English</span>
+        <h3>Example 5: Computing the Inverse and Solving a Right-Multiplied Matrix Equation</h3>
+        <p>Given \(A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 1 \\ 1 & 1 & 2 \end{pmatrix}\), find \(A^{-1}\) and hence solve \(XA = \begin{pmatrix} 1 & 0 & -1 \end{pmatrix}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>First, compute \(|A|\) along Row 1:</p>
+        \[|A| = 1(6-1) - 2(4-1) + 1(2-3) = 5 - 6 - 1 = -2 \neq 0.\]
+        <p>Next, compute all nine cofactors of \(A\):</p>
+        \[\begin{aligned}
+        C_{11} &= 5, & C_{12} &= -3, & C_{13} &= -1, \\
+        C_{21} &= -3, & C_{22} &= 1, & C_{23} &= 1, \\
+        C_{31} &= -1, & C_{32} &= 1, & C_{33} &= -1.
+        \end{aligned}\]
+        <p>Taking the transpose gives \(\mathrm{adj}(A) = \begin{pmatrix} 5 & -3 & -1 \\ -3 & 1 & 1 \\ -1 & 1 & -1 \end{pmatrix}\), so:</p>
+        \[A^{-1} = \frac{1}{|A|}\mathrm{adj}(A) = -\frac{1}{2}\begin{pmatrix} 5 & -3 & -1 \\ -3 & 1 & 1 \\ -1 & 1 & -1 \end{pmatrix}.\]
+        <p>Now right-multiply \(XA = \begin{pmatrix} 1 & 0 & -1 \end{pmatrix}\) by \(A^{-1}\):</p>
+        \[X = \begin{pmatrix} 1 & 0 & -1 \end{pmatrix} A^{-1} = -\frac{1}{2}\begin{pmatrix} 1 & 0 & -1 \end{pmatrix}\begin{pmatrix} 5 & -3 & -1 \\ -3 & 1 & 1 \\ -1 & 1 & -1 \end{pmatrix} = -\frac{1}{2}\begin{pmatrix} 6 & -4 & 0 \end{pmatrix} = \begin{pmatrix} -3 & 2 & 0 \end{pmatrix}.\]
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi">
+        <span class="lang-badge">हिन्दी</span>
+        <h3>उदाहरण 5: व्युत्क्रम ज्ञात करना और दायाँ-गुणित आव्यूह समीकरण हल करना</h3>
+        <p>दिया गया है \(A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 1 \\ 1 & 1 & 2 \end{pmatrix}\), तो \(A^{-1}\) ज्ञात कीजिए और इसकी सहायता से \(XA = \begin{pmatrix} 1 & 0 & -1 \end{pmatrix}\) को हल कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>सर्वप्रथम, पंक्ति 1 के अनुदिश \(|A|\) ज्ञात कीजिए:</p>
+        \[|A| = 1(6-1) - 2(4-1) + 1(2-3) = 5 - 6 - 1 = -2 \neq 0.\]
+        <p>अब, \(A\) के सभी नौ सहखंड ज्ञात कीजिए:</p>
+        \[\begin{aligned}
+        C_{11} &= 5, & C_{12} &= -3, & C_{13} &= -1, \\
+        C_{21} &= -3, & C_{22} &= 1, & C_{23} &= 1, \\
+        C_{31} &= -1, & C_{32} &= 1, & C_{33} &= -1.
+        \end{aligned}\]
+        <p>परिवर्त लेने पर \(\mathrm{adj}(A) = \begin{pmatrix} 5 & -3 & -1 \\ -3 & 1 & 1 \\ -1 & 1 & -1 \end{pmatrix}\) प्राप्त होता है, अतः:</p>
+        \[A^{-1} = \frac{1}{|A|}\mathrm{adj}(A) = -\frac{1}{2}\begin{pmatrix} 5 & -3 & -1 \\ -3 & 1 & 1 \\ -1 & 1 & -1 \end{pmatrix}.\]
+        <p>अब \(XA = \begin{pmatrix} 1 & 0 & -1 \end{pmatrix}\) के दोनों पक्षों में दाईं ओर से \(A^{-1}\) का गुणा करने पर:</p>
+        \[X = \begin{pmatrix} 1 & 0 & -1 \end{pmatrix} A^{-1} = -\frac{1}{2}\begin{pmatrix} 1 & 0 & -1 \end{pmatrix}\begin{pmatrix} 5 & -3 & -1 \\ -3 & 1 & 1 \\ -1 & 1 & -1 \end{pmatrix} = -\frac{1}{2}\begin{pmatrix} 6 & -4 & 0 \end{pmatrix} = \begin{pmatrix} -3 & 2 & 0 \end{pmatrix}.\]
+      </div>
+    </section>
+
+    <!-- Example 6 -->
+    <section class="lang-pair" aria-label="Worked Example 6">
+      <div class="block-en" lang="en" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+        <span class="lang-badge">English</span>
+        <h3>Example 6: Parametric Analysis of a 3-Variable Linear System</h3>
+        <p>Find all real values of \(\lambda\) and \(\mu\) for which the system
+        \[x + y + z = 6, \qquad x + 2y + 3z = 10, \qquad x + 2y + \lambda z = \mu\]
+        has (i) a unique solution, (ii) no solution, and (iii) infinitely many solutions.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Compute the coefficient determinant \(\Delta\):</p>
+        \[\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 2 & \lambda \end{vmatrix} \xrightarrow{R_3 \to R_3 - R_2} \begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 0 & 0 & \lambda-3 \end{vmatrix} = \lambda - 3.\]
+        <ul>
+          <li><strong>(i) Unique solution:</strong> \(\Delta \neq 0 \iff \lambda \neq 3\), for any \(\mu \in \mathbb{R}\).</li>
+          <li><strong>When \(\lambda = 3\):</strong> The second and third equations become \(x + 2y + 3z = 10\) and \(x + 2y + 3z = \mu\). Also, \(\Delta_3 = \begin{vmatrix} 1 & 1 & 6 \\ 1 & 2 & 10 \\ 1 & 2 & \mu \end{vmatrix} = \mu - 10\).</li>
+          <li><strong>(ii) No solution:</strong> \(\lambda = 3\) and \(\mu \neq 10\) (the last two equations represent parallel distinct planes).</li>
+          <li><strong>(iii) Infinitely many solutions:</strong> \(\lambda = 3\) and \(\mu = 10\) (the last two planes coincide and intersect \(x+y+z=6\) along the line \(y+2z=4,\; x=2+z\)).</li>
+        </ul>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi">
+        <span class="lang-badge">हिन्दी</span>
+        <h3>उदाहरण 6: तीन चरों वाले रैखिक निकाय का प्राचलिक विश्लेषण</h3>
+        <p>\(\lambda\) और \(\mu\) के वे सभी वास्तविक मान ज्ञात कीजिए जिनके लिए निकाय
+        \[x + y + z = 6, \qquad x + 2y + 3z = 10, \qquad x + 2y + \lambda z = \mu\]
+        के (i) अद्वितीय हल, (ii) कोई हल नहीं, और (iii) अपरिमित रूप से अनेक हल हों।</p>
+        <p><strong>हल:</strong></p>
+        <p>गुणांक सारणिक \(\Delta\) ज्ञात कीजिए:</p>
+        \[\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 2 & \lambda \end{vmatrix} \xrightarrow{R_3 \to R_3 - R_2} \begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 0 & 0 & \lambda-3 \end{vmatrix} = \lambda - 3.\]
+        <ul>
+          <li><strong>(i) अद्वितीय हल:</strong> \(\Delta \neq 0 \iff \lambda \neq 3\), किसी भी \(\mu \in \mathbb{R}\) के लिए।</li>
+          <li><strong>जब \(\lambda = 3\):</strong> द्वितीय और तृतीय समीकरण \(x + 2y + 3z = 10\) तथा \(x + 2y + 3z = \mu\) बन जाते हैं। साथ ही, \(\Delta_3 = \begin{vmatrix} 1 & 1 & 6 \\ 1 & 2 & 10 \\ 1 & 2 & \mu \end{vmatrix} = \mu - 10\)।</li>
+          <li><strong>(ii) कोई हल नहीं:</strong> \(\lambda = 3\) तथा \(\mu \neq 10\) (अंतिम दो समीकरण समांतर भिन्न समतलों को निरूपित करते हैं)।</li>
+          <li><strong>(iii) अपरिमित रूप से अनेक हल:</strong> \(\lambda = 3\) तथा \(\mu = 10\) (अंतिम दो समतल संपाती हैं और \(x+y+z=6\) को रेखा \(y+2z=4,\; x=2+z\) के अनुदिश प्रतिच्छेद करते हैं)।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Example 7 -->
+    <section class="lang-pair" aria-label="Worked Example 7">
+      <div class="block-en" lang="en" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+        <span class="lang-badge">English</span>
+        <h3>Example 7: Non-Trivial Solutions of a Homogeneous System</h3>
+        <p>Find all real values of \(k\) for which the homogeneous system
+        \[kx + y + z = 0, \qquad x + ky + z = 0, \qquad x + y + kz = 0\]
+        possesses a non-trivial solution, and describe the solution set in each case.</p>
+        <p><strong>Solution:</strong></p>
+        <p>A homogeneous system has a non-trivial solution if and only if \(\Delta = 0\):</p>
+        \[\Delta = \begin{vmatrix} k & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix} \xrightarrow{C_1 \to C_1 + C_2 + C_3} (k+2)\begin{vmatrix} 1 & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix} \xrightarrow{\substack{R_2 \to R_2 - R_1 \\ R_3 \to R_3 - R_1}} (k+2)\begin{vmatrix} 1 & 1 & 1 \\ 0 & k-1 & 0 \\ 0 & 0 & k-1 \end{vmatrix} = (k+2)(k-1)^2.\]
+        <p>Setting \(\Delta = 0\) gives \(k = 1\) or \(k = -2\).</p>
+        <ul>
+          <li><strong>For \(k = 1\):</strong> All three equations reduce to \(x + y + z = 0\), giving a 2-parameter family of solutions (a plane through the origin).</li>
+          <li><strong>For \(k = -2\):</strong> Subtracting \(-2x+y+z=0\) from \(x-2y+z=0\) gives \(3x - 3y = 0 \implies x = y\), and similarly \(y = z\). Thus the solution set is \(x = y = z = t\) (\(t \in \mathbb{R}\)), a 1-parameter line through the origin.</li>
+        </ul>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="hindi">
+        <span class="lang-badge">हिन्दी</span>
+        <h3>उदाहरण 7: समघातीय निकाय के अतुच्छ हल</h3>
+        <p>\(k\) के वे सभी वास्तविक मान ज्ञात कीजिए जिनके लिए समघातीय निकाय
+        \[kx + y + z = 0, \qquad x + ky + z = 0, \qquad x + y + kz = 0\]
+        का एक अतुच्छ हल हो, और प्रत्येक स्थिति में हल समुच्चय का वर्णन कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>किसी समघातीय निकाय का अतुच्छ हल होता है यदि और केवल यदि \(\Delta = 0\):</p>
+        \[\Delta = \begin{vmatrix} k & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix} \xrightarrow{C_1 \to C_1 + C_2 + C_3} (k+2)\begin{vmatrix} 1 & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix} \xrightarrow{\substack{R_2 \to R_2 - R_1 \\ R_3 \to R_3 - R_1}} (k+2)\begin{vmatrix} 1 & 1 & 1 \\ 0 & k-1 & 0 \\ 0 & 0 & k-1 \end{vmatrix} = (k+2)(k-1)^2.\]
+        <p>\(\Delta = 0\) रखने पर \(k = 1\) या \(k = -2\) प्राप्त होता है।</p>
+        <ul>
+          <li><strong>\(k = 1\) के लिए:</strong> तीनों समीकरण \(x + y + z = 0\) में बदल जाते हैं, जिससे हलों का एक 2-प्राचल परिवार (मूल बिंदु से गुजरने वाला समतल) प्राप्त होता है।</li>
+          <li><strong>\(k = -2\) के लिए:</strong> \(x-2y+z=0\) में से \(-2x+y+z=0\) घटाने पर \(3x - 3y = 0 \implies x = y\) प्राप्त होता है, और इसी प्रकार \(y = z\)। अतः हल समुच्चय \(x = y = z = t\) (\(t \in \mathbb{R}\)) है, जो मूल बिंदु से गुजरने वाली एक 1-प्राचल रेखा है।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+    <h2>8. Practice Questions / अभ्यास प्रश्न</h2>
+    <p class="meta-line"><strong>Note:</strong> These are original JEE Advanced-level practice questions. Response rules: Single Correct (choose the single best option), Multiple Correct (choose all correct options), Numerical Value (enter the exact integer), and Matrix-Match (match each item in Column I to the correct item in Column II).</p>
+
+    <!-- Q1 -->
+    <section class="lang-pair" aria-label="Practice Question 1">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 1 &bull; Type: Single Correct &bull; Difficulty: Easy</p>
+        <p>Let \(A\) be a \(3 \times 3\) skew-symmetric matrix with integer entries. Which of the following statements is <strong>always</strong> true?</p>
+        <ul class="options-list">
+          <li>(A) \(|A| = 0\)</li>
+          <li>(B) \(A\) is invertible</li>
+          <li>(C) \(|\mathrm{adj}(A)| = 1\)</li>
+          <li>(D) \(|A + I_3| = 0\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(A\) is skew-symmetric, \(A^T = -A\). Taking determinants for order \(n = 3\) gives \(|A| = |A^T| = |-A| = (-1)^3 |A| = -|A|\), so \(2|A| = 0 \implies |A| = 0\). Thus \(A\) is never invertible, ruling out (B). For \(A = O\) (which is skew-symmetric), \(|\mathrm{adj}(O)| = 0 \neq 1\) and \(|O + I_3| = |I_3| = 1 \neq 0\), ruling out (C) and (D).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 1 &bull; प्रकार: एकल सही &bull; कठिनाई: सरल</p>
+        <p>मान लीजिए \(A\) पूर्णांक प्रविष्टियों वाला एक \(3 \times 3\) विषम सममित आव्यूह है। निम्नलिखित में से कौन-सा कथन <strong>सदैव</strong> सत्य है?</p>
+        <ul class="options-list">
+          <li>(A) \(|A| = 0\)</li>
+          <li>(B) \(A\) व्युत्क्रमणीय है</li>
+          <li>(C) \(|\mathrm{adj}(A)| = 1\)</li>
+          <li>(D) \(|A + I_3| = 0\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> चूँकि \(A\) विषम सममित है, अतः \(A^T = -A\)। कोटि \(n = 3\) के लिए सारणिक लेने पर \(|A| = |A^T| = |-A| = (-1)^3 |A| = -|A|\) प्राप्त होता है, जिससे \(2|A| = 0 \implies |A| = 0\)। अतः \(A\) कभी व्युत्क्रमणीय नहीं होता, जिससे (B) असत्य है। \(A = O\) (जो विषम सममित है) के लिए, \(|\mathrm{adj}(O)| = 0 \neq 1\) और \(|O + I_3| = |I_3| = 1 \neq 0\), जिससे (C) और (D) भी असत्य हैं।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="lang-pair" aria-label="Practice Question 2">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 2 &bull; Type: Single Correct &bull; Difficulty: Medium</p>
+        <p>If \(\alpha, \beta, \gamma\) are the roots of the cubic equation \(t^3 - 3t^2 + 5t - 7 = 0\), then the value of \(\Delta = \begin{vmatrix} \alpha & \beta & \gamma \\ \beta & \gamma & \alpha \\ \gamma & \alpha & \beta \end{vmatrix}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(-18\)</li>
+          <li>(B) \(18\)</li>
+          <li>(C) \(6\)</li>
+          <li>(D) \(-6\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Using the circulant determinant identity,
+          \[\Delta = -(\alpha+\beta+\gamma)\left[(\alpha+\beta+\gamma)^2 - 3(\alpha\beta+\beta\gamma+\gamma\alpha)\right].\]
+          By Vieta's formulas for \(t^3 - 3t^2 + 5t - 7 = 0\), we have \(\alpha+\beta+\gamma = 3\) and \(\alpha\beta+\beta\gamma+\gamma\alpha = 5\). Substituting these gives \(\Delta = -3(3^2 - 3\cdot 5) = -3(9 - 15) = 18\).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 2 &bull; प्रकार: एकल सही &bull; कठिनाई: मध्यम</p>
+        <p>यदि \(\alpha, \beta, \gamma\) त्रिघात समीकरण \(t^3 - 3t^2 + 5t - 7 = 0\) के मूल हैं, तो \(\Delta = \begin{vmatrix} \alpha & \beta & \gamma \\ \beta & \gamma & \alpha \\ \gamma & \alpha & \beta \end{vmatrix}\) का मान है:</p>
+        <ul class="options-list">
+          <li>(A) \(-18\)</li>
+          <li>(B) \(18\)</li>
+          <li>(C) \(6\)</li>
+          <li>(D) \(-6\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> चक्रीय सारणिक सर्वसमिका का उपयोग करने पर,
+          \[\Delta = -(\alpha+\beta+\gamma)\left[(\alpha+\beta+\gamma)^2 - 3(\alpha\beta+\beta\gamma+\gamma\alpha)\right].\]
+          \(t^3 - 3t^2 + 5t - 7 = 0\) के लिए वियेटा के सूत्रों से, \(\alpha+\beta+\gamma = 3\) तथा \(\alpha\beta+\beta\gamma+\gamma\alpha = 5\)। इन्हें प्रतिस्थापित करने पर \(\Delta = -3(3^2 - 3\cdot 5) = -3(9 - 15) = 18\) प्राप्त होता है।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="lang-pair" aria-label="Practice Question 3">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 3 &bull; Type: Single Correct &bull; Difficulty: Medium</p>
+        <p>Let \(A\) and \(B\) be \(3 \times 3\) real matrices such that \(|A| = 2\) and \(|B| = -3\). The value of \(|2 A^{-1} B^T \mathrm{adj}(A)|\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(-48\)</li>
+          <li>(B) \(48\)</li>
+          <li>(C) \(-12\)</li>
+          <li>(D) \(-24\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since the matrix product has order \(n = 3\),
+          \[|2 A^{-1} B^T \mathrm{adj}(A)| = 2^3 |A^{-1}|\,|B^T|\,|\mathrm{adj}(A)| = 8 \cdot \frac{1}{|A|} \cdot |B| \cdot |A|^{3-1} = 8|A||B| = 8(2)(-3) = -48.\]
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 3 &bull; प्रकार: एकल सही &bull; कठिनाई: मध्यम</p>
+        <p>मान लीजिए \(A\) और \(B\) ऐसे \(3 \times 3\) वास्तविक आव्यूह हैं कि \(|A| = 2\) तथा \(|B| = -3\)। \(|2 A^{-1} B^T \mathrm{adj}(A)|\) का मान है:</p>
+        <ul class="options-list">
+          <li>(A) \(-48\)</li>
+          <li>(B) \(48\)</li>
+          <li>(C) \(-12\)</li>
+          <li>(D) \(-24\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> चूँकि आव्यूह गुणनफल की कोटि \(n = 3\) है,
+          \[|2 A^{-1} B^T \mathrm{adj}(A)| = 2^3 |A^{-1}|\,|B^T|\,|\mathrm{adj}(A)| = 8 \cdot \frac{1}{|A|} \cdot |B| \cdot |A|^{3-1} = 8|A||B| = 8(2)(-3) = -48.\]
+        </div>
+      </div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="lang-pair" aria-label="Practice Question 4">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 4 &bull; Type: Single Correct &bull; Difficulty: Hard</p>
+        <p>Let \(P\) be a \(3 \times 3\) matrix such that \(P^2 = P\) and \(P \neq I_3\). If \(Q = 2I_3 - P\), then \(Q^{-1}\) equals:</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{1}{2}(I_3 + P)\)</li>
+          <li>(B) \(\frac{1}{2}(I_3 - P)\)</li>
+          <li>(C) \(I_3 + P\)</li>
+          <li>(D) \(2I_3 + P\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Multiply \(Q = 2I_3 - P\) by \(\frac{1}{2}(I_3 + P)\):
+          \[(2I_3 - P)\cdot\frac{1}{2}(I_3 + P) = \frac{1}{2}(2I_3 + 2P - P - P^2) = \frac{1}{2}(2I_3 + P - P) = I_3,\]
+          since \(P^2 = P\). Similarly, \(\frac{1}{2}(I_3 + P)(2I_3 - P) = I_3\). By uniqueness of the inverse, \(Q^{-1} = \frac{1}{2}(I_3 + P)\).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 4 &bull; प्रकार: एकल सही &bull; कठिनाई: कठिन</p>
+        <p>मान लीजिए \(P\) एक \(3 \times 3\) आव्यूह है जहाँ \(P^2 = P\) तथा \(P \neq I_3\)। यदि \(Q = 2I_3 - P\), तो \(Q^{-1}\) बराबर है:</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{1}{2}(I_3 + P)\)</li>
+          <li>(B) \(\frac{1}{2}(I_3 - P)\)</li>
+          <li>(C) \(I_3 + P\)</li>
+          <li>(D) \(2I_3 + P\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> \(Q = 2I_3 - P\) को \(\frac{1}{2}(I_3 + P)\) से गुणा करने पर:
+          \[(2I_3 - P)\cdot\frac{1}{2}(I_3 + P) = \frac{1}{2}(2I_3 + 2P - P - P^2) = \frac{1}{2}(2I_3 + P - P) = I_3,\]
+          क्योंकि \(P^2 = P\) है। इसी प्रकार, \(\frac{1}{2}(I_3 + P)(2I_3 - P) = I_3\)। व्युत्क्रम की अद्वितीयता से, \(Q^{-1} = \frac{1}{2}(I_3 + P)\)।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q5 -->
+    <section class="lang-pair" aria-label="Practice Question 5">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 5 &bull; Type: Single Correct &bull; Difficulty: Easy</p>
+        <p>For what real value of \(k\) does the system \(2x + 3y = 5,\; 4x + ky = 10\) have infinitely many solutions?</p>
+        <ul class="options-list">
+          <li>(A) \(k = 3\)</li>
+          <li>(B) \(k = 6\)</li>
+          <li>(C) \(k = -6\)</li>
+          <li>(D) No real value of \(k\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Here \(\Delta = 2k - 12\), \(\Delta_1 = 5k - 30\), and \(\Delta_2 = 20 - 20 = 0\). For infinitely many solutions, \(\Delta = \Delta_1 = \Delta_2 = 0\), which holds when \(k = 6\) (making the second equation \(2(2x+3y=5)\)).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="hindi" data-syllabus-items="2">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 5 &bull; प्रकार: एकल सही &bull; कठिनाई: सरल</p>
+        <p>\(k\) के किस वास्तविक मान के लिए निकाय \(2x + 3y = 5,\; 4x + ky = 10\) के अपरिमित रूप से अनेक हल होंगे?</p>
+        <ul class="options-list">
+          <li>(A) \(k = 3\)</li>
+          <li>(B) \(k = 6\)</li>
+          <li>(C) \(k = -6\)</li>
+          <li>(D) \(k\) का कोई वास्तविक मान नहीं</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> यहाँ \(\Delta = 2k - 12\), \(\Delta_1 = 5k - 30\), तथा \(\Delta_2 = 20 - 20 = 0\)। अपरिमित रूप से अनेक हलों के लिए, \(\Delta = \Delta_1 = \Delta_2 = 0\) होना चाहिए, जो \(k = 6\) पर सत्य है (इससे द्वितीय समीकरण \(2(2x+3y=5)\) बन जाता है)।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q6 -->
+    <section class="lang-pair" aria-label="Practice Question 6">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 6 &bull; Type: Single Correct &bull; Difficulty: Medium</p>
+        <p>Consider the system \(x + 2y + z = 3,\; 2x + 3y + 3z = 7,\; 3x + 5y + 4z = \alpha\). Which of the following is true?</p>
+        <ul class="options-list">
+          <li>(A) Unique solution for \(\alpha = 10\)</li>
+          <li>(B) Infinitely many solutions for \(\alpha = 10\)</li>
+          <li>(C) No solution for any \(\alpha \in \mathbb{R}\)</li>
+          <li>(D) Unique solution for \(\alpha \neq 10\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Notice that adding the first two equations gives \(3x + 5y + 4z = 10\). Thus \(\Delta = 0\) identically. When \(\alpha \neq 10\), the system is inconsistent (no solution). When \(\alpha = 10\), the third equation is redundant; since \(\begin{vmatrix} 1 & 2 \\ 2 & 3 \end{vmatrix} = -1 \neq 0\), the first two planes intersect in a line, giving infinitely many solutions.
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="hindi" data-syllabus-items="2">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 6 &bull; प्रकार: एकल सही &bull; कठिनाई: मध्यम</p>
+        <p>निकाय \(x + 2y + z = 3,\; 2x + 3y + 3z = 7,\; 3x + 5y + 4z = \alpha\) पर विचार कीजिए। निम्नलिखित में से कौन-सा सत्य है?</p>
+        <ul class="options-list">
+          <li>(A) \(\alpha = 10\) के लिए अद्वितीय हल</li>
+          <li>(B) \(\alpha = 10\) के लिए अपरिमित रूप से अनेक हल</li>
+          <li>(C) किसी भी \(\alpha \in \mathbb{R}\) के लिए कोई हल नहीं</li>
+          <li>(D) \(\alpha \neq 10\) के लिए अद्वितीय हल</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> ध्यान दें कि प्रथम दो समीकरणों को जोड़ने पर \(3x + 5y + 4z = 10\) प्राप्त होता है। अतः \(\Delta = 0\) सर्वसमिका है। जब \(\alpha \neq 10\), तो निकाय असंगत (कोई हल नहीं) है। जब \(\alpha = 10\), तो तृतीय समीकरण अनावश्यक हो जाता है; चूँकि \(\begin{vmatrix} 1 & 2 \\ 2 & 3 \end{vmatrix} = -1 \neq 0\), अतः प्रथम दो समतल एक रेखा में प्रतिच्छेद करते हैं, जिससे अपरिमित रूप से अनेक हल प्राप्त होते हैं।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q7 -->
+    <section class="lang-pair" aria-label="Practice Question 7">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 7 &bull; Type: Single Correct &bull; Difficulty: Hard</p>
+        <p>Let \(S\) be the set of all real values of \(\lambda\) for which the system \(\lambda x + y + z = 1,\; x + \lambda y + z = \lambda,\; x + y + \lambda z = \lambda^2\) has <strong>no solution</strong>. Then \(S\) equals:</p>
+        <ul class="options-list">
+          <li>(A) \(\emptyset\)</li>
+          <li>(B) \(\{1\}\)</li>
+          <li>(C) \(\{-2\}\)</li>
+          <li>(D) \(\{1, -2\}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The coefficient determinant is \(\Delta = (\lambda+2)(\lambda-1)^2\). For no solution, \(\Delta = 0\) is necessary, so \(\lambda \in \{1, -2\}\).
+          <br />&bull; At \(\lambda = 1\): All three equations become \(x + y + z = 1\), giving infinitely many solutions.
+          <br />&bull; At \(\lambda = -2\): Adding the three equations gives \(0 = 1 - 2 + 4 = 3\), a contradiction. Hence there is no solution at \(\lambda = -2\). Thus \(S = \{-2\}\).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="hindi" data-syllabus-items="2">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 7 &bull; प्रकार: एकल सही &bull; कठिनाई: कठिन</p>
+        <p>मान लीजिए \(S\), \(\lambda\) के उन सभी वास्तविक मानों का समुच्चय है जिनके लिए निकाय \(\lambda x + y + z = 1,\; x + \lambda y + z = \lambda,\; x + y + \lambda z = \lambda^2\) का <strong>कोई हल नहीं</strong> है। तब \(S\) बराबर है:</p>
+        <ul class="options-list">
+          <li>(A) \(\emptyset\)</li>
+          <li>(B) \(\{1\}\)</li>
+          <li>(C) \(\{-2\}\)</li>
+          <li>(D) \(\{1, -2\}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> गुणांक सारणिक \(\Delta = (\lambda+2)(\lambda-1)^2\) है। कोई हल न होने के लिए \(\Delta = 0\) आवश्यक है, अतः \(\lambda \in \{1, -2\}\)।
+          <br />&bull; \(\lambda = 1\) पर: तीनों समीकरण \(x + y + z = 1\) बन जाते हैं, जिससे अपरिमित रूप से अनेक हल मिलते हैं।
+          <br />&bull; \(\lambda = -2\) पर: तीनों समीकरणों को जोड़ने पर \(0 = 1 - 2 + 4 = 3\) प्राप्त होता है, जो एक विरोधाभास है। अतः \(\lambda = -2\) पर कोई हल नहीं है। इसलिए \(S = \{-2\}\)।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q8 -->
+    <section class="lang-pair" aria-label="Practice Question 8">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="1,2">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 8 &bull; Type: Single Correct &bull; Difficulty: Medium</p>
+        <p>If \(A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 4 & 9 \end{pmatrix}\) and \(X = \begin{pmatrix} x \\ y \\ z \end{pmatrix}\) satisfies \(AX = \begin{pmatrix} 6 \\ 11 \\ 21 \end{pmatrix}\), then \(3x + 2y + z\) equals:</p>
+        <ul class="options-list">
+          <li>(A) \(11\)</li>
+          <li>(B) \(13\)</li>
+          <li>(C) \(15\)</li>
+          <li>(D) \(9\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(|A|\) is a Vandermonde determinant with \((a,b,c) = (1,2,3)\), \(|A| = (2-1)(3-2)(3-1) = 2 \neq 0\), so the solution is unique. Subtracting the first equation \(x+y+z=6\) from the second (\(x+2y+3z=11\)) and third (\(x+4y+9z=21\)) gives \(y+2z=5\) and \(3y+8z=15\). Solving these gives \(2z = 0 \implies z = 0\), \(y = 5\), and \(x = 1\). Hence \(3x + 2y + z = 3(1) + 2(5) + 0 = 13\).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="hindi" data-syllabus-items="1,2">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 8 &bull; प्रकार: एकल सही &bull; कठिनाई: मध्यम</p>
+        <p>यदि \(A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 4 & 9 \end{pmatrix}\) तथा \(X = \begin{pmatrix} x \\ y \\ z \end{pmatrix}\) समीकरण \(AX = \begin{pmatrix} 6 \\ 11 \\ 21 \end{pmatrix}\) को संतुष्ट करता है, तो \(3x + 2y + z\) बराबर है:</p>
+        <ul class="options-list">
+          <li>(A) \(11\)</li>
+          <li>(B) \(13\)</li>
+          <li>(C) \(15\)</li>
+          <li>(D) \(9\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> चूँकि \(|A|\) एक वान्डरमोन्डे सारणिक है जहाँ \((a,b,c) = (1,2,3)\), अतः \(|A| = (2-1)(3-2)(3-1) = 2 \neq 0\), इसलिए हल अद्वितीय है। दूसरे समीकरण (\(x+2y+3z=11\)) और तीसरे समीकरण (\(x+4y+9z=21\)) में से पहला समीकरण \(x+y+z=6\) घटाने पर \(y+2z=5\) और \(3y+8z=15\) प्राप्त होते हैं। इन्हें हल करने पर \(2z = 0 \implies z = 0\), \(y = 5\), और \(x = 1\) मिलता है। अतः \(3x + 2y + z = 3(1) + 2(5) + 0 = 13\)।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q9 -->
+    <section class="lang-pair" aria-label="Practice Question 9">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 9 &bull; Type: Multiple Correct (One or more correct) &bull; Difficulty: Medium</p>
+        <p>Let \(A\) be a non-singular \(3 \times 3\) matrix. Which of the following statements are <strong>always</strong> true?</p>
+        <ul class="options-list">
+          <li>(A) \(\mathrm{adj}(A^T) = (\mathrm{adj}(A))^T\)</li>
+          <li>(B) \(\mathrm{adj}(2A) = 2\,\mathrm{adj}(A)\)</li>
+          <li>(C) \(A\,\mathrm{adj}(A) = |A|I_3\)</li>
+          <li>(D) \((\mathrm{adj}(A))^{-1} = \mathrm{adj}(A^{-1})\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> (A) and (C) are standard identities for any square matrix. For (B), \(\mathrm{adj}(2A) = 2^{3-1}\mathrm{adj}(A) = 4\,\mathrm{adj}(A) \neq 2\,\mathrm{adj}(A)\) when \(|A| \neq 0\), so (B) is false. For (D), since \(A\,\mathrm{adj}(A) = |A|I_3\), we have \((\mathrm{adj}(A))^{-1} = \frac{A}{|A|}\), and \(\mathrm{adj}(A^{-1}) = |A^{-1}|(A^{-1})^{-1} = \frac{A}{|A|}\); thus (D) is true.
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 9 &bull; प्रकार: बहु-विकल्पी (एक या अधिक सही) &bull; कठिनाई: मध्यम</p>
+        <p>मान लीजिए \(A\) एक व्युत्क्रमणीय (non-singular) \(3 \times 3\) आव्यूह है। निम्नलिखित में से कौन-से कथन <strong>सदैव</strong> सत्य हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(\mathrm{adj}(A^T) = (\mathrm{adj}(A))^T\)</li>
+          <li>(B) \(\mathrm{adj}(2A) = 2\,\mathrm{adj}(A)\)</li>
+          <li>(C) \(A\,\mathrm{adj}(A) = |A|I_3\)</li>
+          <li>(D) \((\mathrm{adj}(A))^{-1} = \mathrm{adj}(A^{-1})\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (C), (D)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> (A) और (C) किसी भी वर्ग आव्यूह के लिए मानक सर्वसमिकाएँ हैं। (B) के लिए, \(|A| \neq 0\) होने पर \(\mathrm{adj}(2A) = 2^{3-1}\mathrm{adj}(A) = 4\,\mathrm{adj}(A) \neq 2\,\mathrm{adj}(A)\), अतः (B) असत्य है। (D) के लिए, चूँकि \(A\,\mathrm{adj}(A) = |A|I_3\), हमें \((\mathrm{adj}(A))^{-1} = \frac{A}{|A|}\) प्राप्त होता है, और \(\mathrm{adj}(A^{-1}) = |A^{-1}|(A^{-1})^{-1} = \frac{A}{|A|}\); अतः (D) सत्य है।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q10 -->
+    <section class="lang-pair" aria-label="Practice Question 10">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 10 &bull; Type: Multiple Correct (One or more correct) &bull; Difficulty: Hard</p>
+        <p>Let \(\Delta(\theta) = \begin{vmatrix} 1 & \sin\theta & 1 \\ -\sin\theta & 1 & \sin\theta \\ -1 & -\sin\theta & 1 \end{vmatrix}\), where \(\theta \in [0, 2\pi]\). Which of the following statements are true?</p>
+        <ul class="options-list">
+          <li>(A) \(\Delta(\theta) = 2(1 + \sin^2\theta)\)</li>
+          <li>(B) The minimum value of \(\Delta(\theta)\) is \(2\)</li>
+          <li>(C) The maximum value of \(\Delta(\theta)\) is \(4\)</li>
+          <li>(D) \(\Delta(\theta) = 0\) has two solutions in \([0, 2\pi]\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Applying \(R_1 \to R_1 + R_3\) gives:
+          \[\Delta(\theta) = \begin{vmatrix} 0 & 0 & 2 \\ -\sin\theta & 1 & \sin\theta \\ -1 & -\sin\theta & 1 \end{vmatrix} = 2(\sin^2\theta + 1).\]
+          Thus (A) is true. Since \(0 \le \sin^2\theta \le 1\) for \(\theta \in [0, 2\pi]\), we have \(2 \le \Delta(\theta) \le 4\). Hence the minimum is \(2\) and the maximum is \(4\), making (B) and (C) true, while \(\Delta(\theta) = 0\) has no real solutions, making (D) false.
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 10 &bull; प्रकार: बहु-विकल्पी (एक या अधिक सही) &bull; कठिनाई: कठिन</p>
+        <p>मान लीजिए \(\Delta(\theta) = \begin{vmatrix} 1 & \sin\theta & 1 \\ -\sin\theta & 1 & \sin\theta \\ -1 & -\sin\theta & 1 \end{vmatrix}\), जहाँ \(\theta \in [0, 2\pi]\)। निम्नलिखित में से कौन-से कथन सत्य हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(\Delta(\theta) = 2(1 + \sin^2\theta)\)</li>
+          <li>(B) \(\Delta(\theta)\) का न्यूनतम मान \(2\) है</li>
+          <li>(C) \(\Delta(\theta)\) का अधिकतम मान \(4\) है</li>
+          <li>(D) \([0, 2\pi]\) में \(\Delta(\theta) = 0\) के दो हल हैं</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> \(R_1 \to R_1 + R_3\) लागू करने पर प्राप्त होता है:
+          \[\Delta(\theta) = \begin{vmatrix} 0 & 0 & 2 \\ -\sin\theta & 1 & \sin\theta \\ -1 & -\sin\theta & 1 \end{vmatrix} = 2(\sin^2\theta + 1).\]
+          अतः (A) सत्य है। चूँकि \(\theta \in [0, 2\pi]\) के लिए \(0 \le \sin^2\theta \le 1\), अतः \(2 \le \Delta(\theta) \le 4\)। इसलिए न्यूनतम मान \(2\) और अधिकतम मान \(4\) है, जिससे (B) और (C) सत्य हैं, जबकि \(\Delta(\theta) = 0\) का कोई वास्तविक हल नहीं है, अतः (D) असत्य है।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q11 -->
+    <section class="lang-pair" aria-label="Practice Question 11">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 11 &bull; Type: Multiple Correct (One or more correct) &bull; Difficulty: Hard</p>
+        <p>Let \(p, q, r \in \mathbb{R} \setminus \{1\}\). If the homogeneous system \(px + y + z = 0,\; x + qy + z = 0,\; x + y + rz = 0\) has a non-trivial solution, which of the following must hold?</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{1}{1-p} + \frac{1}{1-q} + \frac{1}{1-r} = 1\)</li>
+          <li>(B) \(pqr - p - q - r + 2 = 0\)</li>
+          <li>(C) \(\frac{p}{1-p} + \frac{q}{1-q} + \frac{r}{1-r} = -2\)</li>
+          <li>(D) \(p + q + r = pqr\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> A non-trivial solution exists if and only if \(\Delta = \begin{vmatrix} p & 1 & 1 \\ 1 & q & 1 \\ 1 & 1 & r \end{vmatrix} = 0\). Expanding gives \(p(qr-1) - (r-1) + (1-q) = pqr - p - q - r + 2 = 0\), so (B) holds and (D) fails.
+          <br />Now set \(u = 1-p\), \(v = 1-q\), \(w = 1-r\) (all nonzero). Substituting \(p = 1-u, q = 1-v, r = 1-w\) into \(pqr - p - q - r + 2 = 0\) simplifies to \(uv + vw + wu - uvw = 0\). Dividing by \(uvw\) yields \(\frac{1}{u} + \frac{1}{v} + \frac{1}{w} = 1\), which is (A). Finally, \(\frac{p}{1-p} = \frac{1}{1-p} - 1\), so summing over \(p, q, r\) gives \(1 - 3 = -2\), proving (C).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="hindi" data-syllabus-items="2">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 11 &bull; प्रकार: बहु-विकल्पी (एक या अधिक सही) &bull; कठिनाई: कठिन</p>
+        <p>मान लीजिए \(p, q, r \in \mathbb{R} \setminus \{1\}\)। यदि समघातीय निकाय \(px + y + z = 0,\; x + qy + z = 0,\; x + y + rz = 0\) का एक अतुच्छ हल है, तो निम्नलिखित में से कौन-से सत्य होने चाहिए?</p>
+        <ul class="options-list">
+          <li>(A) \(\frac{1}{1-p} + \frac{1}{1-q} + \frac{1}{1-r} = 1\)</li>
+          <li>(B) \(pqr - p - q - r + 2 = 0\)</li>
+          <li>(C) \(\frac{p}{1-p} + \frac{q}{1-q} + \frac{r}{1-r} = -2\)</li>
+          <li>(D) \(p + q + r = pqr\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> अतुच्छ हल का अस्तित्व होता है यदि और केवल यदि \(\Delta = \begin{vmatrix} p & 1 & 1 \\ 1 & q & 1 \\ 1 & 1 & r \end{vmatrix} = 0\)। प्रसार करने पर \(p(qr-1) - (r-1) + (1-q) = pqr - p - q - r + 2 = 0\) प्राप्त होता है, अतः (B) सत्य है और (D) असत्य है।
+          <br />अब \(u = 1-p\), \(v = 1-q\), \(w = 1-r\) (सभी अशून्य) मान लें। \(pqr - p - q - r + 2 = 0\) में \(p = 1-u, q = 1-v, r = 1-w\) रखने पर \(uv + vw + wu - uvw = 0\) प्राप्त होता है। \(uvw\) से भाग देने पर \(\frac{1}{u} + \frac{1}{v} + \frac{1}{w} = 1\) मिलता है, जो (A) है। अंततः, \(\frac{p}{1-p} = \frac{1}{1-p} - 1\), अतः \(p, q, r\) पर योग करने से \(1 - 3 = -2\) प्राप्त होता है, जो (C) को सिद्ध करता है।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q12 -->
+    <section class="lang-pair" aria-label="Practice Question 12">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 12 &bull; Type: Multiple Correct (One or more correct) &bull; Difficulty: Hard</p>
+        <p>Let \(A\) be a \(3 \times 3\) real matrix satisfying \(A^2 - 3A + 2I_3 = O\). Which of the following statements <strong>must</strong> be true?</p>
+        <ul class="options-list">
+          <li>(A) \(A\) is invertible</li>
+          <li>(B) \(A^{-1} = \frac{1}{2}(3I_3 - A)\)</li>
+          <li>(C) \(|A - I_3|\,|A - 2I_3| = 0\)</li>
+          <li>(D) \(|\mathrm{adj}(A)| = |A|^3\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Rearranging gives \(A\cdot\frac{1}{2}(3I_3 - A) = \frac{1}{2}(3I_3 - A)A = I_3\), so \(A\) is invertible with \(A^{-1} = \frac{1}{2}(3I_3 - A)\), proving (A) and (B). Also, \((A - I_3)(A - 2I_3) = A^2 - 3A + 2I_3 = O\), and taking determinants gives \(|A - I_3|\,|A - 2I_3| = |O| = 0\), proving (C). For (D), \(|\mathrm{adj}(A)| = |A|^{3-1} = |A|^2\); choosing \(A = 2I_3\) (which satisfies \(A^2-3A+2I_3=O\)) gives \(|A|=8\) and \(|\mathrm{adj}(A)| = 64 \neq 512\), so (D) is false.
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 12 &bull; प्रकार: बहु-विकल्पी (एक या अधिक सही) &bull; कठिनाई: कठिन</p>
+        <p>मान लीजिए \(A\) एक \(3 \times 3\) वास्तविक आव्यूह है जो \(A^2 - 3A + 2I_3 = O\) को संतुष्ट करता है। निम्नलिखित में से कौन-से कथन <strong>अवश्य</strong> सत्य हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(A\) व्युत्क्रमणीय है</li>
+          <li>(B) \(A^{-1} = \frac{1}{2}(3I_3 - A)\)</li>
+          <li>(C) \(|A - I_3|\,|A - 2I_3| = 0\)</li>
+          <li>(D) \(|\mathrm{adj}(A)| = |A|^3\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> पुनर्व्यवस्थित करने पर \(A\cdot\frac{1}{2}(3I_3 - A) = \frac{1}{2}(3I_3 - A)A = I_3\) प्राप्त होता है, अतः \(A\) व्युत्क्रमणीय है और \(A^{-1} = \frac{1}{2}(3I_3 - A)\) है, जिससे (A) और (B) सत्य हैं। साथ ही, \((A - I_3)(A - 2I_3) = A^2 - 3A + 2I_3 = O\), और सारणिक लेने पर \(|A - I_3|\,|A - 2I_3| = |O| = 0\) प्राप्त होता है, जिससे (C) सत्य है। (D) के लिए, \(|\mathrm{adj}(A)| = |A|^{3-1} = |A|^2\); \(A = 2I_3\) (जो समीकरण को संतुष्ट करता है) लेने पर \(|A|=8\) तथा \(|\mathrm{adj}(A)| = 64 \neq 512\), अतः (D) असत्य है।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q13 -->
+    <section class="lang-pair" aria-label="Practice Question 13">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 13 &bull; Type: Numerical Value (Exact Integer) &bull; Difficulty: Medium</p>
+        <p>Let \(A = \begin{pmatrix} 2 & 1 \\ 3 & 4 \end{pmatrix}\). Find the value of \(|\mathrm{adj}(\mathrm{adj}(3A))|\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: 45</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Here \(n = 2\) and \(|A| = 2(4) - 1(3) = 5\). Thus \(|3A| = 3^2 |A| = 9 \times 5 = 45\). Using \(|\mathrm{adj}(\mathrm{adj}(M))| = |M|^{(n-1)^2}\) with \(M = 3A\) and \(n = 2\):
+          \[|\mathrm{adj}(\mathrm{adj}(3A))| = |3A|^{(2-1)^2} = |3A|^1 = 45.\]
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 13 &bull; प्रकार: संख्यात्मक मान (सटीक पूर्णांक) &bull; कठिनाई: मध्यम</p>
+        <p>मान लीजिए \(A = \begin{pmatrix} 2 & 1 \\ 3 & 4 \end{pmatrix}\)। \(|\mathrm{adj}(\mathrm{adj}(3A))|\) का मान ज्ञात कीजिए।</p>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: 45</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> यहाँ \(n = 2\) तथा \(|A| = 2(4) - 1(3) = 5\)। अतः \(|3A| = 3^2 |A| = 9 \times 5 = 45\)। \(M = 3A\) और \(n = 2\) के लिए \(|\mathrm{adj}(\mathrm{adj}(M))| = |M|^{(n-1)^2}\) का उपयोग करने पर:
+          \[|\mathrm{adj}(\mathrm{adj}(3A))| = |3A|^{(2-1)^2} = |3A|^1 = 45.\]
+        </div>
+      </div>
+    </section>
+
+    <!-- Q14 -->
+    <section class="lang-pair" aria-label="Practice Question 14">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 14 &bull; Type: Numerical Value (Exact Integer) &bull; Difficulty: Hard</p>
+        <p>Let \(f(x) = \begin{vmatrix} 1 & x & x+1 \\ 2x & x(x-1) & x(x+1) \\ 3x(x-1) & x(x-1)(x-2) & x(x+1)(x-1) \end{vmatrix}\). Find the value of \(f(100)\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: 0</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Apply the column operation \(C_3 \to C_3 - C_2\):
+          <br />&bull; Row 1: \((x+1) - x = 1\)
+          <br />&bull; Row 2: \(x(x+1) - x(x-1) = 2x\)
+          <br />&bull; Row 3: \(x(x+1)(x-1) - x(x-1)(x-2) = x(x-1)[(x+1)-(x-2)] = 3x(x-1)\).
+          <br />Now \(C_3\) is identical to \(C_1\), so \(f(x) = 0\) for all \(x \in \mathbb{R}\). Hence \(f(100) = 0\).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="hindi" data-syllabus-items="1">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 14 &bull; प्रकार: संख्यात्मक मान (सटीक पूर्णांक) &bull; कठिनाई: कठिन</p>
+        <p>मान लीजिए \(f(x) = \begin{vmatrix} 1 & x & x+1 \\ 2x & x(x-1) & x(x+1) \\ 3x(x-1) & x(x-1)(x-2) & x(x+1)(x-1) \end{vmatrix}\)। \(f(100)\) का मान ज्ञात कीजिए।</p>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: 0</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> स्तंभ संक्रिया \(C_3 \to C_3 - C_2\) लागू कीजिए:
+          <br />&bull; पंक्ति 1: \((x+1) - x = 1\)
+          <br />&bull; पंक्ति 2: \(x(x+1) - x(x-1) = 2x\)
+          <br />&bull; पंक्ति 3: \(x(x+1)(x-1) - x(x-1)(x-2) = x(x-1)[(x+1)-(x-2)] = 3x(x-1)\)।
+          <br />अब \(C_3\) स्तंभ \(C_1\) के सर्वसम है, अतः सभी \(x \in \mathbb{R}\) के लिए \(f(x) = 0\)। इसलिए \(f(100) = 0\)।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q15 -->
+    <section class="lang-pair" aria-label="Practice Question 15">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 15 &bull; Type: Numerical Value (Exact Integer) &bull; Difficulty: Medium</p>
+        <p>If the system of equations \(2x + y - z = 3,\; x - y + 2z = 1,\; 3x + 3y + kz = 4\) does <strong>not</strong> have a unique solution, find the value of \(k\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: -4</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The system fails to have a unique solution if and only if \(\Delta = 0\):
+          \[\Delta = \begin{vmatrix} 2 & 1 & -1 \\ 1 & -1 & 2 \\ 3 & 3 & k \end{vmatrix} = 2(-k-6) - 1(k-6) - 1(3+3) = -2k - 12 - k + 6 - 6 = -3k - 12.\]
+          Setting \(-3k - 12 = 0\) gives \(k = -4\).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="hindi" data-syllabus-items="2">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 15 &bull; प्रकार: संख्यात्मक मान (सटीक पूर्णांक) &bull; कठिनाई: मध्यम</p>
+        <p>यदि समीकरण निकाय \(2x + y - z = 3,\; x - y + 2z = 1,\; 3x + 3y + kz = 4\) का अद्वितीय हल <strong>नहीं</strong> है, तो \(k\) का मान ज्ञात कीजिए।</p>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: -4</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> निकाय का अद्वितीय हल नहीं होता है यदि और केवल यदि \(\Delta = 0\):
+          \[\Delta = \begin{vmatrix} 2 & 1 & -1 \\ 1 & -1 & 2 \\ 3 & 3 & k \end{vmatrix} = 2(-k-6) - 1(k-6) - 1(3+3) = -2k - 12 - k + 6 - 6 = -3k - 12.\]
+          \(-3k - 12 = 0\) रखने पर \(k = -4\) प्राप्त होता है।
+        </div>
+      </div>
+    </section>
+
+    <!-- Q16 -->
+    <section class="lang-pair" aria-label="Practice Question 16">
+      <div class="block-en" lang="en" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="1,2">
+        <span class="lang-badge">English</span>
+        <p class="question-meta">Question 16 &bull; Type: Matrix-Match &bull; Difficulty: Hard</p>
+        <p>Match each condition in Column I with the correct value in Column II.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Column I</th>
+              <th>Column II</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(P) Value of \(|A|\) for a \(3 \times 3\) matrix \(A\) satisfying \(A^2 = I_3\) and \(|A| &lt; 0\)</td>
+              <td>(1) \(4\)</td>
+            </tr>
+            <tr>
+              <td>(Q) Number of real values of \(k\) for which \(kx + 2y = 3,\; 2x + ky = 3\) has no solution</td>
+              <td>(2) \(-1\)</td>
+            </tr>
+            <tr>
+              <td>(R) Value of \(|\mathrm{adj}(A)|\) for a \(3 \times 3\) matrix \(A\) with \(|A| = \sqrt{3}\)</td>
+              <td>(3) \(1\)</td>
+            </tr>
+            <tr>
+              <td>(S) Value of \(k\) for which \(x+y+z=0,\; 2x+y-z=0,\; x+2y+kz=0\) has a non-trivial solution</td>
+              <td>(4) \(3\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="answer-box" data-tutorial-part="answer">Answer: P &rarr; (2), Q &rarr; (3), R &rarr; (4), S &rarr; (1)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong>
+          <br />&bull; <strong>(P):</strong> \(A^2 = I_3 \implies |A|^2 = 1 \implies |A| = \pm 1\). Since \(|A| &lt; 0\), \(|A| = -1 \to (2)\).
+          <br />&bull; <strong>(Q):</strong> \(\Delta = k^2 - 4 = 0 \implies k = \pm 2\). At \(k = 2\), both equations are \(2x+2y=3\) (infinitely many solutions). At \(k = -2\), \(-2x+2y=3\) and \(2x-2y=3\) are inconsistent (no solution). So there is \(1\) value of \(k \to (3)\).
+          <br />&bull; <strong>(R):</strong> \(|\mathrm{adj}(A)| = |A|^{3-1} = (\sqrt{3})^2 = 3 \to (4)\).
+          <br />&bull; <strong>(S):</strong> \(\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 2 & 1 & -1 \\ 1 & 2 & k \end{vmatrix} = 1(k+2) - 1(2k+1) + 1(4-1) = 4 - k = 0 \implies k = 4 \to (1)\).
+        </div>
+      </div>
+
+      <div class="block-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="hindi" data-syllabus-items="1,2">
+        <span class="lang-badge">हिन्दी</span>
+        <p class="question-meta">प्रश्न 16 &bull; प्रकार: स्तंभ-मिलान &bull; कठिनाई: कठिन</p>
+        <p>स्तंभ I की प्रत्येक शर्त का स्तंभ II के सही मान से मिलान कीजिए।</p>
+        <table>
+          <thead>
+            <tr>
+              <th>स्तंभ I</th>
+              <th>स्तंभ II</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(P) \(A^2 = I_3\) और \(|A| &lt; 0\) को संतुष्ट करने वाले \(3 \times 3\) आव्यूह \(A\) के लिए \(|A|\) का मान</td>
+              <td>(1) \(4\)</td>
+            </tr>
+            <tr>
+              <td>(Q) \(k\) के उन वास्तविक मानों की संख्या जिनके लिए \(kx + 2y = 3,\; 2x + ky = 3\) का कोई हल नहीं है</td>
+              <td>(2) \(-1\)</td>
+            </tr>
+            <tr>
+              <td>(R) \(|A| = \sqrt{3}\) वाले \(3 \times 3\) आव्यूह \(A\) के लिए \(|\mathrm{adj}(A)|\) का मान</td>
+              <td>(3) \(1\)</td>
+            </tr>
+            <tr>
+              <td>(S) \(k\) का वह मान जिसके लिए \(x+y+z=0,\; 2x+y-z=0,\; x+2y+kz=0\) का अतुच्छ हल हो</td>
+              <td>(4) \(3\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: P &rarr; (2), Q &rarr; (3), R &rarr; (4), S &rarr; (1)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong>
+          <br />&bull; <strong>(P):</strong> \(A^2 = I_3 \implies |A|^2 = 1 \implies |A| = \pm 1\)। चूँकि \(|A| &lt; 0\), अतः \(|A| = -1 \to (2)\)।
+          <br />&bull; <strong>(Q):</strong> \(\Delta = k^2 - 4 = 0 \implies k = \pm 2\)। \(k = 2\) पर दोनों समीकरण \(2x+2y=3\) हैं (अपरिमित हल)। \(k = -2\) पर \(-2x+2y=3\) और \(2x-2y=3\) असंगत हैं (कोई हल नहीं)। अतः \(k\) का \(1\) मान है \(\to (3)\)।
+          <br />&bull; <strong>(R):</strong> \(|\mathrm{adj}(A)| = |A|^{3-1} = (\sqrt{3})^2 = 3 \to (4)\)।
+          <br />&bull; <strong>(S):</strong> \(\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 2 & 1 & -1 \\ 1 & 2 & k \end{vmatrix} = 1(k+2) - 1(2k+1) + 1(4-1) = 4 - k = 0 \implies k = 4 \to (1)\)।
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMON PITFALLS & REVISION RECAP -->
+    <section class="lang-pair" aria-label="Common Pitfalls and Revision Recap">
+      <div class="block-en" lang="en">
+        <span class="lang-badge">English</span>
+        <h2>9. Common Pitfalls and Concise Revision Recap</h2>
+        <h3>Common Pitfalls to Avoid</h3>
+        <ul>
+          <li>Confusing \(|kA| = k^n |A|\) with scalar multiplication of a single row: factoring \(k\) from all \(n\) rows pulls out \(k^n\), not \(k\).</li>
+          <li>Applying \(R_i \to \alpha R_i + \lambda R_j\) and forgetting that the determinant has been scaled by \(\alpha\).</li>
+          <li>Assuming \(\Delta = \Delta_1 = \Delta_2 = \Delta_3 = 0\) <em>always</em> guarantees infinitely many solutions in 3 variables; parallel distinct planes with \(\mathrm{adj}(A) = O\) have no solution.</li>
+          <li>Forgetting the reversal law \((AB)^{-1} = B^{-1}A^{-1}\) and \(\mathrm{adj}(AB) = \mathrm{adj}(B)\,\mathrm{adj}(A)\).</li>
+        </ul>
+        <h3>Quick Revision Formulas (Order \(n\))</h3>
+        <ul>
+          <li>\(A\,\mathrm{adj}(A) = (\mathrm{adj}(A))A = |A|I_n\)</li>
+          <li>\(|\mathrm{adj}(A)| = |A|^{n-1}\); \(\quad \mathrm{adj}(\mathrm{adj}(A)) = |A|^{n-2}A\) (\(|A|\neq 0\)); \(\quad |\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\)</li>
+          <li>\(A^{-1} = \frac{1}{|A|}\mathrm{adj}(A)\) (\(|A| \neq 0\))</li>
+          <li>\(AX = B\) has a unique solution \(\iff |A| \neq 0\); \(AX = O\) has a non-trivial solution \(\iff |A| = 0\).</li>
+        </ul>
+      </div>
+
+      <div class="block-hi" lang="hi">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>9. सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+        <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+        <ul>
+          <li>\(|kA| = k^n |A|\) को किसी एक पंक्ति के अदिश गुणन से भ्रमित करना: सभी \(n\) पंक्तियों से \(k\) उभयनिष्ठ लेने पर \(k^n\) बाहर आता है, न कि \(k\)।</li>
+          <li>\(R_i \to \alpha R_i + \lambda R_j\) लागू करते समय यह भूल जाना कि सारणिक \(\alpha\) से स्केल हो गया है।</li>
+          <li>यह मान लेना कि 3 चरों में \(\Delta = \Delta_1 = \Delta_2 = \Delta_3 = 0\) <em>सदैव</em> अपरिमित रूप से अनेक हल देता है; \(\mathrm{adj}(A) = O\) वाले समांतर भिन्न समतलों का कोई हल नहीं होता।</li>
+          <li>उत्क्रमण नियम \((AB)^{-1} = B^{-1}A^{-1}\) और \(\mathrm{adj}(AB) = \mathrm{adj}(B)\,\mathrm{adj}(A)\) को भूल जाना।</li>
+        </ul>
+        <h3>त्वरित पुनरावृत्ति सूत्र (कोटि \(n\))</h3>
+        <ul>
+          <li>\(A\,\mathrm{adj}(A) = (\mathrm{adj}(A))A = |A|I_n\)</li>
+          <li>\(|\mathrm{adj}(A)| = |A|^{n-1}\); \(\quad \mathrm{adj}(\mathrm{adj}(A)) = |A|^{n-2}A\) (\(|A|\neq 0\)); \(\quad |\mathrm{adj}(\mathrm{adj}(A))| = |A|^{(n-1)^2}\)</li>
+          <li>\(A^{-1} = \frac{1}{|A|}\mathrm{adj}(A)\) (\(|A| \neq 0\))</li>
+          <li>\(AX = B\) का अद्वितीय हल है \(\iff |A| \neq 0\); \(AX = O\) का अतुच्छ हल है \(\iff |A| = 0\)।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- COVERAGE CHECKLIST -->
+    <section class="lang-pair" aria-label="Coverage Checklist">
+      <div class="block-en" lang="en">
+        <span class="lang-badge">English</span>
+        <h2>10. Syllabus Coverage Checklist</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Syllabus Item &amp; Concept</th>
+              <th>Teaching Section(s)</th>
+              <th>Worked Example(s)</th>
+              <th>Practice Question(s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Item 1: Determinants of order up to 3 (minors, cofactors, expansion, properties)</td>
+              <td>Sections 2, 3</td>
+              <td>Examples 1, 2, 3</td>
+              <td>Questions 1, 2, 10, 14, 16</td>
+            </tr>
+            <tr>
+              <td>Item 1: Adjoint of a square matrix and its properties</td>
+              <td>Section 4</td>
+              <td>Example 4</td>
+              <td>Questions 3, 9, 13, 16</td>
+            </tr>
+            <tr>
+              <td>Item 1: Inverse of a square matrix and matrix equations</td>
+              <td>Section 5</td>
+              <td>Example 5</td>
+              <td>Questions 3, 4, 8, 9, 12</td>
+            </tr>
+            <tr>
+              <td>Item 2: Simultaneous linear equations in 2 variables (Cramer's rule, consistency)</td>
+              <td>Section 6</td>
+              <td>Section 6</td>
+              <td>Questions 5, 16</td>
+            </tr>
+            <tr>
+              <td>Item 2: Simultaneous linear equations in 3 variables (non-homogeneous &amp; homogeneous)</td>
+              <td>Section 6</td>
+              <td>Examples 6, 7</td>
+              <td>Questions 6, 7, 8, 11, 15, 16</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block-hi" lang="hi">
+        <span class="lang-badge">हिन्दी</span>
+        <h2>10. पाठ्यक्रम कवरेज जाँच-सूची</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>पाठ्यक्रम मद और अवधारणा</th>
+              <th>शिक्षण अनुभाग</th>
+              <th>हल किए गए उदाहरण</th>
+              <th>अभ्यास प्रश्न</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>मद 1: कोटि 3 तक के सारणिक (उपसारणिक, सहखंड, प्रसार, गुणधर्म)</td>
+              <td>अनुभाग 2, 3</td>
+              <td>उदाहरण 1, 2, 3</td>
+              <td>प्रश्न 1, 2, 10, 14, 16</td>
+            </tr>
+            <tr>
+              <td>मद 1: वर्ग आव्यूह का सहखंडज और इसके गुणधर्म</td>
+              <td>अनुभाग 4</td>
+              <td>उदाहरण 4</td>
+              <td>प्रश्न 3, 9, 13, 16</td>
+            </tr>
+            <tr>
+              <td>मद 1: वर्ग आव्यूह का व्युत्क्रम और आव्यूह समीकरण</td>
+              <td>अनुभाग 5</td>
+              <td>उदाहरण 5</td>
+              <td>प्रश्न 3, 4, 8, 9, 12</td>
+            </tr>
+            <tr>
+              <td>मद 2: दो चरों में युगपत रैखिक समीकरण (क्रैमर नियम, संगतता)</td>
+              <td>अनुभाग 6</td>
+              <td>अनुभाग 6</td>
+              <td>प्रश्न 5, 16</td>
+            </tr>
+            <tr>
+              <td>मद 2: तीन चरों में युगपत रैखिक समीकरण (असमघातीय और समघातीय)</td>
+              <td>अनुभाग 6</td>
+              <td>उदाहरण 6, 7</td>
+              <td>प्रश्न 6, 7, 8, 11, 15, 16</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

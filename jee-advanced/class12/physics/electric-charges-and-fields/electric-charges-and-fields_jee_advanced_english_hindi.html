@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electric Charges and Fields — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --accent-bg: #EFF6FF;
+      --teal-bg: #F0FDFA;
+      --warn-bg: #FEF2F2;
+      --warn-border: #FECACA;
+      --warn-ink: #991B1B;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-family: "Noto Sans", "Noto Sans Devanagari", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      line-height: 1.3;
+      margin: 32px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--primary);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+      color: var(--ink);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 14px 0 6px 0;
+      color: var(--teal);
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: var(--teal-bg);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    .lang-block {
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #FFFFFF;
+    }
+
+    .lang-hi {
+      background-color: var(--surface);
+      border-left: 4px solid var(--teal);
+    }
+
+    .lang-en {
+      border-left: 4px solid var(--primary);
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en .lang-tag {
+      background-color: var(--accent-bg);
+      color: var(--primary);
+    }
+
+    .lang-hi .lang-tag {
+      background-color: var(--teal-bg);
+      color: var(--teal);
+    }
+
+    .formula-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: var(--teal-bg);
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+
+    .pitfall-box {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+
+    .pitfall-box strong {
+      color: var(--warn-ink);
+    }
+
+    .example-card, .question-card {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #FFFFFF;
+    }
+
+    .example-card.lang-hi, .question-card.lang-hi {
+      background-color: var(--surface);
+      border-left: 4px solid var(--teal);
+    }
+
+    .example-card.lang-en, .question-card.lang-en {
+      border-left: 4px solid var(--primary);
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: var(--accent-bg);
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: #FFFFFF;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .diagram-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm 14mm 15mm 14mm;
+      }
+
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background-color: #FFFFFF;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      h2 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .example-card, .question-card, .diagram-wrap, .formula-box, .note-box, .pitfall-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      table {
+        break-inside: auto;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <h1>Electric Charges and Fields / विद्युत आवेश तथा क्षेत्र</h1>
+      <div class="meta-bar">
+        <span class="badge">JEE Advanced</span>
+        <span class="badge badge-teal">English &amp; हिन्दी (Interleaved)</span>
+      </div>
+    </header>
+
+    <!-- OVERVIEW SECTION -->
+    <section>
+      <div class="lang-block lang-en">
+        <span class="lang-tag">English</span>
+        <h2>Exam Context, Learning Objectives &amp; Prerequisites</h2>
+        <p>Electrostatics forms the foundation of classical electromagnetism. At the JEE Advanced level, questions test deep conceptual clarity—connecting Coulomb's vector force, electric field geometry, flux, and Gauss's law—rather than routine formula substitution.</p>
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Apply Coulomb's law in vector form and use the principle of superposition to analyze equilibrium and stability of charge systems.</li>
+          <li>Interpret and construct electric field lines, connecting their local tangent and density to field direction and magnitude.</li>
+          <li>Compute electric flux for uniform and non-uniform fields through open and closed surfaces, including solid-angle methods.</li>
+          <li>Apply Gauss's law rigorously in symmetric configurations: infinitely long straight wire, uniformly charged infinite plane sheet, and uniformly charged thin spherical shell.</li>
+        </ul>
+        <h3>Brief Prerequisites</h3>
+        <p>Vector addition and dot products, basic differential and integral calculus, and symmetry arguments in 3D geometry.</p>
+      </div>
+
+      <div class="lang-block lang-hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h2>परीक्षा संदर्भ, अधिगम उद्देश्य एवं पूर्व-अपेक्षाएँ</h2>
+        <p>स्थिरवैद्युतिकी चिरसम्मत विद्युतचुंबकत्व की आधारशिला है। जेईई एडवांस्ड (JEE Advanced) स्तर पर प्रश्न सामान्य सूत्र रखने के बजाय गहन वैचारिक स्पष्टता—कूलॉम के सदिश बल, विद्युत क्षेत्र रेखाओं की ज्यामिति, विद्युत फ्लक्स तथा गॉस के नियम के आपसी संबंध—का परीक्षण करते हैं।</p>
+        <h3>अधिगम उद्देश्य</h3>
+        <ul>
+          <li>सदिश रूप में कूलॉम के नियम का उपयोग करना तथा अध्यारोपण के सिद्धांत द्वारा आवेश निकायों के संतुलन और स्थायित्व का विश्लेषण करना।</li>
+          <li>विद्युत क्षेत्र रेखाओं की व्याख्या और निर्माण करना, तथा उनकी स्पर्श रेखा और घनत्व को क्षेत्र की दिशा एवं परिमाण से जोड़ना।</li>
+          <li>ठोस कोण (घन कोण) विधि सहित खुले और बंद पृष्ठों से होकर एकसमान एवं असमान विद्युत क्षेत्रों का फ्लक्स ज्ञात करना।</li>
+          <li>सममित विन्यासों—अनंत लंबाई का सीधा आवेशित तार, एकसमान आवेशित अनंत समतल चादर, तथा एकसमान आवेशित पतला गोलीय कोश—में गॉस के नियम का कठोरता से अनुप्रयोग करना।</li>
+        </ul>
+        <h3>संक्षिप्त पूर्व-अपेक्षाएँ</h3>
+        <p>सदिश योग तथा अदिश गुणनफल, आधारभूत अवकलन और समाकलन गणित, तथा त्रिविमीय ज्यामिति में सममिति के तर्क।</p>
+      </div>
+    </section>
+
+    <!-- SECTION 1: COULOMB'S LAW -->
+    <section>
+      <h2>1. Coulomb's Law and Superposition / कूलॉम का नियम तथा अध्यारोपण</h2>
+
+      <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-tag">English</span>
+        <h3>1.1 Fundamental Properties of Charge &amp; Coulomb's Law</h3>
+        <p>Electric charge is an intrinsic scalar property of matter. It is <strong>quantized</strong> (\(q = \pm n e\), where \(e \approx 1.602 \times 10^{-19}\,\mathrm{C}\)), <strong>conserved</strong> in any isolated system, <strong>additive</strong> algebraically, and <strong>invariant</strong> under relativistic velocity transformations.</p>
+        <p>Consider two point charges \(q_1\) and \(q_2\) at position vectors \(\vec{r}_1\) and \(\vec{r}_2\) in vacuum. The electrostatic force \(\vec{F}_{12}\) exerted on \(q_1\) by \(q_2\) is:</p>
+        <div class="formula-box">
+          \[ \vec{F}_{12} = \frac{1}{4\pi\varepsilon_0} \frac{q_1 q_2}{|\vec{r}_1 - \vec{r}_2|^3} (\vec{r}_1 - \vec{r}_2) = \frac{1}{4\pi\varepsilon_0} \frac{q_1 q_2}{r^2} \hat{r}_{12} \]
+        </div>
+        <p>Here \(\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{C^2\,N^{-1}\,m^{-2}}\) is the permittivity of free space, \(k_e = \frac{1}{4\pi\varepsilon_0} \approx 8.99 \times 10^9\,\mathrm{N\,m^2\,C^{-2}}\), \(r = |\vec{r}_1 - \vec{r}_2|\), and \(\hat{r}_{12}\) is the unit vector pointing from \(q_2\) toward \(q_1\). By Newton's third law, \(\vec{F}_{21} = -\vec{F}_{12}\) (central force).</p>
+
+        <h4>Validity &amp; Dielectric Medium</h4>
+        <ul>
+          <li><strong>Point-charge assumption:</strong> Strictly valid for stationary point charges (or spherically symmetric charge distributions outside their radii). For finite conductors, charge redistribution (induction) alters the effective separation.</li>
+          <li><strong>Homogeneous infinite dielectric:</strong> If the entire space is filled with a linear, isotropic dielectric of relative permittivity (dielectric constant) \(K = \varepsilon_r\), the <em>net</em> electrostatic force on \(q_1\) becomes \(\vec{F}_{12,\text{med}} = \frac{\vec{F}_{12}}{K}\). Note carefully: the direct force between \(q_1\) and \(q_2\) does not vanish or change; rather, induced polarization charges in the medium produce an opposing field that reduces the resultant force by a factor \(K\).</li>
+        </ul>
+
+        <h4>Principle of Superposition</h4>
+        <p>The net force on a charge \(q_1\) due to \(N\) discrete charges is the vector sum \(\vec{F}_1 = \sum_{i=2}^{N} \vec{F}_{1i}\). Each pairwise interaction is unaffected by the presence of other charges. For continuous distributions, we integrate over infinitesimal elements \(dq = \lambda\,dl\), \(\sigma\,dA\), or \(\rho\,dV\).</p>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrB1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/>
+              </marker>
+              <marker id="arrT1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/>
+              </marker>
+              <marker id="arrK1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/>
+              </marker>
+            </defs>
+            <!-- Origin O -->
+            <circle cx="60" cy="180" r="4" fill="#1E293B"/>
+            <text x="44" y="196" font-family="sans-serif" font-size="14" fill="#1E293B">O</text>
+            <!-- Position vectors -->
+            <line x1="60" y1="180" x2="204" y2="78" stroke="#1E293B" stroke-width="2" marker-end="url(#arrK1)"/>
+            <text x="115" y="118" font-family="sans-serif" font-size="14" fill="#1E293B">r₂</text>
+            <line x1="60" y1="180" x2="372" y2="122" stroke="#1E293B" stroke-width="2" marker-end="url(#arrK1)"/>
+            <text x="225" y="170" font-family="sans-serif" font-size="14" fill="#1E293B">r₁</text>
+            <!-- Separation vector r1 - r2 -->
+            <line x1="210" y1="74" x2="372" y2="118" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrT1)"/>
+            <text x="275" y="84" font-family="sans-serif" font-size="14" fill="#0D9488">r₁ − r₂</text>
+            <!-- Charges -->
+            <circle cx="210" cy="74" r="10" fill="#2563EB"/>
+            <text x="204" y="56" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">+q₂</text>
+            <circle cx="380" cy="120" r="10" fill="#2563EB"/>
+            <text x="374" y="102" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">+q₁</text>
+            <!-- Force vectors -->
+            <line x1="390" y1="123" x2="480" y2="147" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrB1)"/>
+            <text x="486" y="152" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">F₁₂</text>
+            <line x1="200" y1="71" x2="112" y2="47" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrB1)"/>
+            <text x="82" y="45" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">F₂₁</text>
+          </svg>
+          <div class="diagram-caption">Vector form of Coulomb's law for two like charges (+q₁, +q₂).</div>
+        </div>
+      </article>
+
+      <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-tag">हिन्दी</span>
+        <h3>1.1 आवेश के मूलभूत गुण एवं कूलॉम का नियम</h3>
+        <p>विद्युत आवेश पदार्थ का एक अंतर्निहित अदिश गुण है। यह <strong>क्वांटीकृत</strong> (\(q = \pm n e\), जहाँ \(e \approx 1.602 \times 10^{-19}\,\mathrm{C}\)), किसी विलगित निकाय में <strong>संरक्षित</strong>, बीजगणितीय रूप से <strong>योज्य</strong>, तथा आपेक्षिकीय वेग रूपांतरणों के अंतर्गत <strong>निश्चर</strong> होता है।</p>
+        <p>निर्वात में स्थिति सदिश \(\vec{r}_1\) और \(\vec{r}_2\) पर स्थित दो बिंदु आवेशों \(q_1\) और \(q_2\) पर विचार करें। आवेश \(q_2\) द्वारा \(q_1\) पर आरोपित स्थिरवैद्युत बल \(\vec{F}_{12}\) है:</p>
+        <div class="formula-box">
+          \[ \vec{F}_{12} = \frac{1}{4\pi\varepsilon_0} \frac{q_1 q_2}{|\vec{r}_1 - \vec{r}_2|^3} (\vec{r}_1 - \vec{r}_2) = \frac{1}{4\pi\varepsilon_0} \frac{q_1 q_2}{r^2} \hat{r}_{12} \]
+        </div>
+        <p>यहाँ \(\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{C^2\,N^{-1}\,m^{-2}}\) मुक्त आकाश की विद्युतशीलता है, \(k_e = \frac{1}{4\pi\varepsilon_0} \approx 8.99 \times 10^9\,\mathrm{N\,m^2\,C^{-2}}\), \(r = |\vec{r}_1 - \vec{r}_2|\), तथा \(\hat{r}_{12}\) आवेश \(q_2\) से \(q_1\) की ओर इंगित करने वाला एकांक सदिश है। न्यूटन के तृतीय नियम से, \(\vec{F}_{21} = -\vec{F}_{12}\) (केंद्रीय बल)।</p>
+
+        <h4>वैधता एवं परावैद्युत माध्यम</h4>
+        <ul>
+          <li><strong>बिंदु-आवेश की शर्त:</strong> यह नियम केवल स्थिर बिंदु आवेशों (या गोलीय सममित आवेश वितरणों के बाह्य बिंदुओं) के लिए पूर्णतः वैध है। परिमित चालकों के लिए आवेश पुनर्वितरण (प्रेरण) प्रभावी दूरी को बदल देता है।</li>
+          <li><strong>समांगी अनंत परावैद्युत:</strong> यदि संपूर्ण आकाश आपेक्षिक विद्युतशीलता (परावैद्युतांक) \(K = \varepsilon_r\) वाले रैखिक समदैशिक परावैद्युत से भरा हो, तो \(q_1\) पर <em>परिणामी</em> स्थिरवैद्युत बल \(\vec{F}_{12,\text{med}} = \frac{\vec{F}_{12}}{K}\) हो जाता है। ध्यान दें कि \(q_1\) और \(q_2\) के बीच का सीधा बल नहीं बदलता; बल्कि माध्यम के प्रेरित ध्रुवण आवेश एक विरोधी क्षेत्र उत्पन्न करते हैं जिससे परिणामी बल \(K\) गुना कम हो जाता है।</li>
+        </ul>
+
+        <h4>अध्यारोपण का सिद्धांत</h4>
+        <p>\(N\) असतत आवेशों के कारण आवेश \(q_1\) पर कुल बल सदिश योग \(\vec{F}_1 = \sum_{i=2}^{N} \vec{F}_{1i}\) होता है। प्रत्येक युग्म अन्योन्यक्रिया अन्य आवेशों की उपस्थिति से अप्रभावित रहती है। सतत आवेश वितरणों के लिए हम अल्पांश \(dq = \lambda\,dl\), \(\sigma\,dA\), या \(\rho\,dV\) पर समाकलन करते हैं।</p>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrB1hi" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 Z" fill="#2563EB"/>
+              </marker>
+              <marker id="arrT1hi" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 Z" fill="#0D9488"/>
+              </marker>
+              <marker id="arrK1hi" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 Z" fill="#1E293B"/>
+              </marker>
+            </defs>
+            <circle cx="60" cy="180" r="4" fill="#1E293B"/>
+            <text x="44" y="196" font-family="sans-serif" font-size="14" fill="#1E293B">O</text>
+            <line x1="60" y1="180" x2="204" y2="78" stroke="#1E293B" stroke-width="2" marker-end="url(#arrK1hi)"/>
+            <text x="115" y="118" font-family="sans-serif" font-size="14" fill="#1E293B">r₂</text>
+            <line x1="60" y1="180" x2="372" y2="122" stroke="#1E293B" stroke-width="2" marker-end="url(#arrK1hi)"/>
+            <text x="225" y="170" font-family="sans-serif" font-size="14" fill="#1E293B">r₁</text>
+            <line x1="210" y1="74" x2="372" y2="118" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrT1hi)"/>
+            <text x="275" y="84" font-family="sans-serif" font-size="14" fill="#0D9488">r₁ − r₂</text>
+            <circle cx="210" cy="74" r="10" fill="#2563EB"/>
+            <text x="204" y="56" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">+q₂</text>
+            <circle cx="380" cy="120" r="10" fill="#2563EB"/>
+            <text x="374" y="102" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">+q₁</text>
+            <line x1="390" y1="123" x2="480" y2="147" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrB1hi)"/>
+            <text x="486" y="152" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">F₁₂</text>
+            <line x1="200" y1="71" x2="112" y2="47" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrB1hi)"/>
+            <text x="82" y="45" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">F₂₁</text>
+          </svg>
+          <div class="diagram-caption">दो सजातीय आवेशों (+q₁, +q₂) के लिए कूलॉम के नियम का सदिश निरूपण।</div>
+        </div>
+      </article>
+
+      <!-- WORKED EXAMPLES FOR SECTION 1 -->
+      <h3>Worked Examples / हल किए गए उदाहरण</h3>
+
+      <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+        <span class="lang-tag">English</span>
+        <h4>Example 1: Collinear Equilibrium and Stability of Three Charges</h4>
+        <p><strong>Problem:</strong> Two point charges \(+q\) and \(+4q\) are fixed on the \(x\)-axis at \(x = 0\) and \(x = d\), respectively. Find the position and value (magnitude and sign) of a third point charge \(q_0\) such that the entire three-charge system is in equilibrium. Also examine the stability of \(q_0\) for small displacements along and perpendicular to the \(x\)-axis.</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li><strong>Position of \(q_0\):</strong> For \(q_0\) to experience zero net force, the forces from \(+q\) and \(+4q\) must be opposite. Outside the segment \([0, d]\), both forces point in the same direction, so \(q_0\) must lie at \(0 &lt; x &lt; d\). Equating magnitudes:
+          \[ \frac{k_e q |q_0|}{x^2} = \frac{k_e (4q) |q_0|}{(d - x)^2} \implies \frac{d - x}{x} = 2 \implies x = \frac{d}{3} \]</li>
+          <li><strong>Equilibrium of \(+q\) (and \(+4q\)):</strong> For the charge \(+q\) at \(x = 0\) to be in equilibrium, \(q_0\) must attract \(+q\) (so \(q_0 &lt; 0\)) to balance the repulsion from \(+4q\):
+          \[ \frac{k_e q (4q)}{d^2} + \frac{k_e q q_0}{(d/3)^2} = 0 \implies 4q + 9 q_0 = 0 \implies q_0 = -\frac{4}{9}q \]
+          By Newton's third law, if net force on \(q_0\) and \(+q\) is zero, net force on \(+4q\) is automatically zero.</li>
+          <li><strong>Stability of \(q_0\):</strong>
+            <ul>
+              <li><em>Along the \(x\)-axis:</em> If \(q_0 &lt; 0\) is displaced by \(+\delta x\), it moves closer to \(+4q\) and farther from \(+q\). Thus the rightward attraction toward \(+4q\) increases while the leftward attraction toward \(+q\) decreases, giving a net force in the \(+\delta x\) direction. Hence, equilibrium is <strong>unstable</strong> along the \(x\)-axis.</li>
+              <li><em>Perpendicular to the \(x\)-axis (\(y\)-direction):</em> Both attractive forces acquire a restoring component toward the \(x\)-axis. Hence, equilibrium is <strong>stable</strong> perpendicular to the \(x\)-axis.</li>
+            </ul>
+          </li>
+        </ol>
+      </article>
+
+      <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>उदाहरण 1: तीन संरेखीय आवेशों का संतुलन एवं स्थायित्व</h4>
+        <p><strong>प्रश्न:</strong> दो बिंदु आवेश \(+q\) तथा \(+4q\) क्रमशः \(x = 0\) और \(x = d\) पर \(x\)-अक्ष पर स्थिर हैं। तीसरे बिंदु आवेश \(q_0\) की स्थिति तथा मान (परिमाण एवं चिह्न) ज्ञात कीजिए ताकि संपूर्ण तीन-आवेश निकाय संतुलन में रहे। \(x\)-अक्ष के अनुदिश तथा लंबवत अल्प विस्थापनों के लिए \(q_0\) के स्थायित्व की भी जाँच कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <ol>
+          <li><strong>\(q_0\) की स्थिति:</strong> \(q_0\) पर परिणामी बल शून्य होने के लिए \(+q\) और \(+4q\) के बल विपरीत दिशा में होने चाहिए। अंतराल \([0, d]\) के बाहर दोनों बल एक ही दिशा में लगते हैं, अतः \(q_0\) को \(0 &lt; x &lt; d\) पर होना चाहिए। परिमाण बराबर करने पर:
+          \[ \frac{k_e q |q_0|}{x^2} = \frac{k_e (4q) |q_0|}{(d - x)^2} \implies \frac{d - x}{x} = 2 \implies x = \frac{d}{3} \]</li>
+          <li><strong>\(+q\) (तथा \(+4q\)) का संतुलन:</strong> \(x = 0\) पर स्थित \(+q\) के संतुलन के लिए, \(q_0\) को \(+q\) को आकर्षित करना होगा (अतः \(q_0 &lt; 0\)) ताकि \(+4q\) के प्रतिकर्षण को संतुलित किया जा सके:
+          \[ \frac{k_e q (4q)}{d^2} + \frac{k_e q q_0}{(d/3)^2} = 0 \implies 4q + 9 q_0 = 0 \implies q_0 = -\frac{4}{9}q \]
+          न्यूटन के तृतीय नियम से, यदि \(q_0\) और \(+q\) पर कुल बल शून्य है, तो \(+4q\) पर कुल बल स्वतः शून्य होगा।</li>
+          <li><strong>\(q_0\) का स्थायित्व:</strong>
+            <ul>
+              <li><em>\(x\)-अक्ष के अनुदिश:</em> यदि \(q_0 &lt; 0\) को \(+\delta x\) से विस्थापित किया जाए, तो वह \(+4q\) के निकट और \(+q\) से दूर जाता है। अतः \(+4q\) की ओर दाईं ओर आकर्षण बढ़ता है तथा \(+q\) की ओर बाईं ओर आकर्षण घटता है, जिससे \(+\delta x\) दिशा में परिणामी बल लगता है। अतः \(x\)-अक्ष के अनुदिश संतुलन <strong>अस्थायी</strong> है।</li>
+              <li><em>\(x\)-अक्ष के लंबवत (\(y\)-दिशा):</em> दोनों आकर्षण बलों के घटक \(x\)-अक्ष की ओर प्रत्यानयन बल प्रदान करते हैं। अतः \(x\)-अक्ष के लंबवत संतुलन <strong>स्थायी</strong> है।</li>
+            </ul>
+          </li>
+        </ol>
+      </article>
+
+      <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+        <span class="lang-tag">English</span>
+        <h4>Example 2: Charged Pendulums Immersed in a Dielectric Liquid</h4>
+        <p><strong>Problem:</strong> Two identical small spheres of density \(\rho_s = 1.6\,\mathrm{g\,cm^{-3}}\) carry equal charges and are suspended from a common point by two insulating threads of equal length. In air, each thread makes an angle \(\theta\) with the vertical. When the entire system is immersed in a non-conducting liquid of density \(\rho_l = 0.8\,\mathrm{g\,cm^{-3}}\), the angle \(\theta\) remains unchanged. Find the dielectric constant \(K\) of the liquid.</p>
+        <p><strong>Solution:</strong></p>
+        <p>In air, balancing horizontal and vertical forces on one sphere gives \(T \sin\theta = F_e\) and \(T \cos\theta = m g\), so:</p>
+        \[ \tan\theta = \frac{F_e}{m g} \]
+        <p>When immersed in the liquid of density \(\rho_l\) and dielectric constant \(K\), the separation between the spheres is unchanged (since \(\theta\) is unchanged), so the electrostatic force becomes \(F_e' = F_e / K\). Meanwhile, buoyancy reduces the effective weight to:</p>
+        \[ m g_{eff} = m g \left(1 - \frac{\rho_l}{\rho_s}\right) \]
+        <p>Since \(\tan\theta\) remains identical:</p>
+        \[ \frac{F_e'}{m g_{eff}} = \frac{F_e}{m g} \implies \frac{F_e / K}{m g (1 - \rho_l/\rho_s)} = \frac{F_e}{m g} \implies K = \frac{\rho_s}{\rho_s - \rho_l} \]
+        <p>Substituting the given densities: \(K = \frac{1.6}{1.6 - 0.8} = 2.0\).</p>
+      </article>
+
+      <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>उदाहरण 2: परावैद्युत द्रव में डूबे आवेशित लोलक</h4>
+        <p><strong>प्रश्न:</strong> \(\rho_s = 1.6\,\mathrm{g\,cm^{-3}}\) घनत्व वाले दो समरूप छोटे गोलों पर समान आवेश है और उन्हें समान लंबाई के दो विद्युतरोधी धागों से एक उभयनिष्ठ बिंदु से लटकाया गया है। वायु में प्रत्येक धागा ऊर्ध्वाधर से \(\theta\) कोण बनाता है। जब संपूर्ण निकाय को \(\rho_l = 0.8\,\mathrm{g\,cm^{-3}}\) घनत्व वाले अचालक द्रव में डुबोया जाता है, तो कोण \(\theta\) अपरिवर्तित रहता है। द्रव का परावैद्युतांक \(K\) ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>वायु में एक गोले पर क्षैतिज एवं ऊर्ध्वाधर बलों को संतुलित करने पर \(T \sin\theta = F_e\) तथा \(T \cos\theta = m g\) प्राप्त होता है, अतः:</p>
+        \[ \tan\theta = \frac{F_e}{m g} \]
+        <p>\(\rho_l\) घनत्व तथा \(K\) परावैद्युतांक वाले द्रव में डुबोने पर गोलों के बीच की दूरी अपरिवर्तित रहती है (क्योंकि \(\theta\) समान है), अतः स्थिरवैद्युत बल \(F_e' = F_e / K\) हो जाता है। साथ ही, उत्प्लावन बल के कारण प्रभावी भार घटकर रह जाता है:</p>
+        \[ m g_{eff} = m g \left(1 - \frac{\rho_l}{\rho_s}\right) \]
+        <p>चूँकि \(\tan\theta\) समान रहता है:</p>
+        \[ \frac{F_e'}{m g_{eff}} = \frac{F_e}{m g} \implies \frac{F_e / K}{m g (1 - \rho_l/\rho_s)} = \frac{F_e}{m g} \implies K = \frac{\rho_s}{\rho_s - \rho_l} \]
+        <p>दिए गए मान रखने पर: \(K = \frac{1.6}{1.6 - 0.8} = 2.0\)।</p>
+      </article>
+    </section>
+
+    <!-- SECTION 2: ELECTRIC FIELD AND FIELD LINES -->
+    <section>
+      <h2>2. Electric Field and Electric Field Lines / विद्युत क्षेत्र एवं विद्युत क्षेत्र रेखाएँ</h2>
+
+      <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1,2">
+        <span class="lang-tag">English</span>
+        <h3>2.1 Electric Field &amp; Properties of Field Lines</h3>
+        <p>The electric field \(\vec{E}(\vec{r})\) at a point is defined as the electrostatic force per unit positive test charge \(q_0\) in the limit \(q_0 \to 0\):</p>
+        <div class="formula-box">
+          \[ \vec{E}(\vec{r}) = \lim_{q_0 \to 0} \frac{\vec{F}}{q_0} \]
+        </div>
+        <p>The limit \(q_0 \to 0\) ensures that the test charge does not disturb the source charge distribution (especially important near conductors). For a point charge \(q\) at the origin, \(\vec{E}(\vec{r}) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{r}\), with SI unit \(\mathrm{N\,C^{-1}}\) (or \(\mathrm{V\,m^{-1}}\)).</p>
+
+        <h4>Electric Field Lines</h4>
+        <p>An electric field line is an imaginary curve drawn such that the tangent at any point gives the direction of the net electric field \(\vec{E}\) at that point. Key properties:</p>
+        <ol>
+          <li><strong>Origin and termination:</strong> In electrostatics, field lines originate on positive charges (or at infinity) and terminate on negative charges (or at infinity).</li>
+          <li><strong>No closed loops:</strong> Electrostatic fields are conservative (\(\oint \vec{E}\cdot d\vec{l} = 0\)). A closed field line would imply non-zero work done in a closed loop, which is impossible in electrostatics.</li>
+          <li><strong>Never intersect:</strong> If two lines intersected, \(\vec{E}\) would have two distinct directions at a single point, contradicting the uniqueness of the net field vector.</li>
+          <li><strong>Density and magnitude:</strong> The number of lines crossing a unit area perpendicular to the lines is proportional to \(|\vec{E}|\).</li>
+          <li><strong>Number of lines and charge:</strong> The total number of lines originating from or terminating on a charge is proportional to \(|q|\).</li>
+          <li><strong>Conductors:</strong> In electrostatic equilibrium, field lines are always perpendicular to the surface of a conductor and do not exist inside the conducting material (\(\vec{E} = 0\)).</li>
+        </ol>
+
+        <div class="pitfall-box">
+          <strong>Common Misconception:</strong> A field line is <em>not</em> the trajectory of a free charged particle released in the field. A particle's velocity follows its acceleration \(\vec{a} = q\vec{E}/m\) only if the field line is straight and the particle starts from rest (or with velocity parallel to the line).
+        </div>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 560 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrE1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/>
+              </marker>
+            </defs>
+            <!-- Dipole charges -->
+            <circle cx="170" cy="105" r="12" fill="#2563EB"/>
+            <text x="165" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">+</text>
+            <text x="162" y="135" font-family="sans-serif" font-size="13" fill="#2563EB">+q</text>
+
+            <circle cx="390" cy="105" r="12" fill="#0D9488"/>
+            <text x="386" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">−</text>
+            <text x="382" y="135" font-family="sans-serif" font-size="13" fill="#0D9488">−q</text>
+
+            <!-- Central line -->
+            <line x1="182" y1="105" x2="374" y2="105" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <!-- Upper curves -->
+            <path d="M 178,94 Q 280,45 380,93" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <path d="M 170,93 Q 280,5 390,91" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <!-- Lower curves -->
+            <path d="M 178,116 Q 280,165 380,117" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <path d="M 170,117 Q 280,205 390,119" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <!-- Outer lines -->
+            <line x1="158" y1="105" x2="70" y2="105" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <line x1="490" y1="105" x2="406" y2="105" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <path d="M 162,95 Q 120,50 75,30" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <path d="M 162,115 Q 120,160 75,180" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <path d="M 485,30 Q 440,50 399,94" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+            <path d="M 485,180 Q 440,160 399,116" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1)"/>
+          </svg>
+          <div class="diagram-caption">Electric field lines of an electric dipole (+q, −q): symmetric, non-intersecting, originating on +q and terminating on −q.</div>
+        </div>
+      </article>
+
+      <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+        <span class="lang-tag">हिन्दी</span>
+        <h3>2.1 विद्युत क्षेत्र एवं क्षेत्र रेखाओं के गुणधर्म</h3>
+        <p>किसी बिंदु पर विद्युत क्षेत्र \(\vec{E}(\vec{r})\) को सीमांत अवस्था \(q_0 \to 0\) में एकांक धनात्मक परीक्षण आवेश \(q_0\) पर लगने वाले स्थिरवैद्युत बल के रूप में परिभाषित किया जाता है:</p>
+        <div class="formula-box">
+          \[ \vec{E}(\vec{r}) = \lim_{q_0 \to 0} \frac{\vec{F}}{q_0} \]
+        </div>
+        <p>सीमा \(q_0 \to 0\) यह सुनिश्चित करती है कि परीक्षण आवेश स्रोत आवेश वितरण को विक्षुब्ध न करे (विशेषकर चालकों के निकट)। मूल बिंदु पर स्थित बिंदु आवेश \(q\) के लिए \(\vec{E}(\vec{r}) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{r}\), तथा इसका SI मात्रक \(\mathrm{N\,C^{-1}}\) (या \(\mathrm{V\,m^{-1}}\)) है।</p>
+
+        <h4>विद्युत क्षेत्र रेखाएँ</h4>
+        <p>विद्युत क्षेत्र रेखा एक काल्पनिक वक्र है जिसके किसी भी बिंदु पर खींची गई स्पर्श रेखा उस बिंदु पर परिणामी विद्युत क्षेत्र \(\vec{E}\) की दिशा को दर्शाती है। इसके मुख्य गुणधर्म हैं:</p>
+        <ol>
+          <li><strong>उद्गम एवं समापन:</strong> स्थिरवैद्युतिकी में क्षेत्र रेखाएँ धनावेश से (या अनंत से) प्रारंभ होकर ऋणावेश पर (या अनंत पर) समाप्त होती हैं।</li>
+          <li><strong>बंद लूप नहीं बनातीं:</strong> स्थिरवैद्युत क्षेत्र संरक्षी होता है (\(\oint \vec{E}\cdot d\vec{l} = 0\))। बंद लूप बनने का अर्थ होगा कि बंद पथ में किया गया कार्य अशून्य है, जो स्थिरवैद्युतिकी में असंभव है।</li>
+          <li><strong>कभी प्रतिच्छेद नहीं करतीं:</strong> यदि दो रेखाएँ कटें, तो एक ही बिंदु पर \(\vec{E}\) की दो भिन्न दिशाएँ होंगी, जो परिणामी क्षेत्र सदिश की अद्वितीयता के विरुद्ध है।</li>
+          <li><strong>घनत्व एवं परिमाण:</strong> रेखाओं के लंबवत एकांक क्षेत्रफल से गुजरने वाली रेखाओं की संख्या \(|\vec{E}|\) के समानुपाती होती है।</li>
+          <li><strong>रेखाओं की संख्या एवं आवेश:</strong> किसी आवेश से निकलने या उस पर समाप्त होने वाली कुल रेखाओं की संख्या \(|q|\) के समानुपाती होती है।</li>
+          <li><strong>चालक पृष्ठ:</strong> स्थिरवैद्युत संतुलन में क्षेत्र रेखाएँ सदैव चालक पृष्ठ के लंबवत होती हैं और चालक के भीतर अनुपस्थित रहती हैं (\(\vec{E} = 0\))।</li>
+        </ol>
+
+        <div class="pitfall-box">
+          <strong>सामान्य भ्रांति:</strong> विद्युत क्षेत्र रेखा किसी स्वतंत्र आवेशित कण का प्रक्षेप-पथ <em>नहीं</em> होती। कण का वेग केवल तभी क्षेत्र रेखा का अनुसरण करता है जब क्षेत्र रेखा सीधी हो और कण विरामावस्था से (या रेखा के समानांतर वेग से) गति प्रारंभ करे।
+        </div>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 560 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrE1hi" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/>
+              </marker>
+            </defs>
+            <circle cx="170" cy="105" r="12" fill="#2563EB"/>
+            <text x="165" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">+</text>
+            <text x="162" y="135" font-family="sans-serif" font-size="13" fill="#2563EB">+q</text>
+
+            <circle cx="390" cy="105" r="12" fill="#0D9488"/>
+            <text x="386" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">−</text>
+            <text x="382" y="135" font-family="sans-serif" font-size="13" fill="#0D9488">−q</text>
+
+            <line x1="182" y1="105" x2="374" y2="105" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 178,94 Q 280,45 380,93" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 170,93 Q 280,5 390,91" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 178,116 Q 280,165 380,117" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 170,117 Q 280,205 390,119" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <line x1="158" y1="105" x2="70" y2="105" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <line x1="490" y1="105" x2="406" y2="105" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 162,95 Q 120,50 75,30" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 162,115 Q 120,160 75,180" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 485,30 Q 440,50 399,94" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+            <path d="M 485,180 Q 440,160 399,116" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrE1hi)"/>
+          </svg>
+          <div class="diagram-caption">एक विद्युत द्विध्रुव (+q, −q) की विद्युत क्षेत्र रेखाएँ: सममित, अप्रतिच्छेदी, +q से प्रारंभ होकर −q पर समाप्त।</div>
+        </div>
+      </article>
+
+      <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+        <span class="lang-tag">English</span>
+        <h4>Example 3: Field Line Count and Neutral Point of Unequal Opposite Charges</h4>
+        <p><strong>Problem:</strong> Two point charges \(q_1 = +16\,\mu\mathrm{C}\) and \(q_2 = -4\,\mu\mathrm{C}\) are separated by a distance \(d = 0.30\,\mathrm{m}\). (a) If 32 field lines are drawn originating from \(q_1\), how many terminate on \(q_2\)? (b) Locate the point on the line joining them where the net electric field is zero.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) The number of field lines associated with a charge is proportional to its magnitude:
+        \[ \frac{N_2}{N_1} = \frac{|q_2|}{|q_1|} = \frac{4}{16} = \frac{1}{4} \implies N_2 = \frac{32}{4} = 8 \]
+        Thus, 8 field lines terminate on \(q_2\), while the remaining 24 lines extend to infinity.</p>
+        <p>(b) Between \(q_1\) and \(q_2\), the fields due to both charges point in the same direction (toward \(q_2\)), so no neutral point exists there. Outside the segment, the neutral point must lie closer to the charge of smaller magnitude (\(q_2\)), at a distance \(x\) beyond \(q_2\):
+        \[ \frac{k_e (16\,\mu\mathrm{C})}{(d + x)^2} = \frac{k_e (4\,\mu\mathrm{C})}{x^2} \implies \frac{d + x}{x} = 2 \implies x = d = 0.30\,\mathrm{m} \]
+        Hence, the electric field vanishes at a distance of \(0.30\,\mathrm{m}\) from \(q_2\) on the side away from \(q_1\) (i.e., \(0.60\,\mathrm{m}\) from \(q_1\)).</p>
+      </article>
+
+      <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>उदाहरण 3: असमान विपरीत आवेशों की क्षेत्र रेखाओं की संख्या एवं उदासीन बिंदु</h4>
+        <p><strong>प्रश्न:</strong> दो बिंदु आवेश \(q_1 = +16\,\mu\mathrm{C}\) और \(q_2 = -4\,\mu\mathrm{C}\) परस्पर \(d = 0.30\,\mathrm{m}\) की दूरी पर स्थित हैं। (a) यदि \(q_1\) से 32 क्षेत्र रेखाएँ निकलती हुई दर्शाई जाती हैं, तो \(q_2\) पर कितनी रेखाएँ समाप्त होंगी? (b) उन्हें मिलाने वाली रेखा पर वह बिंदु ज्ञात कीजिए जहाँ परिणामी विद्युत क्षेत्र शून्य हो।</p>
+        <p><strong>हल:</strong></p>
+        <p>(a) किसी आवेश से संबद्ध क्षेत्र रेखाओं की संख्या उसके परिमाण के समानुपाती होती है:
+        \[ \frac{N_2}{N_1} = \frac{|q_2|}{|q_1|} = \frac{4}{16} = \frac{1}{4} \implies N_2 = \frac{32}{4} = 8 \]
+        अतः 8 क्षेत्र रेखाएँ \(q_2\) पर समाप्त होंगी, जबकि शेष 24 रेखाएँ अनंत तक जाएँगी।</p>
+        <p>(b) \(q_1\) और \(q_2\) के बीच दोनों आवेशों के कारण विद्युत क्षेत्र एक ही दिशा (\(q_2\) की ओर) में हैं, इसलिए वहाँ कोई उदासीन बिंदु नहीं होगा। रेखाखंड के बाहर, उदासीन बिंदु छोटे परिमाण वाले आवेश (\(q_2\)) के निकट, \(q_2\) से \(x\) दूरी पर स्थित होगा:
+        \[ \frac{k_e (16\,\mu\mathrm{C})}{(d + x)^2} = \frac{k_e (4\,\mu\mathrm{C})}{x^2} \implies \frac{d + x}{x} = 2 \implies x = d = 0.30\,\mathrm{m} \]
+        अतः विद्युत क्षेत्र \(q_1\) से दूर वाली दिशा में \(q_2\) से \(0.30\,\mathrm{m}\) की दूरी पर (अर्थात \(q_1\) से \(0.60\,\mathrm{m}\) पर) शून्य होगा।</p>
+      </article>
+    </section>
+
+    <!-- SECTION 3: ELECTRIC FLUX -->
+    <section>
+      <h2>3. Electric Flux / विद्युत फ्लक्स</h2>
+
+      <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="lang-tag">English</span>
+        <h3>3.1 Definition, Area Vector &amp; Solid Angle</h3>
+        <p>An infinitesimal surface element of area \(dA\) is represented by the area vector \(d\vec{A} = dA\,\hat{n}\), where \(\hat{n}\) is the unit normal. For a <strong>closed surface</strong>, \(\hat{n}\) is always chosen along the <em>outward</em> normal; for an open surface, either consistent orientation may be chosen.</p>
+        <p>The electric flux \(\Phi_E\) through a surface \(S\) is the surface integral of \(\vec{E}\):</p>
+        <div class="formula-box">
+          \[ \Phi_E = \int_S \vec{E} \cdot d\vec{A} = \int_S E\,dA\,\cos\theta \]
+        </div>
+        <p>Electric flux is a scalar quantity with SI unit \(\mathrm{N\,m^2\,C^{-1}}\) (or \(\mathrm{V\,m}\)). For a uniform field \(\vec{E}\) and a flat surface of area vector \(\vec{A}\), \(\Phi_E = \vec{E}\cdot\vec{A} = E A \cos\theta = E A_{\perp}\), where \(A_{\perp}\) is the projected area perpendicular to \(\vec{E}\).</p>
+
+        <h4>Solid Angle Method for a Point Charge</h4>
+        <p>A point charge \(q\) radiates flux \(q/\varepsilon_0\) isotropically over a full sphere of solid angle \(4\pi\,\mathrm{sr}\). The flux passing through any surface subtending a solid angle \(\Omega\) at \(q\) is \(\Phi_E = \frac{q}{4\pi\varepsilon_0}\Omega\). Specifically, for a circular disc (or spherical cap) whose rim subtends a half-angle \(\theta\) at \(q\), the solid angle is \(\Omega = 2\pi(1 - \cos\theta)\), giving:</p>
+        <div class="formula-box">
+          \[ \Phi_E = \frac{q}{2\varepsilon_0}(1 - \cos\theta) \]
+        </div>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 560 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrB3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/>
+              </marker>
+              <marker id="arrT3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#0D9488"/>
+              </marker>
+            </defs>
+            <!-- Left: tilted area dA -->
+            <polygon points="80,140 160,140 190,65 110,65" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+            <line x1="135" y1="102" x2="135" y2="35" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrT3)"/>
+            <text x="112" y="38" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">dA</text>
+            <line x1="135" y1="102" x2="205" y2="55" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrB3)"/>
+            <text x="210" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">E</text>
+            <path d="M 135,72 A 30,30 0 0,1 160,85" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="150" y="70" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+
+            <!-- Right: Cone solid angle -->
+            <circle cx="330" cy="100" r="6" fill="#2563EB"/>
+            <text x="315" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">+q</text>
+            <line x1="330" y1="100" x2="480" y2="100" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="4,4"/>
+            <line x1="330" y1="100" x2="465" y2="45" stroke="#0D9488" stroke-width="1.8"/>
+            <line x1="330" y1="100" x2="465" y2="155" stroke="#0D9488" stroke-width="1.8"/>
+            <ellipse cx="465" cy="100" rx="16" ry="55" fill="#F0FDFA" fill-opacity="0.7" stroke="#0D9488" stroke-width="2"/>
+            <path d="M 365,100 A 35,35 0 0,0 362,87" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="372" y="94" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+            <text x="415" y="116" font-family="sans-serif" font-size="13" fill="#1E293B">h</text>
+            <text x="470" y="75" font-family="sans-serif" font-size="13" fill="#0D9488">R</text>
+          </svg>
+          <div class="diagram-caption">Left: Flux element through tilted area dA. Right: Cone half-angle θ for solid-angle flux through a circular disc.</div>
+        </div>
+      </article>
+
+      <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+        <span class="lang-tag">हिन्दी</span>
+        <h3>3.1 परिभाषा, क्षेत्रफल सदिश एवं ठोस कोण</h3>
+        <p>क्षेत्रफल \(dA\) वाले एक सूक्ष्म पृष्ठ अल्पांश को क्षेत्रफल सदिश \(d\vec{A} = dA\,\hat{n}\) द्वारा निरूपित किया जाता है, जहाँ \(\hat{n}\) एकांक अभिलंब है। किसी <strong>बंद पृष्ठ</strong> के लिए \(\hat{n}\) सदैव <em>बहिर्मुखी</em> अभिलंब के अनुदिश चुना जाता है; खुले पृष्ठ के लिए कोई भी सुसंगत अभिविन्यास चुना जा सकता है।</p>
+        <p>किसी पृष्ठ \(S\) से गुजरने वाला विद्युत फ्लक्स \(\Phi_E\), \(\vec{E}\) का पृष्ठ समाकलन होता है:</p>
+        <div class="formula-box">
+          \[ \Phi_E = \int_S \vec{E} \cdot d\vec{A} = \int_S E\,dA\,\cos\theta \]
+        </div>
+        <p>विद्युत फ्लक्स एक अदिश राशि है जिसका SI मात्रक \(\mathrm{N\,m^2\,C^{-1}}\) (या \(\mathrm{V\,m}\)) है। एकसमान क्षेत्र \(\vec{E}\) और क्षेत्रफल सदिश \(\vec{A}\) वाले समतल पृष्ठ के लिए \(\Phi_E = \vec{E}\cdot\vec{A} = E A \cos\theta = E A_{\perp}\), जहाँ \(A_{\perp}\) क्षेत्रफल का \(\vec{E}\) के लंबवत प्रक्षेप है।</p>
+
+        <h4>बिंदु आवेश के लिए ठोस कोण (घन कोण) विधि</h4>
+        <p>एक बिंदु आवेश \(q\) संपूर्ण \(4\pi\,\mathrm{sr}\) ठोस कोण वाले गोले पर समदैशिक रूप से \(q/\varepsilon_0\) फ्लक्स उत्सर्जित करता है। \(q\) पर \(\Omega\) ठोस कोण अंतरित करने वाले किसी भी पृष्ठ से गुजरने वाला फ्लक्स \(\Phi_E = \frac{q}{4\pi\varepsilon_0}\Omega\) होता है। विशेष रूप से, यदि किसी वृत्ताकार चकती की परिधि \(q\) पर अर्ध-शीर्ष कोण \(\theta\) बनाती है, तो ठोस कोण \(\Omega = 2\pi(1 - \cos\theta)\) होता है, जिससे:</p>
+        <div class="formula-box">
+          \[ \Phi_E = \frac{q}{2\varepsilon_0}(1 - \cos\theta) \]
+        </div>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 560 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrB3hi" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/>
+              </marker>
+              <marker id="arrT3hi" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#0D9488"/>
+              </marker>
+            </defs>
+            <polygon points="80,140 160,140 190,65 110,65" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+            <line x1="135" y1="102" x2="135" y2="35" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrT3hi)"/>
+            <text x="112" y="38" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">dA</text>
+            <line x1="135" y1="102" x2="205" y2="55" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrB3hi)"/>
+            <text x="210" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">E</text>
+            <path d="M 135,72 A 30,30 0 0,1 160,85" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="150" y="70" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+
+            <circle cx="330" cy="100" r="6" fill="#2563EB"/>
+            <text x="315" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">+q</text>
+            <line x1="330" y1="100" x2="480" y2="100" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="4,4"/>
+            <line x1="330" y1="100" x2="465" y2="45" stroke="#0D9488" stroke-width="1.8"/>
+            <line x1="330" y1="100" x2="465" y2="155" stroke="#0D9488" stroke-width="1.8"/>
+            <ellipse cx="465" cy="100" rx="16" ry="55" fill="#F0FDFA" fill-opacity="0.7" stroke="#0D9488" stroke-width="2"/>
+            <path d="M 365,100 A 35,35 0 0,0 362,87" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="372" y="94" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+            <text x="415" y="116" font-family="sans-serif" font-size="13" fill="#1E293B">h</text>
+            <text x="470" y="75" font-family="sans-serif" font-size="13" fill="#0D9488">R</text>
+          </svg>
+          <div class="diagram-caption">बाएँ: झुके हुए क्षेत्रफल dA से फ्लक्स अल्पांश। दाएँ: वृत्ताकार चकती से ठोस-कोण फ्लक्स हेतु शंकु का अर्ध-शीर्ष कोण θ।</div>
+        </div>
+      </article>
+
+      <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+        <span class="lang-tag">English</span>
+        <h4>Example 4: Non-Uniform Field Through a Cube &amp; Solid Angle Through a Disc</h4>
+        <p><strong>Problem:</strong> (a) A cube of side \(a = 0.20\,\mathrm{m}\) has one corner at the origin and edges along the positive \(x, y, z\) axes. Find the net electric flux through it if \(\vec{E} = (5.0\,x + 2.0)\hat{i}\,\mathrm{N\,C^{-1}}\) (with \(x\) in \(\mathrm{m}\)). (b) A point charge \(q = 8.854\,\mu\mathrm{C}\) is placed on the axis of a circular disc of radius \(R = 0.40\,\mathrm{m}\) at a distance \(h = 0.30\,\mathrm{m}\) from its center. Find the flux through the disc.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) Since \(\vec{E}\) is along \(\hat{i}\), only the two faces perpendicular to the \(x\)-axis (at \(x = 0\) and \(x = a\)) contribute to the flux:</p>
+        <ul>
+          <li>At \(x = 0\): \(\vec{E}_1 = 2.0\hat{i}\), outward normal \(\hat{n}_1 = -\hat{i}\), so \(\Phi_1 = -2.0 a^2 = -2.0(0.04) = -0.08\,\mathrm{N\,m^2\,C^{-1}}\).</li>
+          <li>At \(x = a = 0.20\,\mathrm{m}\): \(\vec{E}_2 = (5.0 \times 0.20 + 2.0)\hat{i} = 3.0\hat{i}\), outward normal \(\hat{n}_2 = +\hat{i}\), so \(\Phi_2 = +3.0 a^2 = +0.12\,\mathrm{N\,m^2\,C^{-1}}\).</li>
+        </ul>
+        <p>Net flux: \(\Phi = \Phi_1 + \Phi_2 = 0.12 - 0.08 = +0.04\,\mathrm{N\,m^2\,C^{-1}}\).</p>
+        <p>(b) The half-angle \(\theta\) satisfies \(\cos\theta = \frac{h}{\sqrt{h^2 + R^2}} = \frac{0.30}{\sqrt{0.30^2 + 0.40^2}} = \frac{0.30}{0.50} = 0.60\). Using the solid-angle formula:</p>
+        \[ \Phi_E = \frac{q}{2\varepsilon_0}(1 - \cos\theta) = \frac{8.854 \times 10^{-6}}{2 \times 8.854 \times 10^{-12}}(1 - 0.60) = 2.0 \times 10^5\,\mathrm{N\,m^2\,C^{-1}} \]
+      </article>
+
+      <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>उदाहरण 4: घन से असमान क्षेत्र का फ्लक्स एवं चकती से ठोस कोण फ्लक्स</h4>
+        <p><strong>प्रश्न:</strong> (a) भुजा \(a = 0.20\,\mathrm{m}\) वाले एक घन का एक कोना मूल बिंदु पर है तथा इसकी कोरें धनात्मक \(x, y, z\) अक्षों के अनुदिश हैं। यदि \(\vec{E} = (5.0\,x + 2.0)\hat{i}\,\mathrm{N\,C^{-1}}\) (जहाँ \(x\) मीटर में है), तो घन से गुजरने वाला कुल विद्युत फ्लक्स ज्ञात कीजिए। (b) त्रिज्या \(R = 0.40\,\mathrm{m}\) वाली एक वृत्ताकार चकती के अक्ष पर उसके केंद्र से \(h = 0.30\,\mathrm{m}\) की दूरी पर एक बिंदु आवेश \(q = 8.854\,\mu\mathrm{C}\) रखा है। चकती से गुजरने वाला फ्लक्स ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>(a) चूँकि \(\vec{E}\) केवल \(\hat{i}\) के अनुदिश है, अतः केवल \(x\)-अक्ष के लंबवत दो फलक (\(x = 0\) तथा \(x = a\) पर) ही फ्लक्स में योगदान देंगे:</p>
+        <ul>
+          <li>\(x = 0\) पर: \(\vec{E}_1 = 2.0\hat{i}\), बहिर्मुखी अभिलंब \(\hat{n}_1 = -\hat{i}\), अतः \(\Phi_1 = -2.0 a^2 = -2.0(0.04) = -0.08\,\mathrm{N\,m^2\,C^{-1}}\)।</li>
+          <li>\(x = a = 0.20\,\mathrm{m}\) पर: \(\vec{E}_2 = (5.0 \times 0.20 + 2.0)\hat{i} = 3.0\hat{i}\), बहिर्मुखी अभिलंब \(\hat{n}_2 = +\hat{i}\), अतः \(\Phi_2 = +3.0 a^2 = +0.12\,\mathrm{N\,m^2\,C^{-1}}\)।</li>
+        </ul>
+        <p>कुल फ्लक्स: \(\Phi = \Phi_1 + \Phi_2 = 0.12 - 0.08 = +0.04\,\mathrm{N\,m^2\,C^{-1}}\)।</p>
+        <p>(b) अर्ध-शीर्ष कोण \(\theta\) के लिए \(\cos\theta = \frac{h}{\sqrt{h^2 + R^2}} = \frac{0.30}{\sqrt{0.30^2 + 0.40^2}} = \frac{0.30}{0.50} = 0.60\)। ठोस कोण सूत्र का उपयोग करने पर:</p>
+        \[ \Phi_E = \frac{q}{2\varepsilon_0}(1 - \cos\theta) = \frac{8.854 \times 10^{-6}}{2 \times 8.854 \times 10^{-12}}(1 - 0.60) = 2.0 \times 10^5\,\mathrm{N\,m^2\,C^{-1}} \]
+      </article>
+    </section>
+
+    <!-- SECTION 4: GAUSS'S LAW AND APPLICATIONS -->
+    <section>
+      <h2>4. Gauss's Law and Its Applications / गॉस का नियम तथा इसके अनुप्रयोग</h2>
+
+      <article class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-tag">English</span>
+        <h3>4.1 Gauss's Law: Statement, Subtleties &amp; Symmetry</h3>
+        <p>Gauss's law states that the total electric flux through any closed surface (called a Gaussian surface) is equal to \(1/\varepsilon_0\) times the net charge \(q_{in}\) enclosed within the surface:</p>
+        <div class="formula-box">
+          \[ \Phi_{\text{closed}} = \oint_S \vec{E} \cdot d\vec{A} = \frac{q_{in}}{\varepsilon_0} \]
+        </div>
+        <div class="note-box">
+          <strong>Key Subtleties for JEE Advanced:</strong>
+          <ul>
+            <li>The field \(\vec{E}\) inside the integral is the <em>net</em> electric field due to <strong>all</strong> charges (both inside and outside the Gaussian surface), whereas the integral \(\oint \vec{E}\cdot d\vec{A}\) depends <em>only</em> on \(q_{in}\).</li>
+            <li>\(\oint \vec{E}\cdot d\vec{A} = 0\) implies \(q_{in} = 0\); it does <strong>not</strong> imply \(\vec{E} = 0\) on the surface.</li>
+            <li>Gauss's law is always true, but it is useful for calculating \(\vec{E}\) directly only when high symmetry (cylindrical, planar, or spherical) allows \(|\vec{E}|\) to be factored out of the integral.</li>
+          </ul>
+        </div>
+
+        <h3>4.2 Standard Applications</h3>
+        <ol>
+          <li><strong>Infinitely Long Straight Uniformly Charged Wire (linear charge density \(\lambda\)):</strong><br>
+          Choose a coaxial cylindrical Gaussian surface of radius \(r\) and length \(L\). By cylindrical symmetry, \(\vec{E}\) is purely radial and constant in magnitude on the curved surface, while \(\vec{E}\cdot d\vec{A} = 0\) on the two flat end caps. Thus:
+          \[ E(2\pi r L) = \frac{\lambda L}{\varepsilon_0} \implies E(r) = \frac{\lambda}{2\pi\varepsilon_0 r} \]
+          directed radially outward for \(\lambda &gt; 0\) and inward for \(\lambda &lt; 0\).</li>
+
+          <li><strong>Uniformly Charged Infinite Plane Sheet (surface charge density \(\sigma\)):</strong><br>
+          Choose a cylindrical pillbox of cross-sectional area \(A\) piercing the sheet perpendicularly. By planar symmetry, \(\vec{E}\) is normal to the sheet and equal in magnitude on both sides, with zero flux through the curved side:
+          \[ 2 E A = \frac{\sigma A}{\varepsilon_0} \implies E = \frac{\sigma}{2\varepsilon_0} \]
+          Notice that \(E\) is independent of distance from the sheet. (Contrast: for a thick <em>conducting</em> plate in equilibrium with surface charge density \(\sigma\) on each face, \(E = \sigma/\varepsilon_0\) outside and \(0\) inside.)</li>
+
+          <li><strong>Uniformly Charged Thin Spherical Shell (radius \(R\), total charge \(Q\), \(\sigma = \frac{Q}{4\pi R^2}\)):</strong><br>
+          Choose a concentric spherical Gaussian surface of radius \(r\):
+          <ul>
+            <li><strong>Outside (\(r &gt; R\)):</strong> \(q_{in} = Q \implies E(4\pi r^2) = \frac{Q}{\varepsilon_0} \implies E = \frac{Q}{4\pi\varepsilon_0 r^2}\). The shell behaves as if all its charge were concentrated at the center.</li>
+            <li><strong>Inside (\(r &lt; R\)):</strong> \(q_{in} = 0 \implies E(4\pi r^2) = 0 \implies E = 0\) everywhere inside.</li>
+            <li><strong>At the surface (\(r = R^+\)):</strong> \(E = \frac{Q}{4\pi\varepsilon_0 R^2} = \frac{\sigma}{\varepsilon_0}\). There is a discontinuity of \(\sigma/\varepsilon_0\) in the normal component of \(\vec{E}\) across the charged shell.</li>
+          </ul>
+          </li>
+        </ol>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 600 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Panel A: Infinite wire -->
+            <line x1="85" y1="20" x2="85" y2="165" stroke="#2563EB" stroke-width="3"/>
+            <rect x="45" y="45" width="80" height="95" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="90" y="34" font-family="sans-serif" font-size="13" fill="#2563EB">+λ</text>
+            <text x="130" y="95" font-family="sans-serif" font-size="12" fill="#0D9488">r</text>
+            <line x1="85" y1="95" x2="125" y2="95" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="35" y="178" font-family="sans-serif" font-size="12" fill="#1E293B">Wire: E = λ/(2πε₀r)</text>
+
+            <!-- Panel B: Infinite sheet -->
+            <polygon points="275,30 315,15 315,140 275,155" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="245" y="72" width="100" height="32" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="320" y="34" font-family="sans-serif" font-size="13" fill="#2563EB">+σ</text>
+            <text x="230" y="178" font-family="sans-serif" font-size="12" fill="#1E293B">Sheet: E = σ/(2ε₀)</text>
+
+            <!-- Panel C: Spherical shell E vs r -->
+            <line x1="425" y1="145" x2="585" y2="145" stroke="#1E293B" stroke-width="1.8"/>
+            <line x1="425" y1="145" x2="425" y2="25" stroke="#1E293B" stroke-width="1.8"/>
+            <text x="575" y="160" font-family="sans-serif" font-size="12" fill="#1E293B">r</text>
+            <text x="410" y="32" font-family="sans-serif" font-size="12" fill="#1E293B">E</text>
+            <line x1="425" y1="145" x2="480" y2="145" stroke="#2563EB" stroke-width="3"/>
+            <line x1="480" y1="145" x2="480" y2="55" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle cx="480" cy="55" r="3.5" fill="#2563EB"/>
+            <path d="M 480,55 Q 505,110 575,132" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="475" y="160" font-family="sans-serif" font-size="12" fill="#1E293B">R</text>
+            <text x="440" y="178" font-family="sans-serif" font-size="12" fill="#1E293B">Shell: E = 0 (r &lt; R)</text>
+          </svg>
+          <div class="diagram-caption">Gaussian surfaces for an infinite wire and plane sheet, and the E versus r graph for a thin spherical shell.</div>
+        </div>
+      </article>
+
+      <article class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-tag">हिन्दी</span>
+        <h3>4.1 गॉस का नियम: कथन, सूक्ष्म बिंदु एवं सममिति</h3>
+        <p>गॉस के नियम के अनुसार, किसी भी बंद पृष्ठ (जिसे गॉसीय पृष्ठ कहते हैं) से गुजरने वाला कुल विद्युत फ्लक्स उस पृष्ठ के भीतर परिबद्ध कुल आवेश \(q_{in}\) के \(1/\varepsilon_0\) गुने के बराबर होता है:</p>
+        <div class="formula-box">
+          \[ \Phi_{\text{closed}} = \oint_S \vec{E} \cdot d\vec{A} = \frac{q_{in}}{\varepsilon_0} \]
+        </div>
+        <div class="note-box">
+          <strong>जेईई एडवांस्ड हेतु मुख्य सूक्ष्म बिंदु:</strong>
+          <ul>
+            <li>समाकलन के भीतर स्थित क्षेत्र \(\vec{E}\), गॉसीय पृष्ठ के अंदर और बाहर स्थित <strong>सभी</strong> आवेशों के कारण <em>परिणामी</em> विद्युत क्षेत्र है, जबकि समाकलन \(\oint \vec{E}\cdot d\vec{A}\) केवल \(q_{in}\) पर निर्भर करता है।</li>
+            <li>\(\oint \vec{E}\cdot d\vec{A} = 0\) का अर्थ \(q_{in} = 0\) है; इसका अर्थ यह <strong>नहीं</strong> है कि पृष्ठ पर \(\vec{E} = 0\) है।</li>
+            <li>गॉस का नियम सदैव सत्य है, किंतु \(\vec{E}\) की गणना के लिए यह तभी उपयोगी होता है जब उच्च सममिति (बेलनाकार, समतलीय या गोलीय) के कारण \(|\vec{E}|\) को समाकलन से बाहर लिया जा सके।</li>
+          </ul>
+        </div>
+
+        <h3>4.2 मानक अनुप्रयोग</h3>
+        <ol>
+          <li><strong>अनंत लंबाई का सीधा एकसमान आवेशित तार (रैखिक आवेश घनत्व \(\lambda\)):</strong><br>
+          त्रिज्या \(r\) तथा लंबाई \(L\) का एक समाक्षीय बेलनाकार गॉसीय पृष्ठ चुनें। बेलनाकार सममिति से वक्र पृष्ठ पर \(\vec{E}\) पूर्णतः त्रिज्यीय और परिमाण में नियत रहता है, जबकि दोनों समतल सिरों पर \(\vec{E}\cdot d\vec{A} = 0\) होता है। अतः:
+          \[ E(2\pi r L) = \frac{\lambda L}{\varepsilon_0} \implies E(r) = \frac{\lambda}{2\pi\varepsilon_0 r} \]
+          जो \(\lambda &gt; 0\) के लिए त्रिज्यीय रूप से बाहर की ओर तथा \(\lambda &lt; 0\) के लिए अंदर की ओर होता है।</li>
+
+          <li><strong>एकसमान आवेशित अनंत समतल चादर (पृष्ठ आवेश घनत्व \(\sigma\)):</strong><br>
+          चादर को लंबवत भेदता हुआ अनुप्रस्थ काट क्षेत्रफल \(A\) का एक बेलनाकार पिलबॉक्स चुनें। समतलीय सममिति से \(\vec{E}\) चादर के लंबवत और दोनों ओर समान परिमाण का होता है, तथा वक्र पृष्ठ से फ्लक्स शून्य रहता है:
+          \[ 2 E A = \frac{\sigma A}{\varepsilon_0} \implies E = \frac{\sigma}{2\varepsilon_0} \]
+          ध्यान दें कि \(E\) चादर से दूरी पर निर्भर नहीं करता। (तुलना: संतुलन में किसी मोटी <em>चालक</em> पट्टिका के प्रत्येक पृष्ठ पर \(\sigma\) घनत्व होने पर बाहर \(E = \sigma/\varepsilon_0\) तथा अंदर \(0\) होता है।)</li>
+
+          <li><strong>एकसमान आवेशित पतला गोलीय कोश (त्रिज्या \(R\), कुल आवेश \(Q\), \(\sigma = \frac{Q}{4\pi R^2}\)):</strong><br>
+          त्रिज्या \(r\) का एक संकेंद्रीय गोलीय गॉसीय पृष्ठ चुनें:
+          <ul>
+            <li><strong>बाहर (\(r &gt; R\)):</strong> \(q_{in} = Q \implies E(4\pi r^2) = \frac{Q}{\varepsilon_0} \implies E = \frac{Q}{4\pi\varepsilon_0 r^2}\)। कोश ऐसा व्यवहार करता है मानो संपूर्ण आवेश केंद्र पर केंद्रित हो।</li>
+            <li><strong>अंदर (\(r &lt; R\)):</strong> \(q_{in} = 0 \implies E(4\pi r^2) = 0 \implies E = 0\) (अंदर सर्वत्र शून्य)।</li>
+            <li><strong>पृष्ठ पर (\(r = R^+\)):</strong> \(E = \frac{Q}{4\pi\varepsilon_0 R^2} = \frac{\sigma}{\varepsilon_0}\)। आवेशित कोश के आर-पार \(\vec{E}\) के अभिलंब घटक में \(\sigma/\varepsilon_0\) का असातत्य (जंप) होता है।</li>
+          </ul>
+          </li>
+        </ol>
+
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 600 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <line x1="85" y1="20" x2="85" y2="165" stroke="#2563EB" stroke-width="3"/>
+            <rect x="45" y="45" width="80" height="95" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="90" y="34" font-family="sans-serif" font-size="13" fill="#2563EB">+λ</text>
+            <text x="130" y="95" font-family="sans-serif" font-size="12" fill="#0D9488">r</text>
+            <line x1="85" y1="95" x2="125" y2="95" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="35" y="178" font-family="sans-serif" font-size="12" fill="#1E293B">तार: E = λ/(2πε₀r)</text>
+
+            <polygon points="275,30 315,15 315,140 275,155" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="245" y="72" width="100" height="32" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="320" y="34" font-family="sans-serif" font-size="13" fill="#2563EB">+σ</text>
+            <text x="230" y="178" font-family="sans-serif" font-size="12" fill="#1E293B">चादर: E = σ/(2ε₀)</text>
+
+            <line x1="425" y1="145" x2="585" y2="145" stroke="#1E293B" stroke-width="1.8"/>
+            <line x1="425" y1="145" x2="425" y2="25" stroke="#1E293B" stroke-width="1.8"/>
+            <text x="575" y="160" font-family="sans-serif" font-size="12" fill="#1E293B">r</text>
+            <text x="410" y="32" font-family="sans-serif" font-size="12" fill="#1E293B">E</text>
+            <line x1="425" y1="145" x2="480" y2="145" stroke="#2563EB" stroke-width="3"/>
+            <line x1="480" y1="145" x2="480" y2="55" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle cx="480" cy="55" r="3.5" fill="#2563EB"/>
+            <path d="M 480,55 Q 505,110 575,132" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="475" y="160" font-family="sans-serif" font-size="12" fill="#1E293B">R</text>
+            <text x="432" y="178" font-family="sans-serif" font-size="12" fill="#1E293B">कोश: E = 0 (r &lt; R)</text>
+          </svg>
+          <div class="diagram-caption">अनंत तार व समतल चादर हेतु गॉसीय पृष्ठ, तथा पतले गोलीय कोश के लिए E बनाम r ग्राफ।</div>
+        </div>
+      </article>
+
+      <!-- WORKED EXAMPLES FOR SECTION 4 -->
+      <h3>Worked Examples / हल किए गए उदाहरण</h3>
+
+      <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+        <span class="lang-tag">English</span>
+        <h4>Example 5: Field of Two Parallel Infinite Sheets &amp; Force per Unit Area</h4>
+        <p><strong>Problem:</strong> Two large, thin, parallel non-conducting sheets lie at \(x = 0\) and \(x = d\), carrying uniform surface charge densities \(\sigma_1 = +4.0\,\mu\mathrm{C\,m^{-2}}\) and \(\sigma_2 = -2.0\,\mu\mathrm{C\,m^{-2}}\), respectively. Find the net electric field \(\vec{E}\) in the regions (i) \(x &lt; 0\), (ii) \(0 &lt; x &lt; d\), and (iii) \(x &gt; d\), and find the attractive force per unit area between the sheets.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Individual field magnitudes are \(E_1 = \frac{|\sigma_1|}{2\varepsilon_0} = \frac{2.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\) (away from \(x=0\)) and \(E_2 = \frac{|\sigma_2|}{2\varepsilon_0} = \frac{1.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\) (toward \(x=d\)).</p>
+        <ul>
+          <li><strong>Region I (\(x &lt; 0\)):</strong> \(\vec{E}_I = (-E_1 + E_2)\hat{i} = -\frac{1.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\hat{i} \approx -1.13 \times 10^5\,\hat{i}\,\mathrm{N\,C^{-1}}\).</li>
+          <li><strong>Region II (\(0 &lt; x &lt; d\)):</strong> \(\vec{E}_{II} = (+E_1 + E_2)\hat{i} = +\frac{3.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\hat{i} \approx +3.39 \times 10^5\,\hat{i}\,\mathrm{N\,C^{-1}}\).</li>
+          <li><strong>Region III (\(x &gt; d\)):</strong> \(\vec{E}_{III} = (+E_1 - E_2)\hat{i} = +\frac{1.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\hat{i} \approx +1.13 \times 10^5\,\hat{i}\,\mathrm{N\,C^{-1}}\).</li>
+        </ul>
+        <p>The force per unit area on Sheet 2 is due only to the field \(E_1\) of Sheet 1:
+        \[ \frac{F}{A} = |\sigma_2| E_1 = \frac{|\sigma_1 \sigma_2|}{2\varepsilon_0} = \frac{(4.0 \times 10^{-6})(2.0 \times 10^{-6})}{2 \times 8.854 \times 10^{-12}} \approx 0.45\,\mathrm{N\,m^{-2}} \]</p>
+      </article>
+
+      <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>उदाहरण 5: दो समानांतर अनंत चादरों का क्षेत्र एवं प्रति एकांक क्षेत्रफल बल</h4>
+        <p><strong>प्रश्न:</strong> दो बड़ी, पतली, समानांतर अचालक चादरें \(x = 0\) तथा \(x = d\) पर स्थित हैं, जिन पर एकसमान पृष्ठ आवेश घनत्व क्रमशः \(\sigma_1 = +4.0\,\mu\mathrm{C\,m^{-2}}\) तथा \(\sigma_2 = -2.0\,\mu\mathrm{C\,m^{-2}}\) हैं। क्षेत्रों (i) \(x &lt; 0\), (ii) \(0 &lt; x &lt; d\), तथा (iii) \(x &gt; d\) में परिणामी विद्युत क्षेत्र \(\vec{E}\) ज्ञात कीजिए, और चादरों के बीच प्रति एकांक क्षेत्रफल आकर्षण बल ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>व्यक्तिगत क्षेत्र परिमाण \(E_1 = \frac{|\sigma_1|}{2\varepsilon_0} = \frac{2.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\) (\(x=0\) से दूर) तथा \(E_2 = \frac{|\sigma_2|}{2\varepsilon_0} = \frac{1.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\) (\(x=d\) की ओर) हैं।</p>
+        <ul>
+          <li><strong>क्षेत्र I (\(x &lt; 0\)):</strong> \(\vec{E}_I = (-E_1 + E_2)\hat{i} = -\frac{1.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\hat{i} \approx -1.13 \times 10^5\,\hat{i}\,\mathrm{N\,C^{-1}}\)।</li>
+          <li><strong>क्षेत्र II (\(0 &lt; x &lt; d\)):</strong> \(\vec{E}_{II} = (+E_1 + E_2)\hat{i} = +\frac{3.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\hat{i} \approx +3.39 \times 10^5\,\hat{i}\,\mathrm{N\,C^{-1}}\)।</li>
+          <li><strong>क्षेत्र III (\(x &gt; d\)):</strong> \(\vec{E}_{III} = (+E_1 - E_2)\hat{i} = +\frac{1.0\,\mu\mathrm{C\,m^{-2}}}{\varepsilon_0}\hat{i} \approx +1.13 \times 10^5\,\hat{i}\,\mathrm{N\,C^{-1}}\)।</li>
+        </ul>
+        <p>चादर 2 पर प्रति एकांक क्षेत्रफल बल केवल चादर 1 के क्षेत्र \(E_1\) के कारण लगता है:
+        \[ \frac{F}{A} = |\sigma_2| E_1 = \frac{|\sigma_1 \sigma_2|}{2\varepsilon_0} = \frac{(4.0 \times 10^{-6})(2.0 \times 10^{-6})}{2 \times 8.854 \times 10^{-12}} \approx 0.45\,\mathrm{N\,m^{-2}} \]</p>
+      </article>
+
+      <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+        <span class="lang-tag">English</span>
+        <h4>Example 6: Concentric Uniformly Charged Thin Spherical Shells</h4>
+        <p><strong>Problem:</strong> Two concentric thin spherical shells of radii \(R_1\) and \(R_2\) (\(R_2 &gt; R_1\)) carry uniform charges \(+Q\) and \(-3Q\), respectively. Determine the electric field \(\vec{E}(r)\) in all three regions: \(r &lt; R_1\), \(R_1 &lt; r &lt; R_2\), and \(r &gt; R_2\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>By spherical symmetry, \(\vec{E}\) is purely radial and depends only on \(r\). Applying Gauss's law to a concentric sphere of radius \(r\):</p>
+        <ul>
+          <li><strong>For \(r &lt; R_1\):</strong> \(q_{in} = 0 \implies E = 0\).</li>
+          <li><strong>For \(R_1 &lt; r &lt; R_2\):</strong> \(q_{in} = +Q \implies E = \frac{Q}{4\pi\varepsilon_0 r^2}\) (radially outward).</li>
+          <li><strong>For \(r &gt; R_2\):</strong> \(q_{in} = Q - 3Q = -2Q \implies E = \frac{2Q}{4\pi\varepsilon_0 r^2}\) (radially inward).</li>
+        </ul>
+      </article>
+
+      <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>उदाहरण 6: संकेंद्रीय एकसमान आवेशित पतले गोलीय कोश</h4>
+        <p><strong>प्रश्न:</strong> त्रिज्याओं \(R_1\) तथा \(R_2\) (\(R_2 &gt; R_1\)) वाले दो संकेंद्रीय पतले गोलीय कोशों पर क्रमशः \(+Q\) तथा \(-3Q\) एकसमान आवेश हैं। तीनों क्षेत्रों \(r &lt; R_1\), \(R_1 &lt; r &lt; R_2\), तथा \(r &gt; R_2\) में विद्युत क्षेत्र \(\vec{E}(r)\) ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>गोलीय सममिति से \(\vec{E}\) पूर्णतः त्रिज्यीय है और केवल \(r\) पर निर्भर करता है। त्रिज्या \(r\) के संकेंद्रीय गोले पर गॉस का नियम लगाने पर:</p>
+        <ul>
+          <li><strong>\(r &lt; R_1\) के लिए:</strong> \(q_{in} = 0 \implies E = 0\)।</li>
+          <li><strong>\(R_1 &lt; r &lt; R_2\) के लिए:</strong> \(q_{in} = +Q \implies E = \frac{Q}{4\pi\varepsilon_0 r^2}\) (त्रिज्यीय रूप से बाहर की ओर)।</li>
+          <li><strong>\(r &gt; R_2\) के लिए:</strong> \(q_{in} = Q - 3Q = -2Q \implies E = \frac{2Q}{4\pi\varepsilon_0 r^2}\) (त्रिज्यीय रूप से अंदर की ओर)।</li>
+        </ul>
+      </article>
+
+      <article class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+        <span class="lang-tag">English</span>
+        <h4>Example 7: Electric Flux Through a Cube Face with a Charge at a Corner</h4>
+        <p><strong>Problem:</strong> A point charge \(q\) is placed at one corner of a cube of side \(a\). Find the electric flux through (a) each of the three faces meeting at that corner, and (b) each of the three faces opposite to that corner.</p>
+        <p><strong>Solution:</strong></p>
+        <p>(a) For any of the three faces meeting at the corner, the electric field vector \(\vec{E}\) at every point on the face lies in the plane of that face, so \(\vec{E} \cdot d\vec{A} = 0\). Hence, the flux through each of these three faces is \(0\).</p>
+        <p>(b) Imagine assembling 8 identical cubes of side \(a\) to form a larger cube of side \(2a\) with \(q\) at its exact center. By Gauss's law, total flux through the \(2a\)-cube is \(q/\varepsilon_0\). By symmetry, each of the 6 outer faces of the \(2a\)-cube receives \(\frac{q}{6\varepsilon_0}\). Each such outer face consists of 4 faces of side \(a\) from the smaller cubes. Therefore, the flux through one far face of the original cube is:</p>
+        \[ \Phi_{\text{face}} = \frac{1}{4}\left(\frac{q}{6\varepsilon_0}\right) = \frac{q}{24\varepsilon_0} \]
+      </article>
+
+      <article class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>उदाहरण 7: कोने पर स्थित आवेश के कारण घन के फलक से विद्युत फ्लक्स</h4>
+        <p><strong>प्रश्न:</strong> भुजा \(a\) वाले एक घन के एक कोने पर बिंदु आवेश \(q\) रखा है। (a) उस कोने पर मिलने वाले तीन फलकों में से प्रत्येक से, तथा (b) उस कोने के विपरीत तीन फलकों में से प्रत्येक से गुजरने वाला विद्युत फ्लक्स ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <p>(a) कोने पर मिलने वाले किसी भी फलक के प्रत्येक बिंदु पर विद्युत क्षेत्र सदिश \(\vec{E}\) उसी फलक के तल में स्थित होता है, अतः \(\vec{E} \cdot d\vec{A} = 0\)। इसलिए इनमें से प्रत्येक फलक से फ्लक्स \(0\) है।</p>
+        <p>(b) भुजा \(a\) के 8 समरूप घनों को मिलाकर भुजा \(2a\) का एक बड़ा घन बनाने की कल्पना करें, जिसके केंद्र पर \(q\) स्थित हो। गॉस के नियम से \(2a\)-घन से कुल फ्लक्स \(q/\varepsilon_0\) है। सममिति से बड़े घन के 6 बाहरी फलकों में से प्रत्येक से \(\frac{q}{6\varepsilon_0}\) फ्लक्स गुजरता है। ऐसा प्रत्येक बाहरी फलक छोटे घनों के 4 फलकों से मिलकर बना है। अतः मूल घन के एक दूरस्थ फलक से गुजरने वाला फ्लक्स है:</p>
+        \[ \Phi_{\text{face}} = \frac{1}{4}\left(\frac{q}{6\varepsilon_0}\right) = \frac{q}{24\varepsilon_0} \]
+      </article>
+    </section>
+
+    <!-- SECTION 5: PRACTICE QUESTIONS -->
+    <section>
+      <h2>5. Practice Questions (JEE Advanced Level) / अभ्यास प्रश्न (जेईई एडवांस्ड स्तर)</h2>
+      <div class="lang-block lang-en">
+        <span class="lang-tag">English</span>
+        <p><strong>Response Rules:</strong> Single-Correct questions have exactly one correct option. Multiple-Correct questions may have one or more correct options; all correct options must be identified. Numerical Value questions require an exact integer or decimal rounded to two decimal places.</p>
+      </div>
+      <div class="lang-block lang-hi">
+        <span class="lang-tag">हिन्दी</span>
+        <p><strong>उत्तर नियम:</strong> एकल-सही प्रश्नों में केवल एक सही विकल्प है। बहु-सही प्रश्नों में एक या अधिक सही विकल्प हो सकते हैं; सभी सही विकल्पों का चयन आवश्यक है। संख्यात्मक मान प्रश्नों में सटीक पूर्णांक या दो दशमलव स्थानों तक पूर्णांकित मान लिखें।</p>
+      </div>
+
+      <!-- Q1 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-tag">English</span>
+        <h4>Question 1 (Single-Correct)</h4>
+        <p>Two identical small conducting spheres \(A\) and \(B\) carry charges \(+6\,\mu\mathrm{C}\) and \(-2\,\mu\mathrm{C}\), respectively, and experience an electrostatic force of magnitude \(F\) when separated by a distance \(d\) (much larger than their radii). A third identical uncharged sphere \(C\) is first touched to \(A\), then touched to \(B\), and finally removed. The new electrostatic force between \(A\) and \(B\) at the same separation \(d\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(F/4\), attractive</li>
+          <li>(B) \(F/8\), repulsive</li>
+          <li>(C) \(F/8\), attractive</li>
+          <li>(D) \(F/16\), repulsive</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(F/8\), repulsive</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Initially, \(F = \frac{k_e (6)(2)\,\mu\mathrm{C}^2}{d^2} = \frac{12 k_e\,\mu\mathrm{C}^2}{d^2}\). When \(C\) touches \(A\), they share \(+6\,\mu\mathrm{C}\) equally, so \(q_A' = +3\,\mu\mathrm{C}\) and \(q_C' = +3\,\mu\mathrm{C}\). Next, \(C\) touches \(B\); total charge \(+3 - 2 = +1\,\mu\mathrm{C}\) splits equally, giving \(q_B' = +0.5\,\mu\mathrm{C}\). Since both \(q_A'\) and \(q_B'\) are positive, the new force is repulsive with magnitude \(F' = \frac{k_e (3)(0.5)\,\mu\mathrm{C}^2}{d^2} = \frac{1.5 k_e\,\mu\mathrm{C}^2}{d^2} = \frac{F}{8}\).
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 1 (एकल-सही)</h4>
+        <p>दो समरूप छोटे चालक गोलों \(A\) और \(B\) पर क्रमशः \(+6\,\mu\mathrm{C}\) तथा \(-2\,\mu\mathrm{C}\) आवेश हैं और वे \(d\) दूरी (उनकी त्रिज्याओं से बहुत अधिक) पर रखे होने पर \(F\) परिमाण का स्थिरवैद्युत बल अनुभव करते हैं। एक तीसरा समरूप अनावेशित गोला \(C\) पहले \(A\) से स्पर्श कराया जाता है, फिर \(B\) से स्पर्श कराया जाता है, और अंततः हटा दिया जाता है। उसी दूरी \(d\) पर \(A\) और \(B\) के बीच नया स्थिरवैद्युत बल है:</p>
+        <ul class="options-list">
+          <li>(A) \(F/4\), आकर्षण</li>
+          <li>(B) \(F/8\), प्रतिकर्षण</li>
+          <li>(C) \(F/8\), आकर्षण</li>
+          <li>(D) \(F/16\), प्रतिकर्षण</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(F/8\), प्रतिकर्षण</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> प्रारंभ में, \(F = \frac{k_e (6)(2)\,\mu\mathrm{C}^2}{d^2} = \frac{12 k_e\,\mu\mathrm{C}^2}{d^2}\)। जब \(C\), \(A\) को स्पर्श करता है, तो \(+6\,\mu\mathrm{C}\) बराबर बँटता है, अतः \(q_A' = +3\,\mu\mathrm{C}\) तथा \(q_C' = +3\,\mu\mathrm{C}\)। तत्पश्चात \(C\), \(B\) को स्पर्श करता है; कुल आवेश \(+3 - 2 = +1\,\mu\mathrm{C}\) बराबर बँटकर \(q_B' = +0.5\,\mu\mathrm{C}\) देता है। चूँकि \(q_A'\) और \(q_B'\) दोनों धनात्मक हैं, नया बल प्रतिकर्षी होगा जिसका परिमाण \(F' = \frac{k_e (3)(0.5)\,\mu\mathrm{C}^2}{d^2} = \frac{1.5 k_e\,\mu\mathrm{C}^2}{d^2} = \frac{F}{8}\) है।
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-tag">English</span>
+        <h4>Question 2 (Multiple-Correct)</h4>
+        <p>Two point charges \(+Q\) and \(+9Q\) are fixed on the \(x\)-axis at \(x = 0\) and \(x = L\), respectively. A third point charge \(q\) is placed on the \(x\)-axis. Which of the following statements are correct?</p>
+        <ul class="options-list">
+          <li>(A) For \(q\) to be in equilibrium, it must be placed at \(x = L/4\).</li>
+          <li>(B) For all three charges to be in equilibrium (if free), \(q\) must equal \(-9Q/16\).</li>
+          <li>(C) If \(q &gt; 0\) is placed at \(x = L/4\), its equilibrium is stable for small displacements along the \(x\)-axis.</li>
+          <li>(D) If \(q &lt; 0\) is placed at \(x = L/4\), its equilibrium is stable for small displacements along the \(x\)-axis.</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> For \(q\) to be in equilibrium, it must lie between \(0\) and \(L\) with \(\frac{Q}{x^2} = \frac{9Q}{(L-x)^2} \implies L - x = 3x \implies x = L/4\), so (A) is correct. For \(+Q\) at \(x = 0\) to be in equilibrium, \(\frac{9Q^2}{L^2} + \frac{Q q}{(L/4)^2} = 0 \implies 9Q + 16q = 0 \implies q = -9Q/16\), so (B) is correct. If \(q &gt; 0\) at \(x = L/4\) is displaced by \(+\delta x\), repulsion from \(+9Q\) increases and repulsion from \(+Q\) decreases, creating a restoring force toward \(x = L/4\); hence (C) is correct and (D) is false.
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 2 (बहु-सही)</h4>
+        <p>दो बिंदु आवेश \(+Q\) तथा \(+9Q\) क्रमशः \(x = 0\) और \(x = L\) पर \(x\)-अक्ष पर स्थिर हैं। एक तीसरा बिंदु आवेश \(q\), \(x\)-अक्ष पर रखा जाता है। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(q\) के संतुलन में रहने के लिए इसे \(x = L/4\) पर रखा जाना चाहिए।</li>
+          <li>(B) सभी तीनों आवेशों के संतुलन में रहने के लिए (यदि वे स्वतंत्र हों), \(q\) का मान \(-9Q/16\) होना चाहिए।</li>
+          <li>(C) यदि \(q &gt; 0\) को \(x = L/4\) पर रखा जाए, तो \(x\)-अक्ष के अनुदिश अल्प विस्थापनों के लिए इसका संतुलन स्थायी होता है।</li>
+          <li>(D) यदि \(q &lt; 0\) को \(x = L/4\) पर रखा जाए, तो \(x\)-अक्ष के अनुदिश अल्प विस्थापनों के लिए इसका संतुलन स्थायी होता है।</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> \(q\) के संतुलन के लिए इसे \(0\) और \(L\) के बीच होना होगा जहाँ \(\frac{Q}{x^2} = \frac{9Q}{(L-x)^2} \implies L - x = 3x \implies x = L/4\), अतः (A) सही है। \(x = 0\) पर \(+Q\) के संतुलन के लिए \(\frac{9Q^2}{L^2} + \frac{Q q}{(L/4)^2} = 0 \implies 9Q + 16q = 0 \implies q = -9Q/16\), अतः (B) सही है। यदि \(x = L/4\) पर स्थित \(q &gt; 0\) को \(+\delta x\) से विस्थापित करें, तो \(+9Q\) से प्रतिकर्षण बढ़ता है और \(+Q\) से घटता है, जिससे \(x = L/4\) की ओर प्रत्यानयन बल लगता है; अतः (C) सही है और (D) असत्य है।
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-tag">English</span>
+        <h4>Question 3 (Numerical Value)</h4>
+        <p>Two identical small spheres, each of mass \(m = 0.045\,\mathrm{kg}\) and carrying equal positive charge \(q\), are suspended from a common point by insulating strings of length \(l = 0.10\,\mathrm{m}\). In equilibrium, the angle between the two strings is \(90°\). Taking \(g = 10\,\mathrm{m\,s^{-2}}\) and \(\frac{1}{4\pi\varepsilon_0} = 9 \times 10^9\,\mathrm{N\,m^2\,C^{-2}}\), find the charge \(q\) in \(\mu\mathrm{C}\).</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(1.00\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Each string makes an angle \(\theta = 45°\) with the vertical. The separation between the spheres is \(r = 2 l \sin 45° = \sqrt{2}\,l\). Equilibrium gives \(\tan 45° = \frac{F_e}{m g} \implies F_e = m g\). Thus:
+          \[ \frac{k_e q^2}{2 l^2} = m g \implies q^2 = \frac{2 l^2 m g}{k_e} = \frac{2 (0.10)^2 (0.045)(10)}{9 \times 10^9} = 1.0 \times 10^{-12}\,\mathrm{C^2} \]
+          Hence \(q = 1.0 \times 10^{-6}\,\mathrm{C} = 1.00\,\mu\mathrm{C}\).
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 3 (संख्यात्मक मान)</h4>
+        <p>दो समरूप छोटे गोलों, जिनमें प्रत्येक का द्रव्यमान \(m = 0.045\,\mathrm{kg}\) है और प्रत्येक पर समान धनावेश \(q\) है, को \(l = 0.10\,\mathrm{m}\) लंबाई के विद्युतरोधी धागों द्वारा एक उभयनिष्ठ बिंदु से लटकाया गया है। संतुलन की स्थिति में दोनों धागों के बीच का कोण \(90°\) है। \(g = 10\,\mathrm{m\,s^{-2}}\) तथा \(\frac{1}{4\pi\varepsilon_0} = 9 \times 10^9\,\mathrm{N\,m^2\,C^{-2}}\) लेते हुए, आवेश \(q\) का मान \(\mu\mathrm{C}\) में ज्ञात कीजिए।</p>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: \(1.00\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> प्रत्येक धागा ऊर्ध्वाधर से \(\theta = 45°\) कोण बनाता है। गोलों के बीच की दूरी \(r = 2 l \sin 45° = \sqrt{2}\,l\) है। संतुलन से \(\tan 45° = \frac{F_e}{m g} \implies F_e = m g\)। अतः:
+          \[ \frac{k_e q^2}{2 l^2} = m g \implies q^2 = \frac{2 l^2 m g}{k_e} = \frac{2 (0.10)^2 (0.045)(10)}{9 \times 10^9} = 1.0 \times 10^{-12}\,\mathrm{C^2} \]
+          अतः \(q = 1.0 \times 10^{-6}\,\mathrm{C} = 1.00\,\mu\mathrm{C}\)।
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-tag">English</span>
+        <h4>Question 4 (Single-Correct)</h4>
+        <p>Which of the following statements regarding electrostatic field lines is <strong>always</strong> true?</p>
+        <ul class="options-list">
+          <li>(A) They can form closed loops in a charge-free region.</li>
+          <li>(B) A positive test charge released from rest always moves along an electric field line.</li>
+          <li>(C) Two electric field lines never intersect each other.</li>
+          <li>(D) Electric field lines are always perpendicular to any surface they cross.</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Because the electrostatic field is conservative, field lines cannot form closed loops, ruling out (A). A particle moves along a curved field line only if the line is straight, ruling out (B). Field lines are perpendicular only to equipotential/conductor surfaces in equilibrium, ruling out (D). At any point, \(\vec{E}\) has a unique direction, so two field lines can never intersect, making (C) always true.
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 4 (एकल-सही)</h4>
+        <p>स्थिरवैद्युत क्षेत्र रेखाओं के संबंध में निम्नलिखित में से कौन-सा कथन <strong>सदैव</strong> सत्य है?</p>
+        <ul class="options-list">
+          <li>(A) वे आवेश-मुक्त क्षेत्र में बंद लूप बना सकती हैं।</li>
+          <li>(B) विरामावस्था से छोड़ा गया धनात्मक परीक्षण आवेश सदैव विद्युत क्षेत्र रेखा के अनुदिश गति करता है।</li>
+          <li>(C) दो विद्युत क्षेत्र रेखाएँ कभी एक-दूसरे को प्रतिच्छेद नहीं करतीं।</li>
+          <li>(D) विद्युत क्षेत्र रेखाएँ जिस भी पृष्ठ को पार करती हैं, उसके सदैव लंबवत होती हैं।</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> स्थिरवैद्युत क्षेत्र संरक्षी होने के कारण क्षेत्र रेखाएँ बंद लूप नहीं बना सकतीं, अतः (A) असत्य है। कोई कण क्षेत्र रेखा के अनुदिश केवल तभी गति करता है जब रेखा सीधी हो, अतः (B) असत्य है। क्षेत्र रेखाएँ केवल समविभव या संतुलन में स्थित चालक पृष्ठों के लंबवत होती हैं, अतः (D) असत्य है। किसी भी बिंदु पर \(\vec{E}\) की अद्वितीय दिशा होती है, इसलिए दो क्षेत्र रेखाएँ कभी प्रतिच्छेद नहीं कर सकतीं; अतः (C) सदैव सत्य है।
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-tag">English</span>
+        <h4>Question 5 (Multiple-Correct)</h4>
+        <p>Two point charges \(q_1\) and \(q_2\) are placed on the \(x\)-axis. An electric field line leaves \(q_1\) at an angle \(\alpha = 60°\) with the line joining \(q_1\) to \(q_2\) and terminates on \(q_2\) at an angle \(\beta = 30°\) with the line from \(q_2\) toward \(q_1\). Which of the following statements are correct?</p>
+        <ul class="options-list">
+          <li>(A) \(q_1 &gt; 0\) and \(q_2 &lt; 0\).</li>
+          <li>(B) \(\left|\frac{q_1}{q_2}\right| = 2 - \sqrt{3}\).</li>
+          <li>(C) \(\left|\frac{q_1}{q_2}\right| = 2 + \sqrt{3}\).</li>
+          <li>(D) The neutral point lies on the line joining them, outside the segment between them, and closer to \(q_1\).</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since the field line originates on \(q_1\) and terminates on \(q_2\), \(q_1 &gt; 0\) and \(q_2 &lt; 0\), so (A) is correct. By rotational symmetry around the axis, the flux in the cone of half-angle \(\alpha\) leaving \(q_1\) equals the flux in the cone of half-angle \(\beta\) entering \(q_2\):
+          \[ \frac{q_1}{2\varepsilon_0}(1 - \cos\alpha) = \frac{|q_2|}{2\varepsilon_0}(1 - \cos\beta) \implies \left|\frac{q_1}{q_2}\right| = \frac{1 - \cos 30°}{1 - \cos 60°} = \frac{1 - \sqrt{3}/2}{1 - 1/2} = 2 - \sqrt{3} \]
+          Thus (B) is correct and (C) is false. Since \(|q_1| &lt; |q_2|\) and they have opposite signs, the neutral point lies outside the segment on the \(q_1\) side, so (D) is correct.
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 5 (बहु-सही)</h4>
+        <p>दो बिंदु आवेश \(q_1\) और \(q_2\), \(x\)-अक्ष पर स्थित हैं। एक विद्युत क्षेत्र रेखा \(q_1\) को \(q_2\) से मिलाने वाली रेखा से \(\alpha = 60°\) कोण पर \(q_1\) से निकलती है तथा \(q_2\) से \(q_1\) की ओर वाली रेखा से \(\beta = 30°\) कोण पर \(q_2\) पर समाप्त होती है। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(q_1 &gt; 0\) तथा \(q_2 &lt; 0\)।</li>
+          <li>(B) \(\left|\frac{q_1}{q_2}\right| = 2 - \sqrt{3}\)।</li>
+          <li>(C) \(\left|\frac{q_1}{q_2}\right| = 2 + \sqrt{3}\)।</li>
+          <li>(D) उदासीन बिंदु उन्हें मिलाने वाली रेखा पर, उनके बीच के रेखाखंड के बाहर, तथा \(q_1\) के अधिक निकट स्थित है।</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> चूँकि क्षेत्र रेखा \(q_1\) से प्रारंभ होकर \(q_2\) पर समाप्त होती है, अतः \(q_1 &gt; 0\) तथा \(q_2 &lt; 0\), इसलिए (A) सही है। अक्ष के परितः घूर्णी सममिति से, \(q_1\) से \(\alpha\) अर्ध-कोण के शंकु में निकलने वाला फ्लक्स, \(q_2\) में \(\beta\) अर्ध-कोण के शंकु में प्रवेश करने वाले फ्लक्स के बराबर होगा:
+          \[ \frac{q_1}{2\varepsilon_0}(1 - \cos\alpha) = \frac{|q_2|}{2\varepsilon_0}(1 - \cos\beta) \implies \left|\frac{q_1}{q_2}\right| = \frac{1 - \cos 30°}{1 - \cos 60°} = \frac{1 - \sqrt{3}/2}{1 - 1/2} = 2 - \sqrt{3} \]
+          अतः (B) सही है और (C) असत्य है। चूँकि \(|q_1| &lt; |q_2|\) और इनके चिह्न विपरीत हैं, उदासीन बिंदु रेखाखंड के बाहर \(q_1\) की ओर स्थित होगा, अतः (D) सही है।
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1,2">
+        <span class="lang-tag">English</span>
+        <h4>Question 6 (Single-Correct)</h4>
+        <p>A uniform electric field \(\vec{E}_0 = E_0 \hat{i}\) (\(E_0 &gt; 0\)) permeates all space, and a point charge \(+q\) is fixed at the origin. At what coordinates does the net electric field vanish?</p>
+        <ul class="options-list">
+          <li>(A) \(\left(+\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}},\, 0,\, 0\right)\)</li>
+          <li>(B) \(\left(-\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}},\, 0,\, 0\right)\)</li>
+          <li>(C) \(\left(0,\, +\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}},\, 0\right)\)</li>
+          <li>(D) Nowhere in space</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> For the field of \(+q\) to cancel \(\vec{E}_0 = E_0 \hat{i}\), it must point in the \(-\hat{i}\) direction, which occurs on the negative \(x\)-axis (\(x &lt; 0, y = 0, z = 0\)). Equating magnitudes: \(\frac{q}{4\pi\varepsilon_0 x^2} = E_0 \implies x = -\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}}\).
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 6 (एकल-सही)</h4>
+        <p>संपूर्ण आकाश में एक एकसमान विद्युत क्षेत्र \(\vec{E}_0 = E_0 \hat{i}\) (\(E_0 &gt; 0\)) व्याप्त है, और मूल बिंदु पर एक बिंदु आवेश \(+q\) स्थिर है। किन निर्देशांकों पर परिणामी विद्युत क्षेत्र शून्य होगा?</p>
+        <ul class="options-list">
+          <li>(A) \(\left(+\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}},\, 0,\, 0\right)\)</li>
+          <li>(B) \(\left(-\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}},\, 0,\, 0\right)\)</li>
+          <li>(C) \(\left(0,\, +\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}},\, 0\right)\)</li>
+          <li>(D) आकाश में कहीं नहीं</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> \(+q\) के क्षेत्र द्वारा \(\vec{E}_0 = E_0 \hat{i}\) को निरस्त करने के लिए इसे \(-\hat{i}\) दिशा में होना चाहिए, जो ऋणात्मक \(x\)-अक्ष (\(x &lt; 0, y = 0, z = 0\)) पर संभव है। परिमाण बराबर करने पर: \(\frac{q}{4\pi\varepsilon_0 x^2} = E_0 \implies x = -\sqrt{\frac{q}{4\pi\varepsilon_0 E_0}}\)।
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="lang-tag">English</span>
+        <h4>Question 7 (Single-Correct)</h4>
+        <p>A square frame of side \(a\) lies in the \(y\text{-}z\) plane. A uniform electric field \(\vec{E} = E_0\left(\frac{3}{5}\hat{i} + \frac{4}{5}\hat{j}\right)\) exists in the region. The magnitude of electric flux through the square is:</p>
+        <ul class="options-list">
+          <li>(A) \(0.80 E_0 a^2\)</li>
+          <li>(B) \(0.60 E_0 a^2\)</li>
+          <li>(C) \(E_0 a^2\)</li>
+          <li>(D) \(0.20 E_0 a^2\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.60 E_0 a^2\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The area vector of the square in the \(y\text{-}z\) plane is \(\vec{A} = a^2 \hat{i}\). Therefore, \(|\Phi_E| = |\vec{E} \cdot \vec{A}| = \frac{3}{5} E_0 a^2 = 0.60 E_0 a^2\).
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 7 (एकल-सही)</h4>
+        <p>भुजा \(a\) वाला एक वर्गाकार फ्रेम \(y\text{-}z\) तल में स्थित है। इस क्षेत्र में एक एकसमान विद्युत क्षेत्र \(\vec{E} = E_0\left(\frac{3}{5}\hat{i} + \frac{4}{5}\hat{j}\right)\) विद्यमान है। वर्ग से गुजरने वाले विद्युत फ्लक्स का परिमाण है:</p>
+        <ul class="options-list">
+          <li>(A) \(0.80 E_0 a^2\)</li>
+          <li>(B) \(0.60 E_0 a^2\)</li>
+          <li>(C) \(E_0 a^2\)</li>
+          <li>(D) \(0.20 E_0 a^2\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(0.60 E_0 a^2\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> \(y\text{-}z\) तल में स्थित वर्ग का क्षेत्रफल सदिश \(\vec{A} = a^2 \hat{i}\) है। अतः \(|\Phi_E| = |\vec{E} \cdot \vec{A}| = \frac{3}{5} E_0 a^2 = 0.60 E_0 a^2\)।
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="lang-tag">English</span>
+        <h4>Question 8 (Numerical Value)</h4>
+        <p>A point charge \(q = 1.7708 \times 10^{-11}\,\mathrm{C}\) (equal to \(2\varepsilon_0\) in SI units) is placed at the apex of a right circular cone of height \(h = 4.0\,\mathrm{m}\) and base radius \(R = 3.0\,\mathrm{m}\). Find the magnitude of the electric flux (in \(\mathrm{N\,m^2\,C^{-1}}\)) passing through the flat circular base of the cone.</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(0.20\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> The half-angle \(\theta\) of the cone satisfies \(\cos\theta = \frac{h}{\sqrt{h^2 + R^2}} = \frac{4.0}{\sqrt{4.0^2 + 3.0^2}} = \frac{4}{5} = 0.80\). Using the solid-angle formula for the base:
+          \[ \Phi_E = \frac{q}{2\varepsilon_0}(1 - \cos\theta) = \frac{2\varepsilon_0}{2\varepsilon_0}(1 - 0.80) = 0.20\,\mathrm{N\,m^2\,C^{-1}} \]
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 8 (संख्यात्मक मान)</h4>
+        <p>ऊँचाई \(h = 4.0\,\mathrm{m}\) और आधार त्रिज्या \(R = 3.0\,\mathrm{m}\) वाले एक लंब वृत्तीय शंकु के शीर्ष पर एक बिंदु आवेश \(q = 1.7708 \times 10^{-11}\,\mathrm{C}\) (SI मात्रक में \(2\varepsilon_0\) के बराबर) रखा है। शंकु के समतल वृत्ताकार आधार से गुजरने वाले विद्युत फ्लक्स का परिमाण (\(\mathrm{N\,m^2\,C^{-1}}\) में) ज्ञात कीजिए।</p>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: \(0.20\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> शंकु का अर्ध-शीर्ष कोण \(\theta\) समीकरण \(\cos\theta = \frac{h}{\sqrt{h^2 + R^2}} = \frac{4.0}{\sqrt{4.0^2 + 3.0^2}} = \frac{4}{5} = 0.80\) को संतुष्ट करता है। आधार के लिए ठोस-कोण सूत्र से:
+          \[ \Phi_E = \frac{q}{2\varepsilon_0}(1 - \cos\theta) = \frac{2\varepsilon_0}{2\varepsilon_0}(1 - 0.80) = 0.20\,\mathrm{N\,m^2\,C^{-1}} \]
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3,4">
+        <span class="lang-tag">English</span>
+        <h4>Question 9 (Multiple-Correct)</h4>
+        <p>A cube of side \(a\) has its vertices at \((0,0,0)\) and \((a,a,a)\) with edges parallel to the coordinate axes. The electric field in this region is \(\vec{E} = \alpha x^2 \hat{i}\), where \(\alpha &gt; 0\) is a constant. Which of the following statements are correct?</p>
+        <ul class="options-list">
+          <li>(A) The net electric flux through the cube is \(\alpha a^4\).</li>
+          <li>(B) The total charge enclosed inside the cube is \(\varepsilon_0 \alpha a^4\).</li>
+          <li>(C) The electric flux through the face at \(x = 0\) is zero.</li>
+          <li>(D) The volume charge density inside the cube is uniform.</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Only the faces at \(x = 0\) and \(x = a\) have non-zero flux. At \(x = 0\), \(E = 0 \implies \Phi_{x=0} = 0\), so (C) is correct. At \(x = a\), \(\vec{E} = \alpha a^2 \hat{i}\) and \(\vec{A} = a^2 \hat{i}\), so \(\Phi_{\text{net}} = \alpha a^4\), making (A) correct. By Gauss's law, \(q_{in} = \varepsilon_0 \Phi_{\text{net}} = \varepsilon_0 \alpha a^4\), so (B) is correct. For a sub-cube from \(0\) to \(x\), \(q_{in}(x) = \varepsilon_0 \alpha a^2 x^2\), which is not proportional to \(x\); hence charge density is non-uniform (\(\rho = 2\varepsilon_0\alpha x\)), making (D) false.
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3,4">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 9 (बहु-सही)</h4>
+        <p>भुजा \(a\) वाले एक घन के शीर्ष \((0,0,0)\) और \((a,a,a)\) पर हैं तथा इसकी कोरें निर्देशांक अक्षों के समानांतर हैं। इस क्षेत्र में विद्युत क्षेत्र \(\vec{E} = \alpha x^2 \hat{i}\) है, जहाँ \(\alpha &gt; 0\) एक नियतांक है। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+        <ul class="options-list">
+          <li>(A) घन से गुजरने वाला कुल विद्युत फ्लक्स \(\alpha a^4\) है।</li>
+          <li>(B) घन के भीतर परिबद्ध कुल आवेश \(\varepsilon_0 \alpha a^4\) है।</li>
+          <li>(C) \(x = 0\) पर स्थित फलक से गुजरने वाला विद्युत फ्लक्स शून्य है।</li>
+          <li>(D) घन के भीतर आयतन आवेश घनत्व एकसमान है।</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> केवल \(x = 0\) और \(x = a\) वाले फलकों से ही अशून्य फ्लक्स गुजरता है। \(x = 0\) पर \(E = 0 \implies \Phi_{x=0} = 0\), अतः (C) सही है। \(x = a\) पर \(\vec{E} = \alpha a^2 \hat{i}\) तथा \(\vec{A} = a^2 \hat{i}\), अतः \(\Phi_{\text{net}} = \alpha a^4\), जिससे (A) सही है। गॉस के नियम से \(q_{in} = \varepsilon_0 \Phi_{\text{net}} = \varepsilon_0 \alpha a^4\), अतः (B) सही है। \(0\) से \(x\) तक के उप-घन के लिए \(q_{in}(x) = \varepsilon_0 \alpha a^2 x^2\) है जो \(x\) के अनुक्रमानुपाती नहीं है; अतः आवेश घनत्व असमान (\(\rho = 2\varepsilon_0\alpha x\)) है और (D) असत्य है।
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-tag">English</span>
+        <h4>Question 10 (Single-Correct)</h4>
+        <p>An infinitely long straight wire carries a uniform linear charge density \(\lambda\). At a perpendicular distance \(r_1 = 2.0\,\mathrm{cm}\) from the wire, the electric field magnitude is \(E_1\). At what perpendicular distance \(r_2\) from the wire is the electric field magnitude equal to \(E_1 / 4\)?</p>
+        <ul class="options-list">
+          <li>(A) \(4.0\,\mathrm{cm}\)</li>
+          <li>(B) \(8.0\,\mathrm{cm}\)</li>
+          <li>(C) \(16.0\,\mathrm{cm}\)</li>
+          <li>(D) \(0.5\,\mathrm{cm}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(8.0\,\mathrm{cm}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> For an infinitely long straight uniformly charged wire, \(E = \frac{\lambda}{2\pi\varepsilon_0 r} \propto \frac{1}{r}\). Thus, \(\frac{E_2}{E_1} = \frac{r_1}{r_2} \implies \frac{1}{4} = \frac{2.0\,\mathrm{cm}}{r_2} \implies r_2 = 8.0\,\mathrm{cm}\).
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 10 (एकल-सही)</h4>
+        <p>एक अनंत लंबाई के सीधे तार पर एकसमान रैखिक आवेश घनत्व \(\lambda\) है। तार से \(r_1 = 2.0\,\mathrm{cm}\) की लंबवत दूरी पर विद्युत क्षेत्र का परिमाण \(E_1\) है। तार से किस लंबवत दूरी \(r_2\) पर विद्युत क्षेत्र का परिमाण \(E_1 / 4\) होगा?</p>
+        <ul class="options-list">
+          <li>(A) \(4.0\,\mathrm{cm}\)</li>
+          <li>(B) \(8.0\,\mathrm{cm}\)</li>
+          <li>(C) \(16.0\,\mathrm{cm}\)</li>
+          <li>(D) \(0.5\,\mathrm{cm}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(8.0\,\mathrm{cm}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> अनंत लंबाई के सीधे एकसमान आवेशित तार के लिए \(E = \frac{\lambda}{2\pi\varepsilon_0 r} \propto \frac{1}{r}\)। अतः \(\frac{E_2}{E_1} = \frac{r_1}{r_2} \implies \frac{1}{4} = \frac{2.0\,\mathrm{cm}}{r_2} \implies r_2 = 8.0\,\mathrm{cm}\)।
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-tag">English</span>
+        <h4>Question 11 (Multiple-Correct)</h4>
+        <p>Two large, parallel, thin non-conducting sheets carry uniform surface charge densities \(+\sigma\) and \(-3\sigma\) (\(\sigma &gt; 0\)), respectively, separated by a distance \(d\). Which of the following statements are correct?</p>
+        <ul class="options-list">
+          <li>(A) The magnitude of the electric field in the region between the sheets is \(\frac{2\sigma}{\varepsilon_0}\).</li>
+          <li>(B) The magnitude of the electric field in the regions outside both sheets is \(\frac{\sigma}{\varepsilon_0}\).</li>
+          <li>(C) The attractive force per unit area between the sheets is \(\frac{3\sigma^2}{2\varepsilon_0}\).</li>
+          <li>(D) The electric field between the sheets depends on \(d\).</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Between the sheets, fields add: \(E_{in} = \frac{\sigma}{2\varepsilon_0} + \frac{3\sigma}{2\varepsilon_0} = \frac{2\sigma}{\varepsilon_0}\), so (A) is correct and (D) is false. Outside both sheets, fields oppose: \(E_{out} = \frac{3\sigma}{2\varepsilon_0} - \frac{\sigma}{2\varepsilon_0} = \frac{\sigma}{\varepsilon_0}\), so (B) is correct. Force per unit area on the second sheet due to the first is \(|\sigma_2| E_1 = (3\sigma)\left(\frac{\sigma}{2\varepsilon_0}\right) = \frac{3\sigma^2}{2\varepsilon_0}\), so (C) is correct.
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 11 (बहु-सही)</h4>
+        <p>दो बड़ी, समानांतर, पतली अचालक चादरों पर एकसमान पृष्ठ आवेश घनत्व क्रमशः \(+\sigma\) तथा \(-3\sigma\) (\(\sigma &gt; 0\)) हैं, और वे परस्पर \(d\) दूरी पर स्थित हैं। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+        <ul class="options-list">
+          <li>(A) चादरों के बीच के क्षेत्र में विद्युत क्षेत्र का परिमाण \(\frac{2\sigma}{\varepsilon_0}\) है।</li>
+          <li>(B) दोनों चादरों के बाहर के क्षेत्रों में विद्युत क्षेत्र का परिमाण \(\frac{\sigma}{\varepsilon_0}\) है।</li>
+          <li>(C) चादरों के बीच प्रति एकांक क्षेत्रफल आकर्षण बल \(\frac{3\sigma^2}{2\varepsilon_0}\) है।</li>
+          <li>(D) चादरों के बीच का विद्युत क्षेत्र \(d\) पर निर्भर करता है।</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> चादरों के बीच क्षेत्र जुड़ते हैं: \(E_{in} = \frac{\sigma}{2\varepsilon_0} + \frac{3\sigma}{2\varepsilon_0} = \frac{2\sigma}{\varepsilon_0}\), अतः (A) सही है और (D) असत्य है। दोनों चादरों के बाहर क्षेत्र विपरीत होते हैं: \(E_{out} = \frac{3\sigma}{2\varepsilon_0} - \frac{\sigma}{2\varepsilon_0} = \frac{\sigma}{\varepsilon_0}\), अतः (B) सही है। पहली चादर के कारण दूसरी चादर पर प्रति एकांक क्षेत्रफल बल \(|\sigma_2| E_1 = (3\sigma)\left(\frac{\sigma}{2\varepsilon_0}\right) = \frac{3\sigma^2}{2\varepsilon_0}\), अतः (C) सही है।
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-tag">English</span>
+        <h4>Question 12 (Single-Correct)</h4>
+        <p>A thin spherical shell of radius \(R\) carries a uniform surface charge density \(\sigma\). What is the magnitude of the discontinuity (jump) in the radial electric field \(\vec{E}\) as one moves from just inside (\(r = R^-\)) to just outside (\(r = R^+\)) the shell?</p>
+        <ul class="options-list">
+          <li>(A) \(0\)</li>
+          <li>(B) \(\frac{\sigma}{2\varepsilon_0}\)</li>
+          <li>(C) \(\frac{\sigma}{\varepsilon_0}\)</li>
+          <li>(D) \(\frac{2\sigma}{\varepsilon_0}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{\sigma}{\varepsilon_0}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Inside a uniformly charged thin spherical shell, \(E(R^-) = 0\). Just outside, \(E(R^+) = \frac{Q}{4\pi\varepsilon_0 R^2} = \frac{\sigma}{\varepsilon_0}\). Thus, the discontinuity is \(E(R^+) - E(R^-) = \frac{\sigma}{\varepsilon_0}\).
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 12 (एकल-सही)</h4>
+        <p>त्रिज्या \(R\) वाले एक पतले गोलीय कोश पर एकसमान पृष्ठ आवेश घनत्व \(\sigma\) है। कोश के ठीक अंदर (\(r = R^-\)) से ठीक बाहर (\(r = R^+\)) जाने पर त्रिज्यीय विद्युत क्षेत्र \(\vec{E}\) में असातत्य (अंतर) का परिमाण क्या है?</p>
+        <ul class="options-list">
+          <li>(A) \(0\)</li>
+          <li>(B) \(\frac{\sigma}{2\varepsilon_0}\)</li>
+          <li>(C) \(\frac{\sigma}{\varepsilon_0}\)</li>
+          <li>(D) \(\frac{2\sigma}{\varepsilon_0}\)</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(\frac{\sigma}{\varepsilon_0}\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> एकसमान आवेशित पतले गोलीय कोश के अंदर \(E(R^-) = 0\) होता है। ठीक बाहर \(E(R^+) = \frac{Q}{4\pi\varepsilon_0 R^2} = \frac{\sigma}{\varepsilon_0}\) होता है। अतः असातत्य \(E(R^+) - E(R^-) = \frac{\sigma}{\varepsilon_0}\) है।
+        </div>
+      </article>
+
+      <!-- Q13 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3,4">
+        <span class="lang-tag">English</span>
+        <h4>Question 13 (Numerical Value)</h4>
+        <p>A point charge \(q = 8.854 \times 10^{-11}\,\mathrm{C}\) (equal to \(10\,\varepsilon_0\) in SI units) is placed exactly at the midpoint of one edge of a cube of side \(a\). Find the total electric flux (in \(\mathrm{N\,m^2\,C^{-1}}\)) passing through the entire closed surface of the cube.</p>
+        <div class="answer-box" data-tutorial-part="answer">Answer: \(2.50\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Exactly 4 identical cubes of side \(a\) share a common edge. If we place 4 such cubes around that edge, the charge \(q\) is symmetrically enclosed at the center of their combined volume. By Gauss's law, the total flux through the 4 cubes together is \(q/\varepsilon_0\). By symmetry, the flux through one cube is:
+          \[ \Phi_{\text{cube}} = \frac{q}{4\varepsilon_0} = \frac{10\,\varepsilon_0}{4\varepsilon_0} = 2.50\,\mathrm{N\,m^2\,C^{-1}} \]
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3,4">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 13 (संख्यात्मक मान)</h4>
+        <p>भुजा \(a\) वाले एक घन की एक कोर के ठीक मध्य-बिंदु पर एक बिंदु आवेश \(q = 8.854 \times 10^{-11}\,\mathrm{C}\) (SI मात्रक में \(10\,\varepsilon_0\) के बराबर) रखा है। घन के संपूर्ण बंद पृष्ठ से गुजरने वाला कुल विद्युत फ्लक्स (\(\mathrm{N\,m^2\,C^{-1}}\) में) ज्ञात कीजिए।</p>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: \(2.50\)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> भुजा \(a\) वाले ठीक 4 समरूप घन एक उभयनिष्ठ कोर को साझा करते हैं। यदि हम उस कोर के चारों ओर ऐसे 4 घन रखें, तो आवेश \(q\) उनके संयुक्त आयतन के केंद्र पर सममित रूप से परिबद्ध होगा। गॉस के नियम से चारों घनों से कुल फ्लक्स \(q/\varepsilon_0\) है। सममिति से एक घन से गुजरने वाला फ्लक्स है:
+          \[ \Phi_{\text{cube}} = \frac{q}{4\varepsilon_0} = \frac{10\,\varepsilon_0}{4\varepsilon_0} = 2.50\,\mathrm{N\,m^2\,C^{-1}} \]
+        </div>
+      </article>
+
+      <!-- Q14 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,4">
+        <span class="lang-tag">English</span>
+        <h4>Question 14 (Multiple-Correct)</h4>
+        <p>Two concentric thin spherical shells of radii \(R\) and \(2R\) carry uniform charges \(+Q\) and \(-2Q\), respectively. A point charge \(+Q\) is placed at their common center \(O\). Which of the following statements are correct?</p>
+        <ul class="options-list">
+          <li>(A) For \(r &lt; R\), the electric field is \(\frac{Q}{4\pi\varepsilon_0 r^2}\) radially outward.</li>
+          <li>(B) For \(R &lt; r &lt; 2R\), the electric field is \(\frac{2Q}{4\pi\varepsilon_0 r^2}\) radially outward.</li>
+          <li>(C) For \(r &gt; 2R\), the electric field is zero everywhere.</li>
+          <li>(D) For \(r &gt; 2R\), the electric field is \(\frac{Q}{4\pi\varepsilon_0 r^2}\) radially inward.</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Applying Gauss's law to a concentric sphere of radius \(r\):
+          For \(r &lt; R\), \(q_{in} = +Q \implies E = \frac{Q}{4\pi\varepsilon_0 r^2}\) outward, so (A) is correct.
+          For \(R &lt; r &lt; 2R\), \(q_{in} = Q + Q = +2Q \implies E = \frac{2Q}{4\pi\varepsilon_0 r^2}\) outward, so (B) is correct.
+          For \(r &gt; 2R\), \(q_{in} = Q + Q - 2Q = 0 \implies E = 0\), so (C) is correct and (D) is false.
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,4">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 14 (बहु-सही)</h4>
+        <p>त्रिज्याओं \(R\) तथा \(2R\) वाले दो संकेंद्रीय पतले गोलीय कोशों पर क्रमशः \(+Q\) तथा \(-2Q\) एकसमान आवेश हैं। उनके उभयनिष्ठ केंद्र \(O\) पर एक बिंदु आवेश \(+Q\) रखा गया है। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(r &lt; R\) के लिए, विद्युत क्षेत्र त्रिज्यीय रूप से बाहर की ओर \(\frac{Q}{4\pi\varepsilon_0 r^2}\) है।</li>
+          <li>(B) \(R &lt; r &lt; 2R\) के लिए, विद्युत क्षेत्र त्रिज्यीय रूप से बाहर की ओर \(\frac{2Q}{4\pi\varepsilon_0 r^2}\) है।</li>
+          <li>(C) \(r &gt; 2R\) के लिए, विद्युत क्षेत्र सर्वत्र शून्य है।</li>
+          <li>(D) \(r &gt; 2R\) के लिए, विद्युत क्षेत्र त्रिज्यीय रूप से अंदर की ओर \(\frac{Q}{4\pi\varepsilon_0 r^2}\) है।</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> त्रिज्या \(r\) के संकेंद्रीय गोले पर गॉस का नियम लगाने पर:
+          \(r &lt; R\) के लिए, \(q_{in} = +Q \implies E = \frac{Q}{4\pi\varepsilon_0 r^2}\) बाहर की ओर, अतः (A) सही है।
+          \(R &lt; r &lt; 2R\) के लिए, \(q_{in} = Q + Q = +2Q \implies E = \frac{2Q}{4\pi\varepsilon_0 r^2}\) बाहर की ओर, अतः (B) सही है।
+          \(r &gt; 2R\) के लिए, \(q_{in} = Q + Q - 2Q = 0 \implies E = 0\), अतः (C) सही है और (D) असत्य है।
+        </div>
+      </article>
+
+      <!-- Q15 -->
+      <article class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3,4">
+        <span class="lang-tag">English</span>
+        <h4>Question 15 (Matching-Style, Single-Correct)</h4>
+        <p>Match each configuration in List-I with its characteristic property in List-II:</p>
+        <table>
+          <thead>
+            <tr><th>List-I</th><th>List-II</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>(P) Inside a uniformly charged thin spherical shell (\(r &lt; R\))</td><td>(1) \(E = 0\) everywhere</td></tr>
+            <tr><td>(Q) Infinitely long straight uniformly charged wire</td><td>(2) \(E \propto 1/r\)</td></tr>
+            <tr><td>(R) Closed surface enclosing zero net charge</td><td>(3) \(\Phi_{\text{closed}} = 0\) always, even if \(\vec{E} \neq 0\) on surface</td></tr>
+            <tr><td>(S) Uniformly charged infinite plane sheet</td><td>(4) \(E\) is independent of perpendicular distance \(r\)</td></tr>
+          </tbody>
+        </table>
+        <ul class="options-list">
+          <li>(A) P-1, Q-2, R-3, S-4</li>
+          <li>(B) P-1, Q-4, R-3, S-2</li>
+          <li>(C) P-3, Q-2, R-1, S-4</li>
+          <li>(D) P-4, Q-2, R-3, S-1</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">Answer: (A) P-1, Q-2, R-3, S-4</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>Solution:</strong> Inside a thin spherical shell, \(E = 0\) (P-1). For an infinite wire, \(E = \frac{\lambda}{2\pi\varepsilon_0 r} \propto 1/r\) (Q-2). By Gauss's law, \(q_{in} = 0 \implies \Phi_{\text{closed}} = 0\) even when external charges create \(\vec{E} \neq 0\) on the surface (R-3). For an infinite plane sheet, \(E = \frac{\sigma}{2\varepsilon_0}\) is independent of \(r\) (S-4).
+        </div>
+      </article>
+
+      <article class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,3,4">
+        <span class="lang-tag">हिन्दी</span>
+        <h4>प्रश्न 15 (सुमेलन-आधारित, एकल-सही)</h4>
+        <p>सूची-I में दिए गए प्रत्येक विन्यास को सूची-II में दिए गए उसके अभिलाक्षणिक गुणधर्म से सुमेलित कीजिए:</p>
+        <table>
+          <thead>
+            <tr><th>सूची-I</th><th>सूची-II</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>(P) एकसमान आवेशित पतले गोलीय कोश के भीतर (\(r &lt; R\))</td><td>(1) सर्वत्र \(E = 0\)</td></tr>
+            <tr><td>(Q) अनंत लंबाई का सीधा एकसमान आवेशित तार</td><td>(2) \(E \propto 1/r\)</td></tr>
+            <tr><td>(R) शून्य नेट आवेश परिबद्ध करने वाला बंद पृष्ठ</td><td>(3) पृष्ठ पर \(\vec{E} \neq 0\) होने पर भी \(\Phi_{\text{closed}} = 0\) सदैव</td></tr>
+            <tr><td>(S) एकसमान आवेशित अनंत समतल चादर</td><td>(4) \(E\) लंबवत दूरी \(r\) से स्वतंत्र है</td></tr>
+          </tbody>
+        </table>
+        <ul class="options-list">
+          <li>(A) P-1, Q-2, R-3, S-4</li>
+          <li>(B) P-1, Q-4, R-3, S-2</li>
+          <li>(C) P-3, Q-2, R-1, S-4</li>
+          <li>(D) P-4, Q-2, R-3, S-1</li>
+        </ul>
+        <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) P-1, Q-2, R-3, S-4</div>
+        <div class="solution-box" data-tutorial-part="solution">
+          <strong>हल:</strong> पतले गोलीय कोश के भीतर \(E = 0\) (P-1)। अनंत तार के लिए \(E = \frac{\lambda}{2\pi\varepsilon_0 r} \propto 1/r\) (Q-2)। गॉस के नियम से, \(q_{in} = 0 \implies \Phi_{\text{closed}} = 0\) भले ही बाह्य आवेश पृष्ठ पर \(\vec{E} \neq 0\) उत्पन्न करें (R-3)। अनंत समतल चादर के लिए \(E = \frac{\sigma}{2\varepsilon_0}\), \(r\) से स्वतंत्र होता है (S-4)।
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 6: COMMON PITFALLS & REVISION RECAP -->
+    <section>
+      <h2>6. Common Pitfalls &amp; Revision Recap / सामान्य त्रुटियाँ एवं संक्षिप्त पुनरावलोकन</h2>
+      <div class="lang-block lang-en">
+        <span class="lang-tag">English</span>
+        <h3>Common Pitfalls to Avoid</h3>
+        <ul>
+          <li><strong>Treating Coulomb's law as scalar:</strong> Always resolve forces into components when more than two charges are present.</li>
+          <li><strong>Confusing field lines with particle trajectories:</strong> A charged particle follows a field line only when the line is straight and initial velocity is zero or collinear.</li>
+          <li><strong>Misinterpreting \(\Phi_{\text{closed}} = 0\):</strong> Zero net flux through a closed surface does not imply \(\vec{E} = 0\) on the surface.</li>
+          <li><strong>Thin sheet vs. conducting plate:</strong> A thin non-conducting sheet has \(E = \sigma/(2\varepsilon_0)\), whereas a conducting plate with \(\sigma\) on each face has \(E = \sigma/\varepsilon_0\) outside.</li>
+        </ul>
+        <h3>Key Formula Recap</h3>
+        <table>
+          <thead><tr><th>Concept</th><th>Result</th><th>Condition / Validity</th></tr></thead>
+          <tbody>
+            <tr><td>Coulomb's Law</td><td>\(\vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\hat{r}_{12}\)</td><td>Stationary point charges in vacuum</td></tr>
+            <tr><td>Electric Flux</td><td>\(\Phi_E = \int \vec{E}\cdot d\vec{A}\)</td><td>Outward normal for closed surfaces</td></tr>
+            <tr><td>Gauss's Law</td><td>\(\oint \vec{E}\cdot d\vec{A} = q_{in}/\varepsilon_0\)</td><td>Any closed surface; \(\vec{E}\) is total field</td></tr>
+            <tr><td>Infinite Wire</td><td>\(E = \frac{\lambda}{2\pi\varepsilon_0 r}\)</td><td>Uniform \(\lambda\), radial</td></tr>
+            <tr><td>Infinite Sheet</td><td>\(E = \frac{\sigma}{2\varepsilon_0}\)</td><td>Uniform \(\sigma\), thin non-conducting sheet</td></tr>
+            <tr><td>Thin Spherical Shell</td><td>\(E = 0\,(r&lt;R),\; \frac{Q}{4\pi\varepsilon_0 r^2}\,(r&gt;R)\)</td><td>Uniform surface charge \(Q\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lang-block lang-hi">
+        <span class="lang-tag">हिन्दी</span>
+        <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+        <ul>
+          <li><strong>कूलॉम के नियम को अदिश मानना:</strong> दो से अधिक आवेश होने पर बलों को सदैव घटकों में वियोजित करें।</li>
+          <li><strong>क्षेत्र रेखाओं को कण का पथ समझना:</strong> आवेशित कण क्षेत्र रेखा का अनुसरण तभी करता है जब रेखा सीधी हो और प्रारंभिक वेग शून्य या संरेखीय हो।</li>
+          <li><strong>\(\Phi_{\text{closed}} = 0\) की गलत व्याख्या:</strong> बंद पृष्ठ से शून्य नेट फ्लक्स का अर्थ पृष्ठ पर \(\vec{E} = 0\) होना नहीं है।</li>
+          <li><strong>पतली चादर बनाम चालक पट्टिका:</strong> पतली अचालक चादर के लिए \(E = \sigma/(2\varepsilon_0)\), जबकि प्रत्येक पृष्ठ पर \(\sigma\) वाली चालक पट्टिका के बाहर \(E = \sigma/\varepsilon_0\) होता है।</li>
+        </ul>
+        <h3>मुख्य सूत्र पुनरावलोकन</h3>
+        <table>
+          <thead><tr><th>अवधारणा</th><th>परिणाम</th><th>शर्त / वैधता</th></tr></thead>
+          <tbody>
+            <tr><td>कूलॉम का नियम</td><td>\(\vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\hat{r}_{12}\)</td><td>निर्वात में स्थिर बिंदु आवेश</td></tr>
+            <tr><td>विद्युत फ्लक्स</td><td>\(\Phi_E = \int \vec{E}\cdot d\vec{A}\)</td><td>बंद पृष्ठों हेतु बहिर्मुखी अभिलंब</td></tr>
+            <tr><td>गॉस का नियम</td><td>\(\oint \vec{E}\cdot d\vec{A} = q_{in}/\varepsilon_0\)</td><td>कोई भी बंद पृष्ठ; \(\vec{E}\) कुल क्षेत्र है</td></tr>
+            <tr><td>अनंत तार</td><td>\(E = \frac{\lambda}{2\pi\varepsilon_0 r}\)</td><td>एकसमान \(\lambda\), त्रिज्यीय</td></tr>
+            <tr><td>अनंत चादर</td><td>\(E = \frac{\sigma}{2\varepsilon_0}\)</td><td>एकसमान \(\sigma\), पतली अचालक चादर</td></tr>
+            <tr><td>पतला गोलीय कोश</td><td>\(E = 0\,(r&lt;R),\; \frac{Q}{4\pi\varepsilon_0 r^2}\,(r&gt;R)\)</td><td>एकसमान पृष्ठ आवेश \(Q\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: COVERAGE CHECKLIST -->
+    <section>
+      <h2>7. Syllabus Coverage Checklist / पाठ्यक्रम कवरेज जाँच-सूची</h2>
+      <div class="lang-block lang-en">
+        <span class="lang-tag">English</span>
+        <table>
+          <thead>
+            <tr><th>Syllabus Item &amp; Concept</th><th>Teaching &amp; Example Sections</th><th>Practice Questions</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Coulomb's law (vector form, superposition, dielectric, equilibrium)</td><td>Section 1.1 (c1), Examples 1–2 (e1, e2)</td><td>q1, q2, q3, q6, q14, q15</td></tr>
+            <tr><td>2. Electric field lines (properties, density, dipole, neutral point)</td><td>Section 2.1 (c2), Example 3 (e3)</td><td>q4, q5, q6, q15</td></tr>
+            <tr><td>3. Flux of electric field (open/closed surface, non-uniform, solid angle)</td><td>Section 3.1 (c3), Example 4 (e4), Example 7 (e7)</td><td>q7, q8, q9, q13, q15</td></tr>
+            <tr><td>4a. Gauss's law (statement, enclosed charge, symmetry)</td><td>Section 4.1 (c4), Example 7 (e7)</td><td>q9, q13, q15</td></tr>
+            <tr><td>4b. Infinitely long straight wire</td><td>Section 4.2 (c4)</td><td>q10, q15</td></tr>
+            <tr><td>4c. Uniformly charged infinite plane sheet</td><td>Section 4.2 (c4), Example 5 (e5)</td><td>q11, q15</td></tr>
+            <tr><td>4d. Uniformly charged thin spherical shell</td><td>Section 4.2 (c4), Example 6 (e6)</td><td>q12, q14, q15</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lang-block lang-hi">
+        <span class="lang-tag">हिन्दी</span>
+        <table>
+          <thead>
+            <tr><th>पाठ्यक्रम बिंदु एवं अवधारणा</th><th>शिक्षण एवं उदाहरण अनुभाग</th><th>अभ्यास प्रश्न</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1. कूलॉम का नियम (सदिश रूप, अध्यारोपण, परावैद्युत, संतुलन)</td><td>अनुभाग 1.1 (c1), उदाहरण 1–2 (e1, e2)</td><td>q1, q2, q3, q6, q14, q15</td></tr>
+            <tr><td>2. विद्युत क्षेत्र रेखाएँ (गुणधर्म, घनत्व, द्विध्रुव, उदासीन बिंदु)</td><td>अनुभाग 2.1 (c2), उदाहरण 3 (e3)</td><td>q4, q5, q6, q15</td></tr>
+            <tr><td>3. विद्युत क्षेत्र का फ्लक्स (खुला/बंद पृष्ठ, असमान क्षेत्र, ठोस कोण)</td><td>अनुभाग 3.1 (c3), उदाहरण 4 (e4), उदाहरण 7 (e7)</td><td>q7, q8, q9, q13, q15</td></tr>
+            <tr><td>4a. गॉस का नियम (कथन, परिबद्ध आवेश, सममिति)</td><td>अनुभाग 4.1 (c4), उदाहरण 7 (e7)</td><td>q9, q13, q15</td></tr>
+            <tr><td>4b. अनंत लंबाई का सीधा तार</td><td>अनुभाग 4.2 (c4)</td><td>q10, q15</td></tr>
+            <tr><td>4c. एकसमान आवेशित अनंत समतल चादर</td><td>अनुभाग 4.2 (c4), उदाहरण 5 (e5)</td><td>q11, q15</td></tr>
+            <tr><td>4d. एकसमान आवेशित पतला गोलीय कोश</td><td>अनुभाग 4.2 (c4), उदाहरण 6 (e6)</td><td>q12, q14, q15</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

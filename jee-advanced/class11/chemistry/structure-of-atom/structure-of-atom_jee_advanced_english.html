@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structure of Atom — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 32px 0 14px 0;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 20px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      color: #0D9488;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .block-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .label-concept {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .label-example {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .label-question {
+      background-color: #E2E8F0;
+      color: #1E293B;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+
+    .figure-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .figure-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-weight: 700;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 4px;
+    }
+
+    .pitfall-card {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 5px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .recap-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html, body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-block, .question-block, .figure-wrap, .formula-box, .note-box, .pitfall-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      table {
+        font-size: 9pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Advanced · Physical Chemistry Tutorial</div>
+      <h1>Structure of Atom</h1>
+      <p>From quantized planetary orbits and matter waves to the quantum mechanical model, orbital topology, and many-electron configurations.</p>
+    </header>
+
+    <section class="overview-box" id="overview">
+      <h2>1. Learning Objectives, Prerequisites, and Scope</h2>
+      <p>This tutorial develops the atomic structure curriculum to JEE Advanced rigor, emphasizing derivations, domains of validity, limiting cases, and multi-concept integration.</p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Derive and apply Bohr's quantization results for hydrogen and hydrogen-like single-electron ions, and interpret atomic emission and absorption spectra using the Rydberg relation.</li>
+        <li>Connect wave-particle duality and de Broglie's matter-wave hypothesis to standing-wave quantization in bound orbits.</li>
+        <li>Apply Heisenberg's uncertainty principle to evaluate fundamental limits on simultaneous localization and momentum determination.</li>
+        <li>Interpret the qualitative quantum mechanical picture of the hydrogen atom: energy degeneracy, quantum numbers, radial wave function and probability density plots, radial and angular nodes, and the three-dimensional shapes of \(s\), \(p\), and \(d\) orbitals.</li>
+        <li>Construct ground-state and excited-state electronic configurations using the Aufbau principle, \((n+l)\) ordering, Pauli's exclusion principle, and Hund's rule of maximum multiplicity, including exchange-energy exceptions.</li>
+      </ul>
+      <h3>Brief Prerequisites</h3>
+      <p>You should be comfortable with Coulomb's electrostatic force \(F = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\), centripetal acceleration \(a_c = \frac{v^2}{r}\), Planck's photon energy relation \(E = h\nu = \frac{hc}{\lambda}\), and basic wave kinematics \(c = \nu\lambda\).</p>
+    </section>
+
+    <h2>2. Core Concepts and Principles</h2>
+
+    <!-- CONCEPT 1 -->
+    <section class="concept-block" id="concept-bohr" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-label label-concept">Concept 1 · Bohr Model</span>
+      <h3>Bohr's Model of Hydrogen and Hydrogen-Like Species</h3>
+      <p>Classical electrodynamics predicts that an accelerating electron orbiting a nucleus should continuously radiate electromagnetic energy and spiral inward. To resolve this instability and explain sharp atomic line spectra, Niels Bohr proposed a semi-classical model valid strictly for <strong>single-electron species</strong> (such as H, He<sup>+</sup>, Li<sup>2+</sup>, Be<sup>3+</sup>) of nuclear charge \(+Ze\).</p>
+
+      <h4>Core Postulates</h4>
+      <ol>
+        <li><strong>Stationary Orbits:</strong> An electron revolves around a stationary nucleus of charge \(+Ze\) in certain discrete circular orbits without radiating energy. Electrostatic attraction provides the required centripetal force:
+          \[ \frac{m_e v^2}{r} = \frac{1}{4\pi\varepsilon_0}\frac{Ze^2}{r^2} \]
+        </li>
+        <li><strong>Angular Momentum Quantization:</strong> Only those orbits are allowed in which the orbital angular momentum \(L\) of the electron is an integral multiple of \(\hbar = \frac{h}{2\pi}\):
+          \[ L = m_e v r = \frac{nh}{2\pi}, \quad n = 1, 2, 3, \dots \]
+        </li>
+        <li><strong>Frequency Condition:</strong> Energy is emitted or absorbed only when an electron undergoes a transition between two stationary states of energies \(E_i\) and \(E_f\):
+          \[ \Delta E = |E_i - E_f| = h\nu = \frac{hc}{\lambda} \]
+        </li>
+      </ol>
+
+      <h4>Derivation of Radius, Velocity, and Energy</h4>
+      <p>Eliminating \(v = \frac{nh}{2\pi m_e r}\) from the force-balance equation yields the quantized orbit radius \(r_n\):</p>
+      <div class="formula-box">
+        \[ r_n = \frac{\varepsilon_0 h^2}{\pi m_e e^2} \cdot \frac{n^2}{Z} = a_0 \frac{n^2}{Z}, \quad a_0 \approx 0.529\,\mathrm{Å} = 52.9\,\mathrm{pm} \]
+      </div>
+      <p>Substituting \(r_n\) back into the angular momentum condition gives the orbital speed \(v_n\):</p>
+      <div class="formula-box">
+        \[ v_n = \frac{e^2}{2\varepsilon_0 h} \cdot \frac{Z}{n} = v_0 \frac{Z}{n}, \quad v_0 \approx 2.188 \times 10^6\,\mathrm{m\,s^{-1}} \approx \frac{c}{137} \]
+      </div>
+      <p>Notice that the time period of revolution scales as \(T_n = \frac{2\pi r_n}{v_n} \propto \frac{n^3}{Z^2}\), and the orbital frequency scales as \(f_n \propto \frac{Z^2}{n^3}\).</p>
+      <p>For an inverse-square central force, the kinetic energy \(K_n\) and electrostatic potential energy \(U_n\) (taking \(U(\infty) = 0\)) satisfy the virial relation \(U_n = -2K_n\):</p>
+      <div class="formula-box">
+        \[ K_n = \frac{1}{2}m_e v_n^2 = \frac{1}{8\pi\varepsilon_0}\frac{Ze^2}{r_n}, \qquad U_n = -\frac{1}{4\pi\varepsilon_0}\frac{Ze^2}{r_n} \]
+        \[ E_n = K_n + U_n = -K_n = \frac{U_n}{2} = -\frac{m_e e^4}{8\varepsilon_0^2 h^2} \cdot \frac{Z^2}{n^2} = -13.6 \frac{Z^2}{n^2}\,\mathrm{eV} \]
+      </div>
+      <p>Note that \(1\,\mathrm{eV} = 1.602 \times 10^{-19}\,\mathrm{J}\). In molar units, \(13.6\,\mathrm{eV/atom} \approx 1312\,\mathrm{kJ\,mol^{-1}}\).</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bohr energy level diagram for hydrogen">
+          <rect x="0" y="0" width="640" height="250" fill="#F8FAFC" rx="6"/>
+          <!-- Energy axis -->
+          <line x1="80" y1="220" x2="80" y2="25" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="80,20 75,30 85,30" fill="#1E293B"/>
+          <text x="20" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Energy</text>
+          <text x="20" y="45" font-family="sans-serif" font-size="12" fill="#475569">(eV)</text>
+
+          <!-- Energy levels -->
+          <!-- n = inf -->
+          <line x1="110" y1="35" x2="430" y2="35" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="445" y="39" font-family="sans-serif" font-size="12" fill="#1E293B">n = ∞  (0.00 eV)</text>
+
+          <!-- n = 4 -->
+          <line x1="110" y1="54" x2="430" y2="54" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="445" y="58" font-family="sans-serif" font-size="12" fill="#1E293B">n = 4  (−0.85 eV)</text>
+
+          <!-- n = 3 -->
+          <line x1="110" y1="75" x2="430" y2="75" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="445" y="79" font-family="sans-serif" font-size="12" fill="#1E293B">n = 3  (−1.51 eV)</text>
+
+          <!-- n = 2 -->
+          <line x1="110" y1="115" x2="430" y2="115" stroke="#1E293B" stroke-width="2"/>
+          <text x="445" y="119" font-family="sans-serif" font-size="12" fill="#1E293B">n = 2  (−3.40 eV)</text>
+
+          <!-- n = 1 -->
+          <line x1="110" y1="205" x2="430" y2="205" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="445" y="209" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">n = 1  (−13.6 eV)</text>
+
+          <!-- Transitions: Lyman (blue) -->
+          <line x1="150" y1="115" x2="150" y2="200" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="150,204 146,195 154,195" fill="#2563EB"/>
+          <line x1="185" y1="75" x2="185" y2="200" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="185,204 181,195 189,195" fill="#2563EB"/>
+          <line x1="220" y1="35" x2="220" y2="200" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="220,204 216,195 224,195" fill="#2563EB"/>
+          <text x="142" y="232" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Lyman (UV)</text>
+
+          <!-- Transitions: Balmer (teal) -->
+          <line x1="285" y1="75" x2="285" y2="110" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="285,114 281,105 289,105" fill="#0D9488"/>
+          <line x1="320" y1="54" x2="320" y2="110" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="320,114 316,105 324,105" fill="#0D9488"/>
+          <text x="270" y="136" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Balmer (Vis)</text>
+
+          <!-- Paschen -->
+          <line x1="385" y1="54" x2="385" y2="70" stroke="#D97706" stroke-width="2"/>
+          <polygon points="385,74 381,66 389,66" fill="#D97706"/>
+          <text x="362" y="96" font-family="sans-serif" font-size="11" font-weight="bold" fill="#D97706">Paschen (IR)</text>
+        </svg>
+        <div class="figure-caption"><strong>Figure 1:</strong> Quantized energy levels of the hydrogen atom (not drawn strictly to scale near \(n \to \infty\)) showing emission transitions in the Lyman, Balmer, and Paschen series.</div>
+      </div>
+
+      <h4>Assumptions, Reduced-Mass Correction, and Limitations</h4>
+      <ul>
+        <li><strong>Infinite Nuclear Mass Assumption:</strong> The standard constants \(a_0 = 0.529\,\mathrm{Å}\) and \(R_H = 1.097 \times 10^7\,\mathrm{m^{-1}}\) assume the nucleus is infinitely heavy (\(M \gg m_e\)). For finite nuclear mass \(M\), replace \(m_e\) with the reduced mass \(\mu = \frac{m_e M}{m_e + M}\). This small correction distinguishes deuterium from protium and is crucial for exotic atoms like positronium (\(\mu = m_e/2\)).</li>
+        <li><strong>Domain of Validity:</strong> Fails completely for multi-electron atoms (e.g., neutral He) because it neglects inter-electronic repulsion.</li>
+        <li><strong>Other Limitations:</strong> Cannot explain fine structure (closely spaced doublets), the Zeeman effect (magnetic splitting), the Stark effect (electric splitting), relative intensities of spectral lines, or chemical bonding. Most fundamentally, assigning simultaneous exact radius \(r_n\) and momentum \(m_e v_n\) violates Heisenberg's uncertainty principle.</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 2 -->
+    <section class="concept-block" id="concept-spectrum" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-label label-concept">Concept 2 · Atomic Spectrum of Hydrogen</span>
+      <h3>Hydrogen Line Spectrum and the Rydberg Formula</h3>
+      <p>When hydrogen gas at low pressure is excited by an electric discharge, it emits light at discrete wavelengths rather than a continuous rainbow. Conversely, passing white light through cool hydrogen gas produces dark absorption lines at exact wavelengths corresponding to transitions upward from the ground state (\(n_1 = 1\)).</p>
+
+      <h4>The Rydberg Equation</h4>
+      <p>For any transition between a lower level \(n_1\) and an upper level \(n_2\) (\(n_2 > n_1\)) in a hydrogen-like species of atomic number \(Z\), the wavenumber \(\bar{\nu} = \frac{1}{\lambda}\) is:</p>
+      <div class="formula-box">
+        \[ \bar{\nu} = \frac{1}{\lambda} = R_H Z^2 \left( \frac{1}{n_1^2} - \frac{1}{n_2^2} \right), \quad R_H = \frac{m_e e^4}{8\varepsilon_0^2 h^3 c} \approx 1.09677 \times 10^7\,\mathrm{m^{-1}} \]
+      </div>
+      <p>In energy terms, \(R_H h c \approx 13.6\,\mathrm{eV}\). Note that the <strong>first line</strong> (longest wavelength, smallest energy) of a series corresponds to \(n_2 = n_1 + 1\), whereas the <strong>series limit</strong> (shortest wavelength, largest energy) corresponds to \(n_2 \to \infty\).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Series Name</th>
+            <th>Lower Level (\(n_1\))</th>
+            <th>Upper Levels (\(n_2\))</th>
+            <th>Spectral Region (for H, \(Z=1\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Lyman</td><td>\(1\)</td><td>\(2, 3, 4, \dots\)</td><td>Ultraviolet (UV)</td></tr>
+          <tr><td>Balmer</td><td>\(2\)</td><td>\(3, 4, 5, \dots\)</td><td>Visible (first 4 lines) &amp; near-UV</td></tr>
+          <tr><td>Paschen</td><td>\(3\)</td><td>\(4, 5, 6, \dots\)</td><td>Infrared (IR)</td></tr>
+          <tr><td>Brackett</td><td>\(4\)</td><td>\(5, 6, 7, \dots\)</td><td>Infrared (IR)</td></tr>
+          <tr><td>Pfund</td><td>\(5\)</td><td>\(6, 7, 8, \dots\)</td><td>Far Infrared (IR)</td></tr>
+          <tr><td>Humphrey</td><td>\(6\)</td><td>\(7, 8, 9, \dots\)</td><td>Far Infrared (IR)</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Counting Maximum Emission Lines</h4>
+      <ul>
+        <li><strong>Large Sample of Atoms:</strong> If a collection of atoms is excited to level \(n_2\) and relaxes down to level \(n_1\) through all possible intermediate cascades, every pair of levels \((i, j)\) with \(n_1 \le i &lt; j \le n_2\) can produce a distinct spectral line. The maximum number of distinct emission lines is:
+          \[ N_{\max} = \binom{n_2 - n_1 + 1}{2} = \frac{(n_2 - n_1)(n_2 - n_1 + 1)}{2} \]
+          In the special case \(n_1 = 1\) (ground state) and \(n_2 = n\), this simplifies to \(\frac{n(n-1)}{2}\).</li>
+        <li><strong>Single Isolated Atom:</strong> A single atom starting at \(n_2\) can emit at most \((n_2 - n_1)\) photons while descending to \(n_1\) (one per step in a single cascade path).</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 3 -->
+    <section class="concept-block" id="concept-debroglie" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-label label-concept">Concept 3 · Wave-Particle Duality</span>
+      <h3>Wave-Particle Duality and the de Broglie Hypothesis</h3>
+      <p>Light exhibits wave properties (interference, diffraction) as well as particle properties (photoelectric effect, Compton scattering), with photon momentum \(p = \frac{E}{c} = \frac{h}{\lambda}\). In 1924, Louis de Broglie proposed by symmetry that all material particles with momentum \(p\) possess an associated matter-wave wavelength \(\lambda\):</p>
+      <div class="formula-box">
+        \[ \lambda = \frac{h}{p} = \frac{h}{mv} = \frac{h}{\sqrt{2mK}} \]
+      </div>
+      <p>Here \(K = \frac{p^2}{2m}\) is the non-relativistic kinetic energy (valid when \(v \ll c\)). If a particle of mass \(m\) and charge \(q\) starts from rest and is accelerated through an electrostatic potential difference \(V\), then \(K = qV\), giving:</p>
+      <div class="formula-box">
+        \[ \lambda = \frac{h}{\sqrt{2mqV}} \]
+        For an electron (\(q = e\), \(m = m_e\), non-relativistic): \[ \lambda \approx \frac{12.27}{\sqrt{V}}\,\mathrm{Å} = \frac{1.227}{\sqrt{V}}\,\mathrm{nm} \]
+      </div>
+
+      <h4>Standing-Wave Derivation of Bohr's Quantization</h4>
+      <p>De Broglie provided a physical explanation for Bohr's postulate \(m_e v r = \frac{nh}{2\pi}\). For an electron wave in a circular orbit of radius \(r\) to persist without destructive self-interference, the circumference \(2\pi r\) must accommodate an exact integer number \(n\) of de Broglie wavelengths:</p>
+      <div class="formula-box">
+        \[ 2\pi r = n\lambda = n\left(\frac{h}{m_e v}\right) \implies m_e v r = \frac{nh}{2\pi} \]
+      </div>
+      <p>Thus, the principal quantum number \(n\) equals the number of complete de Broglie wavelengths fitting along the \(n\)-th Bohr orbit.</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 600 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Standing de Broglie wave on a circular Bohr orbit">
+          <rect x="0" y="0" width="600" height="220" fill="#F8FAFC" rx="6"/>
+          <!-- Left: Constructive n=4 -->
+          <circle cx="155" cy="105" r="70" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <circle cx="155" cy="105" r="4" fill="#1E293B"/>
+          <!-- 4-lobe standing wave approximation around r=70 -->
+          <path d="M 155 23 C 175 23, 182 55, 198 62 C 214 69, 237 85, 237 105 C 237 125, 214 141, 198 148 C 182 155, 175 187, 155 187 C 135 187, 128 155, 112 148 C 96 141, 73 125, 73 105 C 73 85, 96 69, 112 62 C 128 55, 135 23, 155 23 Z" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <text x="155" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Allowed: 2πr = 4λ (n = 4)</text>
+
+          <!-- Right: Destructive non-integer -->
+          <circle cx="445" cy="105" r="70" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <circle cx="445" cy="105" r="4" fill="#1E293B"/>
+          <path d="M 445 25 C 468 25, 476 58, 495 66 C 514 74, 526 95, 520 116 C 514 137, 485 152, 470 168 C 455 184, 428 182, 408 168 C 388 154, 372 132, 375 105 C 378 78, 398 54, 422 45 C 435 40, 442 36, 445 36" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+          <circle cx="445" cy="25" r="3" fill="#DC2626"/>
+          <circle cx="445" cy="36" r="3" fill="#DC2626"/>
+          <text x="445" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">Forbidden: non-integer λ (destructive)</text>
+        </svg>
+        <div class="figure-caption"><strong>Figure 2:</strong> Constructive standing-wave interference occurs when \(2\pi r = n\lambda\) (left, \(n = 4\)). A non-integer number of wavelengths leads to phase mismatch and destructive interference (right).</div>
+      </div>
+
+      <div class="note-box">
+        <strong>Macroscopic Limit:</strong> Because Planck's constant \(h = 6.626 \times 10^{-34}\,\mathrm{J\,s}\) is extraordinarily small, a macroscopic object of mass \(1\,\mathrm{kg}\) moving at \(10\,\mathrm{m\,s^{-1}}\) has \(\lambda \approx 6.6 \times 10^{-35}\,\mathrm{m}\), far smaller than any nuclear dimension, making its wave nature unobservable.
+      </div>
+    </section>
+
+    <!-- CONCEPT 4 -->
+    <section class="concept-block" id="concept-uncertainty" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-label label-concept">Concept 4 · Uncertainty Principle</span>
+      <h3>Heisenberg's Uncertainty Principle</h3>
+      <p>In classical mechanics, a particle's position and momentum can in principle be measured simultaneously with arbitrary precision. In quantum mechanics, however, a localized particle must be represented by a wave packet formed by superposing waves of different wavelengths (and hence different momenta). Tightening the spatial width \(\Delta x\) of the wave packet inevitably broadens the spread in momentum \(\Delta p_x\).</p>
+
+      <div class="formula-box">
+        \[ \Delta x \cdot \Delta p_x \ge \frac{h}{4\pi} = \frac{\hbar}{2} \]
+        In terms of velocity (for constant mass \(m\)): \[ \Delta x \cdot \Delta v_x \ge \frac{h}{4\pi m} \]
+      </div>
+      <p>Here \(\Delta x\) and \(\Delta p_x\) represent the standard deviations (uncertainties) in simultaneous position and momentum measurements along the <strong>same</strong> coordinate axis. Note that \(\Delta x \cdot \Delta p_y\) has no fundamental lower bound because \(x\) and \(p_y\) are independent orthogonal components.</p>
+
+      <h4>Physical Implications and Exam Applications</h4>
+      <ul>
+        <li><strong>Intrinsic Quantum Property:</strong> The inequality is not a defect of measuring instruments; it is a fundamental limit of nature arising from wave-particle duality.</li>
+        <li><strong>Failure of Bohr Trajectories:</strong> In a hydrogen atom (\(r_1 \approx 0.53\,\mathrm{Å}\)), confining an electron to \(\Delta x \sim 10^{-10}\,\mathrm{m}\) forces \(\Delta v \ge \frac{h}{4\pi m_e \Delta x} \approx 5.8 \times 10^5\,\mathrm{m\,s^{-1}}\), which is comparable to the Bohr speed itself (\(2.19 \times 10^6\,\mathrm{m\,s^{-1}}\)). Therefore, a well-defined classical orbit \((r, v)\) does not exist; we must replace orbits with probability distributions (orbitals).</li>
+        <li><strong>Non-existence of Electrons Inside the Nucleus:</strong> Confining an electron inside a nuclear diameter (\(\Delta x \sim 10^{-14}\,\mathrm{m}\)) requires \(\Delta p \ge 5.3 \times 10^{-21}\,\mathrm{kg\,m\,s^{-1}}\), corresponding to a relativistic kinetic energy \(K \approx pc \sim 10\,\mathrm{MeV}\) or higher, far exceeding the binding energy of electrons in atoms and typical \(\beta\)-decay electron energies.</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 5 -->
+    <section class="concept-block" id="concept-quantum-numbers" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-label label-concept">Concept 5 · Quantum Mechanical Picture &amp; Quantum Numbers</span>
+      <h3>Qualitative Quantum Mechanical Picture and Quantum Numbers</h3>
+      <p>In the Schrödinger wave-mechanical model, the state of an electron in a hydrogen atom is described by a stationary-state wave function \(\psi(r, \theta, \phi)\), which separates into a radial part \(R_{n,l}(r)\) and an angular part \(Y_{l,m_l}(\theta, \phi)\):</p>
+      <div class="formula-box">
+        \[ \psi_{n,l,m_l}(r, \theta, \phi) = R_{n,l}(r)\,Y_{l,m_l}(\theta, \phi) \]
+      </div>
+      <p>The boundary conditions on \(\psi\) (single-valued, finite, continuous, and square-integrable) naturally generate three spatial quantum numbers \((n, l, m_l)\), while intrinsic electron spin introduces a fourth quantum number \(m_s\).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Quantum Number</th>
+            <th>Symbol</th>
+            <th>Allowed Values</th>
+            <th>Physical Significance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Principal</td>
+            <td>\(n\)</td>
+            <td>\(1, 2, 3, \dots\)</td>
+            <td>Determines shell, average orbital size, and energy in H-like atoms (\(E_n = -13.6 Z^2/n^2\,\mathrm{eV}\)).</td>
+          </tr>
+          <tr>
+            <td>Azimuthal (Orbital Angular Momentum)</td>
+            <td>\(l\)</td>
+            <td>\(0, 1, 2, \dots, n-1\)</td>
+            <td>Determines subshell (\(s, p, d, f\) for \(l=0,1,2,3\)), orbital shape, and magnitude of orbital angular momentum: \(L = \sqrt{l(l+1)}\,\frac{h}{2\pi}\).</td>
+          </tr>
+          <tr>
+            <td>Magnetic</td>
+            <td>\(m_l\)</td>
+            <td>\(-l, \dots, 0, \dots, +l\)</td>
+            <td>Determines spatial orientation of the orbital and the \(z\)-component of orbital angular momentum: \(L_z = m_l \frac{h}{2\pi}\). Total orbitals in a subshell \(= 2l + 1\).</td>
+          </tr>
+          <tr>
+            <td>Spin Magnetic</td>
+            <td>\(m_s\)</td>
+            <td>\(+\frac{1}{2}, -\frac{1}{2}\)</td>
+            <td>Intrinsic spin orientation; spin angular momentum magnitude \(S = \sqrt{s(s+1)}\,\frac{h}{2\pi}\) with \(s = \frac{1}{2}\), and \(S_z = m_s \frac{h}{2\pi}\).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Energy Degeneracy: Hydrogen vs. Multi-Electron Atoms</h4>
+      <ul>
+        <li><strong>Single-Electron Species (H, He<sup>+</sup>, Li<sup>2+</sup>):</strong> Because there is no electron-electron repulsion, the energy depends <em>only</em> on \(n\). All subshells with the same \(n\) are degenerate: \(1s &lt; 2s = 2p &lt; 3s = 3p = 3d &lt; 4s = 4p = 4d = 4f\). The total orbital degeneracy of shell \(n\) is \(n^2\), and maximum electron capacity is \(2n^2\).</li>
+        <li><strong>Multi-Electron Atoms:</strong> Inner electrons shield the nuclear charge, and orbitals with lower \(l\) penetrate closer to the nucleus (\(s &gt; p &gt; d &gt; f\) penetration). Consequently, energy depends on both \(n\) and \(l\), lifting degeneracy within a shell: for a given \(n\), \(ns &lt; np &lt; nd &lt; nf\).</li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 6 -->
+    <section class="concept-block" id="concept-orbitals" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-label label-concept">Concept 6 · Probability Density Plots &amp; Orbital Shapes</span>
+      <h3>Wave Functions, Probability Density Plots, Nodes, and Shapes of \(s, p, d\) Orbitals</h3>
+      <p>The wave function \(\psi\) itself has no direct physical meaning and can take positive or negative values (representing wave phase). By Max Born's statistical interpretation, \(|\psi(r,\theta,\phi)|^2\) gives the <strong>probability density</strong> (probability per unit volume) of finding the electron at a point.</p>
+
+      <h4>Radial Plots: \(R(r)\), \(R^2(r)\), and Radial Probability Distribution \(r^2 R^2(r)\)</h4>
+      <p>Write \(\psi=R_{n,l}(r)Y_{l,m}(\theta,\phi)\), with the angular function normalized so that \(\int |Y_{l,m}|^2\,d\Omega=1\). Integrating the probability density over a thin spherical shell gives the <strong>radial probability distribution</strong>:</p>
+      <div class="formula-box">
+        \[ P(r)\,dr = r^2 R_{n,l}^2(r)\,dr \]
+      </div>
+      <ul>
+        <li><strong>Behavior at the Nucleus (\(r = 0\)):</strong> Only \(s\)-orbitals (\(l = 0\)) have \(R_{n,0}(0) \ne 0\) and \(R_{n,0}^2(0) \ne 0\). For \(p, d, f\) orbitals (\(l \ge 1\)), \(R_{n,l}(0) = 0\). The radial probability distribution \(P(r) = r^2 R^2(r)\) is <strong>zero at \(r = 0\) for all orbitals</strong>.</li>
+        <li><strong>Nodes (where \(\psi = 0\) for \(0 &lt; r &lt; \infty\)):</strong>
+          <ul>
+            <li><strong>Radial (spherical) nodes:</strong> \(n - l - 1\). At a radial node, \(R_{n,l}(r) = 0\) and changes sign, so \(R^2(r)\) and \(P(r)\) touch zero.</li>
+            <li><strong>Angular nodes (nodal planes/cones):</strong> \(l\). Determined by \(Y_{l,m_l}(\theta, \phi) = 0\).</li>
+            <li><strong>Total nodes:</strong> \((n - l - 1) + l = n - 1\) (excluding \(r = 0\) and \(r \to \infty\)).</li>
+          </ul>
+        </li>
+        <li><strong>Most Probable Radius:</strong> For \(1s\) in hydrogen, \(P(r)\) has a single maximum at \(r = a_0 = 0.529\,\mathrm{Å}\). For \(2p\), \(P(r)\) peaks at \(4a_0\). For \(2s\), \(P(r)\) has a small inner peak and a larger outer peak at \((3 + \sqrt{5})a_0 \approx 5.24\,a_0\), separated by one radial node at \(r = 2a_0\).</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radial wave function, probability density, and radial probability distribution plots">
+          <rect x="0" y="0" width="640" height="280" fill="#F8FAFC" rx="6"/>
+          <!-- Panel 1: R(r) vs r for 1s and 2s -->
+          <text x="110" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">R(r) vs r (1s &amp; 2s)</text>
+          <line x1="30" y1="100" x2="195" y2="100" stroke="#64748B" stroke-width="1.2"/>
+          <line x1="30" y1="35" x2="30" y2="130" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="190" y="114" font-family="sans-serif" font-size="11" fill="#475569">r</text>
+          <!-- 1s R(r) -->
+          <path d="M 30 42 C 55 58, 90 92, 185 99" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- 2s R(r) crosses 0 -->
+          <path d="M 30 58 C 48 75, 65 100, 78 100 C 92 100, 105 118, 125 114 C 148 110, 165 102, 185 100" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <circle cx="78" cy="100" r="3.5" fill="#DC2626"/>
+          <text x="78" y="92" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#DC2626">node</text>
+          <text x="145" y="55" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">1s</text>
+          <text x="145" y="72" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">2s</text>
+
+          <!-- Panel 2: R^2(r) vs r for 2s and 2p -->
+          <text x="325" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">R²(r) vs r (2s &amp; 2p)</text>
+          <line x1="235" y1="115" x2="415" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="235" y1="35" x2="235" y2="120" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="410" y="128" font-family="sans-serif" font-size="11" fill="#475569">r</text>
+          <!-- 2s R^2(r) -->
+          <path d="M 235 45 C 252 65, 268 115, 282 115 C 296 115, 310 98, 330 102 C 355 107, 378 114, 405 115" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <!-- 2p R^2(r) starts at 0 -->
+          <path d="M 235 115 C 250 112, 270 72, 295 72 C 325 72, 355 106, 405 115" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <text x="360" y="55" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">2s (R²(0) ≠ 0)</text>
+          <text x="360" y="72" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">2p (R²(0) = 0)</text>
+
+          <!-- Panel 3: 4*pi*r^2*R^2(r) vs r for 1s, 2s, 2p -->
+          <text x="530" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">r²R²(r) vs r</text>
+          <line x1="445" y1="115" x2="625" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="445" y1="35" x2="445" y2="120" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="620" y="128" font-family="sans-serif" font-size="11" fill="#475569">r</text>
+          <!-- 1s peak -->
+          <path d="M 445 115 C 455 80, 465 42, 476 42 C 490 42, 508 105, 540 115" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- 2s two peaks -->
+          <path d="M 445 115 C 452 102, 458 95, 464 95 C 472 95, 478 115, 485 115 C 495 115, 515 62, 538 62 C 562 62, 588 106, 615 115" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <!-- 2p single wider peak -->
+          <path d="M 445 115 C 468 112, 495 55, 520 55 C 550 55, 578 105, 615 115" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="480" y="38" font-family="sans-serif" font-size="10" font-weight="bold" fill="#2563EB">1s</text>
+          <text x="546" y="56" font-family="sans-serif" font-size="10" font-weight="bold" fill="#0D9488">2s</text>
+          <text x="515" y="48" font-family="sans-serif" font-size="10" font-weight="bold" fill="#D97706">2p</text>
+
+          <!-- Bottom Panel: 3s radial probability distribution -->
+          <text x="320" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Radial Probability Distribution r²R²(r) for 3s (2 radial nodes, 3 maxima)</text>
+          <line x1="60" y1="255" x2="580" y2="255" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="175" x2="60" y2="260" stroke="#1E293B" stroke-width="1.5"/>
+          <path d="M 60 255 C 72 242, 82 232, 92 232 C 102 232, 112 255, 125 255 C 142 255, 165 212, 195 212 C 225 212, 245 255, 265 255 C 300 255, 350 180, 405 180 C 460 180, 515 245, 570 255" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+          <circle cx="125" cy="255" r="3.5" fill="#DC2626"/>
+          <circle cx="265" cy="255" r="3.5" fill="#DC2626"/>
+          <text x="125" y="272" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#DC2626">node 1</text>
+          <text x="265" y="272" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#DC2626">node 2</text>
+          <text x="575" y="270" font-family="sans-serif" font-size="11" fill="#475569">r</text>
+        </svg>
+        <div class="figure-caption"><strong>Figure 3:</strong> Qualitative plots of \(R(r)\), \(R^2(r)\), and \(r^2 R^2(r)\) for \(1s, 2s, 2p,\) and \(3s\) orbitals. Notice that \(s\)-orbitals have \(R(0) \ne 0\) while \(r^2 R^2(r)\) always starts at zero at \(r = 0\).</div>
+      </div>
+
+      <h4>Boundary-Surface Shapes of \(s, p,\) and \(d\) Orbitals</h4>
+      <ul>
+        <li><strong>\(s\)-Orbitals (\(l = 0, m_l = 0\)):</strong> Spherically symmetric around the nucleus; zero angular nodes. Size increases with \(n\), and higher \(ns\) orbitals contain \(n-1\) concentric spherical (radial) nodes.</li>
+        <li><strong>\(p\)-Orbitals (\(l = 1, m_l = -1, 0, +1\)):</strong> Three mutually perpendicular dumbbell-shaped orbitals (\(p_x, p_y, p_z\)), each having two lobes of opposite wave-function phase (\(+\) and \(-\)) separated by <strong>1 angular nodal plane</strong> passing through the nucleus (e.g., \(xy\)-plane for \(p_z\)). Note: \(p_z\) corresponds to \(m_l = 0\), while \(p_x, p_y\) are real linear combinations of \(m_l = \pm 1\).</li>
+        <li><strong>\(d\)-Orbitals (\(l = 2, m_l = -2, -1, 0, +1, +2\)):</strong> Five orbitals, each having <strong>2 angular nodes</strong>:
+          <ul>
+            <li>\(d_{xy}, d_{yz}, d_{xz}\) (the \(t_{2g}\) set in octahedral fields): Cloverleaf shapes with four lobes lying <em>between</em> the coordinate axes, separated by two perpendicular nodal planes (e.g., \(xz\) and \(yz\) planes for \(d_{xy}\)).</li>
+            <li>\(d_{x^2-y^2}\): Cloverleaf shape with four lobes directed <em>along</em> the \(x\) and \(y\) axes; two vertical nodal planes at \(45^\circ\) to the axes (\(x = \pm y\)).</li>
+            <li>\(d_{z^2}\) (\(m_l = 0\)): Two major lobes along the \(z\)-axis surrounded by an equatorial doughnut-shaped (toroidal) ring in the \(xy\)-plane of opposite phase. It has <strong>two conical angular nodes</strong> (at \(\theta \approx 54.7^\circ\) and \(125.3^\circ\) where \(3\cos^2\theta - 1 = 0\)), and zero planar nodal planes.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Boundary surface shapes of s, p, and d orbitals">
+          <rect x="0" y="0" width="640" height="200" fill="#F8FAFC" rx="6"/>
+
+          <!-- 1. s orbital -->
+          <circle cx="70" cy="95" r="34" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="70" y="99" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E40AF">+</text>
+          <text x="70" y="165" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">s orbital</text>
+          <text x="70" y="182" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">0 angular nodes</text>
+
+          <!-- 2. p_z orbital -->
+          <line x1="150" y1="95" x2="230" y2="95" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="190" y1="35" x2="190" y2="150" stroke="#64748B" stroke-width="1"/>
+          <ellipse cx="190" cy="65" rx="16" ry="28" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <ellipse cx="190" cy="125" rx="16" ry="28" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="190" y="69" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">+</text>
+          <text x="190" y="129" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#115E59">−</text>
+          <text x="190" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">p_z orbital</text>
+          <text x="190" y="183" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">1 nodal plane (xy)</text>
+
+          <!-- 3. d_xy orbital -->
+          <line x1="275" y1="95" x2="375" y2="95" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="325" y1="45" x2="325" y2="145" stroke="#64748B" stroke-width="1" stroke-dasharray="3,3"/>
+          <ellipse cx="348" cy="72" rx="18" ry="11" transform="rotate(-45 348 72)" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="302" cy="118" rx="18" ry="11" transform="rotate(-45 302 118)" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="302" cy="72" rx="18" ry="11" transform="rotate(45 302 72)" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+          <ellipse cx="348" cy="118" rx="18" ry="11" transform="rotate(45 348 118)" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="325" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">d_xy orbital</text>
+          <text x="325" y="183" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">2 nodal planes</text>
+
+          <!-- 4. d_{x^2-y^2} orbital -->
+          <line x1="405" y1="95" x2="505" y2="95" stroke="#64748B" stroke-width="1"/>
+          <line x1="455" y1="45" x2="455" y2="145" stroke="#64748B" stroke-width="1"/>
+          <ellipse cx="480" cy="95" rx="20" ry="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="430" cy="95" rx="20" ry="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="455" cy="70" rx="11" ry="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+          <ellipse cx="455" cy="120" rx="11" ry="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="455" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">d_(x²−y²) orbital</text>
+          <text x="455" y="183" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">along x, y axes</text>
+
+          <!-- 5. d_{z^2} orbital -->
+          <line x1="575" y1="35" x2="575" y2="150" stroke="#64748B" stroke-width="1"/>
+          <ellipse cx="575" cy="64" rx="14" ry="26" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="575" cy="126" rx="14" ry="26" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+          <ellipse cx="575" cy="95" rx="26" ry="9" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="575" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">+</text>
+          <text x="575" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">+</text>
+          <text x="575" y="99" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#115E59">−</text>
+          <text x="575" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">d_z² orbital</text>
+          <text x="575" y="183" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">2 conical nodes</text>
+        </svg>
+        <div class="figure-caption"><strong>Figure 4:</strong> Boundary-surface representations of \(s\), \(p_z\), \(d_{xy}\), \(d_{x^2-y^2}\), and \(d_{z^2}\) orbitals showing wave-function phase signs (\(+\) / \(-\)) and nodal geometry.</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 7 -->
+    <section class="concept-block" id="concept-filling" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="5,6">
+      <span class="block-label label-concept">Concept 7 · Electron Configuration Rules</span>
+      <h3>Aufbau Principle, Pauli's Exclusion Principle, and Hund's Rule</h3>
+      <p>Building the ground-state electronic configuration of a multi-electron atom requires three fundamental rules that govern orbital energy ordering, occupancy limits, and spin alignment.</p>
+
+      <h4>1. Aufbau Principle and the \((n + l)\) Rule</h4>
+      <p>In the ground state of an atom, electrons occupy orbitals in order of increasing energy. For neutral multi-electron atoms, the relative energy of subshells follows the <strong>\((n + l)\) rule</strong> (Madelung's rule):</p>
+      <ul>
+        <li>Orbitals with a <strong>lower value of \((n + l)\)</strong> have lower energy and are filled first.</li>
+        <li>If two orbitals have the <strong>same \((n + l)\)</strong>, the orbital with the <strong>lower \(n\)</strong> has lower energy and is filled first.</li>
+      </ul>
+      <p>This produces the filling sequence: \(1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p &lt; 5s &lt; 4d &lt; 5p &lt; 6s &lt; 4f &lt; 5d &lt; 6p &lt; 7s\). Notice that \(4s\) (\(n+l = 4+0 = 4\)) fills before \(3d\) (\(n+l = 3+2 = 5\)).</p>
+      <div class="note-box">
+        <strong>Crucial Ionization Distinction:</strong> Although \(4s\) is filled before \(3d\) in neutral \(3d\)-block atoms (Sc to Zn), once \(3d\) electrons are present, the effective nuclear charge experienced by \(3d\) pulls it lower in energy than \(4s\). Consequently, when forming cations (e.g., \(\mathrm{Fe} \to \mathrm{Fe}^{2+}\)), electrons are <strong>removed from the outermost \(4s\) subshell first</strong>.
+      </div>
+
+      <h4>2. Pauli's Exclusion Principle</h4>
+      <p>No two electrons in the same atom can have the exact same set of all four quantum numbers \((n, l, m_l, m_s)\). Because \(m_s\) can take only two values (\(+\frac{1}{2}\) and \(-\frac{1}{2}\)), a single orbital defined by \((n, l, m_l)\) can hold <strong>at most two electrons</strong>, and they must have <strong>opposite (antiparallel) spins</strong>.</p>
+
+      <h4>3. Hund's Rule of Maximum Multiplicity</h4>
+      <p>When filling degenerate orbitals of the same subshell (such as the three \(2p\) or five \(3d\) orbitals), electron pairing does not occur until every degenerate orbital in that subshell is singly occupied with <strong>parallel spins</strong>. This maximizes total spin \(S = \sum m_s\) and spin multiplicity \((2S + 1)\) because:</p>
+      <ul>
+        <li>Parallel spins stay farther apart on average (quantum mechanical spin correlation), reducing inter-electronic Coulombic repulsion.</li>
+        <li>Parallel-spin electrons in degenerate orbitals gain stabilizing <strong>exchange energy</strong>, proportional to the number of pairs of parallel spins: \(\binom{k}{2} = \frac{k(k-1)}{2}\) for \(k\) parallel-spin electrons.</li>
+      </ul>
+
+      <h4>Exceptions: Chromium (\(Z = 24\)) and Copper (\(Z = 29\))</h4>
+      <p>Half-filled (\(d^5\)) and completely filled (\(d^{10}\)) subshells possess extra stability due to symmetrical charge distribution and maximum exchange energy. Because \(4s\) and \(3d\) are very close in energy:</p>
+      <ul>
+        <li>\(\mathrm{Cr}\) (\(Z = 24\)): \([\mathrm{Ar}]\,3d^5 4s^1\) (6 unpaired electrons, spin-only magnetic moment \(\mu = \sqrt{6(6+2)} = \sqrt{48}\,\mathrm{BM} \approx 6.93\,\mathrm{BM}\)), rather than \([\mathrm{Ar}]\,3d^4 4s^2\).</li>
+        <li>\(\mathrm{Cu}\) (\(Z = 29\)): \([\mathrm{Ar}]\,3d^{10} 4s^1\) (1 unpaired electron, \(\mu = \sqrt{3}\,\mathrm{BM} \approx 1.73\,\mathrm{BM}\)), rather than \([\mathrm{Ar}]\,3d^9 4s^2\).</li>
+      </ul>
+      <p>In general, the spin-only magnetic moment of a species with \(n_{\text{unp}}\) unpaired electrons is \(\mu = \sqrt{n_{\text{unp}}(n_{\text{unp}} + 2)}\,\mathrm{BM}\) (Bohr magnetons).</p>
+    </section>
+
+    <h2>3. Worked Examples</h2>
+
+    <!-- EXAMPLE 1 -->
+    <article class="example-block" id="ex1" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="block-label label-example">Worked Example 1 · Bohr Model &amp; Spectrum</span>
+      <h4>Matching Spectral Transitions Across Hydrogen-Like Species</h4>
+      <p><strong>Problem:</strong> An electron in a \(\mathrm{He}^+\) ion (\(Z = 2\)) undergoes an emission transition from \(n_2 = 4\) to \(n_1 = 2\). (a) Calculate the energy (in \(\mathrm{eV}\)) and wavelength (in \(\mathrm{nm}\)) of the emitted photon. (b) Identify the transition in a neutral hydrogen atom (\(Z = 1\)) that emits a photon of the exact same wavelength (assuming infinite nuclear mass).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Using the Bohr energy formula \(E_n = -13.6 \frac{Z^2}{n^2}\,\mathrm{eV}\) with \(Z = 2\):</p>
+      \[ \Delta E = 13.6 \times 2^2 \left(\frac{1}{2^2} - \frac{1}{4^2}\right) = 54.4 \left(\frac{1}{4} - \frac{1}{16}\right) = 54.4 \times \frac{3}{16} = 10.2\,\mathrm{eV} \]
+      <p>Using \(hc \approx 1240\,\mathrm{eV\cdot nm}\):</p>
+      \[ \lambda = \frac{hc}{\Delta E} \approx \frac{1240}{10.2} \approx 121.6\,\mathrm{nm} \]
+      <p>(b) For the same wavelength in hydrogen (\(Z = 1\)), the wavenumber \(\bar{\nu}\) must match:</p>
+      \[ R_H (1)^2 \left(\frac{1}{n_1'^2} - \frac{1}{n_2'^2}\right) = R_H (2)^2 \left(\frac{1}{2^2} - \frac{1}{4^2}\right) = R_H \left(\frac{1}{1^2} - \frac{1}{2^2}\right) \]
+      <p>Hence \(n_2' = 2 \to n_1' = 1\) (the first line of the Lyman series in hydrogen, Lyman-\(\alpha\)).</p>
+    </article>
+
+    <!-- EXAMPLE 2 -->
+    <article class="example-block" id="ex2" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="block-label label-example">Worked Example 2 · Hydrogen Emission Cascades</span>
+      <h4>Excitation by Monochromatic Radiation and Counting Spectral Lines</h4>
+      <p><strong>Problem:</strong> A sample of hydrogen atoms in the ground state (\(n = 1\)) absorbs monochromatic photons of energy \(12.75\,\mathrm{eV}\). (a) To which level \(n\) are the atoms excited? (b) How many distinct spectral lines are observed in the resulting emission spectrum, and how many of them lie in the Paschen series?</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Ground-state energy is \(E_1 = -13.6\,\mathrm{eV}\). After absorbing \(12.75\,\mathrm{eV}\), the new energy is:</p>
+      \[ E_n = -13.6 + 12.75 = -0.85\,\mathrm{eV} \]
+      <p>Setting \(-13.6 / n^2 = -0.85\) gives \(n^2 = 16 \implies n = 4\).</p>
+      <p>(b) For a large sample relaxing from \(n_2 = 4\) to \(n_1 = 1\), the maximum number of distinct emission lines is:</p>
+      \[ N_{\max} = \frac{4(4 - 1)}{2} = 6 \]
+      <p>These 6 transitions are: \(4 \to 3\), \(4 \to 2\), \(4 \to 1\), \(3 \to 2\), \(3 \to 1\), and \(2 \to 1\). Only transitions ending at \(n_1 = 3\) belong to the Paschen series, so there is exactly <strong>1</strong> Paschen line (\(4 \to 3\)).</p>
+    </article>
+
+    <!-- EXAMPLE 3 -->
+    <article class="example-block" id="ex3" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="block-label label-example">Worked Example 3 · de Broglie Wavelength &amp; Bohr Orbits</span>
+      <h4>Ratio of de Broglie Wavelengths in Different Hydrogen-Like Ions</h4>
+      <p><strong>Problem:</strong> Find the ratio of the de Broglie wavelength of an electron in the \(n = 2\) orbit of a hydrogen atom to that of an electron in the \(n = 3\) orbit of a \(\mathrm{Li}^{2+}\) ion (\(Z = 3\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>From the standing-wave quantization condition \(2\pi r_n = n\lambda_n\), we have \(\lambda_n = \frac{2\pi r_n}{n}\). Since \(r_n = a_0 \frac{n^2}{Z}\), it follows that:</p>
+      \[ \lambda_n = \frac{2\pi a_0 n}{Z} \implies \lambda_n \propto \frac{n}{Z} \]
+      <p>(Equivalently, \(\lambda = \frac{h}{m_e v_n}\) and \(v_n \propto \frac{Z}{n}\), giving the same scaling \(\lambda_n \propto \frac{n}{Z}\).) Therefore:</p>
+      \[ \frac{\lambda_{\mathrm{H},\,n=2}}{\lambda_{\mathrm{Li}^{2+},\,n=3}} = \frac{2 / 1}{3 / 3} = \frac{2}{1} = 2 \]
+    </article>
+
+    <!-- EXAMPLE 4 -->
+    <article class="example-block" id="ex4" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="block-label label-example">Worked Example 4 · Heisenberg Uncertainty Principle</span>
+      <h4>Minimum Uncertainty in Speed for a Confined Electron</h4>
+      <p><strong>Problem:</strong> An electron is localized within a one-dimensional region of width \(\Delta x = 1.0\,\mathrm{Å}\) (\(1.0 \times 10^{-10}\,\mathrm{m}\)). Calculate the minimum possible uncertainty in its speed \(\Delta v_x\) (take \(h = 6.626 \times 10^{-34}\,\mathrm{J\,s}\), \(m_e = 9.109 \times 10^{-31}\,\mathrm{kg}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>From Heisenberg's uncertainty relation \(\Delta x \cdot \Delta p_x \ge \frac{h}{4\pi}\) with \(\Delta p_x = m_e \Delta v_x\):</p>
+      \[ (\Delta v_x)_{\min} = \frac{h}{4\pi m_e \Delta x} = \frac{6.626 \times 10^{-34}}{4\pi (9.109 \times 10^{-31})(1.0 \times 10^{-10})} \approx 5.79 \times 10^5\,\mathrm{m\,s^{-1}} \]
+      <p>This speed uncertainty is non-relativistic (\(v \ll c\)) yet roughly \(26\%\) of the first Bohr orbital speed, demonstrating why classical trajectories break down at the atomic scale.</p>
+    </article>
+
+    <!-- EXAMPLE 5 -->
+    <article class="example-block" id="ex5" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="block-label label-example">Worked Example 5 · Quantum Numbers &amp; Radial Nodes</span>
+      <h4>Identifying Orbitals from Angular Momentum and Node Counts</h4>
+      <p><strong>Problem:</strong> An electron in a hydrogen atom occupies an orbital with orbital angular momentum \(L = \sqrt{6}\,\frac{h}{2\pi}\) and has 2 radial nodes. (a) Identify the subshell. (b) Determine the total number of nodes and the number of angular nodes. (c) How many degenerate orbitals in this subshell have \(|m_l| = 1\)?</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Using \(L = \sqrt{l(l+1)}\,\frac{h}{2\pi} = \sqrt{6}\,\frac{h}{2\pi}\), we obtain \(l(l+1) = 6 \implies l = 2\) (a \(d\)-subshell). Since radial nodes \(= n - l - 1 = 2\), we get \(n - 2 - 1 = 2 \implies n = 5\). Thus, the subshell is <strong>\(5d\)</strong>.</p>
+      <p>(b) Angular nodes \(= l = 2\). Total nodes \(= n - 1 = 5 - 1 = 4\) (which agrees with \(2 + 2 = 4\)).</p>
+      <p>(c) For \(l = 2\), \(m_l \in \{-2, -1, 0, +1, +2\}\). Two orbitals satisfy \(|m_l| = 1\) (namely \(m_l = -1\) and \(m_l = +1\)).</p>
+    </article>
+
+    <!-- EXAMPLE 6 -->
+    <article class="example-block" id="ex6" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="block-label label-example">Worked Example 6 · Orbital Shapes &amp; Nodal Topology</span>
+      <h4>Comparing Nodal Planes and Cones in \(3p\) and \(3d\) Orbitals</h4>
+      <p><strong>Problem:</strong> Compare the nodal surfaces of the \(3p_z\), \(3d_{xz}\), and \(3d_{z^2}\) orbitals in a hydrogen atom by specifying the number of spherical (radial) nodes, planar angular nodes, and conical angular nodes for each.</p>
+      <p><strong>Solution:</strong></p>
+      <ul>
+        <li><strong>\(3p_z\) (\(n=3, l=1\)):</strong> Radial nodes \(= 3 - 1 - 1 = 1\) (one spherical node). Angular nodes \(= 1\), which is the \(xy\)-plane (1 planar node, 0 conical nodes).</li>
+        <li><strong>\(3d_{xz}\) (\(n=3, l=2\)):</strong> Radial nodes \(= 3 - 2 - 1 = 0\). Angular nodes \(= 2\), which are the \(xy\)-plane and the \(yz\)-plane (2 planar nodes, 0 conical nodes).</li>
+        <li><strong>\(3d_{z^2}\) (\(n=3, l=2\)):</strong> Radial nodes \(= 3 - 2 - 1 = 0\). Angular nodes \(= 2\), both of which are cones around the \(z\)-axis where \(3\cos^2\theta - 1 = 0\) (0 planar nodes, 2 conical nodes).</li>
+      </ul>
+    </article>
+
+    <!-- EXAMPLE 7 -->
+    <article class="example-block" id="ex7" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <span class="block-label label-example">Worked Example 7 · Aufbau, Pauli, Hund &amp; Magnetic Moment</span>
+      <h4>Electronic Configuration and Spin Multiplicity of \(\mathrm{Cr}^{3+}\) and \(\mathrm{Fe}^{2+}\)</h4>
+      <p><strong>Problem:</strong> Write the ground-state electronic configurations of \(\mathrm{Cr}^{3+}\) (\(Z = 24\)) and \(\mathrm{Fe}^{2+}\) (\(Z = 26\)), determine the number of unpaired electrons in each, and calculate their spin-only magnetic moments (in \(\mathrm{BM}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <ul>
+        <li><strong>\(\mathrm{Cr}^{3+}\) (\(Z = 24\), 21 electrons):</strong> Neutral \(\mathrm{Cr}\) is \([\mathrm{Ar}]\,3d^5 4s^1\). Removing 3 electrons (first the \(4s^1\) electron, then two \(3d\) electrons) gives \([\mathrm{Ar}]\,3d^3\). By Hund's rule, the 3 electrons occupy three separate \(3d\) orbitals with parallel spins, so \(n_{\text{unp}} = 3\).
+          \[ \mu = \sqrt{3(3+2)} = \sqrt{15} \approx 3.87\,\mathrm{BM} \]
+        </li>
+        <li><strong>\(\mathrm{Fe}^{2+}\) (\(Z = 26\), 24 electrons):</strong> Neutral \(\mathrm{Fe}\) is \([\mathrm{Ar}]\,3d^6 4s^2\). Removing the two \(4s\) electrons first gives \([\mathrm{Ar}]\,3d^6\). By Pauli's principle and Hund's rule, the five \(3d\) orbitals hold one paired set and four singly occupied orbitals, so \(n_{\text{unp}} = 4\).
+          \[ \mu = \sqrt{4(4+2)} = \sqrt{24} \approx 4.90\,\mathrm{BM} \]
+        </li>
+      </ul>
+    </article>
+
+    <h2>4. Practice Questions</h2>
+    <p><em>Instructions:</em> These are original JEE Advanced-style practice questions. For <strong>Single-Correct</strong> questions, choose the one best option. For <strong>Multiple-Correct</strong> questions, one or more than one option may be correct. For <strong>Numerical</strong> questions, report the exact integer or decimal to the precision requested. For <strong>Matching</strong> questions, match each item in Column I to the appropriate property in Column II.</p>
+
+    <!-- Q1 -->
+    <article class="question-block" id="q1" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-label label-question">Question 1</span>
+      <div class="q-meta">Type: Single-Correct · Difficulty: Easy</div>
+      <p>The ionization energy of a hydrogen atom in its ground state is \(13.6\,\mathrm{eV}\). What is the energy required to excite an electron in a \(\mathrm{Li}^{2+}\) ion (\(Z = 3\)) from its ground state (\(n = 1\)) to the second excited state (\(n = 3\))?</p>
+      <ul class="options-list">
+        <li>(A) \(12.09\,\mathrm{eV}\)</li>
+        <li>(B) \(108.8\,\mathrm{eV}\)</li>
+        <li>(C) \(122.4\,\mathrm{eV}\)</li>
+        <li>(D) \(91.8\,\mathrm{eV}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(108.8\,\mathrm{eV}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The second excited state corresponds to \(n = 3\). For \(\mathrm{Li}^{2+}\) (\(Z = 3\)), \(E_n = -13.6 \frac{Z^2}{n^2}\,\mathrm{eV} = -\frac{122.4}{n^2}\,\mathrm{eV}\). Thus, \(E_1 = -122.4\,\mathrm{eV}\) and \(E_3 = -122.4 / 9 = -13.6\,\mathrm{eV}\). The required excitation energy is \(\Delta E = E_3 - E_1 = -13.6 - (-122.4) = 108.8\,\mathrm{eV}\).
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-block" id="q2" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-label label-question">Question 2</span>
+      <div class="q-meta">Type: Multiple-Correct · Difficulty: Medium</div>
+      <p>According to Bohr's model for hydrogen-like species of atomic number \(Z\) (assuming a stationary, infinitely heavy nucleus), which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The ratio of kinetic energy to potential energy in any stationary orbit is \(-\frac{1}{2}\).</li>
+        <li>(B) The orbital time period \(T_n\) is proportional to \(\frac{n^3}{Z^2}\).</li>
+        <li>(C) The magnitude of orbital angular momentum is proportional to \(Z\).</li>
+        <li>(D) The magnetic field produced at the nucleus due to the revolving electron scales as \(\frac{Z^3}{n^5}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) Since \(U_n = -2K_n\), the ratio \(K_n / U_n = -1/2\). Correct.</li>
+          <li>(B) \(T_n = \frac{2\pi r_n}{v_n}\). Since \(r_n \propto n^2/Z\) and \(v_n \propto Z/n\), \(T_n \propto \frac{n^3}{Z^2}\). Correct.</li>
+          <li>(C) \(L_n = \frac{nh}{2\pi}\) depends only on \(n\), not on \(Z\). Incorrect.</li>
+          <li>(D) By Biot-Savart law at the center of a circular current loop, \(B \propto \frac{I}{r_n} \propto \frac{1}{T_n r_n} \propto \frac{Z^2/n^3}{n^2/Z} = \frac{Z^3}{n^5}\). Correct.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-block" id="q3" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-label label-question">Question 3</span>
+      <div class="q-meta">Type: Numerical (Integer) · Difficulty: Easy</div>
+      <p>A large sample of hydrogen atoms is excited to the \(n = 5\) energy level. When the atoms relax back to the ground state (\(n = 1\)), how many distinct spectral lines are emitted in the visible/Balmer region (\(n_1 = 2\))?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Total distinct emission lines from \(n = 5\) to \(n = 1\) is \(5 \times 4 / 2 = 10\). The Balmer series consists of all transitions ending at \(n_1 = 2\). From \(n_2 = 5\), the transitions ending at \(n_1 = 2\) are \(5 \to 2\), \(4 \to 2\), and \(3 \to 2\), giving <strong>3</strong> lines.
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-block" id="q4" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="block-label label-question">Question 4</span>
+      <div class="q-meta">Type: Single-Correct · Difficulty: Hard</div>
+      <p>In a hydrogen atom, an electron transitions from \(n = 3\) to \(n = 1\), emitting a photon. The photon encounters a stationary ground-state \(\mathrm{He}^+\) ion. Which outcome is possible? Take the hydrogen ground-state ionization energy as \(13.6\,\mathrm{eV}\).</p>
+      <ul class="options-list">
+        <li>(A) The photon cannot ionize the ion.</li>
+        <li>(B) \(1.48\,\mathrm{Å}\)</li>
+        <li>(C) \(1.98\,\mathrm{Å}\)</li>
+        <li>(D) \(2.45\,\mathrm{Å}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The emitted photon has energy \(13.6(1-1/9) \approx 12.09\,\mathrm{eV}\). The ground-state ionization energy of \(\mathrm{He}^+\) is \(4(13.6) = 54.4\,\mathrm{eV}\). The photon has insufficient energy to ionize the ion, so no electron is ejected and the wavelengths in the other options do not apply.
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-block" id="q5" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-label label-question">Question 5</span>
+      <div class="q-meta">Type: Single-Correct · Difficulty: Easy</div>
+      <p>A proton (\(m_p \approx 1\,\mathrm{u}\), charge \(+e\)) and an \(\alpha\)-particle (\(m_\alpha \approx 4\,\mathrm{u}\), charge \(+2e\)) are both accelerated from rest through the same electrostatic potential difference \(V\). What is the ratio of their de Broglie wavelengths, \(\frac{\lambda_p}{\lambda_\alpha}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(2\sqrt{2}\)</li>
+        <li>(B) \(\sqrt{2}\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(\frac{1}{2\sqrt{2}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(2\sqrt{2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The de Broglie wavelength of a particle of mass \(m\) and charge \(q\) accelerated from rest through potential \(V\) is \(\lambda = \frac{h}{\sqrt{2mqV}}\). For the same \(V\), \(\lambda \propto \frac{1}{\sqrt{mq}}\). Therefore:
+        \[ \frac{\lambda_p}{\lambda_\alpha} = \sqrt{\frac{m_\alpha q_\alpha}{m_p q_p}} = \sqrt{\frac{4 \times 2}{1 \times 1}} = \sqrt{8} = 2\sqrt{2} \]
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-block" id="q6" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="block-label label-question">Question 6</span>
+      <div class="q-meta">Type: Multiple-Correct · Difficulty: Medium</div>
+      <p>For an electron in the \(n\)-th stationary Bohr orbit of a hydrogen-like ion of atomic number \(Z\), let \(\lambda_n\) be its de Broglie wavelength and \(r_n\) be the orbit radius. Which of the following statements is/are true?</p>
+      <ul class="options-list">
+        <li>(A) The circumference of the \(n\)-th orbit equals \(n\lambda_n\).</li>
+        <li>(B) For a fixed \(Z\), \(\lambda_n\) increases linearly with \(n\).</li>
+        <li>(C) The de Broglie wavelength of an electron in the \(n=2\) orbit of \(\mathrm{He}^+\) equals that in the \(n=1\) orbit of \(\mathrm{H}\).</li>
+        <li>(D) The ratio of \(\lambda_n\) to the Bohr radius \(a_0\) is \(\frac{2\pi n}{Z}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) From de Broglie's standing-wave condition, \(2\pi r_n = n\lambda_n\). Correct.</li>
+          <li>(B) Since \(r_n = a_0 \frac{n^2}{Z}\), we have \(\lambda_n = \frac{2\pi r_n}{n} = \frac{2\pi a_0 n}{Z}\), which is linear in \(n\) for fixed \(Z\). Correct.</li>
+          <li>(C) For \(\mathrm{He}^+\) (\(Z=2, n=2\)), \(\frac{n}{Z} = \frac{2}{2} = 1\). For \(\mathrm{H}\) (\(Z=1, n=1\)), \(\frac{n}{Z} = \frac{1}{1} = 1\). Thus their de Broglie wavelengths are equal. Correct.</li>
+          <li>(D) Directly from \(\lambda_n = \frac{2\pi a_0 n}{Z}\), we get \(\frac{\lambda_n}{a_0} = \frac{2\pi n}{Z}\). Correct.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-block" id="q7" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="block-label label-question">Question 7</span>
+      <div class="q-meta">Type: Single-Correct · Difficulty: Medium</div>
+      <p>If the minimum uncertainty in measuring the position of a moving particle of momentum \(p\) is equal to its de Broglie wavelength (\(\Delta x = \lambda\)), what is the minimum fractional uncertainty in its velocity, \(\frac{\Delta v}{v}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{4\pi}\)</li>
+        <li>(B) \(\frac{1}{2\pi}\)</li>
+        <li>(C) \(\frac{1}{\pi}\)</li>
+        <li>(D) \(\frac{1}{8\pi}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{1}{4\pi}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By Heisenberg's uncertainty principle, \(\Delta x \cdot \Delta p \ge \frac{h}{4\pi}\). Given \(\Delta x = \lambda = \frac{h}{p}\) and \(\Delta p = m\Delta v\), \(p = mv\):
+        \[ \left(\frac{h}{mv}\right)(m\Delta v) \ge \frac{h}{4\pi} \implies \frac{\Delta v}{v} \ge \frac{1}{4\pi} \]
+        Hence, the minimum fractional uncertainty in velocity is \(\frac{1}{4\pi}\).
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-block" id="q8" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-label label-question">Question 8</span>
+      <div class="q-meta">Type: Numerical (Decimal to 2 places) · Difficulty: Medium</div>
+      <p>An electron is confined within a region of width \(\Delta x = 0.50\,\mathrm{Å}\) (\(5.0 \times 10^{-11}\,\mathrm{m}\)). Using \(h = 6.626 \times 10^{-34}\,\mathrm{J\,s}\) and \(m_e = 9.109 \times 10^{-31}\,\mathrm{kg}\), calculate the minimum uncertainty in its speed in units of \(10^6\,\mathrm{m\,s^{-1}}\) (give your answer to two decimal places).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1.16</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \((\Delta v)_{\min} = \frac{h}{4\pi m_e \Delta x}\):
+        \[ (\Delta v)_{\min} = \frac{6.626 \times 10^{-34}}{4\pi \times 9.109 \times 10^{-31} \times 5.0 \times 10^{-11}} \approx 1.158 \times 10^6\,\mathrm{m\,s^{-1}} \]
+        In units of \(10^6\,\mathrm{m\,s^{-1}}\), this is \(1.16\).
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-block" id="q9" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-label label-question">Question 9</span>
+      <div class="q-meta">Type: Multiple-Correct · Difficulty: Medium</div>
+      <p>Which of the following statements regarding the quantum numbers and energy levels of a hydrogen atom is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The quantum number set \((n=3, l=2, m_l=-2, m_s=+1/2)\) represents a valid state.</li>
+        <li>(B) In a hydrogen atom, the \(3s\), \(3p\), and \(3d\) orbitals are all degenerate.</li>
+        <li>(C) The orbital angular momentum of an electron in a \(4f\) orbital is \(\sqrt{12}\,\frac{h}{2\pi}\).</li>
+        <li>(D) The maximum number of orbitals in the \(n = 4\) shell is \(32\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) For \(n=3\), \(l=2\) is allowed (\(0 \le l \le n-1\)), \(m_l=-2\) is allowed (\(-l \le m_l \le +l\)), and \(m_s=+1/2\) is valid. Correct.</li>
+          <li>(B) In a single-electron hydrogen atom, energy depends solely on \(n\), so \(3s, 3p, 3d\) have the same energy. Correct.</li>
+          <li>(C) For an \(f\) orbital, \(l=3\), so \(L = \sqrt{3(3+1)}\,\frac{h}{2\pi} = \sqrt{12}\,\frac{h}{2\pi}\). Correct.</li>
+          <li>(D) The number of orbitals in shell \(n\) is \(n^2 = 4^2 = 16\) (32 is the maximum number of <em>electrons</em>). Incorrect.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-block" id="q10" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-label label-question">Question 10</span>
+      <div class="q-meta">Type: Single-Correct · Difficulty: Hard</div>
+      <p>Consider the radial wave function \(R(r)\), radial probability density \(R^2(r)\), and radial probability distribution \(P(r) = r^2 R^2(r)\) for the \(2s\) and \(2p\) orbitals of a hydrogen atom. Which of the following statements is <strong>incorrect</strong>?</p>
+      <ul class="options-list">
+        <li>(A) At \(r = 0\), \(R_{2s}^2(0) \ne 0\) whereas \(R_{2p}^2(0) = 0\).</li>
+        <li>(B) At \(r = 0\), \(P(r) = 0\) for both \(2s\) and \(2p\) orbitals.</li>
+        <li>(C) The \(P(r)\) plot for \(2s\) shows two maxima separated by one radial node.</li>
+        <li>(D) The \(P(r)\) plot for \(2p\) shows one maximum and one radial node at \(r = 2a_0\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) True: \(s\)-orbitals have non-zero density at the nucleus, while \(p\)-orbitals have a node at \(r=0\).</li>
+          <li>(B) True: Because of the \(r^2\) factor, \(P(0) = 0\) for all orbitals.</li>
+          <li>(C) True: \(2s\) has \(n - l - 1 = 2 - 0 - 1 = 1\) radial node, giving two maxima in \(P(r)\).</li>
+          <li>(D) False: For \(2p\) (\(n=2, l=1\)), the number of radial nodes is \(n - l - 1 = 2 - 1 - 1 = 0\). Thus \(2p\) has no radial node.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-block" id="q11" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-label label-question">Question 11</span>
+      <div class="q-meta">Type: Numerical (Integer) · Difficulty: Medium</div>
+      <p>An orbital in a hydrogen atom has 2 radial nodes and an orbital angular momentum of \(\sqrt{6}\,\frac{h}{2\pi}\). What is the value of \((n + l)\) for this orbital?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 7</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> From \(L = \sqrt{l(l+1)}\,\frac{h}{2\pi} = \sqrt{6}\,\frac{h}{2\pi}\), we get \(l(l+1) = 6 \implies l = 2\). Since radial nodes \(= n - l - 1 = 2\), we have \(n - 2 - 1 = 2 \implies n = 5\). Therefore, \(n + l = 5 + 2 = 7\).
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-block" id="q12" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-label label-question">Question 12</span>
+      <div class="q-meta">Type: Matching · Difficulty: Medium</div>
+      <p>Match each orbital in <strong>Column I</strong> with its correct nodal/geometric description in <strong>Column II</strong>.</p>
+      <table>
+        <thead>
+          <tr><th>Column I (Orbital)</th><th>Column II (Description)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>(P) \(3s\)</td><td>(1) Two perpendicular nodal planes; lobes between axes</td></tr>
+          <tr><td>(Q) \(3p_z\)</td><td>(2) Two conical angular nodes; zero radial nodes</td></tr>
+          <tr><td>(R) \(3d_{xy}\)</td><td>(3) Two spherical radial nodes; zero angular nodes</td></tr>
+          <tr><td>(S) \(3d_{z^2}\)</td><td>(4) One spherical radial node and one nodal plane (\(xy\))</td></tr>
+        </tbody>
+      </table>
+      <div class="answer-box" data-tutorial-part="answer">Answer: P → 3, Q → 4, R → 1, S → 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>\(3s\) (\(n=3, l=0\)): \(3-0-1 = 2\) radial nodes, \(0\) angular nodes \(\implies\) (3).</li>
+          <li>\(3p_z\) (\(n=3, l=1\)): \(3-1-1 = 1\) radial node, \(1\) angular nodal plane (\(xy\)-plane) \(\implies\) (4).</li>
+          <li>\(3d_{xy}\) (\(n=3, l=2\)): \(0\) radial nodes, \(2\) perpendicular nodal planes (\(xz\) and \(yz\)) with lobes between \(x\) and \(y\) axes \(\implies\) (1).</li>
+          <li>\(3d_{z^2}\) (\(n=3, l=2\)): \(0\) radial nodes, \(2\) conical angular nodes around the \(z\)-axis \(\implies\) (2).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-block" id="q13" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+      <span class="block-label label-question">Question 13</span>
+      <div class="q-meta">Type: Single-Correct · Difficulty: Easy</div>
+      <p>According to the Aufbau principle and the \((n+l)\) rule for a neutral multi-electron atom, what is the correct order of increasing energy among the subshells \(4d\), \(5p\), \(5s\), and \(4f\)?</p>
+      <ul class="options-list">
+        <li>(A) \(5s &lt; 4d &lt; 5p &lt; 4f\)</li>
+        <li>(B) \(4d &lt; 5s &lt; 5p &lt; 4f\)</li>
+        <li>(C) \(5s &lt; 4d &lt; 4f &lt; 5p\)</li>
+        <li>(D) \(4d &lt; 4f &lt; 5s &lt; 5p\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(5s &lt; 4d &lt; 5p &lt; 4f\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute \((n+l)\) for each subshell:
+        <ul>
+          <li>\(5s\): \(5 + 0 = 5\)</li>
+          <li>\(4d\): \(4 + 2 = 6\)</li>
+          <li>\(5p\): \(5 + 1 = 6\)</li>
+          <li>\(4f\): \(4 + 3 = 7\)</li>
+        </ul>
+        Since \(4d\) and \(5p\) both have \(n+l = 6\), the one with lower \(n\) (\(4d\)) has lower energy. Thus: \(5s &lt; 4d &lt; 5p &lt; 4f\).
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-block" id="q14" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="5,6">
+      <span class="block-label label-question">Question 14</span>
+      <div class="q-meta">Type: Multiple-Correct · Difficulty: Medium</div>
+      <p>Consider the ground-state electronic configurations of \(\mathrm{Cr}\) (\(Z = 24\)) and \(\mathrm{Cu}\) (\(Z = 29\)). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) Both \(\mathrm{Cr}\) and \(\mathrm{Cu}\) have only one electron in the \(4s\) orbital in their ground states.</li>
+        <li>(B) In \(\mathrm{Cr}\), the number of unpaired electrons is \(6\).</li>
+        <li>(C) In \(\mathrm{Cu}^+\) (\(Z = 29\)), the \(4s\) electron is lost first, leaving a \([\mathrm{Ar}]\,3d^{10}\) configuration.</li>
+        <li>(D) The number of exchange pairs among the \(3d\) electrons in \(\mathrm{Cr}\) is \(10\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>(A) \(\mathrm{Cr}\): \([\mathrm{Ar}]\,3d^5 4s^1\); \(\mathrm{Cu}\): \([\mathrm{Ar}]\,3d^{10} 4s^1\). Both have one \(4s\) electron. Correct.</li>
+          <li>(B) \(\mathrm{Cr}\) has 5 unpaired \(3d\) electrons and 1 unpaired \(4s\) electron, totaling 6 unpaired electrons. Correct.</li>
+          <li>(C) Ionization removes the \(4s\) electron first, giving \(\mathrm{Cu}^+: [\mathrm{Ar}]\,3d^{10}\). Correct.</li>
+          <li>(D) For \(k = 5\) parallel-spin \(3d\) electrons in \(\mathrm{Cr}\), the number of exchange pairs is \(\binom{5}{2} = \frac{5 \times 4}{2} = 10\). Correct.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-block" id="q15" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="6">
+      <span class="block-label label-question">Question 15</span>
+      <div class="q-meta">Type: Single-Correct · Difficulty: Easy</div>
+      <p>A student assigns the following quantum numbers \((n, l, m_l, m_s)\) to the two electrons in the \(2s\) orbital and three electrons in the \(2p\) orbitals of a ground-state nitrogen atom (\(Z = 7\)):</p>
+      <ul>
+        <li>\(2s^2\): \((2, 0, 0, +1/2)\) and \((2, 0, 0, +1/2)\)</li>
+        <li>\(2p^3\): \((2, 1, -1, +1/2)\), \((2, 1, 0, +1/2)\), \((2, 1, +1, -1/2)\)</li>
+      </ul>
+      <p>Which principle(s) or rule(s) are violated by this assignment?</p>
+      <ul class="options-list">
+        <li>(A) Pauli's exclusion principle in \(2s^2\) and Hund's rule in \(2p^3\)</li>
+        <li>(B) Hund's rule in \(2s^2\) and Pauli's exclusion principle in \(2p^3\)</li>
+        <li>(C) Only Pauli's exclusion principle</li>
+        <li>(D) Only Hund's rule</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> In \(2s^2\), both electrons have identical \((2, 0, 0, +1/2)\), which directly violates Pauli's exclusion principle. In \(2p^3\), the three singly occupied degenerate \(2p\) orbitals do not all have parallel spins (one has \(m_s = -1/2\) while the other two have \(+1/2\)), violating Hund's rule of maximum multiplicity.
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-block" id="q16" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="4,5,6">
+      <span class="block-label label-question">Question 16</span>
+      <div class="q-meta">Type: Numerical (Integer) · Difficulty: Hard</div>
+      <p>In the ground state of a manganese atom (\(\mathrm{Mn}, Z = 25\)), what is the <strong>maximum</strong> possible number of electrons that simultaneously have \(m_l = 0\) and \(m_s = +\frac{1}{2}\)?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 7</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The ground-state configuration of \(\mathrm{Mn}\) (\(Z=25\)) is \(1s^2\,2s^2\,2p^6\,3s^2\,3p^6\,4s^2\,3d^5\).
+        Each filled subshell contributes one orbital with \(m_l = 0\), holding 2 electrons (one with \(m_s = +1/2\) and one with \(m_s = -1/2\)):
+        <ul>
+          <li>\(1s^2, 2s^2, 2p^6, 3s^2, 3p^6, 4s^2\): 6 subshells \(\implies 6\) electrons with \(m_l = 0, m_s = +1/2\).</li>
+          <li>\(3d^5\): By Hund's rule, all 5 orbitals (\(m_l = -2, -1, 0, +1, +2\)) are singly occupied with parallel spins. To maximize the count for \(m_s = +1/2\), assign \(m_s = +1/2\) to all five \(3d\) electrons; the \(m_l = 0\) orbital then contributes \(1\) additional electron.</li>
+        </ul>
+        Total maximum count \(= 6 + 1 = 7\).
+      </div>
+    </article>
+
+    <h2>5. Common Pitfalls and Concise Revision Recap</h2>
+
+    <div class="pitfall-card">
+      <strong>Pitfall 1: Applying Bohr's Model to Multi-Electron Atoms.</strong> Bohr's equations \(r_n = a_0 n^2/Z\) and \(E_n = -13.6 Z^2/n^2\,\mathrm{eV}\) apply <em>only</em> to single-electron species (\(\mathrm{H}, \mathrm{He}^+, \mathrm{Li}^{2+}\)). Never use them for neutral \(\mathrm{He}\) or \(\mathrm{Li}\).
+    </div>
+    <div class="pitfall-card">
+      <strong>Pitfall 2: Confusing \(R^2(r)\) with \(r^2 R^2(r)\) at \(r = 0\).</strong> For \(s\)-orbitals, \(R^2(0) \ne 0\), so the probability density per unit volume is nonzero at the nucleus. The shell probability density \(P(r) = r^2 R^2(r)\) is <em>zero</em> at \(r = 0\).
+    </div>
+    <div class="pitfall-card">
+      <strong>Pitfall 3: Removing \(3d\) Electrons Before \(4s\) During Ionization.</strong> Even though \(4s\) fills before \(3d\) in neutral atoms (Aufbau), \(4s\) electrons are always removed first when forming transition-metal cations (e.g., \(\mathrm{Fe}^{2+}\) is \([\mathrm{Ar}]\,3d^6\), not \([\mathrm{Ar}]\,3d^4 4s^2\)).
+    </div>
+    <div class="pitfall-card">
+      <strong>Pitfall 4: Counting \(d_{z^2}\) Angular Nodes as Planar.</strong> All \(d\)-orbitals have \(l = 2\) angular nodes. For \(d_{xy}, d_{yz}, d_{xz}, d_{x^2-y^2}\) these are 2 nodal planes, whereas for \(d_{z^2}\) they are 2 nodal <em>cones</em>.
+    </div>
+
+    <div class="recap-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Bohr &amp; Spectrum:</strong> \(r_n \propto n^2/Z\), \(v_n \propto Z/n\), \(E_n = -13.6 Z^2/n^2\,\mathrm{eV}\), \(U_n = 2E_n = -2K_n\); \(\frac{1}{\lambda} = R_H Z^2\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right)\); max lines from \(n_2 \to n_1\) in a sample \(= \frac{(n_2-n_1)(n_2-n_1+1)}{2}\).</li>
+        <li><strong>Matter Waves &amp; Uncertainty:</strong> \(\lambda = \frac{h}{p} = \frac{h}{\sqrt{2mK}}\); standing wave \(2\pi r_n = n\lambda\); \(\Delta x \cdot \Delta p_x \ge \frac{h}{4\pi}\).</li>
+        <li><strong>Quantum Picture:</strong> \(L = \sqrt{l(l+1)}\frac{h}{2\pi}\); radial nodes \(= n-l-1\), angular nodes \(= l\), total nodes \(= n-1\).</li>
+        <li><strong>Electron Filling:</strong> \((n+l)\) rule (Aufbau), max 2 opposite-spin electrons per orbital (Pauli), parallel spins in degenerate orbitals first (Hund); \(\mu = \sqrt{n_{\text{unp}}(n_{\text{unp}}+2)}\,\mathrm{BM}\).</li>
+      </ul>
+    </div>
+
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Item 1a:</strong> Bohr model (postulates, \(r_n, v_n, E_n\), limitations)</td>
+          <td>Concept 1 (<code>c1</code>)</td>
+          <td>Example 1, Example 3</td>
+          <td>Q1, Q2, Q4, Q6</td>
+        </tr>
+        <tr>
+          <td><strong>Item 1b:</strong> Spectrum of hydrogen atom (Rydberg formula, series, line counts)</td>
+          <td>Concept 2 (<code>c2</code>)</td>
+          <td>Example 1, Example 2</td>
+          <td>Q3, Q4</td>
+        </tr>
+        <tr>
+          <td><strong>Item 2:</strong> Wave-particle duality, de Broglie hypothesis, standing-wave quantization</td>
+          <td>Concept 3 (<code>c3</code>)</td>
+          <td>Example 3</td>
+          <td>Q4, Q5, Q6, Q7</td>
+        </tr>
+        <tr>
+          <td><strong>Item 3:</strong> Heisenberg's uncertainty principle</td>
+          <td>Concept 4 (<code>c4</code>)</td>
+          <td>Example 4</td>
+          <td>Q7, Q8</td>
+        </tr>
+        <tr>
+          <td><strong>Item 4a:</strong> Qualitative quantum mechanical picture: energies &amp; quantum numbers</td>
+          <td>Concept 5 (<code>c5</code>)</td>
+          <td>Example 5</td>
+          <td>Q9, Q11, Q16</td>
+        </tr>
+        <tr>
+          <td><strong>Item 4b:</strong> Wave function &amp; probability density plots, nodes</td>
+          <td>Concept 6 (<code>c6</code>)</td>
+          <td>Example 5, Example 6</td>
+          <td>Q10, Q11, Q12</td>
+        </tr>
+        <tr>
+          <td><strong>Item 4c:</strong> Shapes of \(s, p,\) and \(d\) orbitals</td>
+          <td>Concept 6 (<code>c6</code>)</td>
+          <td>Example 6</td>
+          <td>Q12</td>
+        </tr>
+        <tr>
+          <td><strong>Item 5:</strong> Aufbau principle &amp; \((n+l)\) rule, ionization order, Cr/Cu exceptions</td>
+          <td>Concept 7 (<code>c7</code>)</td>
+          <td>Example 7</td>
+          <td>Q13, Q14, Q16</td>
+        </tr>
+        <tr>
+          <td><strong>Item 6:</strong> Pauli's exclusion principle &amp; Hund's rule of maximum multiplicity</td>
+          <td>Concept 7 (<code>c7</code>)</td>
+          <td>Example 7</td>
+          <td>Q14, Q15, Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

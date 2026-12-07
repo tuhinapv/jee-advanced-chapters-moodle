@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications of Integrals — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-exam {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-lang {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 8px 0 6px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 18px 0 10px 0;
+      color: #1E293B;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 14px 0 8px 0;
+      color: #334155;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-block {
+      margin-bottom: 20px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      background-color: #F8FAFC;
+    }
+
+    .lang-block[data-tutorial-language="hindi"],
+    .hindi-card {
+      background-color: #FBFDFF;
+      border-left: 4px solid #0D9488;
+    }
+
+    .lang-block[data-tutorial-language="english"],
+    .english-card {
+      border-left: 4px solid #2563EB;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .lang-tag-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .lang-tag-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .formula-box {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .svg-wrap {
+      max-width: 520px;
+      width: 100%;
+      margin: 16px auto;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .example-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .example-card[data-tutorial-language="english"] {
+      border-top: 4px solid #2563EB;
+    }
+
+    .example-card[data-tutorial-language="hindi"] {
+      border-top: 4px solid #0D9488;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-card[data-tutorial-language="english"] {
+      border-left: 4px solid #2563EB;
+    }
+
+    .question-card[data-tutorial-language="hindi"] {
+      border-left: 4px solid #0D9488;
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 5px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .pair-divider {
+      border: 0;
+      border-top: 1px dashed #CBD5E1;
+      margin: 24px 0;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html, body {
+        font-size: 11pt;
+        background-color: #FFFFFF;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .lang-block, .example-card, .question-card, .formula-box, .note-box, .svg-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <main class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge badge-exam">JEE Advanced</span>
+        <span class="badge badge-lang">English &amp; हिन्दी (Interleaved)</span>
+      </div>
+      <h1>Applications of Integrals — Areas Bounded by Simple Curves<br>समाकलनों के अनुप्रयोग — सरल वक्रों से घिरे क्षेत्रफल</h1>
+    </header>
+
+    <!-- OVERVIEW: ENGLISH & HINDI -->
+    <section>
+      <div class="lang-block english-card">
+        <span class="lang-tag lang-tag-en">English — Overview &amp; Learning Objectives</span>
+        <p><strong>Exam Context:</strong> In JEE Advanced, <em>Applications of Integrals</em> tests your ability to translate geometric regions into definite integrals, select efficient strip orientations, exploit symmetry, and integrate concepts from coordinate geometry, functions, and differential calculus.</p>
+        <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+        <ul>
+          <li>Distinguish between the signed definite integral and the geometric (unsigned) area bounded by a curve.</li>
+          <li>Choose optimally between vertical strips (\(dx\)) and horizontal strips (\(dy\)) to minimize integral splitting.</li>
+          <li>Compute areas enclosed between two or more intersecting curves, including piecewise, modulus, and inequality-defined regions.</li>
+          <li>Apply symmetry, origin shifting, and inverse-function area identities to simplify complex integrals.</li>
+          <li>Solve parametric and optimization problems involving areas bounded by standard conics and lines.</li>
+        </ul>
+      </div>
+
+      <div class="lang-block hindi-card">
+        <span class="lang-tag lang-tag-hi">हिन्दी — परिचय एवं अधिगम उद्देश्य</span>
+        <p><strong>परीक्षा संदर्भ:</strong> JEE Advanced में <em>समाकलनों के अनुप्रयोग</em> यह परखता है कि आप ज्यामितीय क्षेत्रों को निश्चित समाकलनों में कैसे बदलते हैं, उपयुक्त पट्टी (strip) की दिशा कैसे चुनते हैं, सममिति का उपयोग कैसे करते हैं, तथा निर्देशांक ज्यामिति, फलन एवं अवकल गणित की अवधारणाओं को कैसे जोड़ते हैं।</p>
+        <p><strong>अधिगम उद्देश्य:</strong> इस ट्यूटोरियल को पूरा करने के बाद, आप निम्न में सक्षम होंगे:</p>
+        <ul>
+          <li>किसी वक्र से घिरे चिह्नित निश्चित समाकलन और ज्यामितीय (अचिह्नित) क्षेत्रफल के बीच अंतर स्पष्ट करना।</li>
+          <li>समाकलन के विभाजन को कम करने के लिए ऊर्ध्वाधर पट्टियों (\(dx\)) और क्षैतिज पट्टियों (\(dy\)) के बीच सर्वोत्तम विकल्प चुनना।</li>
+          <li>दो या अधिक प्रतिच्छेदी वक्रों से घिरे क्षेत्रफलों की गणना करना, जिनमें खंडशः, मापांक और असमिका-परिभाषित क्षेत्र शामिल हैं।</li>
+          <li>जटिल समाकलनों को सरल बनाने के लिए सममिति, मूल बिंदु स्थानांतरण और प्रतिलोम-फलन क्षेत्रफल सर्वसमिकाओं का उपयोग करना।</li>
+          <li>मानक शांकवों और रेखाओं से घिरे क्षेत्रफलों से संबंधित प्राचलिक और इष्टतमीकरण समस्याओं को हल करना।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CONCEPTS -->
+    <h2>1. Core Concepts &amp; Principles / मूल अवधारणाएँ एवं सिद्धांत</h2>
+
+    <!-- CONCEPT c1 -->
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-en">English — Concept 1</span>
+      <h3>Vertical Strips, Riemann Intuition, and Signed vs. Unsigned Area</h3>
+      <p>Consider a continuous function \(y = f(x)\) on a closed interval \([a, b]\) with \(a &lt; b\). Partition \([a, b]\) into \(n\) subintervals of width \(\Delta x_i\). On each subinterval, a thin vertical rectangular strip of width \(\Delta x_i\) and height \(|f(x_i)|\) approximates the geometric area of that slice. As \(\max \Delta x_i \to 0\), the Riemann sum converges to the definite integral of \(|f(x)|\).</p>
+      <div class="formula-box">
+        <p><strong>Unsigned (Geometric) Area:</strong></p>
+        \[A = \int_a^b |f(x)|\,dx\]
+        <p><strong>Assumptions &amp; Validity:</strong> \(f\) is piecewise continuous and integrable on \([a, b]\), with \(a &lt; b\).</p>
+      </div>
+      <p><strong>Signed Integral vs. Geometric Area:</strong> The ordinary integral \(\int_a^b f(x)\,dx\) computes the <em>signed</em> area: regions above the \(x\)-axis (\(f(x) &gt; 0\)) contribute positively, while regions below the \(x\)-axis (\(f(x) &lt; 0\)) contribute negatively. Geometric area is always non-negative. Therefore, if \(f(x)\) changes sign at \(c \in (a, b)\) such that \(f(x) \ge 0\) on \([a, c]\) and \(f(x) \le 0\) on \([c, b]\), you must split the integral:</p>
+      \[A = \int_a^c f(x)\,dx - \int_c^b f(x)\,dx\]
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="120" x2="430" y2="120" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="200" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="422" y="136" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="44" y="28" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="46" y="135" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <!-- Positive region A1 -->
+          <path d="M 100 120 L 100 72 Q 180 20 260 120 Z" fill="#DBEAFE" stroke="none"/>
+          <!-- Negative region A2 -->
+          <path d="M 260 120 Q 320 190 380 120 Z" fill="#CCFBF1" stroke="none"/>
+          <!-- Vertical strip in A1 -->
+          <rect x="165" y="54" width="12" height="66" fill="#2563EB" fill-opacity="0.45" stroke="#2563EB" stroke-width="1"/>
+          <!-- Curve -->
+          <path d="M 90 82 Q 180 16 260 120 Q 320 190 390 108" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+          <!-- Boundary dashed lines -->
+          <line x1="100" y1="72" x2="100" y2="120" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="380" y1="120" x2="380" y2="120" stroke="#475569" stroke-width="1.2"/>
+          <text x="95" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="256" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <text x="376" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="163" y="135" font-family="sans-serif" font-size="11" fill="#2563EB">dx</text>
+          <text x="128" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">A₁</text>
+          <text x="312" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">A₂</text>
+          <text x="285" y="48" font-family="sans-serif" font-size="12" fill="#1E293B">y = f(x)</text>
+        </svg>
+        <div class="svg-caption">Total geometric area \(A = A_1 + A_2 = \int_a^c f(x)\,dx - \int_c^b f(x)\,dx\).</div>
+      </div>
+    </article>
+
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 1</span>
+      <h3>ऊर्ध्वाधर पट्टियाँ, रीमान अंतर्ज्ञान, तथा चिह्नित बनाम अचिह्नित क्षेत्रफल</h3>
+      <p>मान लीजिए कि एक संतत फलन \(y = f(x)\) संवृत अंतराल \([a, b]\) पर परिभाषित है, जहाँ \(a &lt; b\)। अंतराल \([a, b]\) को \(\Delta x_i\) चौड़ाई के \(n\) उप-अंतरालों में विभाजित करें। प्रत्येक उप-अंतराल पर, \(\Delta x_i\) चौड़ाई और \(|f(x_i)|\) ऊँचाई की एक पतली ऊर्ध्वाधर आयताकार पट्टी उस भाग के ज्यामितीय क्षेत्रफल का सन्निकटन करती है। जैसे-जैसे \(\max \Delta x_i \to 0\), रीमान योग \(|f(x)|\) के निश्चित समाकलन की ओर अभिसरित होता है।</p>
+      <div class="formula-box">
+        <p><strong>अचिह्नित (ज्यामितीय) क्षेत्रफल:</strong></p>
+        \[A = \int_a^b |f(x)|\,dx\]
+        <p><strong>मान्यताएँ एवं वैधता:</strong> \(f\), \([a, b]\) पर खंडशः संतत एवं समाकलनीय है, तथा \(a &lt; b\)।</p>
+      </div>
+      <p><strong>चिह्नित समाकलन बनाम ज्यामितीय क्षेत्रफल:</strong> साधारण समाकलन \(\int_a^b f(x)\,dx\) <em>चिह्नित</em> क्षेत्रफल देता है: \(x\)-अक्ष के ऊपर के क्षेत्र (\(f(x) &gt; 0\)) धनात्मक योगदान करते हैं, जबकि \(x\)-अक्ष के नीचे के क्षेत्र (\(f(x) &lt; 0\)) ऋणात्मक योगदान करते हैं। ज्यामितीय क्षेत्रफल सदैव ऋणेतर होता है। अतः, यदि \(f(x)\) किसी बिंदु \(c \in (a, b)\) पर चिह्न बदलता है ताकि \([a, c]\) पर \(f(x) \ge 0\) और \([c, b]\) पर \(f(x) \le 0\) हो, तो समाकलन को विभाजित करना आवश्यक है:</p>
+      \[A = \int_a^c f(x)\,dx - \int_c^b f(x)\,dx\]
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="120" x2="430" y2="120" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="200" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="422" y="136" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="44" y="28" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="46" y="135" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <path d="M 100 120 L 100 72 Q 180 20 260 120 Z" fill="#DBEAFE" stroke="none"/>
+          <path d="M 260 120 Q 320 190 380 120 Z" fill="#CCFBF1" stroke="none"/>
+          <rect x="165" y="54" width="12" height="66" fill="#2563EB" fill-opacity="0.45" stroke="#2563EB" stroke-width="1"/>
+          <path d="M 90 82 Q 180 16 260 120 Q 320 190 390 108" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+          <line x1="100" y1="72" x2="100" y2="120" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="95" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="256" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <text x="376" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="163" y="135" font-family="sans-serif" font-size="11" fill="#2563EB">dx</text>
+          <text x="128" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">A₁</text>
+          <text x="312" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F766E">A₂</text>
+          <text x="285" y="48" font-family="sans-serif" font-size="12" fill="#1E293B">y = f(x)</text>
+        </svg>
+        <div class="svg-caption">कुल ज्यामितीय क्षेत्रफल \(A = A_1 + A_2 = \int_a^c f(x)\,dx - \int_c^b f(x)\,dx\)।</div>
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- CONCEPT c2 -->
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-en">English — Concept 2</span>
+      <h3>Horizontal Strips and Area Bounded with the \(y\)-Axis</h3>
+      <p>When a curve is expressed more naturally as \(x = g(y)\) (for example, \(x = y^2/4\) or \(x = e^y\)), or when vertical strips would force splitting the region into multiple pieces, use <strong>horizontal strips</strong> of thickness \(dy\) and length \(|g(y)|\).</p>
+      <div class="formula-box">
+        <p><strong>Area with the \(y\)-Axis:</strong></p>
+        \[A = \int_c^d |g(y)|\,dy\]
+        <p><strong>Assumptions &amp; Validity:</strong> \(g\) is piecewise continuous on \([c, d]\) with \(c &lt; d\).</p>
+      </div>
+      <p><strong>Choosing \(dx\) vs. \(dy\):</strong> Scan the region visually. If every vertical line \(x = k\) intersects the region in a single segment with consistent top and bottom curves, use \(dx\). If every horizontal line \(y = k\) intersects the region in a single segment with consistent right and left curves, use \(dy\).</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 420 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="180" x2="390" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="90" y1="15" x2="90" y2="195" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="382" y="195" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="74" y="24" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="74" y="195" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <!-- Region -->
+          <path d="M 90 150 L 210 150 Q 300 95 230 40 L 90 40 Z" fill="#CCFBF1" stroke="none"/>
+          <!-- Horizontal strip -->
+          <rect x="90" y="92" width="166" height="12" fill="#0D9488" fill-opacity="0.45" stroke="#0D9488" stroke-width="1"/>
+          <!-- Curve x = g(y) -->
+          <path d="M 185 168 Q 308 100 215 26" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+          <line x1="90" y1="40" x2="230" y2="40" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="90" y1="150" x2="210" y2="150" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="72" y="44" font-family="sans-serif" font-size="12" fill="#1E293B">d</text>
+          <text x="72" y="154" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <text x="68" y="102" font-family="sans-serif" font-size="11" fill="#0F766E">dy</text>
+          <text x="278" y="88" font-family="sans-serif" font-size="12" fill="#1E293B">x = g(y)</text>
+        </svg>
+        <div class="svg-caption">Horizontal strip of thickness \(dy\) and length \(g(y) \ge 0\) between \(y = c\) and \(y = d\).</div>
+      </div>
+    </article>
+
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 2</span>
+      <h3>क्षैतिज पट्टियाँ और \(y\)-अक्ष से घिरा क्षेत्रफल</h3>
+      <p>जब कोई वक्र \(x = g(y)\) के रूप में अधिक सरलता से व्यक्त होता है (उदाहरण के लिए, \(x = y^2/4\) या \(x = e^y\)), अथवा जब ऊर्ध्वाधर पट्टियों से क्षेत्र को कई भागों में बाँटना पड़े, तब \(dy\) मोटाई और \(|g(y)|\) लंबाई की <strong>क्षैतिज पट्टियों</strong> का उपयोग करें।</p>
+      <div class="formula-box">
+        <p><strong>\(y\)-अक्ष के साथ क्षेत्रफल:</strong></p>
+        \[A = \int_c^d |g(y)|\,dy\]
+        <p><strong>मान्यताएँ एवं वैधता:</strong> \(g\), \([c, d]\) पर खंडशः संतत है तथा \(c &lt; d\)।</p>
+      </div>
+      <p><strong>\(dx\) बनाम \(dy\) का चयन:</strong> क्षेत्र को ध्यान से देखें। यदि प्रत्येक ऊर्ध्वाधर रेखा \(x = k\) क्षेत्र को एक ही खंड में काटती है जिसके ऊपर और नीचे के वक्र एकसमान हैं, तो \(dx\) चुनें। यदि प्रत्येक क्षैतिज रेखा \(y = k\) क्षेत्र को एक ही खंड में काटती है जिसके दाएँ और बाएँ वक्र एकसमान हैं, तो \(dy\) चुनें।</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 420 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="180" x2="390" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="90" y1="15" x2="90" y2="195" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="382" y="195" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="74" y="24" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="74" y="195" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <path d="M 90 150 L 210 150 Q 300 95 230 40 L 90 40 Z" fill="#CCFBF1" stroke="none"/>
+          <rect x="90" y="92" width="166" height="12" fill="#0D9488" fill-opacity="0.45" stroke="#0D9488" stroke-width="1"/>
+          <path d="M 185 168 Q 308 100 215 26" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+          <line x1="90" y1="40" x2="230" y2="40" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="90" y1="150" x2="210" y2="150" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="72" y="44" font-family="sans-serif" font-size="12" fill="#1E293B">d</text>
+          <text x="72" y="154" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <text x="68" y="102" font-family="sans-serif" font-size="11" fill="#0F766E">dy</text>
+          <text x="278" y="88" font-family="sans-serif" font-size="12" fill="#1E293B">x = g(y)</text>
+        </svg>
+        <div class="svg-caption">\(y = c\) और \(y = d\) के बीच \(dy\) मोटाई तथा \(g(y) \ge 0\) लंबाई की क्षैतिज पट्टी।</div>
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- CONCEPT c3 -->
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-en">English — Concept 3</span>
+      <h3>Area Bounded Between Two Curves</h3>
+      <p>To find the area enclosed between two curves \(y = f(x)\) and \(y = g(x)\) over \([a, b]\), the length of a vertical strip at \(x\) is \(|f(x) - g(x)|\), regardless of whether the curves lie above or below the \(x\)-axis.</p>
+      <div class="formula-box">
+        <p><strong>Between Two Curves (Vertical &amp; Horizontal Formulations):</strong></p>
+        \[A = \int_a^b |f(x) - g(x)|\,dx \qquad \text{or} \qquad A = \int_c^d |p(y) - q(y)|\,dy\]
+        <p><strong>Procedure:</strong> (1) Solve \(f(x) = g(x)\) to find all intersection abscissae \(x_1 &lt; x_2 &lt; \dots &lt; x_k\) inside \((a, b)\). (2) On each subinterval, determine which curve is upper (\(y_U\)) and which is lower (\(y_L\)) by testing a point. (3) Integrate \((y_U - y_L)\) on each subinterval and sum.</p>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 440 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="185" x2="410" y2="185" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="205" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="402" y="200" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="44" y="28" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <!-- Enclosed region -->
+          <path d="M 110 125 Q 230 25 350 95 Q 230 165 110 125 Z" fill="#DBEAFE" stroke="none"/>
+          <!-- Vertical strip -->
+          <rect x="220" y="69" width="12" height="67" fill="#2563EB" fill-opacity="0.45" stroke="#2563EB" stroke-width="1"/>
+          <!-- Upper curve -->
+          <path d="M 85 150 Q 230 25 375 112" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+          <!-- Lower curve -->
+          <path d="M 85 112 Q 230 165 375 78" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <circle cx="110" cy="125" r="3.5" fill="#DC2626"/>
+          <circle cx="350" cy="95" r="3.5" fill="#DC2626"/>
+          <line x1="110" y1="125" x2="110" y2="185" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="350" y1="95" x2="350" y2="185" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="106" y="200" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="346" y="200" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="218" y="200" font-family="sans-serif" font-size="11" fill="#2563EB">dx</text>
+          <text x="205" y="55" font-family="sans-serif" font-size="12" fill="#1E293B">y = f(x)</text>
+          <text x="205" y="158" font-family="sans-serif" font-size="12" fill="#0F766E">y = g(x)</text>
+        </svg>
+        <div class="svg-caption">Area between \(y = f(x)\) and \(y = g(x)\) between intersections at \(x = a\) and \(x = b\).</div>
+      </div>
+    </article>
+
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 3</span>
+      <h3>दो वक्रों के बीच घिरा क्षेत्रफल</h3>
+      <p>\([a, b]\) पर दो वक्रों \(y = f(x)\) और \(y = g(x)\) के बीच घिरा क्षेत्रफल ज्ञात करने के लिए, बिंदु \(x\) पर ऊर्ध्वाधर पट्टी की लंबाई \(|f(x) - g(x)|\) होती है, चाहे वक्र \(x\)-अक्ष के ऊपर हों या नीचे।</p>
+      <div class="formula-box">
+        <p><strong>दो वक्रों के बीच (ऊर्ध्वाधर एवं क्षैतिज सूत्र):</strong></p>
+        \[A = \int_a^b |f(x) - g(x)|\,dx\]
+        <p style="text-align: center; margin: 4px 0;">अथवा</p>
+        \[A = \int_c^d |p(y) - q(y)|\,dy\]
+        <p><strong>विधि:</strong> (1) \((a, b)\) के भीतर सभी प्रतिच्छेदन भुज \(x_1 &lt; x_2 &lt; \dots &lt; x_k\) ज्ञात करने के लिए \(f(x) = g(x)\) हल करें। (2) प्रत्येक उप-अंतराल पर एक बिंदु का परीक्षण करके तय करें कि कौन-सा वक्र ऊपर (\(y_U\)) और कौन-सा नीचे (\(y_L\)) है। (3) प्रत्येक उप-अंतराल पर \((y_U - y_L)\) का समाकलन करके योग करें।</p>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 440 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="185" x2="410" y2="185" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="205" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="402" y="200" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="44" y="28" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <path d="M 110 125 Q 230 25 350 95 Q 230 165 110 125 Z" fill="#DBEAFE" stroke="none"/>
+          <rect x="220" y="69" width="12" height="67" fill="#2563EB" fill-opacity="0.45" stroke="#2563EB" stroke-width="1"/>
+          <path d="M 85 150 Q 230 25 375 112" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+          <path d="M 85 112 Q 230 165 375 78" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <circle cx="110" cy="125" r="3.5" fill="#DC2626"/>
+          <circle cx="350" cy="95" r="3.5" fill="#DC2626"/>
+          <line x1="110" y1="125" x2="110" y2="185" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="350" y1="95" x2="350" y2="185" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="106" y="200" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="346" y="200" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="218" y="200" font-family="sans-serif" font-size="11" fill="#2563EB">dx</text>
+          <text x="205" y="55" font-family="sans-serif" font-size="12" fill="#1E293B">y = f(x)</text>
+          <text x="205" y="158" font-family="sans-serif" font-size="12" fill="#0F766E">y = g(x)</text>
+        </svg>
+        <div class="svg-caption">\(x = a\) और \(x = b\) पर प्रतिच्छेदन बिंदुओं के बीच \(y = f(x)\) तथा \(y = g(x)\) के मध्य का क्षेत्रफल।</div>
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- CONCEPT c4 -->
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-en">English — Concept 4</span>
+      <h3>Symmetry, Origin Shifting, and Inverse Functions</h3>
+      <ul>
+        <li><strong>Even &amp; Odd Symmetry:</strong> If \(f(-x) = f(x)\), then \(\int_{-a}^a |f(x)|\,dx = 2\int_0^a |f(x)|\,dx\). If \(f(-x) = -f(x)\), the <em>signed</em> integral \(\int_{-a}^a f(x)\,dx = 0\), whereas the <em>geometric area</em> is still \(2\int_0^a |f(x)|\,dx\).</li>
+        <li><strong>Symmetry About Axes or Lines:</strong> If replacing \(y\) by \(-y\) leaves an equation unchanged (e.g., \(y^2 = 4ax\)), the region is symmetric about the \(x\)-axis. If swapping \(x\) and \(y\) leaves it unchanged (e.g., \(x^2 + y^2 = R^2\)), it is symmetric about \(y = x\).</li>
+        <li><strong>Shifting of Origin:</strong> Translating axes via \(X = x - h\), \(Y = y - k\) preserves area because \(dX\,dY = dx\,dy\). This simplifies translated conics such as \((y - 2)^2 = 4(x - 1)\).</li>
+      </ul>
+      <div class="formula-box">
+        <p><strong>Inverse-Function Area Identity:</strong> Let \(f: [a, b] \to [c, d]\) be continuous and strictly increasing with \(a \ge 0\), \(c \ge 0\), \(f(a) = c\), and \(f(b) = d\). Then:</p>
+        \[\int_a^b f(x)\,dx + \int_c^d f^{-1}(y)\,dy = bd - ac\]
+        <p><strong>Why it works:</strong> The region \([0, b] \times [0, d]\) minus \([0, a] \times [0, c]\) is an L-shaped region of area \(bd - ac\), which is partitioned by the curve \(y = f(x)\) into the area under \(f\) (horizontal base \([a, b]\)) and the area to the left of \(f\) (vertical base \([c, d]\)).</p>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 380 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="190" x2="350" y2="190" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="205" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="342" y="205" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="44" y="28" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="45" y="204" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <!-- Area under f(x) from a to b -->
+          <path d="M 130 190 L 130 140 Q 210 115 280 50 L 280 190 Z" fill="#DBEAFE" stroke="none"/>
+          <!-- Area under f^-1(y) from c to d -->
+          <path d="M 60 140 L 130 140 Q 210 115 280 50 L 60 50 Z" fill="#CCFBF1" stroke="none"/>
+          <!-- Small rectangle [0,a]x[0,c] -->
+          <rect x="60" y="140" width="70" height="50" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+          <!-- Curve -->
+          <path d="M 130 140 Q 210 115 280 50" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+          <line x1="60" y1="50" x2="280" y2="50" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="280" y1="50" x2="280" y2="190" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <circle cx="130" cy="140" r="3.5" fill="#2563EB"/>
+          <circle cx="280" cy="50" r="3.5" fill="#2563EB"/>
+          <text x="126" y="205" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="276" y="205" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="44" y="144" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <text x="44" y="54" font-family="sans-serif" font-size="12" fill="#1E293B">d</text>
+          <text x="195" y="155" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">∫ f(x)dx</text>
+          <text x="115" y="88" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">∫ f⁻¹(y)dy</text>
+          <text x="82" y="169" font-family="sans-serif" font-size="11" fill="#64748B">ac</text>
+        </svg>
+        <div class="svg-caption">Geometric decomposition of the L-shaped region: \(\int_a^b f(x)\,dx + \int_c^d f^{-1}(y)\,dy = bd - ac\).</div>
+      </div>
+    </article>
+
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 4</span>
+      <h3>सममिति, मूल बिंदु स्थानांतरण, और प्रतिलोम फलन</h3>
+      <ul>
+        <li><strong>सम एवं विषम सममिति:</strong> यदि \(f(-x) = f(x)\), तो \(\int_{-a}^a |f(x)|\,dx = 2\int_0^a |f(x)|\,dx\)। यदि \(f(-x) = -f(x)\), तो <em>चिह्नित</em> समाकलन \(\int_{-a}^a f(x)\,dx = 0\) होता है, जबकि <em>ज्यामितीय क्षेत्रफल</em> तब भी \(2\int_0^a |f(x)|\,dx\) होता है।</li>
+        <li><strong>अक्षों या रेखाओं के सापेक्ष सममिति:</strong> यदि \(y\) को \(-y\) से बदलने पर समीकरण अपरिवर्तित रहता है (जैसे \(y^2 = 4ax\)), तो क्षेत्र \(x\)-अक्ष के सापेक्ष सममित है। यदि \(x\) और \(y\) को परस्पर बदलने पर समीकरण अपरिवर्तित रहता है (जैसे \(x^2 + y^2 = R^2\)), तो यह \(y = x\) के सापेक्ष सममित है।</li>
+        <li><strong>मूल बिंदु स्थानांतरण:</strong> \(X = x - h\), \(Y = y - k\) द्वारा अक्षों को स्थानांतरित करने पर क्षेत्रफल अपरिवर्तित रहता है क्योंकि \(dX\,dY = dx\,dy\)। यह \((y - 2)^2 = 4(x - 1)\) जैसे स्थानांतरित शांकवों को सरल बनाता है।</li>
+      </ul>
+      <div class="formula-box">
+        <p><strong>प्रतिलोम-फलन क्षेत्रफल सर्वसमिका:</strong> मान लीजिए \(f: [a, b] \to [c, d]\) संतत और निरंतर वर्धमान है, जहाँ \(a \ge 0\), \(c \ge 0\), \(f(a) = c\), तथा \(f(b) = d\)। तब:</p>
+        \[\int_a^b f(x)\,dx + \int_c^d f^{-1}(y)\,dy = bd - ac\]
+        <p><strong>यह क्यों कार्य करता है:</strong> आयत \([0, b] \times [0, d]\) में से \([0, a] \times [0, c]\) घटाने पर \(bd - ac\) क्षेत्रफल का एक L-आकार का क्षेत्र प्राप्त होता है, जिसे वक्र \(y = f(x)\) दो भागों—\(f\) के नीचे के क्षेत्रफल (क्षैतिज आधार \([a, b]\)) और \(f\) के बाईं ओर के क्षेत्रफल (ऊर्ध्वाधर आधार \([c, d]\))—में विभाजित करता है।</p>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 380 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="190" x2="350" y2="190" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="205" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="342" y="205" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="44" y="28" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <text x="45" y="204" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+          <path d="M 130 190 L 130 140 Q 210 115 280 50 L 280 190 Z" fill="#DBEAFE" stroke="none"/>
+          <path d="M 60 140 L 130 140 Q 210 115 280 50 L 60 50 Z" fill="#CCFBF1" stroke="none"/>
+          <rect x="60" y="140" width="70" height="50" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+          <path d="M 130 140 Q 210 115 280 50" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+          <line x1="60" y1="50" x2="280" y2="50" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="280" y1="50" x2="280" y2="190" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <circle cx="130" cy="140" r="3.5" fill="#2563EB"/>
+          <circle cx="280" cy="50" r="3.5" fill="#2563EB"/>
+          <text x="126" y="205" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="276" y="205" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="44" y="144" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <text x="44" y="54" font-family="sans-serif" font-size="12" fill="#1E293B">d</text>
+          <text x="195" y="155" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">∫ f(x)dx</text>
+          <text x="115" y="88" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">∫ f⁻¹(y)dy</text>
+          <text x="82" y="169" font-family="sans-serif" font-size="11" fill="#64748B">ac</text>
+        </svg>
+        <div class="svg-caption">L-आकार के क्षेत्र का ज्यामितीय विभाजन: \(\int_a^b f(x)\,dx + \int_c^d f^{-1}(y)\,dy = bd - ac\)।</div>
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- CONCEPT c5 -->
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-en">English — Concept 5</span>
+      <h3>Piecewise, Modulus, Greatest Integer, and Inequality-Defined Regions</h3>
+      <p>JEE Advanced frequently defines regions using absolute values, step functions, or systems of inequalities:</p>
+      <ul>
+        <li><strong>Modulus Curves:</strong> Break the plane into quadrants or intervals where the expressions inside \(|\cdot|\) have fixed signs. For example, \(|x| + |y| \le a\) (\(a &gt; 0\)) forms a square rotated by \(45^\circ\) with vertices \((\pm a, 0)\) and \((0, \pm a)\), of area \(2a^2\). Similarly, \(\max(|x|, |y|) \le a\) forms the axis-aligned square \([-a, a] \times [-a, a]\) of area \(4a^2\).</li>
+        <li><strong>Greatest Integer \([x]\) and Fractional Part \(\{x\}\):</strong> Since \([x]\) jumps at every integer, partition the integration interval \([a, b]\) at all integer points \(k \in (a, b)\). On \([k, k+1)\), \([x] = k\) is constant and \(\{x\} = x - k\) is linear.</li>
+        <li><strong>Inequality-Defined Regions:</strong> For \(\{(x, y) : h_1(x, y) \le 0,\ h_2(x, y) \le 0\}\), first sketch the boundary equations \(h_1 = 0\) and \(h_2 = 0\), find their intersections, and test a sample point (such as \((0, 0)\)) to shade the correct feasible side of each boundary.</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 360 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="105" x2="320" y2="105" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="180" y1="15" x2="180" y2="195" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="312" y="120" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="165" y="24" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <rect x="115" y="40" width="130" height="130" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <polygon points="180,40 245,105 180,170 115,105" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="248" y="120" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="98" y="120" font-family="sans-serif" font-size="12" fill="#1E293B">-a</text>
+          <text x="186" y="36" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="186" y="182" font-family="sans-serif" font-size="12" fill="#1E293B">-a</text>
+          <text x="200" y="65" font-family="sans-serif" font-size="11" fill="#1D4ED8">|x|+|y| ≤ a</text>
+        </svg>
+        <div class="svg-caption">Comparison of \(|x| + |y| \le a\) (area \(2a^2\)) inscribed in \(\max(|x|, |y|) \le a\) (area \(4a^2\)).</div>
+      </div>
+    </article>
+
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 5</span>
+      <h3>खंडशः, मापांक, महत्तम पूर्णांक, और असमिका-परिभाषित क्षेत्र</h3>
+      <p>JEE Advanced में प्रायः निरपेक्ष मान, चरण फलन, या असमिकाओं के निकायों का उपयोग करके क्षेत्र परिभाषित किए जाते हैं:</p>
+      <ul>
+        <li><strong>मापांक वक्र:</strong> तल को उन चतुर्थांशों या अंतरालों में विभाजित करें जहाँ \(|\cdot|\) के भीतर के व्यंजकों के चिह्न निश्चित रहते हैं। उदाहरण के लिए, \(|x| + |y| \le a\) (\(a &gt; 0\)) शीर्षों \((\pm a, 0)\) और \((0, \pm a)\) वाला \(45^\circ\) पर घुमा हुआ एक वर्ग बनाता है, जिसका क्षेत्रफल \(2a^2\) होता है। इसी प्रकार, \(\max(|x|, |y|) \le a\) अक्षों के समानांतर वर्ग \([-a, a] \times [-a, a]\) बनाता है जिसका क्षेत्रफल \(4a^2\) होता है।</li>
+        <li><strong>महत्तम पूर्णांक \([x]\) और भिन्नात्मक भाग \(\{x\}\):</strong> चूँकि \([x]\) प्रत्येक पूर्णांक पर असंतत होता है, अतः समाकलन अंतराल \([a, b]\) को \((a, b)\) के सभी पूर्णांक बिंदुओं पर विभाजित करें। \([k, k+1)\) पर, \([x] = k\) अचर रहता है और \(\{x\} = x - k\) रैखिक होता है।</li>
+        <li><strong>असमिका-परिभाषित क्षेत्र:</strong> \(\{(x, y) : h_1(x, y) \le 0,\ h_2(x, y) \le 0\}\) के लिए, पहले सीमा समीकरणों \(h_1 = 0\) और \(h_2 = 0\) का आरेख बनाएँ, उनके प्रतिच्छेदन बिंदु ज्ञात करें, और प्रत्येक सीमा का सही सुसंगत पक्ष पहचानने के लिए एक नमूना बिंदु (जैसे \((0, 0)\)) का परीक्षण करें।</li>
+      </ul>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 360 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="105" x2="320" y2="105" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="180" y1="15" x2="180" y2="195" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="312" y="120" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="165" y="24" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <rect x="115" y="40" width="130" height="130" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <polygon points="180,40 245,105 180,170 115,105" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="248" y="120" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="98" y="120" font-family="sans-serif" font-size="12" fill="#1E293B">-a</text>
+          <text x="186" y="36" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="186" y="182" font-family="sans-serif" font-size="12" fill="#1E293B">-a</text>
+          <text x="200" y="65" font-family="sans-serif" font-size="11" fill="#1D4ED8">|x|+|y| ≤ a</text>
+        </svg>
+        <div class="svg-caption">\(\max(|x|, |y|) \le a\) (क्षेत्रफल \(4a^2\)) के भीतर अंतर्निहित \(|x| + |y| \le a\) (क्षेत्रफल \(2a^2\)) की तुलना।</div>
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- CONCEPT c6 -->
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-en">English — Concept 6</span>
+      <h3>Standard Conic Areas, Validated Shortcuts, and Parametric Optimization</h3>
+      <p>Certain standard conic regions appear repeatedly. Knowing both their derivations and their exact validity conditions prevents misapplication:</p>
+      <div class="formula-box">
+        <ol>
+          <li><strong>Ellipse \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\) (\(a, b &gt; 0\)):</strong> \(A = 4\int_0^a \frac{b}{a}\sqrt{a^2 - x^2}\,dx = \pi a b\). (Reduces to \(\pi R^2\) for a circle \(a = b = R\).)</li>
+          <li><strong>Parabola \(y^2 = 4ax\) and Line \(y = mx\) (\(a &gt; 0,\ m \ne 0\)):</strong> Intersections are \((0, 0)\) and \(\left(\frac{4a}{m^2}, \frac{4a}{m}\right)\). Integrating horizontally gives \(A = \frac{8a^2}{3|m|^3}\). <em>Validity:</em> line must pass through the vertex \((0, 0)\).</li>
+          <li><strong>Two Orthogonal Parabolas \(y^2 = 4ax\) and \(x^2 = 4by\) (\(a, b &gt; 0\)):</strong> Intersections at \((0, 0)\) and \((4a^{1/3}b^{2/3}, 4a^{2/3}b^{1/3})\). Area enclosed is \(A = \frac{16ab}{3}\). <em>Validity:</em> axes of the two parabolas must be perpendicular and their vertices coincident (or shifted together).</li>
+          <li><strong>Parabola \(y^2 = 4ax\) and Vertical Chord \(x = c\) (\(a, c &gt; 0\)):</strong> \(A = 2\int_0^c 2\sqrt{ax}\,dx = \frac{8\sqrt{a}c^{3/2}}{3} = \frac{2}{3} \times (2\sqrt{4ac}) \times c\), which is \(\frac{2}{3}\) of the bounding rectangle.</li>
+        </ol>
+      </div>
+      <p><strong>Parametric &amp; Optimization Problems:</strong> When a boundary depends on a parameter \(t\) (such as a moving tangent or bisecting line), express the area as a function \(A(t)\) first. For bisection problems, set \(A_{\text{part}}(t) = \frac{1}{2}A_{\text{total}}\). For extremum problems, apply \(A'(t) = 0\) and verify \(A''(t) &gt; 0\) (minimum) or \(A''(t) &lt; 0\) (maximum) within the geometric domain of \(t\).</p>
+    </article>
+
+    <article class="lang-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-tag lang-tag-hi">हिन्दी — अवधारणा 6</span>
+      <h3>मानक शांकव क्षेत्रफल, वैध संक्षिप्त सूत्र, और प्राचलिक इष्टतमीकरण</h3>
+      <p>कुछ मानक शांकव क्षेत्र बार-बार आते हैं। उनकी व्युत्पत्तियों और सटीक वैधता शर्तों दोनों को जानना गलत अनुप्रयोग से बचाता है:</p>
+      <div class="formula-box">
+        <ol>
+          <li><strong>दीर्घवृत्त \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\) (\(a, b &gt; 0\)):</strong> \(A = 4\int_0^a \frac{b}{a}\sqrt{a^2 - x^2}\,dx = \pi a b\)। (वृत्त \(a = b = R\) के लिए यह \(\pi R^2\) हो जाता है।)</li>
+          <li><strong>परवलय \(y^2 = 4ax\) और रेखा \(y = mx\) (\(a &gt; 0,\ m \ne 0\)):</strong> प्रतिच्छेदन बिंदु \((0, 0)\) और \(\left(\frac{4a}{m^2}, \frac{4a}{m}\right)\) हैं। क्षैतिज समाकलन से \(A = \frac{8a^2}{3|m|^3}\) प्राप्त होता है। <em>वैधता:</em> रेखा शीर्ष \((0, 0)\) से होकर जानी चाहिए।</li>
+          <li><strong>दो लंबवत परवलय \(y^2 = 4ax\) और \(x^2 = 4by\) (\(a, b &gt; 0\)):</strong> प्रतिच्छेदन \((0, 0)\) और \((4a^{1/3}b^{2/3}, 4a^{2/3}b^{1/3})\) पर होते हैं। घिरा क्षेत्रफल \(A = \frac{16ab}{3}\) है। <em>वैधता:</em> दोनों परवलयों के अक्ष परस्पर लंबवत और उनके शीर्ष संपाती (या एक साथ स्थानांतरित) होने चाहिए।</li>
+          <li><strong>परवलय \(y^2 = 4ax\) और ऊर्ध्वाधर जीवा \(x = c\) (\(a, c &gt; 0\)):</strong> \(A = 2\int_0^c 2\sqrt{ax}\,dx = \frac{8\sqrt{a}c^{3/2}}{3} = \frac{2}{3} \times (2\sqrt{4ac}) \times c\), जो परिबद्ध आयत के क्षेत्रफल का \(\frac{2}{3}\) है।</li>
+        </ol>
+      </div>
+      <p><strong>प्राचलिक एवं इष्टतमीकरण समस्याएँ:</strong> जब कोई सीमा प्राचल \(t\) (जैसे गतिमान स्पर्श रेखा या समद्विभाजक रेखा) पर निर्भर करती है, तो पहले क्षेत्रफल को \(A(t)\) के फलन के रूप में व्यक्त करें। समद्विभाजन समस्याओं के लिए, \(A_{\text{part}}(t) = \frac{1}{2}A_{\text{total}}\) रखें। चरम मान समस्याओं के लिए, \(A'(t) = 0\) लागू करें और \(t\) के ज्यामितीय प्रांत के भीतर \(A''(t) &gt; 0\) (न्यूनतम) या \(A''(t) &lt; 0\) (अधिकतम) की जाँच करें।</p>
+    </article>
+
+    <!-- SECTION 2: WORKED EXAMPLES -->
+    <h2>2. Worked Examples / हल किए गए उदाहरण</h2>
+
+    <!-- EXAMPLE e1 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="lang-tag lang-tag-en">English — Worked Example 1</span>
+      <h3>Splitting Integrals for a Trigonometric Curve</h3>
+      <p><strong>Problem:</strong> Find the area bounded by the curve \(y = \sin x + \cos x\), the \(x\)-axis, and the ordinates \(x = 0\) and \(x = \pi\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, identify where \(y = \sin x + \cos x\) changes sign on \([0, \pi]\):</p>
+      \[\sin x + \cos x = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right) = 0 \implies x + \frac{\pi}{4} = \pi \implies x = \frac{3\pi}{4}\]
+      <p>On \(\left[0, \frac{3\pi}{4}\right]\), \(\sin x + \cos x \ge 0\). On \(\left[\frac{3\pi}{4}, \pi\right]\), \(\sin x + \cos x \le 0\). Thus, the geometric area is:</p>
+      \[A = \int_0^{3\pi/4} (\sin x + \cos x)\,dx - \int_{3\pi/4}^{\pi} (\sin x + \cos x)\,dx\]
+      <p>Evaluating each part using \(\int (\sin x + \cos x)\,dx = -\cos x + \sin x\):</p>
+      \[A_1 = [-\cos x + \sin x]_0^{3\pi/4} = \left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\right) - (-1 + 0) = \sqrt{2} + 1\]
+      \[A_2 = -[-\cos x + \sin x]_{3\pi/4}^{\pi} = -\left[(1 + 0) - \left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\right)\right] = \sqrt{2} - 1\]
+      <p>Total area \(A = A_1 + A_2 = (\sqrt{2} + 1) + (\sqrt{2} - 1) = 2\sqrt{2}\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 1</span>
+      <h3>त्रिकोणमितीय वक्र के लिए समाकलन का विभाजन</h3>
+      <p><strong>प्रश्न:</strong> वक्र \(y = \sin x + \cos x\), \(x\)-अक्ष, तथा कोटियों \(x = 0\) और \(x = \pi\) से घिरा क्षेत्रफल ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>सर्वप्रथम, यह ज्ञात करें कि \([0, \pi]\) पर \(y = \sin x + \cos x\) कहाँ चिह्न बदलता है:</p>
+      \[\sin x + \cos x = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right) = 0 \implies x + \frac{\pi}{4} = \pi \implies x = \frac{3\pi}{4}\]
+      <p>\(\left[0, \frac{3\pi}{4}\right]\) पर \(\sin x + \cos x \ge 0\) है, तथा \(\left[\frac{3\pi}{4}, \pi\right]\) पर \(\sin x + \cos x \le 0\) है। अतः ज्यामितीय क्षेत्रफल है:</p>
+      \[A = \int_0^{3\pi/4} (\sin x + \cos x)\,dx - \int_{3\pi/4}^{\pi} (\sin x + \cos x)\,dx\]
+      <p>\(\int (\sin x + \cos x)\,dx = -\cos x + \sin x\) का उपयोग करके प्रत्येक भाग का मान निकालने पर:</p>
+      \[A_1 = [-\cos x + \sin x]_0^{3\pi/4} = \left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\right) - (-1 + 0) = \sqrt{2} + 1\]
+      \[A_2 = -[-\cos x + \sin x]_{3\pi/4}^{\pi} = -\left[(1 + 0) - \left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\right)\right] = \sqrt{2} - 1\]
+      <p>कुल क्षेत्रफल \(A = A_1 + A_2 = (\sqrt{2} + 1) + (\sqrt{2} - 1) = 2\sqrt{2}\) वर्ग इकाई।</p>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- EXAMPLE e2 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="lang-tag lang-tag-en">English — Worked Example 2</span>
+      <h3>Choosing Horizontal Strips Between a Parabola and a Line</h3>
+      <p><strong>Problem:</strong> Find the area of the region enclosed by the parabola \(y^2 = 4x\) and the line \(x - y = 3\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Solve \(y^2 = 4x\) and \(x = y + 3\) simultaneously to find the intersection points:</p>
+      \[y^2 = 4(y + 3) \implies y^2 - 4y - 12 = 0 \implies (y - 6)(y + 2) = 0\]
+      <p>Thus \(y = -2\) (giving \(x = 1\)) and \(y = 6\) (giving \(x = 9\)). Using vertical strips would require splitting at \(x = 1\), whereas horizontal strips from \(y = -2\) to \(y = 6\) have a single right boundary \(x = y + 3\) and a single left boundary \(x = \frac{y^2}{4}\):</p>
+      \[A = \int_{-2}^6 \left(y + 3 - \frac{y^2}{4}\right)\,dy = \left[\frac{y^2}{2} + 3y - \frac{y^3}{12}\right]_{-2}^6\]
+      <p>At \(y = 6\): \(18 + 18 - \frac{216}{12} = 36 - 18 = 18\). At \(y = -2\): \(2 - 6 - \left(-\frac{8}{12}\right) = -4 + \frac{2}{3} = -\frac{10}{3}\).</p>
+      \[A = 18 - \left(-\frac{10}{3}\right) = \frac{64}{3}\]
+      <p>The enclosed area is \(\frac{64}{3}\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 2</span>
+      <h3>परवलय और रेखा के बीच क्षैतिज पट्टियों का चयन</h3>
+      <p><strong>प्रश्न:</strong> परवलय \(y^2 = 4x\) और रेखा \(x - y = 3\) से घिरे क्षेत्र का क्षेत्रफल ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>प्रतिच्छेदन बिंदु ज्ञात करने के लिए \(y^2 = 4x\) और \(x = y + 3\) को एक साथ हल करें:</p>
+      \[y^2 = 4(y + 3) \implies y^2 - 4y - 12 = 0 \implies (y - 6)(y + 2) = 0\]
+      <p>अतः \(y = -2\) (जिससे \(x = 1\)) और \(y = 6\) (जिससे \(x = 9\)) प्राप्त होते हैं। ऊर्ध्वाधर पट्टियों का उपयोग करने पर \(x = 1\) पर विभाजन करना पड़ता, जबकि \(y = -2\) से \(y = 6\) तक क्षैतिज पट्टियों की दाईं सीमा एकल \(x = y + 3\) और बाईं सीमा एकल \(x = \frac{y^2}{4}\) है:</p>
+      \[A = \int_{-2}^6 \left(y + 3 - \frac{y^2}{4}\right)\,dy = \left[\frac{y^2}{2} + 3y - \frac{y^3}{12}\right]_{-2}^6\]
+      <p>\(y = 6\) पर: \(18 + 18 - \frac{216}{12} = 36 - 18 = 18\)। \(y = -2\) पर: \(2 - 6 - \left(-\frac{8}{12}\right) = -4 + \frac{2}{3} = -\frac{10}{3}\)।</p>
+      \[A = 18 - \left(-\frac{10}{3}\right) = \frac{64}{3}\]
+      <p>घिरा हुआ क्षेत्रफल \(\frac{64}{3}\) वर्ग इकाई है।</p>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- EXAMPLE e3 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="lang-tag lang-tag-en">English — Worked Example 3</span>
+      <h3>Area Using Inverse Function Symmetry</h3>
+      <p><strong>Problem:</strong> Find the area bounded by the curve \(y = x^3 + x + 1\), the \(y\)-axis, and the lines \(y = 1\) and \(y = 3\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(f(x) = x^3 + x + 1\). Since \(f'(x) = 3x^2 + 1 &gt; 0\) for all \(x \in \mathbb{R}\), \(f\) is strictly increasing and invertible. Note that \(f(0) = 1\) and \(f(1) = 3\). For \(y \in [1, 3]\), the curve lies in the first quadrant with \(x = f^{-1}(y) \ge 0\). Thus, the required area is:</p>
+      \[A = \int_1^3 f^{-1}(y)\,dy\]
+      <p>Using the inverse-function area identity \(\int_a^b f(x)\,dx + \int_c^d f^{-1}(y)\,dy = bd - ac\) with \(a = 0, b = 1, c = 1, d = 3\):</p>
+      \[A = (1)(3) - (0)(1) - \int_0^1 (x^3 + x + 1)\,dx = 3 - \left[\frac{x^4}{4} + \frac{x^2}{2} + x\right]_0^1\]
+      \[A = 3 - \left(\frac{1}{4} + \frac{1}{2} + 1\right) = 3 - \frac{7}{4} = \frac{5}{4}\]
+      <p>The required area is \(\frac{5}{4}\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 3</span>
+      <h3>प्रतिलोम फलन सममिति द्वारा क्षेत्रफल</h3>
+      <p><strong>प्रश्न:</strong> वक्र \(y = x^3 + x + 1\), \(y\)-अक्ष, तथा रेखाओं \(y = 1\) और \(y = 3\) से घिरा क्षेत्रफल ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>मान लीजिए \(f(x) = x^3 + x + 1\)। चूँकि सभी \(x \in \mathbb{R}\) के लिए \(f'(x) = 3x^2 + 1 &gt; 0\) है, इसलिए \(f\) निरंतर वर्धमान और व्युत्क्रमणीय है। ध्यान दें कि \(f(0) = 1\) और \(f(1) = 3\)। \(y \in [1, 3]\) के लिए, वक्र प्रथम चतुर्थांश में है जहाँ \(x = f^{-1}(y) \ge 0\)। अतः अभीष्ट क्षेत्रफल है:</p>
+      \[A = \int_1^3 f^{-1}(y)\,dy\]
+      <p>\(a = 0, b = 1, c = 1, d = 3\) के साथ प्रतिलोम-फलन क्षेत्रफल सर्वसमिका \(\int_a^b f(x)\,dx + \int_c^d f^{-1}(y)\,dy = bd - ac\) का उपयोग करने पर:</p>
+      \[A = (1)(3) - (0)(1) - \int_0^1 (x^3 + x + 1)\,dx = 3 - \left[\frac{x^4}{4} + \frac{x^2}{2} + x\right]_0^1\]
+      \[A = 3 - \left(\frac{1}{4} + \frac{1}{2} + 1\right) = 3 - \frac{7}{4} = \frac{5}{4}\]
+      <p>अभीष्ट क्षेत्रफल \(\frac{5}{4}\) वर्ग इकाई है।</p>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- EXAMPLE e4 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="lang-tag lang-tag-en">English — Worked Example 4</span>
+      <h3>Area of an Inequality-Defined Region with Modulus</h3>
+      <p><strong>Problem:</strong> Find the area of the region \(R = \{(x, y) : x^2 \le y \le |x| + 2\}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Both \(y = x^2\) and \(y = |x| + 2\) are even functions, so \(R\) is symmetric about the \(y\)-axis. For \(x \ge 0\), the boundary curves are \(y = x^2\) and \(y = x + 2\). Their intersection in \(x \ge 0\) satisfies:</p>
+      \[x^2 = x + 2 \implies x^2 - x - 2 = 0 \implies (x - 2)(x + 1) = 0 \implies x = 2\]
+      <p>On \([0, 2]\), \(x + 2 \ge x^2\) (testing \(x = 0\) gives \(2 \ge 0\)). By symmetry:</p>
+      \[A = 2 \int_0^2 (x + 2 - x^2)\,dx = 2 \left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_0^2 = 2 \left(2 + 4 - \frac{8}{3}\right) = \frac{20}{3}\]
+      <p>The area of \(R\) is \(\frac{20}{3}\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 4</span>
+      <h3>मापांक युक्त असमिका-परिभाषित क्षेत्र का क्षेत्रफल</h3>
+      <p><strong>प्रश्न:</strong> क्षेत्र \(R = \{(x, y) : x^2 \le y \le |x| + 2\}\) का क्षेत्रफल ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(y = x^2\) और \(y = |x| + 2\) दोनों सम फलन हैं, अतः \(R\), \(y\)-अक्ष के सापेक्ष सममित है। \(x \ge 0\) के लिए, सीमा वक्र \(y = x^2\) और \(y = x + 2\) हैं। \(x \ge 0\) में इनका प्रतिच्छेदन निम्न को संतुष्ट करता है:</p>
+      \[x^2 = x + 2 \implies x^2 - x - 2 = 0 \implies (x - 2)(x + 1) = 0 \implies x = 2\]
+      <p>\([0, 2]\) पर \(x + 2 \ge x^2\) है (\(x = 0\) रखने पर \(2 \ge 0\))। सममिति से:</p>
+      \[A = 2 \int_0^2 (x + 2 - x^2)\,dx = 2 \left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_0^2 = 2 \left(2 + 4 - \frac{8}{3}\right) = \frac{20}{3}\]
+      <p>\(R\) का क्षेत्रफल \(\frac{20}{3}\) वर्ग इकाई है।</p>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- EXAMPLE e5 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="lang-tag lang-tag-en">English — Worked Example 5</span>
+      <h3>Area Common to a Circle and a Parabola</h3>
+      <p><strong>Problem:</strong> Find the area of the region \(\{(x, y) : x^2 + y^2 \le 9,\ y^2 \le 8x\}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The region lies inside the circle \(x^2 + y^2 = 9\) (radius \(3\)) and inside the parabola \(y^2 = 8x\). Both curves are symmetric about the \(x\)-axis. Find the intersection abscissa:</p>
+      \[x^2 + 8x = 9 \implies x^2 + 8x - 9 = 0 \implies (x + 9)(x - 1) = 0 \implies x = 1\]
+      <p>(Since \(x \ge 0\) on \(y^2 = 8x\), \(x = -9\) is rejected.) For \(x \in [0, 1]\), the upper boundary is \(y = \sqrt{8x}\); for \(x \in [1, 3]\), the upper boundary is \(y = \sqrt{9 - x^2}\):</p>
+      \[A_1 = 2\int_0^1 \sqrt{8x}\,dx = 2(2\sqrt{2})\left[\frac{2}{3}x^{3/2}\right]_0^1 = \frac{8\sqrt{2}}{3}\]
+      \[A_2 = 2\int_1^3 \sqrt{9 - x^2}\,dx = 2\left[\frac{x}{2}\sqrt{9 - x^2} + \frac{9}{2}\sin^{-1}\left(\frac{x}{3}\right)\right]_1^3\]
+      \[A_2 = 2\left[\left(0 + \frac{9\pi}{4}\right) - \left(\frac{\sqrt{8}}{2} + \frac{9}{2}\sin^{-1}\left(\frac{1}{3}\right)\right)\right] = \frac{9\pi}{2} - 2\sqrt{2} - 9\sin^{-1}\left(\frac{1}{3}\right)\]
+      <p>Adding \(A_1 + A_2\) and using \(\frac{\pi}{2} - \sin^{-1}\left(\frac{1}{3}\right) = \cos^{-1}\left(\frac{1}{3}\right)\):</p>
+      \[A = \frac{2\sqrt{2}}{3} + 9\cos^{-1}\left(\frac{1}{3}\right)\]
+      <p>The common area is \(\frac{2\sqrt{2}}{3} + 9\cos^{-1}\left(\frac{1}{3}\right)\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 5</span>
+      <h3>वृत्त और परवलय के उभयनिष्ठ क्षेत्र का क्षेत्रफल</h3>
+      <p><strong>प्रश्न:</strong> क्षेत्र \(\{(x, y) : x^2 + y^2 \le 9,\ y^2 \le 8x\}\) का क्षेत्रफल ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>यह क्षेत्र वृत्त \(x^2 + y^2 = 9\) (त्रिज्या \(3\)) के अंदर और परवलय \(y^2 = 8x\) के अंदर स्थित है। दोनों वक्र \(x\)-अक्ष के सापेक्ष सममित हैं। प्रतिच्छेदन भुज ज्ञात करें:</p>
+      \[x^2 + 8x = 9 \implies x^2 + 8x - 9 = 0 \implies (x + 9)(x - 1) = 0 \implies x = 1\]
+      <p>(चूँकि \(y^2 = 8x\) पर \(x \ge 0\) है, इसलिए \(x = -9\) अस्वीकृत है।) \(x \in [0, 1]\) के लिए ऊपरी सीमा \(y = \sqrt{8x}\) है; \(x \in [1, 3]\) के लिए ऊपरी सीमा \(y = \sqrt{9 - x^2}\) है:</p>
+      \[A_1 = 2\int_0^1 \sqrt{8x}\,dx = 2(2\sqrt{2})\left[\frac{2}{3}x^{3/2}\right]_0^1 = \frac{8\sqrt{2}}{3}\]
+      \[A_2 = 2\int_1^3 \sqrt{9 - x^2}\,dx = 2\left[\frac{x}{2}\sqrt{9 - x^2} + \frac{9}{2}\sin^{-1}\left(\frac{x}{3}\right)\right]_1^3\]
+      \[A_2 = 2\left[\left(0 + \frac{9\pi}{4}\right) - \left(\frac{\sqrt{8}}{2} + \frac{9}{2}\sin^{-1}\left(\frac{1}{3}\right)\right)\right] = \frac{9\pi}{2} - 2\sqrt{2} - 9\sin^{-1}\left(\frac{1}{3}\right)\]
+      <p>\(A_1 + A_2\) को जोड़ने और \(\frac{\pi}{2} - \sin^{-1}\left(\frac{1}{3}\right) = \cos^{-1}\left(\frac{1}{3}\right)\) का उपयोग करने पर:</p>
+      \[A = \frac{2\sqrt{2}}{3} + 9\cos^{-1}\left(\frac{1}{3}\right)\]
+      <p>उभयनिष्ठ क्षेत्रफल \(\frac{2\sqrt{2}}{3} + 9\cos^{-1}\left(\frac{1}{3}\right)\) वर्ग इकाई है।</p>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- EXAMPLE e6 -->
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="lang-tag lang-tag-en">English — Worked Example 6</span>
+      <h3>Determining a Slope Parameter That Bisects an Area</h3>
+      <p><strong>Problem:</strong> Find the value of \(m &gt; 0\) for which the line \(y = mx\) bisects the area bounded by the parabola \(y = 4x - x^2\) and the \(x\)-axis.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The parabola \(y = 4x - x^2 = x(4 - x)\) meets the \(x\)-axis at \(x = 0\) and \(x = 4\). The total area bounded by the parabola and the \(x\)-axis is:</p>
+      \[A_{\text{total}} = \int_0^4 (4x - x^2)\,dx = \left[2x^2 - \frac{x^3}{3}\right]_0^4 = 32 - \frac{64}{3} = \frac{32}{3}\]
+      <p>For the line \(y = mx\) (\(m &gt; 0\)) to bisect this area, it must intersect the parabola at a positive \(x \in (0, 4)\), which requires \(4x - x^2 = mx \implies x = 4 - m\) with \(0 &lt; m &lt; 4\). The area above the line and below the parabola is:</p>
+      \[A_{\text{upper}} = \int_0^{4-m} \left((4 - m)x - x^2\right)\,dx = \left[\frac{(4-m)x^2}{2} - \frac{x^3}{3}\right]_0^{4-m} = \frac{(4 - m)^3}{6}\]
+      <p>Setting \(A_{\text{upper}} = \frac{1}{2}A_{\text{total}} = \frac{16}{3}\):</p>
+      \[\frac{(4 - m)^3}{6} = \frac{16}{3} \implies (4 - m)^3 = 32 \implies 4 - m = 2^{5/3} \implies m = 4 - 2^{5/3}\]
+      <p>Since \(0 &lt; 4 - 2^{5/3} &lt; 4\), the required slope is \(m = 4 - 2^{5/3}\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण 6</span>
+      <h3>क्षेत्रफल को समद्विभाजित करने वाले ढाल प्राचल का निर्धारण</h3>
+      <p><strong>प्रश्न:</strong> \(m &gt; 0\) का वह मान ज्ञात कीजिए जिसके लिए रेखा \(y = mx\), परवलय \(y = 4x - x^2\) और \(x\)-अक्ष से घिरे क्षेत्रफल को समद्विभाजित करती है।</p>
+      <p><strong>हल:</strong></p>
+      <p>परवलय \(y = 4x - x^2 = x(4 - x)\), \(x\)-अक्ष को \(x = 0\) और \(x = 4\) पर मिलता है। परवलय और \(x\)-अक्ष से घिरा कुल क्षेत्रफल है:</p>
+      \[A_{\text{total}} = \int_0^4 (4x - x^2)\,dx = \left[2x^2 - \frac{x^3}{3}\right]_0^4 = 32 - \frac{64}{3} = \frac{32}{3}\]
+      <p>रेखा \(y = mx\) (\(m &gt; 0\)) द्वारा इस क्षेत्रफल को समद्विभाजित करने के लिए, इसे परवलय को \(x \in (0, 4)\) पर काटना होगा, जिसके लिए \(4x - x^2 = mx \implies x = 4 - m\) तथा \(0 &lt; m &lt; 4\) आवश्यक है। रेखा के ऊपर और परवलय के नीचे का क्षेत्रफल है:</p>
+      \[A_{\text{upper}} = \int_0^{4-m} \left((4 - m)x - x^2\right)\,dx = \left[\frac{(4-m)x^2}{2} - \frac{x^3}{3}\right]_0^{4-m} = \frac{(4 - m)^3}{6}\]
+      <p>\(A_{\text{upper}} = \frac{1}{2}A_{\text{total}} = \frac{16}{3}\) रखने पर:</p>
+      \[\frac{(4 - m)^3}{6} = \frac{16}{3} \implies (4 - m)^3 = 32 \implies 4 - m = 2^{5/3} \implies m = 4 - 2^{5/3}\]
+      <p>चूँकि \(0 &lt; 4 - 2^{5/3} &lt; 4\), अतः अभीष्ट ढाल \(m = 4 - 2^{5/3}\) है।</p>
+    </article>
+
+    <!-- SECTION 3: PRACTICE QUESTIONS -->
+    <h2>3. Practice Questions / अभ्यास प्रश्न</h2>
+
+    <div class="note-box">
+      <strong>Response Rules (English):</strong> For Single-Correct MCQs, choose the one best option. For Multiple-Correct MCQs, choose all correct options. For Numerical-Value questions, enter the exact integer or decimal value as specified. These are original practice questions designed for JEE Advanced preparation.
+      <br>
+      <strong>उत्तर नियम (हिन्दी):</strong> एकल-सही बहुविकल्पीय प्रश्नों के लिए एक सर्वोत्तम विकल्प चुनें। बहु-सही प्रश्नों के लिए सभी सही विकल्प चुनें। संख्यात्मक-मान प्रश्नों के लिए निर्देशानुसार सटीक पूर्णांक या दशमलव मान लिखें। ये JEE Advanced की तैयारी के लिए निर्मित मौलिक अभ्यास प्रश्न हैं।
+    </div>
+
+    <!-- QUESTION q1 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 1 | Easy | Single-Correct MCQ</div>
+      <p>The area (in square units) bounded by the curve \(y = x|x|\), the \(x\)-axis, and the ordinates \(x = -2\) and \(x = 2\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(\frac{8}{3}\)</li>
+        <li>(C) \(\frac{16}{3}\)</li>
+        <li>(D) \(\frac{32}{3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(|y| = |x|x|| = x^2\) is an even function, the geometric area is:
+        \[A = \int_{-2}^2 |x|x||\,dx = 2\int_0^2 x^2\,dx = 2\left[\frac{x^3}{3}\right]_0^2 = \frac{16}{3}\]
+        (Note: \(\int_{-2}^2 x|x|\,dx = 0\) is the signed integral, not the geometric area.)
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 1 | सरल | एकल-सही बहुविकल्पीय</div>
+      <p>वक्र \(y = x|x|\), \(x\)-अक्ष, तथा कोटियों \(x = -2\) और \(x = 2\) से घिरा क्षेत्रफल (वर्ग इकाई में) है:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(\frac{8}{3}\)</li>
+        <li>(C) \(\frac{16}{3}\)</li>
+        <li>(D) \(\frac{32}{3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(|y| = |x|x|| = x^2\) एक सम फलन है, इसलिए ज्यामितीय क्षेत्रफल है:
+        \[A = \int_{-2}^2 |x|x||\,dx = 2\int_0^2 x^2\,dx = 2\left[\frac{x^3}{3}\right]_0^2 = \frac{16}{3}\]
+        (नोट: \(\int_{-2}^2 x|x|\,dx = 0\) चिह्नित समाकलन है, ज्यामितीय क्षेत्रफल नहीं।)
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q2 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 2 | Easy | Single-Correct MCQ</div>
+      <p>The area (in square units) bounded by the curve \(y = \ln x\), the \(x\)-axis, and the lines \(x = \frac{1}{e}\) and \(x = e\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{e}\)</li>
+        <li>(B) \(2 - \frac{2}{e}\)</li>
+        <li>(C) \(1 - \frac{2}{e}\)</li>
+        <li>(D) \(2 + \frac{2}{e}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> On \(\left[\frac{1}{e}, 1\right]\), \(\ln x \le 0\), and on \([1, e]\), \(\ln x \ge 0\). Splitting at \(x = 1\):
+        \[A = -\int_{1/e}^1 \ln x\,dx + \int_1^e \ln x\,dx = -[x\ln x - x]_{1/e}^1 + [x\ln x - x]_1^e\]
+        \[A = -\left(-1 - \left(-\frac{1}{e} - \frac{1}{e}\right)\right) + (0 - (-1)) = \left(1 - \frac{2}{e}\right) + 1 = 2 - \frac{2}{e}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 2 | सरल | एकल-सही बहुविकल्पीय</div>
+      <p>वक्र \(y = \ln x\), \(x\)-अक्ष, तथा रेखाओं \(x = \frac{1}{e}\) और \(x = e\) से घिरा क्षेत्रफल (वर्ग इकाई में) है:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{2}{e}\)</li>
+        <li>(B) \(2 - \frac{2}{e}\)</li>
+        <li>(C) \(1 - \frac{2}{e}\)</li>
+        <li>(D) \(2 + \frac{2}{e}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\left[\frac{1}{e}, 1\right]\) पर \(\ln x \le 0\) है और \([1, e]\) पर \(\ln x \ge 0\) है। \(x = 1\) पर विभाजन करने पर:
+        \[A = -\int_{1/e}^1 \ln x\,dx + \int_1^e \ln x\,dx = -[x\ln x - x]_{1/e}^1 + [x\ln x - x]_1^e\]
+        \[A = -\left(-1 - \left(-\frac{1}{e} - \frac{1}{e}\right)\right) + (0 - (-1)) = \left(1 - \frac{2}{e}\right) + 1 = 2 - \frac{2}{e}\]
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q3 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 3 | Easy | Numerical-Value (Exact Integer)</div>
+      <p>Find the area (in square units) bounded by the parabola \(y^2 = 12x\) and its latus rectum.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 24</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Comparing \(y^2 = 12x\) with \(y^2 = 4ax\), we get \(a = 3\). The latus rectum is the line \(x = 3\). By symmetry about the \(x\)-axis:
+        \[A = 2\int_0^3 \sqrt{12x}\,dx = 4\sqrt{3}\left[\frac{2}{3}x^{3/2}\right]_0^3 = \frac{8\sqrt{3}}{3}(3\sqrt{3}) = 24\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 3 | सरल | संख्यात्मक-मान (सटीक पूर्णांक)</div>
+      <p>परवलय \(y^2 = 12x\) और इसके नाभिलंब से घिरा क्षेत्रफल (वर्ग इकाई में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 24</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(y^2 = 12x\) की तुलना \(y^2 = 4ax\) से करने पर \(a = 3\) प्राप्त होता है। नाभिलंब रेखा \(x = 3\) है। \(x\)-अक्ष के सापेक्ष सममिति से:
+        \[A = 2\int_0^3 \sqrt{12x}\,dx = 4\sqrt{3}\left[\frac{2}{3}x^{3/2}\right]_0^3 = \frac{8\sqrt{3}}{3}(3\sqrt{3}) = 24\]
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q4 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 4 | Medium | Single-Correct MCQ</div>
+      <p>The area (in square units) of the region \(\{(x, y) : x^2 + y^2 \le 4,\ |x| + |y| \ge 2\}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(4\pi - 8\)</li>
+        <li>(B) \(4\pi - 4\)</li>
+        <li>(C) \(2\pi - 4\)</li>
+        <li>(D) \(8 - 2\pi\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The disk \(x^2 + y^2 \le 4\) has radius \(2\) and area \(\pi(2)^2 = 4\pi\). The square \(|x| + |y| \le 2\) has vertices \((\pm 2, 0)\) and \((0, \pm 2)\), all lying on the circle, so the square lies completely inside the disk and has area \(2(2)^2 = 8\). Thus, the required area is \(4\pi - 8\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 4 | मध्यम | एकल-सही बहुविकल्पीय</div>
+      <p>क्षेत्र \(\{(x, y) : x^2 + y^2 \le 4,\ |x| + |y| \ge 2\}\) का क्षेत्रफल (वर्ग इकाई में) है:</p>
+      <ul class="options-list">
+        <li>(A) \(4\pi - 8\)</li>
+        <li>(B) \(4\pi - 4\)</li>
+        <li>(C) \(2\pi - 4\)</li>
+        <li>(D) \(8 - 2\pi\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चकती \(x^2 + y^2 \le 4\) की त्रिज्या \(2\) और क्षेत्रफल \(\pi(2)^2 = 4\pi\) है। वर्ग \(|x| + |y| \le 2\) के शीर्ष \((\pm 2, 0)\) और \((0, \pm 2)\) हैं, जो सभी वृत्त पर स्थित हैं, अतः यह वर्ग पूर्णतः चकती के भीतर है और इसका क्षेत्रफल \(2(2)^2 = 8\) है। इसलिए अभीष्ट क्षेत्रफल \(4\pi - 8\) है।
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q5 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 5 | Medium | Single-Correct MCQ</div>
+      <p>The area (in square units) bounded by the curves \(y = \sin x\) and \(y = \cos x\) between any two consecutive points of intersection is:</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{2}\)</li>
+        <li>(B) \(2\sqrt{2}\)</li>
+        <li>(C) \(4\sqrt{2}\)</li>
+        <li>(D) \(2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Two consecutive intersections are \(x = \frac{\pi}{4}\) and \(x = \frac{5\pi}{4}\). On \(\left[\frac{\pi}{4}, \frac{5\pi}{4}\right]\), \(\sin x \ge \cos x\). Therefore:
+        \[A = \int_{\pi/4}^{5\pi/4} (\sin x - \cos x)\,dx = [-\cos x - \sin x]_{\pi/4}^{5\pi/4} = \left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\right) - \left(-\frac{1}{\sqrt{2}} - \frac{1}{\sqrt{2}}\right) = 2\sqrt{2}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 5 | मध्यम | एकल-सही बहुविकल्पीय</div>
+      <p>किन्हीं दो क्रमागत प्रतिच्छेदन बिंदुओं के बीच वक्रों \(y = \sin x\) और \(y = \cos x\) से घिरा क्षेत्रफल (वर्ग इकाई में) है:</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{2}\)</li>
+        <li>(B) \(2\sqrt{2}\)</li>
+        <li>(C) \(4\sqrt{2}\)</li>
+        <li>(D) \(2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> दो क्रमागत प्रतिच्छेदन बिंदु \(x = \frac{\pi}{4}\) और \(x = \frac{5\pi}{4}\) हैं। \(\left[\frac{\pi}{4}, \frac{5\pi}{4}\right]\) पर, \(\sin x \ge \cos x\) है। अतः:
+        \[A = \int_{\pi/4}^{5\pi/4} (\sin x - \cos x)\,dx = [-\cos x - \sin x]_{\pi/4}^{5\pi/4} = \left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\right) - \left(-\frac{1}{\sqrt{2}} - \frac{1}{\sqrt{2}}\right) = 2\sqrt{2}\]
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q6 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 6 | Medium | Numerical-Value (Exact Integer)</div>
+      <p>Find the area (in square units) bounded by \(y = [x]\) and \(y = x\) for \(x \in [0, 4]\), where \([x]\) denotes the greatest integer less than or equal to \(x\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(x \ge [x]\), the area is \(\int_0^4 (x - [x])\,dx = \int_0^4 \{x\}\,dx\). On each unit interval \([k, k+1)\) for \(k = 0, 1, 2, 3\), \(\{x\} = x - k\), giving \(\int_k^{k+1} (x - k)\,dx = \frac{1}{2}\). Summing over all \(4\) intervals gives \(A = 4 \times \frac{1}{2} = 2\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 6 | मध्यम | संख्यात्मक-मान (सटीक पूर्णांक)</div>
+      <p>\(x \in [0, 4]\) के लिए \(y = [x]\) और \(y = x\) से घिरा क्षेत्रफल (वर्ग इकाई में) ज्ञात कीजिए, जहाँ \([x]\) वह महत्तम पूर्णांक है जो \(x\) से कम या बराबर है।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(x \ge [x]\), इसलिए क्षेत्रफल \(\int_0^4 (x - [x])\,dx = \int_0^4 \{x\}\,dx\) है। \(k = 0, 1, 2, 3\) के लिए प्रत्येक इकाई अंतराल \([k, k+1)\) पर \(\{x\} = x - k\) है, जिससे \(\int_k^{k+1} (x - k)\,dx = \frac{1}{2}\) प्राप्त होता है। सभी \(4\) अंतरालों का योग करने पर \(A = 4 \times \frac{1}{2} = 2\) प्राप्त होता है।
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q7 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 7 | Medium | Multiple-Correct MCQ</div>
+      <p>Let \(R\) be the region bounded by the parabola \(y^2 = 4x\) and the line \(y = 2x - 4\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The curves intersect at \((1, -2)\) and \((4, 4)\).</li>
+        <li>(B) The area of \(R\) is \(9\) square units.</li>
+        <li>(C) Using vertical strips, the area of \(R\) equals the single integral \(\int_1^4 (2\sqrt{x} - (2x - 4))\,dx\).</li>
+        <li>(D) The line \(x = 1\) divides \(R\) into two parts of equal area.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Solving \(y^2 = 4x\) and \(x = \frac{y+4}{2}\) gives \(y^2 - 2y - 8 = 0 \implies y = -2, 4\), yielding \((1, -2)\) and \((4, 4)\), so (A) is true. Integrating horizontally:
+        \[A = \int_{-2}^4 \left(\frac{y+4}{2} - \frac{y^2}{4}\right)\,dy = \left[\frac{y^2}{4} + 2y - \frac{y^3}{12}\right]_{-2}^4 = \frac{20}{3} - \left(-\frac{7}{3}\right) = 9\]
+        So (B) is true. Vertical strips require splitting at \(x = 1\) to include \(\int_0^1 4\sqrt{x}\,dx = \frac{8}{3}\), so (C) is false. Since \(\frac{8}{3} \ne \frac{9}{2}\), (D) is also false.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 7 | मध्यम | बहु-सही बहुविकल्पीय</div>
+      <p>मान लीजिए \(R\) परवलय \(y^2 = 4x\) और रेखा \(y = 2x - 4\) से घिरा क्षेत्र है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) वक्र \((1, -2)\) और \((4, 4)\) पर प्रतिच्छेद करते हैं।</li>
+        <li>(B) \(R\) का क्षेत्रफल \(9\) वर्ग इकाई है।</li>
+        <li>(C) ऊर्ध्वाधर पट्टियों का उपयोग करने पर, \(R\) का क्षेत्रफल एकल समाकलन \(\int_1^4 (2\sqrt{x} - (2x - 4))\,dx\) के बराबर है।</li>
+        <li>(D) रेखा \(x = 1\), \(R\) को बराबर क्षेत्रफल वाले दो भागों में विभाजित करती है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(y^2 = 4x\) और \(x = \frac{y+4}{2}\) को हल करने पर \(y^2 - 2y - 8 = 0 \implies y = -2, 4\) प्राप्त होता है, जिससे \((1, -2)\) और \((4, 4)\) मिलते हैं, अतः (A) सत्य है। क्षैतिज समाकलन करने पर:
+        \[A = \int_{-2}^4 \left(\frac{y+4}{2} - \frac{y^2}{4}\right)\,dy = \left[\frac{y^2}{4} + 2y - \frac{y^3}{12}\right]_{-2}^4 = \frac{20}{3} - \left(-\frac{7}{3}\right) = 9\]
+        अतः (B) सत्य है। ऊर्ध्वाधर पट्टियों के लिए \(\int_0^1 4\sqrt{x}\,dx = \frac{8}{3}\) को शामिल करने हेतु \(x = 1\) पर विभाजन आवश्यक है, इसलिए (C) असत्य है। चूँकि \(\frac{8}{3} \ne \frac{9}{2}\), इसलिए (D) भी असत्य है।
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q8 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 8 | Medium | Single-Correct MCQ</div>
+      <p>Let \(f(x) = x^5 + x^3 + 2x\). The area (in square units) bounded by \(y = f^{-1}(x)\), the \(x\)-axis, and the lines \(x = 0\) and \(x = 4\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{17}{12}\)</li>
+        <li>(B) \(\frac{31}{12}\)</li>
+        <li>(C) \(\frac{29}{12}\)</li>
+        <li>(D) \(\frac{19}{12}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(f'(x) = 5x^4 + 3x^2 + 2 &gt; 0\), \(f\) is strictly increasing with \(f(0) = 0\) and \(f(1) = 4\). Using \(\int_0^1 f(x)\,dx + \int_0^4 f^{-1}(x)\,dx = 1 \cdot 4 = 4\):
+        \[\int_0^1 (x^5 + x^3 + 2x)\,dx = \left[\frac{x^6}{6} + \frac{x^4}{4} + x^2\right]_0^1 = \frac{1}{6} + \frac{1}{4} + 1 = \frac{17}{12}\]
+        Therefore, \(\int_0^4 f^{-1}(x)\,dx = 4 - \frac{17}{12} = \frac{31}{12}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 8 | मध्यम | एकल-सही बहुविकल्पीय</div>
+      <p>मान लीजिए \(f(x) = x^5 + x^3 + 2x\)। वक्र \(y = f^{-1}(x)\), \(x\)-अक्ष, तथा रेखाओं \(x = 0\) और \(x = 4\) से घिरा क्षेत्रफल (वर्ग इकाई में) है:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{17}{12}\)</li>
+        <li>(B) \(\frac{31}{12}\)</li>
+        <li>(C) \(\frac{29}{12}\)</li>
+        <li>(D) \(\frac{19}{12}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(f'(x) = 5x^4 + 3x^2 + 2 &gt; 0\), अतः \(f\) निरंतर वर्धमान है जहाँ \(f(0) = 0\) और \(f(1) = 4\)। \(\int_0^1 f(x)\,dx + \int_0^4 f^{-1}(x)\,dx = 1 \cdot 4 = 4\) का उपयोग करने पर:
+        \[\int_0^1 (x^5 + x^3 + 2x)\,dx = \left[\frac{x^6}{6} + \frac{x^4}{4} + x^2\right]_0^1 = \frac{1}{6} + \frac{1}{4} + 1 = \frac{17}{12}\]
+        अतः, \(\int_0^4 f^{-1}(x)\,dx = 4 - \frac{17}{12} = \frac{31}{12}\)।
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q9 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 9 | Medium | Numerical-Value (Exact Integer)</div>
+      <p>Find the area (in square units) enclosed between the two parabolas \((y - 1)^2 = 6(x - 2)\) and \((x - 2)^2 = 6(y - 1)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 12</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Shift the origin to \((2, 1)\) by setting \(X = x - 2\) and \(Y = y - 1\). The equations become \(Y^2 = 6X\) and \(X^2 = 6Y\), which are orthogonal parabolas with \(4a = 6 \implies a = \frac{3}{2}\) and \(4b = 6 \implies b = \frac{3}{2}\). Since shifting preserves area:
+        \[A = \frac{16ab}{3} = \frac{16}{3}\left(\frac{3}{2}\right)\left(\frac{3}{2}\right) = 12\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 9 | मध्यम | संख्यात्मक-मान (सटीक पूर्णांक)</div>
+      <p>दो परवलयों \((y - 1)^2 = 6(x - 2)\) और \((x - 2)^2 = 6(y - 1)\) के बीच घिरा क्षेत्रफल (वर्ग इकाई में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 12</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(X = x - 2\) और \(Y = y - 1\) रखकर मूल बिंदु को \((2, 1)\) पर स्थानांतरित करें। समीकरण \(Y^2 = 6X\) और \(X^2 = 6Y\) बन जाते हैं, जो \(4a = 6 \implies a = \frac{3}{2}\) तथा \(4b = 6 \implies b = \frac{3}{2}\) वाले लंबवत परवलय हैं। चूँकि स्थानांतरण से क्षेत्रफल अपरिवर्तित रहता है:
+        \[A = \frac{16ab}{3} = \frac{16}{3}\left(\frac{3}{2}\right)\left(\frac{3}{2}\right) = 12\]
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q10 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 10 | Hard | Multiple-Correct MCQ</div>
+      <p>Consider the region \(S = \{(x, y) : x^2 + y^2 \le 4,\ y \ge |x - 1| - 1\}\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The boundary \(y = |x - 1| - 1\) intersects the circle \(x^2 + y^2 = 4\) at \((-\sqrt{2}, \sqrt{2})\) and \((2, 0)\).</li>
+        <li>(B) The vertex \((1, -1)\) of \(y = |x - 1| - 1\) lies strictly inside the circle \(x^2 + y^2 = 4\).</li>
+        <li>(C) The area of \(S\) is \(\frac{3\pi}{2} + 1\) square units.</li>
+        <li>(D) The area of \(S\) is \(\frac{3\pi}{2} - 1\) square units.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(x \ge 1\), \(y = x - 2\) meets \(x^2 + y^2 = 4\) at \(x^2 + (x-2)^2 = 4 \implies x = 2\) (giving \((2, 0)\)). For \(x &lt; 1\), \(y = -x\) meets \(x^2 + y^2 = 4\) at \(2x^2 = 4 \implies x = -\sqrt{2}\) (giving \((-\sqrt{2}, \sqrt{2})\)). Thus (A) is true. At \((1, -1)\), \(1^2 + (-1)^2 = 2 &lt; 4\), so (B) is true. Notice that \((-\sqrt{2}, \sqrt{2})\), \((0, 0)\), and \((1, -1)\) are collinear on \(y = -x\). Thus \(S\) consists of a circular sector from \(\theta = 0\) to \(\theta = \frac{3\pi}{4}\) of area \(\frac{1}{2}(4)\left(\frac{3\pi}{4}\right) = \frac{3\pi}{2}\), plus the triangle with vertices \((0, 0)\), \((1, -1)\), and \((2, 0)\) of area \(\frac{1}{2}(2)(1) = 1\). Hence the area of \(S\) is \(\frac{3\pi}{2} + 1\), making (C) true and (D) false.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 10 | कठिन | बहु-सही बहुविकल्पीय</div>
+      <p>क्षेत्र \(S = \{(x, y) : x^2 + y^2 \le 4,\ y \ge |x - 1| - 1\}\) पर विचार कीजिए। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) सीमा \(y = |x - 1| - 1\) वृत्त \(x^2 + y^2 = 4\) को \((-\sqrt{2}, \sqrt{2})\) और \((2, 0)\) पर प्रतिच्छेद करती है।</li>
+        <li>(B) \(y = |x - 1| - 1\) का शीर्ष \((1, -1)\) वृत्त \(x^2 + y^2 = 4\) के पूर्णतः भीतर स्थित है।</li>
+        <li>(C) \(S\) का क्षेत्रफल \(\frac{3\pi}{2} + 1\) वर्ग इकाई है।</li>
+        <li>(D) \(S\) का क्षेत्रफल \(\frac{3\pi}{2} - 1\) वर्ग इकाई है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x \ge 1\) के लिए, \(y = x - 2\) वृत्त \(x^2 + y^2 = 4\) को \(x^2 + (x-2)^2 = 4 \implies x = 2\) (अर्थात् \((2, 0)\)) पर मिलता है। \(x &lt; 1\) के लिए, \(y = -x\) वृत्त को \(2x^2 = 4 \implies x = -\sqrt{2}\) (अर्थात् \((-\sqrt{2}, \sqrt{2})\)) पर मिलता है। अतः (A) सत्य है। \((1, -1)\) पर, \(1^2 + (-1)^2 = 2 &lt; 4\), इसलिए (B) सत्य है। ध्यान दें कि \((-\sqrt{2}, \sqrt{2})\), \((0, 0)\), और \((1, -1)\) रेखा \(y = -x\) पर संरेख हैं। अतः \(S\) में \(\theta = 0\) से \(\theta = \frac{3\pi}{4}\) तक \(\frac{1}{2}(4)\left(\frac{3\pi}{4}\right) = \frac{3\pi}{2}\) क्षेत्रफल का एक वृत्तीय त्रिज्यखंड, तथा शीर्षों \((0, 0)\), \((1, -1)\), और \((2, 0)\) वाला \(\frac{1}{2}(2)(1) = 1\) क्षेत्रफल का एक त्रिभुज शामिल है। इसलिए \(S\) का क्षेत्रफल \(\frac{3\pi}{2} + 1\) है, जिससे (C) सत्य और (D) असत्य है।
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q11 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 11 | Hard | Single-Correct MCQ</div>
+      <p>The area (in square units) bounded by \(y = \max(\sin x, \cos x)\), the \(x\)-axis, and the lines \(x = 0\) and \(x = \pi\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{2}\)</li>
+        <li>(B) \(1 + \sqrt{2}\)</li>
+        <li>(C) \(2\sqrt{2}\)</li>
+        <li>(D) \(1 + 2\sqrt{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> On \(\left[0, \frac{\pi}{4}\right]\), \(\cos x \ge \sin x \ge 0\). On \(\left[\frac{\pi}{4}, \pi\right]\), \(\sin x \ge \cos x\) and \(\sin x \ge 0\). Thus \(\max(\sin x, \cos x) \ge 0\) throughout \([0, \pi]\):
+        \[A = \int_0^{\pi/4} \cos x\,dx + \int_{\pi/4}^{\pi} \sin x\,dx = [\sin x]_0^{\pi/4} + [-\cos x]_{\pi/4}^{\pi} = \frac{1}{\sqrt{2}} + \left(1 + \frac{1}{\sqrt{2}}\right) = 1 + \sqrt{2}\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 11 | कठिन | एकल-सही बहुविकल्पीय</div>
+      <p>\(y = \max(\sin x, \cos x)\), \(x\)-अक्ष, तथा रेखाओं \(x = 0\) और \(x = \pi\) से घिरा क्षेत्रफल (वर्ग इकाई में) है:</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{2}\)</li>
+        <li>(B) \(1 + \sqrt{2}\)</li>
+        <li>(C) \(2\sqrt{2}\)</li>
+        <li>(D) \(1 + 2\sqrt{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\left[0, \frac{\pi}{4}\right]\) पर, \(\cos x \ge \sin x \ge 0\) है। \(\left[\frac{\pi}{4}, \pi\right]\) पर, \(\sin x \ge \cos x\) और \(\sin x \ge 0\) है। अतः पूरे \([0, \pi]\) पर \(\max(\sin x, \cos x) \ge 0\) है:
+        \[A = \int_0^{\pi/4} \cos x\,dx + \int_{\pi/4}^{\pi} \sin x\,dx = [\sin x]_0^{\pi/4} + [-\cos x]_{\pi/4}^{\pi} = \frac{1}{\sqrt{2}} + \left(1 + \frac{1}{\sqrt{2}}\right) = 1 + \sqrt{2}\]
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q12 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 12 | Hard | Numerical-Value (Exact Integer)</div>
+      <p>Find the minimum possible area (in square units) of the region bounded by the parabola \(y = x^2\), the tangent line to this parabola at a point \((t, t^2)\) where \(t \in \mathbb{R}\), and the lines \(x = 0\) and \(x = 6\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 18</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The tangent at \((t, t^2)\) is \(y = 2tx - t^2\). Since \(x^2 - (2tx - t^2) = (x - t)^2 \ge 0\), the parabola always lies on or above the tangent:
+        \[A(t) = \int_0^6 (x - t)^2\,dx = \left[\frac{(x - t)^3}{3}\right]_0^6 = \frac{(6 - t)^3 + t^3}{3}\]
+        Differentiating with respect to \(t\):
+        \[A'(t) = t^2 - (6 - t)^2 = 12t - 36 = 0 \implies t = 3\]
+        Since \(A''(t) = 12 &gt; 0\), \(t = 3\) gives the minimum area:
+        \[A(3) = \frac{3^3 + 3^3}{3} = 18\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 12 | कठिन | संख्यात्मक-मान (सटीक पूर्णांक)</div>
+      <p>परवलय \(y = x^2\), बिंदु \((t, t^2)\) (जहाँ \(t \in \mathbb{R}\)) पर इस परवलय की स्पर्श रेखा, तथा रेखाओं \(x = 0\) और \(x = 6\) से घिरे क्षेत्र का न्यूनतम संभव क्षेत्रफल (वर्ग इकाई में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 18</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \((t, t^2)\) पर स्पर्श रेखा \(y = 2tx - t^2\) है। चूँकि \(x^2 - (2tx - t^2) = (x - t)^2 \ge 0\) है, इसलिए परवलय सदैव स्पर्श रेखा के ऊपर या उस पर स्थित रहता है:
+        \[A(t) = \int_0^6 (x - t)^2\,dx = \left[\frac{(x - t)^3}{3}\right]_0^6 = \frac{(6 - t)^3 + t^3}{3}\]
+        \(t\) के सापेक्ष अवकलन करने पर:
+        \[A'(t) = t^2 - (6 - t)^2 = 12t - 36 = 0 \implies t = 3\]
+        चूँकि \(A''(t) = 12 &gt; 0\), इसलिए \(t = 3\) न्यूनतम क्षेत्रफल देता है:
+        \[A(3) = \frac{3^3 + 3^3}{3} = 18\]
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q13 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 13 | Hard | Single-Correct MCQ</div>
+      <p>The curve \(y = kx^2\) (\(k &gt; 1\)) divides the region bounded by \(y = x^2\), \(x = 0\), and \(y = 4\) (in the first quadrant) into two parts of equal area. The value of \(k\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(2\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(8\)</li>
+        <li>(D) \(16\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using horizontal strips from \(y = 0\) to \(y = 4\), the total area bounded by \(x = 0\), \(x = \sqrt{y}\), and \(y = 4\) is:
+        \[A_{\text{total}} = \int_0^4 \sqrt{y}\,dy = \left[\frac{2}{3}y^{3/2}\right]_0^4 = \frac{16}{3}\]
+        The area bounded by \(x = 0\), \(x = \sqrt{y/k}\), and \(y = 4\) is:
+        \[A_1 = \int_0^4 \sqrt{\frac{y}{k}}\,dy = \frac{16}{3\sqrt{k}}\]
+        Setting \(A_1 = \frac{1}{2}A_{\text{total}}\) gives \(\frac{16}{3\sqrt{k}} = \frac{8}{3} \implies \sqrt{k} = 2 \implies k = 4\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 13 | कठिन | एकल-सही बहुविकल्पीय</div>
+      <p>वक्र \(y = kx^2\) (\(k &gt; 1\)), प्रथम चतुर्थांश में \(y = x^2\), \(x = 0\), और \(y = 4\) से घिरे क्षेत्र को बराबर क्षेत्रफल वाले दो भागों में विभाजित करता है। \(k\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(2\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(8\)</li>
+        <li>(D) \(16\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(y = 0\) से \(y = 4\) तक क्षैतिज पट्टियों का उपयोग करने पर, \(x = 0\), \(x = \sqrt{y}\), और \(y = 4\) से घिरा कुल क्षेत्रफल है:
+        \[A_{\text{total}} = \int_0^4 \sqrt{y}\,dy = \left[\frac{2}{3}y^{3/2}\right]_0^4 = \frac{16}{3}\]
+        \(x = 0\), \(x = \sqrt{y/k}\), और \(y = 4\) से घिरा क्षेत्रफल है:
+        \[A_1 = \int_0^4 \sqrt{\frac{y}{k}}\,dy = \frac{16}{3\sqrt{k}}\]
+        \(A_1 = \frac{1}{2}A_{\text{total}}\) रखने पर \(\frac{16}{3\sqrt{k}} = \frac{8}{3} \implies \sqrt{k} = 2 \implies k = 4\) प्राप्त होता है।
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q14 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 14 | Hard | Multiple-Correct MCQ</div>
+      <p>For each positive integer \(n \ge 1\), let \(A_n\) be the area bounded by the curves \(y = x^n\) and \(y = x^{n+1}\) for \(x \in [0, 1]\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(A_n = \frac{1}{(n + 1)(n + 2)}\)</li>
+        <li>(B) \(\sum_{n=1}^{\infty} A_n = \frac{1}{2}\)</li>
+        <li>(C) \(A_1 = \frac{1}{6}\)</li>
+        <li>(D) The sequence \(\{A_n\}\) is strictly increasing.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(x \in [0, 1]\), \(x^n \ge x^{n+1}\), so:
+        \[A_n = \int_0^1 (x^n - x^{n+1})\,dx = \frac{1}{n + 1} - \frac{1}{n + 2} = \frac{1}{(n + 1)(n + 2)}\]
+        Thus (A) is true, and for \(n = 1\), \(A_1 = \frac{1}{6}\), so (C) is true. The telescoping series gives:
+        \[\sum_{n=1}^{\infty} \left(\frac{1}{n + 1} - \frac{1}{n + 2}\right) = \frac{1}{2}\]
+        so (B) is true. As \(n\) increases, \((n+1)(n+2)\) increases, so \(A_n\) strictly decreases; hence (D) is false.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 14 | कठिन | बहु-सही बहुविकल्पीय</div>
+      <p>प्रत्येक धनात्मक पूर्णांक \(n \ge 1\) के लिए, मान लीजिए \(A_n\), \(x \in [0, 1]\) के लिए वक्रों \(y = x^n\) और \(y = x^{n+1}\) से घिरा क्षेत्रफल है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(A_n = \frac{1}{(n + 1)(n + 2)}\)</li>
+        <li>(B) \(\sum_{n=1}^{\infty} A_n = \frac{1}{2}\)</li>
+        <li>(C) \(A_1 = \frac{1}{6}\)</li>
+        <li>(D) अनुक्रम \(\{A_n\}\) निरंतर वर्धमान है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x \in [0, 1]\) के लिए, \(x^n \ge x^{n+1}\) है, अतः:
+        \[A_n = \int_0^1 (x^n - x^{n+1})\,dx = \frac{1}{n + 1} - \frac{1}{n + 2} = \frac{1}{(n + 1)(n + 2)}\]
+        अतः (A) सत्य है, और \(n = 1\) के लिए \(A_1 = \frac{1}{6}\), इसलिए (C) सत्य है। दूरबीन श्रेणी (telescoping series) से:
+        \[\sum_{n=1}^{\infty} \left(\frac{1}{n + 1} - \frac{1}{n + 2}\right) = \frac{1}{2}\]
+        अतः (B) सत्य है। जैसे-जैसे \(n\) बढ़ता है, \((n+1)(n+2)\) बढ़ता है, इसलिए \(A_n\) निरंतर घटता है; अतः (D) असत्य है।
+      </div>
+    </article>
+
+    <hr class="pair-divider">
+
+    <!-- QUESTION q15 -->
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 15 | Hard | Numerical-Value (Exact Integer)</div>
+      <p>Find the area (in square units) of the region enclosed between the curve \(y = |x^2 - 4x + 3|\) and the line \(y = 3\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 8</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Solving \(|x^2 - 4x + 3| = 3\) gives \(x^2 - 4x = 0 \implies x = 0, 4\) (while \(x^2 - 4x + 6 = 0\) has no real roots). On \([0, 4]\), \(3 \ge |x^2 - 4x + 3|\). Note that \(x^2 - 4x + 3 = (x-1)(x-3) \le 0\) on \([1, 3]\), and both curves are symmetric about \(x = 2\):
+        \[A = 2\left[\int_0^1 \left(3 - (x^2 - 4x + 3)\right)\,dx + \int_1^2 \left(3 + (x^2 - 4x + 3)\right)\,dx\right]\]
+        \[\int_0^1 (4x - x^2)\,dx = \left[2x^2 - \frac{x^3}{3}\right]_0^1 = \frac{5}{3}\]
+        \[\int_1^2 (x^2 - 4x + 6)\,dx = \left[\frac{x^3}{3} - 2x^2 + 6x\right]_1^2 = \frac{20}{3} - \frac{13}{3} = \frac{7}{3}\]
+        Thus \(A = 2\left(\frac{5}{3} + \frac{7}{3}\right) = 8\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 15 | कठिन | संख्यात्मक-मान (सटीक पूर्णांक)</div>
+      <p>वक्र \(y = |x^2 - 4x + 3|\) और रेखा \(y = 3\) के बीच घिरे क्षेत्र का क्षेत्रफल (वर्ग इकाई में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 8</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(|x^2 - 4x + 3| = 3\) हल करने पर \(x^2 - 4x = 0 \implies x = 0, 4\) प्राप्त होता है (जबकि \(x^2 - 4x + 6 = 0\) का कोई वास्तविक मूल नहीं है)। \([0, 4]\) पर, \(3 \ge |x^2 - 4x + 3|\) है। ध्यान दें कि \([1, 3]\) पर \(x^2 - 4x + 3 = (x-1)(x-3) \le 0\) है, और दोनों वक्र \(x = 2\) के सापेक्ष सममित हैं:
+        \[A = 2\left[\int_0^1 \left(3 - (x^2 - 4x + 3)\right)\,dx + \int_1^2 \left(3 + (x^2 - 4x + 3)\right)\,dx\right]\]
+        \[\int_0^1 (4x - x^2)\,dx = \left[2x^2 - \frac{x^3}{3}\right]_0^1 = \frac{5}{3}\]
+        \[\int_1^2 (x^2 - 4x + 6)\,dx = \left[\frac{x^3}{3} - 2x^2 + 6x\right]_1^2 = \frac{20}{3} - \frac{13}{3} = \frac{7}{3}\]
+        अतः \(A = 2\left(\frac{5}{3} + \frac{7}{3}\right) = 8\)।
+      </div>
+    </article>
+
+    <!-- SECTION 4: COMMON PITFALLS & REVISION RECAP -->
+    <h2>4. Common Pitfalls &amp; Revision Recap / सामान्य त्रुटियाँ एवं त्वरित पुनरावलोकन</h2>
+
+    <div class="lang-block english-card">
+      <span class="lang-tag lang-tag-en">English — Pitfalls &amp; Key Formulas</span>
+      <ul>
+        <li><strong>Signed Integral vs. Area:</strong> Never write \(A = \int_a^b f(x)\,dx\) without checking whether \(f(x)\) changes sign on \((a, b)\). Always integrate \(|f(x)|\).</li>
+        <li><strong>Odd Function Trap:</strong> For an odd function on \([-a, a]\), \(\int_{-a}^a f(x)\,dx = 0\), but the geometric area is \(2\int_0^a |f(x)|\,dx \ne 0\).</li>
+        <li><strong>Extraneous Roots on Squaring:</strong> When intersecting \(y = \sqrt{4x}\) with a line, remember \(y \ge 0\). Squaring to \(y^2 = 4x\) can introduce a spurious intersection in the fourth quadrant.</li>
+        <li><strong>Wrong Strip Choice:</strong> If a region has two different lower curves in \(x\) but a single left and right curve in \(y\), switch to \(dy\) strips immediately.</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th>Configuration</th>
+            <th>Standard Area Formula</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Curve \(y = f(x)\) and \(x\)-axis on \([a, b]\)</td>
+            <td>\(\int_a^b |f(x)|\,dx\)</td>
+          </tr>
+          <tr>
+            <td>Between \(y = f(x)\) and \(y = g(x)\) on \([a, b]\)</td>
+            <td>\(\int_a^b |f(x) - g(x)|\,dx\)</td>
+          </tr>
+          <tr>
+            <td>Ellipse \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\)</td>
+            <td>\(\pi ab\)</td>
+          </tr>
+          <tr>
+            <td>Parabola \(y^2 = 4ax\) and \(y = mx\) (\(m \ne 0\))</td>
+            <td>\(\frac{8a^2}{3|m|^3}\)</td>
+          </tr>
+          <tr>
+            <td>Orthogonal parabolas \(y^2 = 4ax,\ x^2 = 4by\)</td>
+            <td>\(\frac{16ab}{3}\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lang-block hindi-card">
+      <span class="lang-tag lang-tag-hi">हिन्दी — सामान्य त्रुटियाँ एवं मुख्य सूत्र</span>
+      <ul>
+        <li><strong>चिह्नित समाकलन बनाम क्षेत्रफल:</strong> \((a, b)\) पर \(f(x)\) के चिह्न परिवर्तन की जाँच किए बिना कभी भी \(A = \int_a^b f(x)\,dx\) न लिखें। सदैव \(|f(x)|\) का समाकलन करें।</li>
+        <li><strong>विषम फलन जाल:</strong> \([-a, a]\) पर किसी विषम फलन के लिए \(\int_{-a}^a f(x)\,dx = 0\) होता है, परंतु ज्यामितीय क्षेत्रफल \(2\int_0^a |f(x)|\,dx \ne 0\) होता है।</li>
+        <li><strong>वर्ग करने पर अतिरिक्त मूल:</strong> \(y = \sqrt{4x}\) को किसी रेखा के साथ प्रतिच्छेदित करते समय याद रखें कि \(y \ge 0\)। वर्ग करके \(y^2 = 4x\) बनाने से चतुर्थ चतुर्थांश में एक अवांछित मूल आ सकता है।</li>
+        <li><strong>पट्टी का गलत चयन:</strong> यदि किसी क्षेत्र में \(x\) के सापेक्ष दो अलग-अलग निचले वक्र हैं, परंतु \(y\) के सापेक्ष एकल बायाँ और दायाँ वक्र है, तो तुरंत \(dy\) पट्टियों का चयन करें।</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th>विन्यास</th>
+            <th>मानक क्षेत्रफल सूत्र</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\([a, b]\) पर वक्र \(y = f(x)\) और \(x\)-अक्ष</td>
+            <td>\(\int_a^b |f(x)|\,dx\)</td>
+          </tr>
+          <tr>
+            <td>\([a, b]\) पर \(y = f(x)\) और \(y = g(x)\) के बीच</td>
+            <td>\(\int_a^b |f(x) - g(x)|\,dx\)</td>
+          </tr>
+          <tr>
+            <td>दीर्घवृत्त \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\)</td>
+            <td>\(\pi ab\)</td>
+          </tr>
+          <tr>
+            <td>परवलय \(y^2 = 4ax\) और \(y = mx\) (\(m \ne 0\))</td>
+            <td>\(\frac{8a^2}{3|m|^3}\)</td>
+          </tr>
+          <tr>
+            <td>लंबवत परवलय \(y^2 = 4ax,\ x^2 = 4by\)</td>
+            <td>\(\frac{16ab}{3}\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 5: COVERAGE CHECKLIST -->
+    <h2>5. Syllabus Coverage Checklist / पाठ्यक्रम आच्छादन जाँचसूची</h2>
+
+    <div class="lang-block english-card">
+      <span class="lang-tag lang-tag-en">English — Coverage Mapping (Item 1: Areas Bounded by Simple Curves)</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Concept / Sub-topic</th>
+            <th>Teaching &amp; Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vertical strips &amp; signed vs. unsigned area</td>
+            <td>Concept 1 (c1), Example 1 (e1)</td>
+            <td>q1, q2</td>
+          </tr>
+          <tr>
+            <td>Horizontal strips &amp; area with \(y\)-axis</td>
+            <td>Concept 2 (c2), Example 2 (e2)</td>
+            <td>q7</td>
+          </tr>
+          <tr>
+            <td>Area between two intersecting curves</td>
+            <td>Concept 3 (c3), Example 2 (e2), Example 5 (e5)</td>
+            <td>q5, q7, q14</td>
+          </tr>
+          <tr>
+            <td>Symmetry, origin shifting &amp; inverse functions</td>
+            <td>Concept 4 (c4), Example 3 (e3)</td>
+            <td>q1, q8, q9</td>
+          </tr>
+          <tr>
+            <td>Piecewise, modulus, \([x]\) &amp; inequality regions</td>
+            <td>Concept 5 (c5), Example 4 (e4)</td>
+            <td>q4, q6, q10, q11, q15</td>
+          </tr>
+          <tr>
+            <td>Standard conic areas &amp; parametric optimization</td>
+            <td>Concept 6 (c6), Example 5 (e5), Example 6 (e6)</td>
+            <td>q3, q9, q12, q13</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lang-block hindi-card">
+      <span class="lang-tag lang-tag-hi">हिन्दी — पाठ्यक्रम आच्छादन मानचित्रण (मद 1: सरल वक्रों से घिरे क्षेत्रफल)</span>
+      <table>
+        <thead>
+          <tr>
+            <th>अवधारणा / उप-विषय</th>
+            <th>शिक्षण एवं उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ऊर्ध्वाधर पट्टियाँ एवं चिह्नित बनाम अचिह्नित क्षेत्रफल</td>
+            <td>अवधारणा 1 (c1), उदाहरण 1 (e1)</td>
+            <td>q1, q2</td>
+          </tr>
+          <tr>
+            <td>क्षैतिज पट्टियाँ एवं \(y\)-अक्ष के साथ क्षेत्रफल</td>
+            <td>अवधारणा 2 (c2), उदाहरण 2 (e2)</td>
+            <td>q7</td>
+          </tr>
+          <tr>
+            <td>दो प्रतिच्छेदी वक्रों के बीच का क्षेत्रफल</td>
+            <td>अवधारणा 3 (c3), उदाहरण 2 (e2), उदाहरण 5 (e5)</td>
+            <td>q5, q7, q14</td>
+          </tr>
+          <tr>
+            <td>सममिति, मूल बिंदु स्थानांतरण एवं प्रतिलोम फलन</td>
+            <td>अवधारणा 4 (c4), उदाहरण 3 (e3)</td>
+            <td>q1, q8, q9</td>
+          </tr>
+          <tr>
+            <td>खंडशः, मापांक, \([x]\) एवं असमिका क्षेत्र</td>
+            <td>अवधारणा 5 (c5), उदाहरण 4 (e4)</td>
+            <td>q4, q6, q10, q11, q15</td>
+          </tr>
+          <tr>
+            <td>मानक शांकव क्षेत्रफल एवं प्राचलिक इष्टतमीकरण</td>
+            <td>अवधारणा 6 (c6), उदाहरण 5 (e5), उदाहरण 6 (e6)</td>
+            <td>q3, q9, q12, q13</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

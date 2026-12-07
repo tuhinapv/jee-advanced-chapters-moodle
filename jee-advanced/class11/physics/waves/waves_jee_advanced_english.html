@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waves — JEE Advanced Physics Tutorial</title>
+<style>
+  :root {
+    --ink: #1E293B;
+    --muted: #475569;
+    --primary: #2563EB;
+    --primary-soft: #EFF6FF;
+    --teal: #0D9488;
+    --teal-soft: #F0FDFA;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --border: #CBD5E1;
+    --surface: #F8FAFC;
+    --white: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  header.doc-header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+  }
+
+  .badge.teal {
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-color: #99F6E4;
+  }
+
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 6px 0 8px;
+    color: var(--ink);
+  }
+
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin: 32px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+    color: var(--ink);
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin: 20px 0 10px;
+    color: var(--primary);
+  }
+
+  h4 {
+    font-size: 1.02rem;
+    margin: 14px 0 6px;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0 0 12px;
+    overflow-wrap: break-word;
+  }
+
+  ul, ol {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .overview-box, .formula-box, .note-box, .pitfall-box {
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    max-width: 100%;
+  }
+
+  .overview-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+  }
+
+  .formula-box {
+    background: var(--primary-soft);
+    border: 1px solid #BFDBFE;
+    border-left: 4px solid var(--primary);
+  }
+
+  .note-box {
+    background: var(--teal-soft);
+    border: 1px solid #99F6E4;
+    border-left: 4px solid var(--teal);
+  }
+
+  .pitfall-box {
+    background: var(--amber-soft);
+    border: 1px solid #FDE68A;
+    border-left: 4px solid var(--amber);
+  }
+
+  .concept-block {
+    margin: 24px 0;
+    padding: 18px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .example-card {
+    margin: 20px 0;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 6px;
+  }
+
+  .question-card {
+    margin: 22px 0;
+    padding: 18px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .q-meta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .q-options {
+    list-style-type: none;
+    padding-left: 4px;
+    margin: 10px 0 14px;
+  }
+
+  .q-options li {
+    margin-bottom: 6px;
+  }
+
+  .answer-box {
+    background: var(--teal-soft);
+    border: 1px solid #99F6E4;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 12px 0 10px;
+    font-weight: 600;
+  }
+
+  .solution-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-top: 8px;
+  }
+
+  .svg-wrap {
+    margin: 16px auto;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .svg-caption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+
+  table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.94rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  th {
+    background: var(--surface);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .math-display {
+    margin: 10px 0;
+    max-width: 100%;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+
+    body {
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #000000;
+      background: #FFFFFF;
+    }
+
+    .container {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .concept-block, .example-card, .question-card, .formula-box, .note-box, .pitfall-box, .svg-wrap {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    h2, h3 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+  }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+<header class="doc-header">
+  <div class="badge-row">
+    <span class="badge">JEE Advanced Physics</span>
+    <span class="badge teal">Mechanical Waves &amp; Sound</span>
+  </div>
+  <h1>Waves</h1>
+  <p>A rigorous, concept-driven tutorial covering plane wave propagation, superposition, standing waves, vibrating strings and air columns, resonance, beats, speed of sound in gases, and the Doppler effect in sound.</p>
+</header>
+
+<section class="overview-box">
+  <h3>Exam Context, Scope, and Learning Objectives</h3>
+  <p><strong>Exam Context:</strong> At the JEE Advanced level, questions on Waves test physical intuition alongside calculus-based kinematics, boundary conditions, energy transport, and multi-concept synthesis (such as combining thermodynamics of gas mixtures with organ-pipe resonance, or coupling Doppler shifts with beat frequencies).</p>
+  <p><strong>Scope Limits:</strong> This tutorial treats <strong>plane waves only</strong> (one-dimensional propagation along an axis, without spherical or cylindrical wavefront spreading) and restricts the Doppler effect strictly to <strong>sound waves</strong> in a material medium.</p>
+  <p><strong>Learning Objectives:</strong> After completing this tutorial, you should be able to:</p>
+  <ul>
+    <li>Identify valid plane wave functions, extract wave parameters, and relate particle kinematics to spatial wave profiles.</li>
+    <li>Distinguish transverse string waves from longitudinal displacement and pressure waves, including energy and intensity relations.</li>
+    <li>Apply superposition to interference, boundary reflections, and stationary wave formation.</li>
+    <li>Determine normal modes, harmonics, and resonance conditions in stretched strings (uniform and composite) and air columns (with end correction).</li>
+    <li>Analyze beats to determine unknown frequencies and resolve ambiguities using physical perturbations.</li>
+    <li>Compute the speed of sound in pure gases and gas mixtures using Laplace's adiabatic correction.</li>
+    <li>Solve general Doppler effect problems involving moving sources, moving observers, wind, oblique motion, and moving reflectors.</li>
+  </ul>
+</section>
+
+<h2>Part 1: Core Concepts and Principles</h2>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-1" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>1. Plane Wave Motion: Kinematics and the Wave Equation</h3>
+  <p>A mechanical wave is a self-sustaining disturbance that transfers energy and momentum through a medium without net transport of matter. A <strong>plane wave</strong> has wavefronts (surfaces of constant phase) that are parallel planes perpendicular to the direction of propagation. Choosing the propagation axis along \(x\), the wave disturbance \(y\) depends only on \(x\) and time \(t\).</p>
+
+  <h4>General Traveling Wave Function</h4>
+  <p>If a disturbance profile \(y = f(x)\) at \(t = 0\) translates rigidly without distortion at constant speed \(v\) in the \(+x\) direction, then at time \(t\) the same value of \(y\) is found at \(x' = x + vt\), so \(x = x' - vt\). Replacing \(x\) by \(x - vt\) gives:</p>
+  <div class="formula-box">
+    <p><strong>Plane Wave Travelling in \(\pm x\) Direction:</strong></p>
+    <div class="math-display">\[y(x,t) = f(x - vt) \quad (\text{along } +x), \qquad y(x,t) = f(x + vt) \quad (\text{along } -x)\]</div>
+    <p>Here \(v > 0\) is the wave speed (phase speed), and \(f\) is any twice-differentiable function representing a physical disturbance (finite and single-valued).</p>
+  </div>
+
+  <h4>The 1D Classical Wave Equation</h4>
+  <p>Let \(u = x \mp vt\). By the chain rule, \(\frac{\partial y}{\partial x} = f'(u)\) and \(\frac{\partial^2 y}{\partial x^2} = f''(u)\), while \(\frac{\partial y}{\partial t} = \mp v f'(u)\) and \(\frac{\partial^2 y}{\partial t^2} = v^2 f''(u)\). Eliminating \(f''(u)\) yields the linear, second-order partial differential equation satisfied by all non-dispersive plane waves:</p>
+  <div class="math-display">\[\frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2}\]</div>
+
+  <h4>Harmonic Plane Waves and Particle Kinematics</h4>
+  <p>A sinusoidal (harmonic) plane wave travelling in the \(+x\) direction has the form:</p>
+  <div class="math-display">\[y(x,t) = A \sin(\omega t - kx + \phi_0) \quad \text{or} \quad A \sin(kx - \omega t + \phi_0')\]</div>
+  <ul>
+    <li>\(A\): amplitude (maximum displacement of a medium particle from equilibrium, in \(\mathrm{m}\)).</li>
+    <li>\(k = \frac{2\pi}{\lambda}\): angular wave number (in \(\mathrm{rad\,m^{-1}}\)), where \(\lambda\) is wavelength.</li>
+    <li>\(\omega = 2\pi f = \frac{2\pi}{T}\): angular frequency (in \(\mathrm{rad\,s^{-1}}\)), where \(f\) is frequency and \(T\) is time period.</li>
+    <li>Wave speed: \(v = \frac{\omega}{k} = f\lambda = \frac{\lambda}{T}\).</li>
+    <li>Phase difference \(\Delta \phi\) between two points separated by \(\Delta x\) at the same instant is \(\Delta \phi = k \Delta x = \frac{2\pi}{\lambda}\Delta x\). Between two instants separated by \(\Delta t\) at the same position, \(\Delta \phi = \omega \Delta t = \frac{2\pi}{T}\Delta t\).</li>
+  </ul>
+
+  <p><strong>Crucial Kinematic Relation:</strong> Differentiating \(y(x,t) = f(x \mp vt)\) with respect to \(t\) and \(x\) gives the particle velocity \(v_p\):</p>
+  <div class="formula-box">
+    <div class="math-display">\[v_p = \frac{\partial y}{\partial t} = \mp v \left(\frac{\partial y}{\partial x}\right)\]</div>
+    <p>For a wave travelling in the \(+x\) direction (minus sign), \(v_p = -v (\text{slope})\). Thus, particles on a downward-sloping segment (\(\partial y/\partial x < 0\)) move upward (\(v_p > 0\)), while particles on an upward-sloping segment move downward.</p>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="230" fill="#F8FAFC" rx="6"/>
+      <!-- Axes -->
+      <line x1="40" y1="120" x2="640" y2="120" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="55" y1="30" x2="55" y2="205" stroke="#64748B" stroke-width="1.5"/>
+      <text x="646" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+      <text x="48" y="22" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+
+      <!-- Wave at t (solid blue) -->
+      <path d="M 55 120 Q 105 40, 155 120 T 255 120 T 355 120 T 455 120 T 555 120" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+      <!-- Wave at t + dt (dashed teal, shifted right by 28px) -->
+      <path d="M 83 120 Q 133 40, 183 120 T 283 120 T 383 120 T 483 120 T 583 120" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,4"/>
+
+      <!-- Wavelength marker -->
+      <line x1="105" y1="52" x2="305" y2="52" stroke="#1E293B" stroke-width="1.2"/>
+      <line x1="105" y1="46" x2="105" y2="80" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="305" y1="46" x2="305" y2="80" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="200" y="45" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">λ</text>
+
+      <!-- Wave velocity arrow -->
+      <line x1="520" y1="50" x2="600" y2="50" stroke="#2563EB" stroke-width="2"/>
+      <polygon points="600,45 610,50 600,55" fill="#2563EB"/>
+      <text x="560" y="40" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">v (wave)</text>
+
+      <!-- Particle P on downward slope moving UP -->
+      <circle cx="135" cy="94" r="4.5" fill="#1E293B"/>
+      <line x1="135" y1="94" x2="135" y2="62" stroke="#0D9488" stroke-width="2"/>
+      <polygon points="131,66 135,57 139,66" fill="#0D9488"/>
+      <text x="144" y="68" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">v_p &gt; 0</text>
+
+      <!-- Particle Q on upward slope moving DOWN -->
+      <circle cx="235" cy="146" r="4.5" fill="#1E293B"/>
+      <line x1="235" y1="146" x2="235" y2="178" stroke="#B45309" stroke-width="2"/>
+      <polygon points="231,174 235,183 239,174" fill="#B45309"/>
+      <text x="244" y="182" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B45309">v_p &lt; 0</text>
+
+      <!-- Legend -->
+      <line x1="420" y1="196" x2="450" y2="196" stroke="#2563EB" stroke-width="2.5"/>
+      <text x="456" y="200" font-family="sans-serif" font-size="11" fill="#1E293B">Profile at t</text>
+      <line x1="535" y1="196" x2="565" y2="196" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="571" y="200" font-family="sans-serif" font-size="11" fill="#1E293B">Profile at t + Δt</text>
+    </svg>
+    <div class="svg-caption">Figure 1: Plane wave profile shifting right at speed v. Particles on a negative slope move upward, while those on a positive slope move downward.</div>
+  </div>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-2" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>2. Longitudinal and Transverse Waves</h3>
+  <p>Mechanical waves are classified by the orientation of medium particle oscillation relative to the direction of wave propagation:</p>
+  <ul>
+    <li><strong>Transverse Waves:</strong> Particles oscillate <em>perpendicular</em> to the propagation direction. Examples include waves on a stretched string and shear waves in solids. Because fluids (gases and ideal liquids) cannot sustain static shear stress, transverse mechanical waves cannot propagate through the bulk of a fluid.</li>
+    <li><strong>Longitudinal Waves:</strong> Particles oscillate <em>parallel</em> to the propagation direction, creating alternating regions of compression (higher density and pressure) and rarefaction (lower density and pressure). Sound waves in gases, liquids, and solids are longitudinal.</li>
+  </ul>
+
+  <h4>Speed of a Transverse Wave on a Stretched String</h4>
+  <p>Consider a flexible string under uniform tension \(T\) with linear mass density \(\mu\) (mass per unit length, in \(\mathrm{kg\,m^{-1}}\)). In a reference frame moving with a small symmetric pulse at speed \(v\), a small arc of length \(\Delta l = R \Delta \theta\) experiences an inward radial restoring force from tension: \(F_r = 2 T \sin(\Delta \theta / 2) \approx T \Delta \theta\). Setting this equal to the centripetal force \((\mu \Delta l) v^2 / R = \mu R \Delta\theta (v^2 / R) = \mu v^2 \Delta \theta\) gives:</p>
+  <div class="formula-box">
+    <div class="math-display">\[v = \sqrt{\frac{T}{\mu}}\]</div>
+    <p><strong>Assumptions:</strong> Small-amplitude oscillations (so \(T\) remains constant along the string), perfectly flexible string (no bending stiffness), and uniform \(\mu\).</p>
+  </div>
+
+  <h4>Displacement and Pressure Description of Longitudinal Sound Waves</h4>
+  <p>Let \(s(x,t) = s_0 \sin(kx - \omega t)\) be the longitudinal displacement of a thin fluid layer from its equilibrium position \(x\). Consider a fluid element of equilibrium length \(\Delta x\) and cross-sectional area \(A\). Its volume changes by \(\Delta V = A \Delta s\), so the volumetric strain is \(\frac{\Delta V}{V} = \frac{\partial s}{\partial x}\). Using the bulk modulus \(B = -\frac{\Delta P}{\Delta V / V}\), the <strong>excess pressure</strong> \(\Delta P(x,t) = P - P_0\) is:</p>
+  <div class="formula-box">
+    <div class="math-display">\[\Delta P(x,t) = -B \frac{\partial s}{\partial x} = -(B s_0 k) \cos(kx - \omega t) = \Delta P_0 \sin\left(kx - \omega t - \frac{\pi}{2}\right)\]</div>
+    <p>where the pressure amplitude is \(\Delta P_0 = B k s_0 = \rho v \omega s_0\) (using \(v = \sqrt{B/\rho}\) and \(k = \omega/v\)). Notice the <strong>\(\pi/2\) phase difference</strong>: wherever displacement \(s\) is zero (displacement node), \(\left|\frac{\partial s}{\partial x}\right|\) is maximum, so excess pressure \(\Delta P\) has maximum amplitude (pressure antinode), and vice versa.</p>
+  </div>
+
+  <h4>Energy, Power, and Intensity in Plane Harmonic Waves</h4>
+  <p>For a harmonic wave on a string, each element \(dx\) has kinetic energy \(dK = \frac{1}{2}(\mu dx) v_p^2\) and elastic potential energy \(dU = \frac{1}{2} T \left(\frac{\partial y}{\partial x}\right)^2 dx\). Since \(v_p = \mp v \frac{\partial y}{\partial x}\) and \(T = \mu v^2\), we find \(dK = dU\) at every point and instant in a single progressive wave! The total mechanical energy per unit length is \(u_L = \mu \omega^2 A^2 \cos^2(kx - \omega t)\). Averaging over one cycle gives average power transmitted:</p>
+  <div class="math-display">\[P_{\text{avg}} = \frac{1}{2}\mu \omega^2 A^2 v\]</div>
+  <p>Similarly, for a plane longitudinal sound wave in a medium of density \(\rho\), the average energy density is \(\bar{u} = \frac{1}{2}\rho \omega^2 s_0^2\), and the <strong>intensity</strong> (average power per unit cross-sectional area) is:</p>
+  <div class="math-display">\[I = \bar{u} v = \frac{1}{2}\rho \omega^2 s_0^2 v = \frac{(\Delta P_0)^2}{2 \rho v}\]</div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 680 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="210" fill="#F8FAFC" rx="6"/>
+      <!-- Transverse wave section -->
+      <text x="20" y="25" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Transverse (String): y ⊥ v</text>
+      <line x1="20" y1="65" x2="310" y2="65" stroke="#94A3B8" stroke-width="1"/>
+      <path d="M 20 65 Q 55 25, 90 65 T 160 65 T 230 65 T 300 65" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+      <line x1="55" y1="65" x2="55" y2="45" stroke="#0D9488" stroke-width="1.8"/>
+      <polygon points="52,48 55,41 58,48" fill="#0D9488"/>
+      <text x="62" y="42" font-family="sans-serif" font-size="11" fill="#0D9488">oscillation</text>
+      <line x1="230" y1="30" x2="290" y2="30" stroke="#2563EB" stroke-width="1.8"/>
+      <polygon points="286,27 294,30 286,33" fill="#2563EB"/>
+      <text x="260" y="24" font-family="sans-serif" font-size="11" fill="#2563EB" text-anchor="middle">v</text>
+
+      <!-- Longitudinal wave section -->
+      <text x="360" y="25" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Longitudinal (Sound): s ∥ v</text>
+      <rect x="360" y="42" width="300" height="46" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <!-- Compression/Rarefaction bars -->
+      <g stroke="#2563EB" stroke-width="1.4">
+        <line x1="375" y1="45" x2="375" y2="85"/>
+        <line x1="382" y1="45" x2="382" y2="85"/>
+        <line x1="388" y1="45" x2="388" y2="85"/>
+        <line x1="395" y1="45" x2="395" y2="85"/>
+        <line x1="418" y1="45" x2="418" y2="85"/>
+        <line x1="445" y1="45" x2="445" y2="85"/>
+        <line x1="472" y1="45" x2="472" y2="85"/>
+        <line x1="480" y1="45" x2="480" y2="85"/>
+        <line x1="487" y1="45" x2="487" y2="85"/>
+        <line x1="494" y1="45" x2="494" y2="85"/>
+        <line x1="518" y1="45" x2="518" y2="85"/>
+        <line x1="545" y1="45" x2="545" y2="85"/>
+        <line x1="572" y1="45" x2="572" y2="85"/>
+        <line x1="580" y1="45" x2="580" y2="85"/>
+        <line x1="587" y1="45" x2="587" y2="85"/>
+        <line x1="594" y1="45" x2="594" y2="85"/>
+        <line x1="620" y1="45" x2="620" y2="85"/>
+        <line x1="648" y1="45" x2="648" y2="85"/>
+      </g>
+      <text x="385" y="103" font-family="sans-serif" font-size="11" fill="#2563EB" text-anchor="middle">C</text>
+      <text x="435" y="103" font-family="sans-serif" font-size="11" fill="#64748B" text-anchor="middle">R</text>
+      <text x="485" y="103" font-family="sans-serif" font-size="11" fill="#2563EB" text-anchor="middle">C</text>
+      <text x="535" y="103" font-family="sans-serif" font-size="11" fill="#64748B" text-anchor="middle">R</text>
+      <text x="585" y="103" font-family="sans-serif" font-size="11" fill="#2563EB" text-anchor="middle">C</text>
+
+      <!-- Phase difference plot -->
+      <text x="20" y="135" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Phase Relation: s(x) vs ΔP(x) (π/2 out of phase)</text>
+      <line x1="20" y1="168" x2="650" y2="168" stroke="#94A3B8" stroke-width="1"/>
+      <path d="M 40 168 Q 90 130, 140 168 T 240 168 T 340 168 T 440 168 T 540 168 T 640 168" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <path d="M 40 130 Q 90 168, 140 206 Q 190 168, 240 130 Q 290 168, 340 206 Q 390 168, 440 130 Q 490 168, 540 206 Q 590 168, 640 130" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="140" y="124" font-family="sans-serif" font-size="11" fill="#2563EB">s(x)</text>
+      <text x="240" y="124" font-family="sans-serif" font-size="11" fill="#0D9488">ΔP(x)</text>
+    </svg>
+    <div class="svg-caption">Figure 2: Transverse vs. longitudinal wave motion, and the π/2 phase offset between displacement s(x) and excess pressure ΔP(x).</div>
+  </div>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-3" data-tutorial-language="english" data-syllabus-items="1,2">
+  <h3>3. Superposition, Interference, and Progressive vs. Stationary Waves</h3>
+  <p>Because the 1D wave equation \(\frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2}\) is linear and homogeneous, any linear combination of solutions is also a solution. This is the <strong>Principle of Superposition</strong>: when two or more waves overlap in a region, the net displacement at any \((x,t)\) is the algebraic (or vector) sum \(y(x,t) = y_1(x,t) + y_2(x,t)\).</p>
+
+  <h4>Interference of Coherent Plane Progressive Waves</h4>
+  <p>Consider two harmonic waves of the same frequency \(\omega\), wave number \(k\), and propagation direction, differing by a constant phase \(\Delta\phi\):</p>
+  <div class="math-display">\[y_1 = A_1 \sin(kx - \omega t), \qquad y_2 = A_2 \sin(kx - \omega t + \Delta \phi)\]</div>
+  <p>Adding them phasor-wise gives \(y = A_R \sin(kx - \omega t + \theta)\), where the resultant amplitude \(A_R\) and intensity \(I \propto A_R^2\) are:</p>
+  <div class="formula-box">
+    <div class="math-display">\[A_R = \sqrt{A_1^2 + A_2^2 + 2 A_1 A_2 \cos\Delta\phi}, \qquad I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\Delta\phi\]</div>
+    <ul>
+      <li><strong>Constructive interference:</strong> \(\Delta\phi = 2n\pi\) (path difference \(\Delta x = n\lambda\)), \(A_{\max} = A_1 + A_2\), \(I_{\max} = (\sqrt{I_1} + \sqrt{I_2})^2\).</li>
+      <li><strong>Destructive interference:</strong> \(\Delta\phi = (2n+1)\pi\) (path difference \(\Delta x = (n + \tfrac{1}{2})\lambda\)), \(A_{\min} = |A_1 - A_2|\), \(I_{\min} = (\sqrt{I_1} - \sqrt{I_2})^2\).</li>
+    </ul>
+  </div>
+
+  <h4>Reflection at Boundaries</h4>
+  <ul>
+    <li><strong>Rigid (fixed) boundary:</strong> Total displacement must remain zero. The reflected transverse wave (or longitudinal displacement wave) undergoes a <strong>phase inversion of \(\pi\)</strong> (a crest reflects as a trough). For sound pressure \(\Delta P\), however, a rigid wall is a pressure antinode, so \(\Delta P\) reflects with <strong>zero phase change</strong>.</li>
+    <li><strong>Free (open) boundary:</strong> The slope \(\partial y/\partial x = 0\) at a free string end, so transverse displacement reflects with <strong>zero phase change</strong>. At an open pipe end, \(\Delta P = 0\), so pressure reflects with a \(\pi\) phase change while displacement reflects with zero phase change.</li>
+  </ul>
+
+  <h4>Stationary (Standing) Waves</h4>
+  <p>When two identical harmonic progressive waves travel in <em>opposite</em> directions, \(y_1 = A\sin(kx - \omega t)\) and \(y_2 = A\sin(kx + \omega t)\), their sum is:</p>
+  <div class="formula-box">
+    <div class="math-display">\[y(x,t) = 2A \sin(kx) \cos(\omega t)\]</div>
+    <p>Every particle executes SHM with the same frequency \(\omega\), but with a position-dependent amplitude \(A(x) = |2A \sin(kx)|\).</p>
+    <ul>
+      <li><strong>Nodes (N):</strong> Positions of permanently zero displacement, \(\sin(kx) = 0 \implies x = 0, \frac{\lambda}{2}, \lambda, \frac{3\lambda}{2}, \dots\). Adjacent nodes are separated by \(\lambda/2\).</li>
+      <li><strong>Antinodes (A):</strong> Positions of maximum amplitude \(2A\), \(|\sin(kx)| = 1 \implies x = \frac{\lambda}{4}, \frac{3\lambda}{4}, \frac{5\lambda}{4}, \dots\). Adjacent antinodes are separated by \(\lambda/2\), and a node and adjacent antinode by \(\lambda/4\).</li>
+    </ul>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 680 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="185" fill="#F8FAFC" rx="6"/>
+      <line x1="50" y1="95" x2="630" y2="95" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <!-- Envelope upper and lower -->
+      <path d="M 50 95 Q 122.5 25, 195 95 T 340 95 T 485 95 T 630 95" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+      <path d="M 50 95 Q 122.5 165, 195 95 T 340 95 T 485 95 T 630 95" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4"/>
+      <!-- Nodes -->
+      <circle cx="50" cy="95" r="4.5" fill="#1E293B"/>
+      <circle cx="195" cy="95" r="4.5" fill="#1E293B"/>
+      <circle cx="340" cy="95" r="4.5" fill="#1E293B"/>
+      <circle cx="485" cy="95" r="4.5" fill="#1E293B"/>
+      <circle cx="630" cy="95" r="4.5" fill="#1E293B"/>
+      <text x="50" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">N</text>
+      <text x="195" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">N</text>
+      <text x="340" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">N</text>
+      <text x="485" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">N</text>
+      <text x="630" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">N</text>
+      <!-- Antinodes -->
+      <text x="122.5" y="45" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB" text-anchor="middle">A (+)</text>
+      <text x="267.5" y="152" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB" text-anchor="middle">A (−)</text>
+      <text x="412.5" y="45" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB" text-anchor="middle">A (+)</text>
+      <!-- Loop length -->
+      <line x1="195" y1="168" x2="340" y2="168" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="267.5" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">λ / 2 (one loop)</text>
+    </svg>
+    <div class="svg-caption">Figure 3: Stationary wave showing nodes (N), antinodes (A), λ/2 loop spacing, and opposite phase (+) vs (−) in adjacent loops.</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Progressive (Travelling) Wave</th>
+        <th>Stationary (Standing) Wave</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Amplitude</strong></td>
+        <td>Identical (\(A\)) for all particles (no attenuation).</td>
+        <td>Varies with position: \(|2A\sin(kx)|\), zero at nodes, \(2A\) at antinodes.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase</strong></td>
+        <td>Changes continuously with \(x\): \(\Delta \phi = k \Delta x\).</td>
+        <td>All particles in one loop vibrate in phase; adjacent loops differ by \(\pi\).</td>
+      </tr>
+      <tr>
+        <td><strong>Energy Transport</strong></td>
+        <td>Net energy flows in the direction of propagation at speed \(v\).</td>
+        <td>Zero net energy flow across any node; energy oscillates between \(K\) and \(U\) within each loop.</td>
+      </tr>
+      <tr>
+        <td><strong>Instantaneous Shape</strong></td>
+        <td>All particles do not cross equilibrium simultaneously.</td>
+        <td>All particles pass through equilibrium simultaneously twice per period \(T\).</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-4" data-tutorial-language="english" data-syllabus-items="3,4">
+  <h3>4. Vibration of Stretched Strings and Air Columns</h3>
+  <p>When waves are confined between boundaries, only discrete wavelengths fit the boundary conditions, producing <strong>normal modes</strong> of vibration with quantized natural frequencies.</p>
+
+  <h4>Stretched String Fixed at Both Ends</h4>
+  <p>For a string of length \(L\), tension \(T\), and linear mass density \(\mu\) fixed at \(x=0\) and \(x=L\), both ends must be displacement nodes: \(\sin(kL) = 0 \implies kL = n\pi \implies \lambda_n = \frac{2L}{n}\) for \(n = 1, 2, 3, \dots\). Using \(v = \sqrt{T/\mu}\):</p>
+  <div class="formula-box">
+    <div class="math-display">\[f_n = \frac{n v}{2L} = \frac{n}{2L}\sqrt{\frac{T}{\mu}} \qquad (n = 1, 2, 3, \dots)\]</div>
+    <ul>
+      <li>\(n = 1\): <strong>Fundamental</strong> (1st harmonic), \(f_1 = \frac{v}{2L}\).</li>
+      <li>\(n = 2\): 2nd harmonic (1st overtone), \(f_2 = 2f_1\). All integer harmonics are present.</li>
+    </ul>
+  </div>
+
+  <p><strong>Composite String (Two Wires Joined):</strong> Suppose a wire of length \(L_1\), linear density \(\mu_1\) is joined to a wire of length \(L_2\), linear density \(\mu_2\) under the same tension \(T\), with outer ends fixed. In a steady standing wave, both segments must oscillate at the <em>same frequency</em> \(f\). If the junction is a <strong>node</strong>, each segment independently fits an integer number of half-wavelengths: \(f = \frac{n_1}{2L_1}\sqrt{\frac{T}{\mu_1}} = \frac{n_2}{2L_2}\sqrt{\frac{T}{\mu_2}}\), so \(\frac{n_1}{n_2} = \frac{L_1}{L_2}\sqrt{\frac{\mu_1}{\mu_2}}\). The lowest frequency with a node at the junction corresponds to the smallest coprime integers \((n_1, n_2)\).</p>
+
+  <h4>Air Columns (Organ Pipes)</h4>
+  <p>In an air column of length \(L\) and sound speed \(v\):</p>
+  <ul>
+    <li>A <strong>closed end</strong> forces air displacement \(s = 0\) (displacement node, pressure antinode).</li>
+    <li>An <strong>open end</strong> is exposed to atmospheric pressure, forcing \(\Delta P \approx 0\) (displacement antinode, pressure node).</li>
+  </ul>
+
+  <div class="formula-box">
+    <p><strong>1. Closed Organ Pipe (one end closed, one end open):</strong></p>
+    <p>Boundary conditions require \(L = (2n - 1)\frac{\lambda_n}{4}\), so only <strong>odd harmonics</strong> are present:</p>
+    <div class="math-display">\[f_n = \frac{(2n-1)v}{4L} \qquad (n = 1, 2, 3, \dots)\]</div>
+    <p>Fundamental: \(f_1 = \frac{v}{4L}\); 1st overtone (3rd harmonic): \(3f_1\); 2nd overtone (5th harmonic): \(5f_1\).</p>
+
+    <p><strong>2. Open Organ Pipe (both ends open):</strong></p>
+    <p>Boundary conditions require \(L = n\frac{\lambda_n}{2}\), so <strong>all harmonics</strong> are present:</p>
+    <div class="math-display">\[f_n = \frac{nv}{2L} \qquad (n = 1, 2, 3, \dots)\]</div>
+    <p>Fundamental: \(f_1 = \frac{v}{2L}\); 1st overtone (2nd harmonic): \(2f_1\); 2nd overtone (3rd harmonic): \(3f_1\).</p>
+  </div>
+
+  <p><strong>End Correction (\(e\)):</strong> Due to inertia of air just outside an open end, the displacement antinode actually forms slightly beyond the physical rim at a distance \(e \approx 0.6 r\) (where \(r\) is the inner radius of the cylindrical pipe). Thus, replace \(L\) by \(L_{\text{eff}} = L + e\) for a closed pipe, and \(L_{\text{eff}} = L + 2e\) for an open pipe.</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="230" fill="#F8FAFC" rx="6"/>
+      <!-- Closed Pipe Column -->
+      <text x="165" y="24" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Closed Organ Pipe (Odd Harmonics)</text>
+      <!-- Mode 1 -->
+      <rect x="45" y="42" width="240" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="285" y1="42" x2="285" y2="78" stroke="#F8FAFC" stroke-width="3"/>
+      <path d="M 45 60 Q 165 44, 285 44" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <path d="M 45 60 Q 165 76, 285 76" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <text x="300" y="64" font-family="sans-serif" font-size="11" fill="#1E293B">n=1 (f₁)</text>
+
+      <!-- Mode 2 -->
+      <rect x="45" y="100" width="240" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="285" y1="100" x2="285" y2="136" stroke="#F8FAFC" stroke-width="3"/>
+      <path d="M 45 118 Q 105 102, 125 102 Q 165 102, 205 118 Q 245 134, 285 134" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <path d="M 45 118 Q 105 134, 125 134 Q 165 134, 205 118 Q 245 102, 285 102" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <text x="300" y="122" font-family="sans-serif" font-size="11" fill="#1E293B">n=2 (3f₁)</text>
+
+      <!-- Mode 3 -->
+      <rect x="45" y="158" width="240" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="285" y1="158" x2="285" y2="194" stroke="#F8FAFC" stroke-width="3"/>
+      <path d="M 45 176 Q 75 160, 93 160 Q 117 160, 141 176 Q 165 192, 189 192 Q 213 192, 237 176 Q 261 160, 285 160" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <path d="M 45 176 Q 75 192, 93 192 Q 117 192, 141 176 Q 165 160, 189 160 Q 213 160, 237 176 Q 261 192, 285 192" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <text x="300" y="180" font-family="sans-serif" font-size="11" fill="#1E293B">n=3 (5f₁)</text>
+
+      <!-- Open Pipe Column -->
+      <text x="500" y="24" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Open Organ Pipe (All Harmonics)</text>
+      <!-- Mode 1 -->
+      <line x1="380" y1="42" x2="620" y2="42" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="380" y1="78" x2="620" y2="78" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M 380 44 Q 440 44, 500 60 Q 560 76, 620 76" fill="none" stroke="#0D9488" stroke-width="2"/>
+      <path d="M 380 76 Q 440 76, 500 60 Q 560 44, 620 44" fill="none" stroke="#0D9488" stroke-width="2"/>
+      <text x="632" y="64" font-family="sans-serif" font-size="11" fill="#1E293B">n=1 (f₁')</text>
+
+      <!-- Mode 2 -->
+      <line x1="380" y1="100" x2="620" y2="100" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="380" y1="136" x2="620" y2="136" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M 380 102 Q 410 102, 440 118 Q 470 134, 500 134 Q 530 134, 560 118 Q 590 102, 620 102" fill="none" stroke="#0D9488" stroke-width="2"/>
+      <path d="M 380 134 Q 410 134, 440 118 Q 470 102, 500 102 Q 530 102, 560 118 Q 590 134, 620 134" fill="none" stroke="#0D9488" stroke-width="2"/>
+      <text x="632" y="122" font-family="sans-serif" font-size="11" fill="#1E293B">n=2 (2f₁')</text>
+
+      <!-- Mode 3 -->
+      <line x1="380" y1="158" x2="620" y2="158" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="380" y1="194" x2="620" y2="194" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M 380 160 Q 400 160, 420 176 Q 440 192, 460 192 Q 480 192, 500 176 Q 520 160, 540 160 Q 560 160, 580 176 Q 600 192, 620 192" fill="none" stroke="#0D9488" stroke-width="2"/>
+      <path d="M 380 192 Q 400 192, 420 176 Q 440 160, 460 160 Q 480 160, 500 176 Q 520 192, 540 192 Q 560 192, 580 176 Q 600 160, 620 160" fill="none" stroke="#0D9488" stroke-width="2"/>
+      <text x="632" y="180" font-family="sans-serif" font-size="11" fill="#1E293B">n=3 (3f₁')</text>
+    </svg>
+    <div class="svg-caption">Figure 4: Displacement standing-wave envelopes for the first three modes in closed and open organ pipes.</div>
+  </div>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-5" data-tutorial-language="english" data-syllabus-items="4">
+  <h3>5. Resonance and the Resonance Tube</h3>
+  <p><strong>Resonance</strong> occurs when an external periodic driving force (such as a vibrating tuning fork) acts on a system capable of oscillating, and the driving frequency \(f_{\text{drive}}\) matches one of the system's natural frequencies \(f_n\). At resonance, energy transfer from the driver to the system is maximized, producing a sharp peak in oscillation amplitude (limited only by damping).</p>
+
+  <h4>Resonance Air-Column Tube</h4>
+  <p>A vertical glass tube partially filled with water acts as a closed organ pipe of adjustable length \(L\) (from the water surface to the open top). A tuning fork of known frequency \(f\) is held above the open end, and the water level is lowered until loud resonance sounds are heard:</p>
+  <div class="formula-box">
+    <p>For the first resonance (\(n=1\)) and second resonance (\(n=2\)), accounting for end correction \(e\):</p>
+    <div class="math-display">\[L_1 + e = \frac{\lambda}{4}, \qquad L_2 + e = \frac{3\lambda}{4}\]</div>
+    <p>Subtracting eliminates \(e\) completely:</p>
+    <div class="math-display">\[\lambda = 2(L_2 - L_1) \implies v = f\lambda = 2f(L_2 - L_1)\]</div>
+    <p>Substituting \(\lambda\) back gives the end correction:</p>
+    <div class="math-display">\[e = \frac{L_2 - 3L_1}{2}\]</div>
+  </div>
+  <p>In general, successive resonances occur at \(L_k + e = (2k - 1)\frac{\lambda}{4}\), so the spacing between <em>any</em> two consecutive resonance levels is \(\Delta L = L_{k+1} - L_k = \frac{\lambda}{2}\).</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="6"/>
+      <!-- Tube 1: First Resonance -->
+      <rect x="90" y="55" width="44" height="145" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+      <line x1="90" y1="55" x2="134" y2="55" stroke="#FFFFFF" stroke-width="3"/>
+      <rect x="91" y="105" width="42" height="94" fill="#BFDBFE"/>
+      <!-- Tuning fork -->
+      <path d="M 102 18 L 102 36 Q 112 44, 122 36 L 122 18" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+      <line x1="112" y1="40" x2="112" y2="50" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Standing wave 1 -->
+      <path d="M 112 105 Q 100 75, 96 48" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+      <path d="M 112 105 Q 124 75, 128 48" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+      <!-- Labels L1 and e -->
+      <line x1="72" y1="55" x2="72" y2="105" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="58" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">L₁</text>
+      <line x1="148" y1="48" x2="148" y2="55" stroke="#B45309" stroke-width="1.5"/>
+      <text x="155" y="54" font-family="sans-serif" font-size="11" fill="#B45309">e</text>
+      <text x="112" y="214" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">1st Resonance (λ/4)</text>
+
+      <!-- Tube 2: Second Resonance -->
+      <rect x="330" y="55" width="44" height="145" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+      <line x1="330" y1="55" x2="374" y2="55" stroke="#FFFFFF" stroke-width="3"/>
+      <rect x="331" y="170" width="42" height="29" fill="#BFDBFE"/>
+      <!-- Tuning fork -->
+      <path d="M 342 18 L 342 36 Q 352 44, 362 36 L 362 18" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+      <line x1="352" y1="40" x2="352" y2="50" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Standing wave 2 -->
+      <path d="M 352 170 Q 338 148, 338 129 Q 338 110, 352 89 Q 366 68, 366 48" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+      <path d="M 352 170 Q 366 148, 366 129 Q 366 110, 352 89 Q 338 68, 338 48" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+      <line x1="312" y1="55" x2="312" y2="170" stroke="#0D9488" stroke-width="1.5"/>
+      <text x="296" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">L₂</text>
+      <text x="352" y="214" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">2nd Resonance (3λ/4)</text>
+    </svg>
+    <div class="svg-caption">Figure 5: Resonance air-column tube showing the first and second resonances with end correction e.</div>
+  </div>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-6" data-tutorial-language="english" data-syllabus-items="5">
+  <h3>6. Beats</h3>
+  <p>When two sound waves of nearly equal frequencies \(f_1\) and \(f_2\) (\(|f_1 - f_2| \ll f_1\)) overlap at a fixed observer position, the phase difference between them drifts linearly with time, causing alternating constructive and destructive interference in time. This periodic variation in loudness is called <strong>beats</strong>.</p>
+
+  <h4>Mathematical Derivation</h4>
+  <p>Suppose two waves of equal amplitude \(A\) arrive at \(x = 0\): \(y_1(t) = A\sin(2\pi f_1 t)\) and \(y_2(t) = A\sin(2\pi f_2 t)\). Using \(\sin\alpha + \sin\beta = 2\sin\left(\frac{\alpha+\beta}{2}\right)\cos\left(\frac{\alpha-\beta}{2}\right)\):</p>
+  <div class="formula-box">
+    <div class="math-display">\[y(t) = \left[2A \cos\left(\pi (f_1 - f_2) t\right)\right] \sin\left(2\pi \left(\frac{f_1 + f_2}{2}\right) t\right)\]</div>
+    <p>The rapid carrier oscillates at the average frequency \(f_{\text{avg}} = \frac{f_1 + f_2}{2}\), while the amplitude envelope \(A_{\text{env}}(t) = |2A\cos(\pi(f_1 - f_2)t)|\) reaches a maximum whenever \(|\cos(\pi(f_1 - f_2)t)| = 1\), i.e., twice per cosine period. Therefore, the <strong>beat frequency</strong> (number of loudness maxima per second) is:</p>
+    <div class="math-display">\[f_{\text{beat}} = |f_1 - f_2|\]</div>
+  </div>
+
+  <h4>Resolving Frequency Ambiguity</h4>
+  <p>Knowing \(f_1\) and \(f_{\text{beat}}\) gives two candidates for the unknown frequency: \(f_2 = f_1 + f_{\text{beat}}\) or \(f_2 = f_1 - f_{\text{beat}}\). To determine which is correct, apply a known small perturbation:</p>
+  <ul>
+    <li><strong>Loading with wax</strong> increases the mass of a tuning fork prong, <em>decreasing</em> its frequency (\(f \downarrow\)).</li>
+    <li><strong>Filing</strong> a prong near its tip reduces mass (increasing \(f\)), whereas filing near the base weakens stiffness (decreasing \(f\)). Standard exam convention unless stated otherwise: filing removes mass from the tip and <em>increases</em> frequency (\(f \uparrow\)).</li>
+    <li><strong>Increasing tension</strong> \(T\) on a sonometer wire <em>increases</em> its frequency (\(f \propto \sqrt{T}\)).</li>
+  </ul>
+  <p>Note: Human ears can resolve distinct beats only when \(f_{\text{beat}} \lesssim 10\,\mathrm{Hz}\).</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 680 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="680" height="175" fill="#F8FAFC" rx="6"/>
+      <line x1="30" y1="88" x2="650" y2="88" stroke="#94A3B8" stroke-width="1"/>
+      <!-- Envelope -->
+      <path d="M 40 88 Q 140 15, 240 88 Q 340 161, 440 88 Q 540 15, 640 88" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+      <path d="M 40 88 Q 140 161, 240 88 Q 340 15, 440 88 Q 540 161, 640 88" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+      <!-- Carrier inside envelope -->
+      <path d="M 40 88 L 55 80 L 70 98 L 85 70 L 100 115 L 115 52 L 130 130 L 140 42 L 155 128 L 170 55 L 185 112 L 200 72 L 215 96 L 230 82 L 240 88 L 255 96 L 270 76 L 285 112 L 300 58 L 315 128 L 330 44 L 340 134 L 355 48 L 370 125 L 385 60 L 400 108 L 415 74 L 430 94 L 440 88 L 455 80 L 470 98 L 485 70 L 500 115 L 515 52 L 530 130 L 540 42 L 555 128 L 570 55 L 585 112 L 600 72 L 615 96 L 630 82 L 640 88" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+      <!-- Beat period marker -->
+      <line x1="140" y1="24" x2="340" y2="24" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="140" y1="20" x2="140" y2="38" stroke="#1E293B" stroke-width="1.2"/>
+      <line x1="340" y1="20" x2="340" y2="38" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="240" y="17" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">T_beat = 1 / |f₁ − f₂|</text>
+      <text x="652" y="92" font-family="sans-serif" font-size="12" fill="#1E293B">t</text>
+    </svg>
+    <div class="svg-caption">Figure 6: Beat waveform showing rapid carrier oscillation modulated by a slow amplitude envelope. One beat period separates consecutive maxima.</div>
+  </div>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-7" data-tutorial-language="english" data-syllabus-items="6">
+  <h3>7. Speed of Sound in Gases</h3>
+  <p>The speed of a longitudinal wave in any fluid of equilibrium density \(\rho\) and bulk modulus \(B = -V \frac{dP}{dV}\) is \(v = \sqrt{B/\rho}\).</p>
+
+  <h4>Newton's Formula vs. Laplace's Correction</h4>
+  <ul>
+    <li><strong>Newton's Isothermal Assumption:</strong> Newton assumed compressions and rarefactions occur isothermally (\(PV = \text{constant}\)), giving \(B_T = P\) and \(v = \sqrt{P/\rho}\). For air at STP (\(P = 1.013 \times 10^5\,\mathrm{Pa}\), \(\rho = 1.29\,\mathrm{kg\,m^{-3}}\)), this yields \(\approx 280\,\mathrm{m\,s^{-1}}\), which is ~16% below the experimental value (\(\approx 331\,\mathrm{m\,s^{-1}}\)).</li>
+    <li><strong>Laplace's Adiabatic Correction:</strong> Sound oscillations are rapid, and gases are poor thermal conductors, so compressions and rarefactions are <strong>adiabatic</strong> (\(PV^\gamma = \text{constant}\), where \(\gamma = C_P/C_V\)). Differentiating gives \(B_a = -V\frac{dP}{dV} = \gamma P\). Thus:</li>
+  </ul>
+  <div class="formula-box">
+    <div class="math-display">\[v = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma R T}{M}}\]</div>
+    <p>where \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) is the universal gas constant, \(T\) is absolute temperature (in \(\mathrm{K}\)), and \(M\) is molar mass (in \(\mathrm{kg\,mol^{-1}}\)).</p>
+  </div>
+
+  <h4>Factors Affecting Speed of Sound in an Ideal Gas</h4>
+  <ul>
+    <li><strong>Temperature:</strong> \(v \propto \sqrt{T}\). For small temperature changes \(\Delta T \ll T_0\), \(v \approx v_0\left(1 + \frac{\Delta T}{2T_0}\right)\). Near \(0^\circ\mathrm{C}\), \(v\) increases by \(\approx 0.61\,\mathrm{m\,s^{-1}}\) per \(1^\circ\mathrm{C}\).</li>
+    <li><strong>Pressure:</strong> At constant temperature, \(P/\rho = RT/M\) is constant, so \(v\) is <strong>independent of pressure</strong> (for an ideal gas).</li>
+    <li><strong>Humidity:</strong> Water vapor (\(M = 18\,\mathrm{g\,mol^{-1}}\)) is lighter than dry air (\(M \approx 29\,\mathrm{g\,mol^{-1}}\)). Increasing humidity lowers the effective molar mass \(M_{\text{eff}}\) (and slightly changes \(\gamma\)), causing \(v\) to <strong>increase</strong>.</li>
+    <li><strong>Gas Mixtures:</strong> For a mixture of \(n_1, n_2\) moles of ideal gases with molar masses \(M_1, M_2\) and molar heat capacities \(C_{V1}, C_{V2}\):
+      <div class="math-display">\[M_{\text{mix}} = \frac{n_1 M_1 + n_2 M_2}{n_1 + n_2}, \qquad C_{V,\text{mix}} = \frac{n_1 C_{V1} + n_2 C_{V2}}{n_1 + n_2}, \qquad \gamma_{\text{mix}} = 1 + \frac{R}{C_{V,\text{mix}}}\]</div>
+    </li>
+  </ul>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-8" data-tutorial-language="english" data-syllabus-items="7">
+  <h3>8. Doppler Effect in Sound</h3>
+  <p>The <strong>Doppler effect</strong> is the apparent shift in frequency (and wavelength) of sound due to relative motion of the source \(S\), the observer \(O\), and/or the medium (wind) with respect to the ground.</p>
+
+  <h4>Physical Asymmetry: Moving Source vs. Moving Observer</h4>
+  <ul>
+    <li><strong>Moving Source (\(v_s \ne 0, v_o = 0\)):</strong> The source chases its own wavefronts in the forward direction, compressing the wavelength to \(\lambda' = \frac{v - v_s}{f_0}\). Since the wave speed relative to the stationary air remains \(v\), the observer hears \(f' = \frac{v}{\lambda'} = f_0 \left(\frac{v}{v - v_s}\right)\).</li>
+    <li><strong>Moving Observer (\(v_s = 0, v_o \ne 0\)):</strong> The wavelength in air stays \(\lambda = v/f_0\), but the observer intercepts wavefronts at relative speed \(v - v_o\), hearing \(f' = \frac{v - v_o}{\lambda} = f_0 \left(\frac{v - v_o}{v}\right)\).</li>
+  </ul>
+
+  <h4>General Formula with Wind</h4>
+  <p>Define the positive axis strictly <strong>along the line from Source \(S\) to Observer \(O\)</strong> (\(S \to O\)). Let \(v\) be the speed of sound in still air, \(v_w\) the wind velocity component along \(S \to O\), \(v_s\) the source velocity component along \(S \to O\), and \(v_o\) the observer velocity component along \(S \to O\) (all subsonic, \(|v_s| < v + v_w\)):</p>
+  <div class="formula-box">
+    <div class="math-display">\[f' = f_0 \left(\frac{v + v_w - v_o}{v + v_w - v_s}\right)\]</div>
+    <p><strong>Sign Rule:</strong> Any velocity directed from \(S\) toward \(O\) is <strong>positive</strong>; any velocity directed from \(O\) toward \(S\) is <strong>negative</strong>.</p>
+  </div>
+
+  <h4>Important Extensions</h4>
+  <ul>
+    <li><strong>Oblique Motion:</strong> If \(\vec{v}_s\) or \(\vec{v}_o\) makes an angle \(\theta_s\) or \(\theta_o\) with the instantaneous line \(S \to O\), substitute the radial components \(v_s \cos\theta_s\) and \(v_o \cos\theta_o\) at the instant the sound was <em>emitted</em> (for \(S\)) and <em>received</em> (for \(O\)).</li>
+    <li><strong>Reflection from a Moving Wall:</strong> Split into two steps: (1) Treat the wall as an observer receiving frequency \(f_1\); (2) Treat the wall as a source re-emitting \(f_1\) back to the final observer, giving \(f_2\).</li>
+    <li><strong>Supersonic Source (\(v_s \ge v\)):</strong> The formula breaks down; wavefronts pile up along a conical shock front (Mach cone) of half-angle \(\sin\alpha = v/v_s\).</li>
+  </ul>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 660 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="660" height="195" fill="#F8FAFC" rx="6"/>
+      <!-- Wavefronts shifted right -->
+      <circle cx="240" cy="95" r="78" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+      <circle cx="265" cy="95" r="54" fill="none" stroke="#64748B" stroke-width="1.5"/>
+      <circle cx="290" cy="95" r="30" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+      <!-- Source S -->
+      <circle cx="315" cy="95" r="6" fill="#2563EB"/>
+      <text x="315" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">S</text>
+      <!-- vs arrow -->
+      <line x1="325" y1="95" x2="370" y2="95" stroke="#2563EB" stroke-width="2"/>
+      <polygon points="366,91 374,95 366,99" fill="#2563EB"/>
+      <text x="348" y="86" font-family="sans-serif" font-size="11" fill="#2563EB" text-anchor="middle">v_s</text>
+
+      <!-- Observer O -->
+      <circle cx="520" cy="95" r="6" fill="#0D9488"/>
+      <text x="520" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488" text-anchor="middle">O</text>
+      <!-- vo arrow -->
+      <line x1="530" y1="95" x2="575" y2="95" stroke="#0D9488" stroke-width="2"/>
+      <polygon points="571,91 579,95 571,99" fill="#0D9488"/>
+      <text x="552" y="86" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">v_o</text>
+
+      <!-- Positive axis -->
+      <line x1="80" y1="162" x2="590" y2="162" stroke="#1E293B" stroke-width="1.5"/>
+      <polygon points="586,158 594,162 586,166" fill="#1E293B"/>
+      <text x="335" y="180" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Positive Direction (+): S → O</text>
+    </svg>
+    <div class="svg-caption">Figure 7: Compressed wavefronts ahead of a moving source S, and the S → O positive sign convention for velocities.</div>
+  </div>
+</section>
+
+<h2>Part 2: Worked Examples</h2>
+
+<article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-1" data-tutorial-language="english">
+  <h3>Example 1: Identifying Wave Propagation and Particle Kinematics</h3>
+  <p><strong>Problem:</strong> A plane transverse wave on a taut string is described in SI units by \(y(x,t) = 0.02 \sin(4\pi x + 120\pi t + \pi/6)\). Determine: (a) the direction and speed of wave propagation, (b) the maximum particle speed and maximum particle acceleration, and (c) the velocity of a particle at \(x = 0.125\,\mathrm{m}\) at \(t = 0\).</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li><strong>Direction and Speed:</strong> Comparing with \(y(x,t) = A\sin(kx + \omega t + \phi_0)\), both \(kx\) and \(\omega t\) have the same sign (+), so the wave travels in the <strong>\(-x\) direction</strong>. Here \(k = 4\pi\,\mathrm{rad\,m^{-1}}\) and \(\omega = 120\pi\,\mathrm{rad\,s^{-1}}\). Thus:
+      \[v = \frac{\omega}{k} = \frac{120\pi}{4\pi} = 30\,\mathrm{m\,s^{-1}}\]
+    </li>
+    <li><strong>Maximum Particle Speed and Acceleration:</strong>
+      \[v_{p,\max} = \omega A = (120\pi)(0.02) = 2.4\pi \approx 7.54\,\mathrm{m\,s^{-1}}\]
+      \[a_{p,\max} = \omega^2 A = (120\pi)^2(0.02) = 288\pi^2 \approx 2842\,\mathrm{m\,s^{-2}}\]
+    </li>
+    <li><strong>Particle Velocity at \(x = 0.125\,\mathrm{m}, t = 0\):</strong> Differentiating with respect to \(t\):
+      \[v_p(x,t) = \frac{\partial y}{\partial t} = (0.02)(120\pi)\cos(4\pi x + 120\pi t + \pi/6) = 2.4\pi \cos(4\pi x + 120\pi t + \pi/6)\]
+      At \(x = 0.125\,\mathrm{m}\) and \(t = 0\), \(4\pi(0.125) = \pi/2\). Thus the phase is \(\pi/2 + \pi/6 = 2\pi/3\), and \(\cos(2\pi/3) = -1/2\):
+      \[v_p = 2.4\pi \left(-\frac{1}{2}\right) = -1.2\pi \approx -3.77\,\mathrm{m\,s^{-1}}\]
+    </li>
+  </ol>
+</article>
+
+<article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-2" data-tutorial-language="english">
+  <h3>Example 2: Analyzing a Standing Wave and Loop Kinetic Energy</h3>
+  <p><strong>Problem:</strong> A string of linear mass density \(\mu = 0.01\,\mathrm{kg\,m^{-1}}\) carries a stationary wave given in SI units by \(y(x,t) = 0.04 \sin(5\pi x)\cos(200\pi t)\). Find: (a) the distance between adjacent nodes, (b) the tension in the string, and (c) the maximum kinetic energy stored in one loop of the string.</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li><strong>Node Spacing:</strong> Here \(k = 5\pi\,\mathrm{rad\,m^{-1}}\), so \(\lambda = \frac{2\pi}{k} = \frac{2\pi}{5\pi} = 0.40\,\mathrm{m}\). Adjacent nodes are separated by \(\frac{\lambda}{2} = 0.20\,\mathrm{m}\).</li>
+    <li><strong>Tension:</strong> With \(\omega = 200\pi\,\mathrm{rad\,s^{-1}}\), the wave speed is \(v = \frac{\omega}{k} = \frac{200\pi}{5\pi} = 40\,\mathrm{m\,s^{-1}}\). Since \(v = \sqrt{T/\mu}\):
+      \[T = \mu v^2 = (0.01)(40)^2 = 16\,\mathrm{N}\]
+    </li>
+    <li><strong>Maximum Kinetic Energy in One Loop:</strong> The particle velocity is \(v_p(x,t) = \frac{\partial y}{\partial t} = -0.04(200\pi)\sin(5\pi x)\sin(200\pi t)\). Maximum kinetic energy occurs when \(|\sin(200\pi t)| = 1\). Integrating over one loop from \(x = 0\) to \(x = \lambda/2 = 0.20\,\mathrm{m}\):
+      \[K_{\max} = \int_0^{\lambda/2} \frac{1}{2}\mu \left(0.04 \times 200\pi \sin(5\pi x)\right)^2 dx = \frac{1}{2}\mu (8\pi)^2 \int_0^{\lambda/2} \sin^2(kx)\,dx\]
+      Since the average of \(\sin^2(kx)\) over a half-wavelength is \(\frac{1}{2}\), the integral equals \(\frac{\lambda}{4} = 0.10\,\mathrm{m}\):
+      \[K_{\max} = \frac{1}{2}(0.01)(64\pi^2)(0.10) = 0.032\pi^2 \approx 0.316\,\mathrm{J}\]
+    </li>
+  </ol>
+</article>
+
+<article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-3" data-tutorial-language="english">
+  <h3>Example 3: Composite Stretched String in Resonance</h3>
+  <p><strong>Problem:</strong> Two uniform wires of the same material and lengths \(L_1 = 0.60\,\mathrm{m}\) and \(L_2 = 0.40\,\mathrm{m}\) have linear mass densities \(\mu_1 = 4.0 \times 10^{-3}\,\mathrm{kg\,m^{-1}}\) and \(\mu_2 = 1.6 \times 10^{-2}\,\mathrm{kg\,m^{-1}}\). They are joined end-to-end, fixed at both outer ends, and kept under a tension \(T = 160\,\mathrm{N}\). Find the lowest frequency at which the composite string can vibrate such that the junction is a displacement node.</p>
+  <p><strong>Solution:</strong></p>
+  <p>Wave speeds in the two segments are:</p>
+  \[v_1 = \sqrt{\frac{T}{\mu_1}} = \sqrt{\frac{160}{4.0 \times 10^{-3}}} = 200\,\mathrm{m\,s^{-1}}, \qquad v_2 = \sqrt{\frac{T}{\mu_2}} = \sqrt{\frac{160}{1.6 \times 10^{-2}}} = 100\,\mathrm{m\,s^{-1}}\]
+  <p>If the junction is a node, each wire forms an integer number of loops (\(n_1\) and \(n_2\)) at the same frequency \(f\):</p>
+  \[f = \frac{n_1 v_1}{2 L_1} = \frac{n_2 v_2}{2 L_2} \implies \frac{n_1}{n_2} = \frac{v_2 L_1}{v_1 L_2} = \frac{100 \times 0.60}{200 \times 0.40} = \frac{60}{80} = \frac{3}{4}\]
+  <p>The smallest positive integers satisfying this ratio are \(n_1 = 3\) and \(n_2 = 4\). Substituting into \(f\):</p>
+  \[f_{\min} = \frac{3 \times 200}{2 \times 0.60} = 500\,\mathrm{Hz}\]
+</article>
+
+<article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-4" data-tutorial-language="english">
+  <h3>Example 4: Resonance Tube with End Correction and Temperature Shift</h3>
+  <p><strong>Problem:</strong> In a resonance tube experiment at \(27^\circ\mathrm{C}\), a tuning fork of frequency \(512\,\mathrm{Hz}\) produces its first two resonances at air column lengths \(L_1 = 16.0\,\mathrm{cm}\) and \(L_2 = 50.0\,\mathrm{cm}\). (a) Find the speed of sound in air at \(27^\circ\mathrm{C}\) and the end correction \(e\). (b) If the air temperature rises to \(60^\circ\mathrm{C}\) (ignore thermal expansion of the tube), find the new first resonance length.</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li><strong>Speed of Sound and End Correction:</strong>
+      \[\lambda = 2(L_2 - L_1) = 2(0.500 - 0.160) = 0.680\,\mathrm{m}\]
+      \[v_{27} = f \lambda = 512 \times 0.680 = 348.16\,\mathrm{m\,s^{-1}}\]
+      \[e = \frac{L_2 - 3L_1}{2} = \frac{50.0 - 3(16.0)}{2} = 1.0\,\mathrm{cm}\]
+    </li>
+    <li><strong>New First Resonance Length at \(60^\circ\mathrm{C}\):</strong> Since \(v \propto \sqrt{T}\) with \(T_1 = 27 + 273 = 300\,\mathrm{K}\) and \(T_2 = 60 + 273 = 333\,\mathrm{K}\), the wavelength scales as \(\lambda' = \lambda \sqrt{T_2/T_1}\):
+      \[\lambda' = 68.0 \sqrt{\frac{333}{300}} = 68.0 \sqrt{1.11} \approx 71.64\,\mathrm{cm}\]
+      Thus \(L_1' + e = \frac{\lambda'}{4} \approx 17.91\,\mathrm{cm}\), giving \(L_1' = 17.91 - 1.0 = 16.91\,\mathrm{cm}\).
+    </li>
+  </ol>
+</article>
+
+<article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-5" data-tutorial-language="english">
+  <h3>Example 5: Resolving Beat Frequency via Tension Change</h3>
+  <p><strong>Problem:</strong> A sonometer wire of fixed length vibrating in its fundamental mode under a tension of \(100\,\mathrm{N}\) produces a beat frequency of \(4\,\mathrm{Hz}\) when sounded with a tuning fork of frequency \(256\,\mathrm{Hz}\). When the tension in the wire is increased to \(104.04\,\mathrm{N}\), the beat frequency becomes \(1.04\,\mathrm{Hz}\). Find the original frequency of the wire.</p>
+  <p><strong>Solution:</strong></p>
+  <p>Initially, the wire's frequency \(f_w\) satisfies \(|f_w - 256| = 4\,\mathrm{Hz}\), so \(f_w = 260\,\mathrm{Hz}\) or \(252\,\mathrm{Hz}\).</p>
+  <p>When tension increases from \(T_1 = 100\,\mathrm{N}\) to \(T_2 = 104.04\,\mathrm{N}\), the new wire frequency is:</p>
+  \[f_w' = f_w \sqrt{\frac{T_2}{T_1}} = f_w \sqrt{1.0404} = 1.02\,f_w\]
+  <ul>
+    <li>If \(f_w = 260\,\mathrm{Hz}\), then \(f_w' = 265.2\,\mathrm{Hz}\), giving a beat frequency of \(9.2\,\mathrm{Hz}\).</li>
+    <li>If \(f_w = 252\,\mathrm{Hz}\), then \(f_w' = 257.04\,\mathrm{Hz}\), giving the stated beat frequency of \(1.04\,\mathrm{Hz}\).</li>
+  </ul>
+  <p>Therefore, the original frequency of the wire was \(252\,\mathrm{Hz}\).</p>
+</article>
+
+<article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-6" data-tutorial-language="english">
+  <h3>Example 6: Speed of Sound in a Mixture of Ideal Gases</h3>
+  <p><strong>Problem:</strong> A vessel contains a mixture of \(2\,\mathrm{mol}\) of helium (\(\mathrm{He}\), monoatomic, \(M_1 = 4\,\mathrm{g\,mol^{-1}}\)) and \(1\,\mathrm{mol}\) of nitrogen (\(\mathrm{N_2}\), diatomic, \(M_2 = 28\,\mathrm{g\,mol^{-1}}\)) at \(T = 300\,\mathrm{K}\). Taking \(R = 8.31\,\mathrm{J\,mol^{-1}\,K^{-1}}\), calculate the speed of sound in this mixture.</p>
+  <p><strong>Solution:</strong></p>
+  <p>Assuming rigid-rotor ideal gases, \(C_{V1} = \frac{3}{2}R\) and \(C_{V2} = \frac{5}{2}R\).</p>
+  <ol>
+    <li><strong>Effective Molar Mass:</strong>
+      \[M_{\text{mix}} = \frac{2(4) + 1(28)}{2 + 1} = \frac{36}{3} = 12\,\mathrm{g\,mol^{-1}} = 0.012\,\mathrm{kg\,mol^{-1}}\]
+    </li>
+    <li><strong>Effective Adiabatic Index \(\gamma_{\text{mix}}\):</strong>
+      \[C_{V,\text{mix}} = \frac{2\left(\frac{3}{2}R\right) + 1\left(\frac{5}{2}R\right)}{3} = \frac{11}{6}R \implies \gamma_{\text{mix}} = 1 + \frac{R}{C_{V,\text{mix}}} = 1 + \frac{6}{11} = \frac{17}{11}\]
+    </li>
+    <li><strong>Speed of Sound:</strong>
+      \[v = \sqrt{\frac{\gamma_{\text{mix}} R T}{M_{\text{mix}}}} = \sqrt{\frac{(17/11)(8.31)(300)}{0.012}} = \sqrt{\frac{42381}{0.132}} \approx \sqrt{321068} \approx 566.6\,\mathrm{m\,s^{-1}}\]
+    </li>
+  </ol>
+</article>
+
+<article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-7" data-tutorial-language="english">
+  <h3>Example 7: Doppler Effect with Wind and a Moving Reflector</h3>
+  <p><strong>Problem:</strong> A car moves at \(v_c = 20\,\mathrm{m\,s^{-1}}\) toward a large vertical wall that is itself moving away from the car at \(v_w' = 10\,\mathrm{m\,s^{-1}}\). Wind blows in the direction from the car toward the wall at \(v_{\text{wind}} = 10\,\mathrm{m\,s^{-1}}\). The car blows a horn of frequency \(f_0 = 600\,\mathrm{Hz}\). Taking the speed of sound in still air as \(v = 330\,\mathrm{m\,s^{-1}}\), find the frequency of the reflected sound heard by the driver of the car.</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li><strong>Step 1 (Car \(\to\) Wall):</strong> Positive direction is from Car to Wall. Here \(v_{\text{wind}} = +10\,\mathrm{m\,s^{-1}}\), \(v_s = +20\,\mathrm{m\,s^{-1}}\), \(v_o = +10\,\mathrm{m\,s^{-1}}\). Frequency \(f_1\) received (and re-emitted) by the wall is:
+      \[f_1 = f_0 \left(\frac{v + v_{\text{wind}} - v_o}{v + v_{\text{wind}} - v_s}\right) = 600 \left(\frac{330 + 10 - 10}{330 + 10 - 20}\right) = 600 \left(\frac{330}{320}\right) = 618.75\,\mathrm{Hz}\]
+    </li>
+    <li><strong>Step 2 (Wall \(\to\) Car):</strong> Positive direction is now from Wall to Car (opposite to the first step!). Thus \(v_{\text{wind}} = -10\,\mathrm{m\,s^{-1}}\), \(v_s = -10\,\mathrm{m\,s^{-1}}\) (wall moves away from car, i.e., opposite to Wall \(\to\) Car), and \(v_o = -20\,\mathrm{m\,s^{-1}}\) (car moves toward wall, i.e., opposite to Wall \(\to\) Car).
+      \[f_2 = f_1 \left(\frac{v + v_{\text{wind}} - v_o}{v + v_{\text{wind}} - v_s}\right) = 618.75 \left(\frac{330 - 10 - (-20)}{330 - 10 - (-10)}\right) = 618.75 \left(\frac{340}{330}\right) = 637.5\,\mathrm{Hz}\]
+    </li>
+  </ol>
+</article>
+
+<h2>Part 3: Exam-Style Practice Questions</h2>
+<p class="note-box"><strong>Note on Practice Questions:</strong> All questions below are original practice problems calibrated to JEE Advanced standards. Response rules are specified for each question (Single-Correct, Multiple-Correct, Numerical Value rounded to two decimal places or exact integer, or List-Matching).</p>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="q-meta">Question 1 | Single-Correct MCQ | Difficulty: Easy–Medium | Response Rule: Choose the single best option (A–D).</div>
+  <p>A symmetric triangular wave pulse on a taut string moves in the \(+x\) direction at speed \(v = 10\,\mathrm{m\,s^{-1}}\). At \(t = 0\), the pulse extends from \(x = 0\) to \(x = 0.40\,\mathrm{m}\) with a peak of \(y = 0.02\,\mathrm{m}\) at \(x = 0.20\,\mathrm{m}\). What is the velocity of the string particle at \(x = 0.30\,\mathrm{m}\) at \(t = 0\)?</p>
+  <ul class="q-options">
+    <li>(A) \(+1.0\,\mathrm{m\,s^{-1}}\)</li>
+    <li>(B) \(-1.0\,\mathrm{m\,s^{-1}}\)</li>
+    <li>(C) \(+2.0\,\mathrm{m\,s^{-1}}\)</li>
+    <li>(D) \(-2.0\,\mathrm{m\,s^{-1}}\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(+1.0\,\mathrm{m\,s^{-1}}\)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> The leading edge of the triangular pulse runs from \((0.20, 0.02)\) to \((0.40, 0)\), so its slope is \(\frac{\partial y}{\partial x} = \frac{0 - 0.02}{0.40 - 0.20} = -0.10\). For a wave travelling in the \(+x\) direction, \(v_p = -v \left(\frac{\partial y}{\partial x}\right) = -(10)(-0.10) = +1.0\,\mathrm{m\,s^{-1}}\).
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1,2">
+  <div class="q-meta">Question 2 | Multiple-Correct MCQ | Difficulty: Medium | Response Rule: One or more options may be correct.</div>
+  <p>A plane harmonic longitudinal sound wave propagates in a gas of density \(\rho\) and bulk modulus \(B\). The displacement of gas particles is given by \(s(x,t) = s_0 \sin(kx - \omega t)\). Which of the following statements are correct?</p>
+  <ul class="q-options">
+    <li>(A) The excess pressure is \(\Delta P(x,t) = -B k s_0 \cos(kx - \omega t)\).</li>
+    <li>(B) At any instant, particles with zero displacement have zero excess pressure.</li>
+    <li>(C) The average intensity of the wave is \(\frac{1}{2}\rho \omega^2 s_0^2 v\), where \(v = \omega/k\).</li>
+    <li>(D) At any instant, the kinetic energy density equals the elastic potential energy density at every point.</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li>(A) \(\Delta P = -B \frac{\partial s}{\partial x} = -B k s_0 \cos(kx - \omega t)\). Correct.</li>
+      <li>(B) When \(s = 0\), \(\sin(kx - \omega t) = 0\), so \(|\cos(kx - \omega t)| = 1\), meaning \(|\Delta P|\) is maximum, not zero. Incorrect.</li>
+      <li>(C) Standard plane-wave intensity \(I = \frac{1}{2}\rho \omega^2 s_0^2 v\). Correct.</li>
+      <li>(D) In a single progressive wave, \(u_K = \frac{1}{2}\rho (\partial s/\partial t)^2 = \frac{1}{2}\rho \omega^2 s_0^2 \cos^2(kx-\omega t)\) and \(u_P = \frac{(\Delta P)^2}{2B} = \frac{1}{2} B k^2 s_0^2 \cos^2(kx-\omega t)\). Since \(B = \rho v^2 = \rho \omega^2/k^2\), \(u_K = u_P\) everywhere and at all times. Correct.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1,2">
+  <div class="q-meta">Question 3 | Single-Correct MCQ | Difficulty: Medium | Response Rule: Choose the single best option (A–D).</div>
+  <p>Two plane harmonic waves \(y_1 = 3A \sin(kx - \omega t)\) and \(y_2 = A \sin(kx + \omega t)\) superpose on a stretched string. What is the ratio of the maximum amplitude to the minimum amplitude of oscillation observed along the string, and what is the distance between two consecutive positions of minimum amplitude?</p>
+  <ul class="q-options">
+    <li>(A) \(2\), \(\lambda/2\)</li>
+    <li>(B) \(2\), \(\lambda/4\)</li>
+    <li>(C) \(4\), \(\lambda/2\)</li>
+    <li>(D) \(4\), \(\lambda/4\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(2\), \(\lambda/2\)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> At fixed \(x\), use \(\sin(kx+\omega t) = -\sin(-kx-\omega t)\) to express both oscillations with the same time dependence. Their phase difference is \(2kx + \pi\), giving \(A(x) = \sqrt{(3A)^2 + A^2 + 2(3A)(A)\cos(2kx+\pi)} = A\sqrt{10 - 6\cos(2kx)}\). Hence \(A_{\max} = 4A\) and \(A_{\min} = 2A\), giving \(A_{\max}/A_{\min} = 2\). Consecutive minima occur when \(2kx\) increases by \(2\pi\), so \(\Delta x = \pi/k = \lambda/2\).
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="2,3">
+  <div class="q-meta">Question 4 | Multiple-Correct MCQ | Difficulty: Hard | Response Rule: One or more options may be correct.</div>
+  <p>A stretched string of length \(L\) fixed at \(x = 0\) and \(x = L\) vibrates in its 3rd harmonic according to \(y(x,t) = A_0 \sin\left(\frac{3\pi x}{L}\right) \cos(\omega t)\). Which of the following statements are true?</p>
+  <ul class="q-options">
+    <li>(A) Particles at \(x = L/6\) and \(x = L/2\) oscillate in opposite phases.</li>
+    <li>(B) At \(t = 0\), the total kinetic energy of the string is zero and the elastic potential energy is maximum.</li>
+    <li>(C) At \(t = \frac{\pi}{2\omega}\), the string is completely flat and every particle has its maximum speed.</li>
+    <li>(D) The maximum slope of the string at \(x = L/3\) is \(\frac{3\pi A_0}{L}\).</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li>(A) \(\sin(3\pi (L/6)/L) = \sin(\pi/2) = +1\), while \(\sin(3\pi (L/2)/L) = \sin(3\pi/2) = -1\). Opposite signs mean \(\pi\) phase difference. Correct.</li>
+      <li>(B) At \(t = 0\), \(\partial y/\partial t \propto \sin(\omega t) = 0\) everywhere, so \(K = 0\) and all energy is potential \(U\). Correct.</li>
+      <li>(C) At \(\omega t = \pi/2\), \(\cos(\omega t) = 0\) so \(y(x,t) = 0\) everywhere (flat), while \(|\sin(\omega t)| = 1\) so every particle has its maximum speed. Correct.</li>
+      <li>(D) \(\frac{\partial y}{\partial x} = \frac{3\pi A_0}{L}\cos\left(\frac{3\pi x}{L}\right)\cos(\omega t)\). At \(x = L/3\), \(|\cos(\pi)| = 1\), so the maximum slope magnitude is \(\frac{3\pi A_0}{L}\). Correct.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="3">
+  <div class="q-meta">Question 5 | Numerical Value | Difficulty: Medium | Response Rule: Enter an exact integer.</div>
+  <p>A horizontal string fixed at one end passes over a smooth pulley and carries a solid block of relative density (specific gravity) \(1.8\) at its free end. The horizontal segment of the string between the fixed end and the pulley vibrates in its second harmonic when driven by a tuning fork of constant frequency \(f\). If the block is now completely immersed in water (relative density \(1.0\)) without touching the vessel walls, what harmonic number \(n\) of the same string will resonate with the same tuning fork?</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 3</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Let the block have volume \(V\) and density \(1.8\rho_w\). Neglecting air buoyancy, the initial tension is \(T_1 = 1.8\rho_w Vg\). On immersion, \(T_2 = (1.8-1)\rho_w Vg\), so \(T_2/T_1 = 4/9\). At fixed frequency, \(n_1\sqrt{T_1} = n_2\sqrt{T_2}\), giving \(n_2 = 2\sqrt{9/4} = 3\).
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="3,4">
+  <div class="q-meta">Question 6 | Single-Correct MCQ | Difficulty: Medium | Response Rule: Choose the single best option (A–D).</div>
+  <p>A closed organ pipe of physical length \(L_c\) and an open organ pipe of physical length \(L_o\) both have the same inner radius \(r\), so both have the same end correction \(e\). If the first overtone of the closed pipe has the same frequency as the first overtone of the open pipe, what is \(L_o\) in terms of \(L_c\) and \(e\)?</p>
+  <ul class="q-options">
+    <li>(A) \(\frac{4}{3}L_c - \frac{2}{3}e\)</li>
+    <li>(B) \(\frac{4}{3}L_c + \frac{2}{3}e\)</li>
+    <li>(C) \(\frac{3}{4}L_c - \frac{5}{4}e\)</li>
+    <li>(D) \(\frac{3}{4}L_c + \frac{5}{4}e\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{4}{3}L_c - \frac{2}{3}e\)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> The first overtone of a closed pipe is its 3rd harmonic: \(f_c = \frac{3v}{4(L_c + e)}\). The first overtone of an open pipe is its 2nd harmonic: \(f_o = \frac{2v}{2(L_o + 2e)} = \frac{v}{L_o + 2e}\). Equating \(f_c = f_o\):
+    \[\frac{3}{4(L_c + e)} = \frac{1}{L_o + 2e} \implies L_o + 2e = \frac{4}{3}L_c + \frac{4}{3}e \implies L_o = \frac{4}{3}L_c - \frac{2}{3}e\]
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="4">
+  <div class="q-meta">Question 7 | Numerical Value | Difficulty: Hard | Response Rule: Enter a numerical value in seconds (rounded to two decimal places).</div>
+  <p>A vertical cylindrical resonance tube of cross-sectional area \(A = 10\,\mathrm{cm^2}\) is initially filled with water. A small orifice at the bottom drains water at a constant volume flow rate \(Q = 2.0\,\mathrm{cm^3\,s^{-1}}\). A tuning fork of frequency \(f = 850\,\mathrm{Hz}\) is held above the open top. Taking the speed of sound in air as \(v = 340\,\mathrm{m\,s^{-1}}\), find the time interval (in \(\mathrm{s}\)) between the first and second resonances.</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 100.00</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> The wavelength of sound is \(\lambda = \frac{v}{f} = \frac{340}{850} = 0.40\,\mathrm{m} = 40\,\mathrm{cm}\). The distance between the first and second resonance air-column lengths is \(\Delta L = L_2 - L_1 = \frac{\lambda}{2} = 20\,\mathrm{cm}\) (independent of end correction). The water level drops at speed \(\frac{dh}{dt} = \frac{Q}{A} = \frac{2.0\,\mathrm{cm^3\,s^{-1}}}{10\,\mathrm{cm^2}} = 0.20\,\mathrm{cm\,s^{-1}}\). Thus, the time interval is:
+    \[\Delta t = \frac{\Delta L}{dh/dt} = \frac{20}{0.20} = 100\,\mathrm{s}\]
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="5">
+  <div class="q-meta">Question 8 | Multiple-Correct MCQ | Difficulty: Medium | Response Rule: One or more options may be correct.</div>
+  <p>Two tuning forks \(A\) and \(B\) produce \(5\,\mathrm{Hz}\) beats when sounded together. Fork \(A\) is in unison with a \(30\,\mathrm{cm}\) length of a sonometer wire under constant tension, while fork \(B\) is in unison with a \(31\,\mathrm{cm}\) length of the same wire under the same tension. Which of the following statements are correct?</p>
+  <ul class="q-options">
+    <li>(A) The frequency of fork \(A\) is \(155\,\mathrm{Hz}\).</li>
+    <li>(B) The frequency of fork \(B\) is \(150\,\mathrm{Hz}\).</li>
+    <li>(C) Loading fork \(A\) with a tiny bit of wax will initially decrease the beat frequency.</li>
+    <li>(D) Loading fork \(B\) with a tiny bit of wax will initially decrease the beat frequency.</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> For a sonometer wire under constant tension, \(f \propto 1/L\), so \(f_A > f_B\) and \(\frac{f_A}{f_B} = \frac{31}{30}\). Given \(f_A - f_B = 5\,\mathrm{Hz}\):
+    \[\frac{31}{30}f_B - f_B = 5 \implies \frac{f_B}{30} = 5 \implies f_B = 150\,\mathrm{Hz}, \quad f_A = 155\,\mathrm{Hz}\]
+    Loading \(A\) lowers \(f_A\) toward \(150\,\mathrm{Hz}\), so \(|f_A - f_B|\) initially decreases. Loading \(B\) lowers \(f_B\) away from \(155\,\mathrm{Hz}\), increasing the beat frequency. Thus (A), (B), (C) are correct.
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="3,5">
+  <div class="q-meta">Question 9 | Numerical Value | Difficulty: Medium | Response Rule: Enter a numerical value (rounded to two decimal places).</div>
+  <p>Two identical stretched wires \(P\) and \(Q\) of equal length vibrate in their fundamental modes. Wire \(P\) is under tension \(T_0 = 200\,\mathrm{N}\) and has fundamental frequency \(f_0 = 400\,\mathrm{Hz}\). When \(P\) and \(Q\) are sounded together, \(6\,\mathrm{Hz}\) beats are heard. If the tension in \(Q\) is slightly greater than \(T_0\), find the tension in \(Q\) (in \(\mathrm{N}\)).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 206.05</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Since \(T_Q > T_0\), \(f_Q = f_0 + 6 = 406\,\mathrm{Hz}\). Because \(f \propto \sqrt{T}\):
+    \[\frac{T_Q}{T_0} = \left(\frac{f_Q}{f_0}\right)^2 = \left(\frac{406}{400}\right)^2 = (1.015)^2 = 1.030225\]
+    \[T_Q = 200 \times 1.030225 = 206.045\,\mathrm{N} \approx 206.05\,\mathrm{N}\]
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="6">
+  <div class="q-meta">Question 10 | Single-Correct MCQ | Difficulty: Medium | Response Rule: Choose the single best option (A–D).</div>
+  <p>At temperature \(T_0\), the speed of sound in pure hydrogen gas (\(\mathrm{H_2}\), \(M = 2\,\mathrm{g\,mol^{-1}}\), \(\gamma = 7/5\)) is \(v_H\). What is the speed of sound in pure helium gas (\(\mathrm{He}\), \(M = 4\,\mathrm{g\,mol^{-1}}\), \(\gamma = 5/3\)) at temperature \(2T_0\) and double the pressure?</p>
+  <ul class="q-options">
+    <li>(A) \(\sqrt{\frac{25}{21}}\,v_H\)</li>
+    <li>(B) \(\sqrt{\frac{50}{21}}\,v_H\)</li>
+    <li>(C) \(\sqrt{\frac{25}{42}}\,v_H\)</li>
+    <li>(D) \(\sqrt{\frac{100}{21}}\,v_H\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\sqrt{\frac{25}{21}}\,v_H\)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> For an ideal gas, \(v = \sqrt{\gamma R T / M}\), which is independent of pressure. Taking the ratio:
+    \[\frac{v_{\text{He}}}{v_H} = \sqrt{\frac{\gamma_{\text{He}}}{\gamma_H} \cdot \frac{T_{\text{He}}}{T_H} \cdot \frac{M_H}{M_{\text{He}}}} = \sqrt{\frac{5/3}{7/5} \cdot \frac{2T_0}{T_0} \cdot \frac{2}{4}} = \sqrt{\frac{25}{21} \cdot 2 \cdot \frac{1}{2}} = \sqrt{\frac{25}{21}}\]
+    Thus option (A) is correct.
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="4,6">
+  <div class="q-meta">Question 11 | Numerical Value | Difficulty: Hard | Response Rule: Enter a numerical value in K, rounded to two decimal places.</div>
+  <p>A closed organ pipe of length \(L = 0.75\,\mathrm{m}\) (negligible end correction) is filled with an ideal diatomic gas (\(\gamma = 1.4\), \(M = 28 \times 10^{-3}\,\mathrm{kg\,mol^{-1}}\)). When driven in its first overtone, it resonates with a tuning fork of frequency \(350\,\mathrm{Hz}\). Taking \(R = 8.4\,\mathrm{J\,mol^{-1}\,K^{-1}}\), find the temperature of the gas in \(\mathrm{K}\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 291.67</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> The first overtone of a closed pipe is \(f = \frac{3v}{4L}\). Thus:
+    \[v = \frac{4 L f}{3} = \frac{4 (0.75)(350)}{3} = 350\,\mathrm{m\,s^{-1}}\]
+    Now use \(v^2 = \frac{\gamma R T}{M}\):
+    \[T = \frac{M v^2}{\gamma R} = \frac{(28 \times 10^{-3})(350)^2}{1.4 \times 8.4} = \frac{0.028 \times 122500}{11.76} = \frac{3430}{11.76} = \frac{343000}{1176} = \frac{12250}{42} = \frac{1750}{6} \approx 291.67\,\mathrm{K}\]
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="7">
+  <div class="q-meta">Question 12 | Single-Correct MCQ | Difficulty: Medium | Response Rule: Choose the single best option (A–D).</div>
+  <p>A stationary siren emits sound of frequency \(f_0 = 660\,\mathrm{Hz}\). A cyclist rides directly toward the siren at \(10\,\mathrm{m\,s^{-1}}\), while wind blows from the siren toward the cyclist at \(20\,\mathrm{m\,s^{-1}}\). If the speed of sound in still air is \(330\,\mathrm{m\,s^{-1}}\), what frequency does the cyclist hear?</p>
+  <ul class="q-options">
+    <li>(A) \(640\,\mathrm{Hz}\)</li>
+    <li>(B) \(660\,\mathrm{Hz}\)</li>
+    <li>(C) \(678.86\,\mathrm{Hz}\)</li>
+    <li>(D) \(720\,\mathrm{Hz}\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(678.86\,\mathrm{Hz}\)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Positive direction is from Source (siren) to Observer (cyclist). Thus \(v_w = +20\,\mathrm{m\,s^{-1}}\), \(v_s = 0\), and \(v_o = -10\,\mathrm{m\,s^{-1}}\) (cyclist moves toward siren, opposite to \(S \to O\)).
+    \[f' = f_0 \left(\frac{v + v_w - v_o}{v + v_w - v_s}\right) = 660 \left(\frac{330 + 20 - (-10)}{330 + 20 - 0}\right) = 660 \left(\frac{360}{350}\right) = \frac{23760}{35} \approx 678.86\,\mathrm{Hz}\]
+    Thus the frequency is approximately \(678.86\,\mathrm{Hz}\), option (C).
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="7">
+  <div class="q-meta">Question 13 | Multiple-Correct MCQ | Difficulty: Hard | Response Rule: One or more options may be correct.</div>
+  <p>A point source \(S\) emitting sound of constant frequency \(f_0\) moves along a straight road at constant speed \(u < v\) (where \(v\) is the speed of sound in still air). A stationary observer \(O\) stands at a perpendicular distance \(d\) from the road. Which of the following statements are correct regarding the frequency \(f'\) heard by \(O\)?</p>
+  <ul class="q-options">
+    <li>(A) As \(S\) approaches from far away, \(f'\) approaches \(\frac{v}{v - u} f_0\).</li>
+    <li>(B) At the instant \(S\) is at its closest geometric distance \(d\) from \(O\), \(O\) hears \(f' = f_0\).</li>
+    <li>(C) \(O\) hears \(f' = f_0\) at the instant the sound emitted when \(S\) was at closest approach reaches \(O\).</li>
+    <li>(D) After \(S\) passes far beyond \(O\), \(f'\) approaches \(\frac{v}{v + u} f_0\).</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> The observed frequency depends on the source's velocity component along \(S \to O\) <em>at the instant of emission</em>: \(f' = \frac{v}{v - u\cos\theta_{\text{emit}}} f_0\).
+    <ul>
+      <li>(A) Far before closest approach, \(\theta_{\text{emit}} \to 0^\circ\), so \(f' \to \frac{v}{v-u}f_0\). Correct.</li>
+      <li>(B) At the instant \(S\) is at closest approach, the sound reaching \(O\) was emitted earlier (when \(\theta_{\text{emit}} < 90^\circ\)), so \(f' > f_0\). Incorrect.</li>
+      <li>(C) When the sound emitted at closest approach (\(\theta_{\text{emit}} = 90^\circ\)) reaches \(O\) (a time \(d/v\) later), \(\cos 90^\circ = 0\), so \(f' = f_0\). Correct.</li>
+      <li>(D) Far after passing \(O\), \(\theta_{\text{emit}} \to 180^\circ\), so \(f' \to \frac{v}{v+u}f_0\). Correct.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="5,7">
+  <div class="q-meta">Question 14 | Numerical Value | Difficulty: Hard | Response Rule: Enter a numerical value in Hz, rounded to two decimal places.</div>
+  <p>A car moving at \(u = 15\,\mathrm{m\,s^{-1}}\) directly toward a large stationary vertical cliff sounds its horn of frequency \(f_0 = 650\,\mathrm{Hz}\). A stationary observer stands on the road behind the car (so the car is between the observer and the cliff). Taking the speed of sound in still air as \(v = 340\,\mathrm{m\,s^{-1}}\), find the beat frequency (in \(\mathrm{Hz}\)) heard by the stationary observer between the direct sound from the car and the sound reflected from the cliff.</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 57.46</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong>
+    <ul>
+      <li>Direct sound to observer (car moves away from observer): \(f_1 = f_0 \frac{v}{v + u}\).</li>
+      <li>Reflected sound: the cliff is stationary, so it receives \(f_{\text{cliff}} = f_0 \frac{v}{v - u}\) and re-emits it back to the stationary observer, giving \(f_2 = f_0 \frac{v}{v - u}\).</li>
+    </ul>
+    Beat frequency:
+    \[f_{\text{beat}} = f_2 - f_1 = f_0 v \left(\frac{1}{v - u} - \frac{1}{v + u}\right) = \frac{2 f_0 u v}{v^2 - u^2}\]
+    Substituting the given values gives \(f_{\text{beat}} = \frac{2(650)(15)(340)}{340^2 - 15^2} \approx 57.46\,\mathrm{Hz}\).
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="1,2,3,6">
+  <div class="q-meta">Question 15 | List-Matching | Difficulty: Medium–Hard | Response Rule: Match List I with List II and choose the single correct option (A–D).</div>
+  <p>Match each physical quantity in <strong>List I</strong> with its correct dependence in <strong>List II</strong>.</p>
+  <table>
+    <thead>
+      <tr><th>List I</th><th>List II</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>(P) Average power transmitted by a harmonic wave on a string</td><td>(1) Proportional to \(T^{1/2}\) (tension \(T\))</td></tr>
+      <tr><td>(Q) Fundamental frequency of a stretched string</td><td>(2) Proportional to \(T_{\text{abs}}^{1/2}\) (absolute temperature \(T_{\text{abs}}\))</td></tr>
+      <tr><td>(R) Speed of sound in an ideal gas</td><td>(3) Proportional to \(A^2\) (amplitude \(A\))</td></tr>
+      <tr><td>(S) Intensity of a plane harmonic sound wave</td><td>(4) Proportional to \((\Delta P_0)^2\) (pressure amplitude \(\Delta P_0\))</td></tr>
+    </tbody>
+  </table>
+  <ul class="q-options">
+    <li>(A) P→3, Q→1, R→2, S→4</li>
+    <li>(B) P→4, Q→1, R→2, S→3</li>
+    <li>(C) P→3, Q→2, R→1, S→4</li>
+    <li>(D) P→1, Q→3, R→2, S→4</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A) P→3, Q→1, R→2, S→4</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> \(P_{\text{avg}} = \frac{1}{2}\mu \omega^2 A^2 v \propto A^2\) (P→3); \(f_1 = \frac{1}{2L}\sqrt{T/\mu} \propto T^{1/2}\) (Q→1); \(v = \sqrt{\gamma R T_{\text{abs}}/M} \propto T_{\text{abs}}^{1/2}\) (R→2); \(I = \frac{(\Delta P_0)^2}{2\rho v} \propto (\Delta P_0)^2\) (S→4).
+  </div>
+</article>
+
+<article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="1,3,7">
+  <div class="q-meta">Question 16 | Single-Correct MCQ | Difficulty: Hard | Response Rule: Choose the single best option (A–D).</div>
+  <p>A stationary string of length \(L = 0.50\,\mathrm{m}\) and linear mass density \(\mu = 0.01\,\mathrm{kg\,m^{-1}}\) is fixed at both ends under a tension \(T = 100\,\mathrm{N}\) and vibrates in its 3rd harmonic. A detector moves directly toward the string at \(v_o = 17\,\mathrm{m\,s^{-1}}\) in still air (speed of sound \(v = 340\,\mathrm{m\,s^{-1}}\)). What frequency does the detector record?</p>
+  <ul class="q-options">
+    <li>(A) \(300\,\mathrm{Hz}\)</li>
+    <li>(B) \(315\,\mathrm{Hz}\)</li>
+    <li>(C) \(330\,\mathrm{Hz}\)</li>
+    <li>(D) \(345\,\mathrm{Hz}\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(315\,\mathrm{Hz}\)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <strong>Solution:</strong> Wave speed on the string is \(v_{\text{string}} = \sqrt{T/\mu} = \sqrt{100/0.01} = 100\,\mathrm{m\,s^{-1}}\). The 3rd harmonic frequency of the string (the source frequency \(f_0\)) is:
+    \[f_0 = \frac{3 v_{\text{string}}}{2L} = \frac{3 \times 100}{2 \times 0.50} = 300\,\mathrm{Hz}\]
+    With the stationary source (\(v_s = 0\)) and detector moving toward the source (\(v_o = -17\,\mathrm{m\,s^{-1}}\) along \(S \to O\)):
+    \[f' = f_0 \left(\frac{v - v_o}{v}\right) = 300 \left(\frac{340 + 17}{340}\right) = 300 \times 1.05 = 315\,\mathrm{Hz}\]
+  </div>
+</article>
+
+<section class="pitfall-box">
+  <h3>Part 4: Common Pitfalls and Concise Revision Recap</h3>
+  <ul>
+    <li><strong>Confusing wave speed \(v\) with particle speed \(v_p\):</strong> Wave speed \(v = \sqrt{T/\mu}\) or \(\sqrt{\gamma P/\rho}\) depends only on medium properties; particle speed \(v_p = \partial y/\partial t\) oscillates in time and depends on amplitude and frequency.</li>
+    <li><strong>Sign error in \(v_p = \mp v (\partial y/\partial x)\):</strong> Always check whether the wave travels in \(+x\) (minus sign) or \(-x\) (plus sign).</li>
+    <li><strong>Pressure vs. Displacement nodes:</strong> A closed pipe end is a <em>displacement node</em> but a <em>pressure antinode</em>. An open end is a <em>displacement antinode</em> and a <em>pressure node</em>.</li>
+    <li><strong>Overlooking end correction \(e\):</strong> Remember \(L_{\text{eff}} = L + e\) for closed pipes and \(L + 2e\) for open pipes, and \(L_2 - L_1 = \lambda/2\) eliminates \(e\).</li>
+    <li><strong>Wrong Doppler sign convention:</strong> Always orient the positive axis from \(S\) to \(O\), and re-orient it when analyzing a reflected wave!</li>
+    <li><strong>Pressure dependence of sound in air:</strong> At constant temperature, \(v\) in an ideal gas is independent of pressure \(P\).</li>
+  </ul>
+</section>
+
+<section class="overview-box">
+  <h3>Part 5: Syllabus Coverage Checklist</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Item</th>
+        <th>Individual Concept</th>
+        <th>Concept Section</th>
+        <th>Practice Questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Wave motion (plane waves only), wave equation, kinematics</td>
+        <td>Section 1 (c-1)</td>
+        <td>Q1, Q2, Q15, Q16</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Longitudinal and transverse waves (string speed, pressure wave, intensity)</td>
+        <td>Section 2 (c-2)</td>
+        <td>Q2, Q15</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Superposition of waves and interference</td>
+        <td>Section 3 (c-3)</td>
+        <td>Q3</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Progressive waves vs. stationary waves</td>
+        <td>Section 3 (c-3)</td>
+        <td>Q2, Q3, Q4, Q15</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Vibration of stretched strings (uniform &amp; composite)</td>
+        <td>Section 4 (c-4)</td>
+        <td>Q4, Q5, Q9, Q15, Q16</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Vibration of air columns (closed &amp; open pipes, end correction)</td>
+        <td>Section 4 (c-4)</td>
+        <td>Q6, Q11</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Resonance (and resonance tube method)</td>
+        <td>Sections 4, 5 (c-4, c-5)</td>
+        <td>Q6, Q7, Q11</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Beats</td>
+        <td>Section 6 (c-6)</td>
+        <td>Q8, Q9, Q14</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Speed of sound in gases (Laplace correction, mixtures, factors)</td>
+        <td>Section 7 (c-7)</td>
+        <td>Q10, Q11, Q15</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Doppler effect (in sound: moving source/observer, wind, oblique, reflection)</td>
+        <td>Section 8 (c-8)</td>
+        <td>Q12, Q13, Q14, Q16</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+</body>
+</html>

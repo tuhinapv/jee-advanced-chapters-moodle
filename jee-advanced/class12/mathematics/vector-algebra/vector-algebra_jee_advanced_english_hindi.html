@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vector Algebra — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --warn-bg: #FFFBEB;
+      --warn-border: #D97706;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", Arial, sans-serif;
+      color: var(--ink);
+      background-color: #FFFFFF;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-top: 0;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0.6em 0 0.9em;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.5em 0 1em;
+      padding-left: 1.4em;
+    }
+
+    li {
+      margin-bottom: 0.45em;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge-en {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-hi {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+    }
+
+    .block-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0 22px;
+      max-width: 100%;
+    }
+
+    .block-hi {
+      background-color: var(--surface);
+      border-left: 4px solid var(--teal);
+    }
+
+    .block-en {
+      border-left: 4px solid var(--primary);
+    }
+
+    .formula-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: var(--warn-bg);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--warn-border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .svg-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .question-meta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 6px;
+      background-color: var(--surface);
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+    }
+
+    .answer-box {
+      background-color: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--primary-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 2px solid #E2E8F0;
+      margin: 28px 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        background-color: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .block-card, .formula-box, .note-box, .svg-wrap {
+        break-inside: avoid;
+      }
+      h1, h2, h3 {
+        break-after: avoid;
+      }
+      table {
+        font-size: 9.5pt;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- SECTION 1: TITLE, EXAM CONTEXT, LEARNING OBJECTIVES & OVERVIEW -->
+  <header class="block-card block-en">
+    <span class="lang-badge badge-en">English</span>
+    <h1>Vector Algebra — JEE Advanced Tutorial</h1>
+    <p><strong>Exam Context:</strong> This tutorial is designed for <strong>JEE Advanced</strong> preparation. At this level, vector algebra is not merely coordinate arithmetic; it is a coordinate-free geometric language used to prove collinearity and coplanarity, compute distances and areas, solve vector equations, and connect algebraic identities to 3D geometry.</p>
+    <p><strong>Learning Objectives:</strong></p>
+    <ul>
+      <li>Master vector addition, scalar multiplication, linear independence, and the section formula in 2D and 3D space.</li>
+      <li>Interpret dot products and cross products geometrically as projections, areas, normals, and shortest distances.</li>
+      <li>Apply scalar and vector triple products to parallelepiped/tetrahedron volumes, coplanarity tests, BAC–CAB expansions, reciprocal triads, and vector equations.</li>
+    </ul>
+    <p><strong>Chapter Overview:</strong> We begin with the algebra of vectors and position vectors, progress to binary products (dot and cross) and their geometric invariants, and conclude with triple products and their applications. Every major result is justified, tested for edge cases, and reinforced through worked examples and JEE Advanced practice questions.</p>
+  </header>
+
+  <header class="block-card block-hi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>सदिश बीजगणित — JEE Advanced ट्यूटोरियल</h2>
+    <p><strong>परीक्षा संदर्भ:</strong> यह ट्यूटोरियल <strong>JEE Advanced</strong> की तैयारी के लिए बनाया गया है। इस स्तर पर सदिश बीजगणित केवल निर्देशांक अंकगणित नहीं है; यह एक निर्देशांक-मुक्त ज्यामितीय भाषा है जिसका उपयोग संरेखता और समतलीयता सिद्ध करने, दूरियाँ और क्षेत्रफल निकालने, सदिश समीकरणों को हल करने तथा बीजीय सर्वसमिकाओं को त्रिविमीय (3D) ज्यामिति से जोड़ने के लिए किया जाता है।</p>
+    <p><strong>अधिगम उद्देश्य:</strong></p>
+    <ul>
+      <li>द्विविमीय (2D) और त्रिविमीय (3D) समष्टि में सदिश योग, अदिश गुणन, रैखिक स्वतंत्रता और विभाजन सूत्र में दक्षता प्राप्त करना।</li>
+      <li>अदिश गुणन (डॉट उत्पाद) और सदिश गुणन (क्रॉस उत्पाद) की प्रक्षेप, क्षेत्रफल, अभिलंब और न्यूनतम दूरी के रूप में ज्यामितीय व्याख्या करना।</li>
+      <li>अदिश और सदिश त्रिक गुणनफलों का समांतरषट्फलक/चतुष्फलक के आयतन, समतलीयता परीक्षण, BAC–CAB प्रसार, व्युत्क्रम त्रिक और सदिश समीकरणों में अनुप्रयोग करना।</li>
+    </ul>
+    <p><strong>अध्याय का संक्षिप्त विवरण:</strong> हम सदिशों और स्थिति सदिशों के बीजगणित से प्रारंभ करते हैं, फिर द्विआधारी गुणनफलों (अदिश और सदिश) और उनके ज्यामितीय निश्चर गुणों की ओर बढ़ते हैं, और अंत में त्रिक गुणनफलों तथा उनके अनुप्रयोगों का अध्ययन करते हैं। प्रत्येक प्रमुख परिणाम को सिद्ध किया गया है, सीमांत स्थितियों के लिए परखा गया है, तथा हल किए गए उदाहरणों और JEE Advanced अभ्यास प्रश्नों द्वारा सुदृढ़ किया गया है।</p>
+  </header>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 2: CORE CONCEPTS -->
+  <h2>Core Concepts / मुख्य अवधारणाएँ</h2>
+
+  <!-- CONCEPT 1 (EN) -->
+  <section class="block-card block-en" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Concept 1</span>
+    <h3>1. Vector Addition, Scalar Multiplication, Collinearity, and Section Formula</h3>
+    <p>A <strong>vector</strong> \(\vec{a}\) has both magnitude \(|\vec{a}| \ge 0\) and direction (except the zero vector \(\vec{0}\), which has magnitude \(0\) and indeterminate direction). A <strong>unit vector</strong> in the direction of a non-zero vector \(\vec{a}\) is \(\hat{a} = \frac{\vec{a}}{|\vec{a}|}\). Two free vectors are equal if and only if they have the same magnitude and the same direction.</p>
+
+    <p><strong>Vector Addition:</strong></p>
+    <ul>
+      <li><strong>Triangle Law:</strong> If \(\vec{a} = \vec{AB}\) and \(\vec{b} = \vec{BC}\), then \(\vec{a} + \vec{b} = \vec{AC}\).</li>
+      <li><strong>Parallelogram Law:</strong> If \(\vec{a}\) and \(\vec{b}\) are coterminous sides \(\vec{OA}\) and \(\vec{OB}\) of a parallelogram \(OACB\), then the diagonal \(\vec{OC} = \vec{a} + \vec{b}\), while the other diagonal \(\vec{BA} = \vec{a} - \vec{b}\).</li>
+      <li><strong>Algebraic Properties:</strong> Vector addition is commutative (\(\vec{a}+\vec{b}=\vec{b}+\vec{a}\)) and associative (\((\vec{a}+\vec{b})+\vec{c}=\vec{a}+(\vec{b}+\vec{c})\)).</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>Triangle Inequality:</strong> For any two vectors \(\vec{a}, \vec{b}\),
+      \[|\vec{a} + \vec{b}| \le |\vec{a}| + |\vec{b}| \quad \text{and} \quad \big||\vec{a}| - |\vec{b}|\big| \le |\vec{a} - \vec{b}|\]
+      Equality \(|\vec{a}+\vec{b}| = |\vec{a}|+|\vec{b}|\) holds if and only if \(\vec{a}\) and \(\vec{b}\) have the same direction (or at least one is \(\vec{0}\)).
+    </div>
+
+    <p><strong>Scalar Multiplication &amp; Collinearity:</strong> For a real scalar \(k \in \mathbb{R}\), \(k\vec{a}\) has magnitude \(|k||\vec{a}|\), pointing in the same direction as \(\vec{a}\) if \(k &gt; 0\) and opposite if \(k &lt; 0\). Two non-zero vectors \(\vec{a}, \vec{b}\) are <strong>collinear (parallel)</strong> if and only if \(\vec{b} = \lambda\vec{a}\) for some scalar \(\lambda \ne 0\).</p>
+    <p><strong>Linear Independence:</strong> If \(\vec{a}, \vec{b}\) are non-collinear, then \(x\vec{a} + y\vec{b} = \vec{0} \implies x = y = 0\). Similarly, if \(\vec{a}, \vec{b}, \vec{c}\) are non-coplanar, then \(x\vec{a} + y\vec{b} + z\vec{c} = \vec{0} \implies x = y = z = 0\). Every vector in 3D space can be uniquely expressed as a linear combination of three non-coplanar vectors.</p>
+
+    <p><strong>Position Vectors &amp; Section Formula:</strong> With origin \(O\), the position vector of point \(P\) is \(\vec{OP}\). If \(A(\vec{a})\) and \(B(\vec{b})\) are two points, the point \(P\) dividing segment \(AB\) internally in the ratio \(m : n\) (\(m, n &gt; 0\)) has position vector:</p>
+    <div class="formula-box">
+      \[\vec{OP} = \frac{m\vec{b} + n\vec{a}}{m + n} \quad \text{(Internal division)}, \qquad \vec{OQ} = \frac{m\vec{b} - n\vec{a}}{m - n} \quad \text{(External division, } m \ne n\text{)}\]
+      <p><strong>Key Corollaries:</strong></p>
+      <ul>
+        <li>Three distinct points \(A(\vec{a}), B(\vec{b}), C(\vec{c})\) are collinear iff there exist scalars \(x, y, z\), not all zero, such that \(x\vec{a} + y\vec{b} + z\vec{c} = \vec{0}\) and \(x + y + z = 0\).</li>
+        <li>Centroid of \(\triangle ABC\): \(\vec{G} = \frac{\vec{a}+\vec{b}+\vec{c}}{3}\). Centroid of tetrahedron \(ABCD\): \(\vec{G} = \frac{\vec{a}+\vec{b}+\vec{c}+\vec{d}}{4}\).</li>
+        <li><strong>Angle Bisector Vectors:</strong> A vector along the internal angle bisector of \(\vec{a}\) and \(\vec{b}\) is \(\lambda(\hat{a} + \hat{b}) = \lambda\left(\frac{\vec{a}}{|\vec{a}|} + \frac{\vec{b}}{|\vec{b}|}\right)\) (\(\lambda &gt; 0\)); along the external bisector is \(\mu(\hat{a} - \hat{b})\). Note that \(\vec{a} + \vec{b}\) bisects the angle only when \(|\vec{a}| = |\vec{b}|\).</li>
+      </ul>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 480 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b1" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t1" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k1" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <!-- Parallelogram OACB -->
+        <line x1="60" y1="165" x2="220" y2="165" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b1)"/>
+        <line x1="60" y1="165" x2="140" y2="60" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t1)"/>
+        <line x1="220" y1="165" x2="300" y2="60" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-t1)"/>
+        <line x1="140" y1="60" x2="300" y2="60" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="60" y1="165" x2="300" y2="60" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k1)"/>
+        <line x1="140" y1="60" x2="220" y2="165" stroke="#64748B" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#arr-k1)"/>
+        <!-- Labels -->
+        <text x="45" y="178" font-family="sans-serif" font-size="13" fill="#1E293B">O</text>
+        <text x="224" y="178" font-family="sans-serif" font-size="13" fill="#1E293B">A</text>
+        <text x="130" y="50" font-family="sans-serif" font-size="13" fill="#1E293B">B</text>
+        <text x="306" y="58" font-family="sans-serif" font-size="13" fill="#1E293B">C</text>
+        <text x="135" y="185" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+        <text x="82" y="108" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+        <text x="200" y="104" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a + b</text>
+        <text x="188" y="138" font-family="sans-serif" font-size="12" fill="#475569">a - b</text>
+        <!-- Angle bisector note on right -->
+        <line x1="355" y1="165" x2="455" y2="165" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-b1)"/>
+        <line x1="355" y1="165" x2="405" y2="85" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-t1)"/>
+        <line x1="355" y1="165" x2="445" y2="120" stroke="#1E293B" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-k1)"/>
+        <text x="422" y="178" font-family="sans-serif" font-size="12" fill="#2563EB">â</text>
+        <text x="385" y="82" font-family="sans-serif" font-size="12" fill="#0D9488">b̂</text>
+        <text x="430" y="112" font-family="sans-serif" font-size="12" fill="#1E293B">â + b̂ (bisector)</text>
+      </svg>
+      <div class="svg-caption">Parallelogram law of vector addition (left) and unit-vector angle bisector (right).</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 1 (HI) -->
+  <section class="block-card block-hi" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 1</span>
+    <h3>1. सदिश योग, अदिश गुणन, संरेखता और विभाजन सूत्र</h3>
+    <p>एक <strong>सदिश</strong> \(\vec{a}\) में परिमाण \(|\vec{a}| \ge 0\) और दिशा दोनों होते हैं (शून्य सदिश \(\vec{0}\) को छोड़कर, जिसका परिमाण \(0\) और दिशा अनिर्धारित होती है)। किसी अशून्य सदिश \(\vec{a}\) की दिशा में <strong>एकांक सदिश</strong> \(\hat{a} = \frac{\vec{a}}{|\vec{a}|}\) होता है। दो मुक्त सदिश तभी समान होते हैं जब उनके परिमाण और दिशा दोनों समान हों।</p>
+
+    <p><strong>सदिश योग:</strong></p>
+    <ul>
+      <li><strong>त्रिभुज नियम:</strong> यदि \(\vec{a} = \vec{AB}\) और \(\vec{b} = \vec{BC}\), तो \(\vec{a} + \vec{b} = \vec{AC}\)।</li>
+      <li><strong>समांतर चतुर्भुज नियम:</strong> यदि \(\vec{a}\) और \(\vec{b}\) किसी समांतर चतुर्भुज \(OACB\) की सह-आदिम भुजाएँ \(\vec{OA}\) और \(\vec{OB}\) हैं, तो विकर्ण \(\vec{OC} = \vec{a} + \vec{b}\), जबकि दूसरा विकर्ण \(\vec{BA} = \vec{a} - \vec{b}\) होता है।</li>
+      <li><strong>बीजीय गुणधर्म:</strong> सदिश योग क्रमविनिमेय (\(\vec{a}+\vec{b}=\vec{b}+\vec{a}\)) और साहचर्य (\((\vec{a}+\vec{b})+\vec{c}=\vec{a}+(\vec{b}+\vec{c})\)) होता है।</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>त्रिभुज असमिका:</strong> किन्हीं भी दो सदिशों \(\vec{a}, \vec{b}\) के लिए,
+      \[|\vec{a} + \vec{b}| \le |\vec{a}| + |\vec{b}|\]
+      तथा
+      \[\big||\vec{a}| - |\vec{b}|\big| \le |\vec{a} - \vec{b}|\]
+      समता \(|\vec{a}+\vec{b}| = |\vec{a}|+|\vec{b}|\) तभी लागू होती है जब \(\vec{a}\) और \(\vec{b}\) की दिशा समान हो (या कम से कम एक सदिश \(\vec{0}\) हो)।
+    </div>
+
+    <p><strong>अदिश गुणन और संरेखता:</strong> वास्तविक अदिश \(k \in \mathbb{R}\) के लिए, \(k\vec{a}\) का परिमाण \(|k||\vec{a}|\) होता है; इसकी दिशा \(k &gt; 0\) होने पर \(\vec{a}\) के समान तथा \(k &lt; 0\) होने पर विपरीत होती है। दो अशून्य सदिश \(\vec{a}, \vec{b}\) <strong>संरेख (समांतर)</strong> होते हैं यदि और केवल यदि किसी अदिश \(\lambda \ne 0\) के लिए \(\vec{b} = \lambda\vec{a}\) हो।</p>
+    <p><strong>रैखिक स्वतंत्रता:</strong> यदि \(\vec{a}, \vec{b}\) असंरेख हैं, तो \(x\vec{a} + y\vec{b} = \vec{0} \implies x = y = 0\)। इसी प्रकार, यदि \(\vec{a}, \vec{b}, \vec{c}\) असमतलीय हैं, तो \(x\vec{a} + y\vec{b} + z\vec{c} = \vec{0} \implies x = y = z = 0\)। त्रिविमीय समष्टि के प्रत्येक सदिश को तीन असमतलीय सदिशों के रैखिक संयोजन के रूप में अद्वितीय रूप से व्यक्त किया जा सकता है।</p>
+
+    <p><strong>स्थिति सदिश और विभाजन सूत्र:</strong> मूलबिंदु \(O\) के सापेक्ष बिंदु \(P\) का स्थिति सदिश \(\vec{OP}\) होता है। यदि दो बिंदु \(A(\vec{a})\) और \(B(\vec{b})\) हैं, तो रेखाखंड \(AB\) को \(m : n\) (\(m, n &gt; 0\)) के अनुपात में अंतः विभाजित करने वाले बिंदु \(P\) का स्थिति सदिश होगा:</p>
+    <div class="formula-box">
+      <p><strong>अंतः विभाजन:</strong></p>
+      \[\vec{OP} = \frac{m\vec{b} + n\vec{a}}{m + n}\]
+      <p><strong>बाह्य विभाजन (\(m \ne n\)):</strong></p>
+      \[\vec{OQ} = \frac{m\vec{b} - n\vec{a}}{m - n}\]
+      <p><strong>प्रमुख उपप्रमेय:</strong></p>
+      <ul>
+        <li>तीन भिन्न बिंदु \(A(\vec{a}), B(\vec{b}), C(\vec{c})\) संरेख होते हैं यदि और केवल यदि ऐसे अदिश \(x, y, z\) (सभी शून्य नहीं) विद्यमान हों कि \(x\vec{a} + y\vec{b} + z\vec{c} = \vec{0}\) और \(x + y + z = 0\)।</li>
+        <li>\(\triangle ABC\) का केंद्रक: \(\vec{G} = \frac{\vec{a}+\vec{b}+\vec{c}}{3}\)। चतुष्फलक \(ABCD\) का केंद्रक: \(\vec{G} = \frac{\vec{a}+\vec{b}+\vec{c}+\vec{d}}{4}\)।</li>
+        <li><strong>कोण समद्विभाजक सदिश:</strong> \(\vec{a}\) और \(\vec{b}\) के अंतः कोण समद्विभाजक के अनुदिश सदिश \(\lambda(\hat{a} + \hat{b}) = \lambda\left(\frac{\vec{a}}{|\vec{a}|} + \frac{\vec{b}}{|\vec{b}|}\right)\) (\(\lambda &gt; 0\)) होता है; बाह्य समद्विभाजक के अनुदिश \(\mu(\hat{a} - \hat{b})\) होता है। ध्यान दें कि \(\vec{a} + \vec{b}\) कोण को तभी समद्विभाजित करता है जब \(|\vec{a}| = |\vec{b}|\) हो।</li>
+      </ul>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 480 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b1-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t1-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k1-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <line x1="60" y1="165" x2="220" y2="165" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b1-hi)"/>
+        <line x1="60" y1="165" x2="140" y2="60" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t1-hi)"/>
+        <line x1="220" y1="165" x2="300" y2="60" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-t1-hi)"/>
+        <line x1="140" y1="60" x2="300" y2="60" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="60" y1="165" x2="300" y2="60" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k1-hi)"/>
+        <line x1="140" y1="60" x2="220" y2="165" stroke="#64748B" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#arr-k1-hi)"/>
+        <text x="45" y="178" font-family="sans-serif" font-size="13" fill="#1E293B">O</text>
+        <text x="224" y="178" font-family="sans-serif" font-size="13" fill="#1E293B">A</text>
+        <text x="130" y="50" font-family="sans-serif" font-size="13" fill="#1E293B">B</text>
+        <text x="306" y="58" font-family="sans-serif" font-size="13" fill="#1E293B">C</text>
+        <text x="135" y="185" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+        <text x="82" y="108" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+        <text x="200" y="104" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a + b</text>
+        <text x="188" y="138" font-family="sans-serif" font-size="12" fill="#475569">a - b</text>
+        <line x1="355" y1="165" x2="455" y2="165" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-b1-hi)"/>
+        <line x1="355" y1="165" x2="405" y2="85" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-t1-hi)"/>
+        <line x1="355" y1="165" x2="445" y2="120" stroke="#1E293B" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-k1-hi)"/>
+        <text x="422" y="178" font-family="sans-serif" font-size="12" fill="#2563EB">â</text>
+        <text x="385" y="82" font-family="sans-serif" font-size="12" fill="#0D9488">b̂</text>
+        <text x="420" y="112" font-family="sans-serif" font-size="11" fill="#1E293B">â + b̂ (समद्विभाजक)</text>
+      </svg>
+      <div class="svg-caption">सदिश योग का समांतर चतुर्भुज नियम (बाएँ) और एकांक-सदिश कोण समद्विभाजक (दाएँ)।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2 (EN) -->
+  <section class="block-card block-en" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Concept 2</span>
+    <h3>2. Dot Product (Scalar Product) and Its Geometrical Interpretations</h3>
+    <p>For two vectors \(\vec{a}\) and \(\vec{b}\) inclined at an angle \(\theta \in [0, \pi]\), the <strong>dot product</strong> is defined as:</p>
+    <div class="formula-box">
+      \[\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta\]
+      <p>In a right-handed orthonormal basis \((\hat{i}, \hat{j}, \hat{k})\), if \(\vec{a} = a_1\hat{i} + a_2\hat{j} + a_3\hat{k}\) and \(\vec{b} = b_1\hat{i} + b_2\hat{j} + b_3\hat{k}\), then:</p>
+      \[\vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3\]
+    </div>
+
+    <p><strong>Key Properties:</strong></p>
+    <ul>
+      <li>Commutative: \(\vec{a}\cdot\vec{b} = \vec{b}\cdot\vec{a}\); Distributive over addition: \(\vec{a}\cdot(\vec{b}+\vec{c}) = \vec{a}\cdot\vec{b} + \vec{a}\cdot\vec{c}\).</li>
+      <li>Norm relation: \(\vec{a}\cdot\vec{a} = |\vec{a}|^2\). Thus \(|\vec{a} \pm \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 \pm 2\vec{a}\cdot\vec{b}\).</li>
+      <li><strong>Orthogonality:</strong> Two non-zero vectors \(\vec{a}, \vec{b}\) are perpendicular (\(\vec{a} \perp \vec{b}\)) if and only if \(\vec{a}\cdot\vec{b} = 0\).</li>
+      <li><strong>Cauchy–Schwarz Inequality:</strong> Since \(|\cos\theta| \le 1\), \(|\vec{a}\cdot\vec{b}| \le |\vec{a}||\vec{b}|\), with equality iff \(\vec{a}\) and \(\vec{b}\) are collinear (or one is \(\vec{0}\)).</li>
+    </ul>
+
+    <p><strong>Geometrical Interpretations:</strong></p>
+    <ul>
+      <li><strong>Scalar Projection (Component) of \(\vec{a}\) on \(\vec{b}\):</strong> Signed length \(|\vec{a}|\cos\theta = \frac{\vec{a}\cdot\vec{b}}{|\vec{b}|} = \vec{a}\cdot\hat{b}\) (\(\vec{b} \ne \vec{0}\)).</li>
+      <li><strong>Vector Projection of \(\vec{a}\) on \(\vec{b}\):</strong> \(\vec{a}_{\parallel} = \left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b} = (\vec{a}\cdot\hat{b})\hat{b}\).</li>
+      <li><strong>Orthogonal Component of \(\vec{a}\) perpendicular to \(\vec{b}\):</strong> \(\vec{a}_{\perp} = \vec{a} - \left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b}\). Notice \(\vec{a}_{\parallel} \cdot \vec{a}_{\perp} = 0\).</li>
+      <li><strong>Work Done:</strong> If a constant force \(\vec{F}\) displaces a particle by \(\vec{d}\), work done is \(W = \vec{F}\cdot\vec{d}\).</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <line x1="60" y1="145" x2="400" y2="145" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b2)"/>
+        <line x1="60" y1="145" x2="270" y2="45" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k2)"/>
+        <line x1="270" y1="45" x2="270" y2="145" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="60" y1="145" x2="270" y2="145" stroke="#0D9488" stroke-width="4" marker-end="url(#arr-t2)"/>
+        <rect x="258" y="133" width="12" height="12" fill="none" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 105 145 A 45 45 0 0 0 98 127" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="112" y="136" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="150" y="85" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a</text>
+        <text x="365" y="165" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">b</text>
+        <text x="115" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">Projection: (a · b̂) b̂</text>
+        <text x="278" y="98" font-family="sans-serif" font-size="12" fill="#475569">a⊥</text>
+      </svg>
+      <div class="svg-caption">Orthogonal projection of vector a onto vector b.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2 (HI) -->
+  <section class="block-card block-hi" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 2</span>
+    <h3>2. अदिश गुणनफल (डॉट उत्पाद) और इसकी ज्यामितीय व्याख्या</h3>
+    <p>कोण \(\theta \in [0, \pi]\) पर झुके दो सदिशों \(\vec{a}\) और \(\vec{b}\) के लिए <strong>अदिश गुणनफल (डॉट उत्पाद)</strong> इस प्रकार परिभाषित किया जाता है:</p>
+    <div class="formula-box">
+      \[\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta\]
+      <p>एक दक्षिणावर्ती प्रसामान्य लांबिक आधार \((\hat{i}, \hat{j}, \hat{k})\) में, यदि \(\vec{a} = a_1\hat{i} + a_2\hat{j} + a_3\hat{k}\) और \(\vec{b} = b_1\hat{i} + b_2\hat{j} + b_3\hat{k}\), तो:</p>
+      \[\vec{a} \cdot \vec{b} = a_1 b_1 + a_2 b_2 + a_3 b_3\]
+    </div>
+
+    <p><strong>प्रमुख गुणधर्म:</strong></p>
+    <ul>
+      <li>क्रमविनिमेय: \(\vec{a}\cdot\vec{b} = \vec{b}\cdot\vec{a}\); योग पर बंटनशील: \(\vec{a}\cdot(\vec{b}+\vec{c}) = \vec{a}\cdot\vec{b} + \vec{a}\cdot\vec{c}\)।</li>
+      <li>मापांक संबंध: \(\vec{a}\cdot\vec{a} = |\vec{a}|^2\)। अतः \(|\vec{a} \pm \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 \pm 2\vec{a}\cdot\vec{b}\)।</li>
+      <li><strong>लांबिकता (लंबवत होना):</strong> दो अशून्य सदिश \(\vec{a}, \vec{b}\) परस्पर लंबवत (\(\vec{a} \perp \vec{b}\)) होते हैं यदि और केवल यदि \(\vec{a}\cdot\vec{b} = 0\)।</li>
+      <li><strong>कॉशी–श्वार्त्ज़ असमिका:</strong> चूँकि \(|\cos\theta| \le 1\), इसलिए \(|\vec{a}\cdot\vec{b}| \le |\vec{a}||\vec{b}|\); समता तभी होती है जब \(\vec{a}\) और \(\vec{b}\) संरेख हों (या एक \(\vec{0}\) हो)।</li>
+    </ul>
+
+    <p><strong>ज्यामितीय व्याख्याएँ:</strong></p>
+    <ul>
+      <li><strong>\(\vec{b}\) पर \(\vec{a}\) का अदिश प्रक्षेप (घटक):</strong> चिह्नित लंबाई \(|\vec{a}|\cos\theta = \frac{\vec{a}\cdot\vec{b}}{|\vec{b}|} = \vec{a}\cdot\hat{b}\) (\(\vec{b} \ne \vec{0}\))।</li>
+      <li><strong>\(\vec{b}\) पर \(\vec{a}\) का सदिश प्रक्षेप:</strong> \(\vec{a}_{\parallel} = \left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b} = (\vec{a}\cdot\hat{b})\hat{b}\)।</li>
+      <li><strong>\(\vec{b}\) के लंबवत \(\vec{a}\) का लांबिक घटक:</strong> \(\vec{a}_{\perp} = \vec{a} - \left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b}\)। ध्यान दें कि \(\vec{a}_{\parallel} \cdot \vec{a}_{\perp} = 0\)।</li>
+      <li><strong>किया गया कार्य:</strong> यदि कोई अचर बल \(\vec{F}\) किसी कण को \(\vec{d}\) विस्थापित करता है, तो किया गया कार्य \(W = \vec{F}\cdot\vec{d}\) होता है।</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b2-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t2-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k2-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <line x1="60" y1="145" x2="400" y2="145" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b2-hi)"/>
+        <line x1="60" y1="145" x2="270" y2="45" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k2-hi)"/>
+        <line x1="270" y1="45" x2="270" y2="145" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="60" y1="145" x2="270" y2="145" stroke="#0D9488" stroke-width="4" marker-end="url(#arr-t2-hi)"/>
+        <rect x="258" y="133" width="12" height="12" fill="none" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 105 145 A 45 45 0 0 0 98 127" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+        <text x="112" y="136" font-family="sans-serif" font-size="13" fill="#1E293B">θ</text>
+        <text x="150" y="85" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a</text>
+        <text x="365" y="165" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">b</text>
+        <text x="115" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">प्रक्षेप: (a · b̂) b̂</text>
+        <text x="278" y="98" font-family="sans-serif" font-size="12" fill="#475569">a⊥</text>
+      </svg>
+      <div class="svg-caption">सदिश b पर सदिश a का लांबिक प्रक्षेप।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 3 (EN) -->
+  <section class="block-card block-en" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Concept 3</span>
+    <h3>3. Cross Product (Vector Product) and Its Geometrical Interpretations</h3>
+    <p>For two vectors \(\vec{a}\) and \(\vec{b}\) with angle \(\theta \in [0, \pi]\) between them, the <strong>cross product</strong> is defined as:</p>
+    <div class="formula-box">
+      \[\vec{a} \times \vec{b} = |\vec{a}||\vec{b}|\sin\theta\,\hat{n}\]
+      where \(\hat{n}\) is the unit vector perpendicular to both \(\vec{a}\) and \(\vec{b}\) such that \((\vec{a}, \vec{b}, \hat{n})\) forms a right-handed triad. In component form:
+      \[\vec{a} \times \vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix}\]
+    </div>
+
+    <p><strong>Algebraic Properties:</strong></p>
+    <ul>
+      <li>Anti-commutative: \(\vec{a}\times\vec{b} = -(\vec{b}\times\vec{a})\); Distributive: \(\vec{a}\times(\vec{b}+\vec{c}) = \vec{a}\times\vec{b} + \vec{a}\times\vec{c}\).</li>
+      <li>Not associative in general: \((\vec{a}\times\vec{b})\times\vec{c} \ne \vec{a}\times(\vec{b}\times\vec{c})\).</li>
+      <li>Two non-zero vectors \(\vec{a}, \vec{b}\) are collinear iff \(\vec{a}\times\vec{b} = \vec{0}\).</li>
+      <li><strong>Lagrange's Identity:</strong> \(|\vec{a}\times\vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2\).</li>
+    </ul>
+
+    <p><strong>Geometrical Interpretations:</strong></p>
+    <ul>
+      <li><strong>Area of a Parallelogram:</strong> With adjacent sides \(\vec{a}\) and \(\vec{b}\), area \(= |\vec{a}\times\vec{b}|\). With diagonals \(\vec{d}_1\) and \(\vec{d}_2\), area \(= \frac{1}{2}|\vec{d}_1\times\vec{d}_2|\) (valid for any planar quadrilateral as well).</li>
+      <li><strong>Area of a Triangle:</strong> For \(\triangle ABC\) with vertices \(\vec{a}, \vec{b}, \vec{c}\), vector area is \(\vec{\Delta} = \frac{1}{2}(\vec{a}\times\vec{b} + \vec{b}\times\vec{c} + \vec{c}\times\vec{a}) = \frac{1}{2}\vec{AB}\times\vec{AC}\), and scalar area is \(|\vec{\Delta}|\). Thus \(A, B, C\) are collinear iff \(\vec{a}\times\vec{b} + \vec{b}\times\vec{c} + \vec{c}\times\vec{a} = \vec{0}\).</li>
+      <li><strong>Unit Normal Vectors:</strong> Unit vectors perpendicular to the plane of non-collinear \(\vec{a}, \vec{b}\) are \(\pm\frac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\).</li>
+      <li><strong>Distance from a Point to a Line:</strong> The perpendicular distance from point \(P(\vec{p})\) to the line through \(A(\vec{a})\) parallel to \(\vec{d} \ne \vec{0}\) is \(\frac{|(\vec{p}-\vec{a})\times\vec{d}|}{|\vec{d}|}\).</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <polygon points="100,165 290,165 360,110 170,110" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="100" y1="165" x2="290" y2="165" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b3)"/>
+        <line x1="100" y1="165" x2="170" y2="110" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t3)"/>
+        <line x1="100" y1="165" x2="100" y2="35" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k3)"/>
+        <rect x="100" y="153" width="10" height="12" fill="none" stroke="#64748B" stroke-width="1.2"/>
+        <text x="195" y="185" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+        <text x="115" y="132" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+        <text x="110" y="45" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a × b</text>
+        <text x="200" y="142" font-family="sans-serif" font-size="12" fill="#475569">Area = |a × b|</text>
+      </svg>
+      <div class="svg-caption">Cross product a × b perpendicular to the parallelogram spanned by a and b.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 3 (HI) -->
+  <section class="block-card block-hi" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 3</span>
+    <h3>3. सदिश गुणनफल (क्रॉस उत्पाद) और इसकी ज्यामितीय व्याख्या</h3>
+    <p>कोण \(\theta \in [0, \pi]\) पर झुके दो सदिशों \(\vec{a}\) और \(\vec{b}\) के लिए <strong>सदिश गुणनफल (क्रॉस उत्पाद)</strong> इस प्रकार परिभाषित किया जाता है:</p>
+    <div class="formula-box">
+      \[\vec{a} \times \vec{b} = |\vec{a}||\vec{b}|\sin\theta\,\hat{n}\]
+      जहाँ \(\hat{n}\), \(\vec{a}\) और \(\vec{b}\) दोनों के लंबवत एक ऐसा एकांक सदिश है कि \((\vec{a}, \vec{b}, \hat{n})\) एक दक्षिणावर्ती त्रिक बनाता है। घटक रूप में:
+      \[\vec{a} \times \vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix}\]
+    </div>
+
+    <p><strong>बीजीय गुणधर्म:</strong></p>
+    <ul>
+      <li>प्रति-क्रमविनिमेय: \(\vec{a}\times\vec{b} = -(\vec{b}\times\vec{a})\); बंटनशील: \(\vec{a}\times(\vec{b}+\vec{c}) = \vec{a}\times\vec{b} + \vec{a}\times\vec{c}\)।</li>
+      <li>सामान्यतः साहचर्य नहीं: \((\vec{a}\times\vec{b})\times\vec{c} \ne \vec{a}\times(\vec{b}\times\vec{c})\)।</li>
+      <li>दो अशून्य सदिश \(\vec{a}, \vec{b}\) संरेख होते हैं यदि और केवल यदि \(\vec{a}\times\vec{b} = \vec{0}\)।</li>
+      <li><strong>लाग्रांज सर्वसमिका:</strong> \(|\vec{a}\times\vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2\)।</li>
+    </ul>
+
+    <p><strong>ज्यामितीय व्याख्याएँ:</strong></p>
+    <ul>
+      <li><strong>समांतर चतुर्भुज का क्षेत्रफल:</strong> आसन्न भुजाओं \(\vec{a}\) और \(\vec{b}\) के लिए क्षेत्रफल \(= |\vec{a}\times\vec{b}|\)। विकर्णों \(\vec{d}_1\) और \(\vec{d}_2\) के लिए क्षेत्रफल \(= \frac{1}{2}|\vec{d}_1\times\vec{d}_2|\) (किसी भी समतलीय चतुर्भुज के लिए भी मान्य)।</li>
+      <li><strong>त्रिभुज का क्षेत्रफल:</strong> शीर्षों \(\vec{a}, \vec{b}, \vec{c}\) वाले \(\triangle ABC\) का सदिश क्षेत्रफल \(\vec{\Delta} = \frac{1}{2}(\vec{a}\times\vec{b} + \vec{b}\times\vec{c} + \vec{c}\times\vec{a}) = \frac{1}{2}\vec{AB}\times\vec{AC}\) तथा अदिश क्षेत्रफल \(|\vec{\Delta}|\) होता है। अतः \(A, B, C\) संरेख हैं यदि और केवल यदि \(\vec{a}\times\vec{b} + \vec{b}\times\vec{c} + \vec{c}\times\vec{a} = \vec{0}\)।</li>
+      <li><strong>एकांक अभिलंब सदिश:</strong> असंरेख \(\vec{a}, \vec{b}\) के समतल के लंबवत एकांक सदिश \(\pm\frac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\) होते हैं।</li>
+      <li><strong>बिंदु से रेखा की दूरी:</strong> बिंदु \(P(\vec{p})\) से, \(A(\vec{a})\) से गुजरने वाली तथा \(\vec{d} \ne \vec{0}\) के समांतर रेखा की लंबवत दूरी \(\frac{|(\vec{p}-\vec{a})\times\vec{d}|}{|\vec{d}|}\) होती है।</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b3-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t3-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k3-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <polygon points="100,165 290,165 360,110 170,110" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="100" y1="165" x2="290" y2="165" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b3-hi)"/>
+        <line x1="100" y1="165" x2="170" y2="110" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t3-hi)"/>
+        <line x1="100" y1="165" x2="100" y2="35" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k3-hi)"/>
+        <rect x="100" y="153" width="10" height="12" fill="none" stroke="#64748B" stroke-width="1.2"/>
+        <text x="195" y="185" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+        <text x="115" y="132" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+        <text x="110" y="45" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a × b</text>
+        <text x="195" y="142" font-family="sans-serif" font-size="12" fill="#475569">क्षेत्रफल = |a × b|</text>
+      </svg>
+      <div class="svg-caption">सदिश a और b से बने समांतर चतुर्भुज के लंबवत सदिश गुणनफल a × b।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 4 (EN) -->
+  <section class="block-card block-en" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Concept 4</span>
+    <h3>4. Scalar Triple Product (STP) and Vector Triple Product (VTP)</h3>
+    <p><strong>Scalar Triple Product (STP):</strong> For three vectors \(\vec{a}, \vec{b}, \vec{c}\), the scalar triple product is defined as:</p>
+    <div class="formula-box">
+      \[[\vec{a}\ \vec{b}\ \vec{c}] = (\vec{a}\times\vec{b})\cdot\vec{c} = \vec{a}\cdot(\vec{b}\times\vec{c}) = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}\]
+      <ul>
+        <li><strong>Cyclic Invariance:</strong> \([\vec{a}\ \vec{b}\ \vec{c}] = [\vec{b}\ \vec{c}\ \vec{a}] = [\vec{c}\ \vec{a}\ \vec{b}] = -[\vec{b}\ \vec{a}\ \vec{c}]\).</li>
+        <li><strong>Volume of Parallelepiped:</strong> With coterminous edges \(\vec{a}, \vec{b}, \vec{c}\), volume \(V = |[\vec{a}\ \vec{b}\ \vec{c}]|\) (base area \(|\vec{a}\times\vec{b}|\) times height \(|\vec{c}||\cos\phi|\)).</li>
+        <li><strong>Volume of Tetrahedron:</strong> With coterminous edges \(\vec{a}, \vec{b}, \vec{c}\), volume \(V_T = \frac{1}{6}|[\vec{a}\ \vec{b}\ \vec{c}]|\).</li>
+        <li><strong>Coplanarity Test:</strong> \(\vec{a}, \vec{b}, \vec{c}\) are coplanar iff \([\vec{a}\ \vec{b}\ \vec{c}] = 0\). Four points \(A, B, C, D\) are coplanar iff \([\vec{AB}\ \vec{AC}\ \vec{AD}] = 0\).</li>
+      </ul>
+    </div>
+
+    <p><strong>Vector Triple Product (VTP):</strong></p>
+    <div class="formula-box">
+      \[\vec{a} \times (\vec{b} \times \vec{c}) = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c} \qquad \text{(BAC–CAB Rule)}\]
+      \[(\vec{a} \times \vec{b}) \times \vec{c} = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{b}\cdot\vec{c})\vec{a}\]
+    </div>
+    <p><strong>Geometrical Interpretation of VTP:</strong> Since \(\vec{b}\times\vec{c}\) is perpendicular to the plane of \(\vec{b}\) and \(\vec{c}\), any vector perpendicular to \(\vec{b}\times\vec{c}\) must lie in the plane of \(\vec{b}\) and \(\vec{c}\). Thus \(\vec{a}\times(\vec{b}\times\vec{c})\) is a vector <strong>coplanar with \(\vec{b}\) and \(\vec{c}\)</strong> and <strong>perpendicular to \(\vec{a}\)</strong> (assuming \(\vec{b}, \vec{c}\) are non-collinear).</p>
+
+    <p><strong>Advanced JEE Identities &amp; Reciprocal Triad:</strong></p>
+    <ul>
+      <li>\([\vec{a}\times\vec{b}\ \ \vec{b}\times\vec{c}\ \ \vec{c}\times\vec{a}] = [\vec{a}\ \vec{b}\ \vec{c}]^2\).</li>
+      <li>\((\vec{a}\times\vec{b})\cdot(\vec{c}\times\vec{d}) = (\vec{a}\cdot\vec{c})(\vec{b}\cdot\vec{d}) - (\vec{a}\cdot\vec{d})(\vec{b}\cdot\vec{c})\).</li>
+      <li><strong>Reciprocal Triad:</strong> If \([\vec{a}\ \vec{b}\ \vec{c}] \ne 0\), define \(\vec{a}' = \frac{\vec{b}\times\vec{c}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{b}' = \frac{\vec{c}\times\vec{a}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{c}' = \frac{\vec{a}\times\vec{b}}{[\vec{a}\ \vec{b}\ \vec{c}]}\). Then \(\vec{a}\cdot\vec{a}' = \vec{b}\cdot\vec{b}' = \vec{c}\cdot\vec{c}' = 1\), all mixed dot products \(\vec{a}\cdot\vec{b}' = 0\), and \([\vec{a}'\ \vec{b}'\ \vec{c}'] = \frac{1}{[\vec{a}\ \vec{b}\ \vec{c}]}\).</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 460 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b4" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t4" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k4" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <!-- Base -->
+        <polygon points="90,175 270,175 330,130 150,130" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <!-- Top -->
+        <polygon points="140,85 320,85 380,40 200,40" fill="#F0FDFA" fill-opacity="0.7" stroke="#94A3B8" stroke-width="1.5"/>
+        <!-- Vertical/slant edges -->
+        <line x1="270" y1="175" x2="320" y2="85" stroke="#94A3B8" stroke-width="1.3"/>
+        <line x1="330" y1="130" x2="380" y2="40" stroke="#94A3B8" stroke-width="1.3"/>
+        <line x1="150" y1="130" x2="200" y2="40" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <!-- Vectors a, b, c and normal -->
+        <line x1="90" y1="175" x2="270" y2="175" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b4)"/>
+        <line x1="90" y1="175" x2="150" y2="130" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t4)"/>
+        <line x1="90" y1="175" x2="140" y2="85" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k4)"/>
+        <line x1="90" y1="175" x2="90" y2="65" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-k4)"/>
+        <text x="180" y="193" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+        <text x="108" y="148" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+        <text x="122" y="112" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">c</text>
+        <text x="46" y="78" font-family="sans-serif" font-size="12" fill="#475569">a × b</text>
+        <text x="235" y="115" font-family="sans-serif" font-size="12" fill="#1E293B">V = |[a b c]|</text>
+      </svg>
+      <div class="svg-caption">Parallelepiped with coterminous edges a, b, c; volume equals |[a b c]|.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 4 (HI) -->
+  <section class="block-card block-hi" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 4</span>
+    <h3>4. अदिश त्रिक गुणनफल (STP) और सदिश त्रिक गुणनफल (VTP)</h3>
+    <p><strong>अदिश त्रिक गुणनफल (STP):</strong> तीन सदिशों \(\vec{a}, \vec{b}, \vec{c}\) के लिए अदिश त्रिक गुणनफल इस प्रकार परिभाषित होता है:</p>
+    <div class="formula-box">
+      \[[\vec{a}\ \vec{b}\ \vec{c}] = (\vec{a}\times\vec{b})\cdot\vec{c} = \vec{a}\cdot(\vec{b}\times\vec{c}) = \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix}\]
+      <ul>
+        <li><strong>चक्रीय निश्चरता:</strong> \([\vec{a}\ \vec{b}\ \vec{c}] = [\vec{b}\ \vec{c}\ \vec{a}] = [\vec{c}\ \vec{a}\ \vec{b}] = -[\vec{b}\ \vec{a}\ \vec{c}]\)।</li>
+        <li><strong>समांतरषट्फलक का आयतन:</strong> सह-आदिम कोरों \(\vec{a}, \vec{b}, \vec{c}\) के लिए आयतन \(V = |[\vec{a}\ \vec{b}\ \vec{c}]|\) (आधार का क्षेत्रफल \(|\vec{a}\times\vec{b}|\) गुणा ऊँचाई \(|\vec{c}||\cos\phi|\))।</li>
+        <li><strong>चतुष्फलक का आयतन:</strong> सह-आदिम कोरों \(\vec{a}, \vec{b}, \vec{c}\) के लिए आयतन \(V_T = \frac{1}{6}|[\vec{a}\ \vec{b}\ \vec{c}]|\)।</li>
+        <li><strong>समतलीयता परीक्षण:</strong> \(\vec{a}, \vec{b}, \vec{c}\) समतलीय हैं यदि और केवल यदि \([\vec{a}\ \vec{b}\ \vec{c}] = 0\)। चार बिंदु \(A, B, C, D\) समतलीय हैं यदि और केवल यदि \([\vec{AB}\ \vec{AC}\ \vec{AD}] = 0\)।</li>
+      </ul>
+    </div>
+
+    <p><strong>सदिश त्रिक गुणनफल (VTP):</strong></p>
+    <div class="formula-box">
+      <p><strong>(BAC–CAB नियम)</strong></p>
+      \[\vec{a} \times (\vec{b} \times \vec{c}) = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c}\]
+      \[(\vec{a} \times \vec{b}) \times \vec{c} = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{b}\cdot\vec{c})\vec{a}\]
+    </div>
+    <p><strong>VTP की ज्यामितीय व्याख्या:</strong> चूँकि \(\vec{b}\times\vec{c}\), सदिशों \(\vec{b}\) और \(\vec{c}\) के समतल के लंबवत होता है, अतः \(\vec{b}\times\vec{c}\) के लंबवत कोई भी सदिश \(\vec{b}\) और \(\vec{c}\) के समतल में स्थित होगा। इसलिए \(\vec{a}\times(\vec{b}\times\vec{c})\) एक ऐसा सदिश है जो <strong>\(\vec{b}\) और \(\vec{c}\) के समतलीय</strong> है तथा <strong>\(\vec{a}\) के लंबवत</strong> है (यदि \(\vec{b}, \vec{c}\) असंरेख हों)।</p>
+
+    <p><strong>उन्नत JEE सर्वसमिकाएँ और व्युत्क्रम त्रिक:</strong></p>
+    <ul>
+      <li>\([\vec{a}\times\vec{b}\ \ \vec{b}\times\vec{c}\ \ \vec{c}\times\vec{a}] = [\vec{a}\ \vec{b}\ \vec{c}]^2\)।</li>
+      <li>\((\vec{a}\times\vec{b})\cdot(\vec{c}\times\vec{d}) = (\vec{a}\cdot\vec{c})(\vec{b}\cdot\vec{d}) - (\vec{a}\cdot\vec{d})(\vec{b}\cdot\vec{c})\)।</li>
+      <li><strong>व्युत्क्रम त्रिक:</strong> यदि \([\vec{a}\ \vec{b}\ \vec{c}] \ne 0\), तो \(\vec{a}' = \frac{\vec{b}\times\vec{c}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{b}' = \frac{\vec{c}\times\vec{a}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{c}' = \frac{\vec{a}\times\vec{b}}{[\vec{a}\ \vec{b}\ \vec{c}]}\)। तब \(\vec{a}\cdot\vec{a}' = \vec{b}\cdot\vec{b}' = \vec{c}\cdot\vec{c}' = 1\), सभी मिश्रित डॉट उत्पाद \(\vec{a}\cdot\vec{b}' = 0\), तथा \([\vec{a}'\ \vec{b}'\ \vec{c}'] = \frac{1}{[\vec{a}\ \vec{b}\ \vec{c}]}\)।</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 460 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-b4-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-t4-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+          </marker>
+          <marker id="arr-k4-hi" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+          </marker>
+        </defs>
+        <polygon points="90,175 270,175 330,130 150,130" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <polygon points="140,85 320,85 380,40 200,40" fill="#F0FDFA" fill-opacity="0.7" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="270" y1="175" x2="320" y2="85" stroke="#94A3B8" stroke-width="1.3"/>
+        <line x1="330" y1="130" x2="380" y2="40" stroke="#94A3B8" stroke-width="1.3"/>
+        <line x1="150" y1="130" x2="200" y2="40" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <line x1="90" y1="175" x2="270" y2="175" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b4-hi)"/>
+        <line x1="90" y1="175" x2="150" y2="130" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t4-hi)"/>
+        <line x1="90" y1="175" x2="140" y2="85" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-k4-hi)"/>
+        <line x1="90" y1="175" x2="90" y2="65" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-k4-hi)"/>
+        <text x="180" y="193" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+        <text x="108" y="148" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+        <text x="122" y="112" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">c</text>
+        <text x="46" y="78" font-family="sans-serif" font-size="12" fill="#475569">a × b</text>
+        <text x="220" y="115" font-family="sans-serif" font-size="12" fill="#1E293B">आयतन = |[a b c]|</text>
+      </svg>
+      <div class="svg-caption">सह-आदिम कोरों a, b, c वाला समांतरषट्फलक; आयतन |[a b c]| के बराबर होता है।</div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 3: WORKED EXAMPLES -->
+  <h2>Worked Examples / हल किए गए उदाहरण</h2>
+
+  <!-- EXAMPLE 1 (EN & HI) -->
+  <article class="block-card block-en" data-tutorial-kind="example" data-tutorial-id="ex-1" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 1</span>
+    <h3>Collinearity and External Section Ratio in a Triangle</h3>
+    <p><strong>Problem:</strong> In \(\triangle OAB\), let \(\vec{OA} = \vec{a}\) and \(\vec{OB} = \vec{b}\). Point \(P\) divides \(OA\) internally in the ratio \(2 : 3\), and point \(Q\) divides \(AB\) internally in the ratio \(1 : 2\). The line \(PQ\) meets the line \(OB\) at \(R\). Express \(\vec{OR}\) in terms of \(\vec{b}\) and determine the ratio in which \(R\) divides \(OB\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>By the internal section formula:</p>
+    \[\vec{OP} = \frac{2\vec{a} + 3\vec{0}}{2+3} = \frac{2}{5}\vec{a}, \qquad \vec{OQ} = \frac{1\cdot\vec{b} + 2\cdot\vec{a}}{1+2} = \frac{2}{3}\vec{a} + \frac{1}{3}\vec{b}\]
+    <p>Since \(R\) lies on the line \(PQ\), we can write \(\vec{OR} = (1 - t)\vec{OP} + t\vec{OQ}\) for some scalar \(t \in \mathbb{R}\):</p>
+    \[\vec{OR} = \left(\frac{2}{5}(1-t) + \frac{2}{3}t\right)\vec{a} + \frac{t}{3}\vec{b} = \left(\frac{2}{5} + \frac{4}{15}t\right)\vec{a} + \frac{t}{3}\vec{b}\]
+    <p>Since \(R\) also lies on the line \(OB\) and \(\vec{a}, \vec{b}\) are non-collinear (forming \(\triangle OAB\)), the coefficient of \(\vec{a}\) must vanish:</p>
+    \[\frac{2}{5} + \frac{4}{15}t = 0 \implies t = -\frac{3}{2}\]
+    <p>Substituting \(t = -\frac{3}{2}\) gives \(\vec{OR} = -\frac{1}{2}\vec{b}\). Since \(\vec{OR} = \frac{1\cdot\vec{b} - 3\cdot\vec{0}}{1 - 3}\), \(R\) divides \(OB\) externally in the ratio \(1 : 3\) (lying on \(BO\) produced beyond \(O\)).</p>
+  </article>
+
+  <article class="block-card block-hi" data-tutorial-kind="example" data-tutorial-id="ex-1" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 1</span>
+    <h3>त्रिभुज में संरेखता और बाह्य विभाजन अनुपात</h3>
+    <p><strong>प्रश्न:</strong> \(\triangle OAB\) में, माना \(\vec{OA} = \vec{a}\) और \(\vec{OB} = \vec{b}\)। बिंदु \(P\), रेखाखंड \(OA\) को \(2 : 3\) के अनुपात में अंतः विभाजित करता है, तथा बिंदु \(Q\), रेखाखंड \(AB\) को \(1 : 2\) के अनुपात में अंतः विभाजित करता है। रेखा \(PQ\), रेखा \(OB\) को \(R\) पर मिलती है। \(\vec{OR}\) को \(\vec{b}\) के पदों में व्यक्त कीजिए तथा ज्ञात कीजिए कि \(R\), \(OB\) को किस अनुपात में विभाजित करता है।</p>
+    <p><strong>हल:</strong></p>
+    <p>अंतः विभाजन सूत्र द्वारा:</p>
+    \[\vec{OP} = \frac{2\vec{a} + 3\vec{0}}{2+3} = \frac{2}{5}\vec{a}, \qquad \vec{OQ} = \frac{1\cdot\vec{b} + 2\cdot\vec{a}}{1+2} = \frac{2}{3}\vec{a} + \frac{1}{3}\vec{b}\]
+    <p>चूँकि \(R\) रेखा \(PQ\) पर स्थित है, अतः किसी अदिश \(t \in \mathbb{R}\) के लिए \(\vec{OR} = (1 - t)\vec{OP} + t\vec{OQ}\) लिखा जा सकता है:</p>
+    \[\vec{OR} = \left(\frac{2}{5}(1-t) + \frac{2}{3}t\right)\vec{a} + \frac{t}{3}\vec{b} = \left(\frac{2}{5} + \frac{4}{15}t\right)\vec{a} + \frac{t}{3}\vec{b}\]
+    <p>चूँकि \(R\) रेखा \(OB\) पर भी स्थित है तथा \(\vec{a}, \vec{b}\) असंरेख हैं (जो \(\triangle OAB\) बनाते हैं), इसलिए \(\vec{a}\) का गुणांक शून्य होना चाहिए:</p>
+    \[\frac{2}{5} + \frac{4}{15}t = 0 \implies t = -\frac{3}{2}\]
+    <p>\(t = -\frac{3}{2}\) रखने पर \(\vec{OR} = -\frac{1}{2}\vec{b}\) प्राप्त होता है। चूँकि \(\vec{OR} = \frac{1\cdot\vec{b} - 3\cdot\vec{0}}{1 - 3}\), अतः \(R\), \(OB\) को \(1 : 3\) के अनुपात में बाह्य विभाजित करता है (\(BO\) को \(O\) से आगे बढ़ाने पर)।</p>
+  </article>
+
+  <!-- EXAMPLE 2 (EN & HI) -->
+  <article class="block-card block-en" data-tutorial-kind="example" data-tutorial-id="ex-2" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 2</span>
+    <h3>Angle Bisector Vector and Orthogonal Projection</h3>
+    <p><strong>Problem:</strong> Let \(\vec{a} = 2\hat{i} + 2\hat{j} - \hat{k}\) and \(\vec{b} = 6\hat{i} - 3\hat{j} + 2\hat{k}\). Find a vector \(\vec{c}\) of magnitude \(5\sqrt{42}\) along the internal angle bisector of \(\vec{a}\) and \(\vec{b}\), and then compute the vector projection of \(\vec{c}\) onto \(\vec{a}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>First compute the unit vectors \(\hat{a}\) and \(\hat{b}\):</p>
+    \[|\vec{a}| = \sqrt{2^2 + 2^2 + (-1)^2} = 3 \implies \hat{a} = \frac{2\hat{i} + 2\hat{j} - \hat{k}}{3}\]
+    \[|\vec{b}| = \sqrt{6^2 + (-3)^2 + 2^2} = 7 \implies \hat{b} = \frac{6\hat{i} - 3\hat{j} + 2\hat{k}}{7}\]
+    <p>A vector along the internal angle bisector is \(\vec{v} = \hat{a} + \hat{b}\):</p>
+    \[\vec{v} = \frac{7(2\hat{i} + 2\hat{j} - \hat{k}) + 3(6\hat{i} - 3\hat{j} + 2\hat{k})}{21} = \frac{32\hat{i} + 5\hat{j} - \hat{k}}{21}\]
+    <p>Its magnitude is \(|\vec{v}| = \frac{\sqrt{32^2 + 5^2 + (-1)^2}}{21} = \frac{\sqrt{1050}}{21} = \frac{5\sqrt{42}}{21}\). Thus the unit vector along the bisector is \(\hat{v} = \frac{32\hat{i} + 5\hat{j} - \hat{k}}{5\sqrt{42}}\), so:</p>
+    \[\vec{c} = 5\sqrt{42}\,\hat{v} = 32\hat{i} + 5\hat{j} - \hat{k}\]
+    <p>Now, the vector projection of \(\vec{c}\) onto \(\vec{a}\) is:</p>
+    \[\vec{c}_{\parallel} = \left(\frac{\vec{c}\cdot\vec{a}}{|\vec{a}|^2}\right)\vec{a} = \frac{32(2) + 5(2) + (-1)(-1)}{9}(2\hat{i} + 2\hat{j} - \hat{k}) = \frac{75}{9}(2\hat{i} + 2\hat{j} - \hat{k}) = \frac{25}{3}(2\hat{i} + 2\hat{j} - \hat{k})\]
+  </article>
+
+  <article class="block-card block-hi" data-tutorial-kind="example" data-tutorial-id="ex-2" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 2</span>
+    <h3>कोण समद्विभाजक सदिश और लांबिक प्रक्षेप</h3>
+    <p><strong>प्रश्न:</strong> माना \(\vec{a} = 2\hat{i} + 2\hat{j} - \hat{k}\) और \(\vec{b} = 6\hat{i} - 3\hat{j} + 2\hat{k}\)। \(\vec{a}\) और \(\vec{b}\) के अंतः कोण समद्विभाजक के अनुदिश \(5\sqrt{42}\) परिमाण वाला एक सदिश \(\vec{c}\) ज्ञात कीजिए, तथा \(\vec{a}\) पर \(\vec{c}\) का सदिश प्रक्षेप निकालिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>सर्वप्रथम एकांक सदिश \(\hat{a}\) और \(\hat{b}\) ज्ञात करते हैं:</p>
+    \[|\vec{a}| = \sqrt{2^2 + 2^2 + (-1)^2} = 3 \implies \hat{a} = \frac{2\hat{i} + 2\hat{j} - \hat{k}}{3}\]
+    \[|\vec{b}| = \sqrt{6^2 + (-3)^2 + 2^2} = 7 \implies \hat{b} = \frac{6\hat{i} - 3\hat{j} + 2\hat{k}}{7}\]
+    <p>अंतः कोण समद्विभाजक के अनुदिश एक सदिश \(\vec{v} = \hat{a} + \hat{b}\) है:</p>
+    \[\vec{v} = \frac{7(2\hat{i} + 2\hat{j} - \hat{k}) + 3(6\hat{i} - 3\hat{j} + 2\hat{k})}{21} = \frac{32\hat{i} + 5\hat{j} - \hat{k}}{21}\]
+    <p>इसका परिमाण \(|\vec{v}| = \frac{\sqrt{32^2 + 5^2 + (-1)^2}}{21} = \frac{\sqrt{1050}}{21} = \frac{5\sqrt{42}}{21}\) है। अतः समद्विभाजक के अनुदिश एकांक सदिश \(\hat{v} = \frac{32\hat{i} + 5\hat{j} - \hat{k}}{5\sqrt{42}}\) है, जिससे:</p>
+    \[\vec{c} = 5\sqrt{42}\,\hat{v} = 32\hat{i} + 5\hat{j} - \hat{k}\]
+    <p>अब, \(\vec{a}\) पर \(\vec{c}\) का सदिश प्रक्षेप है:</p>
+    \[\vec{c}_{\parallel} = \left(\frac{\vec{c}\cdot\vec{a}}{|\vec{a}|^2}\right)\vec{a} = \frac{32(2) + 5(2) + (-1)(-1)}{9}(2\hat{i} + 2\hat{j} - \hat{k}) = \frac{75}{9}(2\hat{i} + 2\hat{j} - \hat{k}) = \frac{25}{3}(2\hat{i} + 2\hat{j} - \hat{k})\]
+  </article>
+
+  <!-- EXAMPLE 3 (EN & HI) -->
+  <article class="block-card block-en" data-tutorial-kind="example" data-tutorial-id="ex-3" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 3</span>
+    <h3>Modulus Identities via Dot Product</h3>
+    <p><strong>Problem:</strong> Let \(\vec{a}, \vec{b}, \vec{c}\) be three vectors of magnitudes \(1, 2, 3\) respectively, satisfying \(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a} = -5\). Find the values of \(|\vec{a} + \vec{b} + \vec{c}|\) and \(|\vec{a} - \vec{b}|^2 + |\vec{b} - \vec{c}|^2 + |\vec{c} - \vec{a}|^2\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Using the expansion of the squared modulus:</p>
+    \[|\vec{a} + \vec{b} + \vec{c}|^2 = |\vec{a}|^2 + |\vec{b}|^2 + |\vec{c}|^2 + 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a})\]
+    \[= 1^2 + 2^2 + 3^2 + 2(-5) = 14 - 10 = 4\]
+    <p>Since modulus is non-negative, \(|\vec{a} + \vec{b} + \vec{c}| = 2\).</p>
+    <p>Next, expand the sum of squared pairwise differences:</p>
+    \[|\vec{a} - \vec{b}|^2 + |\vec{b} - \vec{c}|^2 + |\vec{c} - \vec{a}|^2 = 2(|\vec{a}|^2 + |\vec{b}|^2 + |\vec{c}|^2) - 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a})\]
+    \[= 2(14) - 2(-5) = 28 + 10 = 38\]
+  </article>
+
+  <article class="block-card block-hi" data-tutorial-kind="example" data-tutorial-id="ex-3" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 3</span>
+    <h3>अदिश गुणनफल द्वारा मापांक सर्वसमिकाएँ</h3>
+    <p><strong>प्रश्न:</strong> माना \(\vec{a}, \vec{b}, \vec{c}\) तीन सदिश हैं जिनके परिमाण क्रमशः \(1, 2, 3\) हैं और वे \(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a} = -5\) को संतुष्ट करते हैं। \(|\vec{a} + \vec{b} + \vec{c}|\) तथा \(|\vec{a} - \vec{b}|^2 + |\vec{b} - \vec{c}|^2 + |\vec{c} - \vec{a}|^2\) के मान ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>वर्गित मापांक के प्रसार का उपयोग करने पर:</p>
+    \[|\vec{a} + \vec{b} + \vec{c}|^2 = |\vec{a}|^2 + |\vec{b}|^2 + |\vec{c}|^2 + 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a})\]
+    \[= 1^2 + 2^2 + 3^2 + 2(-5) = 14 - 10 = 4\]
+    <p>चूँकि मापांक ऋणेतर होता है, अतः \(|\vec{a} + \vec{b} + \vec{c}| = 2\)।</p>
+    <p>अब, युग्मों के अंतर के वर्गों का योग प्रसारित करने पर:</p>
+    \[|\vec{a} - \vec{b}|^2 + |\vec{b} - \vec{c}|^2 + |\vec{c} - \vec{a}|^2 = 2(|\vec{a}|^2 + |\vec{b}|^2 + |\vec{c}|^2) - 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a})\]
+    \[= 2(14) - 2(-5) = 28 + 10 = 38\]
+  </article>
+
+  <!-- EXAMPLE 4 (EN & HI) -->
+  <article class="block-card block-en" data-tutorial-kind="example" data-tutorial-id="ex-4" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 4</span>
+    <h3>Area of a Triangle and Point-to-Line Distance via Cross Product</h3>
+    <p><strong>Problem:</strong> Given three points \(A(1, -1, 2)\), \(B(2, 1, -1)\), and \(C(3, -1, 1)\), find the area of \(\triangle ABC\) and the perpendicular distance from \(C\) to the line \(AB\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Form the edge vectors \(\vec{AB}\) and \(\vec{AC}\):</p>
+    \[\vec{AB} = (2-1)\hat{i} + (1 - (-1))\hat{j} + (-1-2)\hat{k} = \hat{i} + 2\hat{j} - 3\hat{k}\]
+    \[\vec{AC} = (3-1)\hat{i} + (-1 - (-1))\hat{j} + (1-2)\hat{k} = 2\hat{i} - \hat{k}\]
+    <p>Compute their cross product:</p>
+    \[\vec{AB} \times \vec{AC} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & 2 & -3 \\ 2 & 0 & -1 \end{vmatrix} = (-2 - 0)\hat{i} - (-1 + 6)\hat{j} + (0 - 4)\hat{k} = -2\hat{i} - 5\hat{j} - 4\hat{k}\]
+    <p>The magnitude is \(|\vec{AB}\times\vec{AC}| = \sqrt{(-2)^2 + (-5)^2 + (-4)^2} = \sqrt{45} = 3\sqrt{5}\). Therefore:</p>
+    <ul>
+      <li>Area of \(\triangle ABC = \frac{1}{2}|\vec{AB}\times\vec{AC}| = \frac{3\sqrt{5}}{2}\) square units.</li>
+      <li>Since \(|\vec{AB}| = \sqrt{1^2 + 2^2 + (-3)^2} = \sqrt{14}\), the perpendicular distance from \(C\) to line \(AB\) is \(d = \frac{|\vec{AB}\times\vec{AC}|}{|\vec{AB}|} = \frac{3\sqrt{5}}{\sqrt{14}} = \frac{3\sqrt{70}}{14}\) units.</li>
+    </ul>
+  </article>
+
+  <article class="block-card block-hi" data-tutorial-kind="example" data-tutorial-id="ex-4" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 4</span>
+    <h3>सदिश गुणनफल द्वारा त्रिभुज का क्षेत्रफल और बिंदु से रेखा की दूरी</h3>
+    <p><strong>प्रश्न:</strong> तीन बिंदु \(A(1, -1, 2)\), \(B(2, 1, -1)\) और \(C(3, -1, 1)\) दिए गए हैं। \(\triangle ABC\) का क्षेत्रफल तथा बिंदु \(C\) से रेखा \(AB\) की लंबवत दूरी ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>भुजा सदिश \(\vec{AB}\) और \(\vec{AC}\) बनाते हैं:</p>
+    \[\vec{AB} = (2-1)\hat{i} + (1 - (-1))\hat{j} + (-1-2)\hat{k} = \hat{i} + 2\hat{j} - 3\hat{k}\]
+    \[\vec{AC} = (3-1)\hat{i} + (-1 - (-1))\hat{j} + (1-2)\hat{k} = 2\hat{i} - \hat{k}\]
+    <p>इनका सदिश गुणनफल निकालते हैं:</p>
+    \[\vec{AB} \times \vec{AC} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & 2 & -3 \\ 2 & 0 & -1 \end{vmatrix} = (-2 - 0)\hat{i} - (-1 + 6)\hat{j} + (0 - 4)\hat{k} = -2\hat{i} - 5\hat{j} - 4\hat{k}\]
+    <p>इसका परिमाण \(|\vec{AB}\times\vec{AC}| = \sqrt{(-2)^2 + (-5)^2 + (-4)^2} = \sqrt{45} = 3\sqrt{5}\) है। अतः:</p>
+    <ul>
+      <li>\(\triangle ABC\) का क्षेत्रफल \(= \frac{1}{2}|\vec{AB}\times\vec{AC}| = \frac{3\sqrt{5}}{2}\) वर्ग इकाई।</li>
+      <li>चूँकि \(|\vec{AB}| = \sqrt{1^2 + 2^2 + (-3)^2} = \sqrt{14}\), इसलिए बिंदु \(C\) से रेखा \(AB\) की लंबवत दूरी \(d = \frac{|\vec{AB}\times\vec{AC}|}{|\vec{AB}|} = \frac{3\sqrt{5}}{\sqrt{14}} = \frac{3\sqrt{70}}{14}\) इकाई है।</li>
+    </ul>
+  </article>
+
+  <!-- EXAMPLE 5 (EN & HI) -->
+  <article class="block-card block-en" data-tutorial-kind="example" data-tutorial-id="ex-5" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 5</span>
+    <h3>Coplanarity and Volumes Using Scalar Triple Product</h3>
+    <p><strong>Problem:</strong> Let \(\vec{u} = \hat{i} + \hat{j} + \hat{k}\), \(\vec{v} = 2\hat{i} - \hat{j} + 3\hat{k}\), and \(\vec{w} = \hat{i} + \lambda\hat{j} - \hat{k}\). (a) Find \(\lambda\) for which \(\vec{u}, \vec{v}, \vec{w}\) are coplanar. (b) For \(\lambda = 4\), find the volume of the tetrahedron with coterminous edges \(\vec{u}, \vec{v}, \vec{w}\) and the volume of the parallelepiped with coterminous edges \(\vec{u}\times\vec{v}, \vec{v}\times\vec{w}, \vec{w}\times\vec{u}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Compute the scalar triple product \([\vec{u}\ \vec{v}\ \vec{w}]\):</p>
+    \[[\vec{u}\ \vec{v}\ \vec{w}] = \begin{vmatrix} 1 & 1 & 1 \\ 2 & -1 & 3 \\ 1 & \lambda & -1 \end{vmatrix} = 1(1 - 3\lambda) - 1(-2 - 3) + 1(2\lambda + 1) = 7 - \lambda\]
+    <ul>
+      <li><strong>(a)</strong> The vectors are coplanar iff \([\vec{u}\ \vec{v}\ \vec{w}] = 0 \implies 7 - \lambda = 0 \implies \lambda = 7\).</li>
+      <li><strong>(b)</strong> For \(\lambda = 4\), \([\vec{u}\ \vec{v}\ \vec{w}] = 7 - 4 = 3\). Thus:
+        <br>Volume of tetrahedron \(= \frac{1}{6}|[\vec{u}\ \vec{v}\ \vec{w}]| = \frac{3}{6} = \frac{1}{2}\) cubic units.
+        <br>Volume of parallelepiped with edges \(\vec{u}\times\vec{v}, \vec{v}\times\vec{w}, \vec{w}\times\vec{u}\) is \(|[\vec{u}\times\vec{v}\ \ \vec{v}\times\vec{w}\ \ \vec{w}\times\vec{u}]| = |[\vec{u}\ \vec{v}\ \vec{w}]^2| = 3^2 = 9\) cubic units.</li>
+    </ul>
+  </article>
+
+  <article class="block-card block-hi" data-tutorial-kind="example" data-tutorial-id="ex-5" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 5</span>
+    <h3>अदिश त्रिक गुणनफल द्वारा समतलीयता और आयतन</h3>
+    <p><strong>प्रश्न:</strong> माना \(\vec{u} = \hat{i} + \hat{j} + \hat{k}\), \(\vec{v} = 2\hat{i} - \hat{j} + 3\hat{k}\), और \(\vec{w} = \hat{i} + \lambda\hat{j} - \hat{k}\)। (a) \(\lambda\) का वह मान ज्ञात कीजिए जिसके लिए \(\vec{u}, \vec{v}, \vec{w}\) समतलीय हों। (b) \(\lambda = 4\) के लिए, सह-आदिम कोरों \(\vec{u}, \vec{v}, \vec{w}\) वाले चतुष्फलक का आयतन तथा सह-आदिम कोरों \(\vec{u}\times\vec{v}, \vec{v}\times\vec{w}, \vec{w}\times\vec{u}\) वाले समांतरषट्फलक का आयतन ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p>अदिश त्रिक गुणनफल \([\vec{u}\ \vec{v}\ \vec{w}]\) की गणना करते हैं:</p>
+    \[[\vec{u}\ \vec{v}\ \vec{w}] = \begin{vmatrix} 1 & 1 & 1 \\ 2 & -1 & 3 \\ 1 & \lambda & -1 \end{vmatrix} = 1(1 - 3\lambda) - 1(-2 - 3) + 1(2\lambda + 1) = 7 - \lambda\]
+    <ul>
+      <li><strong>(a)</strong> सदिश समतलीय होते हैं यदि और केवल यदि \([\vec{u}\ \vec{v}\ \vec{w}] = 0 \implies 7 - \lambda = 0 \implies \lambda = 7\)।</li>
+      <li><strong>(b)</strong> \(\lambda = 4\) के लिए, \([\vec{u}\ \vec{v}\ \vec{w}] = 7 - 4 = 3\)। अतः:
+        <br>चतुष्फलक का आयतन \(= \frac{1}{6}|[\vec{u}\ \vec{v}\ \vec{w}]| = \frac{3}{6} = \frac{1}{2}\) घन इकाई।
+        <br>कोरों \(\vec{u}\times\vec{v}, \vec{v}\times\vec{w}, \vec{w}\times\vec{u}\) वाले समांतरषट्फलक का आयतन \(|[\vec{u}\times\vec{v}\ \ \vec{v}\times\vec{w}\ \ \vec{w}\times\vec{u}]| = |[\vec{u}\ \vec{v}\ \vec{w}]^2| = 3^2 = 9\) घन इकाई है।</li>
+    </ul>
+  </article>
+
+  <!-- EXAMPLE 6 (EN & HI) -->
+  <article class="block-card block-en" data-tutorial-kind="example" data-tutorial-id="ex-6" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English — Worked Example 6</span>
+    <h3>Solving a Linear Vector Equation via Vector Triple Product</h3>
+    <p><strong>Problem:</strong> Solve the equation \(k\vec{r} + \vec{r} \times \vec{b} = \vec{a}\) for \(\vec{r}\) in terms of \(\vec{a}, \vec{b}\), and the non-zero scalar \(k \in \mathbb{R} \setminus \{0\}\), where \(\vec{b} \ne \vec{0}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>Step 1:</strong> Take the dot product of both sides with \(\vec{b}\):</p>
+    \[k(\vec{r}\cdot\vec{b}) + (\vec{r}\times\vec{b})\cdot\vec{b} = \vec{a}\cdot\vec{b} \implies k(\vec{r}\cdot\vec{b}) + 0 = \vec{a}\cdot\vec{b} \implies \vec{r}\cdot\vec{b} = \frac{\vec{a}\cdot\vec{b}}{k}\]
+    <p><strong>Step 2:</strong> Take the cross product on the right with \(\vec{b}\):</p>
+    \[k(\vec{r}\times\vec{b}) + (\vec{r}\times\vec{b})\times\vec{b} = \vec{a}\times\vec{b}\]
+    <p>Using the VTP formula \((\vec{r}\times\vec{b})\times\vec{b} = (\vec{r}\cdot\vec{b})\vec{b} - |\vec{b}|^2\vec{r}\) and substituting \(\vec{r}\times\vec{b} = \vec{a} - k\vec{r}\):</p>
+    \[k(\vec{a} - k\vec{r}) + \left(\frac{\vec{a}\cdot\vec{b}}{k}\right)\vec{b} - |\vec{b}|^2\vec{r} = \vec{a}\times\vec{b}\]
+    <p>Grouping terms in \(\vec{r}\) (note \(k^2 + |\vec{b}|^2 &gt; 0\) since \(k \ne 0\)):</p>
+    \[(k^2 + |\vec{b}|^2)\vec{r} = k\vec{a} + \frac{\vec{a}\cdot\vec{b}}{k}\vec{b} + \vec{b}\times\vec{a}\]
+    \[\vec{r} = \frac{1}{k^2 + |\vec{b}|^2}\left(k\vec{a} + \frac{\vec{a}\cdot\vec{b}}{k}\vec{b} + \vec{b}\times\vec{a}\right)\]
+  </article>
+
+  <article class="block-card block-hi" data-tutorial-kind="example" data-tutorial-id="ex-6" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 6</span>
+    <h3>सदिश त्रिक गुणनफल द्वारा रैखिक सदिश समीकरण का हल</h3>
+    <p><strong>प्रश्न:</strong> \(\vec{r}\) के लिए समीकरण \(k\vec{r} + \vec{r} \times \vec{b} = \vec{a}\) को \(\vec{a}, \vec{b}\) और अशून्य अदिश \(k \in \mathbb{R} \setminus \{0\}\) के पदों में हल कीजिए, जहाँ \(\vec{b} \ne \vec{0}\) है।</p>
+    <p><strong>हल:</strong></p>
+    <p><strong>चरण 1:</strong> दोनों पक्षों का \(\vec{b}\) के साथ अदिश गुणनफल (डॉट उत्पाद) लेने पर:</p>
+    \[k(\vec{r}\cdot\vec{b}) + (\vec{r}\times\vec{b})\cdot\vec{b} = \vec{a}\cdot\vec{b} \implies k(\vec{r}\cdot\vec{b}) + 0 = \vec{a}\cdot\vec{b} \implies \vec{r}\cdot\vec{b} = \frac{\vec{a}\cdot\vec{b}}{k}\]
+    <p><strong>चरण 2:</strong> दाईं ओर \(\vec{b}\) के साथ सदिश गुणनफल (क्रॉस उत्पाद) लेने पर:</p>
+    \[k(\vec{r}\times\vec{b}) + (\vec{r}\times\vec{b})\times\vec{b} = \vec{a}\times\vec{b}\]
+    <p>VTP सूत्र \((\vec{r}\times\vec{b})\times\vec{b} = (\vec{r}\cdot\vec{b})\vec{b} - |\vec{b}|^2\vec{r}\) का उपयोग करने तथा \(\vec{r}\times\vec{b} = \vec{a} - k\vec{r}\) रखने पर:</p>
+    \[k(\vec{a} - k\vec{r}) + \left(\frac{\vec{a}\cdot\vec{b}}{k}\right)\vec{b} - |\vec{b}|^2\vec{r} = \vec{a}\times\vec{b}\]
+    <p>\(\vec{r}\) के पदों को एकत्रित करने पर (ध्यान दें कि \(k \ne 0\) होने से \(k^2 + |\vec{b}|^2 &gt; 0\) है):</p>
+    \[(k^2 + |\vec{b}|^2)\vec{r} = k\vec{a} + \frac{\vec{a}\cdot\vec{b}}{k}\vec{b} + \vec{b}\times\vec{a}\]
+    \[\vec{r} = \frac{1}{k^2 + |\vec{b}|^2}\left(k\vec{a} + \frac{\vec{a}\cdot\vec{b}}{k}\vec{b} + \vec{b}\times\vec{a}\right)\]
+  </article>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 4: PRACTICE QUESTIONS -->
+  <h2>JEE Advanced Practice Questions / JEE Advanced अभ्यास प्रश्न</h2>
+  <p><em>Note: All questions below are original practice problems crafted for JEE Advanced preparation. Response rules: SCQ = single correct option; MCQ = one or more than one correct option; Numerical = exact integer or decimal value as specified.</em></p>
+  <p><em>नोट: नीचे दिए गए सभी प्रश्न JEE Advanced की तैयारी के लिए बनाए गए मौलिक अभ्यास प्रश्न हैं। उत्तर नियम: SCQ = एक सही विकल्प; MCQ = एक या एक से अधिक सही विकल्प; संख्यात्मक = निर्दिष्ट अनुसार सटीक पूर्णांक या दशमलव मान।</em></p>
+
+  <!-- Q1 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 1</span>
+    <div class="question-meta">Type: Single-Correct Choice (SCQ) | Difficulty: Easy</div>
+    <p>In a regular hexagon \(ABCDEF\), let \(\vec{AB} = \vec{p}\) and \(\vec{BC} = \vec{q}\). Then \(\vec{AD} + \vec{BE} + \vec{CF}\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \(4\vec{q} - 4\vec{p}\)</li>
+      <li>(B) \(2\vec{q} - 2\vec{p}\)</li>
+      <li>(C) \(4\vec{p} - 4\vec{q}\)</li>
+      <li>(D) \(\vec{0}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> In regular hexagon \(ABCDEF\), \(\vec{AD} = 2\vec{BC} = 2\vec{q}\). By polygon addition, \(\vec{AC} = \vec{p} + \vec{q}\), and \(\vec{CD} = \vec{AD} - \vec{AC} = 2\vec{q} - (\vec{p}+\vec{q}) = \vec{q} - \vec{p}\). Thus \(\vec{BE} = 2\vec{CD} = 2\vec{q} - 2\vec{p}\). Also \(\vec{DE} = -\vec{AB} = -\vec{p}\), so \(\vec{CF} = 2\vec{DE} = -2\vec{p}\). Adding: \(\vec{AD} + \vec{BE} + \vec{CF} = 2\vec{q} + (2\vec{q}-2\vec{p}) - 2\vec{p} = 4\vec{q} - 4\vec{p}\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 1</span>
+    <div class="question-meta">प्रकार: एकल-सही विकल्प (SCQ) | कठिनाई: सरल</div>
+    <p>एक समषट्भुज \(ABCDEF\) में, माना \(\vec{AB} = \vec{p}\) और \(\vec{BC} = \vec{q}\)। तब \(\vec{AD} + \vec{BE} + \vec{CF}\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(4\vec{q} - 4\vec{p}\)</li>
+      <li>(B) \(2\vec{q} - 2\vec{p}\)</li>
+      <li>(C) \(4\vec{p} - 4\vec{q}\)</li>
+      <li>(D) \(\vec{0}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> समषट्भुज \(ABCDEF\) में, \(\vec{AD} = 2\vec{BC} = 2\vec{q}\)। बहुभुज योग से, \(\vec{AC} = \vec{p} + \vec{q}\), और \(\vec{CD} = \vec{AD} - \vec{AC} = 2\vec{q} - (\vec{p}+\vec{q}) = \vec{q} - \vec{p}\)। अतः \(\vec{BE} = 2\vec{CD} = 2\vec{q} - 2\vec{p}\)। साथ ही \(\vec{DE} = -\vec{AB} = -\vec{p}\), इसलिए \(\vec{CF} = 2\vec{DE} = -2\vec{p}\)। जोड़ने पर: \(\vec{AD} + \vec{BE} + \vec{CF} = 2\vec{q} + (2\vec{q}-2\vec{p}) - 2\vec{p} = 4\vec{q} - 4\vec{p}\)।</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English — Question 2</span>
+    <div class="question-meta">Type: Single-Correct Choice (SCQ) | Difficulty: Medium</div>
+    <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three non-zero vectors such that no two of them are collinear. If \(\vec{a} + 2\vec{b}\) is collinear with \(\vec{c}\), and \(\vec{b} + 3\vec{c}\) is collinear with \(\vec{a}\), then \(\vec{a} + 2\vec{b} + 6\vec{c}\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{0}\)</li>
+      <li>(B) \(\vec{a}\)</li>
+      <li>(C) \(\vec{b}\)</li>
+      <li>(D) \(3\vec{c}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Write \(\vec{a} + 2\vec{b} = \lambda\vec{c}\) and \(\vec{b} + 3\vec{c} = \mu\vec{a}\) for scalars \(\lambda, \mu\). From the second equation, \(2\vec{b} = 2\mu\vec{a} - 6\vec{c}\). Substituting into the first gives \((1 + 2\mu)\vec{a} = (\lambda + 6)\vec{c}\). Since \(\vec{a}\) and \(\vec{c}\) are non-collinear, both coefficients vanish: \(1 + 2\mu = 0\) and \(\lambda + 6 = 0 \implies \lambda = -6\). Thus \(\vec{a} + 2\vec{b} = -6\vec{c}\), so \(\vec{a} + 2\vec{b} + 6\vec{c} = \vec{0}\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 2</span>
+    <div class="question-meta">प्रकार: एकल-सही विकल्प (SCQ) | कठिनाई: मध्यम</div>
+    <p>माना \(\vec{a}, \vec{b}, \vec{c}\) तीन अशून्य सदिश हैं जिनमें से कोई भी दो संरेख नहीं हैं। यदि \(\vec{a} + 2\vec{b}\), \(\vec{c}\) के संरेख है तथा \(\vec{b} + 3\vec{c}\), \(\vec{a}\) के संरेख है, तो \(\vec{a} + 2\vec{b} + 6\vec{c}\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{0}\)</li>
+      <li>(B) \(\vec{a}\)</li>
+      <li>(C) \(\vec{b}\)</li>
+      <li>(D) \(3\vec{c}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> अदिशों \(\lambda, \mu\) के लिए \(\vec{a} + 2\vec{b} = \lambda\vec{c}\) और \(\vec{b} + 3\vec{c} = \mu\vec{a}\) लिखें। दूसरे समीकरण से, \(2\vec{b} = 2\mu\vec{a} - 6\vec{c}\)। पहले समीकरण में रखने पर \((1 + 2\mu)\vec{a} = (\lambda + 6)\vec{c}\)। चूँकि \(\vec{a}\) और \(\vec{c}\) असंरेख हैं, दोनों गुणांक शून्य होंगे: \(1 + 2\mu = 0\) तथा \(\lambda + 6 = 0 \implies \lambda = -6\)। अतः \(\vec{a} + 2\vec{b} = -6\vec{c}\), जिससे \(\vec{a} + 2\vec{b} + 6\vec{c} = \vec{0}\)।</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge badge-en">English — Question 3</span>
+    <div class="question-meta">Type: Numerical Value (Integer) | Difficulty: Medium</div>
+    <p>Let \(\vec{u}\) and \(\vec{v}\) be unit vectors inclined at an angle of \(60^\circ\). If a vector \(\vec{w} = \alpha\vec{u} + \beta\vec{v}\) satisfies \(\vec{w}\cdot\vec{u} = 5\) and \(\vec{w}\cdot\vec{v} = 4\), find the value of \(|\vec{w}|^2\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 28</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Since \(|\vec{u}| = |\vec{v}| = 1\) and \(\theta = 60^\circ\), we have \(\vec{u}\cdot\vec{v} = \frac{1}{2}\). Taking dot products of \(\vec{w} = \alpha\vec{u} + \beta\vec{v}\) with \(\vec{u}\) and \(\vec{v}\) gives:
+    \[\alpha + \frac{1}{2}\beta = 5 \implies 2\alpha + \beta = 10, \qquad \frac{1}{2}\alpha + \beta = 4\]
+    Subtracting the second from the first: \(\frac{3}{2}\alpha = 6 \implies \alpha = 4\), and hence \(\beta = 2\). Therefore, \(|\vec{w}|^2 = \vec{w}\cdot(\alpha\vec{u} + \beta\vec{v}) = 4(\vec{w}\cdot\vec{u}) + 2(\vec{w}\cdot\vec{v}) = 4(5) + 2(4) = 28\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 3</span>
+    <div class="question-meta">प्रकार: संख्यात्मक मान (पूर्णांक) | कठिनाई: मध्यम</div>
+    <p>माना \(\vec{u}\) और \(\vec{v}\), \(60^\circ\) के कोण पर झुके दो एकांक सदिश हैं। यदि एक सदिश \(\vec{w} = \alpha\vec{u} + \beta\vec{v}\) संबंधों \(\vec{w}\cdot\vec{u} = 5\) और \(\vec{w}\cdot\vec{v} = 4\) को संतुष्ट करता है, तो \(|\vec{w}|^2\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 28</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> चूँकि \(|\vec{u}| = |\vec{v}| = 1\) और \(\theta = 60^\circ\), अतः \(\vec{u}\cdot\vec{v} = \frac{1}{2}\)। \(\vec{w} = \alpha\vec{u} + \beta\vec{v}\) का \(\vec{u}\) और \(\vec{v}\) के साथ डॉट उत्पाद लेने पर:
+    \[\alpha + \frac{1}{2}\beta = 5 \implies 2\alpha + \beta = 10, \qquad \frac{1}{2}\alpha + \beta = 4\]
+    पहले से दूसरा घटाने पर: \(\frac{3}{2}\alpha = 6 \implies \alpha = 4\), जिससे \(\beta = 2\)। अतः \(|\vec{w}|^2 = \vec{w}\cdot(\alpha\vec{u} + \beta\vec{v}) = 4(\vec{w}\cdot\vec{u}) + 2(\vec{w}\cdot\vec{v}) = 4(5) + 2(4) = 28\)।</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 4</span>
+    <div class="question-meta">Type: Single-Correct Choice (SCQ) | Difficulty: Easy</div>
+    <p>Let \(\vec{a} = \hat{i} + \hat{j} + \hat{k}\) and \(\vec{b} = \hat{i} - \hat{j} + 2\hat{k}\). If \(\vec{c}\) is a vector such that \(\vec{a}\cdot\vec{c} = 5\) and \(\vec{c} - \vec{b}\) is parallel to \(\vec{a}\), then \(|\vec{c}|^2\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(11\)</li>
+      <li>(B) \(13\)</li>
+      <li>(C) \(14\)</li>
+      <li>(D) \(17\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Since \(\vec{c} - \vec{b}\) is parallel to \(\vec{a}\), write \(\vec{c} = \vec{b} + \lambda\vec{a} = (1+\lambda)\hat{i} + (-1+\lambda)\hat{j} + (2+\lambda)\hat{k}\). Using \(\vec{a}\cdot\vec{c} = 5\):
+    \[(1+\lambda) + (-1+\lambda) + (2+\lambda) = 5 \implies 2 + 3\lambda = 5 \implies \lambda = 1\]
+    Thus \(\vec{c} = 2\hat{i} + 3\hat{k}\), giving \(|\vec{c}|^2 = 2^2 + 0^2 + 3^2 = 13\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 4</span>
+    <div class="question-meta">प्रकार: एकल-सही विकल्प (SCQ) | कठिनाई: सरल</div>
+    <p>माना \(\vec{a} = \hat{i} + \hat{j} + \hat{k}\) और \(\vec{b} = \hat{i} - \hat{j} + 2\hat{k}\)। यदि \(\vec{c}\) एक ऐसा सदिश है कि \(\vec{a}\cdot\vec{c} = 5\) और \(\vec{c} - \vec{b}\), \(\vec{a}\) के समांतर है, तो \(|\vec{c}|^2\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(11\)</li>
+      <li>(B) \(13\)</li>
+      <li>(C) \(14\)</li>
+      <li>(D) \(17\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> चूँकि \(\vec{c} - \vec{b}\), \(\vec{a}\) के समांतर है, अतः \(\vec{c} = \vec{b} + \lambda\vec{a} = (1+\lambda)\hat{i} + (-1+\lambda)\hat{j} + (2+\lambda)\hat{k}\)। \(\vec{a}\cdot\vec{c} = 5\) का उपयोग करने पर:
+    \[(1+\lambda) + (-1+\lambda) + (2+\lambda) = 5 \implies 2 + 3\lambda = 5 \implies \lambda = 1\]
+    अतः \(\vec{c} = 2\hat{i} + 3\hat{k}\), जिससे \(|\vec{c}|^2 = 2^2 + 0^2 + 3^2 = 13\)।</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge badge-en">English — Question 5</span>
+    <div class="question-meta">Type: Multiple-Correct Choice (MCQ — one or more than one correct) | Difficulty: Medium</div>
+    <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three unit vectors such that \(|\vec{a} - \vec{b}|^2 + |\vec{b} - \vec{c}|^2 + |\vec{c} - \vec{a}|^2 = 9\). Which of the following statements is/are TRUE?</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{a} + \vec{b} + \vec{c} = \vec{0}\)</li>
+      <li>(B) \(|\vec{a} \times \vec{b}| = \frac{\sqrt{3}}{2}\)</li>
+      <li>(C) \([\vec{a}\ \vec{b}\ \vec{c}] = 1\)</li>
+      <li>(D) \(|\vec{a} + 2\vec{b} + \vec{c}| = 1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Expanding the given equation with \(|\vec{a}|=|\vec{b}|=|\vec{c}|=1\):
+    \[2(1+1+1) - 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a}) = 9 \implies \vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a} = -\frac{3}{2}\]
+    Hence \(|\vec{a}+\vec{b}+\vec{c}|^2 = 3 + 2(-3/2) = 0 \implies \vec{a}+\vec{b}+\vec{c} = \vec{0}\), so (A) is true. Since \(\vec{a}+\vec{b} = -\vec{c}\), squaring gives \(1 + 1 + 2\vec{a}\cdot\vec{b} = 1 \implies \vec{a}\cdot\vec{b} = -\frac{1}{2}\), so the angle between \(\vec{a}\) and \(\vec{b}\) is \(120^\circ\) and \(|\vec{a}\times\vec{b}| = \sin 120^\circ = \frac{\sqrt{3}}{2}\); (B) is true. Since \(\vec{a}+\vec{b}+\vec{c}=\vec{0}\), the vectors are coplanar, so \([\vec{a}\ \vec{b}\ \vec{c}] = 0\); (C) is false. Finally, \(|\vec{a}+2\vec{b}+\vec{c}| = |\vec{b} + (\vec{a}+\vec{b}+\vec{c})| = |\vec{b}| = 1\); (D) is true.</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 5</span>
+    <div class="question-meta">प्रकार: बहु-सही विकल्प (MCQ — एक या अधिक सही) | कठिनाई: मध्यम</div>
+    <p>माना \(\vec{a}, \vec{b}, \vec{c}\) तीन एकांक सदिश हैं जो \(|\vec{a} - \vec{b}|^2 + |\vec{b} - \vec{c}|^2 + |\vec{c} - \vec{a}|^2 = 9\) को संतुष्ट करते हैं। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{a} + \vec{b} + \vec{c} = \vec{0}\)</li>
+      <li>(B) \(|\vec{a} \times \vec{b}| = \frac{\sqrt{3}}{2}\)</li>
+      <li>(C) \([\vec{a}\ \vec{b}\ \vec{c}] = 1\)</li>
+      <li>(D) \(|\vec{a} + 2\vec{b} + \vec{c}| = 1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(|\vec{a}|=|\vec{b}|=|\vec{c}|=1\) के साथ दिए गए समीकरण का प्रसार करने पर:
+    \[2(1+1+1) - 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a}) = 9 \implies \vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a} = -\frac{3}{2}\]
+    अतः \(|\vec{a}+\vec{b}+\vec{c}|^2 = 3 + 2(-3/2) = 0 \implies \vec{a}+\vec{b}+\vec{c} = \vec{0}\), इसलिए (A) सत्य है। चूँकि \(\vec{a}+\vec{b} = -\vec{c}\), वर्ग करने पर \(1 + 1 + 2\vec{a}\cdot\vec{b} = 1 \implies \vec{a}\cdot\vec{b} = -\frac{1}{2}\), अतः \(\vec{a}\) और \(\vec{b}\) के बीच का कोण \(120^\circ\) है तथा \(|\vec{a}\times\vec{b}| = \sin 120^\circ = \frac{\sqrt{3}}{2}\); (B) सत्य है। चूँकि \(\vec{a}+\vec{b}+\vec{c}=\vec{0}\), सदिश समतलीय हैं, इसलिए \([\vec{a}\ \vec{b}\ \vec{c}] = 0\); (C) असत्य है। अंततः, \(|\vec{a}+2\vec{b}+\vec{c}| = |\vec{b} + (\vec{a}+\vec{b}+\vec{c})| = |\vec{b}| = 1\); (D) सत्य है।</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 6</span>
+    <div class="question-meta">Type: Single-Correct Choice (SCQ) | Difficulty: Easy</div>
+    <p>A particle is displaced from \(P(1, 2, -1)\) to \(Q(3, -1, 2)\) (coordinates in metres) under the action of two constant forces \(\vec{F}_1 = 2\hat{i} - \hat{j} + 3\hat{k}\,\mathrm{N}\) and \(\vec{F}_2 = \hat{i} + 3\hat{j} - \hat{k}\,\mathrm{N}\). The total work done by the resultant force is:</p>
+    <ul class="options-list">
+      <li>(A) \(4\,\mathrm{J}\)</li>
+      <li>(B) \(6\,\mathrm{J}\)</li>
+      <li>(C) \(8\,\mathrm{J}\)</li>
+      <li>(D) \(12\,\mathrm{J}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> The resultant force is \(\vec{F} = \vec{F}_1 + \vec{F}_2 = 3\hat{i} + 2\hat{j} + 2\hat{k}\,\mathrm{N}\), and the displacement vector is \(\vec{d} = \vec{PQ} = (3-1)\hat{i} + (-1-2)\hat{j} + (2 - (-1))\hat{k} = 2\hat{i} - 3\hat{j} + 3\hat{k}\,\mathrm{m}\). Work done is \(W = \vec{F}\cdot\vec{d} = 3(2) + 2(-3) + 2(3) = 6 - 6 + 6 = 6\,\mathrm{J}\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 6</span>
+    <div class="question-meta">प्रकार: एकल-सही विकल्प (SCQ) | कठिनाई: सरल</div>
+    <p>दो अचर बलों \(\vec{F}_1 = 2\hat{i} - \hat{j} + 3\hat{k}\,\mathrm{N}\) और \(\vec{F}_2 = \hat{i} + 3\hat{j} - \hat{k}\,\mathrm{N}\) के प्रभाव में एक कण \(P(1, 2, -1)\) से \(Q(3, -1, 2)\) (निर्देशांक मीटर में) तक विस्थापित होता है। परिणामी बल द्वारा किया गया कुल कार्य है:</p>
+    <ul class="options-list">
+      <li>(A) \(4\,\mathrm{J}\)</li>
+      <li>(B) \(6\,\mathrm{J}\)</li>
+      <li>(C) \(8\,\mathrm{J}\)</li>
+      <li>(D) \(12\,\mathrm{J}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> परिणामी बल \(\vec{F} = \vec{F}_1 + \vec{F}_2 = 3\hat{i} + 2\hat{j} + 2\hat{k}\,\mathrm{N}\) है, तथा विस्थापन सदिश \(\vec{d} = \vec{PQ} = 2\hat{i} - 3\hat{j} + 3\hat{k}\,\mathrm{m}\) है। किया गया कार्य \(W = \vec{F}\cdot\vec{d} = 3(2) + 2(-3) + 2(3) = 6 - 6 + 6 = 6\,\mathrm{J}\)।</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 7</span>
+    <div class="question-meta">Type: Numerical Value (Integer) | Difficulty: Hard</div>
+    <p>Let \(\vec{a} = 2\hat{i} + \hat{j} - 2\hat{k}\) and \(\vec{b} = \hat{i} + \hat{j}\). If \(\vec{c}\) is a vector such that \(\vec{a}\cdot\vec{c} = |\vec{c}|\), \(|\vec{c} - \vec{a}| = 2\sqrt{2}\), and the angle between \(\vec{a}\times\vec{b}\) and \(\vec{c}\) is \(30^\circ\), find the value of \(4|(\vec{a}\times\vec{b})\times\vec{c}|^2\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 9</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Here \(|\vec{a}| = \sqrt{4+1+4} = 3\). Squaring \(|\vec{c} - \vec{a}| = 2\sqrt{2}\) gives \(|\vec{c}|^2 + |\vec{a}|^2 - 2\vec{a}\cdot\vec{c} = 8\). Substituting \(\vec{a}\cdot\vec{c} = |\vec{c}|\) and \(|\vec{a}|^2 = 9\):
+    \[|\vec{c}|^2 - 2|\vec{c}| + 1 = 0 \implies (|\vec{c}| - 1)^2 = 0 \implies |\vec{c}| = 1\]
+    Next, \(\vec{a}\times\vec{b} = (2\hat{i}+\hat{j}-2\hat{k})\times(\hat{i}+\hat{j}) = 2\hat{i} - 2\hat{j} + \hat{k}\), so \(|\vec{a}\times\vec{b}| = \sqrt{4+4+1} = 3\). Since the angle between \(\vec{a}\times\vec{b}\) and \(\vec{c}\) is \(30^\circ\):
+    \[|(\vec{a}\times\vec{b})\times\vec{c}| = |\vec{a}\times\vec{b}||\vec{c}|\sin 30^\circ = 3 \times 1 \times \frac{1}{2} = \frac{3}{2}\]
+    Therefore, \(4|(\vec{a}\times\vec{b})\times\vec{c}|^2 = 4 \times \frac{9}{4} = 9\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 7</span>
+    <div class="question-meta">प्रकार: संख्यात्मक मान (पूर्णांक) | कठिनाई: कठिन</div>
+    <p>माना \(\vec{a} = 2\hat{i} + \hat{j} - 2\hat{k}\) और \(\vec{b} = \hat{i} + \hat{j}\)। यदि \(\vec{c}\) एक ऐसा सदिश है कि \(\vec{a}\cdot\vec{c} = |\vec{c}|\), \(|\vec{c} - \vec{a}| = 2\sqrt{2}\), तथा \(\vec{a}\times\vec{b}\) और \(\vec{c}\) के बीच का कोण \(30^\circ\) है, तो \(4|(\vec{a}\times\vec{b})\times\vec{c}|^2\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 9</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> यहाँ \(|\vec{a}| = \sqrt{4+1+4} = 3\)। \(|\vec{c} - \vec{a}| = 2\sqrt{2}\) का वर्ग करने पर \(|\vec{c}|^2 + |\vec{a}|^2 - 2\vec{a}\cdot\vec{c} = 8\)। \(\vec{a}\cdot\vec{c} = |\vec{c}|\) और \(|\vec{a}|^2 = 9\) रखने पर:
+    \[|\vec{c}|^2 - 2|\vec{c}| + 1 = 0 \implies (|\vec{c}| - 1)^2 = 0 \implies |\vec{c}| = 1\]
+    अब, \(\vec{a}\times\vec{b} = (2\hat{i}+\hat{j}-2\hat{k})\times(\hat{i}+\hat{j}) = 2\hat{i} - 2\hat{j} + \hat{k}\), अतः \(|\vec{a}\times\vec{b}| = \sqrt{4+4+1} = 3\)। चूँकि \(\vec{a}\times\vec{b}\) और \(\vec{c}\) के बीच का कोण \(30^\circ\) है:
+    \[|(\vec{a}\times\vec{b})\times\vec{c}| = |\vec{a}\times\vec{b}||\vec{c}|\sin 30^\circ = 3 \times 1 \times \frac{1}{2} = \frac{3}{2}\]
+    अतः \(4|(\vec{a}\times\vec{b})\times\vec{c}|^2 = 4 \times \frac{9}{4} = 9\)।</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 8</span>
+    <div class="question-meta">Type: Multiple-Correct Choice (MCQ — one or more than one correct) | Difficulty: Medium</div>
+    <p>Let \(\vec{p}\) and \(\vec{q}\) be two non-zero vectors with \(|\vec{p}| = 3\), \(|\vec{q}| = 4\), and \(\vec{p}\cdot\vec{q} = 6\). Which of the following statements is/are CORRECT?</p>
+    <ul class="options-list">
+      <li>(A) \(|\vec{p} \times \vec{q}| = 6\sqrt{3}\)</li>
+      <li>(B) The area of the parallelogram with diagonals \(\vec{p} + \vec{q}\) and \(\vec{p} - \vec{q}\) is \(6\sqrt{3}\)</li>
+      <li>(C) \(|\vec{p} + 2\vec{q}| = \sqrt{97}\)</li>
+      <li>(D) There is a unique unit vector perpendicular to both \(\vec{p}\) and \(\vec{q}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> By Lagrange's identity, \(|\vec{p}\times\vec{q}|^2 = |\vec{p}|^2|\vec{q}|^2 - (\vec{p}\cdot\vec{q})^2 = 9\times 16 - 36 = 108 \implies |\vec{p}\times\vec{q}| = 6\sqrt{3}\); (A) is correct. The area of the parallelogram with diagonals \(\vec{p}+\vec{q}\) and \(\vec{p}-\vec{q}\) is \(\frac{1}{2}|(\vec{p}+\vec{q})\times(\vec{p}-\vec{q})| = \frac{1}{2}|-2(\vec{p}\times\vec{q})| = |\vec{p}\times\vec{q}| = 6\sqrt{3}\); (B) is correct. Also \(|\vec{p}+2\vec{q}|^2 = 9 + 4(16) + 4(6) = 97 \implies |\vec{p}+2\vec{q}| = \sqrt{97}\); (C) is correct. There are two opposite unit vectors \(\pm\frac{\vec{p}\times\vec{q}}{|\vec{p}\times\vec{q}|}\) perpendicular to both, so (D) is false.</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 8</span>
+    <div class="question-meta">प्रकार: बहु-सही विकल्प (MCQ — एक या अधिक सही) | कठिनाई: मध्यम</div>
+    <p>माना \(\vec{p}\) और \(\vec{q}\) दो अशून्य सदिश हैं जहाँ \(|\vec{p}| = 3\), \(|\vec{q}| = 4\), तथा \(\vec{p}\cdot\vec{q} = 6\)। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(|\vec{p} \times \vec{q}| = 6\sqrt{3}\)</li>
+      <li>(B) विकर्णों \(\vec{p} + \vec{q}\) और \(\vec{p} - \vec{q}\) वाले समांतर चतुर्भुज का क्षेत्रफल \(6\sqrt{3}\) है</li>
+      <li>(C) \(|\vec{p} + 2\vec{q}| = \sqrt{97}\)</li>
+      <li>(D) \(\vec{p}\) और \(\vec{q}\) दोनों के लंबवत एक अद्वितीय एकांक सदिश होता है</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> लाग्रांज सर्वसमिका से, \(|\vec{p}\times\vec{q}|^2 = |\vec{p}|^2|\vec{q}|^2 - (\vec{p}\cdot\vec{q})^2 = 9\times 16 - 36 = 108 \implies |\vec{p}\times\vec{q}| = 6\sqrt{3}\); (A) सही है। विकर्णों \(\vec{p}+\vec{q}\) और \(\vec{p}-\vec{q}\) वाले समांतर चतुर्भुज का क्षेत्रफल \(\frac{1}{2}|(\vec{p}+\vec{q})\times(\vec{p}-\vec{q})| = |\vec{p}\times\vec{q}| = 6\sqrt{3}\) है; (B) सही है। साथ ही \(|\vec{p}+2\vec{q}|^2 = 9 + 4(16) + 4(6) = 97 \implies |\vec{p}+2\vec{q}| = \sqrt{97}\); (C) सही है। दोनों के लंबवत दो विपरीत एकांक सदिश \(\pm\frac{\vec{p}\times\vec{q}}{|\vec{p}\times\vec{q}|}\) होते हैं, अतः (D) असत्य है।</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English — Question 9</span>
+    <div class="question-meta">Type: Single-Correct Choice (SCQ) | Difficulty: Easy</div>
+    <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three vectors such that \(\vec{a} \ne \vec{0}\), \(\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}\), and \(\vec{a}\times\vec{b} = \vec{a}\times\vec{c}\). Then it must follow that:</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{b} = \vec{c}\)</li>
+      <li>(B) \(\vec{b} = -\vec{c}\)</li>
+      <li>(C) \(\vec{b} \perp \vec{c}\)</li>
+      <li>(D) \(\vec{b} + \vec{c} = \vec{a}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Let \(\vec{d} = \vec{b} - \vec{c}\). The given conditions imply \(\vec{a}\cdot\vec{d} = 0\) and \(\vec{a}\times\vec{d} = \vec{0}\). By Lagrange's identity, \(|\vec{a}|^2|\vec{d}|^2 = (\vec{a}\cdot\vec{d})^2 + |\vec{a}\times\vec{d}|^2 = 0\). Since \(\vec{a} \ne \vec{0}\), we get \(|\vec{d}| = 0 \implies \vec{b} = \vec{c}\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 9</span>
+    <div class="question-meta">प्रकार: एकल-सही विकल्प (SCQ) | कठिनाई: सरल</div>
+    <p>माना \(\vec{a}, \vec{b}, \vec{c}\) तीन सदिश हैं जहाँ \(\vec{a} \ne \vec{0}\), \(\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}\), तथा \(\vec{a}\times\vec{b} = \vec{a}\times\vec{c}\)। तब यह आवश्यक रूप से सत्य होगा कि:</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{b} = \vec{c}\)</li>
+      <li>(B) \(\vec{b} = -\vec{c}\)</li>
+      <li>(C) \(\vec{b} \perp \vec{c}\)</li>
+      <li>(D) \(\vec{b} + \vec{c} = \vec{a}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> माना \(\vec{d} = \vec{b} - \vec{c}\)। दी गई शर्तों से \(\vec{a}\cdot\vec{d} = 0\) और \(\vec{a}\times\vec{d} = \vec{0}\)। लाग्रांज सर्वसमिका से, \(|\vec{a}|^2|\vec{d}|^2 = (\vec{a}\cdot\vec{d})^2 + |\vec{a}\times\vec{d}|^2 = 0\)। चूँकि \(\vec{a} \ne \vec{0}\), अतः \(|\vec{d}| = 0 \implies \vec{b} = \vec{c}\)।</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 10</span>
+    <div class="question-meta">Type: Numerical Value (Integer) | Difficulty: Medium</div>
+    <p>Find the volume (in cubic units) of the tetrahedron whose vertices are \(A(1, 0, 2)\), \(B(3, -1, 1)\), \(C(2, 2, 4)\), and \(D(-1, 0, 8)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 5</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> The coterminous edge vectors from \(A\) are \(\vec{AB} = 2\hat{i} - \hat{j} - \hat{k}\), \(\vec{AC} = \hat{i} + 2\hat{j} + 2\hat{k}\), and \(\vec{AD} = -2\hat{i} + 6\hat{k}\). Compute the STP:
+    \[[\vec{AB}\ \vec{AC}\ \vec{AD}] = \begin{vmatrix} 2 & -1 & -1 \\ 1 & 2 & 2 \\ -2 & 0 & 6 \end{vmatrix} = 2(12 - 0) + 1(6 + 4) - 1(0 + 4) = 24 + 10 - 4 = 30\]
+    The volume of the tetrahedron is \(V_T = \frac{1}{6}|30| = 5\) cubic units.</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 10</span>
+    <div class="question-meta">प्रकार: संख्यात्मक मान (पूर्णांक) | कठिनाई: मध्यम</div>
+    <p>शीर्षों \(A(1, 0, 2)\), \(B(3, -1, 1)\), \(C(2, 2, 4)\), और \(D(-1, 0, 8)\) वाले चतुष्फलक का आयतन (घन इकाई में) ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 5</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(A\) से सह-आदिम कोर सदिश \(\vec{AB} = 2\hat{i} - \hat{j} - \hat{k}\), \(\vec{AC} = \hat{i} + 2\hat{j} + 2\hat{k}\), और \(\vec{AD} = -2\hat{i} + 6\hat{k}\) हैं। अदिश त्रिक गुणनफल की गणना करने पर:
+    \[[\vec{AB}\ \vec{AC}\ \vec{AD}] = \begin{vmatrix} 2 & -1 & -1 \\ 1 & 2 & 2 \\ -2 & 0 & 6 \end{vmatrix} = 2(12 - 0) + 1(6 + 4) - 1(0 + 4) = 24 + 10 - 4 = 30\]
+    चतुष्फलक का आयतन \(V_T = \frac{1}{6}|30| = 5\) घन इकाई है।</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 11</span>
+    <div class="question-meta">Type: Single-Correct Choice (SCQ) | Difficulty: Medium</div>
+    <p>If \(\vec{a}, \vec{b}, \vec{c}\) are three non-coplanar vectors, then \([\vec{a}+2\vec{b}\ \ \vec{b}+2\vec{c}\ \ \vec{c}+2\vec{a}]\) is equal to:</p>
+    <ul class="options-list">
+      <li>(A) \(3[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+      <li>(B) \(7[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+      <li>(C) \(9[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Using linearity of the scalar triple product, the coefficient matrix of \((\vec{a}+2\vec{b}, \vec{b}+2\vec{c}, \vec{c}+2\vec{a})\) in terms of \((\vec{a}, \vec{b}, \vec{c})\) is:
+    \[\det\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 2 \\ 2 & 0 & 1 \end{pmatrix} = 1(1 - 0) - 2(0 - 4) + 0 = 9\]
+    Hence \([\vec{a}+2\vec{b}\ \ \vec{b}+2\vec{c}\ \ \vec{c}+2\vec{a}] = 9[\vec{a}\ \vec{b}\ \vec{c}]\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 11</span>
+    <div class="question-meta">प्रकार: एकल-सही विकल्प (SCQ) | कठिनाई: मध्यम</div>
+    <p>यदि \(\vec{a}, \vec{b}, \vec{c}\) तीन असमतलीय सदिश हैं, तो \([\vec{a}+2\vec{b}\ \ \vec{b}+2\vec{c}\ \ \vec{c}+2\vec{a}]\) बराबर है:</p>
+    <ul class="options-list">
+      <li>(A) \(3[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+      <li>(B) \(7[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+      <li>(C) \(9[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> अदिश त्रिक गुणनफल की रैखिकता से, \((\vec{a}, \vec{b}, \vec{c})\) के पदों में \((\vec{a}+2\vec{b}, \vec{b}+2\vec{c}, \vec{c}+2\vec{a})\) का गुणांक आव्यूह:
+    \[\det\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 2 \\ 2 & 0 & 1 \end{pmatrix} = 1(1 - 0) - 2(0 - 4) + 0 = 9\]
+    अतः \([\vec{a}+2\vec{b}\ \ \vec{b}+2\vec{c}\ \ \vec{c}+2\vec{a}] = 9[\vec{a}\ \vec{b}\ \vec{c}]\)।</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 12</span>
+    <div class="question-meta">Type: Multiple-Correct Choice (MCQ — one or more than one correct) | Difficulty: Hard</div>
+    <p>Let \(\vec{a} = \hat{i} + \hat{j} - \hat{k}\) and \(\vec{b} = \hat{i} - \hat{j} + \hat{k}\). If \(\vec{c}\) is a unit vector perpendicular to \(\vec{a}\) and coplanar with \(\vec{a}\) and \(\vec{b}\), which of the following can be \(\vec{c}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{2\hat{i} - \hat{j} + \hat{k}}{\sqrt{6}}\)</li>
+      <li>(B) \(\frac{-2\hat{i} + \hat{j} - \hat{k}}{\sqrt{6}}\)</li>
+      <li>(C) \(\frac{\hat{i} + \hat{j} + 2\hat{k}}{\sqrt{6}}\)</li>
+      <li>(D) \(\frac{2\hat{i} + \hat{j} - \hat{k}}{\sqrt{6}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> A vector coplanar with \(\vec{a}\) and \(\vec{b}\) and perpendicular to \(\vec{a}\) is parallel to \(\vec{a}\times(\vec{a}\times\vec{b}) = (\vec{a}\cdot\vec{b})\vec{a} - (\vec{a}\cdot\vec{a})\vec{b}\). Here \(\vec{a}\cdot\vec{b} = 1 - 1 - 1 = -1\) and \(\vec{a}\cdot\vec{a} = 3\). Thus:
+    \[\vec{v} = -(\hat{i} + \hat{j} - \hat{k}) - 3(\hat{i} - \hat{j} + \hat{k}) = -4\hat{i} + 2\hat{j} - 2\hat{k} = -2(2\hat{i} - \hat{j} + \hat{k})\]
+    Normalizing \(\vec{v}\) gives \(\vec{c} = \pm\frac{2\hat{i} - \hat{j} + \hat{k}}{\sqrt{6}}\), matching both (A) and (B).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 12</span>
+    <div class="question-meta">प्रकार: बहु-सही विकल्प (MCQ — एक या अधिक सही) | कठिनाई: कठिन</div>
+    <p>माना \(\vec{a} = \hat{i} + \hat{j} - \hat{k}\) और \(\vec{b} = \hat{i} - \hat{j} + \hat{k}\)। यदि \(\vec{c}\), \(\vec{a}\) के लंबवत तथा \(\vec{a}\) और \(\vec{b}\) के समतलीय एक एकांक सदिश है, तो निम्नलिखित में से कौन-सा/से \(\vec{c}\) हो सकता/सकते है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(\frac{2\hat{i} - \hat{j} + \hat{k}}{\sqrt{6}}\)</li>
+      <li>(B) \(\frac{-2\hat{i} + \hat{j} - \hat{k}}{\sqrt{6}}\)</li>
+      <li>(C) \(\frac{\hat{i} + \hat{j} + 2\hat{k}}{\sqrt{6}}\)</li>
+      <li>(D) \(\frac{2\hat{i} + \hat{j} - \hat{k}}{\sqrt{6}}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(\vec{a}\) और \(\vec{b}\) के समतलीय तथा \(\vec{a}\) के लंबवत सदिश \(\vec{a}\times(\vec{a}\times\vec{b}) = (\vec{a}\cdot\vec{b})\vec{a} - (\vec{a}\cdot\vec{a})\vec{b}\) के समांतर होता है। यहाँ \(\vec{a}\cdot\vec{b} = 1 - 1 - 1 = -1\) और \(\vec{a}\cdot\vec{a} = 3\)। अतः:
+    \[\vec{v} = -(\hat{i} + \hat{j} - \hat{k}) - 3(\hat{i} - \hat{j} + \hat{k}) = -4\hat{i} + 2\hat{j} - 2\hat{k} = -2(2\hat{i} - \hat{j} + \hat{k})\]
+    \(\vec{v}\) का प्रसामान्यीकरण करने पर \(\vec{c} = \pm\frac{2\hat{i} - \hat{j} + \hat{k}}{\sqrt{6}}\) प्राप्त होता है, जो (A) और (B) दोनों से मेल खाता है।</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English — Question 13</span>
+    <div class="question-meta">Type: Numerical Value (Integer) | Difficulty: Hard</div>
+    <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three vectors such that \(|\vec{a}| = 1\), \(|\vec{b}| = 2\), \(|\vec{c}| = 3\), \(\vec{b}\) and \(\vec{c}\) are non-collinear, and \(\vec{a}\times(\vec{b}\times\vec{c}) = \frac{1}{2}\vec{b}\). If \(\theta_1\) is the angle between \(\vec{a}\) and \(\vec{b}\), and \(\theta_2\) is the angle between \(\vec{a}\) and \(\vec{c}\), find the value of \(36(\cos^2\theta_1 + \cos^2\theta_2)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 1</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Expanding by the BAC–CAB rule:
+    \[(\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c} = \frac{1}{2}\vec{b}\]
+    Since \(\vec{b}\) and \(\vec{c}\) are non-collinear, equating coefficients gives \(\vec{a}\cdot\vec{c} = \frac{1}{2}\) and \(\vec{a}\cdot\vec{b} = 0\). Thus \(\cos\theta_1 = 0\) and \(\cos\theta_2 = \frac{1/2}{1\times 3} = \frac{1}{6}\). Therefore, \(36(\cos^2\theta_1 + \cos^2\theta_2) = 36\left(0 + \frac{1}{36}\right) = 1\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 13</span>
+    <div class="question-meta">प्रकार: संख्यात्मक मान (पूर्णांक) | कठिनाई: कठिन</div>
+    <p>माना \(\vec{a}, \vec{b}, \vec{c}\) तीन सदिश हैं जहाँ \(|\vec{a}| = 1\), \(|\vec{b}| = 2\), \(|\vec{c}| = 3\), \(\vec{b}\) और \(\vec{c}\) असंरेख हैं, तथा \(\vec{a}\times(\vec{b}\times\vec{c}) = \frac{1}{2}\vec{b}\) है। यदि \(\vec{a}\) और \(\vec{b}\) के बीच का कोण \(\theta_1\) तथा \(\vec{a}\) और \(\vec{c}\) के बीच का कोण \(\theta_2\) है, तो \(36(\cos^2\theta_1 + \cos^2\theta_2)\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: 1</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> BAC–CAB नियम से प्रसार करने पर:
+    \[(\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c} = \frac{1}{2}\vec{b}\]
+    चूँकि \(\vec{b}\) और \(\vec{c}\) असंरेख हैं, गुणांकों की तुलना करने पर \(\vec{a}\cdot\vec{c} = \frac{1}{2}\) और \(\vec{a}\cdot\vec{b} = 0\) प्राप्त होता है। अतः \(\cos\theta_1 = 0\) तथा \(\cos\theta_2 = \frac{1/2}{1\times 3} = \frac{1}{6}\)। इसलिए \(36(\cos^2\theta_1 + \cos^2\theta_2) = 36\left(0 + \frac{1}{36}\right) = 1\)।</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English — Question 14</span>
+    <div class="question-meta">Type: Multiple-Correct Choice (MCQ — one or more than one correct) | Difficulty: Hard</div>
+    <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three non-coplanar vectors with \([\vec{a}\ \vec{b}\ \vec{c}] = 2\), and let \(\vec{a}', \vec{b}', \vec{c}'\) be their reciprocal triad defined by \(\vec{a}' = \frac{\vec{b}\times\vec{c}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{b}' = \frac{\vec{c}\times\vec{a}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{c}' = \frac{\vec{a}\times\vec{b}}{[\vec{a}\ \vec{b}\ \vec{c}]}\). Which of the following statements is/are TRUE?</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{a}\cdot\vec{a}' + \vec{b}\cdot\vec{b}' + \vec{c}\cdot\vec{c}' = 3\)</li>
+      <li>(B) \([\vec{a}'\ \vec{b}'\ \vec{c}'] = \frac{1}{2}\)</li>
+      <li>(C) \((\vec{a} + \vec{b})\cdot(\vec{a}' + \vec{b}' + \vec{c}') = 2\)</li>
+      <li>(D) \(\vec{a}\times\vec{a}' + \vec{b}\times\vec{b}' + \vec{c}\times\vec{c}' = \vec{a} + \vec{b} + \vec{c}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> By definition, \(\vec{a}\cdot\vec{a}' = \frac{[\vec{a}\ \vec{b}\ \vec{c}]}{[\vec{a}\ \vec{b}\ \vec{c}]} = 1\), and similarly \(\vec{b}\cdot\vec{b}' = \vec{c}\cdot\vec{c}' = 1\), so (A) is true. For (B), \([\vec{a}'\ \vec{b}'\ \vec{c}'] = \frac{[\vec{b}\times\vec{c}\ \ \vec{c}\times\vec{a}\ \ \vec{a}\times\vec{b}]}{[\vec{a}\ \vec{b}\ \vec{c}]^3} = \frac{[\vec{a}\ \vec{b}\ \vec{c}]^2}{[\vec{a}\ \vec{b}\ \vec{c}]^3} = \frac{1}{2}\), so (B) is true. Since mixed dot products like \(\vec{a}\cdot\vec{b}' = 0\), expanding \((\vec{a}+\vec{b})\cdot(\vec{a}'+\vec{b}'+\vec{c}') = \vec{a}\cdot\vec{a}' + \vec{b}\cdot\vec{b}' = 2\), so (C) is true. Finally, \(\vec{a}\times(\vec{b}\times\vec{c}) + \vec{b}\times(\vec{c}\times\vec{a}) + \vec{c}\times(\vec{a}\times\vec{b}) = \vec{0}\) by the BAC–CAB rule, so \(\vec{a}\times\vec{a}' + \vec{b}\times\vec{b}' + \vec{c}\times\vec{c}' = \vec{0}\); (D) is false.</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 14</span>
+    <div class="question-meta">प्रकार: बहु-सही विकल्प (MCQ — एक या अधिक सही) | कठिनाई: कठिन</div>
+    <p>माना \(\vec{a}, \vec{b}, \vec{c}\) तीन असमतलीय सदिश हैं जहाँ \([\vec{a}\ \vec{b}\ \vec{c}] = 2\), तथा \(\vec{a}', \vec{b}', \vec{c}'\) उनका व्युत्क्रम त्रिक है जो \(\vec{a}' = \frac{\vec{b}\times\vec{c}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{b}' = \frac{\vec{c}\times\vec{a}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{c}' = \frac{\vec{a}\times\vec{b}}{[\vec{a}\ \vec{b}\ \vec{c}]}\) द्वारा परिभाषित है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(\vec{a}\cdot\vec{a}' + \vec{b}\cdot\vec{b}' + \vec{c}\cdot\vec{c}' = 3\)</li>
+      <li>(B) \([\vec{a}'\ \vec{b}'\ \vec{c}'] = \frac{1}{2}\)</li>
+      <li>(C) \((\vec{a} + \vec{b})\cdot(\vec{a}' + \vec{b}' + \vec{c}') = 2\)</li>
+      <li>(D) \(\vec{a}\times\vec{a}' + \vec{b}\times\vec{b}' + \vec{c}\times\vec{c}' = \vec{a} + \vec{b} + \vec{c}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> परिभाषा से, \(\vec{a}\cdot\vec{a}' = \frac{[\vec{a}\ \vec{b}\ \vec{c}]}{[\vec{a}\ \vec{b}\ \vec{c}]} = 1\), और इसी प्रकार \(\vec{b}\cdot\vec{b}' = \vec{c}\cdot\vec{c}' = 1\), अतः (A) सत्य है। (B) के लिए, \([\vec{a}'\ \vec{b}'\ \vec{c}'] = \frac{[\vec{b}\times\vec{c}\ \ \vec{c}\times\vec{a}\ \ \vec{a}\times\vec{b}]}{[\vec{a}\ \vec{b}\ \vec{c}]^3} = \frac{[\vec{a}\ \vec{b}\ \vec{c}]^2}{[\vec{a}\ \vec{b}\ \vec{c}]^3} = \frac{1}{2}\), अतः (B) सत्य है। चूँकि \(\vec{a}\cdot\vec{b}' = 0\) जैसे मिश्रित डॉट उत्पाद शून्य होते हैं, अतः \((\vec{a}+\vec{b})\cdot(\vec{a}'+\vec{b}'+\vec{c}') = \vec{a}\cdot\vec{a}' + \vec{b}\cdot\vec{b}' = 2\), इसलिए (C) सत्य है। अंततः, BAC–CAB नियम से \(\vec{a}\times(\vec{b}\times\vec{c}) + \vec{b}\times(\vec{c}\times\vec{a}) + \vec{c}\times(\vec{a}\times\vec{b}) = \vec{0}\), जिससे \(\vec{a}\times\vec{a}' + \vec{b}\times\vec{b}' + \vec{c}\times\vec{c}' = \vec{0}\); (D) असत्य है।</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="block-card block-en" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+    <span class="lang-badge badge-en">English — Question 15</span>
+    <div class="question-meta">Type: Matrix-Match (Single-Correct Option) | Difficulty: Medium</div>
+    <p>Match each item in List-I with the corresponding value in List-II and select the correct option:</p>
+    <table>
+      <thead>
+        <tr><th>List-I</th><th>List-II</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>(P) If \(|\vec{a}| = 3\), \(|\vec{b}| = 4\), and \(|\vec{a} + \vec{b}| = 5\), then \(|\vec{a} - \vec{b}|\) equals</td><td>(1) \(1\)</td></tr>
+        <tr><td>(Q) If \(\vec{a}, \vec{b}, \vec{c}\) are mutually perpendicular unit vectors, then \(|[\vec{a}\ \vec{b}\ \vec{c}]|\) equals</td><td>(2) \(2\)</td></tr>
+        <tr><td>(R) If \(\vec{a} = \hat{i} + \hat{j}\), \(\vec{b} = \hat{j} + \hat{k}\), \(\vec{c} = \hat{k} + \hat{i}\), then \([\vec{a}\ \vec{b}\ \vec{c}]\) equals</td><td>(3) \(5\)</td></tr>
+        <tr><td>(S) If \(|\vec{a} \times \vec{b}| = 4\) and \(\vec{a} \cdot \vec{b} = 3\), then \(|\vec{a}||\vec{b}|\) equals</td><td>(4) \(0\)</td></tr>
+      </tbody>
+    </table>
+    <ul class="options-list">
+      <li>(A) P→3, Q→1, R→2, S→3</li>
+      <li>(B) P→3, Q→2, R→1, S→3</li>
+      <li>(C) P→1, Q→3, R→2, S→4</li>
+      <li>(D) P→2, Q→1, R→3, S→3</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong>
+      (P) Using the parallelogram law \(|\vec{a}+\vec{b}|^2 + |\vec{a}-\vec{b}|^2 = 2(|\vec{a}|^2 + |\vec{b}|^2)\), we get \(25 + |\vec{a}-\vec{b}|^2 = 2(9+16) = 50 \implies |\vec{a}-\vec{b}| = 5 \to (3)\).<br>
+      (Q) Three mutually perpendicular unit vectors form a unit cube of volume \(|[\vec{a}\ \vec{b}\ \vec{c}]| = 1 \to (1)\).<br>
+      (R) \([\hat{i}+\hat{j}\ \ \hat{j}+\hat{k}\ \ \hat{k}+\hat{i}] = 2[\hat{i}\ \hat{j}\ \hat{k}] = 2 \to (2)\).<br>
+      (S) By Lagrange's identity, \(|\vec{a}|^2|\vec{b}|^2 = |\vec{a}\times\vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = 16 + 9 = 25 \implies |\vec{a}||\vec{b}| = 5 \to (3)\).</div>
+  </div>
+
+  <div class="block-card block-hi" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,3">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 15</span>
+    <div class="question-meta">प्रकार: आव्यूह-सुमेलन (एकल-सही विकल्प) | कठिनाई: मध्यम</div>
+    <p>सूची-I की प्रत्येक प्रविष्टि को सूची-II के संगत मान से सुमेलित कीजिए और सही विकल्प चुनिए:</p>
+    <table>
+      <thead>
+        <tr><th>सूची-I</th><th>सूची-II</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>(P) यदि \(|\vec{a}| = 3\), \(|\vec{b}| = 4\), और \(|\vec{a} + \vec{b}| = 5\), तो \(|\vec{a} - \vec{b}|\) बराबर है</td><td>(1) \(1\)</td></tr>
+        <tr><td>(Q) यदि \(\vec{a}, \vec{b}, \vec{c}\) परस्पर लंबवत एकांक सदिश हैं, तो \(|[\vec{a}\ \vec{b}\ \vec{c}]|\) बराबर है</td><td>(2) \(2\)</td></tr>
+        <tr><td>(R) यदि \(\vec{a} = \hat{i} + \hat{j}\), \(\vec{b} = \hat{j} + \hat{k}\), \(\vec{c} = \hat{k} + \hat{i}\), तो \([\vec{a}\ \vec{b}\ \vec{c}]\) बराबर है</td><td>(3) \(5\)</td></tr>
+        <tr><td>(S) यदि \(|\vec{a} \times \vec{b}| = 4\) और \(\vec{a} \cdot \vec{b} = 3\), तो \(|\vec{a}||\vec{b}|\) बराबर है</td><td>(4) \(0\)</td></tr>
+      </tbody>
+    </table>
+    <ul class="options-list">
+      <li>(A) P→3, Q→1, R→2, S→3</li>
+      <li>(B) P→3, Q→2, R→1, S→3</li>
+      <li>(C) P→1, Q→3, R→2, S→4</li>
+      <li>(D) P→2, Q→1, R→3, S→3</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+    <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong>
+      (P) समांतर चतुर्भुज नियम \(|\vec{a}+\vec{b}|^2 + |\vec{a}-\vec{b}|^2 = 2(|\vec{a}|^2 + |\vec{b}|^2)\) से, \(25 + |\vec{a}-\vec{b}|^2 = 50 \implies |\vec{a}-\vec{b}| = 5 \to (3)\)।<br>
+      (Q) तीन परस्पर लंबवत एकांक सदिश \(1\) आयतन का एकांक घन बनाते हैं, अतः \(|[\vec{a}\ \vec{b}\ \vec{c}]| = 1 \to (1)\)।<br>
+      (R) \([\hat{i}+\hat{j}\ \ \hat{j}+\hat{k}\ \ \hat{k}+\hat{i}] = 2[\hat{i}\ \hat{j}\ \hat{k}] = 2 \to (2)\)।<br>
+      (S) लाग्रांज सर्वसमिका से, \(|\vec{a}|^2|\vec{b}|^2 = |\vec{a}\times\vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = 16 + 9 = 25 \implies |\vec{a}||\vec{b}| = 5 \to (3)\)।</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 5: COMMON PITFALLS & REVISION RECAP -->
+  <h2>Common Pitfalls &amp; Revision Recap / सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+
+  <div class="block-card block-en">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Common Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Dividing by a vector:</strong> Vector division \(\vec{a}/\vec{b}\) is undefined; never cancel \(\vec{a}\) from \(\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}\) or \(\vec{a}\times\vec{b} = \vec{a}\times\vec{c}\) individually; you need <strong>both</strong> together (with \(\vec{a}\ne\vec{0}\)) to conclude \(\vec{b}=\vec{c}\).</li>
+      <li><strong>Associativity of cross product:</strong> Cross product is not associative; always check bracket placement in \(\vec{a}\times(\vec{b}\times\vec{c})\) vs. \((\vec{a}\times\vec{b})\times\vec{c}\).</li>
+      <li><strong>Absolute values for areas and volumes:</strong> Always take absolute values for geometric areas and volumes: \(V = |[\vec{a}\ \vec{b}\ \vec{c}]|\), \(V_T = \frac{1}{6}|[\vec{a}\ \vec{b}\ \vec{c}]|\).</li>
+      <li><strong>Two opposite unit normals:</strong> There are <strong>two</strong> opposite unit normals \(\pm\frac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\) to a plane.</li>
+    </ul>
+  </div>
+
+  <div class="block-card block-hi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h3>सामान्य त्रुटियाँ और प्रमुख सूत्र</h3>
+    <ul>
+      <li><strong>सदिश से भाग देना:</strong> सदिश भाग \(\vec{a}/\vec{b}\) अपरिभाषित है; कभी भी केवल \(\vec{a}\cdot\vec{b}=\vec{a}\cdot\vec{c}\) या केवल \(\vec{a}\times\vec{b}=\vec{a}\times\vec{c}\) से \(\vec{a}\) को न काटें; \(\vec{b}=\vec{c}\) सिद्ध करने के लिए <strong>दोनों</strong> (तथा \(\vec{a}\ne\vec{0}\)) आवश्यक हैं।</li>
+      <li><strong>सदिश गुणनफल की साहचर्यता:</strong> सदिश गुणनफल साहचर्य नहीं है: \(\vec{a}\times(\vec{b}\times\vec{c})\) और \((\vec{a}\times\vec{b})\times\vec{c}\) में कोष्ठकों का ध्यान रखें।</li>
+      <li><strong>क्षेत्रफल और आयतन के लिए निरपेक्ष मान:</strong> क्षेत्रफल और आयतन के लिए सदैव निरपेक्ष मान लें: \(V=|[\vec{a}\ \vec{b}\ \vec{c}]|\), \(V_T=\frac{1}{6}|[\vec{a}\ \vec{b}\ \vec{c}]|\)।</li>
+      <li><strong>दो विपरीत एकांक अभिलंब:</strong> किसी समतल के <strong>दो</strong> विपरीत एकांक अभिलंब \(\pm\frac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\) होते हैं।</li>
+    </ul>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Syllabus Coverage Checklist / पाठ्यक्रम कवरेज जाँच-सूची</h2>
+
+  <div class="block-card block-en">
+    <span class="lang-badge badge-en">English — Coverage Checklist</span>
+    <table>
+      <thead><tr><th>Syllabus Item &amp; Sub-concept</th><th>Concept Section</th><th>Worked Examples</th><th>Practice Questions</th></tr></thead>
+      <tbody>
+        <tr><td>1a. Vector addition (laws, triangle inequality)</td><td>Concept 1</td><td>Example 1, 3</td><td>Q1, Q5, Q15</td></tr>
+        <tr><td>1b. Scalar multiplication, collinearity, section formula</td><td>Concept 1</td><td>Example 1, 2</td><td>Q1, Q2, Q3</td></tr>
+        <tr><td>2a. Dot product &amp; geometrical interpretations</td><td>Concept 2</td><td>Example 2, 3, 6</td><td>Q3, Q4, Q5, Q6, Q8, Q9, Q13, Q15</td></tr>
+        <tr><td>2b. Cross product &amp; geometrical interpretations</td><td>Concept 3</td><td>Example 4, 6</td><td>Q5, Q7, Q8, Q9, Q15</td></tr>
+        <tr><td>3a. Scalar triple product &amp; geometrical interpretations</td><td>Concept 4</td><td>Example 5</td><td>Q10, Q11, Q14, Q15</td></tr>
+        <tr><td>3b. Vector triple product &amp; geometrical interpretations</td><td>Concept 4</td><td>Example 6</td><td>Q12, Q13, Q14</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block-card block-hi">
+    <span class="lang-badge badge-hi">हिन्दी — पाठ्यक्रम कवरेज जाँच-सूची</span>
+    <table>
+      <thead><tr><th>पाठ्यक्रम बिंदु और उप-अवधारणा</th><th>अवधारणा खंड</th><th>हल किए गए उदाहरण</th><th>अभ्यास प्रश्न</th></tr></thead>
+      <tbody>
+        <tr><td>1a. सदिश योग (नियम, त्रिभुज असमिका)</td><td>अवधारणा 1</td><td>उदाहरण 1, 3</td><td>Q1, Q5, Q15</td></tr>
+        <tr><td>1b. अदिश गुणन, संरेखता, विभाजन सूत्र</td><td>अवधारणा 1</td><td>उदाहरण 1, 2</td><td>Q1, Q2, Q3</td></tr>
+        <tr><td>2a. अदिश गुणनफल और ज्यामितीय व्याख्या</td><td>अवधारणा 2</td><td>उदाहरण 2, 3, 6</td><td>Q3, Q4, Q5, Q6, Q8, Q9, Q13, Q15</td></tr>
+        <tr><td>2b. सदिश गुणनफल और ज्यामितीय व्याख्या</td><td>अवधारणा 3</td><td>उदाहरण 4, 6</td><td>Q5, Q7, Q8, Q9, Q15</td></tr>
+        <tr><td>3a. अदिश त्रिक गुणनफल और ज्यामितीय व्याख्या</td><td>अवधारणा 4</td><td>उदाहरण 5</td><td>Q10, Q11, Q14, Q15</td></tr>
+        <tr><td>3b. सदिश त्रिक गुणनफल और ज्यामितीय व्याख्या</td><td>अवधारणा 4</td><td>उदाहरण 6</td><td>Q12, Q13, Q14</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

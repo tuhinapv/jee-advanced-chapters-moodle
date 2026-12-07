@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Some Basic Concepts of Chemistry — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --border: #cbd5e1;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+    }
+
+    html {
+      font-size: 16px;
+      color: var(--ink);
+      background-color: var(--surface-alt);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.62;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      background-color: var(--surface);
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .badge.teal {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99f6e4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.22;
+      margin: 6px 0 10px;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.42rem;
+      line-height: 1.3;
+      margin: 34px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 22px 0 10px;
+      color: #1e293b;
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin: 14px 0 6px;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0 0 12px;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+    }
+
+    .concept-block {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin: 22px 0;
+    }
+
+    .concept-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .concept-header h2 {
+      border-bottom: none;
+      margin: 0;
+      padding: 0;
+      font-size: 1.32rem;
+    }
+
+    .scope-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background-color: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .formula-card {
+      background-color: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .formula-card strong {
+      color: #1e3a8a;
+    }
+
+    .callout-note {
+      background-color: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .example-block {
+      background-color: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+
+    .example-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #115e59;
+      margin: 0 0 10px;
+    }
+
+    .question-block {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .q-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0 8px;
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    .solution-box {
+      background-color: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .diagram-figure {
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background-color: var(--surface-alt);
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .diagram-figure svg {
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.93rem;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html {
+        background-color: #ffffff;
+        font-size: 10.5pt;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block,
+      .example-block,
+      .question-block,
+      .diagram-figure,
+      .overview-box,
+      .formula-card,
+      .callout-note {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-wrapper">
+    <header class="tutorial-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced Standard</span>
+        <span class="badge teal">Physical Chemistry Foundations</span>
+      </div>
+      <h1>Some Basic Concepts of Chemistry</h1>
+      <p>A rigorous, exam-oriented tutorial bridging particulate matter, classical chemical laws, the mole concept, chemical formulae, quantitative stoichiometry, and solution concentration scales.</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Learning Objectives &amp; Chapter Overview</h3>
+      <p>Quantitative chemistry rests on a single central idea: chemical reactions occur between discrete particles (atoms, molecules, ions) in fixed stoichiometric ratios, whereas laboratory measurements record macroscopic mass, volume, and pressure. Mastering this chapter enables you to translate seamlessly between macroscopic measurements and microscopic particle counts.</p>
+      <ul>
+        <li>Distinguish atoms, discrete molecules, and ionic formula units, and compute relative and average atomic masses from isotopic data.</li>
+        <li>Evaluate Dalton's atomic theory alongside the classical laws of chemical combination, identifying both its explanatory power and its modern limitations.</li>
+        <li>Apply the mole concept across mass, particle number, ideal gas volume, and vapour density, including multicomponent mixtures.</li>
+        <li>Determine empirical and molecular formulae from elemental composition and combustion analysis.</li>
+        <li>Solve multi-step stoichiometry problems using balanced equations, limiting reagent analysis, percentage yield, eudiometry, and the Principle of Atom Conservation (POAC).</li>
+        <li>Define, interconvert, and apply mole fraction, molarity, molality, and normality, with explicit attention to temperature dependence and reaction-specific valence factors.</li>
+      </ul>
+    </section>
+
+    <main>
+      <!-- CONCEPT 1 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="concept-header">
+          <h2>1. Concept of Atoms, Molecules, and Formula Units</h2>
+          <span class="scope-tag">Syllabus Item 1</span>
+        </div>
+
+        <p>Macroscopic matter appears continuous, yet chemical behaviour is governed by discrete sub-microscopic entities. Understanding the exact distinction between an <strong>atom</strong>, a <strong>molecule</strong>, and a <strong>formula unit</strong> prevents common stoichiometric errors.</p>
+
+        <h3>1.1 Atoms and Molecules</h3>
+        <ul>
+          <li><strong>Atom:</strong> The smallest electrically neutral particle of an element that retains the chemical identity of that element and participates as a unit in chemical reactions. An atom consists of a dense positively charged nucleus (protons and neutrons) surrounded by electrons. Only noble gases (\(\mathrm{He}\), \(\mathrm{Ne}\), \(\mathrm{Ar}\), etc.) exist stably as free monoatomic species under ordinary conditions.</li>
+          <li><strong>Molecule:</strong> An electrically neutral, discrete aggregate of two or more atoms held together by covalent bonds, capable of independent existence in the gas, liquid, or molecular solid phase.
+            <ul>
+              <li><em>Homoatomic molecules</em> contain atoms of a single element (e.g., \(\mathrm{H_2}\), \(\mathrm{O_3}\), \(\mathrm{P_4}\), \(\mathrm{S_8}\)).</li>
+              <li><em>Heteroatomic molecules</em> contain atoms of two or more different elements (e.g., \(\mathrm{CO_2}\), \(\mathrm{H_2O}\), \(\mathrm{C_6H_{12}O_6}\)).</li>
+              <li><em>Atomicity</em> is the total number of atoms in one molecule (e.g., atomicity of \(\mathrm{S_8}\) is \(8\); atomicity of \(\mathrm{NH_3}\) is \(4\)).</li>
+            </ul>
+          </li>
+          <li><strong>Ions and Formula Units:</strong> Ionic solids such as \(\mathrm{NaCl}\) or \(\mathrm{CaCl_2}\) and covalent network solids such as \(\mathrm{SiO_2}\) do <em>not</em> form discrete molecules. Instead, they form extended three-dimensional lattices. The <strong>formula unit</strong> represents the simplest whole-number stoichiometric ratio of constituent ions or atoms in the crystal (e.g., one \(\mathrm{Ca^{2+}}\) ion per two \(\mathrm{Cl^-}\) ions in \(\mathrm{CaCl_2}\)).</li>
+        </ul>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="12" width="230" height="196" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="125" y="36" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Monoatomic Element (Ar)</text>
+            <circle cx="80" cy="95" r="18" fill="#2563EB"/>
+            <circle cx="165" cy="85" r="18" fill="#2563EB"/>
+            <circle cx="125" cy="145" r="18" fill="#2563EB"/>
+            <text x="125" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Independent single atoms</text>
+
+            <rect x="265" y="12" width="230" height="196" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="380" y="36" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Discrete Molecule (CO₂)</text>
+            <line x1="332" y1="108" x2="364" y2="108" stroke="#1E293B" stroke-width="3"/>
+            <line x1="332" y1="114" x2="364" y2="114" stroke="#1E293B" stroke-width="3"/>
+            <line x1="396" y1="108" x2="428" y2="108" stroke="#1E293B" stroke-width="3"/>
+            <line x1="396" y1="114" x2="428" y2="114" stroke="#1E293B" stroke-width="3"/>
+            <circle cx="322" cy="111" r="16" fill="#0D9488"/>
+            <circle cx="380" cy="111" r="18" fill="#1E293B"/>
+            <circle cx="438" cy="111" r="16" fill="#0D9488"/>
+            <text x="322" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#FFFFFF">O</text>
+            <text x="380" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#FFFFFF">C</text>
+            <text x="438" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#FFFFFF">O</text>
+            <text x="380" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Atomicity = 3; neutral unit</text>
+
+            <rect x="520" y="12" width="230" height="196" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="635" y="36" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Ionic Lattice (NaCl)</text>
+            <circle cx="585" cy="80" r="13" fill="#2563EB"/>
+            <circle cx="635" cy="80" r="17" fill="#0D9488"/>
+            <circle cx="685" cy="80" r="13" fill="#2563EB"/>
+            <circle cx="585" cy="130" r="17" fill="#0D9488"/>
+            <circle cx="635" cy="130" r="13" fill="#2563EB"/>
+            <circle cx="685" cy="130" r="17" fill="#0D9488"/>
+            <text x="585" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#FFFFFF">Na⁺</text>
+            <text x="635" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#FFFFFF">Cl⁻</text>
+            <text x="685" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#FFFFFF">Na⁺</text>
+            <text x="585" y="134" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#FFFFFF">Cl⁻</text>
+            <text x="635" y="134" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#FFFFFF">Na⁺</text>
+            <text x="685" y="134" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#FFFFFF">Cl⁻</text>
+            <text x="635" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Formula unit = 1 Na⁺ : 1 Cl⁻</text>
+          </svg>
+          <figcaption class="diagram-caption">Structural distinction between monoatomic species, discrete covalent molecules, and extended ionic lattices represented by formula units.</figcaption>
+        </figure>
+
+        <h3>1.2 Atomic Mass, Isotopic Average, and Formula Mass</h3>
+        <p>Because single atoms have masses of order \(10^{-27}\) to \(10^{-25}\,\mathrm{kg}\), chemistry uses a relative scale anchored to the carbon-12 isotope. One <strong>unified atomic mass unit</strong> (\(1\,\mathrm{u}\), historically called \(\mathrm{amu}\) or Dalton, \(\mathrm{Da}\)) is defined as exactly \(\frac{1}{12}\) of the mass of one unbound, neutral \({}^{12}\mathrm{C}\) atom in its nuclear and electronic ground state:</p>
+        <div class="formula-card">
+          \[1\,\mathrm{u} = \frac{m({}^{12}\mathrm{C})}{12} \approx 1.66054 \times 10^{-27}\,\mathrm{kg} = 1.66054 \times 10^{-24}\,\mathrm{g}\]
+        </div>
+        <p><strong>Relative Atomic Mass (\(A_r\)):</strong> A dimensionless ratio comparing the average mass of an atom of an element (weighted over its natural isotopes) to \(1\,\mathrm{u}\). If an element has isotopes with fractional abundances \(f_i\) (\(\sum_i f_i = 1\)) and isotopic masses \(m_i\) (in \(\mathrm{u}\)), the average atomic mass is:</p>
+        <div class="formula-card">
+          \[A_r = \sum_i f_i m_i\]
+        </div>
+        <p><strong>Molecular Mass vs. Formula Mass:</strong> Molecular mass is the sum of atomic masses of all atoms in one discrete molecule (e.g., \(\mathrm{H_2O}: 2(1.008) + 15.999 \approx 18.015\,\mathrm{u}\)). For ionic or network solids, the sum of atomic masses in one formula unit is properly called the <strong>formula mass</strong> (e.g., \(\mathrm{NaCl}: 22.99 + 35.45 = 58.44\,\mathrm{u}\)).</p>
+
+        <div class="callout-note">
+          <strong>Key Misconception:</strong> Mass number (\(A = Z + N\)) is always an exact integer counting nucleons, whereas relative isotopic mass (except for \({}^{12}\mathrm{C} = 12\) exactly) is slightly non-integer due to nuclear binding energy (mass defect) and the proton–neutron mass difference. Average atomic mass is further non-integer because of natural isotopic mixing (e.g., chlorine at \(35.45\,\mathrm{u}\)).
+        </div>
+      </section>
+
+      <!-- WORKED EXAMPLE 1 -->
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+        <div class="example-title">Worked Example 1: Determining Isotopic Abundance from Average Atomic Mass</div>
+        <p><strong>Problem:</strong> Naturally occurring copper consists of two stable isotopes, \({}^{63}\mathrm{Cu}\) (isotopic mass \(62.93\,\mathrm{u}\)) and \({}^{65}\mathrm{Cu}\) (isotopic mass \(64.93\,\mathrm{u}\)). If the average atomic mass of copper is \(63.55\,\mathrm{u}\), calculate the percentage natural abundance of \({}^{63}\mathrm{Cu}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Let the fractional abundance of \({}^{63}\mathrm{Cu}\) be \(f\). Since there are only two isotopes, the fractional abundance of \({}^{65}\mathrm{Cu}\) is \(1 - f\).</p>
+        \[A_r = f(62.93) + (1 - f)(64.93) = 63.55\]
+        \[64.93 - 2.00\,f = 63.55 \implies 2.00\,f = 1.38 \implies f = 0.69\]
+        <p><strong>Answer:</strong> The natural abundance of \({}^{63}\mathrm{Cu}\) is \(69.0\%\) (and that of \({}^{65}\mathrm{Cu}\) is \(31.0\%\)).</p>
+      </article>
+
+      <!-- CONCEPT 2 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+        <div class="concept-header">
+          <h2>2. Dalton's Atomic Theory and Laws of Chemical Combination</h2>
+          <span class="scope-tag">Syllabus Item 2</span>
+        </div>
+
+        <p>Before subatomic structure was discovered, John Dalton (1808) proposed an atomic model to unify the empirical laws of mass conservation and fixed combining ratios observed in chemical reactions.</p>
+
+        <h3>2.1 Core Postulates of Dalton's Atomic Theory</h3>
+        <ol>
+          <li>Matter consists of extremely small, indivisible particles called atoms.</li>
+          <li>All atoms of a given element are identical in mass, size, and chemical properties; atoms of different elements differ in mass and properties.</li>
+          <li>Compounds are formed when atoms of different elements combine in fixed, simple whole-number ratios.</li>
+          <li>In a chemical reaction, atoms are neither created nor destroyed; they are only rearranged, separated, or combined.</li>
+        </ol>
+
+        <h3>2.2 How Dalton's Theory Explains the Laws of Chemical Combination</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Law</th>
+              <th>Macroscopic Statement</th>
+              <th>Atomic Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Conservation of Mass</strong> (Lavoisier)</td>
+              <td>Total mass of products equals total mass of reactants in a closed system.</td>
+              <td>Atoms are conserved in number and mass during chemical rearrangement.</td>
+            </tr>
+            <tr>
+              <td><strong>Definite Proportions</strong> (Proust)</td>
+              <td>A pure compound always contains the same elements in the same fixed proportion by mass.</td>
+              <td>Each formula unit has a fixed number ratio of atoms of constant atomic masses.</td>
+            </tr>
+            <tr>
+              <td><strong>Multiple Proportions</strong> (Dalton)</td>
+              <td>When two elements form more than one compound, the masses of one element combining with a fixed mass of the other bear a simple whole-number ratio.</td>
+              <td>Atoms combine in different small integer ratios (e.g., \(\mathrm{CO}\) vs. \(\mathrm{CO_2}\) gives \(1:2\) for oxygen).</td>
+            </tr>
+            <tr>
+              <td><strong>Reciprocal Proportions</strong> (Richter)</td>
+              <td>The mass ratio in which two elements \(A\) and \(B\) separately combine with a fixed mass of element \(C\) is the same as (or a simple multiple of) the ratio in which \(A\) and \(B\) combine with each other.</td>
+              <td>Atomic combining capacities (valencies) govern fixed integer ratios across compounds.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2.3 Gay-Lussac's Law, Avogadro's Hypothesis, and Modern Limitations</h3>
+        <p>Dalton originally assumed that the simplest binary compound of hydrogen and oxygen was \(\mathrm{HO}\), which conflicted with Gay-Lussac's observation that \(2\) volumes of hydrogen gas react with \(1\) volume of oxygen gas to form \(2\) volumes of steam. <strong>Avogadro's hypothesis</strong> (equal volumes of all ideal gases at the same \(T\) and \(P\) contain equal numbers of <em>molecules</em>) resolved the paradox by distinguishing atoms from polyatomic molecules (\(\mathrm{H_2}\), \(\mathrm{O_2}\)): \(2\,\mathrm{H_2} + \mathrm{O_2} \to 2\,\mathrm{H_2O}\).</p>
+
+        <div class="callout-note">
+          <strong>Modern Modifications &amp; Limitations of Dalton's Theory:</strong>
+          <ul>
+            <li><em>Divisibility:</em> Atoms are composed of electrons, protons, and neutrons, and can be split or transmuted in nuclear reactions.</li>
+            <li><em>Isotopes:</em> Atoms of the same element can have different masses (e.g., \({}^{35}\mathrm{Cl}\) and \({}^{37}\mathrm{Cl}\)).</li>
+            <li><em>Isobars:</em> Atoms of different elements can have the same mass number (e.g., \({}^{40}\mathrm{Ar}\) and \({}^{40}\mathrm{Ca}\)).</li>
+            <li><em>Non-stoichiometric compounds (Berthollides):</em> Certain transition-metal solids exhibit variable, non-integer composition (e.g., wüstite, \(\mathrm{Fe_{0.95}O}\)), violating strict simple whole-number ratios.</li>
+            <li><em>Allotropes:</em> Identical atoms arranged differently yield distinct physical and chemical properties (e.g., diamond vs. graphite).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- WORKED EXAMPLE 2 -->
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+        <div class="example-title">Worked Example 2: Verifying the Law of Multiple Proportions</div>
+        <p><strong>Problem:</strong> A metal \(M\) forms two distinct oxides. Oxide I contains \(22.22\%\) oxygen by mass, whereas Oxide II contains \(30.00\%\) oxygen by mass. Show that these data obey the Law of Multiple Proportions and determine the simplest integer ratio of oxygen atoms per metal atom in Oxide II relative to Oxide I.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Take \(100\,\mathrm{g}\) of each oxide and compute the mass of oxygen combining with \(1.00\,\mathrm{g}\) of metal \(M\):</p>
+        <ul>
+          <li><strong>Oxide I:</strong> Mass of \(\mathrm{O} = 22.22\,\mathrm{g}\); mass of \(M = 100 - 22.22 = 77.78\,\mathrm{g}\).
+            \[r_1 = \frac{22.22}{77.78} = 0.2857\,\mathrm{g\ O\ per\ g}\ M\]</li>
+          <li><strong>Oxide II:</strong> Mass of \(\mathrm{O} = 30.00\,\mathrm{g}\); mass of \(M = 100 - 30.00 = 70.00\,\mathrm{g}\).
+            \[r_2 = \frac{30.00}{70.00} = 0.4286\,\mathrm{g\ O\ per\ g}\ M\]</li>
+        </ul>
+        <p>Taking the ratio \(r_1 : r_2\):</p>
+        \[\frac{r_1}{r_2} = \frac{0.2857}{0.4286} = \frac{2}{3}\]
+        <p><strong>Answer:</strong> The masses of oxygen combining with a fixed mass of \(M\) stand in the simple whole-number ratio \(2:3\) (consistent with formulae such as \(M\mathrm{O}\) and \(M_2\mathrm{O}_3\)), confirming the Law of Multiple Proportions.</p>
+      </article>
+
+      <!-- CONCEPT 3 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="concept-header">
+          <h2>3. The Mole Concept and Avogadro's Constant</h2>
+          <span class="scope-tag">Syllabus Item 3</span>
+        </div>
+
+        <p>Because individual atoms and molecules are far too small to count directly, chemistry uses the <strong>mole</strong> (\(\mathrm{mol}\)) as a counting unit—analogous to a dozen, but scaled to laboratory quantities.</p>
+
+        <h3>3.1 Definition and Core Conversions</h3>
+        <p>One mole is the amount of substance (\(n\)) containing exactly \(N_A = 6.02214076 \times 10^{23}\) specified elementary entities (atoms, molecules, ions, electrons, or formula units). In calculations, \(N_A \approx 6.022 \times 10^{23}\,\mathrm{mol^{-1}}\) is standard.</p>
+        <p>The <strong>molar mass</strong> (\(M\), in \(\mathrm{g\,mol^{-1}}\)) is the mass of \(1\,\mathrm{mol}\) of a substance. Numerically, \(M\) in \(\mathrm{g\,mol^{-1}}\) equals the relative atomic, molecular, or formula mass in \(\mathrm{u}\).</p>
+
+        <div class="formula-card">
+          \[n = \frac{w}{M} = \frac{N}{N_A} = \frac{V_{\mathrm{gas}}}{V_m}\quad (\text{ideal gas at fixed } T, P)\]
+          <p style="margin:6px 0 0; font-size:0.92rem;">Here \(w\) is sample mass (\(\mathrm{g}\)), \(M\) is molar mass (\(\mathrm{g\,mol^{-1}}\)), \(N\) is number of entities, \(V_{\mathrm{gas}}\) is gas volume (\(\mathrm{L}\)), and \(V_m\) is molar volume (\(\mathrm{L\,mol^{-1}}\)).</p>
+        </div>
+
+        <h3>3.2 Ideal Gas Molar Volume and Vapour Density</h3>
+        <ul>
+          <li><strong>Standard Temperature and Pressure (STP):</strong> Under the current IUPAC definition (\(273.15\,\mathrm{K}\), \(1\,\mathrm{bar} = 10^5\,\mathrm{Pa}\)), \(V_m \approx 22.71\,\mathrm{L\,mol^{-1}}\). Under the older convention (\(273.15\,\mathrm{K}\), \(1\,\mathrm{atm} = 1.01325\,\mathrm{bar}\)), \(V_m \approx 22.41\,\mathrm{L\,mol^{-1}}\). Always check which pressure standard a problem specifies; at arbitrary \(T, P\), use the ideal gas law \(PV = nRT\) (\(R = 0.0821\,\mathrm{L\,atm\,K^{-1}\,mol^{-1}} = 8.314\,\mathrm{J\,K^{-1}\,mol^{-1}}\)).</li>
+          <li><strong>Vapour Density (\(d_v\)):</strong> The ratio of the density of a gas to the density of \(\mathrm{H_2}\) gas at the same \(T\) and \(P\). By \(PV = \frac{w}{M}RT\), \(\rho = \frac{PM}{RT}\), so:
+            \[d_v = \frac{\rho_{\mathrm{gas}}}{\rho_{\mathrm{H_2}}} = \frac{M}{M_{\mathrm{H_2}}} = \frac{M}{2} \implies M = 2\,d_v\]
+            <em>Assumption:</em> Both gases behave ideally and \(M_{\mathrm{H_2}} \approx 2\,\mathrm{g\,mol^{-1}}\).</li>
+          <li><strong>Average Molar Mass of a Mixture (\(\bar{M}\)):</strong> For a mixture of components with moles \(n_i\), mole fractions \(x_i = n_i / \sum_j n_j\), and molar masses \(M_i\):
+            \[\bar{M} = \frac{\sum_i n_i M_i}{\sum_i n_i} = \sum_i x_i M_i\]</li>
+        </ul>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 760 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="295" y="75" width="170" height="72" rx="10" fill="#2563EB"/>
+            <text x="380" y="106" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">MOLES (n)</text>
+            <text x="380" y="128" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#DBEAFE">Central Counting Hub</text>
+
+            <rect x="25" y="81" width="165" height="60" rx="8" fill="#F8FAFC" stroke="#0D9488" stroke-width="2"/>
+            <text x="107" y="107" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Mass (w, g)</text>
+            <text x="107" y="127" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Macroscopic weighing</text>
+
+            <rect x="570" y="81" width="165" height="60" rx="8" fill="#F8FAFC" stroke="#0D9488" stroke-width="2"/>
+            <text x="652" y="107" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Entities (N)</text>
+            <text x="652" y="127" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Atoms, molecules, ions</text>
+
+            <rect x="275" y="170" width="210" height="50" rx="8" fill="#F8FAFC" stroke="#0D9488" stroke-width="2"/>
+            <text x="380" y="193" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Ideal Gas Volume (V, L)</text>
+            <text x="380" y="210" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">PV = nRT or V = n × Vm</text>
+
+            <line x1="190" y1="100" x2="295" y2="100" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="295,100 286,95 286,105" fill="#1E293B"/>
+            <text x="242" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">÷ M</text>
+
+            <line x1="295" y1="122" x2="190" y2="122" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="190,122 199,117 199,127" fill="#1E293B"/>
+            <text x="242" y="138" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">× M</text>
+
+            <line x1="465" y1="100" x2="570" y2="100" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="570,100 561,95 561,105" fill="#1E293B"/>
+            <text x="517" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">× NA</text>
+
+            <line x1="570" y1="122" x2="465" y2="122" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="465,122 474,117 474,127" fill="#1E293B"/>
+            <text x="517" y="138" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">÷ NA</text>
+
+            <line x1="360" y1="147" x2="360" y2="170" stroke="#1E293B" stroke-width="2"/>
+            <line x1="400" y1="147" x2="400" y2="170" stroke="#1E293B" stroke-width="2"/>
+            <text x="330" y="163" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">× Vm</text>
+            <text x="430" y="163" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">÷ Vm</text>
+
+            <text x="380" y="34" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">Never convert Mass directly to Volume or Entities without passing through Moles</text>
+          </svg>
+          <figcaption class="diagram-caption">The mole hub connecting macroscopic mass, gas volume, and microscopic particle counts.</figcaption>
+        </figure>
+      </section>
+
+      <!-- WORKED EXAMPLE 3 -->
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+        <div class="example-title">Worked Example 3: Average Molar Mass and Composition of a Gas Mixture</div>
+        <p><strong>Problem:</strong> A gaseous mixture of \(\mathrm{CO}\) (\(M = 28.0\,\mathrm{g\,mol^{-1}}\)) and \(\mathrm{CO_2}\) (\(M = 44.0\,\mathrm{g\,mol^{-1}}\)) has a vapour density of \(19.0\) relative to \(\mathrm{H_2}\) at the same temperature and pressure. Calculate the mole fraction and mass percentage of \(\mathrm{CO}\) in the mixture.</p>
+        <p><strong>Solution:</strong></p>
+        <p>First, convert vapour density to average molar mass:</p>
+        \[\bar{M} = 2\,d_v = 2 \times 19.0 = 38.0\,\mathrm{g\,mol^{-1}}\]
+        <p>Let the mole fraction of \(\mathrm{CO}\) be \(x\), so the mole fraction of \(\mathrm{CO_2}\) is \(1 - x\):</p>
+        \[\bar{M} = 28.0\,x + 44.0(1 - x) = 38.0\]
+        \[44.0 - 16.0\,x = 38.0 \implies 16.0\,x = 6.0 \implies x = 0.375\]
+        <p>In \(1.00\,\mathrm{mol}\) of mixture (total mass \(38.0\,\mathrm{g}\)), the mass of \(\mathrm{CO}\) is \(0.375 \times 28.0 = 10.5\,\mathrm{g}\):</p>
+        \[\%\,\mathrm{CO\ (by\ mass)} = \frac{10.5}{38.0} \times 100\% = 27.63\%\]
+        <p><strong>Answer:</strong> The mole fraction of \(\mathrm{CO}\) is \(0.375\) and its mass percentage is \(27.63\%\).</p>
+      </article>
+
+      <!-- CONCEPT 4 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="concept-header">
+          <h2>4. Chemical Formulae: Empirical, Molecular, and Structural</h2>
+          <span class="scope-tag">Syllabus Item 4</span>
+        </div>
+
+        <p>A chemical formula encodes elemental identity and atomic stoichiometry. Depending on the level of detail required, chemists use three distinct formula types:</p>
+        <ul>
+          <li><strong>Empirical Formula (EF):</strong> Gives the simplest positive whole-number ratio of atoms of each element in a compound (e.g., \(\mathrm{CH_2O}\) for glucose). For ionic and network solids, only the empirical formula (formula unit) is defined.</li>
+          <li><strong>Molecular Formula (MF):</strong> Gives the exact number of atoms of each element in one discrete molecule (e.g., \(\mathrm{C_6H_{12}O_6}\) for glucose). It is always an integer multiple of the empirical formula:
+            \[\mathrm{MF} = (\mathrm{EF})_k, \qquad k = \frac{M}{M_{\mathrm{EF}}} \in \{1, 2, 3, \dots\}\]</li>
+          <li><strong>Structural Formula:</strong> Shows how atoms are bonded to one another, distinguishing isomers that share the same molecular formula (e.g., ethanol \(\mathrm{CH_3CH_2OH}\) vs. dimethyl ether \(\mathrm{CH_3OCH_3}\), both \(\mathrm{C_2H_6O}\)).</li>
+        </ul>
+
+        <h3>4.1 Percentage Composition and Formula Determination</h3>
+        <p>From a known formula, the mass percentage of element \(X\) (appearing \(a\) times per formula unit) is:</p>
+        <div class="formula-card">
+          \[\%\,X = \frac{a \cdot A_r(X)}{M} \times 100\%\]
+        </div>
+        <p>Conversely, to determine the empirical formula from experimental mass percentages (or combustion data): (1) convert mass of each element to moles by dividing by \(A_r\); (2) divide all mole values by the smallest mole value; (3) multiply all resulting ratios by the smallest integer that converts every value to a whole number.</p>
+
+        <div class="callout-note">
+          <strong>JEE Advanced Pitfalls:</strong>
+          <ul>
+            <li><em>Do not round fractional ratios prematurely:</em> A ratio of \(1.33\) is \(4/3\) (multiply by \(3\)), and \(1.25\) is \(5/4\) (multiply by \(4\)); rounding \(1.33\) to \(1\) destroys the stoichiometry.</li>
+            <li><em>Minimum molecular mass:</em> If a macromolecule contains a trace element \(X\) at mass percentage \(p\%\), each molecule must contain at least \(1\) atom of \(X\), giving \(M_{\min} = \frac{100\,A_r(X)}{p}\).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- WORKED EXAMPLE 4 -->
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+        <div class="example-title">Worked Example 4: Combustion Analysis and Molecular Formula</div>
+        <p><strong>Problem:</strong> Complete combustion of \(0.90\,\mathrm{g}\) of an organic compound containing only \(\mathrm{C}\), \(\mathrm{H}\), and \(\mathrm{O}\) produces \(1.32\,\mathrm{g}\) of \(\mathrm{CO_2}\) and \(0.54\,\mathrm{g}\) of \(\mathrm{H_2O}\). At \(273\,\mathrm{K}\) and \(1\,\mathrm{atm}\) (assuming \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)), \(1.80\,\mathrm{g}\) of its vapour occupies \(448\,\mathrm{mL}\). Determine its empirical and molecular formulae.</p>
+        <p><strong>Solution:</strong></p>
+        <p>All \(\mathrm{C}\) in the compound goes to \(\mathrm{CO_2}\) (\(44\,\mathrm{g\,mol^{-1}}\)) and all \(\mathrm{H}\) goes to \(\mathrm{H_2O}\) (\(18\,\mathrm{g\,mol^{-1}}\)):</p>
+        \[n_{\mathrm{C}} = n_{\mathrm{CO_2}} = \frac{1.32}{44} = 0.030\,\mathrm{mol} \implies w_{\mathrm{C}} = 0.030 \times 12 = 0.36\,\mathrm{g}\]
+        \[n_{\mathrm{H}} = 2\,n_{\mathrm{H_2O}} = 2 \times \frac{0.54}{18} = 0.060\,\mathrm{mol} \implies w_{\mathrm{H}} = 0.060 \times 1 = 0.06\,\mathrm{g}\]
+        <p>Oxygen mass is found by difference from the sample mass:</p>
+        \[w_{\mathrm{O}} = 0.90 - (0.36 + 0.06) = 0.48\,\mathrm{g} \implies n_{\mathrm{O}} = \frac{0.48}{16} = 0.030\,\mathrm{mol}\]
+        <p>Mole ratio \(\mathrm{C} : \mathrm{H} : \mathrm{O} = 0.030 : 0.060 : 0.030 = 1 : 2 : 1\), so the empirical formula is \(\mathrm{CH_2O}\) (\(M_{\mathrm{EF}} = 30\,\mathrm{g\,mol^{-1}}\)).</p>
+        <p>From the vapour volume, \(n = \frac{0.448\,\mathrm{L}}{22.4\,\mathrm{L\,mol^{-1}}} = 0.020\,\mathrm{mol}\), giving \(M = \frac{1.80}{0.020} = 90\,\mathrm{g\,mol^{-1}}\). Thus \(k = \frac{90}{30} = 3\).</p>
+        <p><strong>Answer:</strong> Empirical formula is \(\mathrm{CH_2O}\); molecular formula is \(\mathrm{C_3H_6O_3}\).</p>
+      </article>
+
+      <!-- CONCEPT 5 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="5">
+        <div class="concept-header">
+          <h2>5. Balanced Chemical Equations and Quantitative Stoichiometry</h2>
+          <span class="scope-tag">Syllabus Item 5</span>
+        </div>
+
+        <p>A balanced chemical equation conserves both the number of atoms of every element and the net electric charge. For a general reaction \(a\,\mathrm{A} + b\,\mathrm{B} \to c\,\mathrm{C} + d\,\mathrm{D}\), the stoichiometric coefficients represent exact <strong>mole ratios</strong> of consumption and formation:</p>
+        <div class="formula-card">
+          \[\frac{\Delta n_{\mathrm{A}}}{a} = \frac{\Delta n_{\mathrm{B}}}{b} = \frac{\Delta n_{\mathrm{C}}}{c} = \frac{\Delta n_{\mathrm{D}}}{d}\]
+        </div>
+
+        <h3>5.1 Limiting Reagent, Percentage Yield, and Purity</h3>
+        <ul>
+          <li><strong>Limiting Reagent (LR):</strong> When reactants are not mixed in exact stoichiometric proportions, the reactant that is completely consumed first limits the maximum product yield. Never identify the LR by comparing raw masses; always compare the normalized mole ratio \(n_i / \nu_i\) (where \(\nu_i\) is the stoichiometric coefficient). The reactant with the <em>smallest</em> \(n_i / \nu_i\) is the LR.</li>
+          <li><strong>Percentage Yield (\(\eta\)):</strong> Real reactions often give less than the theoretical maximum due to side reactions or incomplete conversion: \(\eta = \frac{n_{\text{actual}}}{n_{\text{theoretical}}} \times 100\%\).</li>
+          <li><strong>Percentage Purity:</strong> Only the pure active mass of an impure sample participates in stoichiometry: \(w_{\text{pure}} = w_{\text{sample}} \times \frac{\%\text{ purity}}{100}\).</li>
+        </ul>
+
+        <h3>5.2 Principle of Atom Conservation (POAC)</h3>
+        <p>In multi-step or sequential reactions where intermediate steps are tedious to balance, <strong>POAC</strong> states that the total moles of any non-transmuting element entering a system must equal the total moles of that element leaving it, provided all sources and sinks of that atom are accounted for. For example, if \(\mathrm{KClO_3}\) decomposes completely to \(\mathrm{KCl}\) and \(\mathrm{O_2}\), conserving \(\mathrm{Cl}\) atoms gives \(1 \cdot n_{\mathrm{KClO_3}} = 1 \cdot n_{\mathrm{KCl}}\) directly.</p>
+
+        <h3>5.3 Gas-Phase Eudiometry</h3>
+        <p>For ideal gases measured at constant \(T\) and \(P\), \(V \propto n\), so stoichiometric coefficients also represent <strong>volume ratios</strong>. In combustion eudiometry, water formed typically condenses to liquid (negligible volume at \(298\,\mathrm{K}\)), \(\mathrm{CO_2}\) is selectively absorbed by aqueous \(\mathrm{KOH}\), and remaining \(\mathrm{O_2}\) can be absorbed by alkaline pyrogallol.</p>
+      </section>
+
+      <!-- WORKED EXAMPLE 5 -->
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+        <div class="example-title">Worked Example 5: Sequential Reactions and Percentage Yield via POAC</div>
+        <p><strong>Problem:</strong> Starting with \(10.0\,\mathrm{mol}\) of \(\mathrm{FeS_2}\), iron is oxidized to \(\mathrm{Fe_2O_3}\) in Step 1 with \(80\%\) yield. The resulting \(\mathrm{Fe_2O_3}\) is then reduced to metallic \(\mathrm{Fe}\) in Step 2 with \(75\%\) yield. Calculate the moles of \(\mathrm{Fe}\) obtained.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Apply POAC on \(\mathrm{Fe}\) atoms at each step:</p>
+        <ul>
+          <li><strong>Step 1 (\(\mathrm{FeS_2} \to \mathrm{Fe_2O_3}\)):</strong> \(1\,\mathrm{mol}\) of \(\mathrm{Fe_2O_3}\) contains \(2\,\mathrm{mol}\) of \(\mathrm{Fe}\). Theoretical \(\mathrm{Fe_2O_3} = \frac{10.0}{2} = 5.0\,\mathrm{mol}\). With \(80\%\) yield:
+            \[n_{\mathrm{Fe_2O_3}} = 5.0 \times 0.80 = 4.0\,\mathrm{mol}\]</li>
+          <li><strong>Step 2 (\(\mathrm{Fe_2O_3} \to \mathrm{Fe}\)):</strong> Theoretical \(\mathrm{Fe} = 2 \times 4.0 = 8.0\,\mathrm{mol}\). With \(75\%\) yield:
+            \[n_{\mathrm{Fe}} = 8.0 \times 0.75 = 6.0\,\mathrm{mol}\]</li>
+        </ul>
+        <p><strong>Answer:</strong> \(6.0\,\mathrm{mol}\) of metallic \(\mathrm{Fe}\) are produced.</p>
+      </article>
+
+      <!-- WORKED EXAMPLE 6 -->
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+        <div class="example-title">Worked Example 6: Hydrocarbon Formula by Gas-Phase Eudiometry</div>
+        <p><strong>Problem:</strong> \(20\,\mathrm{mL}\) of a gaseous hydrocarbon \(\mathrm{C}_x\mathrm{H}_y\) is exploded with \(120\,\mathrm{mL}\) of \(\mathrm{O_2}\) (excess) at \(298\,\mathrm{K}\) and \(1\,\mathrm{atm}\). After cooling back to \(298\,\mathrm{K}\) and \(1\,\mathrm{atm}\) (liquid water has negligible volume), the residual gas volume is \(80\,\mathrm{mL}\). Passing this gas through aqueous \(\mathrm{KOH}\) reduces the volume to \(20\,\mathrm{mL}\). Find \(\mathrm{C}_x\mathrm{H}_y\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>The balanced combustion equation is:</p>
+        \[\mathrm{C}_x\mathrm{H}_y(g) + \left(x + \frac{y}{4}\right)\mathrm{O_2}(g) \to x\,\mathrm{CO_2}(g) + \frac{y}{2}\,\mathrm{H_2O}(l)\]
+        <ul>
+          <li>Volume of \(\mathrm{CO_2}\) absorbed by \(\mathrm{KOH} = 80 - 20 = 60\,\mathrm{mL}\).</li>
+          <li>Volume of unreacted \(\mathrm{O_2} = 20\,\mathrm{mL}\), so \(\mathrm{O_2}\) consumed \(= 120 - 20 = 100\,\mathrm{mL}\).</li>
+        </ul>
+        <p>By Gay-Lussac's law of combining volumes at constant \(T, P\):</p>
+        \[x = \frac{V_{\mathrm{CO_2}}}{V_{\mathrm{C}_x\mathrm{H}_y}} = \frac{60}{20} = 3\]
+        \[x + \frac{y}{4} = \frac{V_{\mathrm{O_2}}}{V_{\mathrm{C}_x\mathrm{H}_y}} = \frac{100}{20} = 5 \implies 3 + \frac{y}{4} = 5 \implies y = 8\]
+        <p><strong>Answer:</strong> The hydrocarbon is \(\mathrm{C_3H_8}\) (propane).</p>
+      </article>
+
+      <!-- CONCEPT 6 -->
+      <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="6">
+        <div class="concept-header">
+          <h2>6. Solution Concentration: Mole Fraction, Molarity, Molality, and Normality</h2>
+          <span class="scope-tag">Syllabus Item 6</span>
+        </div>
+
+        <p>In a homogeneous binary solution, let component \(1\) denote the <strong>solvent</strong> (mass \(w_1\), molar mass \(M_1\), moles \(n_1\)) and component \(2\) denote the <strong>solute</strong> (mass \(w_2\), molar mass \(M_2\), moles \(n_2\)). Let \(V\) be the total solution volume (in \(\mathrm{L}\)) and \(\rho\) its density (in \(\mathrm{g\,mL^{-1}}\)).</p>
+
+        <h3>6.1 Definitions and Temperature Dependence</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Scale</th>
+              <th>Definition</th>
+              <th>Units</th>
+              <th>Temp. Dependent?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mole Fraction (\(x_i\))</strong></td>
+              <td>\(x_i = \dfrac{n_i}{\sum_j n_j}\), with \(\sum_i x_i = 1\)</td>
+              <td>Dimensionless</td>
+              <td>No (depends only on moles)</td>
+            </tr>
+            <tr>
+              <td><strong>Molarity (\(M\))</strong></td>
+              <td>\(M = \dfrac{n_2}{V}\)</td>
+              <td>\(\mathrm{mol\,L^{-1}}\)</td>
+              <td>Yes (\(V\) changes with \(T\))</td>
+            </tr>
+            <tr>
+              <td><strong>Molality (\(m\))</strong></td>
+              <td>\(m = \dfrac{n_2}{w_1\ (\mathrm{in\ kg})} = \dfrac{1000\,n_2}{w_1\ (\mathrm{in\ g})}\)</td>
+              <td>\(\mathrm{mol\,kg^{-1}}\)</td>
+              <td>No (depends only on masses)</td>
+            </tr>
+            <tr>
+              <td><strong>Normality (\(N\))</strong></td>
+              <td>\(N = \dfrac{n_{\mathrm{eq}}}{V} = n_f \cdot M\), where \(n_{\mathrm{eq}} = \dfrac{w_2}{E}\) and \(E = \dfrac{M_2}{n_f}\)</td>
+              <td>\(\mathrm{eq\,L^{-1}}\)</td>
+              <td>Yes (\(V\) changes with \(T\))</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>6.2 Dilution, Mixing, and the Valence Factor (\(n_f\))</h3>
+        <ul>
+          <li><strong>Dilution and Mixing:</strong> Adding pure solvent conserves solute moles: \(M_1 V_1 = M_2 V_2\). Mixing two solutions of the same non-reacting solute gives \(M_f = \frac{M_1 V_1 + M_2 V_2}{V_1 + V_2}\), assuming volumes are additive (valid for dilute ideal solutions; when densities differ significantly, conserve mass and divide by final density).</li>
+          <li><strong>Valence Factor (\(n_f\)) for Normality:</strong> Unlike molarity, normality is <em>reaction-dependent</em> because \(n_f\) depends on how a substance reacts:
+            <ul>
+              <li><em>Acids:</em> number of replaceable \(\mathrm{H^+}\) ions per molecule in the given reaction (e.g., \(\mathrm{H_3PO_3}\) is dibasic, max \(n_f = 2\); \(\mathrm{H_3PO_2}\) is monobasic, \(n_f = 1\)).</li>
+              <li><em>Bases:</em> number of replaceable \(\mathrm{OH^-}\) ions per formula unit.</li>
+              <li><em>Salts (non-redox):</em> total positive (or negative) ionic charge per formula unit (e.g., \(\mathrm{Al_2(SO_4)_3}\) has \(n_f = 6\)).</li>
+              <li><em>Redox species:</em> total electrons lost or gained per formula unit in the balanced half-reaction (e.g., \(\mathrm{MnO_4^- \to Mn^{2+}}\) in acidic medium has \(n_f = 5\); \(\mathrm{MnO_4^- \to MnO_2}\) in neutral/weakly basic medium has \(n_f = 3\)).</li>
+            </ul>
+            At the equivalence point of any reaction, equivalents of reactants are equal: \(N_1 V_1 = N_2 V_2\).</li>
+        </ul>
+
+        <h3>6.3 Exact Interconversion Relations</h3>
+        <p>To derive \(m\) from \(M\) and \(\rho\) (\(\mathrm{g\,mL^{-1}}\)): take \(1\,\mathrm{L}\) (\(1000\,\mathrm{mL}\)) of solution. Total mass is \(1000\rho\,\mathrm{g}\), solute mass is \(M \cdot M_2\,\mathrm{g}\), so solvent mass is \((1000\rho - M \cdot M_2)\,\mathrm{g}\):</p>
+        <div class="formula-card">
+          \[m = \frac{1000\,M}{1000\,\rho - M \cdot M_2} \qquad \text{and} \qquad m = \frac{1000\,x_2}{(1 - x_2)\,M_1}\]
+        </div>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 760 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="340" height="160" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+            <text x="190" y="46" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A">Volume-Based (Temp. Dependent)</text>
+            <rect x="45" y="68" width="130" height="44" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="110" y="95" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Molarity (M)</text>
+            <rect x="205" y="68" width="130" height="44" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="270" y="95" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Normality (N)</text>
+            <line x1="175" y1="90" x2="205" y2="90" stroke="#1E293B" stroke-width="2"/>
+            <text x="190" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">N = nf × M</text>
+            <text x="190" y="162" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Linked to mass scales via density (ρ)</text>
+
+            <rect x="400" y="20" width="340" height="160" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="570" y="46" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#115E59">Mass / Mole-Based (Temp. Independent)</text>
+            <rect x="425" y="68" width="130" height="44" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="490" y="95" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Molality (m)</text>
+            <rect x="585" y="68" width="130" height="44" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="650" y="95" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Mole Fraction (x)</text>
+            <line x1="555" y1="90" x2="585" y2="90" stroke="#1E293B" stroke-width="2"/>
+            <text x="570" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">Direct interconversion without ρ</text>
+            <text x="570" y="162" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Preferred for colligative properties</text>
+          </svg>
+          <figcaption class="diagram-caption">Classification of solution concentration scales by temperature dependence and density requirement.</figcaption>
+        </figure>
+      </section>
+
+      <!-- WORKED EXAMPLE 7 -->
+      <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+        <div class="example-title">Worked Example 7: Interconverting Molarity, Molality, Mole Fraction, and Normality</div>
+        <p><strong>Problem:</strong> An aqueous solution of \(\mathrm{H_2SO_4}\) (\(M_2 = 98\,\mathrm{g\,mol^{-1}}\)) is \(49\%\) by mass and has a density \(\rho = 1.40\,\mathrm{g\,mL^{-1}}\) at \(298\,\mathrm{K}\). Calculate its (a) molarity, (b) molality, (c) mole fraction of \(\mathrm{H_2SO_4}\), and (d) normality for complete neutralization by \(\mathrm{NaOH}\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Choose a basis of \(100\,\mathrm{g}\) of solution. Then \(w_2 = 49\,\mathrm{g}\) (\(\mathrm{H_2SO_4}\)) and \(w_1 = 51\,\mathrm{g} = 0.051\,\mathrm{kg}\) (\(\mathrm{H_2O}\), \(M_1 = 18\,\mathrm{g\,mol^{-1}}\)).</p>
+        \[n_2 = \frac{49}{98} = 0.50\,\mathrm{mol}, \qquad n_1 = \frac{51}{18} = 2.833\,\mathrm{mol}\]
+        \[V = \frac{100\,\mathrm{g}}{1.40\,\mathrm{g\,mL^{-1}}} = 71.43\,\mathrm{mL} = 0.07143\,\mathrm{L}\]
+        <ul>
+          <li><strong>(a) Molarity:</strong> \(M = \dfrac{0.50\,\mathrm{mol}}{100 / 1400\,\mathrm{L}} = 7.00\,\mathrm{mol\,L^{-1}}\).</li>
+          <li><strong>(b) Molality:</strong> \(m = \dfrac{0.50\,\mathrm{mol}}{0.051\,\mathrm{kg}} = 9.80\,\mathrm{mol\,kg^{-1}}\).</li>
+          <li><strong>(c) Mole fraction:</strong> \(x_2 = \dfrac{0.50}{0.50 + 2.833} = 0.150\).</li>
+          <li><strong>(d) Normality:</strong> For complete neutralization (\(\mathrm{H_2SO_4} + 2\,\mathrm{NaOH} \to \mathrm{Na_2SO_4} + 2\,\mathrm{H_2O}\)), \(n_f = 2\), so \(N = 2 \times 7.00 = 14.0\,\mathrm{eq\,L^{-1}}\).</li>
+        </ul>
+        <p><strong>Answer:</strong> \(M = 7.00\,\mathrm{mol\,L^{-1}}\), \(m = 9.80\,\mathrm{mol\,kg^{-1}}\), \(x_2 = 0.150\), \(N = 14.0\,\mathrm{eq\,L^{-1}}\).</p>
+      </article>
+
+      <!-- PRACTICE QUESTIONS -->
+      <section>
+        <h2>7. JEE Advanced Practice Questions</h2>
+        <p><em>Instructions:</em> These original practice questions are calibrated to JEE Advanced standards. Note the response type specified for each question: <strong>Single-Correct</strong> (exactly one option correct), <strong>Multiple-Correct</strong> (one or more than one option correct), <strong>Numerical Value</strong> (enter an exact integer or round to the stated decimal places), or <strong>Matching</strong> (match lists and select the correct code). Assume \(N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}\) unless stated otherwise.</p>
+
+        <!-- Q1 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+          <div class="q-meta">
+            <span class="q-num">Question 1</span>
+            <span class="q-tag">Single-Correct</span>
+            <span class="q-tag">Difficulty: Easy</span>
+          </div>
+          <p>Which statement accurately distinguishes the chemical representation \(\mathrm{CaCl_2}\) from \(\mathrm{CO_2}\)?</p>
+          <ul class="options-list">
+            <li>(A) \(\mathrm{CaCl_2}\) forms discrete triatomic molecules in the solid state, whereas \(\mathrm{CO_2}\) forms an extended ionic lattice.</li>
+            <li>(B) \(\mathrm{CaCl_2}\) represents a formula unit giving the simplest stoichiometric ratio of \(\mathrm{Ca^{2+}}\) and \(\mathrm{Cl^-}\) ions in an extended lattice, whereas \(\mathrm{CO_2}\) represents a discrete covalent molecule.</li>
+            <li>(C) One mole of \(\mathrm{CaCl_2}\) contains \(6.022 \times 10^{23}\) discrete \(\mathrm{CaCl_2}\) molecules.</li>
+            <li>(D) The formula mass of \(\mathrm{CaCl_2}\) is an exact integer because mass numbers are integers.</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Ionic solids such as \(\mathrm{CaCl_2}\) form three-dimensional crystal lattices rather than discrete molecules; hence \(\mathrm{CaCl_2}\) denotes a formula unit with a \(1:2\) ion ratio. By contrast, \(\mathrm{CO_2}\) consists of discrete triatomic covalent molecules. Option (D) is false because isotopic masses and natural isotopic mixtures yield non-integer relative atomic masses (e.g., \(\mathrm{Cl} = 35.45\,\mathrm{u}\)).
+          </div>
+        </article>
+
+        <!-- Q2 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1,3">
+          <div class="q-meta">
+            <span class="q-num">Question 2</span>
+            <span class="q-tag">Numerical Value (Exact Integer)</span>
+            <span class="q-tag">Difficulty: Medium</span>
+          </div>
+          <p>Calculate the total number of moles of neutrons present in \(100\,\mathrm{g}\) of pure heavy water, \(\mathrm{D_2O}\), assuming \(\mathrm{D} = {}^2_1\mathrm{H}\) (atomic mass \(2\,\mathrm{u}\)) and \(\mathrm{O} = {}^{16}_8\mathrm{O}\) (atomic mass \(16\,\mathrm{u}\)).</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 50</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Molar mass of \(\mathrm{D_2O} = 2(2) + 16 = 20\,\mathrm{g\,mol^{-1}}\). Thus, \(100\,\mathrm{g}\) corresponds to \(n = \frac{100}{20} = 5\,\mathrm{mol}\) of \(\mathrm{D_2O}\) molecules. Each \(\mathrm{D}\) atom has \(2 - 1 = 1\) neutron, and \({}^{16}_8\mathrm{O}\) has \(16 - 8 = 8\) neutrons, giving \(2(1) + 8 = 10\) neutrons per molecule. Total moles of neutrons \(= 5 \times 10 = 50\,\mathrm{mol}\).
+          </div>
+        </article>
+
+        <!-- Q3 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="2">
+          <div class="q-meta">
+            <span class="q-num">Question 3</span>
+            <span class="q-tag">Multiple-Correct</span>
+            <span class="q-tag">Difficulty: Easy</span>
+          </div>
+          <p>Which of the following statements regarding Dalton's atomic theory and its modern assessment are correct?</p>
+          <ul class="options-list">
+            <li>(A) Dalton's theory provides a microscopic explanation for the Law of Definite Proportions and the Law of Multiple Proportions.</li>
+            <li>(B) The discovery of isotopes contradicts Dalton's postulate that all atoms of a given element have identical mass.</li>
+            <li>(C) Non-stoichiometric solids such as \(\mathrm{Fe_{0.95}O}\) are fully consistent with Dalton's postulate of simple whole-number atomic ratios.</li>
+            <li>(D) Conservation of atoms in chemical reactions explains the Law of Conservation of Mass.</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> (A), (B), and (D) are correct. Option (C) is incorrect because non-stoichiometric compounds (berthollides) such as \(\mathrm{Fe_{0.95}O}\) exhibit defect-driven fractional ratios rather than simple whole-number ratios.
+          </div>
+        </article>
+
+        <!-- Q4 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="2,4">
+          <div class="q-meta">
+            <span class="q-num">Question 4</span>
+            <span class="q-tag">Numerical Value (Exact Integer)</span>
+            <span class="q-tag">Difficulty: Medium</span>
+          </div>
+          <p>An element \(X\) forms two oxides, \(A\) and \(B\). Oxide \(A\) contains \(50.0\%\) oxygen by mass and has the formula \(X\mathrm{O_2}\). Oxide \(B\) contains \(60.0\%\) oxygen by mass. Calculate the mass of oxygen (in \(\mathrm{g}\)) that combines with \(32\,\mathrm{g}\) of \(X\) in Oxide \(B\).</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 48</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> In Oxide \(A\) (\(X\mathrm{O_2}\)), \(50.0\%\) \(\mathrm{O}\) and \(50.0\%\) \(X\) means the mass of \(X\) equals the mass of two \(\mathrm{O}\) atoms, so \(A_r(X) = 32\). In Oxide \(B\), \(60.0\,\mathrm{g}\) of \(\mathrm{O}\) combines with \(40.0\,\mathrm{g}\) of \(X\). Therefore, with \(32\,\mathrm{g}\) of \(X\), the mass of \(\mathrm{O}\) is \(\frac{60.0}{40.0} \times 32 = 48\,\mathrm{g}\) (corresponding to \(X\mathrm{O_3}\), illustrating the Law of Multiple Proportions with a \(2:3\) oxygen ratio).
+          </div>
+        </article>
+
+        <!-- Q5 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="3">
+          <div class="q-meta">
+            <span class="q-num">Question 5</span>
+            <span class="q-tag">Single-Correct</span>
+            <span class="q-tag">Difficulty: Medium</span>
+          </div>
+          <p>At \(400\,\mathrm{K}\), \(\mathrm{PCl_5}(g)\) (\(M = 208.5\,\mathrm{g\,mol^{-1}}\)) partially dissociates into \(\mathrm{PCl_3}(g)\) and \(\mathrm{Cl_2}(g)\). If the vapour density of the equilibrium gas mixture relative to \(\mathrm{H_2}\) is \(69.5\), what is the degree of dissociation (\(\alpha\)) of \(\mathrm{PCl_5}\)?</p>
+          <ul class="options-list">
+            <li>(A) \(0.25\)</li>
+            <li>(B) \(0.40\)</li>
+            <li>(C) \(0.50\)</li>
+            <li>(D) \(0.67\)</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Average molar mass of the mixture is \(\bar{M} = 2\,d_v = 2 \times 69.5 = 139.0\,\mathrm{g\,mol^{-1}}\). For \(\mathrm{PCl_5} \rightleftharpoons \mathrm{PCl_3} + \mathrm{Cl_2}\), \(1\,\mathrm{mol}\) of \(\mathrm{PCl_5}\) produces \((1 + \alpha)\,\mathrm{mol}\) of gas while total mass remains \(M = 208.5\,\mathrm{g}\). Thus \(\bar{M} = \frac{M}{1 + \alpha} \implies 1 + \alpha = \frac{208.5}{139.0} = 1.50 \implies \alpha = 0.50\).
+          </div>
+        </article>
+
+        <!-- Q6 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="3">
+          <div class="q-meta">
+            <span class="q-num">Question 6</span>
+            <span class="q-tag">Numerical Value (Exact Integer)</span>
+            <span class="q-tag">Difficulty: Hard</span>
+          </div>
+          <p>A rigid \(24.63\,\mathrm{L}\) vessel at \(300\,\mathrm{K}\) contains a mixture of \(\mathrm{CH_4}\) (\(M = 16\,\mathrm{g\,mol^{-1}}\)) and \(\mathrm{O_2}\) (\(M = 32\,\mathrm{g\,mol^{-1}}\)) at a total pressure of \(2.0\,\mathrm{atm}\). If the total mass of the gas mixture is \(48.0\,\mathrm{g}\), calculate the mole percentage of \(\mathrm{CH_4}\) in the mixture. (Use \(R = 0.0821\,\mathrm{L\,atm\,K^{-1}\,mol^{-1}}\).)</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 50</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Total moles \(n = \frac{PV}{RT} = \frac{2.0 \times 24.63}{0.0821 \times 300} = \frac{49.26}{24.63} = 2.0\,\mathrm{mol}\). Let \(n_{\mathrm{CH_4}} = x\), so \(n_{\mathrm{O_2}} = 2.0 - x\). Mass balance gives \(16x + 32(2.0 - x) = 48.0 \implies 64.0 - 16x = 48.0 \implies x = 1.0\,\mathrm{mol}\). Hence, mole percentage of \(\mathrm{CH_4} = \frac{1.0}{2.0} \times 100 = 50\%\).
+          </div>
+        </article>
+
+        <!-- Q7 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="4">
+          <div class="q-meta">
+            <span class="q-num">Question 7</span>
+            <span class="q-tag">Numerical Value (Exact Integer)</span>
+            <span class="q-tag">Difficulty: Easy</span>
+          </div>
+          <p>A purified enzyme contains \(0.32\%\) sulfur by mass (\(A_r(\mathrm{S}) = 32\)). Calculate the minimum possible molar mass of this enzyme in \(\mathrm{g\,mol^{-1}}\).</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 10000</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Each molecule must contain at least one \(\mathrm{S}\) atom (\(32\,\mathrm{g\,mol^{-1}}\)). Thus \(\frac{32}{M_{\min}} \times 100 = 0.32 \implies M_{\min} = \frac{32 \times 100}{0.32} = 10000\,\mathrm{g\,mol^{-1}}\).
+          </div>
+        </article>
+
+        <!-- Q8 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="4,5">
+          <div class="q-meta">
+            <span class="q-num">Question 8</span>
+            <span class="q-tag">Single-Correct</span>
+            <span class="q-tag">Difficulty: Medium</span>
+          </div>
+          <p>Complete combustion of \(1.16\,\mathrm{g}\) of an organic compound containing only \(\mathrm{C}\), \(\mathrm{H}\), and \(\mathrm{O}\) produces \(2.64\,\mathrm{g}\) of \(\mathrm{CO_2}\) and \(1.08\,\mathrm{g}\) of \(\mathrm{H_2O}\). What is the empirical formula of the compound?</p>
+          <ul class="options-list">
+            <li>(A) \(\mathrm{C_2H_4O}\)</li>
+            <li>(B) \(\mathrm{C_3H_6O}\)</li>
+            <li>(C) \(\mathrm{C_3H_8O}\)</li>
+            <li>(D) \(\mathrm{C_4H_8O_2}\)</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> \(n_{\mathrm{C}} = \frac{2.64}{44} = 0.06\,\mathrm{mol}\) (\(w_{\mathrm{C}} = 0.72\,\mathrm{g}\)); \(n_{\mathrm{H}} = 2 \times \frac{1.08}{18} = 0.12\,\mathrm{mol}\) (\(w_{\mathrm{H}} = 0.12\,\mathrm{g}\)). By difference, \(w_{\mathrm{O}} = 1.16 - (0.72 + 0.12) = 0.32\,\mathrm{g}\), so \(n_{\mathrm{O}} = \frac{0.32}{16} = 0.02\,\mathrm{mol}\). Mole ratio \(\mathrm{C}:\mathrm{H}:\mathrm{O} = 0.06:0.12:0.02 = 3:6:1\), giving \(\mathrm{C_3H_6O}\).
+          </div>
+        </article>
+
+        <!-- Q9 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="5">
+          <div class="q-meta">
+            <span class="q-num">Question 9</span>
+            <span class="q-tag">Numerical Value (Exact Integer)</span>
+            <span class="q-tag">Difficulty: Medium</span>
+          </div>
+          <p>In the synthesis of ammonia, \(\mathrm{N_2}(g) + 3\,\mathrm{H_2}(g) \to 2\,\mathrm{NH_3}(g)\), \(84\,\mathrm{g}\) of \(\mathrm{N_2}\) (\(M = 28\,\mathrm{g\,mol^{-1}}\)) and \(12\,\mathrm{g}\) of \(\mathrm{H_2}\) (\(M = 2\,\mathrm{g\,mol^{-1}}\)) are reacted until the limiting reagent is completely consumed. Calculate the mass (in \(\mathrm{g}\)) of the excess reactant remaining unreacted.</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 28</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Initial moles: \(n_{\mathrm{N_2}} = \frac{84}{28} = 3.0\,\mathrm{mol}\), \(n_{\mathrm{H_2}} = \frac{12}{2} = 6.0\,\mathrm{mol}\). Comparing \(n_i / \nu_i\): \(3.0/1 = 3.0\) for \(\mathrm{N_2}\) and \(6.0/3 = 2.0\) for \(\mathrm{H_2}\), so \(\mathrm{H_2}\) is the limiting reagent. Moles of \(\mathrm{N_2}\) consumed \(= \frac{6.0}{3} = 2.0\,\mathrm{mol}\). Remaining \(\mathrm{N_2} = 3.0 - 2.0 = 1.0\,\mathrm{mol} = 28\,\mathrm{g}\).
+          </div>
+        </article>
+
+        <!-- Q10 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="5">
+          <div class="q-meta">
+            <span class="q-num">Question 10</span>
+            <span class="q-tag">Numerical Value (Exact Integer)</span>
+            <span class="q-tag">Difficulty: Hard</span>
+          </div>
+          <p>A \(250\,\mathrm{g}\) limestone sample containing \(80\%\) pure \(\mathrm{CaCO_3}\) by mass (with inert impurities) undergoes thermal decomposition (\(\mathrm{CaCO_3}(s) \to \mathrm{CaO}(s) + \mathrm{CO_2}(g)\)) with \(75\%\) yield. All evolved \(\mathrm{CO_2}\) is then reduced with excess carbon (\(\mathrm{CO_2}(g) + \mathrm{C}(s) \to 2\,\mathrm{CO}(g)\)) with \(50\%\) yield. Calculate the mass (in \(\mathrm{g}\)) of \(\mathrm{CO}\) (\(M = 28\,\mathrm{g\,mol^{-1}}\)) produced. (Use \(M_{\mathrm{CaCO_3}} = 100\,\mathrm{g\,mol^{-1}}\).)</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 42</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Pure \(\mathrm{CaCO_3}\) mass \(= 250 \times 0.80 = 200\,\mathrm{g}\), so \(n_{\mathrm{CaCO_3}} = \frac{200}{100} = 2.0\,\mathrm{mol}\). Moles of \(\mathrm{CO_2}\) formed \(= 2.0 \times 0.75 = 1.50\,\mathrm{mol}\). In the second step, \(1\,\mathrm{mol}\) \(\mathrm{CO_2}\) theoretically gives \(2\,\mathrm{mol}\) \(\mathrm{CO}\), so with \(50\%\) yield: \(n_{\mathrm{CO}} = 2 \times 1.50 \times 0.50 = 1.50\,\mathrm{mol}\). Mass of \(\mathrm{CO} = 1.50 \times 28 = 42\,\mathrm{g}\).
+          </div>
+        </article>
+
+        <!-- Q11 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="3,5">
+          <div class="q-meta">
+            <span class="q-num">Question 11</span>
+            <span class="q-tag">Multiple-Correct</span>
+            <span class="q-tag">Difficulty: Hard</span>
+          </div>
+          <p>\(10\,\mathrm{mL}\) of a gaseous hydrocarbon \(\mathrm{C}_x\mathrm{H}_y\) is mixed with \(60\,\mathrm{mL}\) of \(\mathrm{O_2}\) and ignited at \(298\,\mathrm{K}\), \(1\,\mathrm{atm}\). After cooling back to \(298\,\mathrm{K}\), \(1\,\mathrm{atm}\) (liquid water has negligible volume), the gaseous volume is \(45\,\mathrm{mL}\). Treatment with aqueous \(\mathrm{KOH}\) reduces the volume to \(15\,\mathrm{mL}\). Which of the following statements are correct?</p>
+          <ul class="options-list">
+            <li>(A) The molecular formula of the hydrocarbon is \(\mathrm{C_3H_6}\).</li>
+            <li>(B) \(15\,\mathrm{mL}\) of unreacted \(\mathrm{O_2}\) remains after combustion.</li>
+            <li>(C) The total volume contraction upon combustion and cooling (before \(\mathrm{KOH}\) treatment) is \(25\,\mathrm{mL}\).</li>
+            <li>(D) If the hydrocarbon were \(\mathrm{C_3H_8}\), \(45\,\mathrm{mL}\) of \(\mathrm{O_2}\) would suffice for complete combustion of \(10\,\mathrm{mL}\) of it.</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> \(V_{\mathrm{CO_2}} = 45 - 15 = 30\,\mathrm{mL}\), so \(x = \frac{30}{10} = 3\). Residual \(\mathrm{O_2} = 15\,\mathrm{mL}\), so \(V_{\mathrm{O_2, used}} = 60 - 15 = 45\,\mathrm{mL}\), giving \(x + \frac{y}{4} = \frac{45}{10} = 4.5 \implies y = 6\), i.e., \(\mathrm{C_3H_6}\). Initial gas volume was \(10 + 60 = 70\,\mathrm{mL}\), and post-cooling volume is \(45\,\mathrm{mL}\), so contraction is \(70 - 45 = 25\,\mathrm{mL}\). For \(\mathrm{C_3H_8}\), \(x + y/4 = 5\), requiring \(50\,\mathrm{mL}\) \(\mathrm{O_2}\), so (D) is false.
+          </div>
+        </article>
+
+        <!-- Q12 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="6">
+          <div class="q-meta">
+            <span class="q-num">Question 12</span>
+            <span class="q-tag">Single-Correct</span>
+            <span class="q-tag">Difficulty: Easy</span>
+          </div>
+          <p>Which pair of concentration scales remains invariant when the temperature of a homogeneous liquid solution is increased from \(298\,\mathrm{K}\) to \(318\,\mathrm{K}\) (assuming no evaporation or reaction)?</p>
+          <ul class="options-list">
+            <li>(A) Molarity and Normality</li>
+            <li>(B) Molality and Mole fraction</li>
+            <li>(C) Molarity and Molality</li>
+            <li>(D) Normality and Mole fraction</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Molality (moles of solute per \(\mathrm{kg}\) of solvent) and mole fraction (mole ratio) depend solely on masses and moles, which are temperature-independent. Molarity and normality depend on solution volume, which expands with temperature.
+          </div>
+        </article>
+
+        <!-- Q13 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="6">
+          <div class="q-meta">
+            <span class="q-num">Question 13</span>
+            <span class="q-tag">Numerical Value (Round to 2 Decimal Places)</span>
+            <span class="q-tag">Difficulty: Medium</span>
+          </div>
+          <p>An aqueous solution of glucose (\(\mathrm{C_6H_{12}O_6}\), \(M_2 = 180\,\mathrm{g\,mol^{-1}}\)) has a glucose mole fraction of \(0.10\). Calculate the molality (in \(\mathrm{mol\,kg^{-1}}\)) of this solution. (Use \(M_{\mathrm{H_2O}} = 18\,\mathrm{g\,mol^{-1}}\).)</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 6.17</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Using \(m = \frac{1000\,x_2}{(1 - x_2)\,M_1}\):
+            \[m = \frac{1000 \times 0.10}{0.90 \times 18} = \frac{100}{16.2} \approx 6.17\,\mathrm{mol\,kg^{-1}}\]
+          </div>
+        </article>
+
+        <!-- Q14 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="6">
+          <div class="q-meta">
+            <span class="q-num">Question 14</span>
+            <span class="q-tag">Numerical Value (Round to 2 Decimal Places)</span>
+            <span class="q-tag">Difficulty: Medium</span>
+          </div>
+          <p>\(200\,\mathrm{mL}\) of \(0.50\,\mathrm{M}\) \(\mathrm{HCl}\) is mixed with \(300\,\mathrm{mL}\) of \(1.50\,\mathrm{M}\) \(\mathrm{HCl}\), and distilled water is added to bring the final solution volume to \(1.00\,\mathrm{L}\). Calculate the molarity (in \(\mathrm{mol\,L^{-1}}\)) of the resulting \(\mathrm{HCl}\) solution.</p>
+          <div class="answer-box" data-tutorial-part="answer">Answer: 0.55</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> Total moles of \(\mathrm{HCl}\) \(= (0.200\,\mathrm{L} \times 0.50\,\mathrm{M}) + (0.300\,\mathrm{L} \times 1.50\,\mathrm{M}) = 0.10 + 0.45 = 0.55\,\mathrm{mol}\). Since the final volume is \(1.00\,\mathrm{L}\), \(M_f = \frac{0.55}{1.00} = 0.55\,\mathrm{mol\,L^{-1}}\).
+          </div>
+        </article>
+
+        <!-- Q15 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="6">
+          <div class="q-meta">
+            <span class="q-num">Question 15</span>
+            <span class="q-tag">Multiple-Correct</span>
+            <span class="q-tag">Difficulty: Hard</span>
+          </div>
+          <p>Consider a \(0.20\,\mathrm{M}\) aqueous solution of \(\mathrm{H_3PO_3}\) (phosphorous acid, a dibasic acid) and a \(0.10\,\mathrm{M}\) aqueous solution of \(\mathrm{KMnO_4}\). Which of the following statements are correct?</p>
+          <ul class="options-list">
+            <li>(A) For complete neutralization with \(\mathrm{NaOH}\), the normality of the \(0.20\,\mathrm{M}\) \(\mathrm{H_3PO_3}\) solution is \(0.40\,\mathrm{eq\,L^{-1}}\).</li>
+            <li>(B) In strongly acidic medium (\(\mathrm{MnO_4^-} \to \mathrm{Mn^{2+}}\)), the normality of the \(0.10\,\mathrm{M}\) \(\mathrm{KMnO_4}\) solution is \(0.50\,\mathrm{eq\,L^{-1}}\).</li>
+            <li>(C) \(20\,\mathrm{mL}\) of the \(0.10\,\mathrm{M}\) \(\mathrm{KMnO_4}\) solution in strongly acidic medium is chemically equivalent to \(50\,\mathrm{mL}\) of a \(0.20\,\mathrm{eq\,L^{-1}}\) reducing agent solution.</li>
+            <li>(D) For complete neutralization with \(\mathrm{NaOH}\), the normality of the \(0.20\,\mathrm{M}\) \(\mathrm{H_3PO_3}\) solution is \(0.60\,\mathrm{eq\,L^{-1}}\) because it has three hydrogen atoms.</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong> \(\mathrm{H_3PO_3}\) has two \(\mathrm{P-OH}\) bonds and one non-acidic \(\mathrm{P-H}\) bond, so \(n_f = 2\); thus \(N = 2 \times 0.20 = 0.40\,\mathrm{eq\,L^{-1}}\) ((A) is true, (D) is false). For \(\mathrm{MnO_4^- \to Mn^{2+}}\), \(\mathrm{Mn}\) changes from \(+7\) to \(+2\) (\(n_f = 5\)), so \(N = 5 \times 0.10 = 0.50\,\mathrm{eq\,L^{-1}}\) ((B) is true). Milliequivalents of \(\mathrm{KMnO_4} = 0.50 \times 20 = 10\,\mathrm{meq}\), matching \(0.20 \times 50 = 10\,\mathrm{meq}\) of reducing agent ((C) is true).
+          </div>
+        </article>
+
+        <!-- Q16 -->
+        <article class="question-block" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="3,5,6">
+          <div class="q-meta">
+            <span class="q-num">Question 16</span>
+            <span class="q-tag">Matching (Single-Correct)</span>
+            <span class="q-tag">Difficulty: Hard</span>
+          </div>
+          <p>Match each aqueous solution in Column I with its exact concentration property in Column II (at \(298\,\mathrm{K}\)):</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Column I (Solution Description)</th>
+                <th>Column II (Property)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P.</strong> \(18\,\mathrm{g}\) glucose (\(M = 180\,\mathrm{g\,mol^{-1}}\)) dissolved in \(100\,\mathrm{g}\) water</td>
+                <td><strong>1.</strong> Mole fraction of solute \(= 0.10\)</td>
+              </tr>
+              <tr>
+                <td><strong>Q.</strong> \(100\,\mathrm{mL}\) of \(0.50\,\mathrm{M}\) \(\mathrm{H_2SO_4}\) (complete neutralization)</td>
+                <td><strong>2.</strong> Molality \(= 1.0\,\mathrm{mol\,kg^{-1}}\)</td>
+              </tr>
+              <tr>
+                <td><strong>R.</strong> \(1.0\,\mathrm{mol}\) urea dissolved in \(9.0\,\mathrm{mol}\) water</td>
+                <td><strong>3.</strong> Molarity \(= 1.0\,\mathrm{mol\,L^{-1}}\)</td>
+              </tr>
+              <tr>
+                <td><strong>S.</strong> \(20\,\mathrm{g}\) \(\mathrm{NaOH}\) (\(M = 40\,\mathrm{g\,mol^{-1}}\)) in \(500\,\mathrm{mL}\) solution</td>
+                <td><strong>4.</strong> Normality \(= 1.0\,\mathrm{eq\,L^{-1}}\)</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="options-list">
+            <li>(A) P–2, Q–4, R–1, S–3</li>
+            <li>(B) P–3, Q–4, R–1, S–2</li>
+            <li>(C) P–2, Q–1, R–4, S–3</li>
+            <li>(D) P–4, Q–2, R–1, S–3</li>
+          </ul>
+          <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+          <div class="solution-box" data-tutorial-part="solution">
+            <strong>Solution:</strong>
+            <ul>
+              <li><strong>P:</strong> \(n_{\mathrm{glucose}} = 18/180 = 0.10\,\mathrm{mol}\) in \(0.10\,\mathrm{kg}\) water \(\implies m = 0.10/0.10 = 1.0\,\mathrm{mol\,kg^{-1}}\) (P–2).</li>
+              <li><strong>Q:</strong> \(\mathrm{H_2SO_4}\) has \(n_f = 2\) for complete neutralization \(\implies N = 2 \times 0.50 = 1.0\,\mathrm{eq\,L^{-1}}\) (Q–4).</li>
+              <li><strong>R:</strong> \(x_{\mathrm{urea}} = \frac{1.0}{1.0 + 9.0} = 0.10\) (R–1).</li>
+              <li><strong>S:</strong> \(n_{\mathrm{NaOH}} = 20/40 = 0.50\,\mathrm{mol}\) in \(0.50\,\mathrm{L}\) \(\implies M = 0.50/0.50 = 1.0\,\mathrm{mol\,L^{-1}}\) (S–3).</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- COMMON PITFALLS & REVISION RECAP -->
+      <section class="overview-box">
+        <h2>8. Common Pitfalls &amp; Concise Revision Recap</h2>
+        <ul>
+          <li><strong>STP Pressure Convention:</strong> Check whether a problem uses \(1\,\mathrm{bar}\) (\(V_m = 22.71\,\mathrm{L\,mol^{-1}}\)) or \(1\,\mathrm{atm}\) (\(V_m = 22.41\,\mathrm{L\,mol^{-1}}\)) at \(273.15\,\mathrm{K}\).</li>
+          <li><strong>Formula Units vs. Molecules:</strong> Never treat ionic crystal formulae (\(\mathrm{NaCl}\), \(\mathrm{CaCl_2}\)) as discrete covalent molecules.</li>
+          <li><strong>Limiting Reagent Selection:</strong> Always compare \(n_i / \nu_i\) (moles divided by stoichiometric coefficient), never raw masses.</li>
+          <li><strong>Molality Denominator:</strong> Molality uses the mass of the <em>solvent</em> in \(\mathrm{kg}\), not the total mass of the solution.</li>
+          <li><strong>Normality and \(n_f\):</strong> Equivalent mass and normality are not intrinsic constants of a substance; they depend on the specific acid–base or redox reaction.</li>
+          <li><strong>POAC Validity:</strong> Atom conservation applies only when no nuclear reaction occurs and every product containing the conserved atom is accounted for.</li>
+        </ul>
+      </section>
+
+      <!-- COVERAGE CHECKLIST -->
+      <section>
+        <h2>9. Syllabus Coverage Checklist</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Syllabus Item &amp; Concept</th>
+              <th>Teaching Section</th>
+              <th>Practice Questions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Concept of atoms and molecules (atoms, molecules, formula units, atomic/molecular mass)</td>
+              <td>Section 1 (concept-1), Example 1</td>
+              <td>Questions 1, 2</td>
+            </tr>
+            <tr>
+              <td>2. Dalton's atomic theory (postulates, laws of chemical combination, limitations)</td>
+              <td>Section 2 (concept-2), Example 2</td>
+              <td>Questions 3, 4</td>
+            </tr>
+            <tr>
+              <td>3. Mole concept (Avogadro constant, molar mass, gas volume, vapour density, mixtures)</td>
+              <td>Section 3 (concept-3), Example 3</td>
+              <td>Questions 2, 5, 6, 11, 16</td>
+            </tr>
+            <tr>
+              <td>4. Chemical formulae (empirical, molecular, structural, combustion analysis)</td>
+              <td>Section 4 (concept-4), Example 4</td>
+              <td>Questions 4, 7, 8</td>
+            </tr>
+            <tr>
+              <td>5. Balanced chemical equations (stoichiometry, limiting reagent, yield, POAC, eudiometry)</td>
+              <td>Section 5 (concept-5), Examples 5, 6</td>
+              <td>Questions 8, 9, 10, 11, 16</td>
+            </tr>
+            <tr>
+              <td>6a. Concentration: Mole fraction</td>
+              <td>Section 6 (concept-6), Example 7</td>
+              <td>Questions 12, 13, 16</td>
+            </tr>
+            <tr>
+              <td>6b. Concentration: Molarity</td>
+              <td>Section 6 (concept-6), Example 7</td>
+              <td>Questions 12, 14, 16</td>
+            </tr>
+            <tr>
+              <td>6c. Concentration: Molality</td>
+              <td>Section 6 (concept-6), Example 7</td>
+              <td>Questions 12, 13, 16</td>
+            </tr>
+            <tr>
+              <td>6d. Concentration: Normality</td>
+              <td>Section 6 (concept-6), Example 7</td>
+              <td>Questions 15, 16</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

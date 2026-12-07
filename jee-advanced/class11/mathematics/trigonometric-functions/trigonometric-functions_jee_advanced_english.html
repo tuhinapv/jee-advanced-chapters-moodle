@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trigonometric Functions — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 24px 48px 24px;
+      background-color: #FFFFFF;
+    }
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-radius: 4px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+    h1 {
+      margin: 6px 0 8px 0;
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #475569;
+    }
+    h2 {
+      margin: 34px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      font-size: 1.45rem;
+      color: #0F172A;
+    }
+    h3 {
+      margin: 22px 0 10px 0;
+      font-size: 1.18rem;
+      color: #1E293B;
+    }
+    h4 {
+      margin: 14px 0 8px 0;
+      font-size: 1.03rem;
+      color: #334155;
+    }
+    p {
+      margin: 0 0 12px 0;
+    }
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .prereq-box {
+      background-color: #F0FDFA;
+      border: 1px solid #CCFBF1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+    }
+    .concept-block {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      background-color: #FFFFFF;
+    }
+    .concept-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 8px;
+    }
+    .concept-title {
+      margin: 0;
+      font-size: 1.24rem;
+      color: #1E3A8A;
+    }
+    .item-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0F766E;
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+    .figure-wrap {
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      text-align: center;
+      max-width: 100%;
+    }
+    .figure-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .figure-caption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 600;
+    }
+    .example-card {
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background-color: #FAFCFF;
+    }
+    .example-title {
+      margin: 0 0 10px 0;
+      font-size: 1.1rem;
+      color: #1E40AF;
+    }
+    .question-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      background-color: #FFFFFF;
+      break-inside: avoid;
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    .question-num {
+      font-weight: 700;
+      color: #0F172A;
+      font-size: 1rem;
+    }
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+    .options-list li {
+      padding: 4px 0;
+    }
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #166534;
+    }
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 12px 14px 4px 14px;
+      margin-top: 10px;
+      border-radius: 0 0 6px 6px;
+    }
+    .pitfall-card {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .recap-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    @page {
+      size: A4;
+      margin: 16mm 14mm;
+    }
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 10.5pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-block, .example-card, .question-card, .pitfall-card, .figure-wrap {
+        break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced</span>
+        <span class="badge badge-teal">Mathematics — Class 11 &amp; 12</span>
+      </div>
+      <h1>Trigonometric Functions</h1>
+      <p class="subtitle">Periodicity, Graphs, Compound &amp; Multiple-Angle Identities, and General Solutions of Trigonometric Equations</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Exam Context &amp; Learning Objectives</h3>
+      <p>Trigonometric functions form the analytical backbone of coordinate geometry, calculus, complex numbers, and vectors in JEE Advanced. Rather than isolated formula memorization, problems test structural insight: recognizing hidden symmetries in periodic expressions, resolving quadrant signs in half-angle transformations, counting roots graphically, and avoiding domain loss or extraneous solutions when solving equations.</p>
+      <ul>
+        <li>Determine fundamental periods of trigonometric functions and their sums, products, and compositions, including symmetry-induced period reductions.</li>
+        <li>Sketch and interpret graphs, domains, ranges, asymptotes, and monotonicity of all six trigonometric functions and their transformed forms.</li>
+        <li>Derive and apply addition, subtraction, product-to-sum, sum-to-product, multiple-angle, and submultiple-angle identities with explicit domain and sign awareness.</li>
+        <li>Solve general and interval-constrained trigonometric equations rigorously using unit-circle symmetry, auxiliary angles, bounding, and domain verification.</li>
+      </ul>
+    </section>
+
+    <section class="prereq-box">
+      <h3>Brief Prerequisites</h3>
+      <p>This tutorial assumes familiarity with radian measure (\(180^\circ = \pi\text{ rad}\) — note that in all calculus and equation-solving contexts, angles are in radians unless marked with \(^\circ\)), the unit-circle definition of \(\sin\theta, \cos\theta, \tan\theta, \cot\theta, \sec\theta, \csc\theta\), quadrant sign rules, and the three fundamental Pythagorean identities:</p>
+      <p>\[\sin^2\theta + \cos^2\theta = 1, \qquad 1 + \tan^2\theta = \sec^2\theta \; \left(\theta \neq (2n+1)\frac{\pi}{2}\right), \qquad 1 + \cot^2\theta = \csc^2\theta \; (\theta \neq n\pi), \quad n \in \mathbb{Z}.\]</p>
+    </section>
+
+    <h2>Core Concepts &amp; Principles</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="concept-header">
+        <h3 class="concept-title">1. Periodicity of Trigonometric Functions</h3>
+        <span class="item-tag">Syllabus Item 1</span>
+      </div>
+      <p>A function \(f : D \to \mathbb{R}\) is <strong>periodic</strong> if there exists a positive real number \(T > 0\) such that \(x \in D \iff x + T \in D\) and</p>
+      <p>\[f(x + T) = f(x) \quad \text{for all } x \in D.\]</p>
+      <p>If a smallest such positive number \(T\) exists, it is called the <strong>fundamental period</strong> (or simply the period) of \(f\). Note that a constant function \(f(x) = c\) is periodic with every \(T > 0\) as a period, so it has <em>no fundamental period</em>.</p>
+
+      <h4>Fundamental Periods of Standard Trigonometric Functions</h4>
+      <ul>
+        <li>\(\sin x\), \(\cos x\), \(\sec x\), and \(\csc x\) each have fundamental period \(2\pi\).</li>
+        <li>\(\tan x\) and \(\cot x\) each have fundamental period \(\pi\).</li>
+      </ul>
+
+      <h4>Transformation Rules for Periodicity</h4>
+      <div class="formula-box">
+        <ol>
+          <li><strong>Linear scaling &amp; shifting:</strong> If \(f(x)\) has fundamental period \(T\), then \(g(x) = a\,f(bx + c) + d\) (for \(a \neq 0, b \neq 0\)) has fundamental period \(\dfrac{T}{|b|}\).</li>
+          <li><strong>Powers and absolute values:</strong>
+            <ul>
+              <li>\(|\sin x|, |\cos x|, |\sec x|, |\csc x|, |\tan x|, |\cot x|\) all have fundamental period \(\pi\).</li>
+              <li>For \(n \in \mathbb{N}\): \(\sin^{2n} x, \cos^{2n} x, \sec^{2n} x, \csc^{2n} x\) have period \(\pi\); \(\sin^{2n-1} x, \cos^{2n-1} x, \sec^{2n-1} x, \csc^{2n-1} x\) have period \(2\pi\); \(\tan^n x\) and \(\cot^n x\) have period \(\pi\) for all \(n \in \mathbb{N}\).</li>
+            </ul>
+          </li>
+          <li><strong>Sums, differences, products, and quotients (LCM Rule):</strong> If \(f_1(x)\) and \(f_2(x)\) have fundamental periods \(T_1\) and \(T_2\), and \(\dfrac{T_1}{T_2} \in \mathbb{Q}\), then \(T = \operatorname{LCM}(T_1, T_2)\) is a period of \(f_1 \pm f_2\), \(f_1 f_2\), and \(f_1 / f_2\) (on their common domain). For rational fractions \(\dfrac{p_1}{q_1}\) and \(\dfrac{p_2}{q_2}\) in lowest terms:
+            \[\operatorname{LCM}\left(\frac{p_1}{q_1}, \frac{p_2}{q_2}\right) = \frac{\operatorname{LCM}(p_1, p_2)}{\operatorname{HCF}(q_1, q_2)}.\]
+            If \(\dfrac{T_1}{T_2} \notin \mathbb{Q}\), the sum \(f_1(x) + f_2(x)\) is generally <strong>non-periodic</strong> (for example, \(\sin x + \cos(\sqrt{2}\,x)\) or \(\sin x + \sin(\pi x)\)).</li>
+        </ol>
+      </div>
+
+      <div class="note-box">
+        <strong>Crucial JEE Advanced Exception — Symmetry Reduction:</strong> The LCM rule gives <em>a</em> period, not always the <em>fundamental</em> period! Whenever two functions are related by a phase shift or complementary symmetry, cancellation can halve (or further divide) the period:
+        <ul>
+          <li>\(|\sin x| + |\cos x|\): Each term has period \(\pi\), so the LCM is \(\pi\). However, replacing \(x\) by \(x + \frac{\pi}{2}\) gives \(|\cos x| + |-\sin x| = |\sin x| + |\cos x|\). Thus the fundamental period is \(\dfrac{\pi}{2}\).</li>
+          <li>\(|\sin x| - |\cos x|\): Replacing \(x\) by \(x + \frac{\pi}{2}\) gives \(|\cos x| - |\sin x| = -(|\sin x| - |\cos x|)\), which is <em>not</em> the same function. Here the fundamental period remains \(\pi\).</li>
+          <li>\(\sin^4 x + \cos^4 x = 1 - \frac{1}{2}\sin^2(2x)\): Fundamental period is \(\dfrac{\pi}{2}\).</li>
+        </ul>
+        Always test submultiples of the LCM (such as \(T/2, T/3, T/4\)) when symmetric terms appear.
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="concept-header">
+        <h3 class="concept-title">2. Domains, Ranges, Symmetry, and Graphs</h3>
+        <span class="item-tag">Syllabus Item 1</span>
+      </div>
+      <p>Understanding the geometry of trigonometric graphs is essential for finding ranges, checking monotonicity, and counting solutions of equations of the form \(f(x) = g(x)\).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Domain (\(n \in \mathbb{Z}\))</th>
+            <th>Range</th>
+            <th>Period</th>
+            <th>Parity</th>
+            <th>Increasing on</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin x\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>\([-1, 1]\)</td>
+            <td>\(2\pi\)</td>
+            <td>Odd</td>
+            <td>\(\left[-\frac{\pi}{2}+2n\pi,\, \frac{\pi}{2}+2n\pi\right]\)</td>
+          </tr>
+          <tr>
+            <td>\(\cos x\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>\([-1, 1]\)</td>
+            <td>\(2\pi\)</td>
+            <td>Even</td>
+            <td>\([-\pi+2n\pi,\, 2n\pi]\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan x\)</td>
+            <td>\(\mathbb{R} \setminus \left\{(2n+1)\frac{\pi}{2}\right\}\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>\(\pi\)</td>
+            <td>Odd</td>
+            <td>\(\left(-\frac{\pi}{2}+n\pi,\, \frac{\pi}{2}+n\pi\right)\)</td>
+          </tr>
+          <tr>
+            <td>\(\cot x\)</td>
+            <td>\(\mathbb{R} \setminus \{n\pi\}\)</td>
+            <td>\(\mathbb{R}\)</td>
+            <td>\(\pi\)</td>
+            <td>Odd</td>
+            <td>Nowhere (strictly decreasing on each \((n\pi, (n+1)\pi)\))</td>
+          </tr>
+          <tr>
+            <td>\(\sec x\)</td>
+            <td>\(\mathbb{R} \setminus \left\{(2n+1)\frac{\pi}{2}\right\}\)</td>
+            <td>\((-\infty, -1] \cup [1, \infty)\)</td>
+            <td>\(2\pi\)</td>
+            <td>Even</td>
+            <td>\([2n\pi, \frac{\pi}{2}+2n\pi) \cup (\frac{\pi}{2}+2n\pi, \pi+2n\pi]\)</td>
+          </tr>
+          <tr>
+            <td>\(\csc x\)</td>
+            <td>\(\mathbb{R} \setminus \{n\pi\}\)</td>
+            <td>\((-\infty, -1] \cup [1, \infty)\)</td>
+            <td>\(2\pi\)</td>
+            <td>Odd</td>
+            <td>\([\frac{\pi}{2}+2n\pi, \pi+2n\pi) \cup (\pi+2n\pi, \frac{3\pi}{2}+2n\pi]\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Graphs of sine and cosine">
+          <rect x="0" y="0" width="640" height="240" fill="#FFFFFF"/>
+          <!-- Grid lines -->
+          <line x1="40" y1="45" x2="600" y2="45" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="40" y1="195" x2="600" y2="195" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="180" y1="25" x2="180" y2="215" stroke="#F1F5F9" stroke-width="1"/>
+          <line x1="460" y1="25" x2="460" y2="215" stroke="#F1F5F9" stroke-width="1"/>
+          <!-- Axes -->
+          <line x1="30" y1="120" x2="615" y2="120" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="320" y1="20" x2="320" y2="220" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Ticks -->
+          <g stroke="#1E293B" stroke-width="1.2">
+            <line x1="40" y1="116" x2="40" y2="124"/>
+            <line x1="110" y1="116" x2="110" y2="124"/>
+            <line x1="180" y1="116" x2="180" y2="124"/>
+            <line x1="250" y1="116" x2="250" y2="124"/>
+            <line x1="390" y1="116" x2="390" y2="124"/>
+            <line x1="460" y1="116" x2="460" y2="124"/>
+            <line x1="530" y1="116" x2="530" y2="124"/>
+            <line x1="600" y1="116" x2="600" y2="124"/>
+            <line x1="316" y1="45" x2="324" y2="45"/>
+            <line x1="316" y1="195" x2="324" y2="195"/>
+          </g>
+          <!-- Labels -->
+          <g font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">
+            <text x="40" y="137">−2π</text>
+            <text x="110" y="137">−3π/2</text>
+            <text x="180" y="137">−π</text>
+            <text x="250" y="137">−π/2</text>
+            <text x="311" y="135">0</text>
+            <text x="390" y="137">π/2</text>
+            <text x="460" y="137">π</text>
+            <text x="530" y="137">3π/2</text>
+            <text x="600" y="137">2π</text>
+            <text x="308" y="49">1</text>
+            <text x="306" y="199">−1</text>
+          </g>
+          <!-- y = sin x (blue) -->
+          <path d="M 40 120 C 62.8 81.6, 84.7 45, 110 45 C 135.3 45, 157.2 81.6, 180 120 C 202.8 158.4, 224.7 195, 250 195 C 275.3 195, 297.2 158.4, 320 120 C 342.8 81.6, 364.7 45, 390 45 C 415.3 45, 437.2 81.6, 460 120 C 482.8 158.4, 504.7 195, 530 195 C 555.3 195, 577.2 158.4, 600 120" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+          <!-- y = cos x (teal dashed) -->
+          <path d="M 40 45 C 65.3 45, 87.2 81.6, 110 120 C 132.8 158.4, 154.7 195, 180 195 C 205.3 195, 227.2 158.4, 250 120 C 272.8 81.6, 294.7 45, 320 45 C 345.3 45, 367.2 81.6, 390 120 C 412.8 158.4, 434.7 195, 460 195 C 485.3 195, 507.2 158.4, 530 120 C 552.8 81.6, 574.7 45, 600 45" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="6,3"/>
+          <!-- Legend -->
+          <line x1="430" y1="22" x2="455" y2="22" stroke="#2563EB" stroke-width="2.4"/>
+          <text x="460" y="26" font-family="sans-serif" font-size="12" fill="#1E293B">y = sin x</text>
+          <line x1="525" y1="22" x2="550" y2="22" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="6,3"/>
+          <text x="555" y="26" font-family="sans-serif" font-size="12" fill="#1E293B">y = cos x</text>
+        </svg>
+        <div class="figure-caption">Graphs of \(y = \sin x\) (solid blue, odd) and \(y = \cos x\) (dashed teal, even) on \([-2\pi, 2\pi]\). Notice \(\cos x = \sin(x + \pi/2)\).</div>
+      </div>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Graphs of tangent and cotangent">
+          <rect x="0" y="0" width="640" height="240" fill="#FFFFFF"/>
+          <!-- Left panel: y = tan x on [-pi, pi], center x=160 -->
+          <text x="160" y="20" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">y = tan x</text>
+          <line x1="30" y1="125" x2="290" y2="125" stroke="#1E293B" stroke-width="1.3"/>
+          <line x1="160" y1="30" x2="160" y2="220" stroke="#1E293B" stroke-width="1.3"/>
+          <!-- Asymptotes at -pi/2 (105) and pi/2 (215) -->
+          <line x1="105" y1="30" x2="105" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <line x1="215" y1="30" x2="215" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <g font-family="sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">
+            <text x="50" y="139">−π</text>
+            <text x="105" y="139">−π/2</text>
+            <text x="152" y="138">0</text>
+            <text x="215" y="139">π/2</text>
+            <text x="270" y="139">π</text>
+          </g>
+          <!-- tan branches -->
+          <path d="M 50 125 C 78 125, 95 95, 100 35" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <path d="M 110 215 C 115 155, 132 125, 160 125 C 188 125, 205 95, 210 35" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <path d="M 220 215 C 225 155, 242 125, 270 125" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+
+          <!-- Divider -->
+          <line x1="320" y1="15" x2="320" y2="225" stroke="#E2E8F0" stroke-width="1.5"/>
+
+          <!-- Right panel: y = cot x on [-pi, pi], center x=480 -->
+          <text x="480" y="20" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">y = cot x</text>
+          <line x1="350" y1="125" x2="610" y2="125" stroke="#1E293B" stroke-width="1.3"/>
+          <line x1="480" y1="30" x2="480" y2="220" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4,4"/>
+          <!-- Asymptotes at -pi (370), 0 (480), pi (590) -->
+          <line x1="370" y1="30" x2="370" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <line x1="590" y1="30" x2="590" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <g font-family="sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">
+            <text x="370" y="139">−π</text>
+            <text x="425" y="139">−π/2</text>
+            <text x="472" y="138">0</text>
+            <text x="535" y="139">π/2</text>
+            <text x="590" y="139">π</text>
+          </g>
+          <!-- cot branches -->
+          <path d="M 375 35 C 380 95, 397 125, 425 125 C 453 125, 470 155, 475 215" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <path d="M 485 35 C 490 95, 507 125, 535 125 C 563 125, 580 155, 585 215" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        </svg>
+        <div class="figure-caption">Graphs of \(y = \tan x\) (strictly increasing on each continuous branch) and \(y = \cot x\) (strictly decreasing on each continuous branch) with vertical asymptotes shown in dashed red.</div>
+      </div>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Graphs of secant and cosecant">
+          <rect x="0" y="0" width="640" height="240" fill="#FFFFFF"/>
+          <!-- Left panel: y = sec x on [-pi, pi], center x=160 -->
+          <text x="160" y="20" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">y = sec x</text>
+          <line x1="30" y1="125" x2="290" y2="125" stroke="#1E293B" stroke-width="1.3"/>
+          <line x1="160" y1="30" x2="160" y2="220" stroke="#1E293B" stroke-width="1.3"/>
+          <line x1="30" y1="95" x2="290" y2="95" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="30" y1="155" x2="290" y2="155" stroke="#E2E8F0" stroke-width="1"/>
+          <!-- Asymptotes at -pi/2 (105) and pi/2 (215) -->
+          <line x1="105" y1="30" x2="105" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <line x1="215" y1="30" x2="215" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <g font-family="sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">
+            <text x="50" y="139">−π</text>
+            <text x="105" y="139">−π/2</text>
+            <text x="152" y="138">0</text>
+            <text x="215" y="139">π/2</text>
+            <text x="270" y="139">π</text>
+            <text x="150" y="92">1</text>
+            <text x="148" y="165">−1</text>
+          </g>
+          <!-- sec branches -->
+          <path d="M 50 155 C 75 155, 92 175, 99 215" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <path d="M 111 35 C 118 75, 135 95, 160 95 C 185 95, 202 75, 209 35" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <path d="M 221 215 C 228 175, 245 155, 270 155" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+
+          <!-- Divider -->
+          <line x1="320" y1="15" x2="320" y2="225" stroke="#E2E8F0" stroke-width="1.5"/>
+
+          <!-- Right panel: y = csc x on [-pi, pi], center x=480 -->
+          <text x="480" y="20" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">y = csc x</text>
+          <line x1="350" y1="125" x2="610" y2="125" stroke="#1E293B" stroke-width="1.3"/>
+          <line x1="480" y1="30" x2="480" y2="220" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4,4"/>
+          <line x1="350" y1="95" x2="610" y2="95" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="350" y1="155" x2="610" y2="155" stroke="#E2E8F0" stroke-width="1"/>
+          <!-- Asymptotes at -pi (370), 0 (480), pi (590) -->
+          <line x1="370" y1="30" x2="370" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <line x1="590" y1="30" x2="590" y2="220" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>
+          <g font-family="sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">
+            <text x="370" y="139">−π</text>
+            <text x="425" y="139">−π/2</text>
+            <text x="472" y="138">0</text>
+            <text x="535" y="139">π/2</text>
+            <text x="590" y="139">π</text>
+            <text x="470" y="92">1</text>
+            <text x="468" y="165">−1</text>
+          </g>
+          <!-- csc branches -->
+          <path d="M 376 215 C 383 175, 400 155, 425 155 C 450 155, 467 175, 474 215" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <path d="M 486 35 C 493 75, 510 95, 535 95 C 560 95, 577 75, 584 35" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        </svg>
+        <div class="figure-caption">Graphs of \(y = \sec x\) and \(y = \csc x\) on \([-\pi, \pi]\). Both omit the open strip \((-1, 1)\) from their range.</div>
+      </div>
+
+      <h4>Graph Transformations &amp; Root-Counting Intuition</h4>
+      <p>Given \(y = f(x)\), the transformed graph \(y = A\,f(B(x - h)) + k\) (\(A, B \neq 0\)) is obtained by scaling horizontally by \(1/|B|\) (reflecting across the \(y\)-axis if \(B &lt; 0\)), shifting right by \(h\), scaling vertically by \(|A|\) (reflecting across the \(x\)-axis if \(A &lt; 0\)), and shifting up by \(k\). When counting solutions to \(f(x) = g(x)\) where \(f\) is oscillatory and \(g\) is monotonic (such as \(\sin x = x/10\)), restrict attention to the bounded rangeof \(f\), identify where \(|g(x)| \le 1\) (or the relevant bound), and count intersections on each period by checking endpoint values and concavity. Every root count should be verified at boundary points where tangency or endpoint coincidence can occur.</p>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="concept-header">
+        <h3 class="concept-title">3. Addition, Subtraction, and Transformation Formulae</h3>
+        <span class="item-tag">Syllabus Item 2</span>
+      </div>
+      <p>All compound-angle identities follow from the rotation matrix or the unit-circle distance formula for \(\cos(A - B)\):</p>
+
+      <div class="formula-box">
+        <h4>Compound-Angle Identities</h4>
+        <ul>
+          <li>\(\sin(A \pm B) = \sin A \cos B \pm \cos A \sin B\)</li>
+          <li>\(\cos(A \pm B) = \cos A \cos B \mp \sin A \sin B\)</li>
+          <li>\(\tan(A \pm B) = \dfrac{\tan A \pm \tan B}{1 \mp \tan A \tan B}\), valid when \(A, B, A \pm B \neq (2n+1)\dfrac{\pi}{2}\).</li>
+          <li>\(\cot(A \pm B) = \dfrac{\cot A \cot B \mp 1}{\cot B \pm \cot A}\), valid when \(A, B, A \pm B \neq n\pi\).</li>
+        </ul>
+      </div>
+
+      <h4>Useful Derived Identities &amp; Conditional Results</h4>
+      <ul>
+        <li><strong>Difference of squares:</strong>
+          \[\sin(A+B)\sin(A-B) = \sin^2 A - \sin^2 B = \cos^2 B - \cos^2 A\]
+          \[\cos(A+B)\cos(A-B) = \cos^2 A - \sin^2 B = \cos^2 B - \sin^2 A\]
+        </li>
+        <li><strong>Three-angle tangent identity:</strong> For \(A, B, C, A+B+C \neq (2n+1)\frac{\pi}{2}\),
+          \[\tan(A+B+C) = \frac{\tan A + \tan B + \tan C - \tan A \tan B \tan C}{1 - (\tan A \tan B + \tan B \tan C + \tan C \tan A)}.\]
+          In particular, if \(A + B + C = n\pi\) (\(n \in \mathbb{Z}\)), then \(\tan A + \tan B + \tan C = \tan A \tan B \tan C\). If \(A + B + C = (2n+1)\frac{\pi}{2}\), then \(\tan A \tan B + \tan B \tan C + \tan C \tan A = 1\).
+        </li>
+        <li><strong>Linear combination (Auxiliary Angle Method):</strong> For real constants \(a, b\) not both zero,
+          \[a\sin x + b\cos x = \sqrt{a^2 + b^2}\sin(x + \alpha) = \sqrt{a^2 + b^2}\cos(x - \beta),\]
+          where \(\cos\alpha = \dfrac{a}{\sqrt{a^2+b^2}}\), \(\sin\alpha = \dfrac{b}{\sqrt{a^2+b^2}}\) (and \(\cos\beta = \dfrac{b}{\sqrt{a^2+b^2}}\, \(\sin\beta = \dfrac{a}{\sqrt{a^2+b^2}}\)). Consequently,
+          \[-\sqrt{a^2+b^2} \le a\sin x + b\cos x \le \sqrt{a^2+b^2}.\]
+        </li>
+      </ul>
+
+      <div class="formula-box">
+        <h4>Product-to-Sum and Sum-to-Product Transformations</h4>
+        <p><strong>Product-to-Sum:</strong></p>
+        <ul>
+          <li>\(2\sin A\cos B = \sin(A+B) + \sin(A-B)\)</li>
+          <li>\(2\cos A\sin B = \sin(A+B) - \sin(A-B)\)</li>
+          <li>\(2\cos A\cos B = \cos(A+B) + \cos(A-B)\)</li>
+          <li>\(2\sin A\sin B = \cos(A-B) - \cos(A+B)\)</li>
+        </ul>
+        <p><strong>Sum-to-Product</strong> (setting \(C = A+B\), \(D = A-B\)):</p>
+        <ul>
+          <li>\(\sin C + \sin D = 2\sin\left(\dfrac{C+D}{2}\right)\cos\left(\dfrac{C-D}{2}\right)\)</li>
+          <li>\(\sin C - \sin D = 2\cos\left(\dfrac{C+D}{2}\right)\sin\left(\dfrac{C-D}{2}\right)\)</li>
+          <li>\(\cos C + \cos D = 2\cos\left(\dfrac{C+D}{2}\right)\cos\left(\dfrac{C-D}{2}\right)\)</li>
+          <li>\(\cos C - \cos D = -2\sin\left(\dfrac{C+D}{2}\right)\sin\left(\dfrac{C-D}{2}\right) = 2\sin\left(\dfrac{C+D}{2}\right)\sin\left(\dfrac{D-C}{2}\right)\)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="concept-header">
+        <h3 class="concept-title">4. Multiple-Angle and Submultiple-Angle Formulae</h3>
+        <span class="item-tag">Syllabus Item 2</span>
+      </div>
+      <p>Setting \(B = A\) (or \(B = 2A\)) in the addition formulae produces the double-angle, triple-angle, and half-angle identities.</p>
+
+      <div class="formula-box">
+        <h4>Double-Angle &amp; Power-Reduction Formulae</h4>
+        <ul>
+          <li>\(\sin 2\theta = 2\sin\theta\cos\theta = \dfrac{2\tan\theta}{1+\tan^2\theta}\) &nbsp;(tangent form valid for \(\theta \neq (2n+1)\frac{\pi}{2}\)).</li>
+          <li>\(\cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta = \dfrac{1-\tan^2\theta}{1+\tan^2\theta}\) &nbsp;(tangent form valid for \(\theta \neq (2n+1)\frac{\pi}{2}\)).</li>
+          <li>\(\tan 2\theta = \dfrac{2\tan\theta}{1-\tan^2\theta}\) &nbsp;(valid when \(\theta \neq (2n+1)\frac{\pi}{2}\) and \(2\theta \neq (2n+1)\frac{\pi}{2}\)).</li>
+          <li><strong>Power reduction:</strong> \(\sin^2\theta = \dfrac{1 - \cos 2\theta}{2}\), \(\quad \cos^2\theta = \dfrac{1 + \cos 2\theta}{2}\), \(\quad \tan^2\theta = \dfrac{1 - \cos 2\theta}{1 + \cos 2\theta}\).</li>
+        </ul>
+      </div>
+
+      <div class="formula-box">
+        <h4>Triple-Angle Formulae</h4>
+        <ul>
+          <li>\(\sin 3\theta = 3\sin\theta - 4\sin^3\theta\)</li>
+          <li>\(\cos 3\theta = 4\cos^3\theta - 3\cos\theta\)</li>
+          <li>\(\tan 3\theta = \dfrac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta}\) &nbsp;(valid when \(\theta, 3\theta \neq (2n+1)\frac{\pi}{2}\)).</li>
+        </ul>
+        <p><strong>Product identities derived from triple-angle formulae:</strong></p>
+        <ul>
+          <li>\(\sin\theta\,\sin\left(\frac{\pi}{3}-\theta\right)\sin\left(\frac{\pi}{3}+\theta\right) = \dfrac{1}{4}\sin 3\theta\)</li>
+          <li>\(\cos\theta\,\cos\left(\frac{\pi}{3}-\theta\right)\cos\left(\frac{\pi}{3}+\theta\right) = \dfrac{1}{4}\cos 3\theta\)</li>
+          <li>\(\tan\theta\,\tan\left(\frac{\pi}{3}-\theta\right)\tan\left(\frac{\pi}{3}+\theta\right) = \tan 3\theta\)</li>
+        </ul>
+      </div>
+
+      <h4>Submultiple (Half-Angle) Formulae &amp; Quadrant Sign Analysis</h4>
+      <p>Replacing \(\theta\) by \(\theta/2\) in the double-angle identities gives:</p>
+      <p>\[\sin\frac{\theta}{2} = \pm\sqrt{\frac{1-\cos\theta}{2}}, \qquad \cos\frac{\theta}{2} = \pm\sqrt{\frac{1+\cos\theta}{2}}, \qquad \tan\frac{\theta}{2} = \pm\sqrt{\frac{1-\cos\theta}{1+\cos\theta}} = \frac{1-\cos\theta}{\sin\theta} = \frac{\sin\theta}{1+\cos\theta}.\]</p>
+      <p>Note that \(\dfrac{1-\cos\theta}{\sin\theta}\) and \(\dfrac{\sin\theta}{1+\cos\theta}\) require no \(\pm\) sign ambiguity (where defined), because \(1 \pm \cos\theta \ge 0\).</p>
+
+      <div class="note-box">
+        <strong>Sign Resolution for \(\sin\frac{\theta}{2} \pm \cos\frac{\theta}{2}\):</strong> Using \(\left(\sin\frac{\theta}{2} \pm \cos\frac{\theta}{2}\right)^2 = 1 \pm \sin\theta\), we get
+        \[\sin\frac{\theta}{2} + \cos\frac{\theta}{2} = \pm\sqrt{1+\sin\theta} = \sqrt{2}\sin\left(\frac{\theta}{2}+\frac{\pi}{4}\right), \qquad \sin\frac{\theta}{2} - \cos\frac{\theta}{2} = \pm\sqrt{1-\sin\theta} = \sqrt{2}\sin\left(\frac{\theta}{2}-\frac{\pi}{4}\right).\]
+        The \(\pm\) sign depends on the quadrant of \(\dfrac{\theta}{2}\) (not \(\theta\)!). Always locate \(\dfrac{\theta}{2}\) on the unit circle before choosing \(+\) or \(-\).
+      </div>
+
+      <h4>Standard Exact Values for Submultiples</h4>
+      <ul>
+        <li>\(\sin 18^\circ = \cos 72^\circ = \dfrac{\sqrt{5}-1}{4}\), &nbsp;\(\cos 36^\circ = \sin 54^\circ = \dfrac{\sqrt{5}+1}{4}\). (Derived from \(2\theta + 3\theta = 90^\circ\) with \(\theta = 18^\circ\), giving \(\sin 2\theta = \cos 3\theta\).)</li>
+        <li>\(\sin 15^\circ = \cos 75^\circ = \dfrac{\sqrt{6}-\sqrt{2}}{4}\), &nbsp;\(\cos 15^\circ = \sin 75^\circ = \dfrac{\sqrt{6}+\sqrt{2}}{4}\), &nbsp;\(\tan 15^\circ = 2 - \sqrt{3}\), &nbsp;\(\tan 75^\circ = 2 + \sqrt{3}\).</li>
+        <li>\(\tan 22.5^\circ = \sqrt{2}-1\), &nbsp;\(\cot 22.5^\circ = \sqrt{2}+1\).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="concept-header">
+        <h3 class="concept-title">5. General Solutions of Trigonometric Equations</h3>
+        <span class="item-tag">Syllabus Item 3</span>
+      </div>
+      <p>Because trigonometric functions are periodic and many-to-one, an equation such as \(\sin\theta = k\) (with \(|k|\le 1\)) has infinitely many solutions. The <strong>principal solution</strong> lies in \([0, 2\pi)\) (or \([-\pi/2, \pi/2]\) for \(\sin,\tan\) and \([0,\pi]\) for \(\cos\)), while the <strong>general solution</strong> expresses all real solutions parameterized by \(n \in \mathbb{Z}\).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Equation</th>
+            <th>Condition</th>            <th>General Solution (\(n \in \mathbb{Z}\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(\sin\theta = 0\)</td>
+            <td>—</td>
+            <td>\(\theta = n\pi\)</td>
+          </tr>
+          <tr>
+            <td>\(\cos\theta = 0\)</td>
+            <td>—</td>
+            <td>\(\theta = (2n+1)\dfrac{\pi}{2}\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan\theta = 0\)</td>
+            <td>—</td>
+            <td>\(\theta = n\pi\)</td>
+          </tr>
+          <tr>
+            <td>\(\sin\theta = \sin\alpha\)</td>
+            <td>\(\alpha \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\)</td>
+            <td>\(\theta = n\pi + (-1)^n \alpha\)</td>
+          </tr>
+          <tr>
+            <td>\(\cos\theta = \cos\alpha\)</td>
+            <td>\(\alpha \in [0, \pi]\)</td>
+            <td>\(\theta = 2n\pi \pm \alpha\)</td>
+          </tr>
+          <tr>
+            <td>\(\tan\theta = \tan\alpha\)</td>
+            <td>\(\alpha \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)</td>
+            <td>\(\theta = n\pi + \alpha\)</td>
+          </tr>
+          <tr>
+            <td>\(\sin^2\theta = \sin^2\alpha\), \(\cos^2\theta = \cos^2\alpha\), or \(\tan^2\theta = \tan^2\alpha\)</td>
+            <td>\(\alpha \in \mathbb{R}\) (excluding \(\tan\) poles)</td>
+            <td>\(\theta = n\pi \pm \alpha\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Unit circle symmetry for general solutions">
+          <rect x="0" y="0" width="640" height="220" fill="#FFFFFF"/>
+          <!-- Left: sin theta = sin alpha -->
+          <text x="160" y="20" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">sin θ = sin α</text>
+          <circle cx="160" cy="118" r="72" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="70" y1="118" x2="250" y2="118" stroke="#1E293B" stroke-width="1.2"/>
+          <line x1="160" y1="32" x2="160" y2="204" stroke="#1E293B" stroke-width="1.2"/>
+          <!-- y = sin alpha line -->
+          <line x1="80" y1="78" x2="240" y2="78" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <!-- Radius vectors -->
+          <line x1="160" y1="118" x2="220" y2="78" stroke="#2563EB" stroke-width="2"/>
+          <line x1="160" y1="118" x2="100" y2="78" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="220" cy="78" r="4" fill="#2563EB"/>
+          <circle cx="100" cy="78" r="4" fill="#2563EB"/>
+          <text x="234" y="75" font-family="sans-serif" font-size="11" fill="#1E293B">α</text>
+          <text x="78" y="75" font-family="sans-serif" font-size="11" fill="#1E293B">π − α</text>
+          <text x="160" y="214" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">Same y-coordinate: θ = nπ + (−1)ⁿα</text>
+
+          <!-- Divider -->
+          <line x1="320" y1="12" x2="320" y2="212" stroke="#E2E8F0" stroke-width="1.5"/>
+
+          <!-- Right: cos theta = cos alpha -->
+          <text x="480" y="20" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">cos θ = cos α</text>
+          <circle cx="480" cy="118" r="72" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="390" y1="118" x2="570" y2="118" stroke="#1E293B" stroke-width="1.2"/>
+          <line x1="480" y1="32" x2="480" y2="204" stroke="#1E293B" stroke-width="1.2"/>
+          <!-- x = cos alpha line -->
+          <line x1="522" y1="38" x2="522" y2="198" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <!-- Radius vectors -->
+          <line x1="480" y1="118" x2="522" y2="60" stroke="#2563EB" stroke-width="2"/>
+          <line x1="480" y1="118" x2="522" y2="176" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="522" cy="60" r="4" fill="#2563EB"/>
+          <circle cx="522" cy="176" r="4" fill="#2563EB"/>
+          <text x="534" y="58" font-family="sans-serif" font-size="11" fill="#1E293B">+α</text>
+          <text x="534" y="182" font-family="sans-serif" font-size="11" fill="#1E293B">−α</text>
+          <text x="480" y="214" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">Same x-coordinate: θ = 2nπ ± α</text>
+        </svg>
+        <div class="figure-caption">Unit-circle geometric interpretation of \(\sin\theta = \sin\alpha\) (horizontal symmetry) and \(\cos\theta = \cos\alpha\) (vertical symmetry).</div>
+      </div>
+
+      <h4>Core Solution Strategies for JEE Advanced</h4>
+      <ol>
+        <li><strong>Factorization &amp; Sum-to-Product:</strong> Rewrite \(f(\theta) = 0\) as a product of elementary factors. Never cancel a common factor like \(\sin\theta\) or \(\cos\theta - 1\) from both sides; instead, factor it out so its roots are not lost.</li>
+        <li><strong>Auxiliary Angle Method:</strong> To solve \(a\cos\theta + b\sin\theta = c\) (\(a^2+b^2 > 0\)), divide by \(\sqrt{a^2+b^2}\) to get \(\cos(\theta - \alpha) = \dfrac{c}{\sqrt{a^2+b^2}}\). Real solutions exist if and only if \(|c| \le \sqrt{a^2+b^2}\).</li>
+        <li><strong>Bounding / Extreme-Value Method:</strong> When an equation equates a sum of sines/cosines to its maximum or minimum possible value (e.g., \(\sin x + \cos 2x = 2\)), each term must attain its extreme value simultaneously. Solve the resulting system of congruences.</li>
+        <li><strong>Domain &amp; Extraneous-Root Verification:</strong> Squaring both sides, multiplying by \(\cos\theta\), or converting to \(\tan(\theta/2)\) (which misses \(\theta = (2n+1)\pi\)) can introduce extraneous roots or lose valid roots. Always check candidate solutions against the original equation's domain (denominators \(\neq 0\), \(\tan/\sec\) poles excluded, radicands \(\ge 0\)).</li>
+      </ol>
+    </section>
+
+    <h2>Worked Examples</h2>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <h3 class="example-title">Example 1: Symmetry-Induced Period Reduction</h3>
+      <p><strong>Problem:</strong> Find the fundamental period of \(f(x) = \sin^4\left(\dfrac{\pi x}{3}\right) + \cos^4\left(\dfrac{\pi x}{3}\right) + |\tan(\pi x)|\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First simplify the fourth-power sum using \(\sin^2\theta + \cos^2\theta = 1\):</p>
+      <p>\[\sin^4\theta + \cos^4\theta = (\sin^2\theta + \cos^2\theta)^2 - 2\sin^2\theta\cos^2\theta = 1 - \frac{1}{2}\sin^2(2\theta) = \frac{3}{4} + \frac{1}{4}\cos(4\theta).\]</p>
+      <p>With \(\theta = \dfrac{\pi x}{3}\), the first two terms combine to \(g(x) = \dfrac{3}{4} + \dfrac{1}{4}\cos\left(\dfrac{4\pi x}{3}\right)\), whose fundamental period is</p>
+      <p>\[T_1 = \frac{2\pi}{4\pi/3} = \frac{3}{2}.\]</p>
+      <p>The third term is \(h(x) = |\tan(\pi x)|\). Since \(|\tan u|\) has fundamental period \(\pi\), \(h(x)\) has fundamental period</p>
+      <p>\[T_2 = \frac{\pi}{\pi} = 1.\]</p>
+      <p>Since \(\dfrac{T_1}{T_2} = \dfrac{3}{2} \in \mathbb{Q}\), the LCM of \(T_1 = \frac{3}{2}\) and \(T_2 = 1\) is</p>
+      <p>\[T = \operatorname{LCM}\left(\frac{3}{2}, \frac{1}{1}\right) = \frac{\operatorname{LCM}(3, 1)}{\operatorname{HCF}(2, 1)} = 3.\]</p>
+      <p>To verify \(3\) is the <em>fundamental</em> period, note that at \(x = 0\), \(f(0) = 1 + 0 = 1\). Any period \(T > 0\) of \(f\) must keep the poles of \(|\tan(\pi x)|\) invariant, so \(T\) must be an integer (\(T \in \{1, 2, 3, \dots\}\)). Checking \(T = 1\): \(g(x+1) = \frac{3}{4} + \frac{1}{4}\cos\left(\frac{4\pi x}{3} + \frac{4\pi}{3}\right) \neq g(x)\) in general (e.g., \(f(1) = \frac{3}{4} + \frac{1}{4}(-1/2) = \frac{5}{8} \neq f(0)\)). Similarly \(f(2) = \frac{5}{8} \neq f(0)\). Hence the fundamental period of \(f\) is \(3\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <h3 class="example-title">Example 2: Counting Roots Using Graph Intersection</h3>
+      <p><strong>Problem:</strong> Determine the total number of real solutions to the equation \(\sin x = \dfrac{x}{10}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(f(x) = \sin x\) and \(g(x) = \dfrac{x}{10}\). Since both \(\sin x\) and \(x/10\) are odd functions, \(x = 0\) is a solution, and for every positive solution \(x_0 > 0\), \(-x_0 < 0\) is also a solution.</p>
+      <p>For \(x > 0\), since \(|\sin x| \le 1\), any solution must satisfy \(\dfrac{x}{10} \le 1 \implies x \le 10\). Note that \(3\pi \approx 9.4248 &lt; 10 &lt; \dfrac{7\pi}{2} \approx 10.9956\).</p>
+      <ul>
+        <li>On \((0, \pi]\): At \(x \to 0^+\), \(\sin x \approx x &gt; x/10\). Since \(\sin x\) is concave down on \((0, \pi)\) and \(g(\pi) = \pi/10 &gt; 0 = \sin\pi\), there is exactly \(1\) intersection in \((0, \pi)\).</li>
+        <li>On \([\pi, 2\pi]\): \(\sin x \le 0\) while \(x/10 &gt; 0\), so \(0\) solutions.</li>
+        <li>On \([2\pi, 3\pi]\): \(\sin x \ge 0\) rises from \(0\) at \(2\pi\) to \(1\) at \(5\pi/2\) (where \(5\pi/20 = \pi/4 \approx 0.785 &lt; 1\)) and falls to \(0\) at \(3\pi\) (where \(3\pi/10 \approx 0.942 &gt; 0\)). By continuity and concavity, the line \(y = x/10\) cuts this arch at \(2\) points.</li>
+        <li>On \([3\pi, 10]\): \(\sin x \le 0\) while \(x/10 &gt; 0\), so \(0\) solutions.</li>
+      </ul>
+      <p>Thus there are \(1 + 2 = 3\) positive solutions, \(3\) negative solutions by odd symmetry, and \(x = 0\), giving a total of \(3 + 3 + 1 = 7\) real solutions.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <h3 class="example-title">Example 3: Telescoping Sum Using Compound-Angle Identities</h3>
+      <p><strong>Problem:</strong> Evaluate \(\displaystyle S = \sum_{k=1}^{15} \csc\left(\frac{k\pi}{18}\right)\csc\left(\frac{(k+1)\pi}{18}\right)\) in terms of \(\cot\) values.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(\alpha = \dfrac{\pi}{18}\). Observe that the difference of the two angles in the \(k\)-th term is \((k+1)\alpha - k\alpha = \alpha\). Multiply and divide by \(\sin\alpha\):</p>
+      <p>\[\csc(k\alpha)\csc((k+1)\alpha) = \frac{1}{\sin\alpha}\cdot \frac{\sin\big((k+1)\alpha - k\alpha\big)}{\sin(k\alpha)\sin((k+1)\alpha)} = \frac{1}{\sin\alpha}\left[\frac{\sin((k+1)\alpha)\cos(k\alpha) - \cos((k+1)\alpha)\sin(k\alpha)}{\sin(k\alpha)\sin((k+1)\alpha)}\right].\]</p>
+      <p>Splitting the fraction yields the telescoping identity:</p>
+      <p>\[\csc(k\alpha)\csc((k+1)\alpha) = \frac{1}{\sin\alpha}\big(\cot(k\alpha) - \cot((k+1)\alpha)\big).\]</p>
+      <p>Summing from \(k = 1\) to \(k = 15\):</p>
+      <p>\[S = \frac{1}{\sin(\pi/18)}\sum_{k=1}^{15}\left[\cot\left(\frac{k\pi}{18}\right) - \cot\left(\frac{(k+1)\pi}{18}\right)\right] = \frac{\cot(\pi/18) - \cot(16\pi/18)}{\sin(\pi/18)}.\]</p>
+      <p>Since \(\cot\left(\dfrac{16\pi}{18}\right) = \cot\left(\pi - \dfrac{2\pi}{18}\right) = -\cot\left(\dfrac{\pi}{9}\right)\), we obtain</p>
+      <p>\[S = \csc\left(\frac{\pi}{18}\right)\left[\cot\left(\frac{\pi}{18}\right) + \cot\left(\frac{\pi}{9}\right)\right].\]</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <h3 class="example-title">Example 4: Submultiple-Angle Simplification with Quadrant Constraints</h3>
+      <p><strong>Problem:</strong> If \(\theta \in \left(\dfrac{3\pi}{2}, 2\pi\right)\), simplify \(\dfrac{\sqrt{1 + \sin\theta} + \sqrt{1 - \sin\theta}}{\sqrt{1 + \sin\theta} - \sqrt{1 - \sin\theta}}\) into a single trigonometric function of \(\dfrac{\theta}{2}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(\theta \in \left(\dfrac{3\pi}{2}, 2\pi\right)\), we have \(\dfrac{\theta}{2} \in \left(\dfrac{3\pi}{4}, \pi\right)\), which lies in Quadrant II. In Quadrant II, \(\sin\frac{\theta}{2} &gt; 0\) and \(\cos\frac{\theta}{2} &lt; 0\), with \(|\cos\frac{\theta}{2}| &gt; \sin\frac{\theta}{2}\) (because \(\frac{\theta}{2} &gt; \frac{3\pi}{4}\)).</p>
+      <p>Therefore:</p>
+      <ul>
+        <li>\(\sin\dfrac{\theta}{2} + \cos\dfrac{\theta}{2} &lt; 0\), so \(\sqrt{1 + \sin\theta} = \left|\sin\dfrac{\theta}{2} + \cos\dfrac{\theta}{2}\right| = -\left(\sin\dfrac{\theta}{2} + \cos\dfrac{\theta}{2}\right)\).</li>
+        <li>\(\sin\dfrac{\theta}{2} - \cos\dfrac{\theta}{2} &gt; 0\), so \(\sqrt{1 - \sin\theta} = \left|\sin\dfrac{\theta}{2} - \cos\dfrac{\theta}{2}\right| = \sin\dfrac{\theta}{2} - \cos\dfrac{\theta}{2}\).</li>
+      </ul>
+      <p>Substituting these exact signed expressions:</p>
+      <p>\[\text{Numerator} = -\left(\sin\frac{\theta}{2} + \cos\frac{\theta}{2}\right) + \left(\sin\frac{\theta}{2} - \cos\frac{\theta}{2}\right) = -2\cos\frac{\theta}{2},\]</p>
+      <p>\[\text{Denominator} = -\left(\sin\frac{\theta}{2} + \cos\frac{\theta}{2}\right) - \left(\sin\frac{\theta}{2} - \cos\frac{\theta}{2}\right) = -2\sin\frac{\theta}{2}.\]</p>
+      <p>Dividing gives \(\dfrac{-2\cos(\theta/2)}{-2\sin(\theta/2)} = \cot\dfrac{\theta}{2}\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <h3 class="example-title">Example 5: General Solution by Factorization and Domain Check</h3>
+      <p><strong>Problem:</strong> Find the general solution of \(\tan\theta + \tan 2\theta + \sqrt{3}\tan\theta\tan 2\theta = \sqrt{3}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Rearrange the equation to isolate \(\tan\theta + \tan 2\theta\):</p>
+      <p>\[\tan\theta + \tan 2\theta = \sqrt{3}(1 - \tan\theta\tan 2\theta).\]</p>
+      <p>Before dividing by \(1 - \tan\theta\tan 2\theta\), check whether \(1 - \tan\theta\tan 2\theta = 0\) can be a solution. If \(1 - \tan\theta\tan 2\theta = 0\), the right-hand side is \(0\), which would force \(\tan\theta + \tan 2\theta = 0 \implies \tan 2\theta = -\tan\theta \implies 1 + \tan^2\theta = 0\), impossible for real \(\theta\).</p>
+      <p>Thus \(1 - \tan\theta\tan 2\theta \neq 0\), and dividing gives</p>
+      <p>\[\frac{\tan\theta + \tan 2\theta}{1 - \tan\theta\tan 2\theta} = \sqrt{3} \implies \tan 3\theta = \sqrt{3} = \tan\frac{\pi}{3}.\]</p>
+      <p>This yields \(3\theta = n\pi + \dfrac{\pi}{3}\), so \(\theta = \dfrac{n\pi}{3} + \dfrac{\pi}{9}\) (\(n \in \mathbb{Z}\)).</p>
+      <p><strong>Domain check:</strong> We require \(\theta \neq (2k+1)\dfrac{\pi}{2}\) and \(2\theta \neq (2k+1)\dfrac{\pi}{2}\).</p>
+      <ul>
+        <li>If \(\dfrac{n\pi}{3} + \dfrac{\pi}{9} = (2k+1)\dfrac{\pi}{2}\), then \(6n + 2 = 9(2k+1)\), impossible since the left-hand side is even and the right-hand side is odd.</li>
+        <li>If \(\dfrac{2n\pi}{3} + \dfrac{2\pi}{9} = (2k+1)\dfrac{\pi}{2}\), then \(12n + 4 = 9(2k+1)\), again impossible by parity.</li>
+      </ul>
+      <p>Hence all values \(\theta = \dfrac{n\pi}{3} + \dfrac{\pi}{9}\) (\(n \in \mathbb{Z}\)) are valid solutions.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <h3 class="example-title">Example 6: Extreme-Value (Bounding) Trigonometric Equation</h3>
+      <p><strong>Problem:</strong> Solve \(\sin 3x + \cos 2x = -2\) for \(x \in \mathbb{R}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(\sin 3x \ge -1\) and \(\cos 2x \ge -1\) for all \(x \in \mathbb{R}\), their sum equals \(-2\) if and only if both attain \(-1\) simultaneously:</p>
+      <p>\[\sin 3x = -1 \quad \text{and} \quad \cos 2x = -1.\]</p>
+      <p>From \(\sin 3x = -1\), we get \(3x = 2m\pi - \dfrac{\pi}{2} \implies x = \dfrac{(4m-1)\pi}{6}\) (\(m \in \mathbb{Z}\)).</p>
+      <p>From \(\cos 2x = -1\), we get \(2x = (2k+1)\pi \implies x = \dfrac{(2k+1)\pi}{2}\) (\(k \in \mathbb{Z}\)).</p>
+      <p>Equating the two expressions for \(x\):</p>
+      <p>\[\frac{(4m-1)\pi}{6} = \frac{(2k+1)\pi}{2} \implies 4m - 1 = 3(2k+1) = 6k + 3 \implies 4m = 6k + 4 \implies 2m = 3k + 2.\]</p>
+      <p>Since \(2m\) is even, \(3k + 2\) must be even, so \(k\) must be even. Let \(k = 2r\) (\(r \in \mathbb{Z}\)). Substituting back into \(x = \dfrac{(2k+1)\pi}{2}\) gives</p>
+      <p>\[x = \frac{(4r+1)\pi}{2} = 2r\pi + \frac{\pi}{2}, \quad r \in \mathbb{Z}.\]</p>
+      <p>Check: \(\sin(6r\pi + 3\pi/2) = -1\) and \(\cos(4r\pi + \pi) = -1\), so the sum is indeed \(-2\).</p>
+    </article>
+
+    <h2>Practice Questions (JEE Advanced Level)</h2>
+    <p><em>Instructions:</em> Each question below is an original practice problem. Single-correct questions have one best option; multiple-correct questions may have one or more correct options; numerical-value questions require an exact integer or decimal as specified.</p>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">
+        <span class="question-num">Question 1 (Single-Correct | Easy)</span>
+        <span class="item-tag">Syllabus Item 1</span>
+      </div>
+      <p>The fundamental period of the function \(f(x) = |\sin(2x)| + |\cos(2x)| + \tan\left(\dfrac{\pi x}{4}\right)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\dfrac{\pi}{4}\)</li>
+        <li>(B) \(4\)</li>
+        <li>(C) \(4\pi\)</li>
+        <li>(D) The function is non-periodic</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D) The function is non-periodic</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The term \(g(x) = |\sin(2x)| + |\cos(2x)|\) has fundamental period \(T_1 = \dfrac{\pi/2}{2} = \dfrac{\pi}{4}\), while \(h(x) = \tan\left(\dfrac{\pi x}{4}\right)\) has fundamental period \(T_2 = \dfrac{\pi}{\pi/4} = 4\). Since \(\dfrac{T_1}{T_2} = \dfrac{\pi}{16} \notin \mathbb{Q}\), there is no positive \(T\) that is an integer multiple of both \(\frac{\pi}{4}\) and \(4\). Specifically, any period of \(f\) must preserve the vertical asymptotes of \(\tan(\pi x/4)\), forcing \(T = 4k\) (\(k \in \mathbb{N}\)), at which \(g(x + 4k) \neq g(x)\) identically. Hence \(f\) is non-periodic.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">
+        <span class="question-num">Question 2 (Single-Correct | Medium)</span>
+        <span class="item-tag">Syllabus Item 1</span>
+      </div>
+      <p>Let \(f(x) = \cos^2 x + \cos^2\left(x + \dfrac{\pi}{3}\right) - \cos x\cos\left(x + \dfrac{\pi}{3}\right)\). Which of the following statements is true about \(f(x)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(f(x)\) has fundamental period \(\pi\)</li>
+        <li>(B) \(f(x)\) has fundamental period \(\dfrac{\pi}{2}\)</li>
+        <li>(C) \(f(x)\) is a constant function, so it has no fundamental period</li>
+        <li>(D) \(f(x)\) has fundamental period \(2\pi\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(f(x)\) is a constant function, so it has no fundamental period</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(u = \cos x\) and \(v = \cos(x + \pi/3)\). Using \(u^2 + v^2 - uv = (u - v)^2 + uv\), or directly converting to double angles:
+        \[\cos^2 x + \cos^2\left(x+\frac{\pi}{3}\right) = 1 + \frac{\cos 2x + \cos(2x + 2\pi/3)}{2} = 1 + \frac{1}{2}\cos\left(2x + \frac{\pi}{3}\right).\]
+        Also, \(\cos x\cos(x+\pi/3) = \frac{1}{2}\left[\cos\left(2x + \frac{\pi}{3}\right) + \cos\frac{\pi}{3}\right] = \frac{1}{2}\cos\left(2x + \frac{\pi}{3}\right) + \frac{1}{4}\).
+        Subtracting gives \(f(x) = 1 - \frac{1}{4} = \frac{3}{4}\) for all \(x \in \mathbb{R}\). A constant function has every \(T &gt; 0\) as a period and thus no fundamental period.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-meta">
+        <span class="question-num">Question 3 (Numerical Value | Medium)</span>
+        <span class="item-tag">Syllabus Item 1</span>
+      </div>
+      <p>Find the total number of real solutions of the equation \(|\cos x| = \dfrac{x}{7}\) for \(x \in [0, 7]\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 5</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The graph of \(y = |\cos x|\) has period \(\pi\), with arches from \(x = 0\) to \(\pi/2\) (decreasing from \(1\) to \(0\)), \(\pi/2\) to \(3\pi/2\) (symmetric arch peaking at \(1\) at \(x = \pi\)), and \(3\pi/2\) to \(5\pi/2\) (peaking at \(1\) at \(x = 2\pi\)). Note that \(2\pi \approx 6.283 &lt; 7 &lt; \frac{5\pi}{2} \approx 7.854\).
+        <br>Check each interval for intersections with \(y = x/7\):
+        <br>1. On \([0, \pi/2]\): \(|\cos 0| = 1 &gt; 0\) and \(|\cos(\pi/2)| = 0 &lt; \pi/14\). Strictly decreasing vs strictly increasing gives \(1\) root.
+        <br>2. On \([\pi/2, 3\pi/2]\): At \(\pi/2\), \(0 &lt; \pi/14\); at \(\pi\), \(1 &gt; \pi/7 \approx 0.449\); at \(3\pi/2\), \(0 &lt; 3\pi/14\). Thus \(2\) roots.
+        <br>3. On \([3\pi/2, 7]\): At \(3\pi/2\), \(0 &lt; 3\pi/14\); at \(2\pi\), \(1 &gt; 2\pi/7 \approx 0.898\); at \(7\), \(|\cos 7| &lt; 1 = 7/7\). Thus \(2\) roots (one on \([3\pi/2, 2\pi]\) and one on \([2\pi, 7]\)).
+        <br>Total solutions \(= 1 + 2 + 2 = 5\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-meta">
+        <span class="question-num">Question 4 (Multiple-Correct | Hard)</span>
+        <span class="item-tag">Syllabus Items 1, 2</span>
+      </div>
+      <p>Consider the function \(f(x) = \sin^6 x + \cos^6 x + k(\sin^4 x + \cos^4 x)\), where \(k \in \mathbb{R}\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) For \(k = -\dfrac{3}{2}\), \(f(x)\) is a constant function</li>
+        <li>(B) For \(k \neq -\dfrac{3}{2}\), the fundamental period of \(f(x)\) is \(\dfrac{\pi}{2}\)</li>
+        <li>(C) For \(k = 0\), the range of \(f(x)\) is \(\left[\dfrac{1}{4}, 1\right]\)</li>
+        <li>(D) For \(k = -1\), \(f(x) \le 0\) for all \(x \in \mathbb{R}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(t = \sin^2 x \cos^2 x = \dfrac{1}{4}\sin^2(2x) \in \left[0, \dfrac{1}{4}\right]\). Then \(\sin^4 x + \cos^4 x = 1 - 2t\) and \(\sin^6 x + \cos^6 x = 1 - 3t\). Thus:
+        \[f(x) = (1 - 3t) + k(1 - 2t) = (1 + k) - (3 + 2k)t.\]
+        - (A) If \(k = -3/2\), the coefficient of \(t\) vanishes, leaving \(f(x) = -1/2\) (constant). Correct.
+        <br>- (B) If \(k \neq -3/2\), \(f(x)\) is a non-constant linear function of \(t = \frac{1}{8}(1 - \cos 4x)\), whose fundamental period is \(\frac{2\pi}{4} = \frac{\pi}{2}\). Correct.
+        <br>- (C) For \(k = 0\), \(f(x) = 1 - 3t\). As \(t \in [0, 1/4]\), \(f(x) \in [1 - 3/4, 1] = [1/4, 1]\). Correct.
+        <br>- (D) For \(k = -1\), \(f(x) = -t \le 0\) for all \(x \in \mathbb{R}\). Correct.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">
+        <span class="question-num">Question 5 (Single-Correct | Easy)</span>
+        <span class="item-tag">Syllabus Item 2</span>
+      </div>
+      <p>If \(\alpha + \beta = \dfrac{\pi}{4}\), then the value of \((1 + \tan\alpha)(1 + \tan\beta)\) (where \(\tan\alpha, \tan\beta\) are defined) is:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(\sqrt{2}\)</li>
+        <li>(D) \(4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Taking \(\tan\) on \(\alpha + \beta = \frac{\pi}{4}\) gives \(\dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta} = 1\), so \(\tan\alpha + \tan\beta + \tan\alpha\tan\beta = 1\). Adding \(1\) to both sides yields \((1 + \tan\alpha)(1 + \tan\beta) = 2\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">
+        <span class="question-num">Question 6 (Numerical Value | Medium)</span>
+        <span class="item-tag">Syllabus Item 2</span>
+      </div>
+      <p>Evaluate \(16 \cos\left(\dfrac{\pi}{15}\right)\cos\left(\dfrac{2\pi}{15}\right)\cos\left(\dfrac{4\pi}{15}\right)\cos\left(\dfrac{8\pi}{15}\right)\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: -1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(P = \cos\left(\frac{\pi}{15}\right)\cos\left(\frac{2\pi}{15}\right)\cos\left(\frac{4\pi}{15}\right)\cos\left(\frac{8\pi}{15}\right)\). Multiply and divide by \(2\sin\left(\frac{\pi}{15}\right)\) repeatedly (doubling-angle telescoping):
+        \[16\sin\left(\frac{\pi}{15}\right)P = \sin\left(\frac{16\pi}{15}\right) = \sin\left(\pi + \frac{\pi}{15}\right) = -\sin\left(\frac{\pi}{15}\right).\]
+        Since \(\sin\left(\frac{\pi}{15}\right) \neq 0\), dividing gives \(16P = -1\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">
+        <span class="question-num">Question 7 (Single-Correct | Medium)</span>
+        <span class="item-tag">Syllabus Item 2</span>
+      </div>
+      <p>The maximum value of \(5\cos\theta + 3\cos\left(\theta + \dfrac{\pi}{3}\right) + 3\) for \(\theta \in \mathbb{R}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(10\)</li>
+        <li>(B) \(11\)</li>
+        <li>(C) \(13\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(10\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Expand \(\cos(\theta + \pi/3) = \frac{1}{2}\cos\theta - \frac{\sqrt{3}}{2}\sin\theta\):
+        \[5\cos\theta + 3\left(\frac{1}{2}\cos\theta - \frac{\sqrt{3}}{2}\sin\theta\right) + 3 = \frac{13}{2}\cos\theta - \frac{3\sqrt{3}}{2}\sin\theta + 3.\]
+        The amplitude of the trigonometric part is \(\sqrt{\left(\frac{13}{2}\right)^2 + \left(\frac{3\sqrt{3}}{2}\right)^2} = \sqrt{\frac{169 + 27}{4}} = \sqrt{\frac{196}{4}} = 7\). Thus the maximum value is \(7 + 3 = 10\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">
+        <span class="question-num">Question 8 (Multiple-Correct | Hard)</span>
+        <span class="item-tag">Syllabus Item 2</span>
+      </div>
+      <p>Let \(\alpha, \beta \in (0, \pi)\) satisfy \(\sin\alpha + \sin\beta = \dfrac{\sqrt{6}}{2}\) and \(\cos\alpha + \cos\beta = \dfrac{\sqrt{2}}{2}\). Which of the following is/are true?</p>
+      <ul class="options-list">
+        <li>(A) \(\cos\left(\dfrac{\alpha - \beta}{2}\right) = \dfrac{\sqrt{2}}{2}\)</li>
+        <li>(B) \(\tan\left(\dfrac{\alpha + \beta}{2}\right) = \sqrt{3}\)</li>
+        <li>(C) \(\cos(\alpha + \beta) = -\dfrac{1}{2}\)</li>
+        <li>(D) \(\sin(\alpha - \beta) = \pm 1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Squaring and adding the two equations gives \(2 + 2\cos(\alpha-\beta) = 2\), so \(\cos(\alpha-\beta)=0\). Since \(\alpha-\beta \in (-\pi,\pi)\), this gives \(\alpha-\beta=\pm\pi/2\), establishing (A) and (D). The sum-to-product identities give \(\tan((\alpha+\beta)/2)=\sqrt{3}\); with \((\alpha+\beta)/2\in(0,\pi)\), this yields \(\alpha+\beta=2\pi/3\), establishing (B) and (C). The two angles are \(\pi/12\) and \(7\pi/12\), both in the stated domain.</p>
+      </div>
+    </article>
+
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-meta">
+        <span class="question-num">Question 9 (Numerical Value | Hard)</span>
+        <span class="item-tag">Syllabus Item 2</span>
+      </div>
+      <p>Find the exact value of \(\tan^2\left(\dfrac{\pi}{9}\right) + \tan^2\left(\dfrac{2\pi}{9}\right) + \tan^2\left(\dfrac{4\pi}{9}\right)\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 33</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Observe that for \(\theta \in \left\{\frac{\pi}{9}, \frac{2\pi}{9}, \frac{4\pi}{9}\right\}\), \(3\theta \in \left\{\frac{\pi}{3}, \frac{2\pi}{3}, \frac{4\pi}{3}\right\}\), so \(\tan^2(3\theta) = 3\).
+        Using \(\tan 3\theta = \dfrac{3t - t^3}{1 - 3t^2}\) where \(t = \tan\theta\):
+        \[\frac{(3t - t^3)^2}{(1 - 3t^2)^2} = 3 \implies t^2(3 - t^2)^2 = 3(1 - 3t^2)^2.\]
+        Let \(u = t^2 = \tan^2\theta\). Then \(u(9 - 6u + u^2) = 3(1 - 6u + 9u^2)\), which expands to
+        \[u^3 - 33u^2 + 27u - 3 = 0.\]
+        Since \(\tan^2(\pi/9), \tan^2(2\pi/9), \tan^2(4\pi/9)\) are the three distinct roots of this cubic in \(u\), by Vieta's formulas their sum is \(33\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">
+        <span class="question-num">Question 10 (Single-Correct | Medium)</span>
+        <span class="item-tag">Syllabus Items 2, 3</span>
+      </div>
+      <p>The number of solutions of \(\sin x + \sin 3x + \sin 5x = 0\) in the interval \([0, \pi]\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(5\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(9\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(4\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Group \(\sin x + \sin 5x = 2\sin 3x \cos 2x\). The equation becomes
+        \[\sin 3x (2\cos 2x + 1) = 0.\]
+        Case 1: \(\sin 3x = 0 \implies x = \dfrac{n\pi}{3}\). In \([0, \pi]\), this gives \(x = 0, \dfrac{\pi}{3}, \dfrac{2\pi}{3}, \pi\) (\(4\) solutions).
+        <br>Case 2: \(\cos 2x = -\dfrac{1}{2} \implies 2x = 2m\pi \pm \dfrac{2\pi}{3} \implies x = m\pi \pm \dfrac{\pi}{3}\). In \([0, \pi]\), this gives \(x = \dfrac{\pi}{3}, \dfrac{2\pi}{3}\), which are already counted in Case 1!
+        <br>There are therefore \(4\) distinct solutions, so (C) is correct.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">
+        <span class="question-num">Question 11 (Single-Correct | Easy)</span>
+        <span class="item-tag">Syllabus Item 3</span>
+      </div>
+      <p>The general solution of \(2\sin^2\theta + \sqrt{3}\cos\theta + 1 = 0\) is (\(n \in \mathbb{Z}\)):</p>
+      <ul class="options-list">
+        <li>(A) \(\theta = 2n\pi \pm \dfrac{\pi}{6}\)</li>
+        <li>(B) \(\theta = 2n\pi \pm \dfrac{5\pi}{6}\)</li>
+        <li>(C) \(\theta = n\pi \pm \dfrac{\pi}{6}\)</li>
+        <li>(D) \(\theta = 2n\pi \pm \dfrac{2\pi}{3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\theta = 2n\pi \pm \dfrac{5\pi}{6}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Substitute \(\sin^2\theta = 1 - \cos^2\theta\):
+        \[2(1 - \cos^2\theta) + \sqrt{3}\cos\theta + 1 = 0 \implies 2\cos^2\theta - \sqrt{3}\cos\theta - 3 = 0.\]
+        Factoring: \((2\cos\theta + \sqrt{3})(\cos\theta - \sqrt{3}) = 0\). Since \(\cos\theta \le 1 &lt; \sqrt{3}\), we must have \(\cos\theta = -\dfrac{\sqrt{3}}{2} = \cos\left(\dfrac{5\pi}{6}\right)\), giving \(\theta = 2n\pi \pm \dfrac{5\pi}{6}\) (\(n \in \mathbb{Z}\)).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">
+        <span class="question-num">Question 12 (Numerical Value | Medium)</span>
+        <span class="item-tag">Syllabus Item 3</span>
+      </div>
+      <p>Find the number of solutions of \(\sin x + \cos x = \sqrt{2}\sin 2x\) in the interval \([0, 2\pi]\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using the auxiliary angle method, \(\sin x + \cos x = \sqrt{2}\sin\left(x + \dfrac{\pi}{4}\right)\). Thus:
+        \[\sqrt{2}\sin\left(x + \frac{\pi}{4}\right) = \sqrt{2}\sin 2x \implies \sin 2x = \sin\left(x + \frac{\pi}{4}\right).\]
+        Using \(\sin A = \sin B \implies A = n\pi + (-1)^n B\):
+        <br>For \(n = 2k\) (even): \(2x = 2k\pi + x + \frac{\pi}{4} \implies x = 2k\pi + \frac{\pi}{4}\). In \([0, 2\pi]\), this gives \(x = \frac{\pi}{4}\).
+        <br>For \(n = 2k + 1\) (odd): \(2x = (2k+1)\pi - x - \frac{\pi}{4} \implies 3x = 2k\pi + \frac{3\pi}{4} \implies x = \frac{2k\pi}{3} + \frac{\pi}{4}\).
+        <br>Testing \(k \in \mathbb{Z}\) in \([0, 2\pi]\):
+        \(k = 0 \implies \frac{\pi}{4}\) (already counted);
+        \(k = 1 \implies \frac{2\pi}{3} + \frac{\pi}{4} = \frac{11\pi}{12}\);
+        \(k = 2 \implies \frac{4\pi}{3} + \frac{\pi}{4} = \frac{19\pi}{12}\).
+        <br>For \(k = 3\), \(\frac{6\pi}{3} + \frac{\pi}{4} = \frac{9\pi}{4} &gt; 2\pi\); for \(k = -1\), \(-\frac{5\pi}{12} &lt; 0\).
+        <br>There are \(3\) distinct solutions: \(\frac{\pi}{4}, \frac{11\pi}{12}, \frac{19\pi}{12}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">
+        <span class="question-num">Question 13 (Multiple-Correct | Hard)</span>
+        <span class="item-tag">Syllabus Items 2, 3</span>
+      </div>
+      <p>Consider the equation \(\sec^2 x - \tan x = 1\) for \(x \in [0, 2\pi]\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) All solutions satisfy \(\tan x \in \{0, 1\}\)</li>
+        <li>(B) The equation has \(4\) distinct solutions in \([0, 2\pi]\)</li>
+        <li>(C) \(x = \dfrac{\pi}{2}\) is not in the domain of the equation</li>
+        <li>(D) The sum of all solutions in \([0, 2\pi]\) is \(\dfrac{7\pi}{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The domain requires \(\cos x \neq 0\), so \(x \neq \frac{\pi}{2}, \frac{3\pi}{2}\) ((C) is correct). Using \(\sec^2 x = 1 + \tan^2 x\), the equation becomes
+        \[1 + \tan^2 x - \tan x = 1 \implies \tan x(\tan x - 1) = 0 \implies \tan x = 0 \text{ or } \tan x = 1.\]
+        Thus (A) is correct.
+        <br>In \([0, 2\pi]\):
+        - \(\tan x = 0 \implies x = 0, \pi, 2\pi\) (\(3\) solutions).
+        - \(\tan x = 1 \implies x = \frac{\pi}{4}, \frac{5\pi}{4}\) (\(2\) solutions).
+        <br>Total number of solutions is \(3 + 2 = 5\), so (B) is false.
+        <br>Sum of solutions \(= 0 + \pi + 2\pi + \frac{\pi}{4} + \frac{5\pi}{4} = \frac{9\pi}{2}\), so (D) is false. Thus only (A) and (C) are correct.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-meta">
+        <span class="question-num">Question 14 (Single-Correct | Hard)</span>
+        <span class="item-tag">Syllabus Item 3</span>
+      </div>
+      <p>The set of all \(x \in [0, 2\pi]\) satisfying \(\sqrt{3}\cos x + \sin x = \sqrt{2}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\left\{\dfrac{\pi}{12}, \dfrac{13\pi}{12}\right\}\)</li>
+        <li>(B) \(\left\{\dfrac{5\pi}{12}, \dfrac{23\pi}{12}\right\}\)</li>
+        <li>(C) \(\left\{\dfrac{\pi}{12}, \dfrac{23\pi}{12}\right\}\)</li>
+        <li>(D) \(\left\{\dfrac{5\pi}{12}, \dfrac{17\pi}{12}\right\}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\left\{\dfrac{5\pi}{12}, \dfrac{23\pi}{12}\right\}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Divide both sides by \(\sqrt{(\sqrt{3})^2 + 1^2} = 2\):
+        \[\frac{\sqrt{3}}{2}\cos x + \frac{1}{2}\sin x = \frac{\sqrt{2}}{2} \implies \cos\left(x - \frac{\pi}{6}\right) = \cos\left(\frac{\pi}{4}\right).\]
+        Thus \(x - \frac{\pi}{6} = 2n\pi \pm \frac{\pi}{4}\).
+        <br>With \(+\): \(x = 2n\pi + \frac{\pi}{6} + \frac{\pi}{4} = 2n\pi + \frac{5\pi}{12}\). For \(n = 0\), \(x = \frac{5\pi}{12} \in [0, 2\pi]\).
+        <br>With \(-\): \(x = 2n\pi + \frac{\pi}{6} - \frac{\pi}{4} = 2n\pi - \frac{\pi}{12}\). For \(n = 1\), \(x = 2\pi - \frac{\pi}{12} = \frac{23\pi}{12} \in [0, 2\pi]\).
+        <br>Hence the solution set in \([0, 2\pi]\) is \(\left\{\dfrac{5\pi}{12}, \dfrac{23\pi}{12}\right\}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="question-meta">
+        <span class="question-num">Question 15 (Numerical Value | Hard)</span>
+        <span class="item-tag">Syllabus Items 1, 3</span>
+      </div>
+      <p>Find the number of solutions of the equation \(|\sin x| = \cos x\) in the interval \([0, 4\pi]\). (Give an exact integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> For \(|\sin x| = \cos x\) to hold, we must first have \(\cos x \ge 0\), which restricts \(x\) to Quadrants I and IV (and their boundary points).
+        <br>- In Quadrant I (\(\sin x \ge 0, \cos x \ge 0\)): \(\sin x = \cos x \implies \tan x = 1 \implies x = \frac{\pi}{4}\) in \([0, 2\pi]\).
+        <br>- In Quadrant IV (\(\sin x \le 0, \cos x \ge 0\)): \(-\sin x = \cos x \implies \tan x = -1 \implies x = \frac{7\pi}{4}\) in \([0, 2\pi]\).
+        <br>In Quadrants II and III, \(\cos x &lt; 0\) (except at \(\pi/2, 3\pi/2\) where \(|\sin x| = 1 \neq 0\)), so no solutions exist there.
+        <br>Since both \(|\sin x|\) and \(\cos x\) repeat every \(2\pi\), in \([0, 4\pi]\) there are \(2\) solutions per \(2\pi\)-period: \(\frac{\pi}{4}, \frac{7\pi}{4}, \frac{9\pi}{4}, \frac{15\pi}{4}\), giving \(4\) solutions in total.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-meta">
+        <span class="question-num">Question 16 (Single-Correct | Hard)</span>
+        <span class="item-tag">Syllabus Items 2, 3</span>
+      </div>
+      <p>If \(\sin\theta + \sin 2\theta + \sin 3\theta = \sin\alpha\) and \(\cos\theta + \cos 2\theta + \cos 3\theta = \cos\alpha\), where \(\theta \notin \{(2k+1)\pi : k \in \mathbb{Z}\}\), then \(\theta\) is given by (\(n \in \mathbb{Z}\)):</p>
+      <ul class="options-list">
+        <li>(A) \(\theta = \dfrac{\alpha}{2} + n\pi\)</li>
+        <li>(B) \(\theta = \dfrac{\alpha}{2} + 2n\pi\)</li>
+        <li>(C) \(\theta = \alpha + 2n\pi\)</li>
+        <li>(D) \(\theta = 2n\pi \pm \alpha\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\theta = \dfrac{\alpha}{2} + n\pi\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Group the first and third terms in both equations:
+        \[\sin 2\theta(1 + 2\cos\theta) = \sin\alpha, \qquad \cos 2\theta(1 + 2\cos\theta) = \cos\alpha.\]
+        Squaring and adding gives \((1 + 2\cos\theta)^2(\sin^2 2\theta + \cos^2 2\theta) = 1 \implies 1 + 2\cos\theta = \pm 1\).
+        The negative case gives \(\cos\theta = -1\), which is excluded. Thus \(1 + 2\cos\theta = 1\), and the two equations imply \(\sin 2\theta = \sin\alpha\) and \(\cos 2\theta = \cos\alpha\). Hence \(2\theta = \alpha + 2n\pi\), or \(\theta = \frac{\alpha}{2} + n\pi\). The original equations also require \(\cos\theta = 0\).</p>
+      </div>
+    </article>
+
+    <h2>Common Pitfalls &amp; Concise Revision Recap</h2>
+
+    <div class="pitfall-card">
+      <h4>Pitfall 1: Treating the LCM of Periods as Always Fundamental</h4>
+      <p>The LCM rule gives <em>a</em> period of \(f_1 + f_2\), not necessarily the smallest positive period. Always check submultiples (like \(T/2\) or \(T/4\)) when complementary or symmetric terms such as \(|\sin x| + |\cos x|\) or \(\sin^4 x + \cos^4 x\) are combined.</p>
+    </div>
+
+    <div class="pitfall-card">
+      <h4>Pitfall 2: Ignoring Quadrant Signs in Half-Angle Radicals</h4>
+      <p>Writing \(\sqrt{1 + \sin\theta} = \sin\frac{\theta}{2} + \cos\frac{\theta}{2}\) without checking the quadrant of \(\frac{\theta}{2}\) is a classic error. Always use \(\left|\sin\frac{\theta}{2} + \cos\frac{\theta}{2}\right|\) and resolve the absolute value using the sign of \(\sin\left(\frac{\theta}{2} + \frac{\pi}{4}\right)\).</p>
+    </div>
+
+    <div class="pitfall-card">
+      <h4>Pitfall 3: Canceling Factors or Squaring Without Domain Checks</h4>
+      <p>Dividing both sides of an equation by \(\sin x\) or \(\cos x\) discards roots where that factor is zero. Conversely, squaring both sides or using \(\tan(\theta/2)\) substitution can introduce extraneous roots or miss \(\theta = (2n+1)\pi\). Always factor instead of canceling, and verify every candidate solution in the original equation.</p>
+    </div>
+
+    <div class="recap-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Periodicity:</strong> \(\sin, \cos, \sec, \csc\) have period \(2\pi\); \(\tan, \cot\) and all \(|\text{trig}|\) have period \(\pi\); \(a f(bx+c)\) has period \(T/|b|\).</li>
+        <li><strong>Auxiliary Angle:</strong> \(a\sin x + b\cos x \in \left[-\sqrt{a^2+b^2}, \sqrt{a^2+b^2}\right]\).</li>
+        <li><strong>General Solutions (\(n \in \mathbb{Z}\)):</strong> \(\sin\theta = \sin\alpha \implies \theta = n\pi + (-1)^n\alpha\); \(\cos\theta = \cos\alpha \implies \theta = 2n\pi \pm \alpha\); \(\tan\theta = \tan\alpha \implies \theta = n\pi + \alpha\); squared forms \(\implies \theta = n\pi \pm \alpha\).</li>
+      </ul>
+    </div>
+
+    <h2>Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Specific Concept</th>
+          <th>Teaching Section</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Periodicity of trigonometric functions (fundamental periods, LCM rule, symmetry reduction)</td>
+          <td>Section 1 (<code>c1</code>), Example 1</td>
+          <td>Q1, Q2, Q4</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Graphs, domains, ranges, asymptotes, and root counting</td>
+          <td>Section 2 (<code>c2</code>), Example 2</td>
+          <td>Q3, Q4, Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Addition and subtraction formulae; product-to-sum and sum-to-product; auxiliary angle</td>
+          <td>Section 3 (<code>c3</code>), Example 3</td>
+          <td>Q5, Q7, Q8, Q10, Q16</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Multiple-angle and submultiple-angle formulae (double, triple, half-angle, quadrant signs)</td>
+          <td>Section 4 (<code>c4</code>), Example 4</td>
+          <td>Q4, Q6, Q9, Q13</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>General solutions of trigonometric equations (standard forms, factorization, auxiliary angle, bounding, domain checks)</td>
+          <td>Section 5 (<code>c5</code>), Examples 5 &amp; 6</td>
+          <td>Q10, Q11, Q12, Q13, Q14, Q15, Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

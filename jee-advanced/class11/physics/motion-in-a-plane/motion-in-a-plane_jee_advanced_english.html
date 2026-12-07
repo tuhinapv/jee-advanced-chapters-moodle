@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion in a Plane — JEE Advanced Physics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --amber-soft: #FFFBEB;
+      --amber-border: #F59E0B;
+      --rose-soft: #FFF1F2;
+      --rose-border: #E11D48;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background-color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge.teal {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 22px 0 10px 0;
+      color: var(--primary);
+      break-after: avoid;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 14px 0 8px 0;
+      color: var(--ink);
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      margin-bottom: 24px;
+      padding: 16px 18px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .formula-box {
+      background-color: var(--primary-soft);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .callout-note {
+      background-color: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      break-inside: avoid;
+    }
+
+    .example-block {
+      background-color: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 18px 0 24px 0;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: var(--teal);
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .svg-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 16px 0;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .svg-card svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .question-block {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 6px;
+      break-after: avoid;
+    }
+
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background-color: var(--surface);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-box {
+      background-color: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 8px 12px;
+      margin-top: 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      break-inside: avoid;
+    }
+
+    .solution-box {
+      background-color: var(--surface);
+      border: 1px solid #E2E8F0;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    .pitfall-box {
+      background-color: var(--rose-soft);
+      border: 1px solid #FECDD3;
+      border-left: 4px solid var(--rose-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-block, .example-block, .question-block {
+        break-inside: auto;
+      }
+      .q-header, .answer-box, .formula-box, .svg-card {
+        break-inside: avoid;
+      }
+      h2, h3, h4 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced Standard</span>
+        <span class="badge teal">Class 11 Kinematics</span>
+        <span class="badge">Cartesian Formulation</span>
+      </div>
+      <h1>Motion in a Plane</h1>
+      <p>A rigorous, exam-oriented tutorial covering one- and two-dimensional kinematics in Cartesian coordinates, projectile motion, uniform circular motion, and relative velocity.</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Learning Objectives &amp; Scope</h3>
+      <p>Motion in a plane extends straight-line kinematics into two perpendicular Cartesian axes while preserving the calculus definitions of velocity and acceleration. By mastering vector decomposition and frame transformations, you will be able to solve coupled multi-body and constrained-trajectory problems.</p>
+      <ul>
+        <li><strong>1D &amp; 2D Cartesian Kinematics:</strong> Analyze variable acceleration using calculus and graphs; decompose motion into independent \(x(t)\) and \(y(t)\) equations; compute tangential and normal acceleration components from \(\vec{v}\) and \(\vec{a}\).</li>
+        <li><strong>Projectiles:</strong> Derive and apply trajectory equations for level ground, elevated launch, inclined planes, and the envelope of trajectories (parabola of safety).</li>
+        <li><strong>Uniform Circular Motion:</strong> Describe circular motion in Cartesian coordinates; distinguish constant speed from time-varying velocity and acceleration vectors; relate linear speed, angular speed, and centripetal acceleration.</li>
+        <li><strong>Relative Velocity:</strong> Transform positions, velocities, and accelerations between moving frames; solve river–boat, rain–umbrella, relative projectile, and closest-approach problems.</li>
+      </ul>
+      <p><em>Scope note:</em> One- and two-dimensional kinematics are treated strictly in Cartesian coordinates \((\hat{i}, \hat{j})\). Prerequisites assumed are basic vector algebra and elementary differential and integral calculus.</p>
+    </section>
+
+    <h2>1. One- and Two-Dimensional Kinematics, and Projectiles</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-1d-kinematics" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 One-Dimensional Kinematics in Cartesian Coordinates</h3>
+      <p>In one dimension along the \(x\)-axis, the state of a particle at time \(t\) is specified by its position coordinate \(x(t)\) relative to a chosen origin. Displacement over \([t_1, t_2]\) is the signed vector change \(\Delta x = x(t_2) - x(t_1)\), whereas distance \(s\) is the total path length traversed, satisfying \(s \ge |\Delta x|\). Equality holds only when the particle never reverses direction.</p>
+      <p>Over a finite interval \(\Delta t = t_2 - t_1\), average velocity is \(\Delta x / \Delta t\) and average speed is \(s / \Delta t\). Taking the limit \(\Delta t \to 0\) defines instantaneous velocity \(v\) and instantaneous acceleration \(a\):</p>
+      <div class="formula-box">
+        \[v(t) = \frac{dx}{dt}, \qquad a(t) = \frac{dv}{dt} = \frac{d^2x}{dt^2} = v\frac{dv}{dx}\]
+      </div>
+      <p>The chain-rule identity \(a = v\frac{dv}{dx}\) is essential when acceleration is given as a function of position \(a(x)\) or velocity \(a(v)\) rather than time.</p>
+      <ul>
+        <li><strong>Variable Acceleration Integration:</strong>
+          <ul>
+            <li>Given \(a(t)\): integrate \(dv = a(t)\,dt\) to find \(v(t)\), then integrate \(dx = v(t)\,dt\) to find \(x(t)\).</li>
+            <li>Given \(a(v)\): separate variables as \(dt = \frac{dv}{a(v)}\) for \(t(v)\), or \(dx = \frac{v\,dv}{a(v)}\) for \(x(v)\).</li>
+            <li>Given \(a(x)\): integrate \(v\,dv = a(x)\,dx\) to obtain \(\frac{1}{2}(v^2 - v_0^2) = \int_{x_0}^{x} a(x')\,dx'\).</li>
+          </ul>
+        </li>
+        <li><strong>Graphical Interpretation:</strong> The slope of the \(x\)–\(t\) curve gives \(v\), and the slope of the \(v\)–\(t\) curve gives \(a\). Conversely, the signed area under the \(v\)–\(t\) curve gives displacement \(\Delta x\), while the unsigned area gives distance \(s\). Under an \(a\)–\(x\) curve, the area equals \(\frac{1}{2}(v^2 - v_0^2)\).</li>
+        <li><strong>Constant-Acceleration Equations (valid only when \(a\) is constant):</strong>
+          \[v = v_0 + at, \qquad x - x_0 = v_0 t + \frac{1}{2}at^2, \qquad v^2 = v_0^2 + 2a(x - x_0)\]
+        </li>
+      </ul>
+      <div class="callout-note">
+        <strong>Misconception Check:</strong> A particle is <em>not</em> necessarily speeding up when \(a > 0\). It speeds up when \(v\) and \(a\) have the same sign (\(va > 0\)), and slows down when they have opposite signs (\(va < 0\)). At a turning point, \(v = 0\) instantaneously while \(a \ne 0\).
+      </div>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-1" data-tutorial-language="english">
+      <div class="example-title">Worked Example 1: Variable Acceleration from a Velocity–Position Relation</div>
+      <p><strong>Problem:</strong> A particle moves along the positive \(x\)-axis such that its velocity depends on position as \(v(x) = 4\sqrt{x}\,\mathrm{m\,s^{-1}}\) (where \(x\) is in meters). At \(t = 0\), the particle is at \(x_0 = 1\,\mathrm{m}\). Find its position \(x(t)\), velocity \(v(t)\), and acceleration \(a(t)\) as functions of time \(t\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Using \(v = \frac{dx}{dt} = 4\sqrt{x}\), separate variables and integrate from \(x_0 = 1\,\mathrm{m}\) at \(t = 0\) to \(x\) at time \(t\):</p>
+      \[
+        \int_{1}^{x} \frac{dx'}{\sqrt{x'}} = \int_{0}^{t} 4\,dt' \implies \left[2\sqrt{x'}\right]_{1}^{x} = 4t \implies 2\sqrt{x} - 2 = 4t
+      \]
+      <p>Dividing by \(2\) gives \(\sqrt{x} = 1 + 2t\), and squaring yields:</p>
+      \[
+        x(t) = (1 + 2t)^2 = 1 + 4t + 4t^2\,\mathrm{m}
+      \]
+      <p>Differentiating with respect to \(t\):</p>
+      \[
+        v(t) = \frac{dx}{dt} = 4 + 8t\,\mathrm{m\,s^{-1}}, \qquad a(t) = \frac{dv}{dt} = 8\,\mathrm{m\,s^{-2}}
+      \]
+      <p><em>Verification:</em> Using \(a = v\frac{dv}{dx}\), we have \(\frac{dv}{dx} = \frac{2}{\sqrt{x}}\), so \(a = (4\sqrt{x})\left(\frac{2}{\sqrt{x}}\right) = 8\,\mathrm{m\,s^{-2}}\), confirming uniform acceleration.</p>
+    </article>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-2d-cartesian" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.2 Two-Dimensional Kinematics in Cartesian Coordinates</h3>
+      <p>In a plane with orthogonal unit vectors \(\hat{i}\) and \(\hat{j}\) along the \(x\)- and \(y\)-axes, the position, velocity, and acceleration vectors are:</p>
+      <div class="formula-box">
+        \[\vec{r}(t) = x(t)\hat{i} + y(t)\hat{j}, \qquad \vec{v}(t) = \frac{d\vec{r}}{dt} = v_x\hat{i} + v_y\hat{j}, \qquad \vec{a}(t) = \frac{d\vec{v}}{dt} = a_x\hat{i} + a_y\hat{j}\]
+      </div>
+      <p>The speed is \(v = |\vec{v}| = \sqrt{v_x^2 + v_y^2}\), and the instantaneous direction of motion makes an angle \(\phi\) with the \(+x\)-axis where \(\tan\phi = v_y / v_x\) (respecting the quadrant of \((v_x, v_y)\)).</p>
+      <p><strong>Independence of Perpendicular Motions:</strong> Because \(\hat{i}\) and \(\hat{j}\) are fixed in direction, the \(x\)-component of motion evolves according to \(a_x = dv_x/dt\) independently of \(a_y = dv_y/dt\). The two one-dimensional motions are coupled solely through the common time parameter \(t\). Eliminating \(t\) between \(x(t)\) and \(y(t)\) produces the trajectory equation \(y = f(x)\).</p>
+      <p><strong>Tangential and Normal Acceleration Components:</strong> Even in Cartesian coordinates, we can resolve \(\vec{a}\) into a component \(a_t\) parallel to \(\vec{v}\) (which changes speed) and a component \(a_n\) perpendicular to \(\vec{v}\) (which curves the path):</p>
+      <div class="formula-box">
+        \[a_t = \frac{d|\vec{v}|}{dt} = \frac{\vec{v}\cdot\vec{a}}{|\vec{v}|}, \qquad a_n = \sqrt{|\vec{a}|^2 - a_t^2} = \frac{|\vec{v}\times\vec{a}|}{|\vec{v}|}\]
+      </div>
+
+      <div class="svg-card">
+        <svg viewBox="0 0 600 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="280" fill="#F8FAFC" rx="6"/>
+          <!-- Axes -->
+          <line x1="60" y1="240" x2="560" y2="240" stroke="#1E293B" stroke-width="2"/>
+          <line x1="60" y1="240" x2="60" y2="25" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="560,240 550,235 550,245" fill="#1E293B"/>
+          <polygon points="60,25 55,35 65,35" fill="#1E293B"/>
+          <text x="568" y="244" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">x</text>
+          <text x="55" y="18" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">y</text>
+          <text x="44" y="255" font-family="sans-serif" font-size="13" fill="#475569">O</text>
+
+          <!-- Trajectory curve -->
+          <path d="M 90 215 Q 230 60 490 120" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <text x="410" y="92" font-family="sans-serif" font-size="12" fill="#475569">Trajectory y = f(x)</text>
+
+          <!-- Position vector r(t) to P(260, 118) -->
+          <line x1="60" y1="240" x2="260" y2="118" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="260,118 249,119 254,127" fill="#1E293B"/>
+          <text x="145" y="170" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">r(t)</text>
+
+          <!-- Dashed projections -->
+          <line x1="260" y1="118" x2="260" y2="240" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <line x1="60" y1="118" x2="260" y2="118" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <text x="255" y="258" font-family="sans-serif" font-size="12" fill="#475569">x(t)</text>
+          <text x="30" y="122" font-family="sans-serif" font-size="12" fill="#475569">y(t)</text>
+
+          <!-- Velocity vector v at P -->
+          <line x1="260" y1="118" x2="380" y2="85" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="380,85 369,83 372,92" fill="#2563EB"/>
+          <text x="385" y="84" font-family="sans-serif" font-size="14" fill="#2563EB" font-weight="bold">v</text>
+
+          <!-- v_x and v_y components -->
+          <line x1="260" y1="118" x2="380" y2="118" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <line x1="380" y1="118" x2="380" y2="85" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="315" y="133" font-family="sans-serif" font-size="12" fill="#2563EB">vx</text>
+          <text x="386" y="106" font-family="sans-serif" font-size="12" fill="#2563EB">vy</text>
+
+          <!-- Acceleration vector a at P -->
+          <line x1="260" y1="118" x2="310" y2="188" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="310,188 308,177 300,182" fill="#0D9488"/>
+          <text x="316" y="195" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="bold">a</text>
+
+          <!-- Particle dot -->
+          <circle cx="260" cy="118" r="5" fill="#1E293B"/>
+          <text x="248" y="106" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">P</text>
+        </svg>
+        <div class="svg-caption"><strong>Figure 1:</strong> Two-dimensional Cartesian kinematics showing position vector \(\vec{r}(t)\), velocity \(\vec{v} = v_x\hat{i} + v_y\hat{j}\) tangent to the trajectory, and acceleration \(\vec{a}\) directed toward the concave side of the path.</div>
+      </div>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-2" data-tutorial-language="english">
+      <div class="example-title">Worked Example 2: Trajectory, Tangential Acceleration, and Normal Acceleration</div>
+      <p><strong>Problem:</strong> A particle moves in the \(xy\)-plane with position vector \(\vec{r}(t) = (3t)\hat{i} + (4t - t^2)\hat{j}\,\mathrm{m}\), where \(t\) is in seconds. Find the equation of the trajectory, and at \(t = 1\,\mathrm{s}\), determine the tangential acceleration \(a_t\) and normal acceleration \(a_n\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>From the Cartesian coordinates \(x = 3t\) and \(y = 4t - t^2\), eliminate \(t = x/3\) to obtain the trajectory:</p>
+      \[
+        y = \frac{4}{3}x - \frac{x^2}{9}
+      \]
+      <p>Differentiating \(\vec{r}(t)\) gives velocity and acceleration:</p>
+      \[
+        \vec{v}(t) = 3\hat{i} + (4 - 2t)\hat{j}\,\mathrm{m\,s^{-1}}, \qquad \vec{a}(t) = -2\hat{j}\,\mathrm{m\,s^{-2}}
+      \]
+      <p>At \(t = 1\,\mathrm{s}\), \(\vec{v} = 3\hat{i} + 2\hat{j}\,\mathrm{m\,s^{-1}}\), so \(|\vec{v}| = \sqrt{3^2 + 2^2} = \sqrt{13}\,\mathrm{m\,s^{-1}}\), and \(\vec{a} = -2\hat{j}\,\mathrm{m\,s^{-2}}\).</p>
+      <p>Computing the tangential and normal components:</p>
+      \[
+        a_t = \frac{\vec{v}\cdot\vec{a}}{|\vec{v}|} = \frac{(3)(0) + (2)(-2)}{\sqrt{13}} = -\frac{4}{\sqrt{13}}\,\mathrm{m\,s^{-2}}
+      \]
+      <p>The negative sign shows that the speed is decreasing at \(t = 1\,\mathrm{s}\). For the normal component:</p>
+      \[
+        a_n = \sqrt{|\vec{a}|^2 - a_t^2} = \sqrt{4 - \frac{16}{13}} = \sqrt{\frac{36}{13}} = \frac{6}{\sqrt{13}}\,\mathrm{m\,s^{-2}}
+      \]
+    </article>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-projectiles" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.3 Projectile Motion</h3>
+      <p>A projectile is an object moving under uniform gravitational acceleration \(\vec{a} = -g\hat{j}\) (neglecting air resistance and Earth curvature). Taking the launch point as \((0, 0)\) with initial speed \(u\) at angle \(\theta\) above the \(+x\)-axis, we have \(u_x = u\cos\theta\), \(u_y = u\sin\theta\), \(a_x = 0\), and \(a_y = -g\).</p>
+      <div class="formula-box">
+        \[x(t) = (u\cos\theta)t, \qquad y(t) = (u\sin\theta)t - \frac{1}{2}gt^2\]
+        \[y(x) = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)\]
+      </div>
+      <p><strong>Level-Ground Results (\(y = 0\) at launch and landing):</strong></p>
+      <ul>
+        <li>Time of flight: \(T = \frac{2u\sin\theta}{g}\)</li>
+        <li>Maximum height (where \(v_y = 0\)): \(H = \frac{u^2\sin^2\theta}{2g}\)</li>
+        <li>Horizontal range: \(R = \frac{u^2\sin 2\theta}{g}\), maximized at \(\theta = 45^\circ\) with \(R_{\max} = \frac{u^2}{g}\). Complementary launch angles \(\theta\) and \(90^\circ - \theta\) yield the same range \(R\), with \(T_1 T_2 = \frac{2R}{g}\) and \(H_1 + H_2 = \frac{u^2}{2g}\).</li>
+      </ul>
+      <p><strong>Projection from an Elevated Point:</strong> When launched from height \(h\) above level ground, set \(y(T) = -h\) and solve the quadratic \(\frac{1}{2}gT^2 - (u\sin\theta)T - h = 0\) for \(T > 0\). Horizontal range is \(R = (u\cos\theta)T\).</p>
+      <p><strong>Projection on an Inclined Plane:</strong> For a plane inclined at angle \(\beta\) to the horizontal, choose rotated Cartesian axes \(x'\) along the incline and \(y'\) perpendicular to the incline. For projection <em>up</em> the incline at angle \(\alpha\) to the incline:</p>
+      <div class="formula-box">
+        \[a_{x'} = -g\sin\beta, \qquad a_{y'} = -g\cos\beta\]
+        \[T = \frac{2u\sin\alpha}{g\cos\beta}, \qquad R = \frac{u^2}{g\cos^2\beta}\left[\sin(2\alpha + \beta) - \sin\beta\right]\]
+      </div>
+      <p>Maximum range up the incline occurs when \(2\alpha + \beta = 90^\circ\) (the launch direction bisects the angle between the incline and the vertical), giving \(R_{\max} = \frac{u^2}{g(1 + \sin\beta)}\). For projection <em>down</em> the incline, \(a_{x'} = +g\sin\beta\) and \(R_{\max} = \frac{u^2}{g(1 - \sin\beta)}\).</p>
+      <p><strong>Envelope of Trajectories (Parabola of Safety):</strong> Rewriting the trajectory equation using \(\sec^2\theta = 1 + \tan^2\theta\) gives a quadratic in \(\tan\theta\):</p>
+      \[
+        \left(\frac{gx^2}{2u^2}\right)\tan^2\theta - x\tan\theta + \left(y + \frac{gx^2}{2u^2}\right) = 0
+      \]
+      <p>Real launch angles exist if and only if the discriminant \(\Delta \ge 0\), which yields the bounding parabola:</p>
+      <div class="formula-box">
+        \[y \le \frac{u^2}{2g} - \frac{gx^2}{2u^2}\]
+      </div>
+
+      <div class="svg-card">
+        <svg viewBox="0 0 600 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="260" fill="#F8FAFC" rx="6"/>
+          <!-- Horizontal ground -->
+          <line x1="40" y1="220" x2="560" y2="220" stroke="#1E293B" stroke-width="2"/>
+          <!-- Inclined plane -->
+          <line x1="120" y1="220" x2="520" y2="75" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="195" y="212" font-family="sans-serif" font-size="13" fill="#1E293B">β</text>
+          <path d="M 185 220 A 65 65 0 0 0 181 198" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+          <!-- Projectile trajectory on incline -->
+          <path d="M 120 220 Q 250 30 430 107.6" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="430" cy="107.6" r="4" fill="#2563EB"/>
+          <text x="438" y="122" font-family="sans-serif" font-size="12" fill="#2563EB">Impact (R)</text>
+
+          <!-- Launch velocity vector -->
+          <line x1="120" y1="220" x2="210" y2="115" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="210,115 200,119 206,126" fill="#0D9488"/>
+          <text x="214" y="114" font-family="sans-serif" font-size="14" fill="#0D9488" font-weight="bold">u</text>
+          <path d="M 168 202.5 A 50 50 0 0 0 153 181" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="172" y="185" font-family="sans-serif" font-size="13" fill="#0D9488">α</text>
+
+          <!-- Gravity decomposition -->
+          <line x1="300" y1="45" x2="300" y2="115" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="300,115 296,105 304,105" fill="#1E293B"/>
+          <text x="306" y="80" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">g</text>
+
+          <!-- Axes labels x', y' -->
+          <line x1="120" y1="220" x2="85" y2="124" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="85,124 85,134 93,131" fill="#475569"/>
+          <text x="72" y="120" font-family="sans-serif" font-size="13" fill="#475569">y'</text>
+          <text x="526" y="74" font-family="sans-serif" font-size="13" fill="#475569">x'</text>
+        </svg>
+        <div class="svg-caption"><strong>Figure 2:</strong> Projectile launched at angle \(\alpha\) relative to an inclined plane of angle \(\beta\), using rotated Cartesian axes \((x', y')\) along and perpendicular to the incline.</div>
+      </div>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-3" data-tutorial-language="english">
+      <div class="example-title">Worked Example 3: Projectile Striking an Inclined Plane Perpendicularly</div>
+      <p><strong>Problem:</strong> A particle is projected from the foot of an inclined plane of angle \(\beta = 30^\circ\) up the plane with speed \(u = 20\,\mathrm{m\,s^{-1}}\) at an angle \(\alpha\) to the incline. If it strikes the incline perpendicularly, find \(\tan\alpha\) and the range \(R\) along the incline (take \(g = 10\,\mathrm{m\,s^{-2}}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Using \(x'\) along the incline and \(y'\) perpendicular to it, the time of flight is:</p>
+      \[
+        T = \frac{2u\sin\alpha}{g\cos\beta}
+      \]
+      <p>Striking the incline perpendicularly means the velocity parallel to the incline vanishes at impact: \(v_{x'}(T) = 0\). Since \(v_{x'}(t) = u\cos\alpha - (g\sin\beta)t\):</p>
+      \[
+        u\cos\alpha = (g\sin\beta)T = (g\sin\beta)\frac{2u\sin\alpha}{g\cos\beta} = 2u\tan\beta\sin\alpha
+      \]
+      <p>Therefore:</p>
+      \[
+        \cot\alpha = 2\tan\beta = 2\tan 30^\circ = \frac{2}{\sqrt{3}} \implies \tan\alpha = \frac{\sqrt{3}}{2}
+      \]
+      <p>For the range along the incline, use \(R = u\cos\alpha\cdot T - \frac{1}{2}g\sin\beta\cdot T^2\). Substituting \(u\cos\alpha = g\sin\beta\cdot T\) gives \(R = \frac{1}{2}g\sin\beta\cdot T^2 = \frac{u^2\cos^2\alpha}{2g\sin\beta}\). From \(\tan\alpha = \frac{\sqrt{3}}{2}\), we have \(\cos^2\alpha = \frac{4}{7}\). Thus:</p>
+      \[
+        R = \frac{(20)^2 \times (4/7)}{2 \times 10 \times (1/2)} = \frac{1600/7}{10} = \frac{160}{7}\,\mathrm{m} \approx 22.86\,\mathrm{m}
+      \]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-4" data-tutorial-language="english">
+      <div class="example-title">Worked Example 4: Minimum Launch Speed Using the Envelope of Trajectories</div>
+      <p><strong>Problem:</strong> A ball is thrown from ground level to just clear a vertical wall of height \(h = 15\,\mathrm{m}\) located at a horizontal distance \(d = 20\,\mathrm{m}\) (take \(g = 10\,\mathrm{m\,s^{-2}}\)). Find the minimum launch speed \(u_{\min}\) required.</p>
+      <p><strong>Solution:</strong></p>
+      <p>For the point \((d, h)\) to lie on or inside the parabola of safety, it must satisfy:</p>
+      \[
+        h \le \frac{u^2}{2g} - \frac{gd^2}{2u^2}
+      \]
+      <p>At the minimum launch speed \(u_{\min}\), equality holds. Multiplying by \(2g u_{\min}^2\) gives a quadratic in \(u_{\min}^2\):</p>
+      \[
+        u_{\min}^4 - 2gh\,u_{\min}^2 - g^2 d^2 = 0
+      \]
+      <p>Taking the positive root for \(u_{\min}^2\):</p>
+      \[
+        u_{\min}^2 = gh + \sqrt{g^2 h^2 + g^2 d^2} = g\left(h + \sqrt{h^2 + d^2}\right)
+      \]
+      <p>Substituting \(h = 15\,\mathrm{m}\), \(d = 20\,\mathrm{m}\), and \(g = 10\,\mathrm{m\,s^{-2}}\) (noting \(\sqrt{15^2 + 20^2} = 25\,\mathrm{m}\)):</p>
+      \[
+        u_{\min}^2 = 10(15 + 25) = 400 \implies u_{\min} = 20\,\mathrm{m\,s^{-1}}
+      \]
+    </article>
+
+    <h2>2. Uniform Circular Motion</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-ucm" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.1 Kinematics of Uniform Circular Motion</h3>
+      <p>Uniform circular motion (UCM) is the motion of a particle along a circle of fixed radius \(R\) at constant speed \(v\). Although the speed is constant, the direction of the velocity vector changes continuously, so the particle undergoes a non-zero acceleration.</p>
+      <p>Let the circle be centered at the origin of the \(xy\)-plane. If the particle moves counterclockwise with constant angular speed \(\omega = \frac{d\theta}{dt}\), starting from \((R, 0)\) at \(t = 0\), its angular position is \(\theta(t) = \omega t\). Its time period is \(T = \frac{2\pi}{\omega}\) and frequency is \(f = \frac{1}{T} = \frac{\omega}{2\pi}\). In Cartesian coordinates:</p>
+      <div class="formula-box">
+        \[\vec{r}(t) = R\cos(\omega t)\hat{i} + R\sin(\omega t)\hat{j}\]
+        \[\vec{v}(t) = \frac{d\vec{r}}{dt} = -\omega R\sin(\omega t)\hat{i} + \omega R\cos(\omega t)\hat{j}\]
+        \[\vec{a}(t) = \frac{d\vec{v}}{dt} = -\omega^2 R\cos(\omega t)\hat{i} - \omega^2 R\sin(\omega t)\hat{j} = -\omega^2 \vec{r}(t)\]
+      </div>
+      <p>From these Cartesian expressions, three fundamental properties follow immediately:</p>
+      <ul>
+        <li><strong>Speed–Angular Speed Relation:</strong> \(v = |\vec{v}| = \omega R\sqrt{\sin^2(\omega t) + \cos^2(\omega t)} = \omega R\).</li>
+        <li><strong>Centripetal Acceleration:</strong> \(\vec{a}(t) = -\omega^2 \vec{r}(t)\) is always directed radially inward toward the center of the circle, with constant magnitude:
+          \[a_c = |\vec{a}| = \omega^2 R = \frac{v^2}{R} = \omega v\]
+        </li>
+        <li><strong>Orthogonality of Velocity and Acceleration:</strong> Taking the dot product gives \(\vec{v}\cdot\vec{a} = 0\). Because \(\vec{a}\) has zero component along \(\vec{v}\) (\(a_t = 0\)), the speed remains constant while the normal component \(a_n = a_c\) continuously turns the velocity vector.</li>
+      </ul>
+      <div class="callout-note">
+        <strong>Crucial Distinction:</strong> In UCM, \(|\vec{a}| = v^2/R\) is constant, but the acceleration vector \(\vec{a}(t)\) is <em>not</em> constant because its direction rotates continuously. Consequently, constant-acceleration formulas like \(\Delta\vec{r} = \vec{v}_0 t + \frac{1}{2}\vec{a}t^2\) do <em>not</em> apply to circular motion. Also, over a finite angular displacement \(\Delta\theta\), the magnitude of velocity change is \(|\Delta\vec{v}| = 2v\sin(\Delta\theta / 2)\), and the magnitude of average acceleration is \(|\vec{a}_{\mathrm{avg}}| = \frac{|\Delta\vec{v}|}{\Delta t} \ne a_c\).
+      </div>
+
+      <div class="svg-card">
+        <svg viewBox="0 0 560 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="280" fill="#F8FAFC" rx="6"/>
+          <!-- Axes -->
+          <line x1="120" y1="145" x2="440" y2="145" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="280" y1="25" x2="280" y2="265" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="446" y="149" font-family="sans-serif" font-size="13" fill="#475569">x</text>
+          <text x="275" y="18" font-family="sans-serif" font-size="13" fill="#475569">y</text>
+
+          <!-- Circle -->
+          <circle cx="280" cy="145" r="95" fill="none" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="280" cy="145" r="3" fill="#1E293B"/>
+          <text x="264" y="160" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+
+          <!-- Point P at theta = 40 deg (approx): x = 280 + 95*0.766 = 353, y = 145 - 95*0.643 = 84 -->
+          <line x1="280" y1="145" x2="353" y2="84" stroke="#1E293B" stroke-width="2"/>
+          <text x="315" y="128" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">R</text>
+          <path d="M 318 145 A 38 38 0 0 0 309 121" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="323" y="138" font-family="sans-serif" font-size="12" fill="#1E293B">ωt</text>
+
+          <!-- Velocity tangent v: perpendicular to (0.766, -0.643) -> (-0.643, -0.766) -->
+          <line x1="353" y1="84" x2="305" y2="26" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="305,26 308,36 315,30" fill="#2563EB"/>
+          <text x="292" y="28" font-family="sans-serif" font-size="14" fill="#2563EB" font-weight="bold">v</text>
+
+          <!-- Centripetal acceleration a_c pointing inward -->
+          <line x1="353" y1="84" x2="310" y2="120" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="310,120 320,117 314,110" fill="#0D9488"/>
+          <text x="322" y="102" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">ac</text>
+
+          <!-- Particle dot -->
+          <circle cx="353" cy="84" r="5" fill="#1E293B"/>
+          <text x="362" y="82" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">P</text>
+        </svg>
+        <div class="svg-caption"><strong>Figure 3:</strong> Uniform circular motion in the \(xy\)-plane. Velocity \(\vec{v}\) is tangent to the circle while centripetal acceleration \(\vec{a}_c\) points radially inward toward the center \(O\).</div>
+      </div>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-5" data-tutorial-language="english">
+      <div class="example-title">Worked Example 5: Instantaneous vs Average Acceleration in Uniform Circular Motion</div>
+      <p><strong>Problem:</strong> A particle moves in a circle of radius \(R = 2\,\mathrm{m}\) at a constant speed \(v = 4\,\mathrm{m\,s^{-1}}\). Calculate: (a) the magnitude of its instantaneous centripetal acceleration, (b) the magnitude of its average acceleration over a quarter-revolution, and (c) the magnitude of its average acceleration over a half-revolution.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Instantaneous centripetal acceleration:</p>
+      \[
+        a_c = \frac{v^2}{R} = \frac{4^2}{2} = 8\,\mathrm{m\,s^{-2}}
+      \]
+      <p>(b) For a quarter-revolution, \(\Delta\theta = \frac{\pi}{2}\). The time elapsed is \(\Delta t = \frac{\pi R}{2v} = \frac{\pi(2)}{2(4)} = \frac{\pi}{4}\,\mathrm{s}\). The change in velocity magnitude is \(|\Delta\vec{v}| = 2v\sin\left(\frac{\pi}{4}\right) = 4\sqrt{2}\,\mathrm{m\,s^{-1}}\). Thus:</p>
+      \[
+        |\vec{a}_1| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{4\sqrt{2}}{\pi / 4} = \frac{16\sqrt{2}}{\pi}\,\mathrm{m\,s^{-2}} \approx 7.20\,\mathrm{m\,s^{-2}}
+      \]
+      <p>(c) For a half-revolution, \(\Delta\theta = \pi\), so \(\Delta t = \frac{\pi R}{v} = \frac{\pi}{2}\,\mathrm{s}\), and \(|\Delta\vec{v}| = 2v\sin\left(\frac{\pi}{2}\right) = 8\,\mathrm{m\,s^{-1}}\). Thus:</p>
+      \[
+        |\vec{a}_2| = \frac{8}{\pi / 2} = \frac{16}{\pi}\,\mathrm{m\,s^{-2}} \approx 5.09\,\mathrm{m\,s^{-2}}
+      \]
+    </article>
+
+    <h2>3. Relative Velocity</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-relative-velocity" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.1 Relative Position, Velocity, and Acceleration</h3>
+      <p>Let two particles A and B have position vectors \(\vec{r}_A(t)\) and \(\vec{r}_B(t)\) in a common ground (inertial) Cartesian frame. The position of A relative to B is \(\vec{r}_{AB}(t) = \vec{r}_A(t) - \vec{r}_B(t)\). Differentiating once and twice with respect to time yields the relative velocity and relative acceleration:</p>
+      <div class="formula-box">
+        \[\vec{v}_{AB} = \vec{v}_A - \vec{v}_B, \qquad \vec{a}_{AB} = \vec{a}_A - \vec{a}_B\]
+      </div>
+      <p>Equivalently, if a medium (such as a river or wind) moves with velocity \(\vec{v}_r\) relative to the ground, and a boat moves with velocity \(\vec{v}_{br}\) relative to the river, its ground velocity is \(\vec{v}_b = \vec{v}_{br} + \vec{v}_r\).</p>
+
+      <h4>1. River–Boat Crossing</h4>
+      <p>Consider a river of width \(d\) flowing along \(+x\) with speed \(v_r\), and a boat with still-water speed \(v_b\) steered at an angle \(\theta\) upstream from the cross-river (\(y\)) normal. Its ground velocity is \(\vec{v} = (v_r - v_b\sin\theta)\hat{i} + (v_b\cos\theta)\hat{j}\).</p>
+      <ul>
+        <li><strong>Time to cross:</strong> \(t = \frac{d}{v_b\cos\theta}\). Minimum crossing time occurs at \(\theta = 0\) (steered perpendicular to the bank): \(t_{\min} = \frac{d}{v_b}\), with downstream drift \(x = v_r t_{\min}\).</li>
+        <li><strong>Shortest path (zero drift, \(x = 0\)):</strong> Requires \(v_b\sin\theta = v_r\), which is possible only if \(v_b > v_r\). Then \(t = \frac{d}{\sqrt{v_b^2 - v_r^2}}\).</li>
+        <li><strong>Minimum drift when \(v_b < v_r\):</strong> Zero drift is impossible. Minimizing \(x(\theta) = (v_r - v_b\sin\theta)\frac{d}{v_b\cos\theta}\) gives \(\sin\theta = \frac{v_b}{v_r}\), for which the boat's ground velocity is perpendicular to \(\vec{v}_{br}\), yielding \(x_{\min} = \frac{d\sqrt{v_r^2 - v_b^2}}{v_b}\).</li>
+      </ul>
+
+      <h4>2. Rain–Umbrella Problems</h4>
+      <p>To an observer moving with velocity \(\vec{v}_m\), rain of ground velocity \(\vec{v}_r\) appears to have velocity \(\vec{v}_{rm} = \vec{v}_r - \vec{v}_m\). To stay dry, the umbrella must be oriented opposite to \(\vec{v}_{rm}\).</p>
+
+      <h4>3. Relative Motion of Two Projectiles &amp; Closest Approach</h4>
+      <p>For two projectiles moving in uniform gravity near Earth, \(\vec{a}_A = \vec{a}_B = -g\hat{j}\), so \(\vec{a}_{AB} = \vec{0}\). Thus, in the frame of either projectile, the other moves in a <strong>straight line with constant velocity</strong> \(\vec{v}_{AB} = \vec{u}_A - \vec{u}_B\).</p>
+      <p>More generally, for any two particles with constant relative velocity \(\vec{v}_{AB}\) and initial relative position \(\vec{r}_{AB}(0)\), their separation is \(|\vec{r}_{AB}(t)| = |\vec{r}_{AB}(0) + \vec{v}_{AB}t|\). Minimizing \(|\vec{r}_{AB}(t)|^2\) gives the time and distance of closest approach:</p>
+      <div class="formula-box">
+        \[t^* = -\frac{\vec{r}_{AB}(0)\cdot\vec{v}_{AB}}{|\vec{v}_{AB}|^2} \quad (\text{if } t^* > 0), \qquad d_{\min} = \frac{|\vec{r}_{AB}(0)\times\vec{v}_{AB}|}{|\vec{v}_{AB}|}\]
+      </div>
+      <p>Two particles collide if and only if \(\vec{r}_{AB}(0)\) and \(\vec{v}_{AB}\) are antiparallel (\(d_{\min} = 0\) and \(t^* > 0\)), and for projectiles, \(t^*\) must occur while both are still in flight.</p>
+
+      <div class="svg-card">
+        <svg viewBox="0 0 600 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="240" fill="#F8FAFC" rx="6"/>
+          <!-- River banks -->
+          <line x1="30" y1="190" x2="320" y2="190" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="30" y1="50" x2="320" y2="50" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="35" y="125" font-family="sans-serif" font-size="12" fill="#475569">d</text>
+          <line x1="50" y1="50" x2="50" y2="190" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+          <!-- River flow arrow -->
+          <line x1="70" y1="120" x2="125" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="125,120 116,115 116,125" fill="#475569"/>
+          <text x="85" y="112" font-family="sans-serif" font-size="12" fill="#475569">vr</text>
+
+          <!-- Zero-drift velocity triangle -->
+          <line x1="190" y1="190" x2="140" y2="85" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="140,85 140,95 148,91" fill="#0D9488"/>
+          <text x="128" y="142" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">vb</text>
+
+          <line x1="140" y1="85" x2="190" y2="85" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+          <polygon points="190,85 181,81 181,89" fill="#475569"/>
+          <text x="160" y="76" font-family="sans-serif" font-size="12" fill="#475569">vr</text>
+
+          <line x1="190" y1="190" x2="190" y2="85" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="190,85 185,94 195,94" fill="#2563EB"/>
+          <text x="198" y="142" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">v</text>
+
+          <path d="M 190 155 A 35 35 0 0 0 174 159" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="174" y="148" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+          <text x="105" y="215" font-family="sans-serif" font-size="12" fill="#1E293B">(a) Zero-drift crossing (vb &gt; vr)</text>
+
+          <!-- Right panel: Closest approach in B's frame -->
+          <line x1="350" y1="20" x2="350" y2="220" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="530" cy="145" r="5" fill="#1E293B"/>
+          <text x="538" y="150" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">B</text>
+
+          <circle cx="400" cy="160" r="5" fill="#2563EB"/>
+          <text x="385" y="176" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">A</text>
+
+          <!-- Relative path of A in B's frame -->
+          <line x1="400" y1="160" x2="545" y2="65" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+          <polygon points="545,65 535,66 540,74" fill="#2563EB"/>
+          <text x="455" y="102" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">vAB</text>
+
+          <!-- Closest approach perpendicular from B(530,145) to line through (400,160) & (545,65) -->
+          <!-- Line dir: (145, -95), unit perp: (95, 145)/173.6 -->
+          <line x1="530" y1="145" x2="494" y2="98" stroke="#0D9488" stroke-width="2"/>
+          <text x="518" y="118" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">dmin</text>
+          <text x="395" y="215" font-family="sans-serif" font-size="12" fill="#1E293B">(b) Closest approach in B's frame</text>
+        </svg>
+        <div class="svg-caption"><strong>Figure 4:</strong> (a) Vector addition \(\vec{v} = \vec{v}_b + \vec{v}_r\) for zero-drift river crossing when \(v_b > v_r\). (b) Minimum separation \(d_{\min}\) found as the perpendicular distance from B to the straight-line path of A along \(\vec{v}_{AB}\).</div>
+      </div>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-6" data-tutorial-language="english">
+      <div class="example-title">Worked Example 6: Closest Approach of Two Ships</div>
+      <p><strong>Problem:</strong> At \(t = 0\), ship A is at the origin \((0, 0)\) moving due north (\(+y\)) at \(30\,\mathrm{km\,h^{-1}}\), while ship B is at \((40\,\mathrm{km}, 0)\) moving due west (\(-x\)) at \(40\,\mathrm{km\,h^{-1}}\). Find the minimum distance between the ships and the time at which it occurs.</p>
+      <p><strong>Solution:</strong></p>
+      <p>In Cartesian coordinates (distances in \(\mathrm{km}\), speeds in \(\mathrm{km\,h^{-1}}\)):</p>
+      \[
+        \vec{r}_A(0) = \vec{0}, \quad \vec{r}_B(0) = 40\hat{i}, \qquad \vec{v}_A = 30\hat{j}, \quad \vec{v}_B = -40\hat{i}
+      \]
+      <p>The initial relative position and constant relative velocity of A with respect to B are:</p>
+      \[
+        \vec{r}_{AB}(0) = -40\hat{i}\,\mathrm{km}, \qquad \vec{v}_{AB} = \vec{v}_A - \vec{v}_B = 40\hat{i} + 30\hat{j}\,\mathrm{km\,h^{-1}}
+      \]
+      <p>Note that \(|\vec{v}_{AB}| = \sqrt{40^2 + 30^2} = 50\,\mathrm{km\,h^{-1}}\). The time of closest approach is:</p>
+      \[
+        t^* = -\frac{\vec{r}_{AB}(0)\cdot\vec{v}_{AB}}{|\vec{v}_{AB}|^2} = -\frac{(-40)(40) + (0)(30)}{50^2} = \frac{1600}{2500} = 0.64\,\mathrm{h} = 38.4\,\mathrm{min}
+      \]
+      <p>The minimum distance between the ships is:</p>
+      \[
+        d_{\min} = \frac{|\vec{r}_{AB}(0)\times\vec{v}_{AB}|}{|\vec{v}_{AB}|} = \frac{|(-40\hat{i})\times(40\hat{i} + 30\hat{j})|}{50} = \frac{1200}{50} = 24\,\mathrm{km}
+      \]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex-7" data-tutorial-language="english">
+      <div class="example-title">Worked Example 7: Collision Condition for Two Projectiles</div>
+      <p><strong>Problem:</strong> At \(t = 0\), projectile A is launched from \((0, 0)\) with speed \(u_A = 25\,\mathrm{m\,s^{-1}}\) at \(53^\circ\) above the \(+x\)-axis (use \(\sin 53^\circ = 0.8\), \(\cos 53^\circ = 0.6\)). Simultaneously, projectile B is launched from \((35\,\mathrm{m}, 15\,\mathrm{m})\) with velocity \(\vec{u}_B = -20\hat{i} + v_{By}\hat{j}\,\mathrm{m\,s^{-1}}\). Find \(v_{By}\) so that they collide in mid-air, and determine the time and coordinates of collision (take \(g = 10\,\mathrm{m\,s^{-2}}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The initial velocity of A is \(\vec{u}_A = 25(0.6)\hat{i} + 25(0.8)\hat{j} = 15\hat{i} + 20\hat{j}\,\mathrm{m\,s^{-1}}\). Since both projectiles share \(\vec{a} = -10\hat{j}\,\mathrm{m\,s^{-2}}\), their relative acceleration is zero, and:</p>
+      \[
+        \vec{r}_{AB}(0) = -35\hat{i} - 15\hat{j}\,\mathrm{m}, \qquad \vec{v}_{AB} = \vec{u}_A - \vec{u}_B = 35\hat{i} + (20 - v_{By})\hat{j}\,\mathrm{m\,s^{-1}}
+      \]
+      <p>For collision at time \(t > 0\), we require \(\vec{r}_{AB}(0) + \vec{v}_{AB}t = \vec{0}\). Equating the \(x\)-component to zero:</p>
+      \[
+        -35 + 35t = 0 \implies t = 1\,\mathrm{s}
+      \]
+      <p>Equating the \(y\)-component to zero at \(t = 1\,\mathrm{s}\):</p>
+      \[
+        -15 + (20 - v_{By})(1) = 0 \implies v_{By} = 5\,\mathrm{m\,s^{-1}}
+      \]
+      <p>The collision coordinates in the ground frame at \(t = 1\,\mathrm{s}\) are:</p>
+      \[
+        x = 15(1) = 15\,\mathrm{m}, \qquad y = 20(1) - \frac{1}{2}(10)(1)^2 = 15\,\mathrm{m}
+      \]
+      <p>Since \(y = 15\,\mathrm{m} > 0\), the collision occurs in mid-air before either projectile hits the ground.</p>
+    </article>
+
+    <h2>4. Practice Questions</h2>
+    <p><em>Instructions:</em> Attempt all fifteen practice questions below. Unless stated otherwise, take \(g = 10\,\mathrm{m\,s^{-2}}\) and neglect air resistance. Question types include Single-Correct MCQ (exactly one correct option), Multiple-Correct MCQ (one or more correct options), and Numerical-Value (exact integer or decimal rounded to two decimal places as specified).</p>
+
+    <!-- Q1 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-number">Question 1</span>
+        <span class="q-meta">Single-Correct MCQ | 1D Kinematics</span>
+      </div>
+      <p>A particle starts from rest at \(x = 0\) at \(t = 0\) and moves along the \(x\)-axis with acceleration \(a(t) = (6t - 12)\,\mathrm{m\,s^{-2}}\), where \(t\) is in seconds. The total distance traveled by the particle during the interval \(t = 0\) to \(t = 6\,\mathrm{s}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\,\mathrm{m}\)</li>
+        <li>(B) \(16\,\mathrm{m}\)</li>
+        <li>(C) \(64\,\mathrm{m}\)</li>
+        <li>(D) \(48\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(64\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Integration gives \(v(t)=3t(t-4)\) and \(x(t)=t^3-6t^2\). The velocity changes sign at \(t=4\,\mathrm{s}\). Since \(x(0)=0\), \(x(4)=-32\,\mathrm{m}\), and \(x(6)=0\), the total distance is \(32+32=64\,\mathrm{m}\), option (C).</p>
+    </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-number">Question 2</span>
+        <span class="q-meta">Single-Correct MCQ | 1D Kinematics</span>
+      </div>
+      <p>A particle moves along the \(x\)-axis with velocity \(v(x) = v_0 e^{-\alpha x}\), where \(v_0 > 0\) and \(\alpha > 0\) are constants, starting at \(x = 0\) at \(t = 0\). The time taken by the particle to reach \(x = \frac{1}{\alpha}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{e - 1}{\alpha v_0}\)</li>
+        <li>(B) \(\frac{e}{\alpha v_0}\)</li>
+        <li>(C) \(\frac{1}{\alpha v_0}\)</li>
+        <li>(D) \(\frac{\ln 2}{\alpha v_0}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{e - 1}{\alpha v_0}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using \(v = \frac{dx}{dt} = v_0 e^{-\alpha x}\), separate variables:</p>
+        \[dt = \frac{e^{\alpha x}}{v_0}\,dx\]
+        <p>Integrating from \(x = 0\) at \(t = 0\) to \(x = 1/\alpha\) at \(t = T\):</p>
+        \[T = \frac{1}{v_0}\int_0^{1/\alpha} e^{\alpha x}\,dx = \frac{1}{\alpha v_0}\left[e^{\alpha x}\right]_0^{1/\alpha} = \frac{e - 1}{\alpha v_0}\]
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-number">Question 3</span>
+        <span class="q-meta">Multiple-Correct MCQ | 2D Cartesian Kinematics</span>
+      </div>
+      <p>A particle moves in the \(xy\)-plane with position vector \(\vec{r}(t) = (2t^2)\hat{i} + (t^3 - 3t)\hat{j}\,\mathrm{m}\), where \(t \ge 0\) is in seconds. Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The velocity and acceleration vectors are perpendicular at \(t = 0\).</li>
+        <li>(B) The particle's \(y\)-coordinate reaches a minimum at \(t = 1\,\mathrm{s}\).</li>
+        <li>(C) At \(t = 1\,\mathrm{s}\), the speed of the particle is \(4\,\mathrm{m\,s^{-1}}\).</li>
+        <li>(D) At \(t = 1\,\mathrm{s}\), the tangential acceleration of the particle is \(4\,\mathrm{m\,s^{-2}}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating \(\vec{r}(t)\):</p>
+        \[\vec{v}(t) = 4t\hat{i} + (3t^2 - 3)\hat{j}\,\mathrm{m\,s^{-1}}, \qquad \vec{a}(t) = 4\hat{i} + 6t\hat{j}\,\mathrm{m\,s^{-2}}\]
+        <ul>
+          <li><strong>(A):</strong> At \(t = 0\), \(\vec{v}(0) = -3\hat{j}\) and \(\vec{a}(0) = 4\hat{i}\). Since \(\vec{v}(0)\cdot\vec{a}(0) = 0\), they are perpendicular. (A) is correct.</li>
+          <li><strong>(B):</strong> \(v_y = 3t^2 - 3 = 0\) at \(t = 1\,\mathrm{s}\), and \(a_y(1) = 6 > 0\), so \(y(t)\) has a local minimum at \(t = 1\,\mathrm{s}\). (B) is correct.</li>
+          <li><strong>(C):</strong> At \(t = 1\,\mathrm{s}\), \(\vec{v}(1) = 4\hat{i}\,\mathrm{m\,s^{-1}}\), so \(|\vec{v}(1)| = 4\,\mathrm{m\,s^{-1}}\). (C) is correct.</li>
+          <li><strong>(D):</strong> At \(t = 1\,\mathrm{s}\), \(\vec{a}(1) = 4\hat{i} + 6\hat{j}\,\mathrm{m\,s^{-2}}\). Thus \(a_t = \frac{\vec{v}\cdot\vec{a}}{|\vec{v}|} = \frac{(4)(4) + (0)(6)}{4} = 4\,\mathrm{m\,s^{-2}}\). (D) is correct.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-number">Question 4</span>
+        <span class="q-meta">Numerical Value (Integer) | Projectiles</span>
+      </div>
+      <p>A projectile is launched from \((0, 0)\) over level ground and passes through the points \((4\,\mathrm{m}, 3\,\mathrm{m})\) and \((12\,\mathrm{m}, 3\,\mathrm{m})\). Find the horizontal range \(R\) (in meters) of the projectile.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(16\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> By symmetry of a parabola passing through \((x_1, y_0)\) and \((x_2, y_0)\) at the same height \(y_0 = 3\,\mathrm{m}\), the axis of symmetry lies halfway between \(x_1 = 4\,\mathrm{m}\) and \(x_2 = 12\,\mathrm{m}\), at \(x_{\mathrm{sym}} = \frac{4 + 12}{2} = 8\,\mathrm{m}\). Since the projectile starts at \(x = 0\), the total horizontal range is \(R = 2x_{\mathrm{sym}} = 16\,\mathrm{m}\).</p>
+        <p><em>Alternative check:</em> Using \(y = x\tan\theta\left(1 - \frac{x}{R}\right)\), since \(y = 3\) at \(x = 4\) and \(x = 12\), the quadratic \(x\left(1 - \frac{x}{R}\right) = \frac{3}{\tan\theta}\) has roots \(4\) and \(12\), whose sum is \(R = 4 + 12 = 16\,\mathrm{m}\).</p>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-number">Question 5</span>
+        <span class="q-meta">Single-Correct MCQ | Projectiles</span>
+      </div>
+      <p>A stone is thrown horizontally with speed \(u = 15\,\mathrm{m\,s^{-1}}\) from the top of a vertical cliff of height \(h = 45\,\mathrm{m}\). The angle \(\phi\) that its velocity vector makes with the horizontal just before hitting the ground is:</p>
+      <ul class="options-list">
+        <li>(A) \(30^\circ\)</li>
+        <li>(B) \(45^\circ\)</li>
+        <li>(C) \(\tan^{-1}(2)\)</li>
+        <li>(D) \(60^\circ\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\tan^{-1}(2)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The horizontal velocity remains \(v_x = u = 15\,\mathrm{m\,s^{-1}}\). The vertical velocity upon falling height \(h = 45\,\mathrm{m}\) from \(u_y = 0\) has magnitude:</p>
+        \[|v_y| = \sqrt{2gh} = \sqrt{2 \times 10 \times 45} = \sqrt{900} = 30\,\mathrm{m\,s^{-1}}\]
+        <p>Therefore, \(\tan\phi = \frac{|v_y|}{v_x} = \frac{30}{15} = 2\), so \(\phi = \tan^{-1}(2)\).</p>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-number">Question 6</span>
+        <span class="q-meta">Multiple-Correct MCQ | Projectiles on an Incline</span>
+      </div>
+      <p>A particle is projected up an inclined plane of inclination \(\beta = 30^\circ\) with initial speed \(u = 20\,\mathrm{m\,s^{-1}}\) at an angle \(\alpha = 30^\circ\) with the incline. Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The time of flight is \(\frac{4}{\sqrt{3}}\,\mathrm{s}\).</li>
+        <li>(B) The range along the incline is \(\frac{80}{3}\,\mathrm{m}\).</li>
+        <li>(C) The angle \(\alpha = 30^\circ\) gives the maximum possible range up this incline for the given speed \(u\).</li>
+        <li>(D) At impact, the particle's velocity is horizontal.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>(A):</strong> \(T = \frac{2u\sin\alpha}{g\cos\beta} = \frac{2(20)\sin 30^\circ}{10\cos 30^\circ} = \frac{20}{5\sqrt{3}} = \frac{4}{\sqrt{3}}\,\mathrm{s}\). (A) is correct.</li>
+          <li><strong>(B):</strong> \(R = \frac{u^2}{g\cos^2\beta}[\sin(2\alpha + \beta) - \sin\beta] = \frac{400}{10(3/4)}[\sin 90^\circ - \sin 30^\circ] = \frac{160}{3}\left(1 - \frac{1}{2}\right) = \frac{80}{3}\,\mathrm{m}\). (B) is correct.</li>
+          <li><strong>(C):</strong> Maximum range up the incline occurs when \(2\alpha + \beta = 90^\circ \implies 2\alpha + 30^\circ = 90^\circ \implies \alpha = 30^\circ\). (C) is correct.</li>
+          <li><strong>(D):</strong> Launch angle with the horizontal is \(\theta = \alpha + \beta = 60^\circ\), so \(u_y = 10\sqrt{3}\,\mathrm{m\,s^{-1}}\). At \(t = T = \frac{4}{\sqrt{3}}\,\mathrm{s}\), \(v_y = 10\sqrt{3} - \frac{40}{\sqrt{3}} = -\frac{10}{\sqrt{3}}\,\mathrm{m\,s^{-1}}\). The velocity is not horizontal at impact, so (D) is incorrect.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-number">Question 7</span>
+        <span class="q-meta">Numerical Value (Integer) | Envelope of Trajectories</span>
+      </div>
+      <p>A gun placed at the origin fires shells with a fixed muzzle speed \(u = 20\,\mathrm{m\,s^{-1}}\) in all possible directions in the vertical \(xy\)-plane. A vertical target tower stands at \(x = 20\sqrt{3}\,\mathrm{m}\). What is the maximum height \(y_{\max}\) (in meters) on the tower that a shell can hit?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(5\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using the parabola of safety, every reachable point \((x, y)\) satisfies:</p>
+        \[y \le \frac{u^2}{2g} - \frac{gx^2}{2u^2}\]
+        <p>Substituting \(u = 20\,\mathrm{m\,s^{-1}}\), \(g = 10\,\mathrm{m\,s^{-2}}\), and \(x = 20\sqrt{3}\,\mathrm{m}\):</p>
+        \[y_{\max} = \frac{400}{20} - \frac{10(1200)}{2(400)} = 20 - \frac{12000}{800} = 20 - 15 = 5\,\mathrm{m}\]
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-number">Question 8</span>
+        <span class="q-meta">Single-Correct MCQ | Uniform Circular Motion</span>
+      </div>
+      <p>A particle undergoes uniform circular motion in the \(xy\)-plane centered at the origin with radius \(R = 3\,\mathrm{m}\) and angular speed \(\omega = 2\,\mathrm{rad\,s^{-1}}\). At the instant when its position vector is \(\vec{r} = \frac{3\sqrt{3}}{2}\hat{i} + \frac{3}{2}\hat{j}\,\mathrm{m}\) (moving counterclockwise), its acceleration vector \(\vec{a}\) (in \(\mathrm{m\,s^{-2}}\)) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-6\sqrt{3}\hat{i} - 6\hat{j}\)</li>
+        <li>(B) \(6\sqrt{3}\hat{i} + 6\hat{j}\)</li>
+        <li>(C) \(-3\hat{i} + 3\sqrt{3}\hat{j}\)</li>
+        <li>(D) \(-6\hat{i} + 6\sqrt{3}\hat{j}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-6\sqrt{3}\hat{i} - 6\hat{j}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> In uniform circular motion centered at the origin, the centripetal acceleration is \(\vec{a} = -\omega^2 \vec{r}\). With \(\omega = 2\,\mathrm{rad\,s^{-1}}\), \(\omega^2 = 4\,\mathrm{s^{-2}}\), so:</p>
+        \[\vec{a} = -4\left(\frac{3\sqrt{3}}{2}\hat{i} + \frac{3}{2}\hat{j}\right) = -6\sqrt{3}\hat{i} - 6\hat{j}\,\mathrm{m\,s^{-2}}\]
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-number">Question 9</span>
+        <span class="q-meta">Single-Correct MCQ | Uniform Circular Motion</span>
+      </div>
+      <p>A particle moves at constant speed \(v\) along a circular path of radius \(R\). The ratio of the magnitude of its average velocity to the magnitude of its average acceleration over an angular displacement of \(\Delta\theta = \frac{2\pi}{3}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{R}{v}\)</li>
+        <li>(B) \(\frac{v}{R}\)</li>
+        <li>(C) \(\frac{2R}{v}\)</li>
+        <li>(D) \(\frac{R}{2v}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{R}{v}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Over any angular displacement \(\Delta\theta\) in time \(\Delta t\):</p>
+        \[|\Delta\vec{r}| = 2R\sin\left(\frac{\Delta\theta}{2}\right), \qquad |\Delta\vec{v}| = 2v\sin\left(\frac{\Delta\theta}{2}\right)\]
+        <p>Since \(|\vec{v}_{\mathrm{avg}}| = \frac{|\Delta\vec{r}|}{\Delta t}\) and \(|\vec{a}_{\mathrm{avg}}| = \frac{|\Delta\vec{v}|}{\Delta t}\), their ratio is:</p>
+        \[\frac{|\vec{v}_{\mathrm{avg}}|}{|\vec{a}_{\mathrm{avg}}|} = \frac{|\Delta\vec{r}|}{|\Delta\vec{v}|} = \frac{2R\sin(\Delta\theta/2)}{2v\sin(\Delta\theta/2)} = \frac{R}{v}\]
+        <p>Remarkably, this ratio is independent of \(\Delta\theta\) (provided \(\Delta\theta \ne 2\pi n\)).</p>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-number">Question 10</span>
+        <span class="q-meta">Multiple-Correct MCQ | Uniform Circular Motion</span>
+      </div>
+      <p>Two particles A and B move in concentric circles of radii \(R_A = 1\,\mathrm{m}\) and \(R_B = 4\,\mathrm{m}\) in the same plane, both moving counterclockwise with constant angular speeds \(\omega_A = 4\,\mathrm{rad\,s^{-1}}\) and \(\omega_B = 1\,\mathrm{rad\,s^{-1}}\). At \(t = 0\), both lie on the positive \(x\)-axis. Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) Both particles have the same linear speed.</li>
+        <li>(B) The centripetal acceleration of A is four times that of B.</li>
+        <li>(C) They are next aligned on the same radial line from the origin at \(t = \frac{2\pi}{3}\,\mathrm{s}\).</li>
+        <li>(D) At \(t = \frac{2\pi}{3}\,\mathrm{s}\), the magnitude of the relative velocity \(|\vec{v}_A - \vec{v}_B|\) is \(0\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>(A):</strong> \(v_A = \omega_A R_A = 4(1) = 4\,\mathrm{m\,s^{-1}}\) and \(v_B = \omega_B R_B = 1(4) = 4\,\mathrm{m\,s^{-1}}\). (A) is correct.</li>
+          <li><strong>(B):</strong> \(a_A = \omega_A^2 R_A = 16(1) = 16\,\mathrm{m\,s^{-2}}\) and \(a_B = \omega_B^2 R_B = 1(4) = 4\,\mathrm{m\,s^{-2}}\), so \(a_A = 4a_B\). (B) is correct.</li>
+          <li><strong>(C):</strong> They align on the same radial ray when \((\omega_A - \omega_B)t = 2\pi k\). For \(k = 1\), \(3t = 2\pi \implies t = \frac{2\pi}{3}\,\mathrm{s}\). (C) is correct.</li>
+          <li><strong>(D):</strong> At \(t = \frac{2\pi}{3}\,\mathrm{s}\), both are on the same radial ray and moving counterclockwise, so \(\vec{v}_A\) and \(\vec{v}_B\) are parallel and equal in magnitude (\(4\,\mathrm{m\,s^{-1}}\)). Thus \(\vec{v}_A - \vec{v}_B = \vec{0}\). (D) is correct.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">
+        <span class="q-number">Question 11</span>
+        <span class="q-meta">Numerical Value (Integer) | Relative Velocity (River–Boat)</span>
+      </div>
+      <p>A river of width \(d = 120\,\mathrm{m}\) flows at \(v_r = 5\,\mathrm{m\,s^{-1}}\). A swimmer whose speed in still water is \(v_b = 3\,\mathrm{m\,s^{-1}}\) swims across the river so as to minimize downstream drift. Find the minimum possible downstream drift \(x_{\min}\) (in meters).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(160\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since \(v_b = 3\,\mathrm{m\,s^{-1}} < v_r = 5\,\mathrm{m\,s^{-1}}\), zero drift is impossible. Minimum drift occurs when the swimmer heads upstream at angle \(\theta\) to the normal such that \(\sin\theta = \frac{v_b}{v_r} = \frac{3}{5}\), which gives \(\cos\theta = \frac{4}{5}\). The minimum drift is:</p>
+        \[x_{\min} = \frac{d\sqrt{v_r^2 - v_b^2}}{v_b} = \frac{120\sqrt{5^2 - 3^2}}{3} = 40 \times 4 = 160\,\mathrm{m}\]
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">
+        <span class="q-number">Question 12</span>
+        <span class="q-meta">Single-Correct MCQ | Relative Velocity (Rain–Umbrella)</span>
+      </div>
+      <p>A person standing still observes rain falling vertically downward at \(10\sqrt{3}\,\mathrm{m\,s^{-1}}\). When the person starts running horizontally along a straight road at \(10\,\mathrm{m\,s^{-1}}\), at what angle with the vertical should the umbrella be held to avoid getting wet?</p>
+      <ul class="options-list">
+        <li>(A) \(30^\circ\) forward</li>
+        <li>(B) \(30^\circ\) backward</li>
+        <li>(C) \(60^\circ\) forward</li>
+        <li>(D) \(60^\circ\) backward</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(30^\circ\) forward</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(+x\) be the forward running direction and \(+y\) be upward. Then \(\vec{v}_r = -10\sqrt{3}\hat{j}\,\mathrm{m\,s^{-1}}\) and \(\vec{v}_m = 10\hat{i}\,\mathrm{m\,s^{-1}}\). The velocity of rain relative to the runner is:</p>
+        \[\vec{v}_{rm} = \vec{v}_r - \vec{v}_m = -10\hat{i} - 10\sqrt{3}\hat{j}\,\mathrm{m\,s^{-1}}\]
+        <p>Rain appears to come from the forward-upper direction at an angle \(\theta\) with the vertical given by \(\tan\theta = \frac{10}{10\sqrt{3}} = \frac{1}{\sqrt{3}}\), so \(\theta = 30^\circ\). The umbrella must be tilted \(30^\circ\) forward from the vertical.</p>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="q-header">
+        <span class="q-number">Question 13</span>
+        <span class="q-meta">Numerical Value | Relative Projectile Motion</span>
+      </div>
+      <p>Two particles A and B are projected simultaneously at \(t = 0\) from the same point \((0, 0)\) in the vertical \(xy\)-plane with speeds \(u_A = 20\,\mathrm{m\,s^{-1}}\) at \(60^\circ\) and \(u_B = 20\,\mathrm{m\,s^{-1}}\) at \(30^\circ\) above the \(+x\)-axis. Take \(g = 10\,\mathrm{m\,s^{-2}}\). Find the square of the distance between them (in \(\mathrm{m^2}\)) at \(t = 1\,\mathrm{s}\) (before either lands).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(800 - 400\sqrt{3} \approx 107.18\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since both particles experience the same acceleration \(-g\hat{j}\), their relative acceleration is zero, and \(\vec{r}_{AB}(t) = (\vec{u}_A - \vec{u}_B)t\). The angle between \(\vec{u}_A\) and \(\vec{u}_B\) is \(60^\circ - 30^\circ = 30^\circ\), and \(u_A = u_B = 20\,\mathrm{m\,s^{-1}}\). Thus:</p>
+        \[|\vec{u}_A - \vec{u}_B| = 2u\sin\left(\frac{30^\circ}{2}\right) = 40\sin 15^\circ\]
+        <p>By the cosine rule, \(|\vec{u}_A - \vec{u}_B|^2 = 20^2 + 20^2 - 2(20)(20)\cos 30^\circ = 800 - 400\sqrt{3}\). At \(t = 1\,\mathrm{s}\), \(d^2 = 800 - 400\sqrt{3} \approx 107.18\,\mathrm{m^2}\).</p>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="q-header">
+        <span class="q-number">Question 14</span>
+        <span class="q-meta">Single-Correct MCQ | Relative Velocity &amp; Projectiles</span>
+      </div>
+      <p>A ball is projected from a trolley moving horizontally at constant speed \(v_T = 10\,\mathrm{m\,s^{-1}}\) with a velocity relative to the trolley of magnitude \(u_{\mathrm{rel}} = 20\,\mathrm{m\,s^{-1}}\) directed vertically upward relative to the trolley. The horizontal range of the ball on the ground (from launch point to landing point at the same horizontal level) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\,\mathrm{m}\)</li>
+        <li>(B) \(20\,\mathrm{m}\)</li>
+        <li>(C) \(40\,\mathrm{m}\)</li>
+        <li>(D) \(80\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(40\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> In the ground frame, the initial velocity of the ball is \(\vec{u} = \vec{v}_T + \vec{u}_{\mathrm{rel}} = 10\hat{i} + 20\hat{j}\,\mathrm{m\,s^{-1}}\). The time of flight is:</p>
+        \[T = \frac{2u_y}{g} = \frac{2(20)}{10} = 4\,\mathrm{s}\]
+        <p>The horizontal range on the ground is \(R = u_x T = 10 \times 4 = 40\,\mathrm{m}\). (Note that relative to the trolley, the ball lands right back in the trolley at \(x_{\mathrm{rel}} = 0\).)</p>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="q-header">
+        <span class="q-number">Question 15</span>
+        <span class="q-meta">Single-Correct MCQ | UCM &amp; Relative Velocity</span>
+      </div>
+      <p>Two particles A and B move in the same circle of radius \(R\) in the \(xy\)-plane with constant angular speeds \(\omega_A = \omega\) (counterclockwise) and \(\omega_B = \omega\) (clockwise). At the instant when A is at \((R, 0)\) and B is at \((0, R)\), the magnitude of the relative acceleration \(|\vec{a}_A - \vec{a}_B|\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(\omega^2 R\)</li>
+        <li>(C) \(\sqrt{2}\omega^2 R\)</li>
+        <li>(D) \(2\omega^2 R\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\sqrt{2}\omega^2 R\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Regardless of clockwise or counterclockwise sense, centripetal acceleration points radially inward: \(\vec{a} = -\omega^2 \vec{r}\). Thus:</p>
+        \[\vec{a}_A = -\omega^2(R\hat{i}), \qquad \vec{a}_B = -\omega^2(R\hat{j})\]
+        <p>Therefore, \(\vec{a}_A - \vec{a}_B = -\omega^2 R\hat{i} + \omega^2 R\hat{j}\), whose magnitude is:</p>
+        \[|\vec{a}_A - \vec{a}_B| = \sqrt{(-\omega^2 R)^2 + (\omega^2 R)^2} = \sqrt{2}\omega^2 R\]
+      </div>
+    </article>
+
+    <h2>5. Common Pitfalls &amp; Concise Revision Recap</h2>
+    <div class="pitfall-box">
+      <h4>Common Exam Pitfalls to Avoid</h4>
+      <ul>
+        <li><strong>Distance vs. Displacement in 1D:</strong> Always check if \(v(t)\) changes sign inside the time interval before integrating \(v(t)\,dt\). Split the integral at every root of \(v(t) = 0\) to compute total distance.</li>
+        <li><strong>Constant-Acceleration Formulas in UCM or Variable-\(\vec{a}\) Motion:</strong> Never apply \(\Delta\vec{r} = \vec{v}_0 t + \frac{1}{2}\vec{a}t^2\) when \(\vec{a}\) changes direction (as in uniform circular motion) or magnitude.</li>
+        <li><strong>Instantaneous vs. Average Acceleration in UCM:</strong> Instantaneous acceleration is \(v^2/R\), whereas average acceleration over a finite arc is \(|\Delta\vec{v}|/\Delta t = \frac{2v\sin(\Delta\theta/2)}{\Delta t}\), which is strictly less than \(v^2/R\) for \(\Delta\theta > 0\).</li>
+        <li><strong>Inclined-Plane Projectile Range Formula:</strong> Remember that \(R = \frac{u^2\sin 2\theta}{g}\) applies only to horizontal ground. On an incline of angle \(\beta\), use rotated Cartesian axes \((x', y')\) with \(a_{x'} = \mp g\sin\beta\) and \(a_{y'} = -g\cos\beta\).</li>
+        <li><strong>Sign Convention in Relative Velocity:</strong> Consistently use \(\vec{v}_{AB} = \vec{v}_A - \vec{v}_B\) (velocity of A as seen by B). Reversing the order flips the sign and leads to errors in rain–umbrella tilt and closest-approach time \(t^*\).</li>
+      </ul>
+    </div>
+
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <p>The table below maps every concept within the syllabus to the corresponding teaching sections, worked examples, and practice questions in this tutorial.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Kinematics in one dimension (Cartesian)</td>
+          <td>Section 1.1</td>
+          <td>Example 1</td>
+          <td>Questions 1, 2</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Kinematics in two dimensions (Cartesian)</td>
+          <td>Section 1.2</td>
+          <td>Example 2</td>
+          <td>Question 3</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Projectiles (level ground, incline, envelope)</td>
+          <td>Section 1.3</td>
+          <td>Examples 3, 4, 7</td>
+          <td>Questions 4, 5, 6, 7, 13, 14</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Uniform circular motion</td>
+          <td>Section 2.1</td>
+          <td>Example 5</td>
+          <td>Questions 8, 9, 10, 15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Relative velocity (frames, river–boat, rain, closest approach)</td>
+          <td>Section 3.1</td>
+          <td>Examples 6, 7</td>
+          <td>Questions 11, 12, 13, 14, 15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

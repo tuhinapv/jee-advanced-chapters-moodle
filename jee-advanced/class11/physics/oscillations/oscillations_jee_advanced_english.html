@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscillations — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --accent: #DC2626;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --white: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--white);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 32px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 20px 0 8px;
+      color: var(--primary);
+    }
+
+    h4 {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 14px 0 6px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .concept-block, .example-card, .question-card, .recap-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .concept-block {
+      background-color: var(--white);
+      border-left: 4px solid var(--primary);
+    }
+
+    .example-card {
+      border-left: 4px solid var(--teal);
+    }
+
+    .question-card {
+      background-color: var(--white);
+      border-left: 4px solid var(--ink);
+    }
+
+    .formula-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .warning-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #E2E8F0;
+      color: var(--ink);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .tag-easy { background-color: #CCFBF1; color: #115E59; }
+    .tag-medium { background-color: #DBEAFE; color: #1E40AF; }
+    .tag-hard { background-color: #FEE2E2; color: #991B1B; }
+
+    .svg-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #E2E8F0;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .options-list {
+      list-style-type: upper-alpha;
+      margin: 10px 0 14px;
+      padding-left: 24px;
+    }
+
+    .answer-block {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .solution-block {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        color: #000000;
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-block, .example-card, .question-card, .svg-wrap, .formula-box, .note-box, .warning-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <p class="eyebrow">JEE Advanced Physics Tutorial</p>
+    <h1>Oscillations</h1>
+    <p><strong>Scope:</strong> Linear and angular simple harmonic motions, one-dimensional damped oscillations, forced oscillations, and resonance.</p>
+  </header>
+
+  <section class="overview-box">
+    <h3>Exam Context and Learning Objectives</h3>
+    <p>Oscillatory motion connects Newtonian mechanics, rigid-body dynamics, and energy conservation. At the JEE Advanced level, problems rarely ask for direct substitution into memorized period formulas. Instead, you are expected to identify an equilibrium configuration, linearize restoring forces or torques for small displacements, apply energy conservation or instantaneous-center methods to rigid bodies, and interpret exponential decay and steady-state resonance curves.</p>
+    <p>After studying this tutorial, you will be able to:</p>
+    <ul>
+      <li>Formulate and solve the differential equation of linear simple harmonic motion (SHM) using both calculus and the reference-circle (phasor) method.</li>
+      <li>Determine oscillation frequencies for spring combinations, multi-body systems (reduced mass), floating bodies, and general one-dimensional potential wells.</li>
+      <li>Analyze angular SHM for torsional, simple, and physical (compound) pendulums as well as rolling or pivoted rigid bodies.</li>
+      <li>Distinguish underdamped, critically damped, and overdamped one-dimensional oscillations, and compute amplitude decay, energy decay, and quality factor.</li>
+      <li>Evaluate steady-state amplitude, phase lag, average power dissipation, and resonance conditions for harmonically driven oscillators.</li>
+    </ul>
+  </section>
+
+  <h2>1. Core Concepts and Theoretical Framework</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.1 Linear Simple Harmonic Motion: Definition, Kinematics, and Phasor Representation</h3>
+    <p>A particle moving along a straight line executes <strong>linear simple harmonic motion (SHM)</strong> about a stable equilibrium position \(x = 0\) when the net restoring force \(F\) is directly proportional to the displacement \(x\) from equilibrium and directed toward equilibrium:</p>
+    <div class="formula-box">
+      \[F = -kx \implies m\frac{d^2x}{dt^2} + kx = 0 \implies \frac{d^2x}{dt^2} + \omega^2 x = 0\]
+      <p>where \(k > 0\) is the effective force constant (in \(\mathrm{N/m}\)), \(m\) is the inertial mass (in \(\mathrm{kg}\)), and \(\omega = \sqrt{k/m}\) is the angular frequency (in \(\mathrm{rad/s}\)).</p>
+    </div>
+    <p><strong>Assumptions and validity:</strong> The equation \(\ddot{x} + \omega^2 x = 0\) assumes an ideal, frictionless, one-dimensional system with a strictly linear restoring force. In real physical systems, linearity holds only in the small-amplitude limit around a stable equilibrium.</p>
+
+    <p>The general solution to \(\ddot{x} + \omega^2 x = 0\) involves two integration constants determined by initial position \(x(0)\) and initial velocity \(v(0)\):</p>
+    <ul>
+      <li><strong>Displacement:</strong> \(x(t) = A\cos(\omega t + \phi_0)\), where \(A \ge 0\) is the amplitude and \(\phi_0\) is the initial phase (epoch).</li>
+      <li><strong>Velocity:</strong> \(v(t) = \frac{dx}{dt} = -A\omega\sin(\omega t + \phi_0) = \pm\omega\sqrt{A^2 - x^2}\). Speed is maximum (\(v_{\max} = A\omega\)) at the mean position \(x = 0\) and zero at the turning points \(x = \pm A\).</li>
+      <li><strong>Acceleration:</strong> \(a(t) = \frac{dv}{dt} = -\omega^2 A\cos(\omega t + \phi_0) = -\omega^2 x\). Acceleration is zero at \(x = 0\) and has maximum magnitude \(a_{\max} = \omega^2 A\) at \(x = \pm A\).</li>
+      <li><strong>Time period and frequency:</strong> \(T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}\), and \(f = \frac{1}{T} = \frac{\omega}{2\pi}\). Notice that \(T\) is independent of \(A\) (isochronism).</li>
+    </ul>
+
+    <p><strong>Reference-Circle (Phasor) Method:</strong> Linear SHM \(x(t) = A\cos(\omega t + \phi_0)\) is the horizontal projection of a point \(P\) moving in a circle of radius \(A\) at constant angular speed \(\omega\). The phase angle \(\theta(t) = \omega t + \phi_0\) locates \(P\) measured counterclockwise from the \(+x\)-axis:</p>
+    <ul>
+      <li>\(x = A\cos\theta\) (horizontal projection).</li>
+      <li>\(v = -A\omega\sin\theta\): when \(P\) is in the upper semicircle (\(0 < \theta < \pi\)), \(\sin\theta > 0\), so the particle moves toward \(-x\) (\(v < 0\)); in the lower semicircle (\(\pi < \theta < 2\pi\)), it moves toward \(+x\) (\(v > 0\)).</li>
+      <li>Time intervals between two states correspond directly to \(\Delta t = \Delta\theta / \omega\), which avoids sign errors in inverse trigonometric functions.</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="100%" height="auto" role="img" aria-label="Reference circle and displacement versus time graph for linear SHM">
+        <rect x="0" y="0" width="680" height="240" fill="#FFFFFF"/>
+        <!-- Left: Reference Circle -->
+        <line x1="30" y1="120" x2="230" y2="120" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="130" y1="20" x2="130" y2="220" stroke="#94A3B8" stroke-width="1.2"/>
+        <circle cx="130" cy="120" r="80" fill="none" stroke="#1E293B" stroke-width="2"/>
+        <!-- Phasor at 50 deg -->
+        <line x1="130" y1="120" x2="181.4" y2="58.7" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="181.4" cy="58.7" r="4.5" fill="#2563EB"/>
+        <!-- Projection to x-axis -->
+        <line x1="181.4" y1="58.7" x2="181.4" y2="120" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="181.4" cy="120" r="4" fill="#0D9488"/>
+        <!-- Angle arc -->
+        <path d="M 155 120 A 25 25 0 0 0 146 100.8" fill="none" stroke="#DC2626" stroke-width="1.6"/>
+        <text x="158" y="108" font-family="sans-serif" font-size="13" fill="#DC2626">θ = ωt + φ₀</text>
+        <text x="188" y="54" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">P</text>
+        <text x="148" y="83" font-family="sans-serif" font-size="13" fill="#2563EB">A</text>
+        <text x="176" y="136" font-family="sans-serif" font-size="12" fill="#0D9488">x = A cos θ</text>
+        <text x="215" y="114" font-family="sans-serif" font-size="12" fill="#475569">+A</text>
+        <text x="28" y="114" font-family="sans-serif" font-size="12" fill="#475569">−A</text>
+        <text x="72" y="232" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Reference Circle</text>
+
+        <!-- Right: x(t) curve -->
+        <line x1="290" y1="120" x2="650" y2="120" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="300" y1="25" x2="300" y2="215" stroke="#94A3B8" stroke-width="1.2"/>
+        <!-- Cosine-like path shifted by phi_0 -->
+        <path d="M 300 58.7 Q 325 40 350 75 T 410 165 T 470 165 T 530 75 T 590 75 T 635 120" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+        <!-- Horizontal guide from P to t=0 -->
+        <line x1="181.4" y1="58.7" x2="300" y2="58.7" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <circle cx="300" cy="58.7" r="4" fill="#0D9488"/>
+        <text x="282" y="34" font-family="sans-serif" font-size="12" fill="#475569">x(t)</text>
+        <text x="642" y="136" font-family="sans-serif" font-size="12" fill="#475569">t</text>
+        <text x="275" y="45" font-family="sans-serif" font-size="11" fill="#475569">+A</text>
+        <text x="275" y="203" font-family="sans-serif" font-size="11" fill="#475569">−A</text>
+        <text x="415" y="232" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Displacement-Time Graph</text>
+      </svg>
+      <p class="svg-caption">Projection of uniform circular motion onto the horizontal diameter produces linear SHM.</p>
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-2" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.2 Energy in SHM, Spring Systems, Reduced Mass, and Potential Wells</h3>
+    <p>For a particle of mass \(m\) in linear SHM with \(F = -kx\), the potential energy (taking \(U(0) = 0\) at equilibrium) and kinetic energy are:</p>
+    <div class="formula-box">
+      \[U(x) = \frac{1}{2}kx^2 = \frac{1}{2}m\omega^2 x^2, \qquad K(x) = \frac{1}{2}mv^2 = \frac{1}{2}k(A^2 - x^2)\]
+      \[E_{\mathrm{total}} = K + U = \frac{1}{2}kA^2 = \frac{1}{2}m\omega^2 A^2 = \text{constant}\]
+    </div>
+    <p><strong>Time averages vs. spatial averages:</strong> Over one complete cycle \(T\), \(\langle \cos^2(\omega t + \phi_0) \rangle_t = \langle \sin^2(\omega t + \phi_0) \rangle_t = \frac{1}{2}\), so:</p>
+    <ul>
+      <li>Time-averaged kinetic energy equals time-averaged potential energy: \(\langle K \rangle_t = \langle U \rangle_t = \frac{1}{4}kA^2 = \frac{1}{2}E_{\mathrm{total}}\).</li>
+      <li>Spatial average over \(x \in [-A, A]\) is different because the particle spends more time near the turning points: \(\langle U \rangle_x = \frac{1}{2A}\int_{-A}^{A}\frac{1}{2}kx^2\,dx = \frac{1}{6}kA^2\), while \(\langle K \rangle_x = \frac{1}{3}kA^2\).</li>
+      <li>Both \(K(t)\) and \(U(t)\) oscillate at angular frequency \(2\omega\) (period \(T/2\)).</li>
+    </ul>
+
+    <p><strong>Spring Combinations and Cut Springs:</strong></p>
+    <ul>
+      <li><strong>Parallel springs</strong> (same displacement \(x\)): \(k_{\mathrm{eff}} = k_1 + k_2 + \cdots\).</li>
+      <li><strong>Series springs</strong> (same tension \(F\)): \(\frac{1}{k_{\mathrm{eff}}} = \frac{1}{k_1} + \frac{1}{k_2} + \cdots\).</li>
+      <li><strong>Cutting a uniform spring:</strong> For a uniform spring of length \(L\) and stiffness \(k\), \(kL = \text{constant}\). A segment of length \(\alpha L\) (\(0 < \alpha \le 1\)) has stiffness \(k' = k/\alpha\).</li>
+      <li><strong>Vertical spring-mass system:</strong> Gravity shifts the equilibrium position downward by \(y_0 = mg/k\) without changing the oscillation frequency \(\omega = \sqrt{k/m}\).</li>
+    </ul>
+
+    <p><strong>Two-Body Oscillations (Reduced Mass):</strong> If two masses \(m_1\) and \(m_2\) are connected by a spring of stiffness \(k\) on a smooth horizontal surface, no external horizontal force acts. In the center-of-mass frame, the relative coordinate \(x_{\mathrm{rel}} = x_2 - x_1 - L_0\) satisfies \(\mu \ddot{x}_{\mathrm{rel}} = -k x_{\mathrm{rel}}\), where the <strong>reduced mass</strong> is:</p>
+    <div class="formula-box">
+      \[\mu = \frac{m_1 m_2}{m_1 + m_2}, \qquad \omega = \sqrt{\frac{k}{\mu}}\]
+    </div>
+    <p>The individual oscillation amplitudes in the center-of-mass frame satisfy \(m_1 A_1 = m_2 A_2\), with \(A_1 + A_2 = A_{\mathrm{rel}}\).</p>
+
+    <p><strong>Small Oscillations in a General Potential Well \(U(x)\):</strong> Near a stable equilibrium point \(x_0\) where \(U'(x_0) = 0\) and \(U''(x_0) > 0\), Taylor expansion gives:</p>
+    <div class="formula-box">
+      \[U(x) \approx U(x_0) + \frac{1}{2}U''(x_0)(x - x_0)^2 \implies k_{\mathrm{eff}} = U''(x_0), \qquad \omega = \sqrt{\frac{U''(x_0)}{m}}\]
+    </div>
+    <p><strong>Superposition of Collinear SHMs:</strong> Two collinear SHMs of the same frequency, \(x_1 = A_1\cos(\omega t + \phi_1)\) and \(x_2 = A_2\cos(\omega t + \phi_2)\), combine via phasor addition into a single SHM of the same frequency \(\omega\) and resultant amplitude \(A = \sqrt{A_1^2 + A_2^2 + 2A_1 A_2\cos(\phi_2 - \phi_1)}\).</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-3" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.3 Angular Simple Harmonic Motion: Torsional, Simple, and Physical Pendulums</h3>
+    <p>A rigid body pivoted about a fixed axis executes <strong>angular SHM</strong> when the net restoring torque \(\tau\) about that axis is proportional to the angular displacement \(\theta\) from equilibrium and opposes it:</p>
+    <div class="formula-box">
+      \[\tau = -C\theta \implies I\frac{d^2\theta}{dt^2} + C\theta = 0 \implies \omega = \sqrt{\frac{C}{I}}, \qquad T = 2\pi\sqrt{\frac{I}{C}}\]
+      <p>where \(I\) is the moment of inertia about the axis of rotation (in \(\mathrm{kg\cdot m^2}\)) and \(C\) is the torsional or effective angular stiffness (in \(\mathrm{N\cdot m/rad}\)).</p>
+    </div>
+
+    <p><strong>1. Torsional Pendulum:</strong> A rigid body of moment of inertia \(I\) suspended by a wire of torsional constant \(C\) executes exact angular SHM (for angles within the elastic limit of the wire) with \(T = 2\pi\sqrt{I/C}\), independent of \(g\).</p>
+
+    <p><strong>2. Simple Pendulum:</strong> A point mass \(m\) suspended by a light inextensible string of length \(L\) experiences restoring torque \(\tau = -mgL\sin\theta\). For small angles (\(\theta \ll 1\,\mathrm{rad}\), where \(\sin\theta \approx \theta\)):</p>
+    <div class="formula-box">
+      \[\tau \approx -mgL\theta \implies \omega = \sqrt{\frac{g}{L}}, \qquad T = 2\pi\sqrt{\frac{L}{g}}\]
+    </div>
+    <p>If the pivot is in a non-inertial frame with acceleration \(\vec{a}\) (or immersed in a fluid giving buoyancy), replace \(g\) by \(g_{\mathrm{eff}} = |\vec{g} - \vec{a}|\) (adjusted for buoyancy if applicable).</p>
+
+    <p><strong>3. Physical (Compound) Pendulum:</strong> Any rigid body of mass \(M\) pivoted at \(O\) at a distance \(d\) from its center of mass \(C\) experiences a gravitational restoring torque \(\tau = -Mgd\sin\theta \approx -Mgd\theta\) for small \(\theta\).</p>
+    <div class="formula-box">
+      \[I_O = I_{\mathrm{cm}} + Md^2 = M(k_g^2 + d^2) \implies T = 2\pi\sqrt{\frac{I_O}{Mgd}} = 2\pi\sqrt{\frac{k_g^2 + d^2}{gd}}\]
+      <p>where \(k_g\) is the radius of gyration about a parallel axis through the center of mass. The equivalent simple pendulum length is \(L_{\mathrm{eq}} = d + \frac{k_g^2}{d}\).</p>
+    </div>
+    <p><strong>Key property:</strong> By the AM-GM inequality, \(\frac{k_g^2}{d} + d \ge 2k_g\), with equality when \(d = k_g\). Thus, the time period of a physical pendulum is <strong>minimum</strong> when the pivot distance from the center of mass equals \(k_g\), giving \(T_{\min} = 2\pi\sqrt{2k_g/g}\).</p>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="100%" height="auto" role="img" aria-label="Physical pendulum pivoted at O with center of mass C at distance d">
+        <rect x="0" y="0" width="420" height="230" fill="#FFFFFF"/>
+        <!-- Vertical reference -->
+        <line x1="180" y1="25" x2="180" y2="205" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+        <!-- Rigid body shape rotated by ~22 deg -->
+        <path d="M 168 32 C 165 20, 195 20, 196 36 C 215 80, 260 135, 245 170 C 232 195, 196 185, 185 150 C 175 118, 165 65, 168 32 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+        <!-- Line OC -->
+        <line x1="180" y1="35" x2="218" y2="128" stroke="#2563EB" stroke-width="2"/>
+        <!-- Pivot O -->
+        <circle cx="180" cy="35" r="4.5" fill="#1E293B"/>
+        <text x="162" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">O</text>
+        <!-- Center of mass C -->
+        <circle cx="218" cy="128" r="4.5" fill="#0D9488"/>
+        <text x="228" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">C</text>
+        <text x="202" y="82" font-family="sans-serif" font-size="13" fill="#2563EB">d</text>
+        <!-- Angle theta -->
+        <path d="M 180 72 A 37 37 0 0 0 194 69.5" fill="none" stroke="#DC2626" stroke-width="1.6"/>
+        <text x="186" y="88" font-family="sans-serif" font-size="13" fill="#DC2626">θ</text>
+        <!-- Weight vector Mg -->
+        <line x1="218" y1="128" x2="218" y2="195" stroke="#DC2626" stroke-width="2.2"/>
+        <polygon points="218,202 213,191 223,191" fill="#DC2626"/>
+        <text x="226" y="195" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">Mg</text>
+        <!-- Moment arm d sin theta -->
+        <line x1="180" y1="128" x2="218" y2="128" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="115" y="142" font-family="sans-serif" font-size="12" fill="#475569">Arm = d sin θ</text>
+      </svg>
+      <p class="svg-caption">Physical pendulum geometry: gravity acts at C, producing a restoring torque Mgd sin θ about pivot O.</p>
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-4" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.4 Damped Oscillations in One Dimension</h3>
+    <p>When a linear oscillator experiences a velocity-dependent resistive force \(F_d = -b\dot{x}\) (viscous damping, with damping constant \(b > 0\) in \(\mathrm{kg/s}\)), Newton's second law becomes:</p>
+    <div class="formula-box">
+      \[m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = 0 \implies \frac{d^2x}{dt^2} + 2\gamma\frac{dx}{dt} + \omega_0^2 x = 0\]
+      <p>where \(\omega_0 = \sqrt{k/m}\) is the undamped natural angular frequency and \(\gamma = \frac{b}{2m}\) is the damping rate (in \(\mathrm{s}^{-1}\)).</p>
+    </div>
+    <p>Trying \(x(t) = e^{rt}\) yields the characteristic equation \(r^2 + 2\gamma r + \omega_0^2 = 0\), with roots \(r = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}\). Three distinct physical regimes arise:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Regime</th>
+          <th>Condition</th>
+          <th>Behavior of \(x(t)\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Underdamped</strong></td>
+          <td>\(\gamma < \omega_0\) (\(b < 2\sqrt{mk}\))</td>
+          <td>Oscillatory with exponentially decaying envelope: \(x(t) = A_0 e^{-\gamma t}\cos(\omega' t + \phi_0)\), where \(\omega' = \sqrt{\omega_0^2 - \gamma^2} < \omega_0\).</td>
+        </tr>
+        <tr>
+          <td><strong>Critically damped</strong></td>
+          <td>\(\gamma = \omega_0\) (\(b = 2\sqrt{mk}\))</td>
+          <td>Non-oscillatory: \(x(t) = (C_1 + C_2 t)e^{-\gamma t}\). Returns to equilibrium fastest without overshooting (assuming \(v_0\) does not push it past zero).</td>
+        </tr>
+        <tr>
+          <td><strong>Overdamped</strong></td>
+          <td>\(\gamma > \omega_0\) (\(b > 2\sqrt{mk}\))</td>
+          <td>Non-oscillatory: \(x(t) = C_1 e^{r_1 t} + C_2 e^{r_2 t}\) with \(r_1, r_2 < 0\). Sluggish return to equilibrium.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Energy Decay and Quality Factor (Light Damping, \(\gamma \ll \omega_0\)):</strong></p>
+    <ul>
+      <li>The amplitude decays as \(A(t) = A_0 e^{-\gamma t} = A_0 e^{-bt/(2m)}\).</li>
+      <li>The mechanical energy decays twice as fast: \(E(t) \approx \frac{1}{2}kA(t)^2 = E_0 e^{-2\gamma t} = E_0 e^{-bt/m}\).</li>
+      <li>The instantaneous rate of mechanical energy loss equals the power dissipated by damping: \(\frac{dE}{dt} = -bv^2\).</li>
+      <li>The <strong>quality factor</strong> \(Q\) measures how lightly damped an oscillator is:
+        \[Q = \frac{\omega_0}{2\gamma} = \frac{\omega_0 m}{b} = 2\pi \frac{E}{\Delta E_{\mathrm{cycle}}}\]
+        where \(\Delta E_{\mathrm{cycle}}\) is the energy lost per cycle for \(Q \gg 1\).</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="auto" role="img" aria-label="Underdamped oscillation showing decaying sinusoid bounded by exponential envelopes">
+        <rect x="0" y="0" width="600" height="220" fill="#FFFFFF"/>
+        <!-- Axes -->
+        <line x1="50" y1="110" x2="570" y2="110" stroke="#94A3B8" stroke-width="1.3"/>
+        <line x1="50" y1="20" x2="50" y2="200" stroke="#94A3B8" stroke-width="1.3"/>
+        <!-- Upper envelope -->
+        <path d="M 50 30 Q 180 65, 310 85 T 560 103" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Lower envelope -->
+        <path d="M 50 190 Q 180 155, 310 135 T 560 117" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Damped cosine -->
+        <path d="M 50 30 C 70 30, 82 175, 102 175 C 122 175, 134 55, 154 55 C 174 55, 186 155, 206 155 C 226 155, 238 72, 258 72 C 278 72, 290 140, 310 140 C 330 140, 342 86, 362 86 C 382 86, 394 128, 414 128 C 434 128, 446 96, 466 96 C 486 96, 498 120, 518 120 C 538 120, 548 103, 560 103" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <!-- Quasi-period T' -->
+        <line x1="50" y1="26" x2="50" y2="18" stroke="#0D9488" stroke-width="1.4"/>
+        <line x1="154" y1="51" x2="154" y2="18" stroke="#0D9488" stroke-width="1.4"/>
+        <line x1="50" y1="20" x2="154" y2="20" stroke="#0D9488" stroke-width="1.5"/>
+        <text x="95" y="15" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">T'</text>
+        <text x="24" y="34" font-family="sans-serif" font-size="12" fill="#475569">+A₀</text>
+        <text x="24" y="194" font-family="sans-serif" font-size="12" fill="#475569">−A₀</text>
+        <text x="562" y="125" font-family="sans-serif" font-size="12" fill="#475569">t</text>
+        <text x="360" y="55" font-family="sans-serif" font-size="12" fill="#DC2626">Envelope: ±A₀ exp(−γt)</text>
+      </svg>
+      <p class="svg-caption">Underdamped oscillation: the quasi-period T' = 2π/ω' remains constant while the amplitude decays exponentially.</p>
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-5" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.5 Forced Oscillations in One Dimension and Resonance</h3>
+    <p>When a damped oscillator is driven by an external harmonic force \(F(t) = F_0\cos(\omega_d t)\), the equation of motion is:</p>
+    <div class="formula-box">
+      \[m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = F_0\cos(\omega_d t) \implies \ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\omega_d t)\]
+    </div>
+    <p>The general solution is the sum of a <strong>transient solution</strong> (the damped homogeneous solution proportional to \(e^{-\gamma t}\), which decays to zero as \(t \gg 1/\gamma\)) and a <strong>steady-state solution</strong> oscillating at the driving frequency \(\omega_d\):</p>
+    <div class="formula-box">
+      \[x(t) = A(\omega_d)\cos(\omega_d t - \delta)\]
+      \[A(\omega_d) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + (2\gamma\omega_d)^2}} = \frac{F_0}{\sqrt{(k - m\omega_d^2)^2 + (b\omega_d)^2}}\]
+      \[\tan\delta = \frac{2\gamma\omega_d}{\omega_0^2 - \omega_d^2} = \frac{b\omega_d}{k - m\omega_d^2}, \qquad 0 < \delta < \pi\]
+    </div>
+    <p><strong>Limiting cases of the phase lag \(\delta\):</strong></p>
+    <ul>
+      <li><strong>Low frequency (\(\omega_d \ll \omega_0\)):</strong> \(\delta \to 0\) (displacement is in phase with driving force) and \(A \to F_0 / k\) (stiffness-controlled).</li>
+      <li><strong>Natural frequency (\(\omega_d = \omega_0\)):</strong> \(\delta = \pi/2\) (displacement lags driving force by \(90°\), so velocity \(v(t)\) is exactly in phase with \(F(t)\)), and \(A(\omega_0) = \frac{F_0}{b\omega_0} = Q\frac{F_0}{k}\).</li>
+      <li><strong>High frequency (\(\omega_d \gg \omega_0\)):</strong> \(\delta \to \pi\) (displacement is \(180°\) out of phase with driving force) and \(A \approx \frac{F_0}{m\omega_d^2}\) (inertia-controlled).</li>
+    </ul>
+
+    <p><strong>Amplitude Resonance vs. Velocity (Power) Resonance:</strong></p>
+    <ul>
+      <li><strong>Amplitude resonance:</strong> Maximizing \(A(\omega_d)\) is equivalent to minimizing \(g(\omega_d) = (\omega_0^2 - \omega_d^2)^2 + 4\gamma^2\omega_d^2\). Setting \(dg/d(\omega_d^2) = 0\) gives:
+        \[\omega_r = \sqrt{\omega_0^2 - 2\gamma^2} \quad (\text{provided } \omega_0^2 > 2\gamma^2)\]
+        Thus, amplitude peaks slightly <em>below</em> \(\omega_0\), with \(A_{\max} = \frac{F_0 / m}{2\gamma\sqrt{\omega_0^2 - \gamma^2}}\). For light damping (\(\gamma \ll \omega_0\)), \(\omega_r \approx \omega_0\).</li>
+      <li><strong>Velocity and power resonance:</strong> The velocity amplitude is \(v_{\max}(\omega_d) = \omega_d A(\omega_d) = \frac{F_0}{\sqrt{b^2 + (m\omega_d - k/\omega_d)^2}}\). This is maximized at <strong>\(\omega_d = \omega_0\)</strong> regardless of damping, where \(v_{\max} = F_0/b\).</li>
+      <li><strong>Steady-state average power:</strong> The average power supplied by the driving force equals the average power dissipated by damping:
+        \[P_{\mathrm{avg}} = \frac{1}{2}F_0 v_{\max}\sin\delta = \frac{1}{2}b v_{\max}^2 = \frac{F_0^2 b \omega_d^2}{2\left[(k - m\omega_d^2)^2 + b^2\omega_d^2\right]}\]
+        At \(\omega_d = \omega_0\), \(P_{\mathrm{avg}}\) reaches its maximum \(P_{\max} = \frac{F_0^2}{2b}\).</li>
+    </ul>
+
+    <div class="svg-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="100%" height="auto" role="img" aria-label="Resonance curves showing steady-state amplitude versus driving frequency ratio for different damping levels">
+        <rect x="0" y="0" width="600" height="230" fill="#FFFFFF"/>
+        <!-- Axes -->
+        <line x1="60" y1="195" x2="560" y2="195" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="60" y1="20" x2="60" y2="195" stroke="#1E293B" stroke-width="1.5"/>
+        <!-- Vertical line at omega_d / omega_0 = 1 -->
+        <line x1="260" y1="25" x2="260" y2="195" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,4"/>
+        <text x="255" y="212" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">1.0</text>
+        <text x="56" y="212" font-family="sans-serif" font-size="12" fill="#475569">0</text>
+        <text x="455" y="212" font-family="sans-serif" font-size="12" fill="#475569">ω_d / ω₀</text>
+        <text x="15" y="32" font-family="sans-serif" font-size="12" fill="#475569">A</text>
+        <!-- Static deflection A_0 = F_0/k at omega_d = 0 -->
+        <circle cx="60" cy="155" r="3.5" fill="#1E293B"/>
+        <text x="20" y="159" font-family="sans-serif" font-size="11" fill="#475569">F₀/k</text>
+        <!-- Light damping curve (sharp high peak slightly left of 260) -->
+        <path d="M 60 155 C 160 150, 225 110, 252 38 C 266 38, 285 135, 360 170 C 420 185, 490 190, 550 192" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+        <!-- Moderate damping curve -->
+        <path d="M 60 155 C 150 150, 210 115, 240 92 C 265 92, 300 140, 360 172 C 420 186, 490 190, 550 192" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <!-- Heavy damping curve -->
+        <path d="M 60 155 C 130 153, 185 145, 215 142 C 250 142, 305 162, 370 178 C 430 188, 490 191, 550 192" fill="none" stroke="#DC2626" stroke-width="2"/>
+        <!-- Labels -->
+        <text x="275" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Light damping (high Q)</text>
+        <text x="285" y="96" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Moderate damping</text>
+        <text x="310" y="142" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">Heavy damping</text>
+      </svg>
+      <p class="svg-caption">Steady-state amplitude A versus frequency ratio ω_d/ω₀. Lower damping yields a sharper, taller peak closer to ω_d = ω₀.</p>
+    </div>
+  </section>
+
+  <h2>2. Worked Examples</h2>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-1" data-tutorial-language="english">
+    <h3>Example 1: Phase and Time Calculation Using the Reference Circle</h3>
+    <p><strong>Problem:</strong> A particle executes linear SHM along the \(x\)-axis with amplitude \(A = 10\,\mathrm{cm}\) and time period \(T = 6\,\mathrm{s}\). At \(t = 0\), it is at \(x = +5\,\mathrm{cm}\) and moving toward the negative \(x\)-direction. Find (a) the initial phase \(\phi_0\) in \(x(t) = A\cos(\omega t + \phi_0)\), (b) the shortest time required to reach \(x = -5\sqrt{3}\,\mathrm{cm}\) while moving in the negative \(x\)-direction, and (c) its velocity at that instant.</p>
+    <p><strong>Solution:</strong></p>
+    <p>The angular frequency is \(\omega = \frac{2\pi}{T} = \frac{2\pi}{6} = \frac{\pi}{3}\,\mathrm{rad/s}\).</p>
+    <p>(a) At \(t = 0\), \(x(0) = A\cos\phi_0 \implies \cos\phi_0 = \frac{5}{10} = \frac{1}{2}\), which gives \(\phi_0 = \pm\frac{\pi}{3}\,\mathrm{rad}\). Since \(v(0) = -A\omega\sin\phi_0 < 0\), we require \(\sin\phi_0 > 0\). Hence \(\phi_0 = +\frac{\pi}{3}\,\mathrm{rad}\).</p>
+    <p>(b) At the target state, \(\cos\theta = \frac{-5\sqrt{3}}{10} = -\frac{\sqrt{3}}{2}\) with \(v < 0\) (\(\sin\theta > 0\)). On the reference circle, this corresponds to the second-quadrant angle \(\theta = \frac{5\pi}{6}\,\mathrm{rad}\). The phase swept is:</p>
+    \[\Delta\theta = \frac{5\pi}{6} - \frac{\pi}{3} = \frac{\pi}{2}\,\mathrm{rad} \implies t = \frac{\Delta\theta}{\omega} = \frac{\pi/2}{\pi/3} = 1.5\,\mathrm{s}\]
+    <p>(c) At \(\theta = 5\pi/6\), the velocity is:</p>
+    \[v = -A\omega\sin\left(\frac{5\pi}{6}\right) = -(0.10\,\mathrm{m})\left(\frac{\pi}{3}\,\mathrm{rad/s}\right)\left(\frac{1}{2}\right) = -\frac{\pi}{60}\,\mathrm{m/s} \approx -0.0524\,\mathrm{m/s}\]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-2" data-tutorial-language="english">
+    <h3>Example 2: Two-Block Spring System and Reduced Mass</h3>
+    <p><strong>Problem:</strong> Two blocks of masses \(m_1 = 2\,\mathrm{kg}\) and \(m_2 = 6\,\mathrm{kg}\) rest on a frictionless horizontal table and are connected by a light spring of stiffness \(k = 300\,\mathrm{N/m}\). The blocks are pulled apart slightly and released from rest. Find the angular frequency and time period of the resulting oscillation, and the ratio of their oscillation amplitudes \(A_1/A_2\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Because there is no external horizontal force, the center of mass remains stationary. The reduced mass of the two-block system is:</p>
+    \[\mu = \frac{m_1 m_2}{m_1 + m_2} = \frac{2 \times 6}{2 + 6} = 1.5\,\mathrm{kg}\]
+    <p>The angular frequency and time period are:</p>
+    \[\omega = \sqrt{\frac{k}{\mu}} = \sqrt{\frac{300}{1.5}} = \sqrt{200} = 10\sqrt{2}\,\mathrm{rad/s} \approx 14.14\,\mathrm{rad/s}\]
+    \[T = \frac{2\pi}{\omega} = \frac{2\pi}{10\sqrt{2}} = \frac{\pi\sqrt{2}}{10}\,\mathrm{s} \approx 0.444\,\mathrm{s}\]
+    <p>In the center-of-mass frame, momentum conservation gives \(m_1 x_1 + m_2 x_2 = 0\), so the amplitude ratio is \(\frac{A_1}{A_2} = \frac{m_2}{m_1} = \frac{6}{2} = 3\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-3" data-tutorial-language="english">
+    <h3>Example 3: Small Oscillations in a Nonlinear Potential Well</h3>
+    <p><strong>Problem:</strong> A particle of mass \(m = 0.5\,\mathrm{kg}\) moves in one dimension (\(x > 0\)) under the potential energy \(U(x) = U_0\left(\frac{a^2}{x^2} + \frac{x^2}{a^2}\right)\), where \(U_0 = 8\,\mathrm{J}\) and \(a = 2\,\mathrm{m}\) (assumed model parameters). Find the stable equilibrium position \(x_0\) and the angular frequency of small oscillations about \(x_0\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Equilibrium requires \(\frac{dU}{dx} = 0\):</p>
+    \[\frac{dU}{dx} = U_0\left(-\frac{2a^2}{x^3} + \frac{2x}{a^2}\right) = 0 \implies x^4 = a^4 \implies x_0 = a = 2\,\mathrm{m} \quad (\text{since } x > 0)\]
+    <p>Differentiating again to check stability and find the effective stiffness:</p>
+    \[\frac{d^2U}{dx^2} = U_0\left(\frac{6a^2}{x^4} + \frac{2}{a^2}\right)\]
+    <p>Evaluating at \(x = x_0 = a\):</p>
+    \[k_{\mathrm{eff}} = U''(a) = U_0\left(\frac{6}{a^2} + \frac{2}{a^2}\right) = \frac{8U_0}{a^2} = \frac{8 \times 8}{2^2} = 16\,\mathrm{N/m} > 0\]
+    <p>Since \(k_{\mathrm{eff}} > 0\), \(x_0 = 2\,\mathrm{m}\) is a stable equilibrium. The angular frequency of small oscillations is:</p>
+    \[\omega = \sqrt{\frac{k_{\mathrm{eff}}}{m}} = \sqrt{\frac{16}{0.5}} = \sqrt{32} = 4\sqrt{2}\,\mathrm{rad/s} \approx 5.66\,\mathrm{rad/s}\]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-4" data-tutorial-language="english">
+    <h3>Example 4: Physical Pendulum and Minimum Time Period</h3>
+    <p><strong>Problem:</strong> A uniform thin rod of length \(L = 1.2\,\mathrm{m}\) and mass \(M\) is pivoted about a horizontal axis at distance \(d\) from its center of mass. Find (a) the value of \(d\) that minimizes the time period of small oscillations in a vertical plane, and (b) this minimum time period (take \(g = 9.8\,\mathrm{m/s}^2\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) The moment of inertia of a uniform rod about its center of mass is \(I_{\mathrm{cm}} = \frac{1}{12}ML^2\), so its radius of gyration is \(k_g = \frac{L}{\sqrt{12}} = \frac{1.2}{\sqrt{12}} = 0.2\sqrt{3}\,\mathrm{m} \approx 0.346\,\mathrm{m}\).</p>
+    <p>For a physical pendulum, \(T = 2\pi\sqrt{\frac{1}{g}\left(\frac{k_g^2}{d} + d\right)}\). Minimizing \(\frac{k_g^2}{d} + d\) gives \(d = k_g = 0.2\sqrt{3}\,\mathrm{m} \approx 0.346\,\mathrm{m}\).</p>
+    <p>(b) Substituting \(d = k_g\) yields:</p>
+    \[T_{\min} = 2\pi\sqrt{\frac{2k_g}{g}} = 2\pi\sqrt{\frac{0.4\sqrt{3}}{9.8}} \approx 1.67\,\mathrm{s}\]
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-5" data-tutorial-language="english">
+    <h3>Example 5: Rolling Cylinder Attached to a Spring (Energy and Torque Methods)</h3>
+    <p><strong>Problem:</strong> A solid uniform cylinder of mass \(M = 4\,\mathrm{kg}\) and radius \(R = 0.2\,\mathrm{m}\) rests on a rough horizontal surface. A light horizontal spring of stiffness \(k = 150\,\mathrm{N/m}\) connects the axle at the cylinder's center to a fixed wall. The cylinder is displaced slightly and released, rolling without slipping. Find the angular frequency of oscillation using both the energy method and the torque method.</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>Method 1 (Energy Conservation):</strong> Let \(x\) be the displacement of the center of mass from equilibrium. Pure rolling imposes \(\omega_{\mathrm{rot}} = \dot{x}/R\). Using \(I_{\mathrm{cm}} = \frac{1}{2}MR^2\), the total mechanical energy is:</p>
+    \[E = \frac{1}{2}M\dot{x}^2 + \frac{1}{2}I_{\mathrm{cm}}\left(\frac{\dot{x}}{R}\right)^2 + \frac{1}{2}kx^2 = \frac{1}{2}\left(\frac{3}{2}M\right)\dot{x}^2 + \frac{1}{2}kx^2 = \text{constant}\]
+    <p>Differentiating with respect to time gives \(\frac{3}{2}M\ddot{x} + kx = 0\), so:</p>
+    \[\omega = \sqrt{\frac{2k}{3M}} = \sqrt{\frac{2 \times 150}{3 \times 4}} = \sqrt{25} = 5\,\mathrm{rad/s}\]
+    <p><strong>Method 2 (Torque about Instantaneous Center of Rotation):</strong> The point of contact \(P\) is instantaneously at rest, and static friction passes through \(P\) (zero torque about \(P\)). The spring force \(-kx\) acts at distance \(R\) above \(P\), giving \(\tau_P = -kxR = I_P\ddot{\theta}\). With \(I_P = \frac{3}{2}MR^2\) and \(\ddot{\theta} = \ddot{x}/R\), we obtain \(\frac{3}{2}M\ddot{x} + kx = 0\), confirming \(\omega = 5\,\mathrm{rad/s}\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-6" data-tutorial-language="english">
+    <h3>Example 6: Underdamped Oscillator — Amplitude Decay, Energy Decay, and Quality Factor</h3>
+    <p><strong>Problem:</strong> A block of mass \(m = 0.5\,\mathrm{kg}\) is attached to a spring of stiffness \(k = 50\,\mathrm{N/m}\) and experiences a damping force \(F_d = -bv\) with \(b = 0.1\,\mathrm{kg/s}\). At \(t = 0\), it is released from rest at \(x_0 = 8\,\mathrm{cm}\). Find (a) \(\omega_0\) and the damped angular frequency \(\omega'\), (b) the time for the amplitude to drop to \(1/e\) of its initial value, (c) the time for the mechanical energy to drop to \(1/e\) of its initial value, and (d) the quality factor \(Q\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>(a) The natural frequency is \(\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{50}{0.5}} = 10\,\mathrm{rad/s}\). The damping rate is \(\gamma = \frac{b}{2m} = \frac{0.1}{2 \times 0.5} = 0.1\,\mathrm{s}^{-1}\). Since \(\gamma < \omega_0\), the motion is underdamped with:</p>
+    \[\omega' = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{10^2 - 0.1^2} = \sqrt{99.99} \approx 9.9995\,\mathrm{rad/s}\]
+    <p>(b) The amplitude decays as \(A(t) = A_0 e^{-\gamma t}\). Setting \(A(t_A) = A_0/e\) gives \(\gamma t_A = 1 \implies t_A = \frac{1}{0.1} = 10\,\mathrm{s}\).</p>
+    <p>(c) Because \(\gamma \ll \omega_0\), the mechanical energy decays as \(E(t) \approx E_0 e^{-2\gamma t}\). Setting \(E(t_E) = E_0/e\) gives \(2\gamma t_E = 1 \implies t_E = \frac{1}{2(0.1)} = 5\,\mathrm{s}\).</p>
+    <p>(d) The quality factor is \(Q = \frac{\omega_0}{2\gamma} = \frac{10}{0.2} = 50\).</p>
+  </article>
+
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex-7" data-tutorial-language="english">
+    <h3>Example 7: Forced Oscillator and Amplitude at Resonance</h3>
+    <p><strong>Problem:</strong> A \(1\,\mathrm{kg}\) mass on a spring of stiffness \(k = 100\,\mathrm{N/m}\) with damping constant \(b = 2\,\mathrm{kg/s}\) is driven by \(F(t) = F_0\cos(\omega_d t)\) with \(F_0 = 10\,\mathrm{N}\). Find (a) the steady-state amplitude when \(\omega_d = \omega_0\), (b) the amplitude-resonance frequency \(\omega_r\) and maximum steady-state amplitude \(A_{\max}\), and (c) the phase lag \(\delta\) at \(\omega_d = \omega_0\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Here \(\omega_0 = \sqrt{100/1} = 10\,\mathrm{rad/s}\) and \(\gamma = \frac{b}{2m} = \frac{2}{2 \times 1} = 1\,\mathrm{s}^{-1}\).</p>
+    <p>(a) At \(\omega_d = \omega_0 = 10\,\mathrm{rad/s}\):</p>
+    \[A(\omega_0) = \frac{F_0/m}{2\gamma\omega_0} = \frac{10/1}{2(1)(10)} = 0.50\,\mathrm{m}\]
+    <p>(b) Amplitude resonance occurs at \(\omega_r = \sqrt{\omega_0^2 - 2\gamma^2} = \sqrt{100 - 2} = \sqrt{98} \approx 9.90\,\mathrm{rad/s}\), where:</p>
+    \[A_{\max} = \frac{F_0/m}{2\gamma\sqrt{\omega_0^2 - \gamma^2}} = \frac{10}{2(1)\sqrt{99}} = \frac{5}{\sqrt{99}} \approx 0.5025\,\mathrm{m}\]
+    <p>(c) At \(\omega_d = \omega_0\), the denominator of \(\tan\delta = \frac{2\gamma\omega_d}{\omega_0^2 - \omega_d^2}\) vanishes from the positive side, so \(\delta = \frac{\pi}{2}\,\mathrm{rad}\) (\(90°\)).</p>
+  </article>
+
+  <h2>3. Practice Questions</h2>
+  <p><em>Note:</em> All questions below are original practice problems designed for JEE Advanced preparation. Read the response rule stated in each question carefully.</p>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-easy">Easy</span> <span class="tag">Single Correct</span> <strong>Q1.</strong> A particle executing linear SHM has a maximum speed of \(0.60\,\mathrm{m/s}\) and a maximum acceleration of \(1.80\,\mathrm{m/s}^2\). What are its amplitude \(A\) and time period \(T\)?</p>
+    <ol class="options-list">
+      <li>\(A = 0.20\,\mathrm{m},\; T = \frac{2\pi}{3}\,\mathrm{s}\)</li>
+      <li>\(A = 0.20\,\mathrm{m},\; T = \frac{\pi}{3}\,\mathrm{s}\)</li>
+      <li>\(A = 0.30\,\mathrm{m},\; T = \frac{2\pi}{3}\,\mathrm{s}\)</li>
+      <li>\(A = 0.15\,\mathrm{m},\; T = \frac{4\pi}{3}\,\mathrm{s}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: A</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> We have \(v_{\max} = A\omega = 0.60\,\mathrm{m/s}\) and \(a_{\max} = A\omega^2 = 1.80\,\mathrm{m/s}^2\). Dividing the two gives \(\omega = \frac{a_{\max}}{v_{\max}} = \frac{1.80}{0.60} = 3\,\mathrm{rad/s}\). Thus \(T = \frac{2\pi}{\omega} = \frac{2\pi}{3}\,\mathrm{s}\) and \(A = \frac{v_{\max}}{\omega} = \frac{0.60}{3} = 0.20\,\mathrm{m}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Single Correct</span> <strong>Q2.</strong> A particle executes linear SHM with amplitude \(A\) and time period \(T\). What is the maximum possible distance the particle can travel in a time interval of duration \(T/3\)?</p>
+    <ol class="options-list">
+      <li>\(A\)</li>
+      <li>\(\sqrt{2}\,A\)</li>
+      <li>\(\sqrt{3}\,A\)</li>
+      <li>\(2A\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: C</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Because speed is highest near the mean position \(x = 0\), the maximum distance in a fixed time \(\Delta t = T/3\) is covered when the motion is symmetric about \(x = 0\). In \(\Delta t = T/3\), the phase advances by \(\Delta\theta = \omega(T/3) = \frac{2\pi}{3}\). Placing the interval symmetrically around the mean position (\(\theta\) from \(-\pi/3\) to \(+\pi/3\) in \(x = A\sin\theta\)), the particle moves from \(x_1 = -A\sin(\pi/3) = -\frac{\sqrt{3}}{2}A\) to \(x_2 = +\frac{\sqrt{3}}{2}A\). The total distance is \(x_2 - x_1 = \sqrt{3}\,A\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Multiple Correct (One or More)</span> <strong>Q3.</strong> A block of mass \(m\) is attached to the lower end of a light vertical spring of stiffness \(k\) whose upper end is fixed to the ceiling. The block is held such that the spring is at its natural length and then released from rest. Which of the following statements are correct?</p>
+    <ol class="options-list">
+      <li>The amplitude of the resulting SHM is \(\frac{mg}{k}\).</li>
+      <li>The maximum extension of the spring during the motion is \(\frac{2mg}{k}\).</li>
+      <li>The maximum speed attained by the block is \(g\sqrt{\frac{m}{k}}\).</li>
+      <li>The time period of oscillation is \(2\pi\sqrt{\frac{2m}{k}}\).</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: A, B, C</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The static equilibrium extension is \(y_0 = \frac{mg}{k}\). Since the block is released from rest at \(y = 0\) (distance \(y_0\) above equilibrium), the amplitude is \(A = y_0 = \frac{mg}{k}\) (A is correct). The lowest point is at \(y = y_0 + A = \frac{2mg}{k}\) (B is correct). The angular frequency is \(\omega = \sqrt{k/m}\), so \(T = 2\pi\sqrt{m/k}\) (D is incorrect). The maximum speed at equilibrium is \(v_{\max} = A\omega = \frac{mg}{k}\sqrt{\frac{k}{m}} = g\sqrt{\frac{m}{k}}\) (C is correct).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-hard">Hard</span> <span class="tag">Multiple Correct (One or More)</span> <strong>Q4.</strong> Block \(A\) (mass \(m\)) and block \(B\) (mass \(2m\)) are connected by a light spring of stiffness \(k\) on a smooth horizontal floor. Block \(B\) is initially resting against a rigid vertical wall, while block \(A\) is pushed toward \(B\) to compress the spring by \(x_0\) and then released from rest. After block \(B\) loses contact with the wall, which of the following statements are correct?</p>
+    <ol class="options-list">
+      <li>The maximum extension of the spring is \(\sqrt{\frac{2}{3}}\,x_0\).</li>
+      <li>The angular frequency of relative oscillation of the two blocks is \(\sqrt{\frac{3k}{2m}}\).</li>
+      <li>The speed of the center of mass of the two-block system is \(\frac{x_0}{3}\sqrt{\frac{k}{m}}\).</li>
+      <li>Block \(A\) never reverses its direction of motion in the ground frame.</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: A, B, C</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Block \(B\) loses contact when the spring reaches its natural length. At that instant, \(A\) has speed \(v_0 = x_0\sqrt{k/m}\) and \(B\) is at rest. Thereafter, the center-of-mass speed is \(v_{\mathrm{cm}} = \frac{m v_0}{3m} = \frac{x_0}{3}\sqrt{\frac{k}{m}}\) (C is correct). The reduced mass is \(\mu = \frac{m(2m)}{3m} = \frac{2}{3}m\), so \(\omega = \sqrt{\frac{k}{\mu}} = \sqrt{\frac{3k}{2m}}\) (B is correct). The kinetic energy in the CM frame is \(K_{\mathrm{cm}} = \frac{1}{2}\mu v_0^2 = \frac{1}{3}m v_0^2 = \frac{1}{3}kx_0^2\). Equating this to \(\frac{1}{2}kx_{\max}^2\) gives \(x_{\max} = \sqrt{\frac{2}{3}}\,x_0\) (A is correct). In the CM frame, \(A\)'s speed amplitude is \(\frac{2}{3}v_0 > v_{\mathrm{cm}}\), so \(A\) does reverse direction in the ground frame (D is incorrect).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Numerical Value (Exact Integer)</span> <strong>Q5.</strong> A uniform solid cylinder of height \(H = 0.50\,\mathrm{m}\) and density \(\rho_c = 0.80\,\mathrm{g/cm}^3\) floats upright in water (\(\rho_w = 1.00\,\mathrm{g/cm}^3\)). It is pushed downward slightly and released. Neglecting water viscosity, find the angular frequency \(\omega\) (in \(\mathrm{rad/s}\)) of its vertical SHM. Take \(g = 10\,\mathrm{m/s}^2\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 5</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> In equilibrium, the submerged depth is \(h_0 = \frac{\rho_c}{\rho_w}H = 0.80 \times 0.50 = 0.40\,\mathrm{m}\). When pushed down by an extra displacement \(y\), the net upward restoring force is \(F = -\rho_w A_{\mathrm{cs}} g y\), where \(A_{\mathrm{cs}}\) is the cross-sectional area. Since the cylinder's mass is \(m = \rho_c A_{\mathrm{cs}} H = \rho_w A_{\mathrm{cs}} h_0\), we have \(m\ddot{y} = -\rho_w A_{\mathrm{cs}} g y \implies \omega = \sqrt{\frac{g}{h_0}} = \sqrt{\frac{10}{0.40}} = \sqrt{25} = 5\,\mathrm{rad/s}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-hard">Hard</span> <span class="tag">Numerical Value (Exact Integer)</span> <strong>Q6.</strong> A block of mass \(m = 2\,\mathrm{kg}\) hangs from the axle of a massless, frictionless pulley. A light inextensible string passes over the pulley: one end is fixed to the ceiling, and the other end is attached to a vertical spring of stiffness \(k = 200\,\mathrm{N/m}\) whose lower end is fixed to the floor. Both string segments are vertical. Find the angular frequency \(\omega\) (in \(\mathrm{rad/s}\)) of small vertical oscillations of the block.</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 20</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> If the block and pulley move downward by a small displacement \(y\) from equilibrium, the string segment attached to the spring must lengthen by \(2y\), stretching the spring by \(2y\). The extra tension in the string is \(\Delta T = k(2y) = 2ky\). Because two vertical segments of the string pull upward on the pulley, the net restoring force on the block is \(F = -2\Delta T = -4ky\). Thus \(k_{\mathrm{eff}} = 4k = 800\,\mathrm{N/m}\), and \(\omega = \sqrt{\frac{k_{\mathrm{eff}}}{m}} = \sqrt{\frac{800}{2}} = 20\,\mathrm{rad/s}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-easy">Easy</span> <span class="tag">Single Correct</span> <strong>Q7.</strong> A simple pendulum has a time period \(T_0\) when suspended inside a stationary train. If the train accelerates horizontally at \(a = \frac{3}{4}g\), what is the new time period \(T'\) of small oscillations about the new equilibrium angle?</p>
+    <ol class="options-list">
+      <li>\(\frac{4}{5}T_0\)</li>
+      <li>\(\frac{2}{\sqrt{5}}\,T_0\)</li>
+      <li>\(\frac{\sqrt{5}}{2}\,T_0\)</li>
+      <li>\(\frac{5}{4}T_0\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: B</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> In the accelerating train frame, the effective gravitational acceleration has magnitude \(g_{\mathrm{eff}} = \sqrt{g^2 + a^2} = \sqrt{g^2 + \left(\frac{3}{4}g\right)^2} = \frac{5}{4}g\). Since \(T \propto \frac{1}{\sqrt{g_{\mathrm{eff}}}}\), we get \(T' = T_0\sqrt{\frac{g}{g_{\mathrm{eff}}}} = T_0\sqrt{\frac{4}{5}} = \frac{2}{\sqrt{5}}\,T_0\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Single Correct</span> <strong>Q8.</strong> A uniform square plate of side \(a\) and mass \(M\) is pivoted at one of its corners so that it can oscillate freely in its own vertical plane. What is the time period of small oscillations?</p>
+    <ol class="options-list">
+      <li>\(2\pi\sqrt{\frac{2\sqrt{2}\,a}{3g}}\)</li>
+      <li>\(2\pi\sqrt{\frac{\sqrt{2}\,a}{3g}}\)</li>
+      <li>\(2\pi\sqrt{\frac{a}{2g}}\)</li>
+      <li>\(2\pi\sqrt{\frac{4a}{3g}}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: A</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The moment of inertia of a square plate about its center of mass perpendicular to the plate is \(I_{\mathrm{cm}} = \frac{1}{6}Ma^2\). The distance from a corner pivot \(O\) to the center of mass is \(d = \frac{a}{\sqrt{2}}\). By the parallel-axis theorem, \(I_O = \frac{1}{6}Ma^2 + M\left(\frac{a}{\sqrt{2}}\right)^2 = \frac{2}{3}Ma^2\). Using \(T = 2\pi\sqrt{\frac{I_O}{Mgd}}\), we get \(T = 2\pi\sqrt{\frac{(2/3)Ma^2}{Mg(a/\sqrt{2})}} = 2\pi\sqrt{\frac{2\sqrt{2}\,a}{3g}}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-hard">Hard</span> <span class="tag">Multiple Correct (One or More)</span> <strong>Q9.</strong> A uniform rod of mass \(M\) and length \(L\) is pivoted at its upper end \(O\) and hangs vertically in equilibrium. A light horizontal spring of stiffness \(k\) is attached to the lower end of the rod, with its other end fixed to a wall. For small angular oscillations \(\theta\) in a vertical plane, which of the following statements are correct?</p>
+    <ol class="options-list">
+      <li>The restoring torque about \(O\) is \(\tau = -\left(\frac{MgL}{2} + kL^2\right)\theta\).</li>
+      <li>The angular frequency of small oscillations is \(\omega = \sqrt{\frac{3g}{2L} + \frac{3k}{M}}\).</li>
+      <li>In the limit \(k \to 0\), the period reduces to that of a uniform rod physical pendulum, \(2\pi\sqrt{\frac{2L}{3g}}\).</li>
+      <li>If the spring is instead attached at the midpoint of the rod (\(L/2\) from \(O\)), the term \(\frac{3k}{M}\) in \(\omega^2\) decreases by a factor of \(2\).</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: A, B, C</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> For small \(\theta\), the spring compresses/stretches by \(L\theta\), exerting a horizontal restoring force \(kL\theta\) at lever arm \(L\). Combined with gravity acting at \(L/2\), \(\tau = -\left(\frac{MgL}{2} + kL^2\right)\theta\) (A is correct). With \(I_O = \frac{1}{3}ML^2\), \(\omega^2 = \frac{MgL/2 + kL^2}{ML^2/3} = \frac{3g}{2L} + \frac{3k}{M}\) (B is correct). Setting \(k = 0\) gives \(T = 2\pi\sqrt{\frac{2L}{3g}}\) (C is correct). If attached at \(L/2\), the spring torque becomes \(k(L/2)^2\theta\), so the spring contribution to \(\omega^2\) decreases by a factor of \(4\), not \(2\) (D is incorrect).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-hard">Hard</span> <span class="tag">Numerical Value (Exact Integer)</span> <strong>Q10.</strong> A uniform solid sphere of radius \(r = 0.10\,\mathrm{m}\) rolls without slipping near the bottom of a fixed rough hemispherical bowl of radius \(R = 1.85\,\mathrm{m}\). Find the angular frequency \(\omega\) (in \(\mathrm{rad/s}\)) of small oscillations of the sphere. Take \(g = 9.8\,\mathrm{m/s}^2\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 2</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(\theta\) be the angle made by the line joining the bowl's center to the sphere's center with the vertical. The sphere's center moves on a circle of radius \(R - r = 1.75\,\mathrm{m}\) with speed \(v = (R - r)\dot{\theta}\). Because the contact point is instantaneously at rest, the sphere's angular speed in the ground frame is \(\omega_s = \frac{v}{r}\). With \(I_{\mathrm{cm}} = \frac{2}{5}Mr^2\), the total mechanical energy for small \(\theta\) is:
+      \[E = \frac{1}{2}Mv^2 + \frac{1}{2}\left(\frac{2}{5}Mr^2\right)\left(\frac{v}{r}\right)^2 + Mg(R-r)(1-\cos\theta) \approx \frac{7}{10}M(R-r)^2\dot{\theta}^2 + \frac{1}{2}Mg(R-r)\theta^2\]
+      Differentiating gives \(\frac{7}{5}(R-r)\ddot{\theta} + g\theta = 0\), so \(\omega = \sqrt{\frac{5g}{7(R-r)}} = \sqrt{\frac{5 \times 9.8}{7 \times 1.75}} = \sqrt{\frac{49}{12.25}} = \sqrt{4} = 2\,\mathrm{rad/s}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-easy">Easy</span> <span class="tag">Single Correct</span> <strong>Q11.</strong> A \(0.25\,\mathrm{kg}\) block is attached to a spring of stiffness \(k = 100\,\mathrm{N/m}\) and subjected to a viscous damping force \(F_d = -bv\). What value of \(b\) produces critical damping?</p>
+    <ol class="options-list">
+      <li>\(5\,\mathrm{kg/s}\)</li>
+      <li>\(10\,\mathrm{kg/s}\)</li>
+      <li>\(20\,\mathrm{kg/s}\)</li>
+      <li>\(40\,\mathrm{kg/s}\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: B</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Critical damping occurs when \(\gamma = \omega_0\), i.e., \(\frac{b}{2m} = \sqrt{\frac{k}{m}}\), which gives \(b_c = 2\sqrt{mk} = 2\sqrt{0.25 \times 100} = 2\sqrt{25} = 10\,\mathrm{kg/s}\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Single Correct</span> <strong>Q12.</strong> The amplitude of a lightly damped oscillator decreases by \(20\%\) in \(10\,\mathrm{s}\). What percentage of its initial mechanical energy remains after \(20\,\mathrm{s}\)?</p>
+    <ol class="options-list">
+      <li>\(64.00\%\)</li>
+      <li>\(51.20\%\)</li>
+      <li>\(40.96\%\)</li>
+      <li>\(32.00\%\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: C</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The amplitude decays as \(A(t) = A_0 e^{-\gamma t}\). After \(10\,\mathrm{s}\), \(A(10)/A_0 = e^{-10\gamma} = 0.80\). For light damping, the mechanical energy decays as \(E(t) \approx E_0 e^{-2\gamma t}\). At \(t = 20\,\mathrm{s}\), \(\frac{E(20)}{E_0} = e^{-40\gamma} = \left(e^{-10\gamma}\right)^4 = (0.80)^4 = 0.4096\), which is \(40.96\%\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Numerical Value (Exact Integer)</span> <strong>Q13.</strong> A lightly damped oscillator of mass \(0.4\,\mathrm{kg}\) and natural angular frequency \(\omega_0 = 50\,\mathrm{rad/s}\) has its oscillation amplitude drop to \(1/e\) of its initial value in \(4\,\mathrm{s}\). Calculate its quality factor \(Q\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 100</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> From \(A(t) = A_0 e^{-\gamma t}\), dropping to \(A_0/e\) at \(t = 4\,\mathrm{s}\) gives \(\gamma (4) = 1 \implies \gamma = 0.25\,\mathrm{s}^{-1}\). The quality factor is \(Q = \frac{\omega_0}{2\gamma} = \frac{50}{2 \times 0.25} = 100\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Single Correct</span> <strong>Q14.</strong> A damped oscillator of natural frequency \(\omega_0\) is driven by a harmonic force \(F(t) = F_0\cos(\omega_d t)\) in steady state, with displacement \(x(t) = A\cos(\omega_d t - \delta)\). Which row correctly gives the approximate phase lag \(\delta\) in the three regimes \(\omega_d \ll \omega_0\), \(\omega_d = \omega_0\), and \(\omega_d \gg \omega_0\)?</p>
+    <ol class="options-list">
+      <li>\(0,\; \pi/2,\; \pi\)</li>
+      <li>\(\pi/2,\; 0,\; \pi\)</li>
+      <li>\(0,\; \pi,\; \pi/2\)</li>
+      <li>\(\pi,\; \pi/2,\; 0\)</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: A</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> From \(\tan\delta = \frac{2\gamma\omega_d}{\omega_0^2 - \omega_d^2}\) with \(0 < \delta < \pi\): as \(\omega_d \to 0\), \(\tan\delta \to 0^+\) so \(\delta \to 0\); at \(\omega_d = \omega_0\), the denominator vanishes and \(\delta = \pi/2\); as \(\omega_d \to \infty\), \(\tan\delta \to 0^-\) (second quadrant) so \(\delta \to \pi\).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-medium">Medium</span> <span class="tag">Multiple Correct (One or More)</span> <strong>Q15.</strong> Consider a one-dimensional forced, damped harmonic oscillator driven by \(F(t) = F_0\cos(\omega_d t)\) in steady state, with \(\omega_0^2 > 2\gamma^2\). If the damping constant \(b\) is increased while keeping \(m\), \(k\), and \(F_0\) unchanged, which of the following occur?</p>
+    <ol class="options-list">
+      <li>The amplitude-resonance frequency \(\omega_r\) decreases.</li>
+      <li>The maximum steady-state amplitude \(A_{\max}\) decreases.</li>
+      <li>The frequency at which the velocity amplitude is maximum remains equal to \(\omega_0\).</li>
+      <li>The maximum average power absorbed by the oscillator increases.</li>
+    </ol>
+    <div class="answer-block" data-tutorial-part="answer">Answer: A, B, C</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Increasing \(b\) increases \(\gamma = b/(2m)\). Since \(\omega_r = \sqrt{\omega_0^2 - 2\gamma^2}\), \(\omega_r\) decreases (A is correct). Both \(A(\omega_d)\) at every frequency and \(A_{\max}\) decrease as \(b\) increases (B is correct). Velocity amplitude \(v_{\max} = \frac{F_0}{\sqrt{b^2 + (m\omega_d - k/\omega_d)^2}}\) always peaks at \(\omega_d = \omega_0\) (C is correct). The maximum average power is \(P_{\max} = \frac{F_0^2}{2b}\), which decreases as \(b\) increases (D is incorrect).
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="1">
+    <p><span class="tag tag-hard">Hard</span> <span class="tag">Numerical Value (Exact Integer)</span> <strong>Q16.</strong> A \(2\,\mathrm{kg}\) block attached to a spring of stiffness \(k = 200\,\mathrm{N/m}\) experiences a damping force \(F_d = -bv\) with \(b = 4\,\mathrm{kg/s}\). It is driven by an external harmonic force \(F(t) = 20\cos(10 t)\,\mathrm{N}\) (with \(t\) in \(\mathrm{s}\)). Find the average power (in \(\mathrm{W}\)) supplied by the driving force in steady state.</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 50</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> The natural angular frequency is \(\omega_0 = \sqrt{k/m} = \sqrt{200/2} = 10\,\mathrm{rad/s}\), which equals the driving frequency \(\omega_d = 10\,\mathrm{rad/s}\). At \(\omega_d = \omega_0\), the system is at velocity resonance: velocity is in phase with the driving force (\(\delta = \pi/2\)) and has amplitude \(v_{\max} = \frac{F_0}{b} = \frac{20}{4} = 5\,\mathrm{m/s}\). The steady-state average power supplied equals the average power dissipated:
+      \[P_{\mathrm{avg}} = \frac{1}{2}F_0 v_{\max} = \frac{1}{2}(20)(5) = 50\,\mathrm{W}\]
+    </div>
+  </article>
+
+  <h2>4. Common Pitfalls and Revision Recap</h2>
+  <section class="recap-box">
+    <h3>Common JEE Advanced Pitfalls</h3>
+    <ul>
+      <li><strong>Confusing time average and spatial average of energy:</strong> Over a full cycle, \(\langle K \rangle_t = \langle U \rangle_t = \frac{1}{2}E_{\mathrm{total}}\). Over space \(x \in [-A, A]\), \(\langle U \rangle_x = \frac{1}{3}E_{\mathrm{total}}\) and \(\langle K \rangle_x = \frac{2}{3}E_{\mathrm{total}}\).</li>
+      <li><strong>Sign and quadrant errors in SHM kinematics:</strong> A single value of \(x\) corresponds to two opposite velocities (\(\pm v\)). Always check the direction of motion using the reference circle or the sign of \(v = -A\omega\sin\theta\).</li>
+      <li><strong>Forgetting the rotational inertia term in rolling SHM:</strong> A rolling body on a rough surface has kinetic energy \(\frac{1}{2}(M + I_{\mathrm{cm}}/R^2)v^2\), not just \(\frac{1}{2}Mv^2\).</li>
+      <li><strong>Confusing amplitude resonance with velocity/power resonance:</strong> Velocity and average power peak at \(\omega_d = \omega_0\), whereas displacement amplitude peaks at \(\omega_r = \sqrt{\omega_0^2 - 2\gamma^2} < \omega_0\).</li>
+      <li><strong>Applying light-damping energy decay to heavy damping:</strong> The formula \(E(t) \approx E_0 e^{-2\gamma t}\) holds only when \(\gamma \ll \omega_0\).</li>
+    </ul>
+
+    <h3>Concise Formula Recap</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Key Equation</th>
+          <th>Validity / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Linear SHM</td>
+          <td>\(\ddot{x} + \omega^2 x = 0,\; T = 2\pi\sqrt{m/k}\)</td>
+          <td>Linear restoring force \(F = -kx\).</td>
+        </tr>
+        <tr>
+          <td>Two-body SHM</td>
+          <td>\(\omega = \sqrt{k/\mu},\; \mu = \frac{m_1 m_2}{m_1 + m_2}\)</td>
+          <td>No external force along oscillation axis.</td>
+        </tr>
+        <tr>
+          <td>Physical pendulum</td>
+          <td>\(T = 2\pi\sqrt{\frac{k_g^2 + d^2}{gd}}\)</td>
+          <td>Small angles (\(\theta \ll 1\,\mathrm{rad}\)); minimum \(T\) at \(d = k_g\).</td>
+        </tr>
+        <tr>
+          <td>Underdamped SHM</td>
+          <td>\(\omega' = \sqrt{\omega_0^2 - \gamma^2},\; \gamma = \frac{b}{2m}\)</td>
+          <td>\(\gamma < \omega_0\); \(A \propto e^{-\gamma t}\); \(E \propto e^{-2\gamma t}\) for \(\gamma \ll \omega_0\).</td>
+        </tr>
+        <tr>
+          <td>Forced SHM &amp; resonance</td>
+          <td>\(A(\omega_d) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + (2\gamma\omega_d)^2}}\)</td>
+          <td>Steady state; \(\omega_r = \sqrt{\omega_0^2 - 2\gamma^2}\); \(P_{\mathrm{avg}}\) peaks at \(\omega_0\).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2>5. Syllabus Coverage Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Concept (Syllabus Item 1)</th>
+        <th>Teaching Section</th>
+        <th>Worked Examples</th>
+        <th>Practice Questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Linear simple harmonic motion (kinematics, phasor, energy, springs, reduced mass, potential wells)</td>
+        <td>Sections 1.1, 1.2 (c-1, c-2)</td>
+        <td>Examples 1, 2, 3 (ex-1, ex-2, ex-3)</td>
+        <td>Q1, Q2, Q3, Q4, Q5, Q6 (q-1 to q-6)</td>
+      </tr>
+      <tr>
+        <td>Angular simple harmonic motion (torsional, simple, and physical pendulums, rolling bodies)</td>
+        <td>Section 1.3 (c-3)</td>
+        <td>Examples 4, 5 (ex-4, ex-5)</td>
+        <td>Q7, Q8, Q9, Q10 (q-7 to q-10)</td>
+      </tr>
+      <tr>
+        <td>Damped oscillations in one dimension (regimes, amplitude/energy decay, quality factor)</td>
+        <td>Section 1.4 (c-4)</td>
+        <td>Example 6 (ex-6)</td>
+        <td>Q11, Q12, Q13 (q-11 to q-13)</td>
+      </tr>
+      <tr>
+        <td>Forced oscillations in one dimension and resonance (steady-state amplitude, phase, power, resonance)</td>
+        <td>Section 1.5 (c-5)</td>
+        <td>Example 7 (ex-7)</td>
+        <td>Q14, Q15, Q16 (q-14 to q-16)</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Determinants — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --accent: #2563EB;
+      --teal: #0D9488;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #CBD5E1;
+      --warn-bg: #FEF2F2;
+      --warn-border: #DC2626;
+      --note-bg: #EFF6FF;
+      --sol-bg: #F0FDFA;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background: var(--note-bg);
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge.teal {
+      background: var(--sol-bg);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 0 0 8px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 34px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 20px 0 8px 0;
+      color: var(--accent);
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin: 14px 0 6px 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      max-width: 100%;
+    }
+
+    .card.example-card {
+      border-left-color: var(--teal);
+      background: #FFFFFF;
+    }
+
+    .card.warn-card {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .card.note-card {
+      border-left-color: var(--accent);
+      background: var(--note-bg);
+    }
+
+    .formula-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .svg-wrap {
+      margin: 18px 0;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .question-block {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 18px 0;
+      background: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+      padding: 4px 8px;
+      background: var(--surface);
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background: var(--note-bg);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .solution-box {
+      background: var(--sol-bg);
+      border-left: 3px solid var(--teal);
+      padding: 10px 14px;
+      margin: 8px 0 0 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card, .question-block, .svg-wrap, .formula-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced</span>
+        <span class="badge teal">Algebra &amp; Matrices</span>
+        <span class="badge">English</span>
+      </div>
+      <h1>Determinants</h1>
+      <p>
+        This tutorial develops the theory and problem-solving techniques for determinants of order up to three, the adjoint and inverse of a square matrix, and the analysis of simultaneous linear equations in two and three variables.
+      </p>
+    </header>
+
+    <section class="card note-card">
+      <h3>Learning Objectives &amp; Prerequisites</h3>
+      <p><strong>Learning Objectives:</strong> After studying this tutorial, you should be able to:</p>
+      <ul>
+        <li>Evaluate determinants of orders 1, 2, and 3 using cofactor expansion, row/column operations, and structural factorization.</li>
+        <li>Apply properties of determinants involving products, transposes, scalar multiples, and differentiation.</li>
+        <li>Compute minors, cofactors, the adjoint matrix \(\mathrm{adj}(A)\), and the inverse \(A^{-1}\), and justify key adjoint identities.</li>
+        <li>Analyze and solve non-homogeneous and homogeneous systems of linear equations in two and three variables using Cramer's rule and matrix inversion, including degenerate and parallel-plane cases.</li>
+      </ul>
+      <p><strong>Brief Prerequisites:</strong> You are expected to know basic matrix notation: an \(m \times n\) matrix \(A = [a_{ij}]\), matrix addition, scalar multiplication \((kA)_{ij} = k a_{ij}\), matrix multiplication \((AB)_{ij} = \sum_{r} a_{ir} b_{rj}\), the transpose \((A^T)_{ij} = a_{ji}\), and the \(n \times n\) identity matrix \(I_n\) with \(1\) on the main diagonal and \(0\) elsewhere.</p>
+    </section>
+
+    <h2>1. Determinants of Order Up to Three</h2>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Definition, Geometric Intuition, and Order 1 &amp; 2 Determinants</h3>
+      <p>
+        A <strong>determinant</strong> is a scalar-valued function assigned to every square matrix \(A = [a_{ij}]_{n \times n}\), denoted by \(\det(A)\) or \(|A|\). Geometrically, \(|\det(A)|\) measures the scaling factor of oriented area (in 2D) or oriented volume (in 3D) under the linear transformation represented by \(A\), while its sign records whether orientation is preserved or reversed.
+      </p>
+      <ul>
+        <li><strong>Order 1:</strong> For \(A = [a_{11}]\), \(\det(A) = a_{11}\). Note that \(|a_{11}|\) here denotes the determinant, <em>not</em> the absolute value.</li>
+        <li><strong>Order 2:</strong> For \(A = \begin{pmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{pmatrix}\), the determinant is
+          \[
+            \det(A) = \begin{vmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}.
+          \]
+        </li>
+      </ul>
+      <p>
+        If two vectors \(\vec{u} = (a_{11}, a_{21})\) and \(\vec{v} = (a_{12}, a_{22})\) form the columns of \(A\), then \(|\det(A)| = |a_{11}a_{22} - a_{12}a_{21}|\) equals the area of the parallelogram spanned by \(\vec{u}\) and \(\vec{v}\). When \(\vec{u}\) and \(\vec{v}\) are collinear, the area collapses to zero and \(\det(A) = 0\).
+      </p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="230" fill="#F8FAFC" rx="6"/>
+          <!-- Left: 2x2 Parallelogram -->
+          <g transform="translate(20, 15)">
+            <text x="135" y="16" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">2×2 Geometric Meaning: Oriented Area</text>
+            <line x1="30" y1="180" x2="255" y2="180" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="30" y1="180" x2="30" y2="35" stroke="#94A3B8" stroke-width="1.5"/>
+            <polygon points="30,180 155,155 215,65 90,90" fill="#BFDBFE" fill-opacity="0.55" stroke="#2563EB" stroke-width="1.5"/>
+            <line x1="30" y1="180" x2="155" y2="155" stroke="#1E293B" stroke-width="2.2"/>
+            <line x1="30" y1="180" x2="90" y2="90" stroke="#0D9488" stroke-width="2.2"/>
+            <circle cx="30" cy="180" r="3" fill="#1E293B"/>
+            <text x="160" y="158" font-family="sans-serif" font-size="12" fill="#1E293B">u = (a₁₁, a₂₁)</text>
+            <text x="95" y="85" font-family="sans-serif" font-size="12" fill="#0D9488">v = (a₁₂, a₂₂)</text>
+            <text x="125" y="128" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">Area = |det(A)|</text>
+          </g>
+          <!-- Divider -->
+          <line x1="320" y1="20" x2="320" y2="210" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <!-- Right: 3x3 Cofactor Sign Pattern -->
+          <g transform="translate(345, 15)">
+            <text x="135" y="16" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">3×3 Cofactor Sign Pattern (-1)^(i+j)</text>
+            <rect x="65" y="42" width="140" height="140" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" rx="4"/>
+            <line x1="112" y1="42" x2="112" y2="182" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="158" y1="42" x2="158" y2="182" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="65" y1="89" x2="205" y2="89" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="65" y1="135" x2="205" y2="135" stroke="#CBD5E1" stroke-width="1"/>
+            <!-- Row 1 -->
+            <text x="88" y="72" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2563EB" text-anchor="middle">+</text>
+            <text x="135" y="72" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0D9488" text-anchor="middle">−</text>
+            <text x="181" y="72" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2563EB" text-anchor="middle">+</text>
+            <!-- Row 2 -->
+            <text x="88" y="119" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0D9488" text-anchor="middle">−</text>
+            <text x="135" y="119" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2563EB" text-anchor="middle">+</text>
+            <text x="181" y="119" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0D9488" text-anchor="middle">−</text>
+            <!-- Row 3 -->
+            <text x="88" y="165" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2563EB" text-anchor="middle">+</text>
+            <text x="135" y="165" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0D9488" text-anchor="middle">−</text>
+            <text x="181" y="165" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2563EB" text-anchor="middle">+</text>
+            <text x="135" y="203" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">Expand along any row or column</text>
+          </g>
+        </svg>
+        <div class="svg-caption">Left: Parallelogram area represented by a 2×2 determinant. Right: Checkerboard sign pattern for 3×3 cofactor expansion.</div>
+      </div>
+    </section>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-2" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.2 Determinants of Order 3: Minors, Cofactors, and Expansion</h3>
+      <p>
+        For a \(3 \times 3\) matrix \(A = [a_{ij}]\), deleting row \(i\) and column \(j\) leaves a \(2 \times 2\) submatrix whose determinant is the <strong>minor</strong> \(M_{ij}\). The <strong>cofactor</strong> \(C_{ij}\) attaches the checkerboard sign:
+      </p>
+      <div class="formula-box">
+        \[
+          C_{ij} = (-1)^{i+j} M_{ij}.
+        \]
+      </div>
+      <p>
+        The determinant of \(A\) can be computed by expanding along <em>any</em> row \(i\) or <em>any</em> column \(j\):
+      </p>
+      <div class="formula-box">
+        \[
+          \det(A) = \sum_{j=1}^{3} a_{ij} C_{ij} = \sum_{i=1}^{3} a_{ij} C_{ij}.
+        \]
+      </div>
+      <p>
+        Explicitly, expanding along the first row gives:
+        \[
+          \begin{vmatrix} a_{11} &amp; a_{12} &amp; a_{13} \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{vmatrix}
+          = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31}).
+        \]
+        Always choose the row or column containing the most zeros to minimize arithmetic.
+      </p>
+      <p>
+        <strong>Crucial Orthogonality Identity (False Expansion):</strong> If you multiply the entries of row \(i\) by the cofactors of a <em>different</em> row \(k \neq i\), the sum vanishes identically:
+        \[
+          \sum_{j=1}^{3} a_{ij} C_{kj} = 0 \quad (i \neq k), \qquad \sum_{i=1}^{3} a_{ij} C_{ik} = 0 \quad (j \neq k).
+        \]
+        <em>Why?</em> This sum equals the determinant of a modified matrix in which row \(k\) has been replaced by a copy of row \(i\); since two rows are identical, the determinant is \(0\). This single fact is the foundation for the adjoint formula \(A \cdot \mathrm{adj}(A) = (\det A)I\).
+      </p>
+    </section>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-3" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.3 Properties of Determinants &amp; Strategic Evaluation</h3>
+      <p>
+        Row and column operations simplify complicated parametric determinants without expanding blindly. For any \(n \times n\) matrices \(A, B\) (with \(n \le 3\) here):
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Mathematical Statement</th>
+            <th>Key Insight / Caution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Transpose invariance</td>
+            <td>\(\det(A^T) = \det(A)\)</td>
+            <td>Every row property holds identically for columns.</td>
+          </tr>
+          <tr>
+            <td>Swapping two rows/columns</td>
+            <td>\(R_i \leftrightarrow R_j\) multiplies \(\det(A)\) by \(-1\).</td>
+            <td>If two rows (or columns) are identical or proportional, \(\det(A) = 0\).</td>
+          </tr>
+          <tr>
+            <td>Scaling a single row/column</td>
+            <td>\(R_i \to k R_i\) multiplies \(\det(A)\) by \(k\).</td>
+            <td><strong>Common trap:</strong> \(\det(kA) = k^n \det(A)\), not \(k \det(A)\).</td>
+          </tr>
+          <tr>
+            <td>Row/column addition</td>
+            <td>\(R_i \to R_i + k R_j\) (\(i \neq j\)) leaves \(\det(A)\) unchanged.</td>
+            <td>Never write \(R_i \to c R_i + k R_j\) without accounting for the factor \(c\).</td>
+          </tr>
+          <tr>
+            <td>Row-wise linearity</td>
+            <td>\(\det\) is linear in each row/column separately.</td>
+            <td>A sum in one row splits into two determinants; \(\det(A+B) \neq \det(A) + \det(B)\) in general.</td>
+          </tr>
+          <tr>
+            <td>Multiplicativity</td>
+            <td>\(\det(AB) = \det(A)\det(B)\)</td>
+            <td>Implies \(\det(A^m) = (\det A)^m\) and \(\det(A^{-1}) = (\det A)^{-1}\).</td>
+          </tr>
+          <tr>
+            <td>Triangular matrices</td>
+            <td>\(\det\) equals the product of main diagonal entries.</td>
+            <td>Holds for upper triangular, lower triangular, and diagonal matrices.</td>
+          </tr>
+          <tr>
+            <td>Skew-symmetric (odd order)</td>
+            <td>If \(A^T = -A\) and \(n = 3\), \(\det(A) = 0\).</td>
+            <td>Proof: \(\det(A) = \det(A^T) = \det(-A) = (-1)^3 \det(A) = -\det(A)\).</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Differentiation of a Determinant:</strong> If the entries of a \(3 \times 3\) matrix \(A(x)\) are differentiable functions of \(x\), then by the product rule applied to each term of the expansion, \(\frac{d}{dx}\det(A(x))\) is the sum of three determinants, obtained by differentiating one row (or one column) at a time while keeping the other two unchanged.
+      </p>
+      <p>
+        <strong>Useful Special Forms:</strong>
+      </p>
+      <ul>
+        <li><strong>Vandermonde Determinant (3×3):</strong>
+          \[
+            \begin{vmatrix} 1 &amp; a &amp; a^2 \\ 1 &amp; b &amp; b^2 \\ 1 &amp; c &amp; c^2 \end{vmatrix} = (b-a)(c-a)(c-b).
+          \]
+        </li>
+        <li><strong>Circulant Determinant:</strong>
+          \[
+            \begin{vmatrix} a &amp; b &amp; c \\ b &amp; c &amp; a \\ c &amp; a &amp; b \end{vmatrix} = -(a^3 + b^3 + c^3 - 3abc) = -(a+b+c)(a^2+b^2+c^2-ab-bc-ca).
+          \]
+        </li>
+      </ul>
+    </section>
+
+    <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex-1" data-tutorial-language="english">
+      <h4>Worked Example 1: Evaluating a Parametric 3×3 Determinant via Row Operations</h4>
+      <p>
+        Evaluate \(\Delta(x) = \begin{vmatrix} x+a &amp; x &amp; x \\ x &amp; x+b &amp; x \\ x &amp; x &amp; x+c \end{vmatrix}\), where \(a, b, c\) are non-zero real constants.
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Subtracting \(R_1\) from \(R_2\) and \(R_3\) (\(R_2 \to R_2 - R_1\), \(R_3 \to R_3 - R_1\)) preserves the determinant and eliminates \(x\) from the second and third rows:
+        \[
+          \Delta(x) = \begin{vmatrix} x+a &amp; x &amp; x \\ -a &amp; b &amp; 0 \\ -a &amp; 0 &amp; c \end{vmatrix}.
+        \]
+        Expanding along the first row:
+        \[
+          \Delta(x) = (x+a)(bc - 0) - x(-ac - 0) + x(0 - (-ab)) = xbc + abc + xac + xab = abc + x(ab + bc + ca).
+        \]
+        <em>Check:</em> Setting \(x = 0\) gives the diagonal determinant \(\det(\mathrm{diag}(a,b,c)) = abc\), matching the formula.
+      </p>
+    </article>
+
+    <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex-2" data-tutorial-language="english">
+      <h4>Worked Example 2: Multiplicative and Scaling Properties</h4>
+      <p>
+        Let \(A\) and \(B\) be \(3 \times 3\) matrices with \(\det(A) = 2\) and \(\det(B) = -3\). Compute \(\det(3 A^T B^{-1} A^2)\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Since \(\det(B) = -3 \neq 0\), \(B^{-1}\) exists and \(\det(B^{-1}) = \frac{1}{\det(B)} = -\frac{1}{3}\). Because the matrix is of order \(n = 3\), factoring out the scalar \(3\) contributes \(3^3 = 27\):
+        \[
+          \det(3 A^T B^{-1} A^2) = 3^3 \cdot \det(A^T) \cdot \det(B^{-1}) \cdot (\det(A))^2.
+        \]
+        Using \(\det(A^T) = \det(A) = 2\):
+        \[
+          \det(3 A^T B^{-1} A^2) = 27 \cdot 2 \cdot \left(-\frac{1}{3}\right) \cdot 2^2 = 27 \cdot \left(-\frac{8}{3}\right) = -72.
+        \]
+      </p>
+    </article>
+
+    <h2>2. Adjoint and Inverse of a Square Matrix</h2>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-4" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>2.1 The Adjoint Matrix and Its Fundamental Identity</h3>
+      <p>
+        For an \(n \times n\) matrix \(A = [a_{ij}]\), let \(C = [C_{ij}]\) be the matrix of cofactors of \(A\). The <strong>adjoint</strong> (or adjugate) of \(A\), denoted \(\mathrm{adj}(A)\), is the <em>transpose</em> of the cofactor matrix:
+      </p>
+      <div class="formula-box">
+        \[
+          \mathrm{adj}(A) = C^T, \quad \text{so that } (\mathrm{adj}(A))_{ij} = C_{ji}.
+        \]
+      </div>
+      <p>
+        <strong>Why the transpose?</strong> Consider the \((i, k)\)-entry of the product \(A \cdot \mathrm{adj}(A)\):
+        \[
+          (A \cdot \mathrm{adj}(A))_{ik} = \sum_{j=1}^{n} a_{ij} (\mathrm{adj}(A))_{jk} = \sum_{j=1}^{n} a_{ij} C_{kj}.
+        \]
+        By cofactor expansion and the false-expansion identity from Section 1.2, this sum equals \(\det(A)\) when \(i = k\) and \(0\) when \(i \neq k\). The same holds for \(\mathrm{adj}(A) \cdot A\). Therefore, for <em>every</em> square matrix \(A\) (even if \(\det(A) = 0\)):
+      </p>
+      <div class="formula-box">
+        \[
+          A \cdot \mathrm{adj}(A) = \mathrm{adj}(A) \cdot A = (\det A) I_n.
+        \]
+      </div>
+      <p>
+        <strong>Shortcut for \(2 \times 2\) matrices:</strong> For \(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\), swap the main-diagonal entries and negate the off-diagonal entries:
+        \[
+          \mathrm{adj}(A) = \begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}.
+        \]
+      </p>
+    </section>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-5" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>2.2 Matrix Inverse and Key Adjoint Identities</h3>
+      <p>
+        A square matrix \(A\) is <strong>invertible</strong> (or <strong>non-singular</strong>) if there exists a matrix \(A^{-1}\) such that \(A A^{-1} = A^{-1} A = I_n\).
+      </p>
+      <ul>
+        <li><strong>Existence Criterion:</strong> Taking determinants of \(A A^{-1} = I_n\) gives \(\det(A)\det(A^{-1}) = 1\), so \(\det(A) \neq 0\) is necessary. Conversely, if \(\det(A) \neq 0\), dividing \(A \cdot \mathrm{adj}(A) = (\det A) I_n\) by \(\det(A)\) yields the explicit formula:
+          \[
+            A^{-1} = \frac{1}{\det(A)} \mathrm{adj}(A).
+          \]
+          Thus, \(A\) is invertible if and only if \(\det(A) \neq 0\). If \(\det(A) = 0\), \(A\) is called <strong>singular</strong> and has no inverse.
+        </li>
+      </ul>
+      <p>
+        <strong>Derived Identities for \(n \times n\) Matrices (especially \(n = 2, 3\)):</strong> Assuming \(A, B\) are non-singular unless noted:
+      </p>
+      <ol>
+        <li><strong>Determinant of Adjoint:</strong> Taking determinants in \(A \cdot \mathrm{adj}(A) = (\det A) I_n\) gives \(\det(A)\det(\mathrm{adj}(A)) = (\det A)^n\), hence
+          \[
+            \det(\mathrm{adj}(A)) = (\det A)^{n-1}.
+          \]
+          (By continuity of polynomials, this holds even when \(\det(A) = 0\) for \(n \ge 2\).) For \(n = 3\), \(\det(\mathrm{adj}(A)) = (\det A)^2 \ge 0\).
+        </li>
+        <li><strong>Adjoint of Adjoint:</strong> Replacing \(A\) by \(\mathrm{adj}(A)\) in \(B \cdot \mathrm{adj}(B) = (\det B) I_n\):
+          \[
+            \mathrm{adj}(A) \cdot \mathrm{adj}(\mathrm{adj}(A)) = (\det A)^{n-1} I_n.
+          \]
+          Left-multiplying by \(A\) and using \(A \cdot \mathrm{adj}(A) = (\det A) I_n\) gives \((\det A) \mathrm{adj}(\mathrm{adj}(A)) = (\det A)^{n-1} A\), so for \(\det(A) \neq 0\):
+          \[
+            \mathrm{adj}(\mathrm{adj}(A)) = (\det A)^{n-2} A, \qquad \det(\mathrm{adj}(\mathrm{adj}(A))) = (\det A)^{(n-1)^2}.
+          \]
+          For \(n = 3\), \(\mathrm{adj}(\mathrm{adj}(A)) = (\det A) A\) and \(\det(\mathrm{adj}(\mathrm{adj}(A))) = (\det A)^4\).
+        </li>
+        <li><strong>Reversal Laws:</strong>
+          \[
+            (AB)^{-1} = B^{-1} A^{-1}, \qquad \mathrm{adj}(AB) = \mathrm{adj}(B)\,\mathrm{adj}(A).
+          \]
+          (Note that \(\mathrm{adj}(AB) = \mathrm{adj}(B)\mathrm{adj}(A)\) holds for all \(n \times n\) matrices, singular or not.)
+        </li>
+        <li><strong>Transpose, Inverse, and Scalar Scaling:</strong>
+          \[
+            (A^T)^{-1} = (A^{-1})^T, \qquad \mathrm{adj}(A^T) = (\mathrm{adj}(A))^T, \qquad \mathrm{adj}(A^{-1}) = (\mathrm{adj}(A))^{-1} = \frac{1}{\det(A)} A,
+          \]
+          \[
+            (kA)^{-1} = \frac{1}{k} A^{-1} \ (k \neq 0), \qquad \mathrm{adj}(kA) = k^{n-1} \mathrm{adj}(A).
+          \]
+        </li>
+      </ol>
+    </section>
+
+    <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex-3" data-tutorial-language="english">
+      <h4>Worked Example 3: Computing Adjoint, Inverse, and Adjoint Determinants</h4>
+      <p>
+        Let \(A = \begin{pmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 3 \\ 2 &amp; 0 &amp; 1 \end{pmatrix}\). Compute \(\det(A)\), \(\mathrm{adj}(A)\), \(A^{-1}\), and \(\det(\mathrm{adj}(2A))\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Expanding along the first row:
+        \[
+          \det(A) = 1(1 - 0) - 2(0 - 6) + 0 = 13 \neq 0,
+        \]
+        so \(A\) is invertible. Now compute all nine cofactors \(C_{ij} = (-1)^{i+j} M_{ij}\):
+        \[
+          \begin{aligned}
+            C_{11} &amp;= +(1-0) = 1, &amp; C_{12} &amp;= -(0-6) = 6, &amp; C_{13} &amp;= +(0-2) = -2, \\
+            C_{21} &amp;= -(2-0) = -2, &amp; C_{22} &amp;= +(1-0) = 1, &amp; C_{23} &amp;= -(0-4) = 4, \\
+            C_{31} &amp;= +(6-0) = 6, &amp; C_{32} &amp;= -(3-0) = -3, &amp; C_{33} &amp;= +(1-0) = 1.
+          \end{aligned}
+        \]
+        Transposing the cofactor matrix gives the adjoint:
+        \[
+          \mathrm{adj}(A) = C^T = \begin{pmatrix} 1 &amp; -2 &amp; 6 \\ 6 &amp; 1 &amp; -3 \\ -2 &amp; 4 &amp; 1 \end{pmatrix}.
+        \]
+        Dividing by \(\det(A) = 13\):
+        \[
+          A^{-1} = \frac{1}{13} \begin{pmatrix} 1 &amp; -2 &amp; 6 \\ 6 &amp; 1 &amp; -3 \\ -2 &amp; 4 &amp; 1 \end{pmatrix}.
+        \]
+        Finally, since \(2A\) has order \(3\), \(\det(2A) = 2^3 \det(A) = 8 \times 13 = 104\), and therefore
+        \[
+          \det(\mathrm{adj}(2A)) = (\det(2A))^{3-1} = 104^2 = 10816.
+        \]
+      </p>
+    </article>
+
+    <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex-4" data-tutorial-language="english">
+      <h4>WorkedExample 4: Solving a Matrix Equation Using Adjoint Identities</h4>
+      <p>
+        Suppose \(A\) is a \(3 \times 3\) non-singular matrix satisfying \(\mathrm{adj}(2A) = A^T\). Find all possible values of \(\det(A)\).
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Take the determinant of both sides of \(\mathrm{adj}(2A) = A^T\):
+        \[
+          \det(\mathrm{adj}(2A)) = \det(A^T) = \det(A).
+        \]
+        For a \(3 \times 3\) matrix, \(\det(\mathrm{adj}(2A)) = (\det(2A))^{3-1} = (2^3 \det(A))^2 = 64 (\det A)^2\). Thus:
+        \[
+          64 (\det A)^2 = \det(A).
+        \]
+        Since \(A\) is non-singular, \(\det(A) \neq 0\), so we may divide both sides by \(\det(A)\) to obtain \(\det(A) = \frac{1}{64}\).
+      </p>
+    </article>
+
+    <h2>3. Simultaneous Linear Equations in Two and Three Variables</h2>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-6" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>3.1 Two-Variable Systems and Geometric Interpretation</h3>
+      <p>
+        Consider a system of two linear equations in two unknowns \(x, y\):
+        \[
+          a_1 x + b_1 y = c_1, \qquad a_2 x + b_2 y = c_2,
+        \]
+        written in matrix form as \(A X = B\), where \(A = \begin{pmatrix} a_1 &amp; b_1 \\ a_2 &amp; b_2 \end{pmatrix}\), \(X = \begin{pmatrix} x \\ y \end{pmatrix}\), and \(B = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix}\). Define the three \(2 \times 2\) determinants:
+        \[
+          \Delta = \begin{vmatrix} a_1 &amp; b_1 \\ a_2 &amp; b_2 \end{vmatrix}, \qquad
+          \Delta_x = \begin{vmatrix} c_1 &amp; b_1 \\ c_2 &amp; b_2 \end{vmatrix}, \qquad
+          \Delta_y = \begin{vmatrix} a_1 &amp; c_1 \\ a_2 &amp; c_2 \end{vmatrix}.
+        \]
+      </p>
+      <p>
+        Multiplying \(A X = B\) on the left by \(\mathrm{adj}(A)\) gives \((\det A) X = \mathrm{adj}(A) B\), which yields \(\Delta \cdot x = \Delta_x\) and \(\Delta \cdot y = \Delta_y\).
+      </p>
+      <ul>
+        <li><strong>Unique Solution (\(\Delta \neq 0\)):</strong> The two lines are non-parallel and intersect at a single point:
+          \[
+            x = \frac{\Delta_x}{\Delta}, \qquad y = \frac{\Delta_y}{\Delta}.
+          \]
+        </li>
+        <li><strong>Infinitely Many Solutions (\(\Delta = 0\) and \(\Delta_x = \Delta_y = 0\)):</strong> Provided at least one equation is non-degenerate (not \(0x + 0y = 0\)), the two lines coincide: \(\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}\). (If \(a_1=b_1=0\) and \(c_1 \neq 0\), the system is inconsistent even though \(\Delta=\Delta_x=\Delta_y=0\); always check the equations directly when all coefficients of one equation vanish.)</li>
+        <li><strong>No Solution (\(\Delta = 0\) and at least one of \(\Delta_x, \Delta_y \neq 0\)):</strong> The lines are strictly parallel and distinct.</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 660 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="660" height="190" fill="#F8FAFC" rx="6"/>
+          <!-- Panel 1: Unique -->
+          <g transform="translate(15, 15)">
+            <rect x="0" y="0" width="195" height="160" fill="#FFFFFF" stroke="#CBD5E1" rx="4"/>
+            <text x="97" y="20" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Unique Solution (Δ ≠ 0)</text>
+            <line x1="25" y1="125" x2="170" y2="45" stroke="#2563EB" stroke-width="2.2"/>
+            <line x1="30" y1="50" x2="165" y2="130" stroke="#0D9488" stroke-width="2.2"/>
+            <circle cx="97" cy="88" r="4.5" fill="#1E293B"/>
+            <text x="97" y="148" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">Intersecting lines</text>
+          </g>
+          <!-- Panel 2: Coincident -->
+          <g transform="translate(232, 15)">
+            <rect x="0" y="0" width="195" height="160" fill="#FFFFFF" stroke="#CBD5E1" rx="4"/>
+            <text x="97" y="20" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Infinite Solutions (Δ = Δₓ = Δᵧ = 0)</text>
+            <line x1="25" y1="125" x2="170" y2="45" stroke="#2563EB" stroke-width="4.5" stroke-opacity="0.45"/>
+            <line x1="25" y1="125" x2="170" y2="45" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="6,4"/>
+            <text x="97" y="148" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">Coincident lines (consistent)</text>
+          </g>
+          <!-- Panel 3: Parallel -->
+          <g transform="translate(450, 15)">
+            <rect x="0" y="0" width="195" height="160" fill="#FFFFFF" stroke="#CBD5E1" rx="4"/>
+            <text x="97" y="20" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">No Solution (Δ = 0, Δₓ or Δᵧ ≠ 0)</text>
+            <line x1="25" y1="115" x2="160" y2="40" stroke="#2563EB" stroke-width="2.2"/>
+            <line x1="40" y1="132" x2="175" y2="57" stroke="#0D9488" stroke-width="2.2"/>
+            <text x="97" y="148" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">Parallel distinct lines (inconsistent)</text>
+          </g>
+        </svg>
+        <div class="svg-caption">Geometric regimes for two linear equations in two variables.</div>
+      </div>
+    </section>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-7" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>3.2 Three-Variable Systems: Cramer's Rule, Matrix Inversion, and Degenerate Cases</h3>
+      <p>
+        Consider a system of three linear equations in \(x, y, z\):
+        \[
+          \begin{aligned}
+            a_1 x + b_1 y + c_1 z &amp;= d_1, \\
+            a_2 x + b_2 y + c_2 z &amp;= d_2, \\
+            a_3 x + b_3 y + c_3 z &amp;= d_3,
+          \end{aligned}
+          \qquad \Longleftrightarrow \qquad A X = B,
+        \]
+        where \(A = \begin{pmatrix} a_1 &amp; b_1 &amp; c_1 \\ a_2 &amp; b_2 &amp; c_2 \\ a_3 &amp; b_3 &amp; c_3 \end{pmatrix}\), \(X = \begin{pmatrix} x \\ y \\ z \end{pmatrix}\), \(B = \begin{pmatrix} d_1 \\ d_2 \\ d_3 \end{pmatrix}\).
+      </p>
+      <p>
+        Let \(\Delta = \det(A)\), and let \(\Delta_x, \Delta_y, \Delta_z\) be the determinants obtained by replacing the first, second, and third columns of \(A\), respectively, with \(B\). Multiplying \(A X = B\) by \(\mathrm{adj}(A)\) gives:
+        \[
+          \Delta \cdot X = \mathrm{adj}(A) B = \begin{pmatrix} \Delta_x \\ \Delta_y \\ \Delta_z \end{pmatrix}.
+        \]
+      </p>
+      <ul>
+        <li><strong>Case 1: \(\Delta \neq 0\) (Consistent, Unique Solution).</strong> Here \(A\) is invertible, and the unique solution is given equivalently by the matrix inverse method \(X = A^{-1} B\) or by <strong>Cramer's Rule</strong>:
+          \[
+            x = \frac{\Delta_x}{\Delta}, \qquad y = \frac{\Delta_y}{\Delta}, \qquad z = \frac{\Delta_z}{\Delta}.
+          \]
+          Geometrically, the three planes intersect at a single point.
+        </li>
+        <li><strong>Case 2: \(\Delta = 0\) and at least one of \(\Delta_x, \Delta_y, \Delta_z\) is non-zero (Inconsistent, No Solution).</strong> Since \(\Delta \cdot x = \Delta_x\) becomes \(0 = \Delta_x \neq 0\), no solution exists.</li>
+        <li><strong>Case 3: \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\) (Indeterminate Determinant Condition).</strong>
+          <div class="card warn-card">
+            <strong>Critical JEE Advanced Warning:</strong> \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\) does <em>not</em> guarantee infinitely many solutions in 3 variables! For instance, three parallel distinct planes (e.g., \(x+y+z=1\), \(x+y+z=2\), \(x+y+z=3\)) have proportional rows, so \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\), yet the system has <strong>no solution</strong>. When \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\), you must either:
+            <ul>
+              <li>Check \(\mathrm{adj}(A) B\) (note \(\mathrm{adj}(A) B = O\) is necessary for consistency, though if \(\mathrm{adj}(A) = O\) you must still eliminate variables directly), or</li>
+              <li>Eliminate one variable (Gaussian elimination) to reduce to two equations and check whether they are consistent (infinite solutions: a line or a plane) or inconsistent (parallel planes: no solution).</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" data-tutorial-kind="concept" data-tutorial-id="c-8" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>3.3 Homogeneous Systems of Linear Equations</h3>
+      <p>
+        When \(B = O\) (all constant terms are zero), the system \(A X = O\) is called <strong>homogeneous</strong>. Because \(X = O = (0, 0, 0)^T\) always satisfies \(A X = O\), a homogeneous system is <em>always consistent</em>. Its solution set depends entirely on \(\Delta = \det(A)\):
+      </p>
+      <ul>
+        <li><strong>\(\Delta \neq 0\):</strong> The only solution is the <strong>trivial solution</strong> \(x = y = z = 0\) (since \(X = A^{-1} O = O\)).</li>
+        <li><strong>\(\Delta = 0\):</strong> The system has <strong>infinitely many non-trivial solutions</strong> (at least one free parameter, geometrically a line or plane through the origin).</li>
+      </ul>
+      <p>
+        In JEE Advanced problems, "the homogeneous system has a non-zero (or non-trivial) solution" is directly equivalent to \(\det(A) = 0\).
+      </p>
+    </section>
+
+    <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex-5" data-tutorial-language="english">
+      <h4>Worked Example 5: Complete Parameter Analysis of a 3×3 Linear System</h4>
+      <p>
+        Determine the values of \(\alpha, \beta \in \mathbb{R}\) for which the system
+        \[
+          x + y + z = 6, \qquad x + 2y + 3z = 10, \qquad x + 2y + \alpha z = \beta
+        \]
+        has (i) a unique solution, (ii) infinitely many solutions, and (iii) no solution.
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        Compute the coefficient determinant \(\Delta\):
+        \[
+          \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 3 \\ 1 &amp; 2 &amp; \alpha \end{vmatrix}.
+        \]
+        Using \(R_2 \to R_2 - R_1\) and \(R_3 \to R_3 - R_2\):
+        \[
+          \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; \alpha - 3 \end{vmatrix} = \alpha - 3.
+        \]
+        <strong>(i) Unique solution:</strong> \(\Delta \neq 0 \iff \alpha \neq 3\) (for any \(\beta \in \mathbb{R}\)).
+      </p>
+      <p>
+        <strong>When \(\alpha = 3\):</strong> Look directly at the second and third equations:
+        \[
+          x + 2y + 3z = 10 \quad \text{and} \quad x + 2y + 3z = \beta.
+        \]
+        <ul>
+          <li><strong>(ii) Infinitely many solutions:</strong> If \(\alpha = 3\) and \(\beta = 10\), the third equation is identical to the second, leaving two independent equations in three unknowns: \(x + y + z = 6\) and \(x + 2y + 3z = 10\). Setting \(z = t \in \mathbb{R}\) gives \(y = 4 - 2t\), \(x = 2 + t\), i.e., infinitely many solutions.</li>
+          <li><strong>(iii) No solution:</strong> If \(\alpha = 3\) and \(\beta \neq 10\), the second and third equations represent parallel distinct planes, so the system is inconsistent.</li>
+        </ul>
+      </p>
+    </article>
+
+    <article class="card example-card" data-tutorial-kind="example" data-tutorial-id="ex-6" data-tutorial-language="english">
+      <h4>Worked Example 6: Solving a System Using the Inverse of a Coefficient Matrix</h4>
+      <p>
+        Given \(A = \begin{pmatrix} 1 &amp; -1 &amp; 1 \\ 2 &amp; 1 &amp; -3 \\ 1 &amp; 1 &amp; 1 \end{pmatrix}\), find \(A^{-1}\) and use it to solve
+        \[
+          x - y + z = 4, \qquad 2x + y - 3z = 0, \qquad x + y + z = 2.
+        \]
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>
+        First, \(\det(A) = 1(1+3) - (-1)(2+3) + 1(2-1) = 4 + 5 + 1 = 10 \neq 0\). Computing the cofactors:
+        \[
+          \begin{aligned}
+            C_{11} &amp;= 4, &amp; C_{12} &amp;= -5, &amp; C_{13} &amp;= 1, \\
+            C_{21} &amp;= 2, &amp; C_{22} &amp;= 0, &amp; C_{23} &amp;= -2, \\
+            C_{31} &amp;= 2, &amp; C_{32} &amp;= 5, &amp; C_{33} &amp;= 3.
+          \end{aligned}
+        \]
+        Thus,
+        \[
+          A^{-1} = \frac{1}{10} \begin{pmatrix} 4 &amp; 2 &amp; 2 \\ -5 &amp; 0 &amp; 5 \\ 1 &amp; -2 &amp; 3 \end{pmatrix}.
+        \]
+        Since \(A X = B\) with \(B = \begin{pmatrix} 4 \\ 0 \\ 2 \end{pmatrix}\):
+        \[
+          X = A^{-1} B = \frac{1}{10} \begin{pmatrix} 4 &amp; 2 &amp; 2 \\ -5 &amp; 0 &amp; 5 \\ 1 &amp; -2 &amp; 3 \end{pmatrix} \begin{pmatrix} 4 \\ 0 \\ 2 \end{pmatrix} = \frac{1}{10} \begin{pmatrix} 16 + 0 + 4 \\ -20 + 0 + 10 \\ 4 + 0 + 6 \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}.
+        \]
+        Hence \((x, y, z) = (2, -1, 1)\). Substituting back: \(2 - (-1) + 1 = 4\), \(4 - 1 - 3 = 0\), \(2 - 1 + 1 = 2\), confirming the solution.
+      </p>
+    </article>
+
+    <h2>4. Practice Questions (JEE Advanced Standard)</h2>
+    <p>
+      The following 15 practice questions are original assessment items designed for JEE Advanced preparation. Response formats include <strong>Single-Correct</strong> (exactly one option is correct), <strong>Multiple-Correct</strong> (one or more options are correct), and <strong>Numerical Value</strong> (enter the exact integer or decimal to two decimal places as specified).
+    </p>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 1</span>
+        <span class="q-meta">Single-Correct | Easy</span>
+      </div>
+      <p>
+        If \(f(x) = \begin{vmatrix} 1 &amp; x &amp; x+1 \\ 2x &amp; x(x-1) &amp; x(x+1) \\ 3x(x-1) &amp; x(x-1)(x-2) &amp; x(x-1)(x+1) \end{vmatrix}\), then \(f(100)\) is equal to:
+      </p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(100\)</li>
+        <li>(C) \(-100\)</li>
+        <li>(D) \(10000\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Perform \(C_3 \to C_3 - (C_1 + C_2)\). Check each row:
+        <ul>
+          <li>Row 1: \((x+1) - (1 + x) = 0\).</li>
+          <li>Row 2: \(x(x+1) - [2x + x(x-1)] = x^2 + x - (2x + x^2 - x) = 0\).</li>
+          <li>Row 3: \(x(x-1)(x+1) - [3x(x-1) + x(x-1)(x-2)] = x(x-1)[(x+1) - (3 + x - 2)] = 0\).</li>
+        </ul>
+        Since the third column becomes identically zero, \(f(x) = 0\) for all \(x \in \mathbb{R}\). In particular, \(f(100) = 0\).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 2</span>
+        <span class="q-meta">Single-Correct | Medium</span>
+      </div>
+      <p>
+        Let \(A\) be a \(3 \times 3\) matrix such that \(\det(A) = 4\). If \(B = 2\,\mathrm{adj}(3A)\), then \(\det(B)\) is equal to:
+      </p>
+      <ul class="options-list">
+        <li>(A) \(2^5 \cdot 3^6\)</li>
+        <li>(B) \(2^7 \cdot 3^6\)</li>
+        <li>(C) \(2^9 \cdot 3^6\)</li>
+        <li>(D) \(2^{11} \cdot 3^6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(B = 2\,\mathrm{adj}(3A)\) is a \(3 \times 3\) matrix:
+        \[
+          \det(B) = 2^3 \det(\mathrm{adj}(3A)) = 8 \cdot (\det(3A))^{3-1} = 8 \cdot (\det(3A))^2.
+        \]
+        Now \(\det(3A) = 3^3 \det(A) = 27 \times 4 = 3^3 \cdot 2^2\). Therefore,
+        \[
+          \det(B) = 2^3 \cdot (3^3 \cdot 2^2)^2 = 2^3 \cdot 3^6 \cdot 2^4 = 2^7 \cdot 3^6.
+        \]
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 3</span>
+        <span class="q-meta">Numerical Value (Exact Integer) | Medium</span>
+      </div>
+      <p>
+        Let \(A = \begin{pmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 2 \end{pmatrix}\). Find the sum of all entries of \(\mathrm{adj}(A)\).
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute the cofactors of \(A\) (note \(A\) is symmetric, so \(\mathrm{adj}(A) = C^T = C\)):
+        \[
+          \begin{aligned}
+            C_{11} &amp;= +(4-1) = 3, &amp; C_{12} &amp;= -(2-0) = -2, &amp; C_{13} &amp;= +(1-0) = 1, \\
+            C_{21} &amp;= -(2-0) = -2, &amp; C_{22} &amp;= +(4-0) = 4, &amp; C_{23} &amp;= -(2-0) = -2, \\
+            C_{31} &amp;= +(1-0) = 1, &amp; C_{32} &amp;= -(2-0) = -2, &amp; C_{33} &amp;= +(4-1) = 3.
+          \end{aligned}
+        \]
+        Thus \(\mathrm{adj}(A) = \begin{pmatrix} 3 &amp; -2 &amp; 1 \\ -2 &amp; 4 &amp; -2 \\ 1 &amp; -2 &amp; 3 \end{pmatrix}\). The sum of all entries is \((3 - 2 + 1) + (-2 + 4 - 2) + (1 - 2 + 3) = 2 + 0 + 2 = 4\).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 4</span>
+        <span class="q-meta">Single-Correct | Easy</span>
+      </div>
+      <p>
+        The number of real values of \(k\) for which the homogeneous system
+        \[
+          (k-1)x + 2y + 3z = 0, \qquad 2x + (k-1)y + 3z = 0, \qquad 2x + 2y + (k-1)z = 0
+        \]
+        has a non-trivial solution is:
+      </p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a non-trivial solution, \(\det(A) = 0\):
+        \[
+          \begin{vmatrix} k-1 &amp; 2 &amp; 3 \\ 2 &amp; k-1 &amp; 3 \\ 2 &amp; 2 &amp; k-1 \end{vmatrix} = 0.
+        \]
+        Subtract \(R_1\) from \(R_2\), and \(R_2\) from \(R_3\):
+        \[
+          \begin{vmatrix} k-1 &amp; 2 &amp; 3 \\ 3-k &amp; k-3 &amp; 0 \\ 0 &amp; 3-k &amp; k-4 \end{vmatrix} = 0.
+        \]
+        Factor \((k-3)\) from \(R_2\):
+        \[
+          (k-3) \begin{vmatrix} k-1 &amp; 2 &amp; 3 \\ -1 &amp; 1 &amp; 0 \\ 0 &amp; 3-k &amp; k-4 \end{vmatrix} = 0.
+        \]
+        Perform \(C_1 \to C_1 + C_2\):
+        \[
+          (k-3) \begin{vmatrix} k+1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 0 \\ 3-k &amp; 3-k &amp; k-4 \end{vmatrix} = 0.
+        \]
+        Expanding along \(R_2\): \((k-3)[(k+1)(k-4) - 3(3-k)] = (k-3)(k^2 - 3k - 4 - 9 + 3k) = (k-3)(k^2 - 13) = 0\).
+        The roots are \(3, \sqrt{13}, -\sqrt{13}\), so there are three distinct real values and (C) is correct.
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 5</span>
+        <span class="q-meta">Multiple-Correct | Medium</span>
+      </div>
+      <p>
+        Let \(P\) and \(Q\) be \(3 \times 3\) matrices such that \(P \neq Q\). If \(P^3 = Q^3\) and \(P^2 Q = Q^2 P\), which of the following statements is/are necessarily true?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(\det(P^2 + Q^2) = 0\)</li>
+        <li>(B) \(P^2 + Q^2\) is invertible</li>
+        <li>(C) \(\det(P - Q) = 0\)</li>
+        <li>(D) \((P^2 + Q^2)(P - Q) = O\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Subtracting \(P^2 Q = Q^2 P\) from \(P^3 = Q^3\):
+        \[
+          P^3 - P^2 Q = Q^3 - Q^2 P \implies P^2(P - Q) = Q^2(Q - P) = -Q^2(P - Q).
+        \]
+        Rearranging gives:
+        \[
+          (P^2 + Q^2)(P - Q) = O.
+        \]
+        Thus (D) is true. Since \(P \ne Q\), the nonzero matrix \(P-Q\) has at least one nonzero column in the kernel of \(P^2+Q^2\), so (A) is true and (B) is false.
+        To prove (C), suppose \(X=P-Q\) is invertible. Then the displayed identity gives \(P^2+Q^2=O\). With \(S=P+Q\), \(S^2+X^2=2(P^2+Q^2)=O\), so \(S\) is also invertible. The equality \(P^3=Q^3=-P^2Q\) gives \(P^2S=O\), hence \(P^2=Q^2=O\). A square-zero \(3\times3\) matrix has rank at most one, so \(\operatorname{rank}(P-Q)\le 2\), contradicting the invertibility of \(X\). Therefore (C) is true.
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-header">
+        <span class="q-title">Question 6</span>
+        <span class="q-meta">Single-Correct | Medium</span>
+      </div>
+      <p>
+        Consider the system of equations:
+        \[
+          x + y + z = 3, \qquad 2x + 5y + 2z = 9, \qquad x + 2y + \lambda z = \mu.
+        \]
+        If the system has infinitely many solutions, then \(\lambda + \mu\) equals:
+      </p>
+      <ul class="options-list">
+        <li>(A) \(5\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Compute \(\Delta\):
+        \[
+          \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 2 &amp; 5 &amp; 2 \\ 1 &amp; 2 &amp; \lambda \end{vmatrix}.
+        \]
+        Using \(R_2 \to R_2 - 2R_1\) and \(R_3 \to R_3 - R_1\):
+        \[
+          \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 3 &amp; 0 \\ 0 &amp; 1 &amp; \lambda - 1 \end{vmatrix} = 3(\lambda - 1).
+        \]
+        For infinitely many solutions, \(\Delta = 0 \implies \lambda = 1\). With \(\lambda = 1\), the first and third equations are \(x + y + z = 3\) and \(x + 2y + z = \mu\). Subtracting gives \(y = \mu - 3\). Meanwhile, from \(2(x + y + z) = 6\) and \(2x + 5y + 2z = 9\), subtracting gives \(3y = 3 \implies y = 1\). Consistency requires \(\mu - 3 = 1 \implies \mu = 4\). (Then \(x + z = 2\), giving infinitely many solutions.) Hence \(\lambda + \mu = 1 + 4 = 5\).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 7</span>
+        <span class="q-meta">Numerical Value (Exact Integer) | Medium</span>
+      </div>
+      <p>
+        Let \(f(x) = \begin{vmatrix} x &amp; 1 &amp; 1 \\ \sin x &amp; x &amp; 1 \\ \cos x &amp; \sin x &amp; x \end{vmatrix}\). Find the value of \(f'(0)\).
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: -1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Differentiate row by row:
+        \[
+          f'(x) = \begin{vmatrix} 1 &amp; 0 &amp; 0 \\ \sin x &amp; x &amp; 1 \\ \cos x &amp; \sin x &amp; x \end{vmatrix}
+          + \begin{vmatrix} x &amp; 1 &amp; 1 \\ \cos x &amp; 1 &amp; 0 \\ \cos x &amp; \sin x &amp; x \end{vmatrix}
+          + \begin{vmatrix} x &amp; 1 &amp; 1 \\ \sin x &amp; x &amp; 1 \\ -\sin x &amp; \cos x &amp; 1 \end{vmatrix}.
+        \]
+        Evaluate at \(x = 0\) (using \(\sin 0 = 0\), \(\cos 0 = 1\)):
+        \[
+          f'(0) = \begin{vmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 \end{vmatrix}
+          + \begin{vmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{vmatrix}
+          + \begin{vmatrix} 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 \end{vmatrix}.
+        \]
+        <ul>
+          <li>First determinant: \(0\) (second column is all zeros).</li>
+          <li>Second determinant: expanding along \(R_3\) gives \(1(0 - 1) = -1\).</li>
+          <li>Third determinant: \(0\) (first column is all zeros).</li>
+        </ul>
+        Thus \(f'(0) = 0 + (-1) + 0 = -1\).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 8</span>
+        <span class="q-meta">Single-Correct | Hard</span>
+      </div>
+      <p>
+        Let \(A\) be a \(3 \times 3\) invertible matrix such that \(\mathrm{adj}(\mathrm{adj}(A)) = \begin{pmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 4 &amp; 0 \\ 0 &amp; 0 &amp; 8 \end{pmatrix}\). If \(\det(A) &gt; 0\), then the trace of \(A\) (the sum of its diagonal entries) is:
+      </p>
+      <ul class="options-list">
+        <li>(A) \(\frac{7}{\sqrt{2}}\)</li>
+        <li>(B) \(7\)</li>
+        <li>(C) \(14\)</li>
+        <li>(D) \(\frac{7}{4}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a \(3 \times 3\) invertible matrix, \(\mathrm{adj}(\mathrm{adj}(A)) = (\det A)^{3-2} A = (\det A) A\). Taking determinants of both sides:
+        \[
+          \det(\mathrm{adj}(\mathrm{adj}(A))) = \det((\det A) A) = (\det A)^3 \det(A) = (\det A)^4.
+        \]
+        From the given diagonal matrix, \(\det(\mathrm{adj}(\mathrm{adj}(A))) = 2 \times 4 \times 8 = 64 = 2^6\).
+        Since \(\det(A) &gt; 0\), \((\det A)^4 = 2^6 \implies \det(A) = 2^{3/2} = 2\sqrt{2}\).
+        Thus \(A = \frac{1}{2\sqrt{2}}\operatorname{diag}(2,4,8)\), so \(\operatorname{tr}(A) = \frac{14}{2\sqrt{2}} = \frac{7}{\sqrt{2}}\), option (A).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 9</span>
+        <span class="q-meta">Multiple-Correct | Hard</span>
+      </div>
+      <p>
+        Consider the system of linear equations:
+        \[
+          x + y + z = 1, \qquad x + 2y + 4z = \alpha, \qquad x + 4y + 16z = \alpha^2.
+        \]
+        Which of the following statements is/are true?
+      </p>
+      <ul class="options-list">
+        <li>(A) For every \(\alpha \in \mathbb{R}\), the system has a unique solution.</li>
+        <li>(B) When \(\alpha = 2\), the unique solution has \(z = 0\).</li>
+        <li>(C) When \(\alpha = 4\), the unique solution has \(x = 0\).</li>
+        <li>(D) There exist values of \(\alpha\) for which the system is inconsistent.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The coefficient matrix has a Vandermonde determinant:
+        \[
+          \Delta = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 4 \\ 1 &amp; 4 &amp; 16 \end{vmatrix} = (2-1)(4-1)(4-2) = 1 \cdot 3 \cdot 2 = 6 \neq 0.
+        \]
+        Since \(\Delta = 6 \neq 0\) is independent of \(\alpha\), the system has a unique solution for every \(\alpha \in \mathbb{R}\). Thus (A) is true and (D) is false.
+        <ul>
+          <li>When \(\alpha = 2\), the right-hand side \((1, 2, 4)^T\) equals the second column of \(A\), so by inspection \((x, y, z) = (0, 1, 0)\), which has \(z = 0\). Thus (B) is true.</li>
+          <li>When \(\alpha = 4\), the right-hand side \((1, 4, 16)^T\) equals the third column of \(A\), so \((x, y, z) = (0, 0, 1)\), which has \(x = 0\). Thus (C) is true.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 10</span>
+        <span class="q-meta">Single-Correct | Medium</span>
+      </div>
+      <p>
+        If \(a, b, c\) are distinct real numbers and \(\begin{vmatrix} a &amp; a^2 &amp; a^3 - 1 \\ b &amp; b^2 &amp; b^3 - 1 \\ c &amp; c^2 &amp; c^3 - 1 \end{vmatrix} = 0\), then \(abc\) is equal to:
+      </p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(-1\)</li>
+        <li>(D) \(a + b + c\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Split the determinant along the third column:
+        \[
+          \begin{vmatrix} a &amp; a^2 &amp; a^3 \\ b &amp; b^2 &amp; b^3 \\ c &amp; c^2 &amp; c^3 \end{vmatrix}
+          - \begin{vmatrix} a &amp; a^2 &amp; 1 \\ b &amp; b^2 &amp; 1 \\ c &amp; c^2 &amp; 1 \end{vmatrix} = 0.
+        \]
+        Factor \(a, b, c\) from rows 1, 2, 3 of the first determinant, and cyclically shift columns in the second determinant (two column swaps preserve the sign: \(C_3 \to C_1\) moves \((1,1,1)^T\) to the first column):
+        \[
+          abc \begin{vmatrix} 1 &amp; a &amp; a^2 \\ 1 &amp; b &amp; b^2 \\ 1 &amp; c &amp; c^2 \end{vmatrix}
+          - \begin{vmatrix} 1 &amp; a &amp; a^2 \\ 1 &amp; b &amp; b^2 \\ 1 &amp; c &amp; c^2 \end{vmatrix} = 0
+          \implies (abc - 1)(b-a)(c-a)(c-b) = 0.
+        \]
+        Since \(a, b, c\) are distinct, \((b-a)(c-a)(c-b) \neq 0\), so \(abc = 1\).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 11</span>
+        <span class="q-meta">Numerical Value (Exact Integer) | Medium</span>
+      </div>
+      <p>
+        For what value of \(k\) does the two-variable system
+        \[
+          (k + 2)x + 10y = k, \qquad kx + (k + 3)y = k - 1
+        \]
+        have no solution?
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Set \(\Delta = 0\):
+        \[
+          \Delta = \begin{vmatrix} k+2 &amp; 10 \\ k &amp; k+3 \end{vmatrix} = (k+2)(k+3) - 10k = k^2 - 5k + 6 = (k-2)(k-3) = 0,
+        \]
+        giving \(k = 2\) or \(k = 3\). Check \(\Delta_x\) and \(\Delta_y\) for each:
+        <ul>
+          <li>For \(k = 2\): Equations become \(4x + 10y = 2\) and \(2x + 5y = 1\), which are proportional (\(\frac{4}{2} = \frac{10}{5} = \frac{2}{1}\)), so there are infinitely many solutions.</li>
+          <li>For \(k = 3\): Equations become \(5x + 10y = 3\) and \(3x + 6y = 2\). Since \(\frac{5}{3} = \frac{10}{6} \neq \frac{3}{2}\) (equivalently \(\Delta_x = 18 - 20 = -2 \neq 0\)), the lines are parallel and distinct, giving no solution.</li>
+        </ul>
+        Hence \(k = 3\).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 12</span>
+        <span class="q-meta">Single-Correct | Hard</span>
+      </div>
+      <p>
+        Let \(A\) be a \(3 \times 3\) matrix with integer entries such that \(\det(A) = 1\). Which of the following statements is <em>false</em>?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(A^{-1}\) has all integer entries.</li>
+        <li>(B) \(\det(\mathrm{adj}(A^2)) = 1\).</li>
+        <li>(C) For every integer vector \(B \in \mathbb{Z}^3\), the system \(A X = B\) has a unique integer solution \(X \in \mathbb{Z}^3\).</li>
+        <li>(D) \(\mathrm{adj}(A) + A\) must be invertible.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(A\) has integer entries and \(\det(A)=1\), \(A^{-1}=\mathrm{adj}(A)\) has integer entries. Thus (A) and (C) are true. Also, \(\det(\mathrm{adj}(A^2))=(\det(A^2))^2=1\), so (B) is true. For (D), take \(A=\begin{pmatrix}0 &amp; -1 &amp; 0\\ 1 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 1\end{pmatrix}\). Its determinant is \(1\), but \(\mathrm{adj}(A)+A=\operatorname{diag}(0,0,2)\) is singular. Therefore (D) is false.
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">
+        <span class="q-title">Question 13</span>
+        <span class="q-meta">Numerical Value (Exact Integer) | Hard</span>
+      </div>
+      <p>
+        If the system of linear equations
+
+        \[
+          x + 2y + 3z = 6, \qquad 2x + 5y + \alpha z = 12, \qquad 3x + 7y + 10z = \beta
+        \]
+        has infinitely many solutions, find the value of \(\alpha + \beta\).
+      </p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 25</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The coefficient determinant is
+        \[
+          \Delta = \begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; \alpha \\ 3 &amp; 7 &amp; 10 \end{vmatrix}.
+        \]
+        Applying \(R_3 \to R_3 - R_1 - R_2\) gives
+        \[
+          \Delta = \begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; \alpha \\ 0 &amp; 0 &amp; 7 - \alpha \end{vmatrix} = (7 - \alpha)(5 - 4) = 7 - \alpha.
+        \]
+        For infinitely many solutions, we must have \(\Delta = 0\), so \(\alpha = 7\). Substituting \(\alpha = 7\) and adding the first two equations gives \(3x + 7y + 10z = 18\). Comparing this with the third equation \(3x + 7y + 10z = \beta\), consistency requires \(\beta = 18\) (in which case the third equation is redundant and the two independent equations define a line of solutions). Therefore, \(\alpha + \beta = 7 + 18 = 25\).
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">
+        <span class="q-title">Question 14</span>
+        <span class="q-meta">Multiple-Correct | Medium</span>
+      </div>
+      <p>
+        Let \(A\) be a \(3 \times 3\) matrix with \(\det(A) = 2\), and let \(B = \mathrm{adj}(A)\). Which of the following statements is/are correct?
+      </p>
+      <ul class="options-list">
+        <li>(A) \(\det(B) = 4\)</li>
+        <li>(B) \(AB = 2I_3\)</li>
+        <li>(C) \(\det(\mathrm{adj}(B)) = 8\)</li>
+        <li>(D) \(B^{-1} = \frac{1}{2}A\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>For a \(3 \times 3\) matrix, \(\det(B) = \det(\mathrm{adj}(A)) = (\det A)^{3-1} = 2^2 = 4\). Hence (A) is correct.</li>
+          <li>By the fundamental adjoint identity, \(AB = A \cdot \mathrm{adj}(A) = (\det A)I_3 = 2I_3\). Hence (B) is correct.</li>
+          <li>\(\det(\mathrm{adj}(B)) = (\det B)^{3-1} = 4^2 = 16 \neq 8\). Hence (C) is incorrect.</li>
+          <li>From \(AB = 2I_3\), multiplying by \(\frac{1}{2}B^{-1}\) gives \(B^{-1} = \frac{1}{2}A\). Hence (D) is correct.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-header">
+        <span class="q-title">Question 15</span>
+        <span class="q-meta">Single-Correct | Easy</span>
+      </div>
+      <p>
+        Let \(A = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\), \(B = \begin{pmatrix} 5 \\ 11 \end{pmatrix}\), and \(C = \mathrm{adj}(A)\). If \(X = \begin{pmatrix} x \\ y \end{pmatrix}\) satisfies \(AX = B\), then \(CB\) is equal to:
+      </p>
+      <ul class="options-list">
+        <li>(A) \(\begin{pmatrix} -2 \\ -4 \end{pmatrix}\)</li>
+        <li>(B) \(\begin{pmatrix} 2 \\ 4 \end{pmatrix}\)</li>
+        <li>(C) \(\begin{pmatrix} -1 \\ -2 \end{pmatrix}\)</li>
+        <li>(D) \(\begin{pmatrix} 1 \\ 2 \end{pmatrix}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(\det(A) = 1(4) - 2(3) = -2\). Multiplying \(AX = B\) on the left by \(C = \mathrm{adj}(A)\) gives:
+        \[
+          CB = \mathrm{adj}(A) A X = (\det A) X = -2 X.
+        \]
+        Solving \(x + 2y = 5\) and \(3x + 4y = 11\) yields \(x = 1, y = 2\), so \(X = \begin{pmatrix} 1 \\ 2 \end{pmatrix}\). Therefore, \(CB = -2 \begin{pmatrix} 1 \\ 2 \end{pmatrix} = \begin{pmatrix} -2 \\ -4 \end{pmatrix}\).
+      </div>
+    </div>
+
+    <h2>5. Common Pitfalls &amp; Revision Recap</h2>
+    <section class="card warn-card">
+      <h3>Frequent Errors to Avoid</h3>
+      <ul>
+        <li><strong>Scalar factor in determinants:</strong> \(\det(kA) = k^n \det(A)\), not \(k \det(A)\). Similarly, \(\mathrm{adj}(kA) = k^{n-1} \mathrm{adj}(A)\).</li>
+        <li><strong>Row operation scaling error:</strong> Writing \(R_1 \to 2R_1 - R_2\) changes the determinant by a factor of \(2\); always keep the coefficient of the target row equal to \(1\) (i.e., \(R_1 \to R_1 - \frac{1}{2}R_2\)).</li>
+        <li><strong>Forgetting the transpose in \(\mathrm{adj}(A)\):</strong> The adjoint is the <em>transpose</em> of the cofactor matrix, not the cofactor matrix itself.</li>
+        <li><strong>Assuming \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\) implies infinite solutions:</strong> In three variables, parallel distinct planes also satisfy \(\Delta = \Delta_x = \Delta_y = \Delta_z = 0\) yet have <em>no solution</em>. Always eliminate a variable to verify consistency.</li>
+        <li><strong>Reversing order in products:</strong> Both \((AB)^{-1} = B^{-1}A^{-1}\) and \(\mathrm{adj}(AB) = \mathrm{adj}(B)\,\mathrm{adj}(A)\) reverse the order of multiplication.</li>
+      </ul>
+    </section>
+
+    <section class="card note-card">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Order 2 &amp; 3 Determinants:</strong> Expand along the row or column with the most zeros; use \(R_i \to R_i + k R_j\) to create zeros before expanding.</li>
+        <li><strong>Adjoint &amp; Inverse:</strong> \(A \cdot \mathrm{adj}(A) = (\det A)I_n\); \(A^{-1} = \frac{1}{\det A}\mathrm{adj}(A)\) exists iff \(\det(A) \neq 0\); \(\det(\mathrm{adj}(A)) = (\det A)^{n-1}\); \(\mathrm{adj}(\mathrm{adj}(A)) = (\det A)^{n-2}A\).</li>
+        <li><strong>Linear Systems \(AX = B\):</strong> Unique solution iff \(\det(A) \neq 0\) (given by Cramer's rule or \(X = A^{-1}B\)). Homogeneous \(AX = O\) has a non-trivial solution iff \(\det(A) = 0\).</li>
+      </ul>
+    </section>
+
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept / Skill</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Determinants of order 1 and 2; geometric meaning</td>
+          <td>Section 1.1</td>
+          <td>—</td>
+          <td>Q11, Q15</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Determinants of order 3: minors, cofactors, expansion</td>
+          <td>Section 1.2</td>
+          <td>Example 1, Example 3</td>
+          <td>Q1, Q7, Q10</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Properties of determinants (row/col ops, products, differentiation)</td>
+          <td>Section 1.3</td>
+          <td>Example 1, Example 2</td>
+          <td>Q1, Q2, Q5, Q7, Q10</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Adjoint matrix \(\mathrm{adj}(A)\) and adjoint identities</td>
+          <td>Section 2.1, Section 2.2</td>
+          <td>Example 3, Example 4</td>
+          <td>Q2, Q3, Q8, Q12, Q14, Q15</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Inverse of a square matrix \(A^{-1}\) and invertibility criterion</td>
+          <td>Section 2.2</td>
+          <td>Example 3, Example 6</td>
+          <td>Q5, Q12, Q14</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Simultaneous linear equations in two variables</td>
+          <td>Section 3.1</td>
+          <td>—</td>
+          <td>Q11, Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Simultaneous linear equations in three variables (Cramer's rule, \(A^{-1}B\), degenerate cases)</td>
+          <td>Section 3.2</td>
+          <td>Example 5, Example 6</td>
+          <td>Q6, Q9, Q13</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Homogeneous linear systems (trivial vs. non-trivial solutions)</td>
+          <td>Section 3.3</td>
+          <td>—</td>
+          <td>Q4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

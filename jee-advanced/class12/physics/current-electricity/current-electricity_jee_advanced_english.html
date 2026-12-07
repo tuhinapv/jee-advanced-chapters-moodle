@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Current Electricity — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --bg-soft: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #CBD5E1;
+      --accent-amber: #B45309;
+      --bg-amber: #FFFBEB;
+      --bg-teal: #F0FDFA;
+      --bg-blue: #EFF6FF;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background: var(--bg-blue);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background: var(--bg-teal);
+      color: var(--teal);
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 6px 0 10px 0;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 34px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 22px 0 10px 0;
+      color: var(--primary);
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      margin: 14px 0 6px 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .concept-block, .example-block, .question-block, .pitfall-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+    }
+
+    .concept-block {
+      border-left: 4px solid var(--primary);
+    }
+
+    .example-block {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--teal);
+    }
+
+    .question-block {
+      border-left: 4px solid #334155;
+    }
+
+    .pitfall-box {
+      background: var(--bg-amber);
+      border-color: #FDE68A;
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .formula-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .formula-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .block-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .figure-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .figure-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .answer-box {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--bg-teal);
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px 0;
+      font-size: 0.93rem;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-block, .example-block, .question-block, .figure-wrap, .formula-box, .pitfall-box, table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced Standard</span>
+        <span class="badge badge-teal">Physics — Electrodynamics</span>
+      </div>
+      <h1>Current Electricity</h1>
+      <p>A rigorous, self-contained tutorial developing steady-state electric conduction from microscopic drift dynamics to multi-loop circuit analysis and Joule heating.</p>
+    </header>
+
+    <section class="overview-box" id="sec-overview">
+      <h2>1. Learning Objectives and Chapter Overview</h2>
+      <p>In electrostatics, charges are stationary and the electric field inside a conductor vanishes. When a steady potential difference is maintained across a conductor, charges flow continuously in a dynamic steady state. This chapter connects microscopic charge-carrier motion to macroscopic circuit laws.</p>
+      <ul>
+        <li>Define instantaneous and average electric current, current density \(\vec{J}\), drift velocity \(\vec{v}_d\), and carrier mobility \(\mu\).</li>
+        <li>Apply microscopic (\(\vec{J} = \sigma \vec{E}\)) and macroscopic (\(V = IR\)) forms of Ohm's law, compute resistance for non-uniform geometries, and model temperature dependence.</li>
+        <li>Simplify complex resistor networks using series-parallel reduction, Wheatstone bridge balance, and symmetry, and analyze series, parallel, and mixed groupings of non-ideal cells.</li>
+        <li>Formulate and solve multi-loop circuits using Kirchhoff's current law (KCL), Kirchhoff's voltage law (KVL), nodal analysis, and meter-conversion networks.</li>
+        <li>Evaluate Joule heating, electric power, bulb ratings, and the maximum power transfer condition.</li>
+      </ul>
+      <p><strong>Prerequisites:</strong> Conservation of electric charge, electrostatic potential difference, basic calculus (integration and differentiation), and vectors.</p>
+    </section>
+
+    <h2>2. Core Concepts and Principles</h2>
+
+    <section class="concept-block" id="sec-c1" data-tutorial-kind="concept" data-tutorial-id="c-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-meta">Section 2.1 · Syllabus Item 1: Electric Current</div>
+      <h3>Electric Current, Drift Velocity, and Charge Conservation</h3>
+      <p>Electric current \(I\) across a given cross-sectional surface is the net rate at which electric charge crosses that surface. If net charge \(\Delta Q\) crosses in time \(\Delta t\), the average current is \(I_{\mathrm{avg}} = \Delta Q / \Delta t\), and the instantaneous current is:</p>
+      <div class="formula-box">
+        <div class="formula-label">Definition of Current and Total Charge</div>
+        \[ I = \frac{dQ}{dt}, \qquad Q = \int_{t_1}^{t_2} I(t)\,dt \]
+      </div>
+      <p>The SI unit of current is the ampere (\(\mathrm{A} = \mathrm{C/s}\)). Although we indicate a direction along a wire for current, electric current is a <strong>scalar</strong> quantity because it obeys ordinary algebraic addition at a junction rather than vector addition.</p>
+
+      <h4>Current Density and Microscopic Drift Model</h4>
+      <p>To describe how current is distributed across a cross-section, we define the <strong>current density vector</strong> \(\vec{J}\), whose magnitude is the current per unit area perpendicular to the flow and whose direction is the direction of positive charge flow (opposite to electron velocity):</p>
+      \[ I = \int \vec{J} \cdot d\vec{A} \]
+      <p>In a metal with free-electron number density \(n\), electrons undergo random thermal motion at speeds around \(10^5\,\mathrm{m/s}\), yielding zero net drift in the absence of an electric field. When a steady electric field \(\vec{E}\) is established inside the conductor, each electron (charge \(-e\), mass \(m\)) experiences acceleration \(\vec{a} = -e\vec{E}/m\) between collisions with lattice ions. If the average time between successive collisions (the <strong>relaxation time</strong>) is \(\tau\), the steady average <strong>drift velocity</strong> is:</p>
+      \[ \vec{v}_d = -\frac{e\vec{E}}{m}\tau \]
+      <p>The magnitude of drift velocity per unit electric field is the <strong>mobility</strong> \(\mu = v_d / E = e\tau / m\) (SI unit: \(\mathrm{m^2/(V\cdot s)}\)).</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cylindrical conductor showing electric field, electron drift velocity, and swept volume">
+          <rect x="60" y="45" width="440" height="110" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+          <ellipse cx="60" cy="100" rx="18" ry="55" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <ellipse cx="500" cy="100" rx="18" ry="55" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <ellipse cx="320" cy="100" rx="18" ry="55" fill="#CCFBF1" fill-opacity="0.7" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="320" y1="45" x2="320" y2="155" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="320" y1="168" x2="500" y2="168" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="320" y1="162" x2="320" y2="174" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="500" y1="162" x2="500" y2="174" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="410" y="186" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">v_d · dt</text>
+          <line x1="120" y1="75" x2="230" y2="75" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="230,75 220,70 220,80" fill="#2563EB"/>
+          <text x="175" y="66" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">E , J</text>
+          <circle cx="240" cy="118" r="7" fill="#0D9488"/>
+          <text x="240" y="122" font-family="sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle">-</text>
+          <line x1="228" y1="118" x2="150" y2="118" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="150,118 160,113 160,123" fill="#0D9488"/>
+          <text x="188" y="138" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">v_d (electrons)</text>
+          <text x="530" y="105" font-family="sans-serif" font-size="13" fill="#1E293B">Area A</text>
+        </svg>
+        <div class="figure-caption">Figure 1: In time \(dt\), all free electrons within length \(v_d\,dt\) cross the right-hand face of area \(A\).</div>
+      </div>
+
+      <p>In time \(dt\), all electrons in a cylindrical volume \(dV = A\,v_d\,dt\) cross the cross-section \(A\). The charge crossing is \(dQ = n e A v_d\,dt\), giving:</p>
+      <div class="formula-box">
+        <div class="formula-label">Drift Relation</div>
+        \[ I = n e A v_d, \qquad J = n e v_d \]
+      </div>
+      <p><strong>Steady-State Continuity:</strong> In a single series conductor with no charge accumulation, \(I\) is identical at every cross-section even if the cross-sectional area \(A(x)\) varies along the wire. Consequently, \(J(x) = I/A(x) \propto 1/A(x)\) and \(v_d(x) \propto 1/A(x)\).</p>
+    </section>
+
+    <section class="concept-block" id="sec-c2" data-tutorial-kind="concept" data-tutorial-id="c-2" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-meta">Section 2.2 · Syllabus Item 2: Ohm's Law</div>
+      <h3>Ohm's Law, Resistivity, and Temperature Dependence</h3>
+      <p>Substituting \(v_d = (e\tau/m)E\) into \(J = n e v_d\) yields the <strong>microscopic form of Ohm's law</strong>:</p>
+      <div class="formula-box">
+        <div class="formula-label">Microscopic and Macroscopic Ohm's Law</div>
+        \[ \vec{J} = \sigma \vec{E}, \qquad \sigma = \frac{n e^2 \tau}{m}, \qquad \rho = \frac{1}{\sigma} = \frac{m}{n e^2 \tau} \]
+        \[ V = I R, \qquad R = \rho \frac{L}{A} \]
+      </div>
+      <p>Here \(\sigma\) is electrical conductivity (\(\mathrm{S/m}\)), \(\rho\) is resistivity (\(\mathrm{\Omega\cdot m}\)), and \(R = \rho L/A\) is the resistance (\(\mathrm{\Omega}\)) of a uniform conductor of length \(L\) and cross-section \(A\). Ohm's law holds when \(R\) (or \(\rho\)) is independent of the applied voltage or current—which requires constant temperature and mechanical state.</p>
+
+      <h4>Non-Uniform Geometries and Ohmic vs. Non-Ohmic Devices</h4>
+      <ul>
+        <li><strong>Series slicing:</strong> When cross-sectional area \(A(x)\) or resistivity \(\rho(x)\) varies along the current path \(x\), slice the conductor into thin slabs perpendicular to current: \(dR = \frac{\rho(x)\,dx}{A(x)}\), then integrate \(R = \int dR\).</li>
+        <li><strong>Parallel slicing:</strong> When current flows radially or through concentric paths of varying length, slice into parallel elements of conductance \(dG = \frac{dA}{\rho L}\) and integrate \(G = \int dG\).</li>
+        <li><strong>Non-ohmic elements:</strong> Devices such as semiconductor diodes, thermistors, and filament bulbs have nonlinear \(I\text{–}V\) curves. At an operating point, the static resistance is \(R = V/I\), whereas the dynamic (differential) resistance is \(r_d = dV/dI\).</li>
+      </ul>
+
+      <h4>Temperature Dependence of Resistivity</h4>
+      <p>Over a moderate temperature interval \(\Delta T = T - T_0\), resistivity varies approximately linearly:</p>
+      \[ \rho(T) = \rho_0 \left[1 + \alpha (T - T_0)\right] \]
+      <p>where \(\alpha\) is the temperature coefficient of resistivity (\(\mathrm{K^{-1}}\) or \(^\circ\mathrm{C}^{-1}\)).</p>
+      <ul>
+        <li><strong>Pure metals (\(\alpha &gt; 0\)):</strong> Carrier density \(n\) is nearly constant, while lattice vibrations increase with \(T\), reducing \(\tau\) and increasing \(\rho\).</li>
+        <li><strong>Semiconductors (\(\alpha &lt; 0\)):</strong> Although \(\tau\) decreases slightly, \(n\) increases exponentially with \(T\), causing \(\rho\) to decrease sharply.</li>
+        <li><strong>Alloys (e.g., manganin, constantan):</strong> Have high \(\rho\) and very small \(\alpha \approx 0\), making them ideal for standard resistors.</li>
+      </ul>
+      <p><em>Note on thermal expansion:</em> Unless thermal expansion coefficients are explicitly given, \(R(T) \approx R_0[1 + \alpha(T - T_0)]\) is used because fractional changes in \(\rho\) dominate over fractional changes in \(L/A\).</p>
+    </section>
+
+    <section class="concept-block" id="sec-c3" data-tutorial-kind="concept" data-tutorial-id="c-3" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-meta">Section 2.3 · Syllabus Item 3: Series and Parallel Resistances</div>
+      <h3>Series, Parallel, Bridge, and Symmetric Resistor Networks</h3>
+      <p>Two or more resistors are in <strong>series</strong> if they carry the exact same current (no junction between them). They are in <strong>parallel</strong> if they share the exact same two terminal nodes (identical potential difference).</p>
+      <div class="formula-box">
+        <div class="formula-label">Equivalent Resistance and Divider Rules</div>
+        \[ R_s = \sum_{i=1}^k R_i, \qquad \frac{1}{R_p} = \sum_{i=1}^k \frac{1}{R_i} \]
+        \[ V_j = V_{\mathrm{total}} \frac{R_j}{R_s} \quad (\text{series}), \qquad I_1 = I_{\mathrm{total}} \frac{R_2}{R_1 + R_2} \quad (\text{two in parallel}) \]
+      </div>
+
+      <h4>Wheatstone Bridge and Symmetry Reduction</h4>
+      <p>In a four-arm bridge \(ABCD\) with a fifth resistor \(R_g\) between \(B\) and \(D\) and source across \(A\) and \(C\), the bridge is <strong>balanced</strong> when \(V_B = V_D\), which occurs if and only if:</p>
+      \[ \frac{R_{AB}}{R_{BC}} = \frac{R_{AD}}{R_{DC}} \]
+      <p>Under balance, \(I_{BD} = 0\), so \(R_g\) can be removed (open-circuited) or replaced by a short wire without altering the circuit.</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 560 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wheatstone bridge network with nodes A, B, C, D">
+          <line x1="60" y1="105" x2="140" y2="105" stroke="#1E293B" stroke-width="2"/>
+          <line x1="420" y1="105" x2="500" y2="105" stroke="#1E293B" stroke-width="2"/>
+          <line x1="140" y1="105" x2="280" y2="35" stroke="#1E293B" stroke-width="2"/>
+          <line x1="280" y1="35" x2="420" y2="105" stroke="#1E293B" stroke-width="2"/>
+          <line x1="140" y1="105" x2="280" y2="175" stroke="#1E293B" stroke-width="2"/>
+          <line x1="280" y1="175" x2="420" y2="105" stroke="#1E293B" stroke-width="2"/>
+          <line x1="280" y1="35" x2="280" y2="175" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4"/>
+          <circle cx="140" cy="105" r="5" fill="#2563EB"/>
+          <circle cx="280" cy="35" r="5" fill="#0D9488"/>
+          <circle cx="420" cy="105" r="5" fill="#2563EB"/>
+          <circle cx="280" cy="175" r="5" fill="#0D9488"/>
+          <text x="128" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">A</text>
+          <text x="280" y="23" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488" text-anchor="middle">B</text>
+          <text x="430" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">C</text>
+          <text x="280" y="196" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488" text-anchor="middle">D</text>
+          <text x="195" y="60" font-family="sans-serif" font-size="13" fill="#1E293B">R₁</text>
+          <text x="355" y="60" font-family="sans-serif" font-size="13" fill="#1E293B">R₂</text>
+          <text x="195" y="160" font-family="sans-serif" font-size="13" fill="#1E293B">R₃</text>
+          <text x="355" y="160" font-family="sans-serif" font-size="13" fill="#1E293B">R₄</text>
+          <text x="292" y="110" font-family="sans-serif" font-size="13" fill="#0D9488">R_g (I = 0 if balanced)</text>
+        </svg>
+        <div class="figure-caption">Figure 2: Wheatstone bridge. When \(R_1/R_2 = R_3/R_4\), nodes \(B\) and \(D\) are equipotential.</div>
+      </div>
+
+      <p>For symmetric 2D/3D networks (such as cubes or tetrahedra), identify <strong>equipotential nodes</strong> by geometric symmetry (mirror or rotational). Equipotential nodes can be joined together, and any resistor connecting two equipotential nodes carries zero current and may be removed.</p>
+    </section>
+
+    <section class="concept-block" id="sec-c4" data-tutorial-kind="concept" data-tutorial-id="c-4" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-meta">Section 2.4 · Syllabus Item 3: Cells and Their Groupings</div>
+      <h3>EMF, Internal Resistance, and Grouping of Cells</h3>
+      <p>An ideal cell maintains a constant potential difference equal to its <strong>electromotive force (EMF)</strong> \(\mathcal{E}\), defined as the work done per unit positive charge by the non-electrostatic chemical source in moving charge from the negative to the positive terminal. A real cell has an internal resistance \(r\) in series with \(\mathcal{E}\).</p>
+      <ul>
+        <li><strong>Discharging</strong> (current \(I\) leaves the positive terminal): \(V = \mathcal{E} - Ir\).</li>
+        <li><strong>Charging</strong> (external source forces current \(I\) into the positive terminal): \(V = \mathcal{E} + Ir\).</li>
+        <li><strong>Open circuit</strong> (\(I = 0\)): \(V = \mathcal{E}\).</li>
+        <li><strong>Short circuit</strong> (\(V = 0\)): \(I_{\mathrm{sc}} = \mathcal{E}/r\).</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 600 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Real cell with internal resistance connected to load R, and V-I graph">
+          <rect x="30" y="30" width="150" height="80" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="105" y="22" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle">Real Cell (ε, r)</text>
+          <line x1="40" y1="70" x2="70" y2="70" stroke="#1E293B" stroke-width="2"/>
+          <line x1="70" y1="52" x2="70" y2="88" stroke="#1E293B" stroke-width="3"/>
+          <line x1="80" y1="60" x2="80" y2="80" stroke="#1E293B" stroke-width="2"/>
+          <text x="63" y="48" font-family="sans-serif" font-size="12" fill="#2563EB">+</text>
+          <line x1="80" y1="70" x2="105" y2="70" stroke="#1E293B" stroke-width="2"/>
+          <rect x="105" y="61" width="45" height="18" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <text x="127" y="74" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">r</text>
+          <line x1="150" y1="70" x2="220" y2="70" stroke="#1E293B" stroke-width="2"/>
+          <line x1="40" y1="70" x2="40" y2="165" stroke="#1E293B" stroke-width="2"/>
+          <line x1="220" y1="70" x2="220" y2="165" stroke="#1E293B" stroke-width="2"/>
+          <line x1="40" y1="165" x2="105" y2="165" stroke="#1E293B" stroke-width="2"/>
+          <rect x="105" y="156" width="50" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+          <text x="130" y="169" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">R</text>
+          <line x1="155" y1="165" x2="220" y2="165" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="205,70 195,65 195,75" fill="#2563EB"/>
+          <text x="200" y="58" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">I</text>
+
+          <line x1="330" y1="170" x2="550" y2="170" stroke="#1E293B" stroke-width="2"/>
+          <line x1="330" y1="170" x2="330" y2="30" stroke="#1E293B" stroke-width="2"/>
+          <line x1="330" y1="55" x2="520" y2="170" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="322" y="59" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="end">ε</text>
+          <text x="520" y="188" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">ε/r</text>
+          <text x="325" y="22" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="middle">V</text>
+          <text x="562" y="174" font-family="sans-serif" font-size="13" fill="#1E293B">I</text>
+          <text x="445" y="102" font-family="sans-serif" font-size="12" fill="#2563EB">Slope = -r</text>
+        </svg>
+        <div class="figure-caption">Figure 3: Real cell driving external load \(R\), and its linear terminal-voltage characteristic \(V = \mathcal{E} - Ir\).</div>
+      </div>
+
+      <h4>Grouping of Cells</h4>
+      <div class="formula-box">
+        <div class="formula-label">Equivalent EMF and Internal Resistance</div>
+        <p><strong>Series grouping:</strong></p>
+        \[ \mathcal{E}_{\mathrm{eq}} = \sum_{i=1}^k s_i \mathcal{E}_i \quad (s_i = \pm 1), \qquad r_{\mathrm{eq}} = \sum_{i=1}^k r_i \]
+        <p><strong>Parallel grouping</strong> (between two common nodes):</p>
+        \[ \frac{1}{r_{\mathrm{eq}}} = \sum_{i=1}^k \frac{1}{r_i}, \qquad \mathcal{E}_{\mathrm{eq}} = \frac{\sum_{i=1}^k (s_i \mathcal{E}_i / r_i)}{\sum_{i=1}^k (1 / r_i)} \]
+      </div>
+      <p>For <strong>mixed grouping</strong> of \(m\) identical parallel rows, each containing \(n\) identical cells \((\mathcal{E}, r)\) in series, \(\mathcal{E}_{\mathrm{eq}} = n\mathcal{E}\) and \(r_{\mathrm{eq}} = nr/m\). The current in an external resistor \(R\) is:</p>
+      \[ I = \frac{n\mathcal{E}}{R + \frac{nr}{m}} = \frac{mn\mathcal{E}}{mR + nr} \]
+      <p>Since \(mn = N\) (total cells) is fixed, \(mR + nr\) is minimized (and \(I\) is maximized) when \(mR = nr\), i.e., when \(R = r_{\mathrm{eq}}\).</p>
+    </section>
+
+    <section class="concept-block" id="sec-c5" data-tutorial-kind="concept" data-tutorial-id="c-5" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="block-meta">Section 2.5 · Syllabus Item 4: Kirchhoff's Laws and Simple Applications</div>
+      <h3>Kirchhoff's Laws, Nodal Analysis, and Meter Conversions</h3>
+      <p>When a circuit cannot be reduced to pure series-parallel combinations, Kirchhoff's two laws provide a complete algebraic system:</p>
+      <div class="formula-box">
+        <div class="formula-label">Kirchhoff's Current Law (KCL) and Voltage Law (KVL)</div>
+        \[ \sum_{\text{junction}} I_k = 0 \quad (\text{charge conservation}), \qquad \sum_{\text{closed loop}} \Delta V_k = 0 \quad (\text{conservative } \vec{E}) \]
+      </div>
+      <p><strong>KVL Sign Conventions:</strong> Choose a traversal direction around a closed loop:</p>
+      <ul>
+        <li>Crossing a resistor \(R\) <em>with</em> the assumed current \(I\): \(\Delta V = -IR\). Crossing <em>against</em> \(I\): \(\Delta V = +IR\).</li>
+        <li>Crossing an ideal EMF from \(-\) to \(+\) terminal: \(\Delta V = +\mathcal{E}\). Crossing from \(+\) to \(-\): \(\Delta V = -\mathcal{E}\) (independent of current direction).</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 540 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-loop circuit with nodes A and B">
+          <line x1="80" y1="35" x2="460" y2="35" stroke="#1E293B" stroke-width="2"/>
+          <line x1="80" y1="155" x2="460" y2="155" stroke="#1E293B" stroke-width="2"/>
+          <line x1="80" y1="35" x2="80" y2="75" stroke="#1E293B" stroke-width="2"/>
+          <rect x="70" y="75" width="20" height="30" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <text x="52" y="94" font-family="sans-serif" font-size="12" fill="#1E293B">R₁</text>
+          <line x1="80" y1="105" x2="80" y2="122" stroke="#1E293B" stroke-width="2"/>
+          <line x1="65" y1="122" x2="95" y2="122" stroke="#1E293B" stroke-width="3"/>
+          <line x1="72" y1="130" x2="88" y2="130" stroke="#1E293B" stroke-width="2"/>
+          <line x1="80" y1="130" x2="80" y2="155" stroke="#1E293B" stroke-width="2"/>
+          <text x="52" y="130" font-family="sans-serif" font-size="12" fill="#1E293B">ε₁</text>
+
+          <line x1="270" y1="35" x2="270" y2="75" stroke="#1E293B" stroke-width="2"/>
+          <rect x="260" y="75" width="20" height="40" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <text x="242" y="99" font-family="sans-serif" font-size="12" fill="#1E293B">R₂</text>
+          <line x1="270" y1="115" x2="270" y2="155" stroke="#1E293B" stroke-width="2"/>
+
+          <line x1="460" y1="35" x2="460" y2="75" stroke="#1E293B" stroke-width="2"/>
+          <rect x="450" y="75" width="20" height="30" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <text x="478" y="94" font-family="sans-serif" font-size="12" fill="#1E293B">R₃</text>
+          <line x1="460" y1="105" x2="460" y2="122" stroke="#1E293B" stroke-width="2"/>
+          <line x1="445" y1="122" x2="475" y2="122" stroke="#1E293B" stroke-width="3"/>
+          <line x1="452" y1="130" x2="468" y2="130" stroke="#1E293B" stroke-width="2"/>
+          <line x1="460" y1="130" x2="460" y2="155" stroke="#1E293B" stroke-width="2"/>
+          <text x="478" y="130" font-family="sans-serif" font-size="12" fill="#1E293B">ε₂</text>
+
+          <circle cx="270" cy="35" r="5" fill="#2563EB"/>
+          <circle cx="270" cy="155" r="5" fill="#0D9488"/>
+          <text x="270" y="23" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB" text-anchor="middle">Node A (V_A)</text>
+          <text x="270" y="178" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488" text-anchor="middle">Node B (0 V)</text>
+          <polygon points="180,35 170,30 170,40" fill="#2563EB"/>
+          <text x="175" y="52" font-family="sans-serif" font-size="12" fill="#2563EB" text-anchor="middle">I₁</text>
+          <polygon points="270,62 265,52 275,52" fill="#2563EB"/>
+          <text x="284" y="60" font-family="sans-serif" font-size="12" fill="#2563EB">I₂</text>
+          <polygon points="365,35 355,30 355,40" fill="#2563EB"/>
+          <text x="360" y="52" font-family="sans-serif" font-size="12" fill="#2563EB" text-anchor="middle">I₃</text>
+        </svg>
+        <div class="figure-caption">Figure 4: Two-loop network analyzed by setting reference \(V_B = 0\,\mathrm{V}\) and writing KCL at node \(A\).</div>
+      </div>
+
+      <h4>Nodal Analysis (Recommended for Speed)</h4>
+      <p>Choose one convenient junction as reference (\(V = 0\,\mathrm{V}\)). Express the potential at every node connected by ideal sources, and write \(\sum I_{\mathrm{out}} = 0\) at each unknown node. For Figure 4, KCL at \(A\) immediately gives:</p>
+      \[ \frac{V_A - \mathcal{E}_1}{R_1} + \frac{V_A}{R_2} + \frac{V_A - \mathcal{E}_2}{R_3} = 0 \]
+
+      <h4>Simple Applications: Ammeter and Voltmeter Conversions</h4>
+      <p>A moving-coil galvanometer of coil resistance \(G\) and full-scale deflection current \(I_g\) can be converted into:</p>
+      <ul>
+        <li><strong>Ammeter (range \(0\text{–}I\)):</strong> Connect a low-resistance <strong>shunt</strong> \(S\) in parallel with \(G\) so that \(I_g G = (I - I_g)S \implies S = \frac{I_g G}{I - I_g}\).</li>
+        <li><strong>Voltmeter (range \(0\text{–}V\)):</strong> Connect a high-resistance <strong>multiplier</strong> \(R_s\) in series with \(G\) so that \(V = I_g (G + R_s) \implies R_s = \frac{V}{I_g} - G\).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" id="sec-c6" data-tutorial-kind="concept" data-tutorial-id="c-6" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="block-meta">Section 2.6 · Syllabus Item 5: Heating Effect of Current</div>
+      <h3>Joule Heating, Power Transfer, and Electrical Appliances</h3>
+      <p>When charge \(dq = I\,dt\) moves through a potential drop \(V\), the electric field does work \(dW = V\,dq = V I\,dt\). The instantaneous electrical power delivered is \(P = V I\). In an ohmic resistor (\(V = IR\)), this energy dissipates entirely as thermal energy (<strong>Joule's law of heating</strong>):</p>
+      <div class="formula-box">
+        <div class="formula-label">Power and Joule Heating</div>
+        \[ P = V I = I^2 R = \frac{V^2}{R}, \qquad H = \int_0^t I^2 R\,dt \]
+      </div>
+
+      <h4>Maximum Power Transfer Theorem</h4>
+      <p>When a real cell \((\mathcal{E}, r)\) drives an external load \(R\), total chemical power supplied is \(\mathcal{E} I = I^2 R + I^2 r\). The power dissipated in the load \(R\) is:</p>
+      \[ P_R = I^2 R = \frac{\mathcal{E}^2 R}{(R + r)^2} \]
+      <p>Differentiating with respect to \(R\) and setting \(dP_R/dR = 0\) gives \(R = r\), at which:</p>
+      \[ P_{\max} = \frac{\mathcal{E}^2}{4r}, \qquad \eta = \frac{P_R}{\mathcal{E} I} = \frac{R}{R + r} = 50\% \]
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 540 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power transferred to external resistor R versus R/r">
+          <line x1="60" y1="155" x2="500" y2="155" stroke="#1E293B" stroke-width="2"/>
+          <line x1="60" y1="155" x2="60" y2="25" stroke="#1E293B" stroke-width="2"/>
+          <path d="M 60 155 Q 115 35 160 35 T 480 120" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="160" y1="35" x2="160" y2="155" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <line x1="60" y1="35" x2="160" y2="35" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <circle cx="160" cy="35" r="4.5" fill="#0D9488"/>
+          <text x="160" y="173" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488" text-anchor="middle">R = r</text>
+          <text x="52" y="39" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488" text-anchor="end">ε²/(4r)</text>
+          <text x="55" y="18" font-family="sans-serif" font-size="13" fill="#1E293B" text-anchor="end">P_R</text>
+          <text x="510" y="159" font-family="sans-serif" font-size="13" fill="#1E293B">R/r</text>
+        </svg>
+        <div class="figure-caption">Figure 5: Load power \(P_R\) peaks at \(R = r\) with \(P_{\max} = \mathcal{E}^2/(4r)\) and efficiency \(50\%\).</div>
+      </div>
+
+      <h4>Appliances and Fusing Current</h4>
+      <ul>
+        <li><strong>Rated vs. actual power:</strong> A bulb rated \((P_0, V_0)\) has resistance \(R = V_0^2/P_0\) (assuming constant \(R\)). In <em>parallel</em> across \(V\), \(P = V^2/R \propto 1/R\), so higher-wattage rated bulbs glow brighter. In <em>series</em> carrying the same \(I\), \(P = I^2 R \propto R\), so lower-wattage rated bulbs (higher \(R\)) glow brighter.</li>
+        <li><strong>Fusing of a cylindrical wire:</strong> In steady thermal equilibrium, Joule heating balances surface heat loss: \(I^2 \left(\frac{\rho L}{\pi a^2}\right) = h (2\pi a L) \Delta T_{\mathrm{melt}}\), yielding \(I_{\mathrm{fuse}} \propto a^{3/2}\), independent of the fuse length \(L\).</li>
+      </ul>
+    </section>
+
+    <h2>3. Worked Examples</h2>
+
+    <article class="example-block" id="sec-ex1" data-tutorial-kind="example" data-tutorial-id="ex-1" data-tutorial-language="english">
+      <div class="block-meta">Worked Example 1 · Concept: Time-Varying Current and Drift Speed Ratio</div>
+      <h3>Charge Transport and Drift Velocity in a Stepped Wire</h3>
+      <p>A time-varying current \(I(t) = (2 + 3t^2)\,\mathrm{A}\) (where \(t\) is in seconds) flows through a copper wire consisting of two cylindrical segments joined in series, with radii \(r_1 = 1\,\mathrm{mm}\) and \(r_2 = 2\,\mathrm{mm}\). Find (a) the total charge crossing any cross-section from \(t = 0\) to \(t = 2\,\mathrm{s}\), and (b) the ratio of drift speeds \(v_{d1}/v_{d2}\) at any instant.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Total charge is the time integral of instantaneous current:</p>
+      \[ Q = \int_0^2 (2 + 3t^2)\,dt = \left[2t + t^3\right]_0^2 = 2(2) + 2^3 - 0 = 12\,\mathrm{C} \]
+      <p>(b) Since the segments are in series, the instantaneous current \(I(t)\) is the same in both segments. Using \(I = n e A v_d\) with identical carrier density \(n\) in copper:</p>
+      \[ \frac{v_{d1}}{v_{d2}} = \frac{A_2}{A_1} = \frac{\pi r_2^2}{\pi r_1^2} = \left(\frac{2\,\mathrm{mm}}{1\,\mathrm{mm}}\right)^2 = 4 \]
+      <p><strong>Answer:</strong> (a) \(12\,\mathrm{C}\); (b) \(4\).</p>
+    </article>
+
+    <article class="example-block" id="sec-ex2" data-tutorial-kind="example" data-tutorial-id="ex-2" data-tutorial-language="english">
+      <div class="block-meta">Worked Example 2 · Concept: Resistance of a Non-Uniform Geometry</div>
+      <h3>Resistance of a Conical Frustum</h3>
+      <p>A solid frustum of a right circular cone has length \(L\), end radii \(a\) and \(b\) (\(b &gt; a\)), and uniform resistivity \(\rho\). Find its electrical resistance along its symmetry axis.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Place the origin \(x = 0\) at the smaller face of radius \(a\). At distance \(x\), the radius increases linearly: \(r(x) = a + \left(\frac{b - a}{L}\right)x\). Consider a thin circular disc of thickness \(dx\) at \(x\), with area \(A(x) = \pi [r(x)]^2\) and resistance \(dR = \frac{\rho\,dx}{\pi [r(x)]^2}\). Integrating in series from \(x = 0\) to \(x = L\):</p>
+      \[ R = \int_0^L \frac{\rho\,dx}{\pi \left[a + \frac{b-a}{L}x\right]^2} = \frac{\rho}{\pi} \cdot \frac{L}{b - a} \left[ -\frac{1}{a + \frac{b-a}{L}x} \right]_0^L = \frac{\rho L}{\pi(b - a)} \left(\frac{1}{a} - \frac{1}{b}\right) = \frac{\rho L}{\pi a b} \]
+      <p><em>Limiting check:</em> As \(b \to a\), \(R \to \frac{\rho L}{\pi a^2}\), which matches a uniform cylinder.</p>
+      <p><strong>Answer:</strong> \(\dfrac{\rho L}{\pi a b}\).</p>
+    </article>
+
+    <article class="example-block" id="sec-ex3" data-tutorial-kind="example" data-tutorial-id="ex-3" data-tutorial-language="english">
+      <div class="block-meta">Worked Example 3 · Concept: Infinite Ladder Network</div>
+      <h3>Equivalent Resistance of an Infinite Resistor Ladder</h3>
+      <p>An infinite ladder network consists of repeating L-sections, each with a series resistor \(R_1 = 2\,\mathrm{\Omega}\) and a shunt (parallel) resistor \(R_2 = 3\,\mathrm{\Omega}\). Find the equivalent resistance \(R_{\mathrm{eq}}\) across the input terminals.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Removing the first L-section leaves an identical infinite ladder of resistance \(R_{\mathrm{eq}}\) in parallel with \(R_2\). Therefore:</p>
+      \[ R_{\mathrm{eq}} = R_1 + \frac{R_2 R_{\mathrm{eq}}}{R_2 + R_{\mathrm{eq}}} \]
+      <p>Substituting \(R_1 = 2\,\mathrm{\Omega}\) and \(R_2 = 3\,\mathrm{\Omega}\):</p>
+      \[ R_{\mathrm{eq}} = 2 + \frac{3 R_{\mathrm{eq}}}{3 + R_{\mathrm{eq}}} \implies R_{\mathrm{eq}}(3 + R_{\mathrm{eq}}) = 6 + 2 R_{\mathrm{eq}} + 3 R_{\mathrm{eq}} \implies R_{\mathrm{eq}}^2 - 2 R_{\mathrm{eq}} - 6 = 0 \]
+      <p>Solving the quadratic and keeping the positive physical root:</p>
+      \[ R_{\mathrm{eq}} = \frac{2 + \sqrt{4 + 24}}{2} = 1 + \sqrt{7}\,\mathrm{\Omega} \approx 3.65\,\mathrm{\Omega} \]
+      <p><strong>Answer:</strong> \((1 + \sqrt{7})\,\mathrm{\Omega} \approx 3.65\,\mathrm{\Omega}\).</p>
+    </article>
+
+    <article class="example-block" id="sec-ex4" data-tutorial-kind="example" data-tutorial-id="ex-4" data-tutorial-language="english">
+      <div class="block-meta">Worked Example 4 · Concept: Parallel Grouping of Opposing Unequal Cells</div>
+      <h3>Parallel Cells with Opposite Polarities</h3>
+      <p>Two cells \((\mathcal{E}_1 = 6\,\mathrm{V}, r_1 = 1\,\mathrm{\Omega})\) and \((\mathcal{E}_2 = 3\,\mathrm{V}, r_2 = 2\,\mathrm{\Omega})\) are connected in parallel with opposite polarities (positive terminal of cell 1 joined to negative terminal of cell 2). An external resistor \(R = 4\,\mathrm{\Omega}\) is connected across the combination. Find the current through \(R\) and the terminal voltage across \(R\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Taking the polarity of cell 1 as positive (\(s_1 = +1, s_2 = -1\)):</p>
+      \[ \mathcal{E}_{\mathrm{eq}} = \frac{\frac{\mathcal{E}_1}{r_1} - \frac{\mathcal{E}_2}{r_2}}{\frac{1}{r_1} + \frac{1}{r_2}} = \frac{\frac{6}{1} - \frac{3}{2}}{\frac{1}{1} + \frac{1}{2}} = \frac{4.5}{1.5} = 3\,\mathrm{V} \]
+      \[ r_{\mathrm{eq}} = \frac{r_1 r_2}{r_1 + r_2} = \frac{1 \times 2}{1 + 2} = \frac{2}{3}\,\mathrm{\Omega} \]
+      <p>The current through the external resistor \(R = 4\,\mathrm{\Omega}\) is:</p>
+      \[ I = \frac{\mathcal{E}_{\mathrm{eq}}}{R + r_{\mathrm{eq}}} = \frac{3}{4 + \frac{2}{3}} = \frac{9}{14}\,\mathrm{A} \approx 0.643\,\mathrm{A} \]
+      <p>The terminal potential difference across \(R\) is \(V = I R = \frac{9}{14} \times 4 = \frac{18}{7}\,\mathrm{V} \approx 2.57\,\mathrm{V}\).</p>
+      <p><strong>Answer:</strong> \(I = \frac{9}{14}\,\mathrm{A} \approx 0.643\,\mathrm{A}\), \(V = \frac{18}{7}\,\mathrm{V} \approx 2.57\,\mathrm{V}\).</p>
+    </article>
+
+    <article class="example-block" id="sec-ex5" data-tutorial-kind="example" data-tutorial-id="ex-5" data-tutorial-language="english">
+      <div class="block-meta">Worked Example 5 · Concept: Nodal Analysis of a Multi-Loop Circuit</div>
+      <h3>Solving a Two-Loop Network Using Nodal Analysis</h3>
+      <p>In the two-loop circuit of Figure 4, let \(\mathcal{E}_1 = 12\,\mathrm{V}\), \(R_1 = 2\,\mathrm{\Omega}\), \(R_2 = 4\,\mathrm{\Omega}\), \(\mathcal{E}_2 = 6\,\mathrm{V}\), and \(R_3 = 2\,\mathrm{\Omega}\). Find the potential \(V_A\) relative to \(V_B = 0\,\mathrm{V}\) and the current in each branch.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Applying KCL at node \(A\) (sum of currents leaving node \(A\) equals zero):</p>
+      \[ \frac{V_A - 12}{2} + \frac{V_A - 0}{4} + \frac{V_A - 6}{2} = 0 \]
+      <p>Multiplying through by \(4\):</p>
+      \[ 2(V_A - 12) + V_A + 2(V_A - 6) = 0 \implies 5 V_A = 36 \implies V_A = 7.2\,\mathrm{V} \]
+      <p>Branch currents:</p>
+      <ul>
+        <li>Left branch (upward from \(\mathcal{E}_1\) into \(A\)): \(I_1 = \frac{12 - 7.2}{2} = 2.4\,\mathrm{A}\).</li>
+        <li>Middle branch (downward from \(A\) through \(R_2\)): \(I_2 = \frac{7.2}{4} = 1.8\,\mathrm{A}\).</li>
+        <li>Right branch (downward from \(A\) into \(\mathcal{E}_2\)): \(I_3 = \frac{7.2 - 6}{2} = 0.6\,\mathrm{A}\) (cell \(\mathcal{E}_2\) is being charged).</li>
+      </ul>
+      <p><em>Check:</em> \(I_1 = I_2 + I_3 \implies 2.4\,\mathrm{A} = 1.8\,\mathrm{A} + 0.6\,\mathrm{A}\).</p>
+      <p><strong>Answer:</strong> \(V_A = 7.2\,\mathrm{V}\); \(I_1 = 2.4\,\mathrm{A}\) (discharging \(\mathcal{E}_1\)), \(I_2 = 1.8\,\mathrm{A}\), \(I_3 = 0.6\,\mathrm{A}\) (charging \(\mathcal{E}_2\)).</p>
+    </article>
+
+    <article class="example-block" id="sec-ex6" data-tutorial-kind="example" data-tutorial-id="ex-6" data-tutorial-language="english">
+      <div class="block-meta">Worked Example 6 · Concept: Ammeter and Voltmeter Conversion</div>
+      <h3>Converting a Galvanometer into an Ammeter and a Voltmeter</h3>
+      <p>A galvanometer of coil resistance \(G = 50\,\mathrm{\Omega}\) gives full-scale deflection for a current \(I_g = 2\,\mathrm{mA}\). Calculate (a) the shunt resistance \(S\) needed to convert it into an ammeter of range \(0\text{–}1\,\mathrm{A}\), and (b) the series resistance \(R_s\) needed to convert the original galvanometer into a voltmeter of range \(0\text{–}10\,\mathrm{V}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) For full-scale ammeter reading \(I = 1\,\mathrm{A}\), the excess current \((I - I_g)\) bypasses through the parallel shunt \(S\):</p>
+      \[ S = \frac{I_g G}{I - I_g} = \frac{2 \times 10^{-3} \times 50}{1 - 2 \times 10^{-3}} = \frac{0.1}{0.998} \approx 0.1002\,\mathrm{\Omega} \]
+      <p>(b) For full-scale voltmeter reading \(V = 10\,\mathrm{V}\), the series resistor \(R_s\) limits the current to \(I_g\):</p>
+      \[ R_s = \frac{V}{I_g} - G = \frac{10}{2 \times 10^{-3}} - 50 = 5000 - 50 = 4950\,\mathrm{\Omega} \]
+      <p><strong>Answer:</strong> (a) \(S \approx 0.1002\,\mathrm{\Omega}\) in parallel; (b) \(R_s = 4950\,\mathrm{\Omega}\) in series.</p>
+    </article>
+
+    <article class="example-block" id="sec-ex7" data-tutorial-kind="example" data-tutorial-id="ex-7" data-tutorial-language="english">
+      <div class="block-meta">Worked Example 7 · Concept: Rated vs. Actual Power in Series Bulbs</div>
+      <h3>Power Consumption and Brightness of Bulbs in Series</h3>
+      <p>Two bulbs \(B_1\) (rated \(220\,\mathrm{V}, 40\,\mathrm{W}\)) and \(B_2\) (rated \(220\,\mathrm{V}, 60\,\mathrm{W}\)) are connected in series across a \(220\,\mathrm{V}\) supply. Assuming constant filament resistances, find the actual power dissipated in each bulb and identify which glows brighter.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Calculate each bulb's resistance from its rating \(R = V_0^2 / P_0\):</p>
+      \[ R_1 = \frac{220^2}{40} = 1210\,\mathrm{\Omega}, \qquad R_2 = \frac{220^2}{60} = \frac{2420}{3}\,\mathrm{\Omega} \]
+      <p>In series, \(R_{\mathrm{eq}} = R_1 + R_2 = 1210\left(1 + \frac{2}{3}\right) = \frac{6050}{3}\,\mathrm{\Omega}\). Total power drawn from the \(220\,\mathrm{V}\) supply is:</p>
+      \[ P_{\mathrm{total}} = \frac{220^2}{R_{\mathrm{eq}}} = \frac{48400 \times 3}{6050} = 24\,\mathrm{W} \]
+      <p>Since both carry the same current \(I\), power splits in proportion to resistance (\(P = I^2 R\)):</p>
+      \[ P_1 = 24 \times \frac{R_1}{R_{\mathrm{eq}}} = 24 \times \frac{3}{5} = 14.4\,\mathrm{W}, \qquad P_2 = 24 \times \frac{2}{5} = 9.6\,\mathrm{W} \]
+      <p>Because \(P_1 &gt; P_2\), the \(40\,\mathrm{W}\)-rated bulb \(B_1\) glows brighter in series.</p>
+      <p><strong>Answer:</strong> \(P_1 = 14.4\,\mathrm{W}\), \(P_2 = 9.6\,\mathrm{W}\); bulb \(B_1\) (\(40\,\mathrm{W}\) rated) glows brighter.</p>
+    </article>
+
+    <h2>4. Practice Questions (JEE Advanced Style)</h2>
+    <p><em>Instructions:</em> These are original practice problems calibrated to JEE Advanced level. For <strong>Single-Correct</strong>, choose the single best option. For <strong>Multiple-Correct</strong>, one or more than one option may be correct. For <strong>Numerical-Value</strong>, report the exact integer or decimal rounded to two decimal places as specified.</p>
+
+    <article class="question-block" id="sec-q1" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-meta">Question 1 · Single-Correct · Easy · Syllabus Item 1</div>
+      <p>The charge flowing through a cross-section of a conductor varies with time as \(q(t) = 3t^2 - 4t + 5\) (where \(q\) is in coulombs and \(t\) is in seconds). The instantaneous current at \(t = 2\,\mathrm{s}\) and the average current during the interval \(t \in [0, 2]\,\mathrm{s}\) are respectively:</p>
+      <p>(A) \(8\,\mathrm{A},\; 2\,\mathrm{A}\) &nbsp;&nbsp; (B) \(8\,\mathrm{A},\; 4\,\mathrm{A}\) &nbsp;&nbsp; (C) \(12\,\mathrm{A},\; 2\,\mathrm{A}\) &nbsp;&nbsp; (D) \(6\,\mathrm{A},\; 4\,\mathrm{A}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(8\,\mathrm{A},\; 2\,\mathrm{A}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Instantaneous current is \(I(t) = \frac{dq}{dt} = 6t - 4\). At \(t = 2\,\mathrm{s}\), \(I(2) = 6(2) - 4 = 8\,\mathrm{A}\). Net charge transferred from \(t = 0\) to \(t = 2\,\mathrm{s}\) is \(\Delta q = q(2) - q(0) = (12 - 8 + 5) - 5 = 4\,\mathrm{C}\). Thus \(I_{\mathrm{avg}} = \Delta q / \Delta t = 4 / 2 = 2\,\mathrm{A}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q2" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-meta">Question 2 · Numerical-Value · Medium · Syllabus Item 1</div>
+      <p>A steady current of \(3.2\,\mathrm{A}\) flows through a copper wire of uniform cross-sectional area \(1.0\,\mathrm{mm^2}\). Given the free-electron density \(n = 8.0 \times 10^{28}\,\mathrm{m^{-3}}\) and elementary charge \(e = 1.6 \times 10^{-19}\,\mathrm{C}\), calculate the drift speed of electrons in \(\mathrm{mm/s}\) (report to two decimal places).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(0.25\,\mathrm{mm/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(I = n e A v_d\) with \(A = 1.0\,\mathrm{mm^2} = 1.0 \times 10^{-6}\,\mathrm{m^2}\):
+        \[ v_d = \frac{I}{n e A} = \frac{3.2}{(8.0 \times 10^{28})(1.6 \times 10^{-19})(1.0 \times 10^{-6})} = \frac{3.2}{1.28 \times 10^4} = 2.5 \times 10^{-4}\,\mathrm{m/s} = 0.25\,\mathrm{mm/s} \]
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q3" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-meta">Question 3 · Single-Correct · Medium · Syllabus Item 2</div>
+      <p>A hollow cylinder of length \(L\), inner radius \(a\), outer radius \(b\), and uniform resistivity \(\rho\) carries a steady current radially outward from its inner cylindrical surface to its outer cylindrical surface. The electrical resistance between the inner and outer curved surfaces is:</p>
+      <p>(A) \(\dfrac{\rho(b - a)}{2\pi L a}\) &nbsp;&nbsp; (B) \(\dfrac{\rho}{2\pi L}\ln\left(\dfrac{b}{a}\right)\) &nbsp;&nbsp; (C) \(\dfrac{\rho L}{\pi(b^2 - a^2)}\) &nbsp;&nbsp; (D) \(\dfrac{\rho}{4\pi L}\left(\dfrac{1}{a} - \dfrac{1}{b}\right)\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{\rho}{2\pi L}\ln\left(\dfrac{b}{a}\right)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Divide the cylinder into concentric cylindrical shells of radius \(r\), thickness \(dr\), and surface area \(A(r) = 2\pi r L\) perpendicular to the radial current. Since shells are in series radially:
+        \[ R = \int_a^b \frac{\rho\,dr}{2\pi r L} = \frac{\rho}{2\pi L}\ln\left(\frac{b}{a}\right) \]
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q4" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="block-meta">Question 4 · Multiple-Correct · Hard · Syllabus Items 1, 2</div>
+      <p>A cylindrical conductor of length \(L\) and uniform cross-sectional area \(A\) has resistivity varying along its axis as \(\rho(x) = \rho_0\left(1 + \frac{x}{L}\right)\) for \(0 \le x \le L\). A steady potential difference \(V\) is maintained across its ends. Which of the following statements are correct?</p>
+      <p>(A) The total resistance of the conductor is \(\dfrac{3\rho_0 L}{2A}\).</p>
+      <p>(B) The current density \(J\) decreases linearly with \(x\).</p>
+      <p>(C) The electric field inside the conductor is \(E(x) = \dfrac{2V}{3L}\left(1 + \dfrac{x}{L}\right)\).</p>
+      <p>(D) A uniform nonzero volume charge density \(\rho_v = \dfrac{2\varepsilon_0 V}{3L^2}\) exists inside the conductor.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        (A) \(R = \int_0^L \frac{\rho_0(1 + x/L)}{A}\,dx = \frac{\rho_0}{A}\left[x + \frac{x^2}{2L}\right]_0^L = \frac{3\rho_0 L}{2A}\). True.<br>
+        (B) In steady state, \(I\) is constant along \(x\), and since \(A\) is uniform, \(J = I/A = \frac{2V}{3\rho_0 L}\) is constant. False.<br>
+        (C) By microscopic Ohm's law, \(E(x) = J \rho(x) = \frac{2V}{3\rho_0 L} \cdot \rho_0\left(1 + \frac{x}{L}\right) = \frac{2V}{3L}\left(1 + \frac{x}{L}\right)\). True.<br>
+        (D) By Gauss's law in differential form, \(\rho_v = \varepsilon_0 \frac{dE}{dx} = \varepsilon_0 \frac{2V}{3L^2} \neq 0\). True.
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q5" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-meta">Question 5 · Single-Correct · Medium · Syllabus Item 2</div>
+      <p>Two conductors have resistances \(R_1\) and \(R_2\) at \(0\,^\circ\mathrm{C}\) and temperature coefficients of resistance \(\alpha_1\) and \(\alpha_2\), respectively. When connected in series, the effective temperature coefficient of resistance of the combination near \(0\,^\circ\mathrm{C}\) is:</p>
+      <p>(A) \(\dfrac{\alpha_1 + \alpha_2}{2}\) &nbsp;&nbsp; (B) \(\dfrac{R_1\alpha_1 + R_2\alpha_2}{R_1 + R_2}\) &nbsp;&nbsp; (C) \(\dfrac{R_1\alpha_2 + R_2\alpha_1}{R_1 + R_2}\) &nbsp;&nbsp; (D) \(\dfrac{\alpha_1 \alpha_2}{\alpha_1 + \alpha_2}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\dfrac{R_1\alpha_1 + R_2\alpha_2}{R_1 + R_2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At temperature \(T\), \(R_s(T) = R_1(1 + \alpha_1 T) + R_2(1 + \alpha_2 T) = (R_1 + R_2)\left[1 + \left(\frac{R_1\alpha_1 + R_2\alpha_2}{R_1 + R_2}\right)T\right]\). Comparing with \(R_s(T) = R_s(0)(1 + \alpha_{\mathrm{eff}} T)\) gives \(\alpha_{\mathrm{eff}} = \frac{R_1\alpha_1 + R_2\alpha_2}{R_1 + R_2}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q6" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-meta">Question 6 · Numerical-Value · Medium · Syllabus Item 3</div>
+      <p>Six identical resistors, each of resistance \(6\,\mathrm{\Omega}\), are connected along the six edges of a regular tetrahedron \(ABCD\). Find the equivalent resistance (in \(\mathrm{\Omega}\)) between vertices \(A\) and \(B\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(3\,\mathrm{\Omega}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By symmetry with respect to terminals \(A\) and \(B\), vertices \(C\) and \(D\) are at the same potential (\(V_C = V_D\)), so no current flows through edge \(CD\) and it can be removed. The remaining paths between \(A\) and \(B\) are: direct edge \(AB\) (\(6\,\mathrm{\Omega}\)), path \(A\text{–}C\text{–}B\) (\(6 + 6 = 12\,\mathrm{\Omega}\)), and path \(A\text{–}D\text{–}B\) (\(6 + 6 = 12\,\mathrm{\Omega}\)) in parallel. Thus \(\frac{1}{R_{\mathrm{eq}}} = \frac{1}{6} + \frac{1}{12} + \frac{1}{12} = \frac{1}{3}\,\mathrm{\Omega^{-1}} \implies R_{\mathrm{eq}} = 3\,\mathrm{\Omega}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q7" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-meta">Question 7 · Single-Correct · Hard · Syllabus Item 3</div>
+      <p>Twelve identical resistors, each of resistance \(R = 12\,\mathrm{\Omega}\), form the twelve edges of a cube. The equivalent resistance between two adjacent vertices connected by a single edge is:</p>
+      <p>(A) \(5\,\mathrm{\Omega}\) &nbsp;&nbsp; (B) \(6\,\mathrm{\Omega}\) &nbsp;&nbsp; (C) \(7\,\mathrm{\Omega}\) &nbsp;&nbsp; (D) \(10\,\mathrm{\Omega}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(7\,\mathrm{\Omega}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> With \(A=(0,0,0)\) and \(B=(1,0,0)\), symmetry makes the two other neighbors of \(A\) equipotential; merge them as \(P\). Similarly merge the two other neighbors of \(B\) as \(Q\). The two remaining vertices \(M_1=(0,1,1)\) and \(M_2=(1,1,1)\) are not generally equipotential.
+        Between \(P\) and \(Q\), two parallel edges give \(R/2\), in parallel with the path \(P\to M_1\to M_2\to Q\) of resistance \(R/2+R+R/2=2R\). Thus \(R_{PQ}=2R/5\). The indirect path from \(A\) to \(B\) has resistance \(R/2+2R/5+R/2=7R/5\). In parallel with the direct edge \(R\):
+        \[R_{\mathrm{eq}} = R \mathbin{\|} \frac{7R}{5} = \frac{7R}{12} = 7\,\mathrm{\Omega}.\]
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q8" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-meta">Question 8 · Single-Correct · Medium · Syllabus Item 3</div>
+      <p>\(24\) identical cells, each of EMF \(1.5\,\mathrm{V}\) and internal resistance \(0.5\,\mathrm{\Omega}\), are arranged in \(m\) parallel rows of \(n\) cells in series (\(mn = 24\)) to deliver maximum current to an external resistor \(R = 3\,\mathrm{\Omega}\). The optimal \((n, m)\) and the maximum current are:</p>
+      <p>(A) \((6, 4),\; 2.0\,\mathrm{A}\) &nbsp;&nbsp; (B) \((12, 2),\; 3.0\,\mathrm{A}\) &nbsp;&nbsp; (C) \((8, 3),\; 2.8\,\mathrm{A}\) &nbsp;&nbsp; (D) \((24, 1),\; 2.4\,\mathrm{A}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \((12, 2),\; 3.0\,\mathrm{A}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Maximum current occurs when \(R = \frac{nr}{m} \implies 3 = \frac{n(0.5)}{m} \implies n = 6m\). With \(mn = 24\), we get \(6m^2 = 24 \implies m = 2\) and \(n = 12\). Then \(\mathcal{E}_{\mathrm{eq}} = 12(1.5) = 18\,\mathrm{V}\), \(r_{\mathrm{eq}} = 3\,\mathrm{\Omega}\), and \(I_{\max} = \frac{18}{3 + 3} = 3.0\,\mathrm{A}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q9" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="block-meta">Question 9 · Multiple-Correct · Hard · Syllabus Items 3, 4</div>
+      <p>Two non-ideal batteries \((\mathcal{E}_1 = 10\,\mathrm{V}, r_1 = 2\,\mathrm{\Omega})\) and \((\mathcal{E}_2 = 4\,\mathrm{V}, r_2 = 1\,\mathrm{\Omega})\) are connected in parallel with like terminals together, and an external resistor \(R = 2\,\mathrm{\Omega}\) is connected across them. Which of the following statements are correct?</p>
+      <p>(A) The terminal potential difference across \(R\) is \(4.5\,\mathrm{V}\).</p>
+      <p>(B) The current through \(R\) is \(2.25\,\mathrm{A}\).</p>
+      <p>(C) Battery 1 discharges at \(2.75\,\mathrm{A}\).</p>
+      <p>(D) Battery 2 discharges at \(0.5\,\mathrm{A}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Equivalent cell: \(\mathcal{E}_{\mathrm{eq}} = \frac{10/2 + 4/1}{1/2 + 1/1} = \frac{9}{1.5} = 6\,\mathrm{V}\), \(r_{\mathrm{eq}} = \frac{2 \times 1}{2 + 1} = \frac{2}{3}\,\mathrm{\Omega}\).
+        Current in \(R\): \(I_R = \frac{6}{2 + 2/3} = \frac{18}{8} = 2.25\,\mathrm{A}\) (B is true).
+        Terminal voltage: \(V = I_R R = 2.25 \times 2 = 4.5\,\mathrm{V}\) (A is true).
+        Current from battery 1: \(I_1 = \frac{10 - 4.5}{2} = 2.75\,\mathrm{A}\) discharging (C is true).
+        For battery 2: since \(V = 4.5\,\mathrm{V} &gt; \mathcal{E}_2 = 4\,\mathrm{V}\), current \(I_2 = \frac{4.5 - 4}{1} = 0.5\,\mathrm{A}\) enters its positive terminal, so battery 2 is being <em>charged</em>, not discharged (D is false).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q10" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="block-meta">Question 10 · Numerical-Value · Medium · Syllabus Item 4</div>
+      <p>In a Wheatstone bridge \(ABCD\), \(R_{AB} = 2\,\mathrm{\Omega}\), \(R_{BC} = 4\,\mathrm{\Omega}\), \(R_{AD} = 3\,\mathrm{\Omega}\), \(R_{DC} = 6\,\mathrm{\Omega}\), and a galvanometer of resistance \(10\,\mathrm{\Omega}\) is connected between \(B\) and \(D\). An ideal \(12\,\mathrm{V}\) battery is connected between \(A\) and \(C\). Find the current (in \(\mathrm{A}\), to two decimal places) drawn from the battery.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(3.33\,\mathrm{A}\) (exact: \(10/3\,\mathrm{A}\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Check balance: \(\frac{R_{AB}}{R_{BC}} = \frac{2}{4} = \frac{1}{2}\) and \(\frac{R_{AD}}{R_{DC}} = \frac{3}{6} = \frac{1}{2}\). The bridge is balanced, so no current flows through the \(10\,\mathrm{\Omega}\) galvanometer. Removing \(BD\) leaves \(R_{ABC} = 2 + 4 = 6\,\mathrm{\Omega}\) in parallel with \(R_{ADC} = 3 + 6 = 9\,\mathrm{\Omega}\). Thus \(R_{\mathrm{eq}} = \frac{6 \times 9}{6 + 9} = 3.6\,\mathrm{\Omega}\), and \(I = \frac{12}{3.6} = \frac{10}{3}\,\mathrm{A} \approx 3.33\,\mathrm{A}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q11" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="block-meta">Question 11 · Numerical-Value · Hard · Syllabus Item 4</div>
+      <p>In an unbalanced bridge \(ABCD\), \(R_{AB} = 2\,\mathrm{\Omega}\), \(R_{BC} = 1\,\mathrm{\Omega}\), \(R_{AD} = 1\,\mathrm{\Omega}\), \(R_{DC} = 2\,\mathrm{\Omega}\), and \(R_{BD} = 2\,\mathrm{\Omega}\). An ideal \(10\,\mathrm{V}\) battery maintains \(V_A = 10\,\mathrm{V}\) and \(V_C = 0\,\mathrm{V}\). Find the magnitude of current (in \(\mathrm{A}\)) through branch \(BD\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1\,\mathrm{A}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(V_B = x\) and \(V_D = y\). By symmetry of the bridge under \(A \leftrightarrow C\) and \(B \leftrightarrow D\), \(V_D = 10 - V_B\), i.e., \(y = 10 - x\). Writing KCL at node \(B\):
+        \[ \frac{x - 10}{2} + \frac{x - 0}{1} + \frac{x - (10 - x)}{2} = 0 \]
+        Multiplying by \(2\): \((x - 10) + 2x + (2x - 10) = 0 \implies 5x = 20 \implies x = 4\,\mathrm{V}\), so \(y = 6\,\mathrm{V}\). The current through \(BD\) is \(I_{BD} = \frac{V_D - V_B}{R_{BD}} = \frac{6 - 4}{2} = 1\,\mathrm{A}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q12" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="block-meta">Question 12 · Single-Correct · Medium · Syllabus Item 4</div>
+      <p>A galvanometer of resistance \(100\,\mathrm{\Omega}\) gives full-scale deflection for a current of \(1\,\mathrm{mA}\). To convert it into an ammeter of range \(0\text{–}5\,\mathrm{A}\), the required shunt resistance is:</p>
+      <p>(A) \(\dfrac{100}{4999}\,\mathrm{\Omega}\) &nbsp;&nbsp; (B) \(\dfrac{100}{5000}\,\mathrm{\Omega}\) &nbsp;&nbsp; (C) \(\dfrac{100}{499}\,\mathrm{\Omega}\) &nbsp;&nbsp; (D) \(4990\,\mathrm{\Omega}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\dfrac{100}{4999}\,\mathrm{\Omega}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(S = \frac{I_g G}{I - I_g}\) with \(I_g = 10^{-3}\,\mathrm{A}\), \(G = 100\,\mathrm{\Omega}\), and \(I = 5\,\mathrm{A}\):
+        \[ S = \frac{10^{-3} \times 100}{5 - 10^{-3}} = \frac{0.1}{4.999} = \frac{100}{4999}\,\mathrm{\Omega} \approx 0.0200\,\mathrm{\Omega} \]
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q13" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="2,5">
+      <div class="block-meta">Question 13 · Single-Correct · Easy · Syllabus Items 2, 5</div>
+      <p>A uniform metallic wire of resistance \(R\) is stretched uniformly to double its original length while keeping its volume constant. If the same potential difference \(V\) is applied across the wire before and after stretching, the ratio of power dissipated after stretching to that before stretching is:</p>
+      <p>(A) \(4\) &nbsp;&nbsp; (B) \(2\) &nbsp;&nbsp; (C) \(\dfrac{1}{2}\) &nbsp;&nbsp; (D) \(\dfrac{1}{4}\)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D) \(\dfrac{1}{4}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since volume \(\mathcal{V} = A L\) is constant, \(R = \rho \frac{L}{A} = \rho \frac{L^2}{\mathcal{V}} \propto L^2\). Doubling \(L\) makes \(R' = 4R\). With constant \(V\), \(P = V^2 / R \implies \frac{P'}{P} = \frac{R}{R'} = \frac{1}{4}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q14" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="block-meta">Question 14 · Numerical-Value · Hard · Syllabus Item 5</div>
+      <p>An electric heater coil rated \(1000\,\mathrm{W}, 220\,\mathrm{V}\) is used to heat \(1.0\,\mathrm{kg}\) of water from \(20\,^\circ\mathrm{C}\) to \(100\,^\circ\mathrm{C}\) (specific heat capacity of water \(c = 4200\,\mathrm{J/(kg\cdot K)}\)). If the supply voltage drops to \(110\,\mathrm{V}\) and \(80\%\) of the electrical energy is absorbed by the water, find the time required (in seconds).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1680\,\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Assuming constant coil resistance, at \(V = 110\,\mathrm{V} = V_0/2\), the electrical power is \(P = P_0 \left(\frac{V}{V_0}\right)^2 = 1000 \times \left(\frac{1}{2}\right)^2 = 250\,\mathrm{W}\). Useful heating power is \(P_{\mathrm{useful}} = 0.80 \times 250 = 200\,\mathrm{W}\). Energy required by water is \(Q = m c \Delta T = 1.0 \times 4200 \times (100 - 20) = 336000\,\mathrm{J}\). Time required: \(t = \frac{336000}{200} = 1680\,\mathrm{s}\).
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q15" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="3,5">
+      <div class="block-meta">Question 15 · Multiple-Correct · Hard · Syllabus Items 3, 5</div>
+      <p>A cell of EMF \(\mathcal{E} = 10\,\mathrm{V}\) and internal resistance \(r = 2\,\mathrm{\Omega}\) is connected to a variable external resistor \(R\). Which of the following statements are correct?</p>
+      <p>(A) The maximum power dissipated in \(R\) is \(12.5\,\mathrm{W}\).</p>
+      <p>(B) When \(R\) receives maximum power, the efficiency of the circuit is \(50\%\).</p>
+      <p>(C) If two distinct resistances \(R_1\) and \(R_2\) dissipate the same power \(P &lt; P_{\max}\) in the external resistor, then \(R_1 R_2 = 4\,\mathrm{\Omega^2}\).</p>
+      <p>(D) The total chemical power supplied by the cell is maximum when \(R = r\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        (A) \(P_{\max} = \frac{\mathcal{E}^2}{4r} = \frac{100}{8} = 12.5\,\mathrm{W}\) at \(R = r = 2\,\mathrm{\Omega}\). True.<br>
+        (B) Efficiency \(\eta = \frac{R}{R + r} = \frac{2}{2 + 2} = 50\%\). True.<br>
+        (C) From \(P = \frac{\mathcal{E}^2 R}{(R + r)^2}\), rearranging gives \(P R^2 + (2Pr - \mathcal{E}^2)R + P r^2 = 0\). By Vieta's formulas, \(R_1 R_2 = r^2 = 4\,\mathrm{\Omega^2}\). True.<br>
+        (D) Total chemical power \(P_{\mathrm{total}} = \mathcal{E} I = \frac{\mathcal{E}^2}{R + r}\) is maximum when \(R \to 0\), not \(R = r\). False.
+      </div>
+    </article>
+
+    <article class="question-block" id="sec-q16" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="1,2,5">
+      <div class="block-meta">Question 16 · Matching-Style · Medium · Syllabus Items 1, 2, 5</div>
+      <p>Match each physical quantity in Column I (under the stated condition) with its correct proportionality in Column II (one-to-one match):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column I (Quantity &amp; Condition)</th>
+            <th>Column II (Proportionality)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) Fusing current \(I_{\mathrm{fuse}}\) of a cylindrical wire of radius \(a\)</td>
+            <td>(1) \(\propto L^2\)</td>
+          </tr>
+          <tr>
+            <td>(Q) Drift velocity \(v_d\) in a series wire of varying radius \(a\)</td>
+            <td>(2) \(\propto a^{3/2}\)</td>
+          </tr>
+          <tr>
+            <td>(R) Power \(P\) dissipated in resistor \(R\) across an ideal voltage \(V\)</td>
+            <td>(3) \(\propto a^{-2}\)</td>
+          </tr>
+          <tr>
+            <td>(S) Resistance \(R\) of a wire of fixed volume stretched to length \(L\)</td>
+            <td>(4) \(\propto R^{-1}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (P)–(2), (Q)–(3), (R)–(4), (S)–(1)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        (P) Heat balance \(I^2 \frac{\rho L}{\pi a^2} = h(2\pi a L)\Delta T \implies I_{\mathrm{fuse}} \propto a^{3/2}\), matching (2).<br>
+        (Q) Steady series current \(I = n e (\pi a^2) v_d \implies v_d \propto a^{-2}\), matching (3).<br>
+        (R) Across constant \(V\), \(P = V^2/R \propto R^{-1}\), matching (4).<br>
+        (S) Fixed volume \(\mathcal{V} = A L \implies R = \rho L^2/\mathcal{V} \propto L^2\), matching (1).
+      </div>
+    </article>
+
+    <section class="pitfall-box" id="sec-pitfalls">
+      <h2>5. Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Confusing thermal speed with drift speed:</strong> Random thermal speeds in metals are \(\sim 10^5\,\mathrm{m/s}\), whereas drift speeds are \(\sim 10^{-4}\,\mathrm{m/s}\). Signals propagate near \(c\) because the electric field establishes rapidly, not because electrons travel fast.</li>
+        <li><strong>Treating current as a vector:</strong> Current has a sense along a conductor, but it adds algebraically at junctions; \(\vec{J}\) is the vector quantity.</li>
+        <li><strong>Using \(P = I^2 R\) blindly for voltage sources:</strong> Across a fixed voltage \(V\), \(P = V^2/R\) (smaller \(R\) dissipates more power). Use \(P = I^2 R\) when current \(I\) is fixed (series).</li>
+        <li><strong>Polarity errors in KVL and parallel cells:</strong> A cell's EMF jump is \(+\mathcal{E}\) from \(-\) to \(+\) regardless of current direction. In parallel cells, assign \(s_i = \pm 1\) consistently before computing \(\mathcal{E}_{\mathrm{eq}}\).</li>
+        <li><strong>Applying \(R' = n^2 R\) when volume is not conserved:</strong> \(R \propto L^2\) holds only when a wire is stretched or compressed at constant volume, not when extra wire is added in series.</li>
+      </ul>
+    </section>
+
+    <section id="sec-checklist">
+      <h2>6. Syllabus Coverage Checklist</h2>
+      <p>Mapping of every individual concept within the syllabus scope to the tutorial's teaching sections, worked examples, and practice questions:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching &amp; Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Electric current</td>
+            <td>Instantaneous &amp; average current, charge conservation</td>
+            <td>Section 2.1, Worked Example 1</td>
+            <td>Q1</td>
+          </tr>
+          <tr>
+            <td>1. Electric current</td>
+            <td>Drift velocity, mobility, current density \(\vec{J}\), continuity</td>
+            <td>Section 2.1, Worked Example 1</td>
+            <td>Q2, Q4, Q16</td>
+          </tr>
+          <tr>
+            <td>2. Ohm's law</td>
+            <td>Microscopic \(\vec{J} = \sigma \vec{E}\) &amp; macroscopic \(V = IR\)</td>
+            <td>Section 2.2</td>
+            <td>Q4, Q13</td>
+          </tr>
+          <tr>
+            <td>2. Ohm's law</td>
+            <td>Resistivity &amp; variable-geometry resistance</td>
+            <td>Section 2.2, Worked Example 2</td>
+            <td>Q3, Q4, Q16</td>
+          </tr>
+          <tr>
+            <td>2. Ohm's law</td>
+            <td>Temperature dependence &amp; non-ohmic devices</td>
+            <td>Section 2.2</td>
+            <td>Q5</td>
+          </tr>
+          <tr>
+            <td>3. Series &amp; parallel arrangements</td>
+            <td>Series/parallel resistors, dividers, bridges, symmetry</td>
+            <td>Section 2.3, Worked Example 3</td>
+            <td>Q6, Q7</td>
+          </tr>
+          <tr>
+            <td>3. Series &amp; parallel arrangements</td>
+            <td>Cell EMF, internal resistance, terminal voltage</td>
+            <td>Section 2.4</td>
+            <td>Q9, Q15</td>
+          </tr>
+          <tr>
+            <td>3. Series &amp; parallel arrangements</td>
+            <td>Series, parallel, and mixed grouping of cells</td>
+            <td>Section 2.4, Worked Example 4</td>
+            <td>Q8, Q9</td>
+          </tr>
+          <tr>
+            <td>4. Kirchhoff's laws &amp; applications</td>
+            <td>KCL, KVL, sign conventions, nodal analysis</td>
+            <td>Section 2.5, Worked Example 5</td>
+            <td>Q9, Q10, Q11</td>
+          </tr>
+          <tr>
+            <td>4. Kirchhoff's laws &amp; applications</td>
+            <td>Simple applications (bridges, ammeter/voltmeter)</td>
+            <td>Section 2.5, Worked Example 6</td>
+            <td>Q10, Q12</td>
+          </tr>
+          <tr>
+            <td>5. Heating effect of current</td>
+            <td>Joule's law of heating, power, bulb ratings, fuse</td>
+            <td>Section 2.6, Worked Example 7</td>
+            <td>Q13, Q14, Q16</td>
+          </tr>
+          <tr>
+            <td>5. Heating effect of current</td>
+            <td>Maximum power transfer theorem &amp; efficiency</td>
+            <td>Section 2.6</td>
+            <td>Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

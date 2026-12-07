@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications of Derivatives — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-radius: 4px;
+      margin-right: 6px;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 8px 0 10px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 34px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 18px 0 8px 0;
+      color: #1E3A8A;
+    }
+
+    h4 {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 14px 0 6px 0;
+      color: #0F766E;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .prereq-box, .pitfall-box, .recap-box {
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+    }
+
+    .overview-box {
+      border-left: 4px solid #2563EB;
+    }
+
+    .prereq-box {
+      border-left: 4px solid #0D9488;
+    }
+
+    .pitfall-box {
+      border-left: 4px solid #DC2626;
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+    }
+
+    .recap-box {
+      border-left: 4px solid #0D9488;
+      background-color: #F0FDFA;
+      border-color: #CCFBF1;
+    }
+
+    .concept-block {
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+    }
+
+    .example-block {
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border: 1px solid #BAE6FD;
+      border-left: 4px solid #0284C7;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      break-inside: avoid;
+    }
+
+    .question-block {
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .block-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      padding: 12px 14px;
+      margin: 12px 0;
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      max-width: 100%;
+    }
+
+    .note-box {
+      padding: 10px 14px;
+      margin: 12px 0;
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 4px;
+    }
+
+    .diagram-card {
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .diagram-card svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .answer-part {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #0F766E;
+    }
+
+    .solution-part {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 6px;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-block, .question-block, .diagram-card, .pitfall-box, .recap-box {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced</span>
+        <span class="badge badge-teal">Differential Calculus</span>
+      </div>
+      <h1>Applications of Derivatives</h1>
+      <p>A rigorous, concept-driven tutorial covering the geometric meaning of the derivative, tangents and normals, monotonicity, and optimization for JEE Advanced.</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Learning Objectives and Exam Context</h3>
+      <p>In JEE Advanced, <strong>Applications of Derivatives</strong> bridges analytical calculus and coordinate geometry. Rather than testing isolated formulas, problems frequently combine curve sketching, parameter analysis, piecewise differentiability, and constrained optimization. By mastering this chapter, you will be able to:</p>
+      <ul>
+        <li>Interpret the derivative \(f'(x_0)\) geometrically as a limiting secant slope, distinguish smooth vertical tangents from cusps and corners, and handle parametric or implicit curves.</li>
+        <li>Formulate equations of tangents and normals, compute angles of intersection and orthogonality conditions, and determine subtangent and subnormal lengths.</li>
+        <li>Classify increasing and decreasing behavior on intervals, handle isolated stationary points and non-differentiable junctions, and prove algebraic or transcendental inequalities.</li>
+        <li>Locate local and global extrema on open, closed, and constrained domains using first-derivative sign analysis, higher-order derivative tests, and boundary checks.</li>
+      </ul>
+    </section>
+
+    <section class="prereq-box">
+      <h3>Brief Prerequisite Recap</h3>
+      <p>Before proceeding, ensure familiarity with the following foundational tools from differentiation:</p>
+      <ul>
+        <li><strong>Differentiability at \(x_0\):</strong> A function \(f\) is differentiable at \(x_0\) if \(f'(x_0^-) = f'(x_0^+) = L\) for a finite real number \(L\). Differentiability implies continuity, though continuity does not imply differentiability.</li>
+        <li><strong>Standard Rules:</strong> Chain rule \(\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}\), implicit differentiation, and parametric differentiation \(\frac{dy}{dx} = \frac{dy/dt}{dx/dt}\) (provided \(\frac{dx}{dt} \neq 0\)).</li>
+      </ul>
+    </section>
+
+    <h2>1. Geometric Interpretation of Derivatives</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-geom-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-tag">Concept 1.1 · Syllabus Item 1</span>
+      <h3>Secant-to-Tangent Limit, Slope, and Vertical Tangents</h3>
+      <p>Consider a continuous curve \(y = f(x)\) and a fixed point \(P(x_0, f(x_0))\) on it. Take a neighbouring point \(Q(x_0 + h, f(x_0 + h))\) with \(h \neq 0\). The chord \(PQ\) is a <strong>secant line</strong> whose slope is:</p>
+      <div class="formula-box">
+        \[m_{PQ} = \frac{f(x_0 + h) - f(x_0)}{h}\]
+      </div>
+      <p>As \(Q\) approaches \(P\) along the curve (\(h \to 0\)), if the secant line approaches a unique limiting line independent of the side from which \(Q\) approaches \(P\), that limiting line is the <strong>tangent</strong> to the curve at \(P\). Its slope is the derivative:</p>
+      <div class="formula-box">
+        \[m_T = f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = \tan\psi\]
+      </div>
+      <p>where \(\psi \in [0, \pi) \setminus \{\pi/2\}\) is the angle of inclination measured counter-clockwise from the positive \(x\)-axis to the tangent line.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 600 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="260" fill="#F8FAFC"/>
+          <!-- Axes -->
+          <line x1="50" y1="220" x2="560" y2="220" stroke="#475569" stroke-width="1.5"/>
+          <line x1="70" y1="240" x2="70" y2="20" stroke="#475569" stroke-width="1.5"/>
+          <text x="565" y="224" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="65" y="15" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+
+          <!-- Curve -->
+          <path d="M 90 195 Q 230 185 300 135 T 490 40" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="495" y="42" font-family="sans-serif" font-size="13" fill="#1E293B">y = f(x)</text>
+
+          <!-- Tangent line at P(260, 155) -->
+          <line x1="120" y1="220" x2="430" y2="65" stroke="#2563EB" stroke-width="2"/>
+          <text x="410" y="60" font-family="sans-serif" font-size="12" fill="#2563EB">Tangent (slope = f'(x₀))</text>
+
+          <!-- Secant line through P(260, 155) and Q(410, 88) -->
+          <line x1="180" y1="191" x2="475" y2="59" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="6,4"/>
+          <text x="360" y="132" font-family="sans-serif" font-size="12" fill="#0D9488">Secant PQ</text>
+
+          <!-- Points P and Q -->
+          <circle cx="260" cy="150" r="4.5" fill="#2563EB"/>
+          <text x="232" y="142" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">P(x₀, y₀)</text>
+
+          <circle cx="410" cy="88" r="4.5" fill="#0D9488"/>
+          <text x="418" y="92" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">Q(x₀+h, y₀+Δy)</text>
+
+          <!-- Angle psi -->
+          <path d="M 155 220 A 35 35 0 0 0 149 205" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="160" y="212" font-family="sans-serif" font-size="13" fill="#2563EB">ψ</text>
+
+          <!-- Dashed projections -->
+          <line x1="260" y1="150" x2="260" y2="220" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="410" y1="88" x2="410" y2="220" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="253" y="236" font-family="sans-serif" font-size="12" fill="#475569">x₀</text>
+          <text x="396" y="236" font-family="sans-serif" font-size="12" fill="#475569">x₀+h</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 1:</strong> As \(h \to 0\), point \(Q\) slides along \(y = f(x)\) toward \(P\), and the secant \(PQ\) rotates into the tangent at \(P\) with inclination \(\psi\).</div>
+      </div>
+
+      <h4>Vertical Tangents, Cusps, and Corners</h4>
+      <p>A curve continuous at \(x_0\) can fail to have a finite derivative at \(x_0\) in three distinct geometric ways:</p>
+      <ul>
+        <li><strong>Smooth Vertical Tangent:</strong> If \(\lim_{x \to x_0^-} f'(x) = +\infty\) and \(\lim_{x \to x_0^+} f'(x) = +\infty\) (or both are \(-\infty\)), the secant lines from both sides approach the vertical line \(x = x_0\). Here \(f\) is not differentiable at \(x_0\), yet a unique vertical tangent \(x = x_0\) exists (e.g., \(y = x^{1/3}\) at \(x = 0\)).</li>
+        <li><strong>Cusp:</strong> If \(\lim_{x \to x_0^-} f'(x) = -\infty\) and \(\lim_{x \to x_0^+} f'(x) = +\infty\) (or vice versa), the curve has a sharp point with vertical one-sided tangents pointing in opposite directions (e.g., \(y = x^{2/3}\) at \(x = 0\)).</li>
+        <li><strong>Corner (Angular Point):</strong> If \(f'(x_0^-)\) and \(f'(x_0^+)\) are finite (or one finite, one infinite) and unequal, the left and right tangents meet at a non-zero angle, so no unique tangent exists (e.g., \(y = |x|\) at \(x = 0\)).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-geom-2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-tag">Concept 1.2 · Syllabus Item 1</span>
+      <h3>Sign of \(f'(x)\), Concavity via \(f''(x)\), and Parametric Curves</h3>
+      <p>The signs of the first and second derivatives encode the local geometry of \(y = f(x)\):</p>
+      <ul>
+        <li><strong>\(f'(x_0) &gt; 0\):</strong> The tangent slopes upward from left to right (\(\psi \in (0, \pi/2)\)).</li>
+        <li><strong>\(f'(x_0) &lt; 0\):</strong> The tangent slopes downward from left to right (\(\psi \in (\pi/2, \pi)\)).</li>
+        <li><strong>\(f'(x_0) = 0\):</strong> The tangent is horizontal (parallel to the \(x\)-axis).</li>
+        <li><strong>\(f''(x_0) &gt; 0\):</strong> The slope \(f'(x)\) is increasing near \(x_0\), so the curve is locally <strong>concave upward</strong> (lies above its tangent line near \(x_0\)).</li>
+        <li><strong>\(f''(x_0) &lt; 0\):</strong> The slope \(f'(x)\) is decreasing near \(x_0\), so the curve is locally <strong>concave downward</strong> (lies below its tangent line near \(x_0\)).</li>
+      </ul>
+      <p>For a <strong>parametric curve</strong> \(x = \phi(t), y = \psi(t)\) where \(\phi\) and \(\psi\) are differentiable, the tangent slope is \(\frac{dy}{dx} = \frac{\psi'(t)}{\phi'(t)}\) whenever \(\phi'(t) \neq 0\). If \(\phi'(t_0) = 0\) and \(\psi'(t_0) \neq 0\), the tangent at \(t = t_0\) is vertical (\(x = \phi(t_0)\)), provided the curve is smooth there.</p>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-1" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 1 · Vertical Tangent and Horizontal Tangent</span>
+      <p>Examine the curve \(y = (x - 2)^{1/3}(x - 5)\) at \(x = 2\) to determine whether it has a smooth vertical tangent, a cusp, or a corner. Also locate all points where the tangent is horizontal.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The function is continuous for all \(x \in \mathbb{R}\). Differentiating for \(x \neq 2\) using the product rule:</p>
+      \[y' = \frac{1}{3}(x - 2)^{-2/3}(x - 5) + (x - 2)^{1/3} = \frac{(x - 5) + 3(x - 2)}{3(x - 2)^{2/3}} = \frac{4x - 11}{3(x - 2)^{2/3}}\]
+      <p><strong>Behavior at \(x = 2\):</strong> As \(x \to 2\), the numerator \(4x - 11 \to -3 &lt; 0\), while the denominator \(3(x - 2)^{2/3} = 3\big((x-2)^2\big)^{1/3} \to 0^+\) from both sides of \(x = 2\). Hence:</p>
+      \[\lim_{x \to 2^-} y' = -\infty \quad \text{and} \quad \lim_{x \to 2^+} y' = -\infty\]
+      <p>Because both one-sided limits of the derivative are \(-\infty\), the curve has a <strong>smooth vertical tangent</strong> \(x = 2\) at the point \((2, 0)\) (not a cusp).</p>
+      <p><strong>Horizontal tangents:</strong> Setting \(y' = 0\) gives \(4x - 11 = 0 \implies x = \frac{11}{4}\). At \(x = \frac{11}{4}\), \(y = \left(\frac{3}{4}\right)^{1/3}\left(-\frac{9}{4}\right) = -\frac{9}{4}\left(\frac{3}{4}\right)^{1/3}\). Thus, there is a unique horizontal tangent at \(\left(\frac{11}{4}, -\frac{9}{4}\left(\frac{3}{4}\right)^{1/3}\right)\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-2" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 2 · Parametric Curve Tangents</span>
+      <p>A curve is defined parametrically by \(x = t^3 - 3t\) and \(y = t^2 - 4t\) for \(t \in \mathbb{R}\). Find the coordinates of all points on the curve where the tangent is (a) parallel to the \(x\)-axis, and (b) parallel to the \(y\)-axis.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiating with respect to \(t\):</p>
+      \[\frac{dx}{dt} = 3t^2 - 3 = 3(t - 1)(t + 1), \qquad \frac{dy}{dt} = 2t - 4 = 2(t - 2)\]
+      <p><strong>(a) Tangent parallel to the \(x\)-axis:</strong> We require \(\frac{dy}{dt} = 0\) and \(\frac{dx}{dt} \neq 0\). Setting \(2(t - 2) = 0\) gives \(t = 2\). At \(t = 2\), \(\frac{dx}{dt} = 3(4 - 1) = 9 \neq 0\). Substituting \(t = 2\) gives \(x = 8 - 6 = 2\) and \(y = 4 - 8 = -4\). Point: \((2, -4)\).</p>
+      <p><strong>(b) Tangent parallel to the \(y\)-axis:</strong> We require \(\frac{dx}{dt} = 0\) and \(\frac{dy}{dt} \neq 0\). Setting \(3(t - 1)(t + 1) = 0\) gives \(t = 1\) and \(t = -1\). At \(t = 1\), \(\frac{dy}{dt} = -2 \neq 0\), giving \((1 - 3, 1 - 4) = (-2, -3)\). At \(t = -1\), \(\frac{dy}{dt} = -6 \neq 0\), giving \((-1 + 3, 1 + 4) = (2, 5)\). Points: \((-2, -3)\) and \((2, 5)\).</p>
+    </article>
+
+    <h2>2. Tangents and Normals</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-tan-1" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag">Concept 2.1 · Syllabus Item 2</span>
+      <h3>Equations of Tangent and Normal</h3>
+      <p>Let \(P(x_0, y_0)\) be a point on the curve \(y = f(x)\) where \(f'(x_0) = m\) exists and is finite.</p>
+      <ul>
+        <li><strong>Equation of Tangent:</strong> \(y - y_0 = m(x - x_0)\).</li>
+        <li><strong>Equation of Normal:</strong> The normal is perpendicular to the tangent at \(P\).
+          <ul>
+            <li>If \(m \neq 0\), the normal has slope \(-\frac{1}{m}\), so its equation is \(y - y_0 = -\frac{1}{m}(x - x_0)\), or \((x - x_0) + m(y - y_0) = 0\).</li>
+            <li>If \(m = 0\) (horizontal tangent \(y = y_0\)), the normal is vertical: \(x = x_0\).</li>
+            <li>If the tangent at \(P\) is vertical (\(x = x_0\)), the normal is horizontal: \(y = y_0\).</li>
+          </ul>
+        </li>
+      </ul>
+      <p>For an <strong>implicit curve</strong> \(F(x, y) = 0\), compute \(\frac{dy}{dx}\) by differentiating both sides with respect to \(x\) and substituting \((x_0, y_0)\). For a <strong>parametric curve</strong> \((x(t), y(t))\) at \(t = t_0\), use \(m = \frac{y'(t_0)}{x'(t_0)}\) when \(x'(t_0) \neq 0\).</p>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-tan-2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag">Concept 2.2 · Syllabus Item 2</span>
+      <h3>Angle of Intersection and Orthogonality of Two Curves</h3>
+      <p>The <strong>angle of intersection</strong> \(\theta \in [0, \pi/2]\) between two curves \(C_1\) and \(C_2\) at a common point \(P(x_0, y_0)\) is defined as the acute (or right) angle between their tangents at \(P\). If the slopes of the tangents at \(P\) are \(m_1\) and \(m_2\):</p>
+      <div class="formula-box">
+        \[\tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right| \quad (\text{for } 1 + m_1 m_2 \neq 0)\]
+      </div>
+      <ul>
+        <li><strong>Orthogonal Curves (\(\theta = \pi/2\)):</strong> Either \(m_1 m_2 = -1\), or one tangent is horizontal (\(m_1 = 0\)) while the other is vertical.</li>
+        <li><strong>Touching Curves (\(\theta = 0\)):</strong> \(m_1 = m_2\) (or both tangents are vertical).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-tan-3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag">Concept 2.3 · Syllabus Item 2</span>
+      <h3>Lengths of Tangent, Normal, Subtangent, and Subnormal</h3>
+      <p>Suppose the tangent and normal at \(P(x_0, y_0)\) (with \(y_0 \neq 0\) and finite non-zero slope \(m = f'(x_0)\)) meet the \(x\)-axis at \(T\) and \(N\) respectively, and \(M(x_0, 0)\) is the foot of the perpendicular from \(P\) to the \(x\)-axis.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 600 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="260" fill="#F8FAFC"/>
+          <!-- x-axis -->
+          <line x1="40" y1="210" x2="560" y2="210" stroke="#475569" stroke-width="1.5"/>
+          <text x="565" y="214" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+
+          <!-- Curve -->
+          <path d="M 160 190 Q 250 165 320 90 T 450 25" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+
+          <!-- Point P(310, 100), M(310, 210) -->
+          <!-- Suppose slope m = 0.85, T at (310 - 110/0.85, 210) = (180, 210) -->
+          <!-- Normal slope = -1/0.85 = -1.176, N at (310 + 110*0.85, 210) = (403, 210) -->
+          <line x1="140" y1="244" x2="400" y2="24" stroke="#2563EB" stroke-width="2"/>
+          <line x1="275" y1="59" x2="430" y2="242" stroke="#0D9488" stroke-width="2"/>
+          <line x1="310" y1="100" x2="310" y2="210" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Right angle at P and M -->
+          <rect x="310" y="198" width="10" height="12" fill="none" stroke="#64748B" stroke-width="1"/>
+
+          <!-- Points -->
+          <circle cx="310" cy="100" r="4.5" fill="#1E293B"/>
+          <text x="318" y="96" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">P(x₀, y₀)</text>
+
+          <circle cx="180" cy="210" r="4" fill="#2563EB"/>
+          <text x="172" y="228" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">T</text>
+
+          <circle cx="310" cy="210" r="4" fill="#475569"/>
+          <text x="304" y="228" font-family="sans-serif" font-size="13" font-weight="bold" fill="#475569">M</text>
+
+          <circle cx="403" cy="210" r="4" fill="#0D9488"/>
+          <text x="398" y="228" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">N</text>
+
+          <!-- Segment labels -->
+          <text x="215" y="145" font-family="sans-serif" font-size="12" fill="#2563EB">Tangent (PT)</text>
+          <text x="368" y="150" font-family="sans-serif" font-size="12" fill="#0D9488">Normal (PN)</text>
+          <text x="212" y="246" font-family="sans-serif" font-size="12" fill="#2563EB">Subtangent (TM)</text>
+          <text x="322" y="246" font-family="sans-serif" font-size="12" fill="#0D9488">Subnormal (MN)</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 2:</strong> Geometric segments formed by the tangent \(PT\), normal \(PN\), and ordinate \(PM\) on the \(x\)-axis.</div>
+      </div>
+
+      <div class="formula-box">
+        \[\text{}\]
+        <p style="margin:0 0 6px 0;"><strong>Length of Tangent (\(PT\)):</strong> \(\displaystyle |y_0|\sqrt{1 + \frac{1}{m^2}} = \frac{|y_0|\sqrt{1+m^2}}{|m|}\)</p>
+        <p style="margin:0 0 6px 0;"><strong>Length of Normal (\(PN\)):</strong> \(\displaystyle |y_0|\sqrt{1 + m^2}\)</p>
+        <p style="margin:0 0 6px 0;"><strong>Length of Subtangent (\(TM\)):</strong> \(\displaystyle \left|\frac{y_0}{m}\right|\)</p>
+        <p style="margin:0;"><strong>Length of Subnormal (\(MN\)):</strong> \(\displaystyle |y_0 m|\)</p>
+      </div>
+      <p>Notice that in right triangle \(PTN\), \(PM\) is the altitude to the hypotenuse \(TN\), so \((PM)^2 = TM \cdot MN\) holds identically. Also, to find tangents drawn from an <strong>external point</strong> \((h, k)\) not on the curve, write the tangent at a general point \((t, f(t))\) on the curve, substitute \((x, y) = (h, k)\), and solve for all valid real values of \(t\).</p>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-3" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 3 · Orthogonality of Two Curve Families</span>
+      <p>Find the condition on the non-zero constants \(a, b, a', b'\) such that the central conics \(ax^2 + by^2 = 1\) and \(a'x^2 + b'y^2 = 1\) intersect orthogonally (assuming they intersect at a point \((x_0, y_0)\) not on the coordinate axes).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \((x_0, y_0)\) lies on both curves, we have:</p>
+      \[ax_0^2 + by_0^2 = 1 \quad \text{and} \quad a'x_0^2 + b'y_0^2 = 1\]
+      <p>Subtracting the two equations yields:</p>
+      \[(a - a')x_0^2 + (b - b')y_0^2 = 0\]
+      <p>Differentiating both curve equations implicitly with respect to \(x\):</p>
+      \[2ax + 2by\frac{dy}{dx} = 0 \implies m_1 = -\frac{ax_0}{by_0}, \qquad m_2 = -\frac{a'x_0}{b'y_0}\]
+      <p>For orthogonal intersection, \(m_1 m_2 = -1\):</p>
+      \[\left(-\frac{ax_0}{by_0}\right)\left(-\frac{a'x_0}{b'y_0}\right) = -1 \implies aa'x_0^2 + bb'y_0^2 = 0\]
+      <p>Eliminating \(x_0^2\) and \(y_0^2\) between \((a - a')x_0^2 + (b - b')y_0^2 = 0\) and \(aa'x_0^2 + bb'y_0^2 = 0\) (with \(x_0, y_0 \neq 0\)):</p>
+      \[\frac{a - a'}{aa'} = \frac{b - b'}{bb'} \implies \frac{1}{a'} - \frac{1}{a} = \frac{1}{b'} - \frac{1}{b} \implies \frac{1}{a} - \frac{1}{b} = \frac{1}{a'} - \frac{1}{b'}\]
+      <p>Geometrically, this states that the two conics are confocal.</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-4" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 4 · Tangents from an External Point</span>
+      <p>Find the equations of the tangents drawn from the point \(P(2, -1)\) to the parabola \(y = x^2 - 4x + 7\), and determine the area of the triangle formed by these tangents and the chord joining their points of contact.</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, verify \(P(2, -1)\) is not on the curve: at \(x = 2\), \(y = 4 - 8 + 7 = 3 \neq -1\). Let a point of tangency be \(Q(t, t^2 - 4t + 7)\). The slope of the tangent at \(Q\) is \(y'(t) = 2t - 4\). The tangent equation is:</p>
+      \[y - (t^2 - 4t + 7) = (2t - 4)(x - t)\]
+      <p>Since this line passes through \(P(2, -1)\):</p>
+      \[-1 - t^2 + 4t - 7 = (2t - 4)(2 - t) = -2t^2 + 8t - 8\]
+      \[-t^2 + 4t - 8 = -2t^2 + 8t - 8 \implies t^2 - 4t = 0 \implies t = 0 \text{ or } t = 4\]
+      <ul>
+        <li>For \(t = 0\): contact point \(A(0, 7)\), slope \(m = -4\), tangent: \(y - 7 = -4x \implies 4x + y = 7\).</li>
+        <li>For \(t = 4\): contact point \(B(4, 7)\), slope \(m = 4\), tangent: \(y - 7 = 4(x - 4) \implies 4x - y = 9\).</li>
+      </ul>
+      <p>The chord of contact \(AB\) is the horizontal line \(y = 7\) of length \(4 - 0 = 4\). The height of \(\triangle PAB\) from \(P(2, -1)\) to \(y = 7\) is \(7 - (-1) = 8\). Therefore, the area of \(\triangle PAB\) is \(\frac{1}{2} \times 4 \times 8 = 16\) square units.</p>
+    </article>
+
+    <h2>3. Increasing and Decreasing Functions</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-mono-1" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag">Concept 3.1 · Syllabus Item 3</span>
+      <h3>Definitions and the First-Derivative Test for Monotonicity</h3>
+      <p>Let \(f\) be a real-valued function defined on an interval \(I\).</p>
+      <ul>
+        <li><strong>Strictly Increasing:</strong> For all \(x_1, x_2 \in I\), \(x_1 &lt; x_2 \implies f(x_1) &lt; f(x_2)\).</li>
+        <li><strong>Increasing (Non-decreasing):</strong> For all \(x_1, x_2 \in I\), \(x_1 &lt; x_2 \implies f(x_1) \le f(x_2)\).</li>
+        <li><strong>Strictly Decreasing:</strong> For all \(x_1, x_2 \in I\), \(x_1 &lt; x_2 \implies f(x_1) &gt; f(x_2)\).</li>
+        <li><strong>Decreasing (Non-increasing):</strong> For all \(x_1, x_2 \in I\), \(x_1 &lt; x_2 \implies f(x_1) \ge f(x_2)\).</li>
+      </ul>
+
+      <h4>Derivative Criterion (via Lagrange's Mean Value Theorem)</h4>
+      <p>Suppose \(f\) is continuous on \([a, b]\) and differentiable on \((a, b)\). For any \(x_1 &lt; x_2\) in \([a, b]\), there exists \(c \in (x_1, x_2)\) such that \(f(x_2) - f(x_1) = f'(c)(x_2 - x_1)\). This immediately yields:</p>
+      <ul>
+        <li>If \(f'(x) &gt; 0\) for all \(x \in (a, b)\), then \(f\) is <strong>strictly increasing</strong> on \([a, b]\).</li>
+        <li>If \(f'(x) \ge 0\) for all \(x \in (a, b)\) and \(f'(x) = 0\) only at isolated points (never on an entire subinterval), then \(f\) is still <strong>strictly increasing</strong> on \([a, b]\) (e.g., \(f(x) = x^3\) on \(\mathbb{R}\), where \(f'(0) = 0\)).</li>
+        <li>Analogously, \(f'(x) \le 0\) with only isolated zeros implies \(f\) is <strong>strictly decreasing</strong> on \([a, b]\).</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>Crucial Subtlety:</strong> Monotonicity is an interval property, not a pointwise derivative property without continuity. Furthermore, for a discontinuous function, \(f'(x) &gt; 0\) on each piece does not guarantee monotonicity across a jump discontinuity! Always check continuity at boundary/piecewise junctions.
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-mono-2" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag">Concept 3.2 · Syllabus Item 3</span>
+      <h3>Monotonicity of Composite Functions and Proving Inequalities</h3>
+      <p><strong>Composition Rule:</strong> If \(g\) is monotonic on \(I\) and \(f\) is monotonic on \(g(I)\), then \(h(x) = f(g(x))\) is monotonic on \(I\):</p>
+      <ul>
+        <li>Same type (both strictly increasing or both strictly decreasing) \(\implies f \circ g\) is strictly increasing.</li>
+        <li>Opposite type (one strictly increasing, one strictly decreasing) \(\implies f \circ g\) is strictly decreasing.</li>
+      </ul>
+      <p><strong>Proving Inequalities:</strong> To prove \(A(x) &gt; B(x)\) for \(x &gt; a\), define \(h(x) = A(x) - B(x)\). If \(h(a) \ge 0\) (or \(\lim_{x \to a^+} h(x) \ge 0\)) and \(h'(x) &gt; 0\) for all \(x &gt; a\), then \(h(x)\) is strictly increasing on \([a, \infty)\), which guarantees \(h(x) &gt; 0\) for all \(x &gt; a\). Standard JEE Advanced inequalities such as \(\sin x &lt; x &lt; \tan x\) for \(x \in (0, \pi/2)\) and \(e^x &gt; 1 + x\) for \(x \neq 0\) follow directly from this method.</p>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-5" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 5 · Parameter Range for Global Monotonicity</span>
+      <p>Find all real values of the parameter \(a\) for which the function \(f(x) = (a + 2)x^3 - 3ax^2 + 9ax - 1\) is strictly decreasing for all \(x \in \mathbb{R}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Differentiating \(f(x)\) gives:</p>
+      \[f'(x) = 3(a + 2)x^2 - 6ax + 9a\]
+      <p>For \(f\) to be strictly decreasing on \(\mathbb{R}\), we need \(f'(x) \le 0\) for all \(x \in \mathbb{R}\), with \(f'(x) = 0\) at most at isolated points.</p>
+      <ul>
+        <li><strong>Case 1: \(a + 2 = 0\) (\(a = -2\)).</strong> Then \(f'(x) = 12x - 18\), which is positive for \(x &gt; 3/2\). Thus \(a = -2\) fails.</li>
+        <li><strong>Case 2: \(a + 2 \neq 0\).</strong> Now \(f'(x)\) is a quadratic. For \(f'(x) \le 0\) for all \(x \in \mathbb{R}\), the parabola must open downward and have at most one real root:
+          \[a + 2 &lt; 0 \quad \text{and} \quad \Delta \le 0\]
+          Computing the discriminant:
+          \[\Delta = (-6a)^2 - 4 \cdot 3(a + 2) \cdot 9a = 36a^2 - 108a(a + 2) = -72a^2 - 216a = -72a(a + 3)\]
+          Requiring \(\Delta \le 0\) gives \(a(a + 3) \ge 0 \implies a \le -3 \text{ or } a \ge 0\).
+        </li>
+      </ul>
+      <p>Intersecting with \(a &lt; -2\) yields \(a \le -3\). Notice that when \(a = -3\), \(f'(x) = -3(x + 3)^2 \le 0\), which vanishes only at \(x = -3\), so \(f\) is indeed strictly decreasing on \(\mathbb{R}\). Answer: \(a \in (-\infty, -3]\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-6" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 6 · Comparing \(e^\pi\) and \(\pi^e\) via Monotonicity</span>
+      <p>Determine which is larger: \(e^\pi\) or \(\pi^e\), using the monotonicity of an auxiliary function.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Taking natural logarithms, comparing \(e^\pi\) and \(\pi^e\) is equivalent to comparing \(\pi \ln e = \pi\) and \(e \ln \pi\), i.e., comparing \(\frac{1}{e} = \frac{\ln e}{e}\) and \(\frac{\ln \pi}{\pi}\). Consider:</p>
+      \[g(x) = \frac{\ln x}{x}, \qquad x \in (0, \infty)\]
+      <p>Differentiating:</p>
+      \[g'(x) = \frac{1 - \ln x}{x^2}\]
+      <p>For \(x &gt; e\), \(\ln x &gt; 1\), so \(g'(x) &lt; 0\), meaning \(g(x)\) is strictly decreasing on \([e, \infty)\). Since \(e \approx 2.718 &lt; \pi \approx 3.142\), we have:</p>
+      \[g(e) &gt; g(\pi) \implies \frac{\ln e}{e} &gt; \frac{\ln \pi}{\pi} \implies \pi &gt; e \ln \pi \implies e^\pi &gt; \pi^e\]
+    </article>
+
+    <h2>4. Maximum and Minimum Values</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-ext-1" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-tag">Concept 4.1 · Syllabus Item 4</span>
+      <h3>Local Extrema, Critical Points, and the First Derivative Test</h3>
+      <p>A function \(f\) has a <strong>local maximum</strong> at \(c\) if \(f(c) \ge f(x)\) for all \(x\) in some open neighborhood \((c - \delta, c + \delta)\) within the domain. It has a <strong>local minimum</strong> at \(c\) if \(f(c) \le f(x)\) in such a neighborhood.</p>
+      <p><strong>Fermat's Theorem:</strong> If \(f\) has a local extremum at an interior point \(c\) and \(f'(c)\) exists, then \(f'(c) = 0\). Consequently, interior local extrema can occur only at <strong>critical points</strong>—points \(c\) in the domain where either \(f'(c) = 0\) (called <em>stationary points</em>) or \(f'(c)\) does not exist.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 600 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="250" fill="#F8FAFC"/>
+          <!-- Axes -->
+          <line x1="40" y1="215" x2="560" y2="215" stroke="#475569" stroke-width="1.5"/>
+          <line x1="60" y1="230" x2="60" y2="20" stroke="#475569" stroke-width="1.5"/>
+          <text x="565" y="219" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="55" y="15" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+
+          <!-- Curve on [a, b]: a=95, b=510 -->
+          <!-- Smooth part: (95, 175) -> local max at (190, 75) -> local min at (300, 155) -> sharp corner max at (405, 55) -> endpoint b=(510, 110) -->
+          <path d="M 95 175 C 130 140, 155 75, 190 75 C 225 75, 260 155, 300 155 C 340 155, 375 110, 405 55 L 510 110" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+
+          <!-- Points -->
+          <circle cx="95" cy="175" r="4.5" fill="#DC2626"/>
+          <circle cx="190" cy="75" r="4.5" fill="#2563EB"/>
+          <circle cx="300" cy="155" r="4.5" fill="#0D9488"/>
+          <circle cx="405" cy="55" r="4.5" fill="#2563EB"/>
+          <circle cx="510" cy="110" r="4.5" fill="#475569"/>
+
+          <!-- Projections -->
+          <line x1="95" y1="175" x2="95" y2="215" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="190" y1="75" x2="190" y2="215" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="300" y1="155" x2="300" y2="215" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="405" y1="55" x2="405" y2="215" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="510" y1="110" x2="510" y2="215" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <text x="91" y="232" font-family="sans-serif" font-size="12" fill="#475569">a</text>
+          <text x="184" y="232" font-family="sans-serif" font-size="12" fill="#475569">c₁</text>
+          <text x="294" y="232" font-family="sans-serif" font-size="12" fill="#475569">c₂</text>
+          <text x="399" y="232" font-family="sans-serif" font-size="12" fill="#475569">c₃</text>
+          <text x="506" y="232" font-family="sans-serif" font-size="12" fill="#475569">b</text>
+
+          <!-- Annotations -->
+          <text x="72" y="198" font-family="sans-serif" font-size="11" fill="#DC2626">Global min</text>
+          <text x="155" y="62" font-family="sans-serif" font-size="11" fill="#2563EB">Local max (f'=0)</text>
+          <text x="268" y="175" font-family="sans-serif" font-size="11" fill="#0D9488">Local min (f'=0)</text>
+          <text x="360" y="42" font-family="sans-serif" font-size="11" fill="#2563EB">Global max (corner)</text>
+        </svg>
+        <div class="diagram-caption"><strong>Figure 3:</strong> Local and global extrema on \([a, b]\). Extrema can occur at stationary points (\(c_1, c_2\)), non-differentiable critical points (\(c_3\)), or interval endpoints (\(a, b\)).</div>
+      </div>
+
+      <p><strong>First Derivative Test (works even at non-differentiable continuous points):</strong> Let \(f\) be continuous at a critical point \(c\):</p>
+      <ul>
+        <li>If \(f'(x)\) changes sign from <strong>positive to negative</strong> as \(x\) increases through \(c\), then \(f(c)\) is a <strong>local maximum</strong>.</li>
+        <li>If \(f'(x)\) changes sign from <strong>negative to positive</strong> as \(x\) increases through \(c\), then \(f(c)\) is a <strong>local minimum</strong>.</li>
+        <li>If \(f'(x)\) does <strong>not change sign</strong> across \(c\), then \(c\) is neither a local maximum nor a local minimum (e.g., an inflection point for \(f(x) = x^3\) at \(x = 0\)).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-ext-2" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-tag">Concept 4.2 · Syllabus Item 4</span>
+      <h3>Second Derivative Test, Higher-Order Test, and Global Extrema</h3>
+      <p><strong>Second Derivative Test:</strong> Suppose \(f'(c) = 0\) and \(f''(c)\) exists:</p>
+      <ul>
+        <li>If \(f''(c) &lt; 0\), \(f\) has a <strong>local maximum</strong> at \(c\).</li>
+        <li>If \(f''(c) &gt; 0\), \(f\) has a <strong>local minimum</strong> at \(c\).</li>
+        <li>If \(f''(c) = 0\), the test is <strong>inconclusive</strong>.</li>
+      </ul>
+      <p><strong>Higher-Order Derivative Test:</strong> When \(f'(c) = f''(c) = \dots = f^{(n-1)}(c) = 0\) and \(f^{(n)}(c) \neq 0\):</p>
+      <ul>
+        <li>If \(n\) is <strong>even</strong>: \(f^{(n)}(c) &lt; 0 \implies\) local maximum; \(f^{(n)}(c) &gt; 0 \implies\) local minimum.</li>
+        <li>If \(n\) is <strong>odd</strong>: no local extremum at \(c\) (point of inflection).</li>
+      </ul>
+      <p><strong>Global (Absolute) Extrema on a Closed Interval \([a, b]\):</strong> By the Extreme Value Theorem, a continuous function on \([a, b]\) attains both a global maximum and a global minimum. To find them, evaluate \(f\) at all interior critical points \(c_1, \dots, c_k \in (a, b)\) and at the endpoints \(a, b\); the largest value is the global maximum and the smallest is the global minimum. On an <strong>open interval</strong> \((a, b)\), also inspect \(\lim_{x \to a^+} f(x)\) and \(\lim_{x \to b^-} f(x)\) to check whether a global extremum exists or is merely approached.</p>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c-ext-3" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-tag">Concept 4.3 · Syllabus Item 4</span>
+      <h3>Applied Optimization Strategy</h3>
+      <p>For geometric or algebraic optimization problems in JEE Advanced:</p>
+      <ol>
+        <li>Identify the quantity \(Q\) to be maximized or minimized and express it in terms of a single independent variable \(x\) using the given geometric/algebraic constraints.</li>
+        <li>Determine the exact feasible domain of \(x\) (often a bounded open or closed interval).</li>
+        <li>Find all critical points of \(Q(x)\) inside the domain, verify the extremum using the First or Second Derivative Test, and compare with boundary behavior.</li>
+      </ol>
+    </section>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-7" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 7 · Global Extrema of a Non-Differentiable Function</span>
+      <p>Find the global maximum and global minimum values of \(f(x) = |x^2 - 4x + 3| + 2x\) on the closed interval \([0, 4]\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Factor \(x^2 - 4x + 3 = (x - 1)(x - 3)\). This expression is non-negative on \([0, 1] \cup [3, 4]\) and negative on \((1, 3)\). Rewriting \(f(x)\) piecewise:</p>
+      <ul>
+        <li>For \(x \in [0, 1] \cup [3, 4]\): \(f(x) = x^2 - 4x + 3 + 2x = x^2 - 2x + 3\), so \(f'(x) = 2x - 2\).</li>
+        <li>For \(x \in (1, 3)\): \(f(x) = -(x^2 - 4x + 3) + 2x = -x^2 + 6x - 3\), so \(f'(x) = -2x + 6\).</li>
+      </ul>
+      <p>Now inspect each subinterval:</p>
+      <ul>
+        <li>On \((0, 1)\): \(f'(x) = 2x - 2 &lt; 0\), so \(f\) is strictly decreasing.</li>
+        <li>On \((1, 3)\): \(f'(x) = -2x + 6 &gt; 0\), so \(f\) is strictly increasing.</li>
+        <li>On \((3, 4)\): \(f'(x) = 2x - 2 &gt; 0\), so \(f\) is strictly increasing.</li>
+      </ul>
+      <p>Evaluate \(f\) at the endpoints and the non-differentiable critical points \(x = 1, 3\):</p>
+      \[f(0) = 3, \quad f(1) = 2, \quad f(3) = 6, \quad f(4) = 11\]
+      <p>Hence, the <strong>global minimum</strong> is \(2\) (attained at \(x = 1\)) and the <strong>global maximum</strong> is \(11\) (attained at \(x = 4\)).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e-8" data-tutorial-language="english">
+      <span class="block-tag">Worked Example 8 · Maximum Volume of a Cone Inscribed in a Sphere</span>
+      <p>Find the maximum volume of a right circular cone that can be inscribed in a sphere of fixed radius \(R\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let the sphere have center \(O\) and radius \(R\). Let \(x\) be the signed distance from \(O\) to the base of the cone along the axis of symmetry, where the apex is at distance \(R\) above \(O\) so the height of the cone is \(h = R + x\) with \(x \in (-R, R)\). By the Pythagorean theorem, the base radius \(r\) satisfies \(r^2 = R^2 - x^2\). The volume of the cone is:</p>
+      \[V(x) = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi (R^2 - x^2)(R + x)\]
+      <p>Differentiating with respect to \(x\):</p>
+      \[V'(x) = \frac{\pi}{3}\big[-2x(R + x) + (R^2 - x^2)\big] = \frac{\pi}{3}(R^2 - 2Rx - 3x^2) = \frac{\pi}{3}(R - 3x)(R + x)\]
+      <p>For \(x \in (-R, R)\), \(R + x &gt; 0\), so \(V'(x) = 0 \implies x = \frac{R}{3}\). Checking the second derivative:</p>
+      \[V''(x) = \frac{\pi}{3}(-2R - 6x) \implies V''\left(\frac{R}{3}\right) = -\frac{4\pi R}{3} &lt; 0\]
+      <p>Thus \(x = \frac{R}{3}\) gives the unique maximum. Substituting \(x = \frac{R}{3}\) gives \(h = \frac{4R}{3}\) and \(r^2 = \frac{8R^2}{9}\), so:</p>
+      \[V_{\max} = \frac{1}{3}\pi \left(\frac{8R^2}{9}\right)\left(\frac{4R}{3}\right) = \frac{32}{81}\pi R^3\]
+    </article>
+
+    <h2>5. Practice Questions (JEE Advanced Level)</h2>
+    <p>Attempt all questions independently before checking the answers and solutions. These are original practice problems calibrated to JEE Advanced reasoning.</p>
+
+    <h3>Part A: Single-Correct Choice Questions</h3>
+    <p><em>Response rule: Each question has four options (A), (B), (C), (D), of which only ONE is correct.</em></p>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="block-tag">Question 1 · Single-Correct · Syllabus Item 1</span>
+      <p>Consider the curve \(y = (x - 2)^{2/3}(x + 1)\). Which of the following best describes the geometric behavior of the curve at \(x = 2\)?</p>
+      <ul class="options-list">
+        <li>(A) It has a horizontal tangent at \((2, 0)\).</li>
+        <li>(B) It has a smooth vertical tangent at \((2, 0)\).</li>
+        <li>(C) It has a vertical cusp at \((2, 0)\).</li>
+        <li>(D) It has a corner with finite unequal one-sided slopes at \((2, 0)\).</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating for \(x \neq 2\):</p>
+        \[y' = \frac{2}{3}(x - 2)^{-1/3}(x + 1) + (x - 2)^{2/3} = \frac{2(x + 1) + 3(x - 2)}{3(x - 2)^{1/3}} = \frac{5x - 4}{3(x - 2)^{1/3}}\]
+        <p>As \(x \to 2\), the numerator \(5x - 4 \to 6 &gt; 0\). For \(x \to 2^+\), \((x - 2)^{1/3} \to 0^+\), so \(y' \to +\infty\). For \(x \to 2^-\), \((x - 2)^{1/3} \to 0^-\), so \(y' \to -\infty\). Since the one-sided derivative limits are \(-\infty\) and \(+\infty\) with opposite signs, \((2, 0)\) is a <strong>vertical cusp</strong>.</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag">Question 2 · Single-Correct · Syllabus Item 2</span>
+      <p>The tangent to the curve \(x^{2/3} + y^{2/3} = 4\) at the point \(P(1, 3\sqrt{3})\) intersects the \(x\)-axis at \(A\) and the \(y\)-axis at \(B\). What is the length of the segment \(AB\)?</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(8\)</li>
+        <li>(D) \(4\sqrt{3}\)</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Verify that \(P(1, 3\sqrt{3})\) lies on the curve: \(1^{2/3} + (3\sqrt{3})^{2/3} = 1 + (3^{3/2})^{2/3} = 1 + 3 = 4\). Differentiating implicitly:</p>
+        \[\frac{2}{3}x^{-1/3} + \frac{2}{3}y^{-1/3}\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\left(\frac{y}{x}\right)^{1/3}\]
+        <p>At \(P(1, 3\sqrt{3})\), the slope is \(m = -(3\sqrt{3})^{1/3} = -\sqrt{3}\). The tangent equation is:</p>
+        \[y - 3\sqrt{3} = -\sqrt{3}(x - 1) \implies \sqrt{3}x + y = 4\sqrt{3}\]
+        <p>Setting \(y = 0\) gives \(A(4, 0)\), and setting \(x = 0\) gives \(B(0, 4\sqrt{3})\). Therefore:</p>
+        \[AB = \sqrt{4^2 + (4\sqrt{3})^2} = \sqrt{16 + 48} = \sqrt{64} = 8\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="block-tag">Question 3 · Single-Correct · Syllabus Items 1, 2</span>
+      <p>The parabolas \(y^2 = 4x\) and \(x^2 = 4y\) intersect at the origin and at a point \(P\) in the first quadrant. If \(\theta\) is the acute angle of intersection between the two curves at \(P\), then \(\theta\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(\arctan\left(\frac{1}{2}\right)\)</li>
+        <li>(B) \(\arctan\left(\frac{3}{4}\right)\)</li>
+        <li>(C) \(\arctan\left(\frac{4}{3}\right)\)</li>
+        <li>(D) \(\frac{\pi}{4}\)</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Solving \(y^2 = 4x\) and \(x^2 = 4y\) simultaneously: \(\left(\frac{x^2}{4}\right)^2 = 4x \implies x^4 = 64x \implies x = 0\) or \(x = 4\). Thus \(P = (4, 4)\).</p>
+        <p>For \(y^2 = 4x\): \(2y\frac{dy}{dx} = 4 \implies m_1 = \frac{2}{y}\big|_{(4,4)} = \frac{1}{2}\).</p>
+        <p>For \(x^2 = 4y\): \(2x = 4\frac{dy}{dx} \implies m_2 = \frac{x}{2}\big|_{(4,4)} = 2\).</p>
+        <p>The acute angle \(\theta\) satisfies:</p>
+        \[\tan\theta = \left|\frac{m_2 - m_1}{1 + m_1 m_2}\right| = \left|\frac{2 - \frac{1}{2}}{1 + 2 \cdot \frac{1}{2}}\right| = \frac{3/2}{2} = \frac{3}{4} \implies \theta = \arctan\left(\frac{3}{4}\right)\]
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag">Question 4 · Single-Correct · Syllabus Item 3</span>
+      <p>The complete set of values of \(x \in \mathbb{R}\) for which \(f(x) = x^4 - 4x^3 + 4x^2 + 1\) is strictly decreasing is:</p>
+      <ul class="options-list">
+        <li>(A) \((-\infty, 0) \cup (1, 2)\)</li>
+        <li>(B) \((0, 1) \cup (2, \infty)\)</li>
+        <li>(C) \((-\infty, 1) \cup (2, \infty)\)</li>
+        <li>(D) \((0, 2)\)</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating \(f(x)\):</p>
+        \[f'(x) = 4x^3 - 12x^2 + 8x = 4x(x^2 - 3x + 2) = 4x(x - 1)(x - 2)\]
+        <p>Using the wavy-curve sign scheme for \(x(x - 1)(x - 2)\): \(f'(x) &lt; 0\) on \((-\infty, 0)\) and on \((1, 2)\), while \(f'(x) &gt; 0\) on \((0, 1)\) and \((2, \infty)\). Hence \(f\) is strictly decreasing on \((-\infty, 0) \cup (1, 2)\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-tag">Question 5 · Single-Correct · Syllabus Item 4</span>
+      <p>For the function \(f(x) = (x - 1)^4(x + 2)^3\), which of the following statements is correct?</p>
+      <ul class="options-list">
+        <li>(A) \(x = -2\) is a point of local minimum, and \(x = 1\) is a point of local maximum.</li>
+        <li>(B) \(x = -2\) is neither a local maximum nor a local minimum, and \(x = 1\) is a point of local minimum.</li>
+        <li>(C) \(x = -5/7\) is a point of local minimum, and \(x = 1\) is a point of local maximum.</li>
+        <li>(D) \(x = -2\) is a point of local maximum, and \(x = -5/7\) is a point of local minimum.</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating using the product rule:</p>
+        \[f'(x) = 4(x - 1)^3(x + 2)^3 + 3(x - 1)^4(x + 2)^2 = (x - 1)^3(x + 2)^2(7x + 5)\]
+        <p>Examine the sign changes of \(f'(x)\) at each stationary point:</p>
+        <ul>
+          <li>At \(x = -2\): the factor \((x + 2)^2 \ge 0\) has an even exponent, so \(f'(x)\) does not change sign across \(x = -2\) (neither local max nor local min).</li>
+          <li>At \(x = -5/7\): \((x - 1)^3 &lt; 0\) and \((x + 2)^2 &gt; 0\), while \((7x + 5)\) changes from \(-\) to \(+\). Thus \(f'(x)\) changes from \(+\) to \(-\), giving a local maximum at \(x = -5/7\).</li>
+          <li>At \(x = 1\): \((x + 2)^2 &gt; 0\) and \((7x + 5) &gt; 0\), while \((x - 1)^3\) changes from \(-\) to \(+\). Thus \(f'(x)\) changes from \(-\) to \(+\), giving a <strong>local minimum</strong> at \(x = 1\).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="block-tag">Question 6 · Single-Correct · Syllabus Items 3, 4</span>
+      <p>The set of all real values of \(k\) for which the cubic equation \(x^3 - 3x + k = 0\) has three distinct real roots is:</p>
+      <ul class="options-list">
+        <li>(A) \((-2, 2)\)</li>
+        <li>(B) \([-2, 2]\)</li>
+        <li>(C) \((-\infty, -2) \cup (2, \infty)\)</li>
+        <li>(D) \((-1, 1)\)</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(f(x) = x^3 - 3x + k\). Then \(f'(x) = 3(x^2 - 1) = 3(x - 1)(x + 1)\). \(f\) increases on \((-\infty, -1)\), decreases on \((-1, 1)\), and increases on \((1, \infty)\). Thus it has a local maximum at \(x = -1\) with value \(f(-1) = 2 + k\) and a local minimum at \(x = 1\) with value \(f(1) = -2 + k\).</p>
+        <p>Since \(\lim_{x \to -\infty} f(x) = -\infty\) and \(\lim_{x \to \infty} f(x) = +\infty\), the cubic has three distinct real roots if and only if the local maximum is strictly positive and the local minimum is strictly negative:</p>
+        \[f(-1) &gt; 0 \quad \text{and} \quad f(1) &lt; 0 \iff 2 + k &gt; 0 \quad \text{and} \quad k - 2 &lt; 0 \iff k \in (-2, 2)\]
+      </div>
+    </article>
+
+    <h3>Part B: Multiple-Correct Choice Questions</h3>
+    <p><em>Response rule: Each question has four options (A), (B), (C), (D), of which ONE OR MORE THAN ONE may be correct.</em></p>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="block-tag">Question 7 · Multiple-Correct · Syllabus Items 1, 2</span>
+      <p>Consider the curve \(y = e^{-x^2}\) for \(x \in \mathbb{R}\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) The normal to the curve at \((0, 1)\) is the \(y\)-axis.</li>
+        <li>(B) The curve has horizontal tangents at three distinct points.</li>
+        <li>(C) The slope of the tangent at \(x = \frac{1}{\sqrt{2}}\) is \(-\sqrt{\frac{2}{e}}\).</li>
+        <li>(D) The curve is concave upward for \(|x| &gt; \frac{1}{\sqrt{2}}\).</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating \(y = e^{-x^2}\):</p>
+        \[y' = -2x e^{-x^2}, \qquad y'' = (4x^2 - 2)e^{-x^2} = 4\left(x^2 - \frac{1}{2}\right)e^{-x^2}\]
+        <ul>
+          <li><strong>(A):</strong> At \((0, 1)\), \(y'(0) = 0\), so the tangent is \(y = 1\) and the normal is \(x = 0\) (the \(y\)-axis). Correct.</li>
+          <li><strong>(B):</strong> \(y' = 0 \iff x = 0\) (since \(e^{-x^2} &gt; 0\)). Thus there is only one horizontal tangent. Incorrect.</li>
+          <li><strong>(C):</strong> At \(x = \frac{1}{\sqrt{2}}\), \(y' = -2\left(\frac{1}{\sqrt{2}}\right)e^{-1/2} = -\sqrt{2}e^{-1/2} = -\sqrt{\frac{2}{e}}\). Correct.</li>
+          <li><strong>(D):</strong> \(y'' &gt; 0 \iff x^2 &gt; \frac{1}{2} \iff |x| &gt; \frac{1}{\sqrt{2}}\), where the curve is concave upward. Correct.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="block-tag">Question 8 · Multiple-Correct · Syllabus Item 3</span>
+      <p>Let \(f(x) = \int_0^x (t - 1)(t - 2)^2(t - 3)^3\,dt\) for \(x \in \mathbb{R}\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(f(x)\) is strictly increasing on \((-\infty, 1)\).</li>
+        <li>(B) \(f(x)\) is strictly decreasing on \((1, 3)\).</li>
+        <li>(C) \(f(x)\) has a local minimum at \(x = 2\).</li>
+        <li>(D) \(f(x)\) has a local maximum at \(x = 1\) and a local minimum at \(x = 3\).</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> By the Fundamental Theorem of Calculus, \(f'(x) = (x - 1)(x - 2)^2(x - 3)^3\). Note that \((x - 2)^2 \ge 0\) for all \(x\).</p>
+        <ul>
+          <li>For \(x &lt; 1\): \((x - 1) &lt; 0\) and \((x - 3)^3 &lt; 0\), so \(f'(x) &gt; 0\). Thus \(f\) is strictly increasing on \((-\infty, 1)\). (A) is correct.</li>
+          <li>For \(x \in (1, 2) \cup (2, 3)\): \((x - 1) &gt; 0\) and \((x - 3)^3 &lt; 0\), so \(f'(x) &lt; 0\), and \(f'(2) = 0\) at the isolated point \(x = 2\). Hence \(f\) is strictly decreasing on \((1, 3)\). (B) is correct.</li>
+          <li>For \(x &gt; 3\): \(f'(x) &gt; 0\).</li>
+          <li>Therefore, \(f'\) changes sign \(+ \to -\) at \(x = 1\) (local maximum), does not change sign at \(x = 2\) (no extremum), and changes sign \(- \to +\) at \(x = 3\) (local minimum). (C) is incorrect; (D) is correct.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="2,4">
+      <span class="block-tag">Question 9 · Multiple-Correct · Syllabus Items 2, 4</span>
+      <p>Consider the cubic curve \(y = x^3 - 3x^2 + 4x + 1\). Which of the following statements are true?</p>
+      <ul class="options-list">
+        <li>(A) The minimum possible slope of any tangent to the curve is \(1\).</li>
+        <li>(B) The tangent with the minimum slope touches the curve at \((1, 3)\).</li>
+        <li>(C) The equation of the tangent with minimum slope is \(y = x + 2\).</li>
+        <li>(D) The curve has a horizontal tangent at \(x = 1\).</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The slope of the tangent at any point \(x\) is:</p>
+        \[m(x) = \frac{dy}{dx} = 3x^2 - 6x + 4 = 3(x - 1)^2 + 1\]
+        <ul>
+          <li><strong>(A):</strong> Since \(3(x - 1)^2 \ge 0\), the minimum slope is \(1\), attained when \(x = 1\). Correct.</li>
+          <li><strong>(B):</strong> At \(x = 1\), \(y = 1 - 3 + 4 + 1 = 3\), so the point of tangency is \((1, 3)\). Correct.</li>
+          <li><strong>(C):</strong> Tangent at \((1, 3)\) with slope \(1\): \(y - 3 = 1(x - 1) \implies y = x + 2\). Correct.</li>
+          <li><strong>(D):</strong> Since \(m(x) \ge 1 &gt; 0\) everywhere, the curve has no horizontal tangent. Incorrect.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="block-tag">Question 10 · Multiple-Correct · Syllabus Items 3, 4</span>
+      <p>Let \(f(x) = \frac{\ln x}{x}\) on the closed interval \([1, 5]\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(f(x)\) is strictly increasing on \([1, e]\).</li>
+        <li>(B) \(f(x)\) is strictly decreasing on \([e, 5]\).</li>
+        <li>(C) The global maximum value of \(f(x)\) on \([1, 5]\) is \(\frac{1}{e}\).</li>
+        <li>(D) The global minimum value of \(f(x)\) on \([1, 5]\) is \(\frac{\ln 5}{5}\).</li>
+      </ul>
+      <div class="answer-part" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating \(f(x)\) on \([1, 5]\):</p>
+        \[f'(x) = \frac{1 - \ln x}{x^2}\]
+        <p>For \(x \in (1, e)\), \(\ln x &lt; 1 \implies f'(x) &gt; 0\), so \(f\) is strictly increasing on \([1, e]\). For \(x \in (e, 5)\), \(\ln x &gt; 1 \implies f'(x) &lt; 0\), so \(f\) is strictly decreasing on \([e, 5]\). Thus (A) and (B) are correct.</p>
+        <p>Evaluating at the critical point \(x = e\) and endpoints \(x = 1, 5\): \(f(1) = 0\), \(f(e) = \frac{1}{e}\), and \(f(5) = \frac{\ln 5}{5} &gt; 0\). Hence the global maximum is \(\frac{1}{e}\) (at \(x = e\)), and the global minimum is \(0\) (at \(x = 1\)). Thus (C) is correct and (D) is incorrect.</p>
+      </div>
+    </article>
+
+    <h3>Part C: Numerical-Value Questions</h3>
+    <p><em>Response rule: The answer to each question is an integer or a terminating decimal rounded to two decimal places where specified.</em></p>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="block-tag">Question 11 · Numerical-Value · Syllabus Item 2</span>
+      <p>At the point \((8, 8)\) on the parabola \(y^2 = 8x\), let \(L_1\) be the length of the subtangent and \(L_2\) be the length of the subnormal. Find the exact integer value of \(L_1 + L_2\).</p>
+      <div class="answer-part" data-tutorial-part="answer">Answer: 20</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating \(y^2 = 8x\) with respect to \(x\):</p>
+        \[2y\frac{dy}{dx} = 8 \implies \frac{dy}{dx} = \frac{4}{y}\]
+        <p>At \((x_0, y_0) = (8, 8)\), the tangent slope is \(m = \frac{4}{8} = \frac{1}{2}\). Therefore:</p>
+        \[L_1 = \left|\frac{y_0}{m}\right| = \frac{8}{1/2} = 16, \qquad L_2 = |y_0 m| = 8 \cdot \frac{1}{2} = 4\]
+        <p>Hence \(L_1 + L_2 = 16 + 4 = 20\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="block-tag">Question 12 · Numerical-Value · Syllabus Item 4</span>
+      <p>A wire of fixed length \(L = 28\) m is cut into two pieces. One piece is bent into a square of side \(s\) m and the other into a circle of radius \(r\) m. If the sum of the areas of the square and the circle is minimized, find the exact value of the ratio \(\frac{s}{r}\).</p>
+      <div class="answer-part" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The perimeter constraint is \(4s + 2\pi r = L\), so \(s = \frac{L - 2\pi r}{4}\) with \(r \in \left(0, \frac{L}{2\pi}\right)\). The total area is:</p>
+        \[A(r) = s^2 + \pi r^2 = \left(\frac{L - 2\pi r}{4}\right)^2 + \pi r^2\]
+        <p>Differentiating with respect to \(r\):</p>
+        \[A'(r) = 2\left(\frac{L - 2\pi r}{4}\right)\left(-\frac{2\pi}{4}\right) + 2\pi r = -\pi s + 2\pi r = \pi(2r - s)\]
+        <p>Setting \(A'(r) = 0\) gives \(s = 2r\), i.e., \(\frac{s}{r} = 2\). Since \(A''(r) = 2\pi + \frac{\pi^2}{2} &gt; 0\), this critical point corresponds to the global minimum of \(A(r)\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="block-tag">Question 13 · Numerical-Value · Syllabus Items 1, 2</span>
+      <p>The normal to the parabola \(y = x^2 - 2x + 3\) at the point \((2, 3)\) intersects the parabola again at the point \((a, b)\). Find the value of \(a + b\) (express your answer to two decimal places).</p>
+      <div class="answer-part" data-tutorial-part="answer">Answer: 3.75</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The derivative is \(y' = 2x - 2\). At \((2, 3)\), the tangent slope is \(m_T = 2(2) - 2 = 2\), so the normal slope is \(m_N = -\frac{1}{2}\). The equation of the normal at \((2, 3)\) is:</p>
+        \[y - 3 = -\frac{1}{2}(x - 2) \implies y = -\frac{1}{2}x + 4\]
+        <p>Intersecting with \(y = x^2 - 2x + 3\):</p>
+        \[x^2 - 2x + 3 = -\frac{1}{2}x + 4 \implies 2x^2 - 3x - 2 = 0 \implies (x - 2)(2x + 1) = 0\]
+        <p>The second intersection point has \(a = -\frac{1}{2} = -0.5\). Substituting into the normal equation gives \(b = -\frac{1}{2}\left(-\frac{1}{2}\right) + 4 = 4.25\). Therefore, \(a + b = -0.5 + 4.25 = 3.75\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="block-tag">Question 14 · Numerical-Value · Syllabus Items 3, 4</span>
+      <p>Find the number of integral values of \(k\) for which the equation \(x^3 - 6x^2 + 9x + k = 0\) has three distinct positive real roots.</p>
+      <div class="answer-part" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(f(x) = x^3 - 6x^2 + 9x + k\). Then \(f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)\). \(f\) has a local maximum at \(x = 1\) with \(f(1) = 4 + k\) and a local minimum at \(x = 3\) with \(f(3) = k\).</p>
+        <p>For all three roots to be distinct and strictly positive, we need \(f(0) &lt; 0\) (since \(f\) is strictly increasing on \((-\infty, 1)\) and \(f(-\infty) = -\infty\), \(f(0) &lt; 0\) prevents any root in \((-\infty, 0]\)), together with \(f(1) &gt; 0\) and \(f(3) &lt; 0\):</p>
+        \[k &lt; 0, \quad 4 + k &gt; 0, \quad k &lt; 0 \implies -4 &lt; k &lt; 0\]
+        <p>The integral values of \(k\) in \((-4, 0)\) are \(-3, -2, -1\), giving \(3\) such integers.</p>
+      </div>
+    </article>
+
+    <h3>Part D: Matrix-Matching Questions</h3>
+    <p><em>Response rule: Match each entry in List I (P, Q, R, S) with the unique correct entry in List II (1, 2, 3, 4).</em></p>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="block-tag">Question 15 · Matching · Syllabus Items 1, 2</span>
+      <p>Match each curve and point in List I with the corresponding geometric property in List II.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>List I</th>
+            <th>List II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>(P)</strong> Length of normal to \(y = x^2\) at \((1, 1)\)</td>
+            <td><strong>(1)</strong> \(\frac{\pi}{2}\)</td>
+          </tr>
+          <tr>
+            <td><strong>(Q)</strong> Acute angle of intersection between \(xy = 4\) and \(x^2 - y^2 = 15\) at \((4, 1)\)</td>
+            <td><strong>(2)</strong> \(\sqrt{5}\)</td>
+          </tr>
+          <tr>
+            <td><strong>(R)</strong> Inclination \(\psi\) of the tangent to \(y = \ln x\) at \((1, 0)\)</td>
+            <td><strong>(3)</strong> \(2\)</td>
+          </tr>
+          <tr>
+            <td><strong>(S)</strong> Length of subnormal to \(y^2 = 4x\) at \((1, 2)\)</td>
+            <td><strong>(4)</strong> \(\frac{\pi}{4}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="answer-part" data-tutorial-part="answer">Answer: P → 2, Q → 1, R → 4, S → 3</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>(P):</strong> For \(y = x^2\) at \((1, 1)\), \(m = 2x = 2\). Length of normal \(= |y_0|\sqrt{1 + m^2} = 1\cdot\sqrt{1 + 4} = \sqrt{5}\) → <strong>(2)</strong>.</li>
+          <li><strong>(Q):</strong> For \(xy = 4\), \(m_1 = -\frac{y}{x} = -\frac{1}{4}\) at \((4, 1)\). For \(x^2 - y^2 = 15\), \(2x - 2yy' = 0 \implies m_2 = \frac{x}{y} = 4\). Since \(m_1 m_2 = -1\), the curves are orthogonal, so \(\theta = \frac{\pi}{2}\) → <strong>(1)</strong>.</li>
+          <li><strong>(R):</strong> For \(y = \ln x\) at \((1, 0)\), \(m = \frac{1}{x} = 1 = \tan\psi \implies \psi = \frac{\pi}{4}\) → <strong>(4)</strong>.</li>
+          <li><strong>(S):</strong> For \(y^2 = 4x\) at \((1, 2)\), \(2y y' = 4 \implies m = \frac{2}{y} = 1\). Length of subnormal \(= |y_0 m| = 2 \cdot 1 = 2\) → <strong>(3)</strong>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="3,4">
+      <span class="block-tag">Question 16 · Matching · Syllabus Items 3, 4</span>
+      <p>Match each function in List I with its correct monotonicity or extremum property in List II.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>List I</th>
+            <th>List II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>(P)</strong> \(f(x) = x + \frac{1}{x}\) on \((0, \infty)\)</td>
+            <td><strong>(1)</strong> Strictly increasing on \(\mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td><strong>(Q)</strong> \(f(x) = x^3 + 3x + 5\) on \(\mathbb{R}\)</td>
+            <td><strong>(2)</strong> Global minimum value is \(2\)</td>
+          </tr>
+          <tr>
+            <td><strong>(R)</strong> \(f(x) = x e^{-x}\) on \([0, \infty)\)</td>
+            <td><strong>(3)</strong> Has neither a local maximum nor a local minimum at \(x = 0\)</td>
+          </tr>
+          <tr>
+            <td><strong>(S)</strong> \(f(x) = x^5\) on \(\mathbb{R}\)</td>
+            <td><strong>(4)</strong> Global maximum value is \(\frac{1}{e}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="answer-part" data-tutorial-part="answer">Answer: P → 2, Q → 1, R → 4, S → 3</div>
+      <div class="solution-part" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>(P):</strong> \(f'(x) = 1 - \frac{1}{x^2} = 0 \implies x = 1\) in \((0, \infty)\). \(f''(1) = 2 &gt; 0\), so global minimum is \(f(1) = 2\) → <strong>(2)</strong>.</li>
+          <li><strong>(Q):</strong> \(f'(x) = 3x^2 + 3 &gt; 0\) for all \(x \in \mathbb{R}\), so \(f\) is strictly increasing on \(\mathbb{R}\) → <strong>(1)</strong>.</li>
+          <li><strong>(R):</strong> \(f'(x) = (1 - x)e^{-x}\), which is positive on \([0, 1)\) and negative on \((1, \infty)\). Thus global maximum is \(f(1) = \frac{1}{e}\) → <strong>(4)</strong>.</li>
+          <li><strong>(S):</strong> \(f'(x) = 5x^4 \ge 0\) everywhere, so \(f'\) does not change sign at \(x = 0\) (also \(f^{(5)}(0) = 120 \neq 0\), odd order). Hence \(x = 0\) is neither a local max nor a local min → <strong>(3)</strong>.</li>
+        </ul>
+      </div>
+    </article>
+
+    <h2>6. Common Pitfalls and Concise Revision Recap</h2>
+
+    <section class="pitfall-box">
+      <h3>Common Pitfalls to Avoid in JEE Advanced</h3>
+      <ul>
+        <li><strong>Confusing non-differentiability with absence of a tangent:</strong> A curve can lack a finite derivative at \(x_0\) and still possess a unique vertical tangent (e.g., \(y = x^{1/3}\) at \(x = 0\)). Check both one-sided limits of \(f'(x)\) before classifying as vertical tangent, cusp, or corner.</li>
+        <li><strong>Using \(f'(x) &gt; 0\) as a necessary condition for strict increase:</strong> \(f(x) = x^3\) is strictly increasing on \(\mathbb{R}\) even though \(f'(0) = 0\). Isolated zeros of \(f'\) do not break strict monotonicity.</li>
+        <li><strong>Applying the Second Derivative Test blindly:</strong> When \(f''(c) = 0\), the test is inconclusive—do not conclude there is no extremum! For instance, \(f(x) = x^4\) has \(f''(0) = 0\) yet has a strict local minimum at \(x = 0\).</li>
+        <li><strong>Forgetting endpoints and non-differentiable points in global extrema:</strong> On a closed interval \([a, b]\), global extrema frequently occur at endpoints or sharp corners where \(f'\) does not exist.</li>
+        <li><strong>Ignoring domain restrictions in tangent/normal equations:</strong> When solving for tangents from an external point or parametric points, always verify that the obtained parameter values lie in the valid domain and do not yield \(dx/dt = dy/dt = 0\) simultaneously without separate verification.</li>
+      </ul>
+    </section>
+
+    <section class="recap-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Slope &amp; Inclination:</strong> \(m_T = f'(x_0) = \tan\psi\); parametric \(m_T = \frac{dy/dt}{dx/dt}\).</li>
+        <li><strong>Tangent &amp; Normal:</strong> Tangent \(y - y_0 = m(x - x_0)\); Normal \((x - x_0) + m(y - y_0) = 0\); Subtangent \(\left|\frac{y_0}{m}\right|\); Subnormal \(|y_0 m|\).</li>
+        <li><strong>Angle Between Curves:</strong> \(\tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|\); orthogonal if \(m_1 m_2 = -1\) (or horizontal/vertical pair).</li>
+        <li><strong>Monotonicity:</strong> \(f'(x) \ge 0\) (with isolated zeros) on continuous intervals \(\implies\) strictly increasing.</li>
+        <li><strong>Extrema:</strong> Check all critical points (\(f'(c) = 0\) or undefined) and boundary points; use sign change of \(f'(x)\) or the first non-zero higher derivative \(f^{(n)}(c)\).</li>
+      </ul>
+    </section>
+
+    <h2>7. Syllabus Coverage Checklist</h2>
+    <p>This checklist maps every mandatory syllabus item and its constituent concepts to the corresponding teaching blocks and practice questions in this tutorial.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching Block(s)</th>
+          <th>Worked Example(s)</th>
+          <th>Practice Question(s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Geometric interpretation of derivatives</td>
+          <td>Secant-to-tangent limit, slope \(f'(x_0) = \tan\psi\), vertical tangents, cusps, corners</td>
+          <td>Concept 1.1 (<code>c-geom-1</code>)</td>
+          <td>Example 1 (<code>e-1</code>)</td>
+          <td>Q1, Q3, Q7, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>1. Geometric interpretation of derivatives</td>
+          <td>Geometric meaning of signs of \(f'(x), f''(x)\), parametric slope</td>
+          <td>Concept 1.2 (<code>c-geom-2</code>)</td>
+          <td>Example 2 (<code>e-2</code>)</td>
+          <td>Q7, Q15</td>
+        </tr>
+        <tr>
+          <td>2. Tangents and normals</td>
+          <td>Equations of tangent and normal (Cartesian, implicit, parametric)</td>
+          <td>Concept 2.1 (<code>c-tan-1</code>)</td>
+          <td>Example 4 (<code>e-4</code>)</td>
+          <td>Q2, Q7, Q9, Q13</td>
+        </tr>
+        <tr>
+          <td>2. Tangents and normals</td>
+          <td>Angle of intersection and orthogonality of curves</td>
+          <td>Concept 2.2 (<code>c-tan-2</code>)</td>
+          <td>Example 3 (<code>e-3</code>)</td>
+          <td>Q3, Q15</td>
+        </tr>
+        <tr>
+          <td>2. Tangents and normals</td>
+          <td>Lengths of tangent, normal, subtangent, subnormal; external-point tangents</td>
+          <td>Concept 2.3 (<code>c-tan-3</code>)</td>
+          <td>Example 4 (<code>e-4</code>)</td>
+          <td>Q2, Q11, Q15</td>
+        </tr>
+        <tr>
+          <td>3. Increasing and decreasing functions</td>
+          <td>Definitions of monotonicity, first-derivative test, isolated zeros</td>
+          <td>Concept 3.1 (<code>c-mono-1</code>)</td>
+          <td>Example 5 (<code>e-5</code>)</td>
+          <td>Q4, Q6, Q8, Q10, Q16</td>
+        </tr>
+        <tr>
+          <td>3. Increasing and decreasing functions</td>
+          <td>Composite monotonicity and proving inequalities</td>
+          <td>Concept 3.2 (<code>c-mono-2</code>)</td>
+          <td>Example 6 (<code>e-6</code>)</td>
+          <td>Q10, Q14</td>
+        </tr>
+        <tr>
+          <td>4. Maximum and minimum values</td>
+          <td>Local extrema, critical points, Fermat's theorem, First Derivative Test</td>
+          <td>Concept 4.1 (<code>c-ext-1</code>)</td>
+          <td>Example 7 (<code>e-7</code>)</td>
+          <td>Q5, Q6, Q14, Q16</td>
+        </tr>
+        <tr>
+          <td>4. Maximum and minimum values</td>
+          <td>Second &amp; higher-order derivative tests, global extrema on closed/open intervals</td>
+          <td>Concept 4.2 (<code>c-ext-2</code>)</td>
+          <td>Example 7 (<code>e-7</code>)</td>
+          <td>Q5, Q9, Q10, Q16</td>
+        </tr>
+        <tr>
+          <td>4. Maximum and minimum values</td>
+          <td>Applied geometric and algebraic optimization</td>
+          <td>Concept 4.3 (<code>c-ext-3</code>)</td>
+          <td>Example 8 (<code>e-8</code>)</td>
+          <td>Q9, Q12</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

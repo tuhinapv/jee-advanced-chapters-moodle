@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permutations and Combinations — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', sans-serif;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      padding: 32px 36px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 8px 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      margin: 32px 0 12px 0;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F766E;
+      margin: 22px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 14px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      overflow-wrap: break-word;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .lang-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .intro-card,
+    .concept-card,
+    .example-card,
+    .question-card,
+    .recap-card,
+    .checklist-card {
+      margin: 18px 0;
+      padding: 18px 20px;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .intro-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+    }
+
+    .concept-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+    }
+
+    .concept-card[data-tutorial-language="hindi"] {
+      border-left-color: #0D9488;
+      background-color: #FCFEFE;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #475569;
+    }
+
+    .recap-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #B45309;
+    }
+
+    .checklist-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #94A3B8;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .diagram-wrap {
+      margin: 14px auto;
+      padding: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      table-layout: auto;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+      }
+      main {
+        padding: 16px 14px;
+      }
+      .intro-card, .concept-card, .example-card, .question-card, .recap-card, .checklist-card {
+        padding: 14px 12px;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+        font-size: 10.5pt;
+      }
+      main {
+        max-width: 100%;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      h2, h3 {
+        break-after: avoid;
+      }
+      .example-card,
+      .question-card,
+      .diagram-wrap,
+      .formula-box,
+      .note-box {
+        break-inside: avoid;
+      }
+      table {
+        break-inside: auto;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <!-- ==================== 1. TITLE & OVERVIEW ==================== -->
+  <header class="intro-card">
+    <span class="lang-badge lang-en">English</span>
+    <h1>Permutations and Combinations</h1>
+    <p><strong>Exam Standard:</strong> JEE Advanced &nbsp;|&nbsp; <strong>Scope:</strong> Permutations and combinations; Counting applications using permutations and combinations</p>
+    <p>Combinatorics in JEE Advanced tests structural thinking rather than rote formula substitution. Every counting problem reduces to designing an unambiguous, step-by-step construction (or bijection) that counts every valid configuration <em>exactly once</em>—never missing a case and never double-counting.</p>
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Distinguish between additive (mutually exclusive) and multiplicative (sequential independent) counting stages, and use bijections and complements to simplify constraints.</li>
+      <li>Derive and apply formulas for linear permutations (distinct, repeated, and identical objects) and circular permutations (including rotational and reflectional symmetries).</li>
+      <li>Understand combinations, binomial coefficient identities, and restricted selections from mixed distinct and identical objects.</li>
+      <li>Master the four-fold classification of distributing objects into boxes, integer-equation counting (Stars and Bars), grouping, Inclusion-Exclusion, and derangements.</li>
+      <li>Solve JEE Advanced counting applications involving dictionary rank, prime-factor divisors, geometric configurations, and lattice paths.</li>
+    </ul>
+  </header>
+
+  <header class="intro-card" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h2>क्रमचय और संचय</h2>
+    <p><strong>परीक्षा स्तर:</strong> JEE Advanced &nbsp;|&nbsp; <strong>पाठ्यक्रम क्षेत्र:</strong> क्रमचय और संचय; क्रमचय और संचय के उपयोग से गणना के अनुप्रयोग</p>
+    <p>JEE Advanced में संचयिकी (Combinatorics) केवल सूत्रों के सीधे प्रयोग के बजाय संरचनात्मक चिंतन की परीक्षा लेती है। प्रत्येक गणना समस्या का मूल उद्देश्य एक ऐसा स्पष्ट, चरणबद्ध निर्माण (या एकैकी संगति / bijection) तैयार करना है जो प्रत्येक वैध विन्यास की <em>ठीक एक बार</em> गणना करे—न कोई स्थिति छूटे और न ही किसी की दोहरी गणना हो।</p>
+    <h3>अधिगम उद्देश्य</h3>
+    <ul>
+      <li>योगात्मक (परस्पर अपवर्जी) और गुणात्मक (क्रमिक स्वतंत्र) गणना चरणों में अंतर करना तथा प्रतिबंधों को सरल बनाने के लिए एकैकी संगति और पूरक सिद्धांत का उपयोग करना।</li>
+      <li>रैखिक क्रमचय (भिन्न, पुनरावृत्त और समरूप वस्तुएँ) तथा चक्रीय क्रमचय (घूर्णन और परावर्तन सममिति सहित) के सूत्रों की व्युत्पत्ति और अनुप्रयोग करना।</li>
+      <li>संचय, द्विपद गुणांक सर्वसमिकाओं तथा भिन्न व समरूप वस्तुओं के मिश्रित संग्रह से प्रतिबंधित चयन को समझना।</li>
+      <li>वस्तुओं को डिब्बों में बाँटने के चारों वर्गों, पूर्णांक-समीकरण गणना (तारे और छड़ें विधि), समूहन, समावेश-अपवर्जन सिद्धांत और अव्यवस्था (derangement) पर दक्षता प्राप्त करना।</li>
+      <li>शब्दकोश क्रम (rank), अभाज्य-गुणनखंड विभाजक, ज्यामितीय विन्यास और जालक पथों से संबंधित JEE Advanced स्तर के गणना अनुप्रयोगों को हल करना।</li>
+    </ul>
+  </header>
+
+  <!-- ==================== 2. CONCEPTS ==================== -->
+  <h2>Core Concepts and Principles / मूल अवधारणाएँ और सिद्धांत</h2>
+
+  <!-- CONCEPT 1: EN -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1-counting-principles" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>1. Fundamental Principles of Counting</h3>
+    <p>All advanced counting methods rest on four foundational principles:</p>
+    <ul>
+      <li><strong>Multiplication Principle (Sequential Choices):</strong> If a task consists of \(k\) sequential stages where stage \(1\) can be performed in \(n_1\) ways, and <em>for each</em> choice in stage \(1\), stage \(2\) can be performed in \(n_2\) ways, and so on up to \(n_k\) ways, then the entire task can be completed in
+        \[ N = n_1 \times n_2 \times \dots \times n_k \]
+        ways. <em>Condition of validity:</em> the number of choices \(n_i\) at stage \(i\) must depend only on the stage \(i\) itself, not on which specific earlier options were picked. If \(n_i\) varies with earlier choices, you must split into separate cases first.</li>
+      <li><strong>Addition Principle (Mutually Exclusive Cases):</strong> If a task can be accomplished through \(k\) mutually exclusive (disjoint) alternatives, with \(m_1, m_2, \dots, m_k\) ways respectively, then the total number of ways is
+        \[ N = m_1 + m_2 + \dots + m_k \]
+        <em>Caution:</em> If the cases overlap, simple addition overcounts the intersection.</li>
+      <li><strong>Complement Principle:</strong> When direct counting requires many cases (for example, "at least one" constraints), count the unrestricted universe \(U\) and subtract the complement \(A'\): \(|A| = |U| - |A'|\).</li>
+      <li><strong>Bijection Principle:</strong> Two finite sets have the same cardinality if and only if there is a one-to-one correspondence between their elements. Transforming a difficult configuration into an equivalent binary string, integer tuple, or subset often makes counting immediate.</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flow for Addition versus Multiplication Principle">
+        <rect x="20" y="16" width="600" height="178" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="210" y="30" width="220" height="36" rx="6" fill="#2563EB"/>
+        <text x="320" y="53" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">How are sub-tasks combined?</text>
+        <line x1="260" y1="66" x2="165" y2="104" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="380" y1="66" x2="475" y2="104" stroke="#1E293B" stroke-width="1.8"/>
+        <rect x="45" y="104" width="240" height="72" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="165" y="125" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">Sequential (AND)</text>
+        <text x="165" y="144" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11.5">All stages needed to finish</text>
+        <text x="165" y="163" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">Multiply: n1 × n2 × ... × nk</text>
+        <rect x="355" y="104" width="240" height="72" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="475" y="125" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="13" font-weight="bold">Disjoint Alternatives (OR)</text>
+        <text x="475" y="144" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11.5">Each case finishes the task alone</text>
+        <text x="475" y="163" text-anchor="middle" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">Add: m1 + m2 + ... + mk</text>
+      </svg>
+      <div class="diagram-caption">Figure 1: Choosing between the Multiplication Principle and the Addition Principle.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 1: HI -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1-counting-principles" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>1. गणना के आधारभूत सिद्धांत</h3>
+    <p>सभी उन्नत गणना विधियाँ चार मूलभूत सिद्धांतों पर आधारित हैं:</p>
+    <ul>
+      <li><strong>गुणन सिद्धांत (क्रमिक चयन):</strong> यदि कोई कार्य \(k\) क्रमिक चरणों में पूरा होता है, जहाँ चरण \(1\) को \(n_1\) तरीकों से किया जा सकता है, और चरण \(1\) के <em>प्रत्येक</em> चयन के लिए चरण \(2\) को \(n_2\) तरीकों से, तथा इसी प्रकार आगे \(n_k\) तरीकों से किया जा सकता है, तो पूरा कार्य
+        \[ N = n_1 \times n_2 \times \dots \times n_k \]
+        तरीकों से पूरा किया जा सकता है। <em>वैधता की शर्त:</em> चरण \(i\) में विकल्पों की संख्या \(n_i\) केवल चरण \(i\) पर निर्भर होनी चाहिए, न कि इस पर कि पहले कौन-सा विशिष्ट विकल्प चुना गया था। यदि \(n_i\) पूर्व चयनों के साथ बदलता है, तो पहले अलग-अलग स्थितियों में विभाजन करना आवश्यक है।</li>
+      <li><strong>योग सिद्धांत (परस्पर अपवर्जी स्थितियाँ):</strong> यदि कोई कार्य \(k\) परस्पर अपवर्जी (असंयुक्त) विकल्पों के माध्यम से क्रमशः \(m_1, m_2, \dots, m_k\) तरीकों से पूरा किया जा सकता है, तो कुल तरीके
+        \[ N = m_1 + m_2 + \dots + m_k \]
+        होंगे। <em>सावधानी:</em> यदि स्थितियाँ अतिव्यापी (overlapping) हैं, तो सरल योग सर्वनिष्ठ (intersection) की अधिक गणना कर देगा।</li>
+      <li><strong>पूरक सिद्धांत:</strong> जब सीधी गणना में अनेक स्थितियाँ बनती हों (जैसे "कम से कम एक" वाले प्रतिबंध), तो प्रतिबंधरहित समष्टि \(U\) की गणना करके पूरक \(A'\) को घटाएँ: \(|A| = |U| - |A'|\)।</li>
+      <li><strong>एकैकी संगति सिद्धांत (Bijection Principle):</strong> दो परिमित समुच्चयों की गणन-संख्या समान होती है यदि और केवल यदि उनके अवयवों के बीच एकैकी संगति स्थापित की जा सके। किसी कठिन विन्यास को समतुल्य द्विआधारी अनुक्रम, पूर्णांक-युग्म या उपसमुच्चय में बदल देने से गणना अत्यंत सरल हो जाती है।</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="योग बनाम गुणन सिद्धांत निर्णय प्रवाह">
+        <rect x="20" y="16" width="600" height="178" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="200" y="30" width="240" height="36" rx="6" fill="#2563EB"/>
+        <text x="320" y="53" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">उप-कार्य कैसे जुड़े हैं?</text>
+        <line x1="260" y1="66" x2="165" y2="104" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="380" y1="66" x2="475" y2="104" stroke="#1E293B" stroke-width="1.8"/>
+        <rect x="45" y="104" width="240" height="72" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="165" y="125" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">क्रमिक चरण (और / AND)</text>
+        <text x="165" y="144" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11.5">कार्य पूर्ण करने हेतु सभी चरण आवश्यक</text>
+        <text x="165" y="163" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="12" font-weight="bold">गुणा करें: n1 × n2 × ... × nk</text>
+        <rect x="355" y="104" width="240" height="72" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="475" y="125" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="13" font-weight="bold">असंयुक्त विकल्प (या / OR)</text>
+        <text x="475" y="144" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11.5">प्रत्येक स्थिति अकेले कार्य पूर्ण करती है</text>
+        <text x="475" y="163" text-anchor="middle" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">जोड़ें: m1 + m2 + ... + mk</text>
+      </svg>
+      <div class="diagram-caption">चित्र 1: गुणन सिद्धांत और योग सिद्धांत के बीच चयन।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 2: EN -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2-permutations" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>2. Linear Permutations</h3>
+    <p>A <strong>permutation</strong> is an ordered arrangement of objects. Order matters: \((A, B)\) is distinct from \((B, A)\).</p>
+    <div class="formula-box">
+      <p><strong>1. Distinct objects, no repetition:</strong> The number of ordered arrangements of \(r\) objects chosen from \(n\) distinct objects (\(0 \le r \le n\)) is</p>
+      \[ {}^nP_r = P(n, r) = n(n-1)(n-2)\cdots(n-r+1) = \frac{n!}{(n-r)!} \]
+      <p>Here \(0! = 1\) by definition, ensuring \({}^nP_n = n!\) and \({}^nP_0 = 1\) (one empty arrangement).</p>
+    </div>
+    <ul>
+      <li><strong>Distinct objects, repetition allowed:</strong> If each of the \(r\) positions can independently take any of the \(n\) distinct objects, the count is \(n^r\) (for \(n \ge 1, r \ge 0\)).</li>
+      <li><strong>Permutations of \(n\) objects not all distinct:</strong> Suppose \(n\) objects consist of \(k\) types with \(p_1\) identical of type 1, \(p_2\) identical of type 2, \(\dots\), \(p_k\) identical of type \(k\), where \(p_1 + p_2 + \dots + p_k = n\). If all objects were temporarily labeled distinct, there would be \(n!\) arrangements; removing the artificial labels within each group divides by \(p_1! p_2! \cdots p_k!\):
+        \[ N = \frac{n!}{p_1!\,p_2!\cdots p_k!} \]</li>
+      <li><strong>Bundle (String) Method:</strong> When \(m\) specific objects must stay together, treat them as a single super-object (bundle). Arrange the remaining \((n-m)\) objects plus \(1\) bundle in \((n-m+1)!\) ways, then multiply by the internal arrangements of the \(m\) objects inside the bundle.</li>
+      <li><strong>Gap Method (Non-adjacency):</strong> When no two objects of a restricted set \(B\) (size \(m\)) may be adjacent, first arrange the remaining unrestricted set \(A\) (size \(k\)). This creates \(k+1\) gaps (including both ends). Choose \(m\) of these \(k+1\) gaps and place the \(m\) objects of \(B\) in them.</li>
+    </ul>
+    <div class="note-box">
+      <strong>Common Misconception:</strong> Students often try to use the complement ("total minus all together") for "no two are adjacent." That fails whenever \(m \ge 3\), because "not all \(m\) together" still allows 2 of them to be adjacent! Always use the <strong>Gap Method</strong> for "no two together."
+    </div>
+  </section>
+
+  <!-- CONCEPT 2: HI -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2-permutations" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>2. रैखिक क्रमचय</h3>
+    <p><strong>क्रमचय (Permutation)</strong> वस्तुओं की एक क्रमबद्ध व्यवस्था है। इसमें क्रम का महत्व होता है: \((A, B)\) और \((B, A)\) दो भिन्न व्यवस्थाएँ हैं।</p>
+    <div class="formula-box">
+      <p><strong>1. भिन्न वस्तुएँ, बिना पुनरावृत्ति:</strong> \(n\) भिन्न वस्तुओं में से \(r\) वस्तुओं को लेकर बनने वाली क्रमबद्ध व्यवस्थाओं की संख्या (\(0 \le r \le n\)) है:</p>
+      \[ {}^nP_r = P(n, r) = n(n-1)(n-2)\cdots(n-r+1) = \frac{n!}{(n-r)!} \]
+      <p>यहाँ परिभाषा के अनुसार \(0! = 1\) होता है, जिससे \({}^nP_n = n!\) और \({}^nP_0 = 1\) (एक रिक्त व्यवस्था) प्राप्त होता है।</p>
+    </div>
+    <ul>
+      <li><strong>भिन्न वस्तुएँ, पुनरावृत्ति अनुमत:</strong> यदि \(r\) स्थानों में से प्रत्येक पर स्वतंत्र रूप से \(n\) भिन्न वस्तुओं में से कोई भी रखी जा सके, तो कुल संख्या \(n^r\) होती है (\(n \ge 1, r \ge 0\))।</li>
+      <li><strong>ऐसी \(n\) वस्तुओं के क्रमचय जो सभी भिन्न न हों:</strong> मान लें \(n\) वस्तुओं में \(k\) प्रकार हैं, जहाँ पहले प्रकार की \(p_1\), दूसरे की \(p_2\), \(\dots\), \(k\)-वें प्रकार की \(p_k\) समरूप वस्तुएँ हैं और \(p_1 + p_2 + \dots + p_k = n\) है। यदि अस्थायी रूप से सभी को भिन्न मान लें तो \(n!\) व्यवस्थाएँ बनेंगी; प्रत्येक समूह के भीतर की कृत्रिम पहचान हटाने पर \(p_1! p_2! \cdots p_k!\) से भाग देना होता है:
+        \[ N = \frac{n!}{p_1!\,p_2!\cdots p_k!} \]</li>
+      <li><strong>बंडल (गठरी) विधि:</strong> जब \(m\) विशिष्ट वस्तुओं को सदैव एक साथ रखना हो, तो उन्हें एक एकल महा-वस्तु (बंडल) मान लें। शेष \((n-m)\) वस्तुओं और \(1\) बंडल को \((n-m+1)!\) तरीकों से व्यवस्थित करें, फिर बंडल के भीतर की \(m\) वस्तुओं के आंतरिक क्रमचयों से गुणा करें।</li>
+      <li><strong>अंतराल (Gap) विधि (असन्निकटता):</strong> जब प्रतिबंधित समुच्चय \(B\) (\(m\) वस्तुएँ) की कोई भी दो वस्तुएँ एक साथ न आनी हों, तो पहले शेष अप्रतिबंधित समुच्चय \(A\) (\(k\) वस्तुएँ) को व्यवस्थित करें। इससे \(k+1\) अंतराल (दोनों सिरों सहित) बनते हैं। इन \(k+1\) अंतरालों में से \(m\) चुनकर \(B\) की वस्तुओं को रखें।</li>
+    </ul>
+    <div class="note-box">
+      <strong>सामान्य भ्रांति:</strong> विद्यार्थी अक्सर "कोई दो साथ न हों" के लिए पूरक ("कुल घटाव सभी साथ") लगाने का प्रयास करते हैं। जब \(m \ge 3\) हो तो यह विफल हो जाता है, क्योंकि "सभी \(m\) साथ न हों" में भी 2 वस्तुएँ पास-पास हो सकती हैं! अतः "कोई दो साथ न हों" के लिए सदैव <strong>अंतराल विधि</strong> का उपयोग करें।
+    </div>
+  </section>
+
+  <!-- CONCEPT 3: EN -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3-circular-permutations" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>3. Circular Permutations and Reflectional Symmetry</h3>
+    <p>In a circular arrangement, only the <em>relative positions</em> of objects matter; rotating the entire circle produces the same arrangement.</p>
+    <ul>
+      <li><strong>Distinct objects around a circle (clockwise ≠ anticlockwise):</strong> Each circular arrangement of \(n\) distinct objects corresponds to \(n\) distinct linear arrangements (obtained by cutting the circle at any of the \(n\) positions). Hence, the number of circular permutations is
+        \[ \frac{n!}{n} = (n-1)! \quad (n \ge 1) \]
+        Equivalently, fix one object as a reference point and arrange the remaining \((n-1)\) objects relative to it in \((n-1)!\) ways.</li>
+      <li><strong>Circular arrangements of \(r\) objects chosen from \(n\) distinct objects:</strong> Choose \(r\) objects and arrange them in a circle:
+        \[ \frac{{}^nP_r}{r} \quad (1 \le r \le n) \]</li>
+      <li><strong>Necklace / Garland Symmetry (clockwise = anticlockwise):</strong> When a ring can be flipped over in 3D space (such as beads on a necklace), a circular arrangement and its mirror reflection are identical. For \(n \ge 3\) distinct objects, every arrangement differs from its reflection, so the count halves:
+        \[ \frac{(n-1)!}{2} \quad (n \ge 3) \]
+        For \(n = 1\) or \(n = 2\), the reflection is already identical to the original, so the count remains \(1\).</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotational equivalence in circular permutations">
+        <rect x="16" y="14" width="608" height="162" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="155" y="38" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">4 Linear Shifts</text>
+        <text x="155" y="68" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">A - B - C - D</text>
+        <text x="155" y="92" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">D - A - B - C</text>
+        <text x="155" y="116" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">C - D - A - B</text>
+        <text x="155" y="140" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">B - C - D - A</text>
+        <line x1="260" y1="95" x2="365" y2="95" stroke="#2563EB" stroke-width="2.2"/>
+        <polygon points="365,89 378,95 365,101" fill="#2563EB"/>
+        <text x="316" y="83" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="11.5" font-weight="bold">4 rotations = 1 circle</text>
+        <circle cx="495" cy="98" r="50" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <circle cx="495" cy="48" r="14" fill="#2563EB"/>
+        <text x="495" y="53" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">A</text>
+        <circle cx="545" cy="98" r="14" fill="#0D9488"/>
+        <text x="545" y="103" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">B</text>
+        <circle cx="495" cy="148" r="14" fill="#0D9488"/>
+        <text x="495" y="153" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">C</text>
+        <circle cx="445" cy="98" r="14" fill="#0D9488"/>
+        <text x="445" y="103" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">D</text>
+      </svg>
+      <div class="diagram-caption">Figure 2: Four cyclic shifts of A, B, C, D collapse into a single circular arrangement.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 3: HI -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3-circular-permutations" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>3. चक्रीय क्रमचय और परावर्तन सममिति</h3>
+    <p>चक्रीय व्यवस्था में केवल वस्तुओं की <em>सापेक्ष स्थितियों</em> का महत्व होता है; पूरे वृत्त को घुमाने (घूर्णन) पर वही व्यवस्था प्राप्त होती है।</p>
+    <ul>
+      <li><strong>वृत्त के चारों ओर भिन्न वस्तुएँ (दक्षिणावर्त ≠ वामावर्त):</strong> \(n\) भिन्न वस्तुओं की प्रत्येक चक्रीय व्यवस्था \(n\) भिन्न रैखिक व्यवस्थाओं के संगत होती है (जो वृत्त को \(n\) में से किसी भी स्थान पर काटने से मिलती हैं)। अतः चक्रीय क्रमचयों की संख्या
+        \[ \frac{n!}{n} = (n-1)! \quad (n \ge 1) \]
+        होगी। समतुल्य रूप से, एक वस्तु को संदर्भ बिंदु के रूप में स्थिर करके शेष \((n-1)\) वस्तुओं को उसके सापेक्ष \((n-1)!\) तरीकों से व्यवस्थित करें।</li>
+      <li><strong>\(n\) भिन्न वस्तुओं में से \(r\) वस्तुओं के चक्रीय क्रमचय:</strong> \(r\) वस्तुएँ चुनकर उन्हें वृत्त में व्यवस्थित करने के तरीके:
+        \[ \frac{{}^nP_r}{r} \quad (1 \le r \le n) \]</li>
+      <li><strong>हार / माला सममिति (दक्षिणावर्त = वामावर्त):</strong> जब किसी छल्ले को त्रिविम आकाश में पलटा जा सके (जैसे हार के मोती), तो कोई चक्रीय व्यवस्था और उसका दर्पण परावर्तन एक समान होते हैं। \(n \ge 3\) भिन्न वस्तुओं के लिए प्रत्येक व्यवस्था अपने परावर्तन से भिन्न होती है, अतः संख्या आधी हो जाती है:
+        \[ \frac{(n-1)!}{2} \quad (n \ge 3) \]
+        \(n = 1\) या \(n = 2\) के लिए परावर्तन पहले से ही मूल व्यवस्था के समान होता है, इसलिए संख्या \(1\) ही रहती है।</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="चक्रीय क्रमचय में घूर्णन समतुल्यता">
+        <rect x="16" y="14" width="608" height="162" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="155" y="38" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">4 रैखिक विस्थापन</text>
+        <text x="155" y="68" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">A - B - C - D</text>
+        <text x="155" y="92" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">D - A - B - C</text>
+        <text x="155" y="116" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">C - D - A - B</text>
+        <text x="155" y="140" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">B - C - D - A</text>
+        <line x1="260" y1="95" x2="365" y2="95" stroke="#2563EB" stroke-width="2.2"/>
+        <polygon points="365,89 378,95 365,101" fill="#2563EB"/>
+        <text x="316" y="83" text-anchor="middle" fill="#2563EB" font-family="sans-serif" font-size="11.5" font-weight="bold">4 घूर्णन = 1 वृत्त</text>
+        <circle cx="495" cy="98" r="50" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <circle cx="495" cy="48" r="14" fill="#2563EB"/>
+        <text x="495" y="53" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">A</text>
+        <circle cx="545" cy="98" r="14" fill="#0D9488"/>
+        <text x="545" y="103" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">B</text>
+        <circle cx="495" cy="148" r="14" fill="#0D9488"/>
+        <text x="495" y="153" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">C</text>
+        <circle cx="445" cy="98" r="14" fill="#0D9488"/>
+        <text x="445" y="103" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">D</text>
+      </svg>
+      <div class="diagram-caption">चित्र 2: A, B, C, D के चार चक्रीय विस्थापन एक ही चक्रीय व्यवस्था बनाते हैं।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 4: EN -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4-combinations" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <h3>4. Combinations, Binomial Identities, and Restricted Selection</h3>
+    <p>A <strong>combination</strong> is an unordered selection (subset) of objects. Since each subset of size \(r\) can be ordered in \(r!\) ways, we have \({}^nP_r = {}^nC_r \cdot r!\), giving:</p>
+    <div class="formula-box">
+      \[ {}^nC_r = \binom{n}{r} = \frac{n!}{r!(n-r)!} \quad (0 \le r \le n) \]
+      <p>Convention: \({}^nC_r = 0\) whenever \(r &lt; 0\) or \(r &gt; n\).</p>
+    </div>
+    <ul>
+      <li><strong>Key Identities:</strong>
+        <ul>
+          <li>Symmetry: \(\binom{n}{r} = \binom{n}{n-r}\).</li>
+          <li>Pascal's Identity: \(\binom{n}{r} + \binom{n}{r-1} = \binom{n+1}{r}\). <em>Combinatorial proof:</em> To pick \(r\) items from \(n+1\), either include a fixed item \(X\) (choose \(r-1\) from the remaining \(n\)) or exclude \(X\) (choose \(r\) from the remaining \(n\)).</li>
+          <li>Sum of all subsets: \(\sum_{r=0}^{n} \binom{n}{r} = 2^n\). Thus, the number of non-empty selections from \(n\) distinct objects is \(2^n - 1\).</li>
+          <li>Maximum value: \(\binom{n}{r}\) is maximized at \(r = n/2\) (if \(n\) is even) and at \(r = (n \pm 1)/2\) (if \(n\) is odd).</li>
+        </ul>
+      </li>
+      <li><strong>Selection from Mixed Identical and Distinct Objects:</strong> Given \(p\) identical items of type 1, \(q\) identical items of type 2, \(s\) identical items of type 3, and \(k\) distinct items, each identical group of size \(p\) offers \((p+1)\) choices (take \(0, 1, \dots, p\)), while each distinct item offers \(2\) choices (take or leave). Thus:
+        <ul>
+          <li>Total selections (including empty): \((p+1)(q+1)(s+1)2^k\).</li>
+          <li>At least one item selected: \((p+1)(q+1)(s+1)2^k - 1\).</li>
+          <li>At least one of each identical type and any number of distinct items: \(p \cdot q \cdot s \cdot 2^k\).</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 4: HI -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4-combinations" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>4. संचय, द्विपद सर्वसमिकाएँ और प्रतिबंधित चयन</h3>
+    <p><strong>संचय (Combination)</strong> वस्तुओं का एक क्रमहीन चयन (उपसमुच्चय) है। चूँकि आकार \(r\) के प्रत्येक उपसमुच्चय को \(r!\) तरीकों से क्रमबद्ध किया जा सकता है, इसलिए \({}^nP_r = {}^nC_r \cdot r!\) होता है, जिससे प्राप्त होता है:</p>
+    <div class="formula-box">
+      \[ {}^nC_r = \binom{n}{r} = \frac{n!}{r!(n-r)!} \quad (0 \le r \le n) \]
+      <p>परिपाटी: जब भी \(r &lt; 0\) या \(r &gt; n\) हो, तब \({}^nC_r = 0\) माना जाता है।</p>
+    </div>
+    <ul>
+      <li><strong>प्रमुख सर्वसमिकाएँ:</strong>
+        <ul>
+          <li>सममिति: \(\binom{n}{r} = \binom{n}{n-r}\)।</li>
+          <li>पास्कल सर्वसमिका: \(\binom{n}{r} + \binom{n}{r-1} = \binom{n+1}{r}\)। <em>संचयी प्रमाण:</em> \(n+1\) वस्तुओं में से \(r\) चुनने के लिए, किसी निश्चित वस्तु \(X\) को या तो शामिल करें (शेष \(n\) में से \(r-1\) चुनें) या छोड़ दें (शेष \(n\) में से \(r\) चुनें)।</li>
+          <li>सभी उपसमुच्चयों का योग: \(\sum_{r=0}^{n} \binom{n}{r} = 2^n\)। अतः \(n\) भिन्न वस्तुओं में से कम से कम एक वस्तु चुनने के तरीके \(2^n - 1\) हैं।</li>
+          <li>अधिकतम मान: \(\binom{n}{r}\) का मान \(r = n/2\) पर (यदि \(n\) सम हो) तथा \(r = (n \pm 1)/2\) पर (यदि \(n\) विषम हो) अधिकतम होता है।</li>
+        </ul>
+      </li>
+      <li><strong>समरूप और भिन्न वस्तुओं के मिश्रित संग्रह से चयन:</strong> यदि पहले प्रकार की \(p\) समरूप, दूसरे प्रकार की \(q\) समरूप, तीसरे प्रकार की \(s\) समरूप तथा \(k\) भिन्न वस्तुएँ हों, तो आकार \(p\) के समरूप समूह के लिए \((p+1)\) विकल्प (\(0, 1, \dots, p\) लें) और प्रत्येक भिन्न वस्तु के लिए \(2\) विकल्प (लें या न लें) होते हैं। अतः:
+        <ul>
+          <li>कुल चयन (रिक्त सहित): \((p+1)(q+1)(s+1)2^k\)।</li>
+          <li>कम से कम एक वस्तु का चयन: \((p+1)(q+1)(s+1)2^k - 1\)।</li>
+          <li>प्रत्येक समरूप प्रकार की कम से कम एक तथा भिन्न वस्तुओं की कोई भी संख्या: \(p \cdot q \cdot s \cdot 2^k\)।</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 5: EN -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5-distribution-grouping" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <h3>5. Distribution of Objects, Stars and Bars, and Grouping</h3>
+    <p>Distribution problems depend critically on whether the <strong>objects</strong> and the <strong>boxes</strong> are distinct or identical:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Objects</th>
+          <th>Boxes</th>
+          <th>Empty Boxes Allowed</th>
+          <th>No Box Empty (\(n \ge r\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(n\) Distinct</td>
+          <td>\(r\) Distinct</td>
+          <td>\(r^n\)</td>
+          <td>\(\sum_{i=0}^{r} (-1)^i \binom{r}{i}(r-i)^n\)</td>
+        </tr>
+        <tr>
+          <td>\(n\) Identical</td>
+          <td>\(r\) Distinct</td>
+          <td>\(\binom{n+r-1}{r-1}\)</td>
+          <td>\(\binom{n-1}{r-1}\)</td>
+        </tr>
+        <tr>
+          <td>\(n\) Distinct</td>
+          <td>\(r\) Identical</td>
+          <td>Sum of Stirling numbers \(S(n,1) + \dots + S(n,r)\)</td>
+          <td>\(S(n,r)\) (via group sizes)</td>
+        </tr>
+        <tr>
+          <td>\(n\) Identical</td>
+          <td>\(r\) Identical</td>
+          <td>Integer partitions of \(n\) into \(\le r\) parts</td>
+          <td>Integer partitions of \(n\) into \(r\) parts</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Stars and Bars (Identical Objects into Distinct Boxes):</strong> Distributing \(n\) identical balls into \(r\) distinct boxes is equivalent to finding non-negative integer solutions to \(x_1 + x_2 + \dots + x_r = n\). Placing \(n\) stars (\(\star\)) and \(r-1\) bars (\(|\)) in a row gives \(\binom{n+r-1}{r-1}\) arrangements. If every box needs at least \(1\) ball (\(x_i \ge 1\)), pre-place \(1\) ball in each box and distribute the remaining \(n-r\) balls in \(\binom{n-1}{r-1}\) ways.</li>
+      <li><strong>Grouping Distinct Objects into Unlabeled Groups:</strong> To partition \(n\) distinct objects into groups of sizes \(a, b, c\) (where \(a+b+c=n\)):
+        <ul>
+          <li>If \(a, b, c\) are all unequal: \(\frac{n!}{a!\,b!\,c!}\).</li>
+          <li>If \(k\) groups have the <em>same</em> size (say \(a = b \neq c\)), divide by \(k!\) to remove the artificial ordering of identical-sized unlabeled groups: \(\frac{n!}{a!\,a!\,c!\,2!}\).</li>
+          <li>If these groups are then distributed to \(3\) <em>distinct</em> recipients, multiply back by \(3!\).</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 130" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stars and Bars representation of 2 + 1 + 2 = 5">
+        <rect x="20" y="14" width="600" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="36" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">5 Identical Objects into 3 Distinct Boxes: (2, 1, 2)</text>
+        <circle cx="110" cy="70" r="12" fill="#2563EB"/>
+        <circle cx="155" cy="70" r="12" fill="#2563EB"/>
+        <line x1="205" y1="48" x2="205" y2="94" stroke="#0D9488" stroke-width="4"/>
+        <circle cx="265" cy="70" r="12" fill="#2563EB"/>
+        <line x1="325" y1="48" x2="325" y2="94" stroke="#0D9488" stroke-width="4"/>
+        <circle cx="385" cy="70" r="12" fill="#2563EB"/>
+        <circle cx="430" cy="70" r="12" fill="#2563EB"/>
+        <text x="132" y="104" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Box 1 (x1=2)</text>
+        <text x="265" y="104" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Box 2 (x2=1)</text>
+        <text x="407" y="104" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">Box 3 (x3=2)</text>
+        <text x="535" y="75" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="12" font-weight="bold">7 positions, choose 2 bars</text>
+      </svg>
+      <div class="diagram-caption">Figure 3: Stars and Bars bijection between integer solutions of \(x_1 + x_2 + x_3 = 5\) and arrangements of 5 stars and 2 bars.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 5: HI -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5-distribution-grouping" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>5. वस्तुओं का वितरण, तारे-और-छड़ें विधि तथा समूहन</h3>
+    <p>वितरण की समस्याएँ इस बात पर निर्भर करती हैं कि <strong>वस्तुएँ</strong> और <strong>डिब्बे</strong> भिन्न हैं या समरूप:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>वस्तुएँ</th>
+          <th>डिब्बे</th>
+          <th>रिक्त डिब्बे अनुमत</th>
+          <th>कोई डिब्बा रिक्त नहीं (\(n \ge r\))</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(n\) भिन्न</td>
+          <td>\(r\) भिन्न</td>
+          <td>\(r^n\)</td>
+          <td>\(\sum_{i=0}^{r} (-1)^i \binom{r}{i}(r-i)^n\)</td>
+        </tr>
+        <tr>
+          <td>\(n\) समरूप</td>
+          <td>\(r\) भिन्न</td>
+          <td>\(\binom{n+r-1}{r-1}\)</td>
+          <td>\(\binom{n-1}{r-1}\)</td>
+        </tr>
+        <tr>
+          <td>\(n\) भिन्न</td>
+          <td>\(r\) समरूप</td>
+          <td>स्टर्लिंग संख्याओं का योग \(S(n,1) + \dots + S(n,r)\)</td>
+          <td>\(S(n,r)\) (समूह-आकारों द्वारा)</td>
+        </tr>
+        <tr>
+          <td>\(n\) समरूप</td>
+          <td>\(r\) समरूप</td>
+          <td>\(\le r\) भागों में \(n\) के पूर्णांक विभाजन</td>
+          <td>\(r\) भागों में \(n\) के पूर्णांक विभाजन</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>तारे और छड़ें विधि (Stars and Bars — भिन्न डिब्बों में समरूप वस्तुएँ):</strong> \(n\) समरूप गेंदों को \(r\) भिन्न डिब्बों में बाँटना, \(x_1 + x_2 + \dots + x_r = n\) के ऋणेतर पूर्णांक हल ज्ञात करने के समतुल्य है। एक पंक्ति में \(n\) तारे (\(\star\)) और \(r-1\) छड़ें (\(|\)) रखने पर \(\binom{n+r-1}{r-1}\) व्यवस्थाएँ मिलती हैं। यदि प्रत्येक डिब्बे में कम से कम \(1\) गेंद आवश्यक हो (\(x_i \ge 1\)), तो पहले प्रत्येक डिब्बे में \(1\) गेंद रखें और शेष \(n-r\) गेंदों को \(\binom{n-1}{r-1}\) तरीकों से बाँटें।</li>
+      <li><strong>भिन्न वस्तुओं का अचिह्नित समूहों में विभाजन:</strong> \(n\) भिन्न वस्तुओं को \(a, b, c\) आकार के समूहों में बाँटने के लिए (\(a+b+c=n\)):
+        <ul>
+          <li>यदि \(a, b, c\) सभी असमान हों: \(\frac{n!}{a!\,b!\,c!}\)।</li>
+          <li>यदि \(k\) समूहों का आकार <em>समान</em> हो (जैसे \(a = b \neq c\)), तो समान-आकार के अचिह्नित समूहों के कृत्रिम क्रम को हटाने के लिए \(k!\) से भाग दें: \(\frac{n!}{a!\,a!\,c!\,2!}\)।</li>
+          <li>यदि इन समूहों को \(3\) <em>भिन्न</em> प्राप्तकर्ताओं को बाँटना हो, तो पुनः \(3!\) से गुणा करें।</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 130" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2 + 1 + 2 = 5 का तारे और छड़ें निरूपण">
+        <rect x="20" y="14" width="600" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="320" y="36" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">3 भिन्न डिब्बों में 5 समरूप वस्तुएँ: (2, 1, 2)</text>
+        <circle cx="110" cy="70" r="12" fill="#2563EB"/>
+        <circle cx="155" cy="70" r="12" fill="#2563EB"/>
+        <line x1="205" y1="48" x2="205" y2="94" stroke="#0D9488" stroke-width="4"/>
+        <circle cx="265" cy="70" r="12" fill="#2563EB"/>
+        <line x1="325" y1="48" x2="325" y2="94" stroke="#0D9488" stroke-width="4"/>
+        <circle cx="385" cy="70" r="12" fill="#2563EB"/>
+        <circle cx="430" cy="70" r="12" fill="#2563EB"/>
+        <text x="132" y="104" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">डिब्बा 1 (x1=2)</text>
+        <text x="265" y="104" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">डिब्बा 2 (x2=1)</text>
+        <text x="407" y="104" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="11">डिब्बा 3 (x3=2)</text>
+        <text x="535" y="75" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="12" font-weight="bold">7 स्थान, 2 छड़ें चुनें</text>
+      </svg>
+      <div class="diagram-caption">चित्र 3: \(x_1 + x_2 + x_3 = 5\) के पूर्णांक हलों तथा 5 तारों व 2 छड़ों की व्यवस्थाओं के बीच एकैकी संगति।</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 6: EN -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6-pie-derangements" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <h3>6. Principle of Inclusion-Exclusion (PIE) and Derangements</h3>
+    <p>When counting elements in a universe \(U\) that satisfy <em>none</em> of the properties \(P_1, P_2, \dots, P_m\) (where \(A_i \subseteq U\) is the set having property \(P_i\)), the <strong>Principle of Inclusion-Exclusion</strong> states:</p>
+    <div class="formula-box">
+      \[ \left| U \setminus \bigcup_{i=1}^{m} A_i \right| = |U| - \sum_{i} |A_i| + \sum_{i&lt;j} |A_i \cap A_j| - \dots + (-1)^m |A_1 \cap \dots \cap A_m| \]
+    </div>
+    <ul>
+      <li><strong>Onto (Surjective) Functions:</strong> The number of surjections from an \(n\)-element set to an \(r\)-element set (\(n \ge r\)) is obtained by subtracting functions that miss at least one codomain element:
+        \[ \sum_{i=0}^{r} (-1)^i \binom{r}{i} (r-i)^n \]</li>
+      <li><strong>Derangements (\(D_n\)):</strong> A derangement is a permutation of \(n\) distinct objects in which <em>no object</em> remains in its original position. Applying PIE to \(A_i = \{\text{permutations fixing } i\}\):
+        \[ D_n = n! \left( 1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \dots + \frac{(-1)^n}{n!} \right) \]
+        Recurrence relation: \(D_n = (n-1)(D_{n-1} + D_{n-2})\) for \(n \ge 2\), with \(D_0 = 1, D_1 = 0\).
+        Useful small values: \(D_2 = 1, \; D_3 = 2, \; D_4 = 9, \; D_5 = 44, \; D_6 = 265\).</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 6: HI -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6-pie-derangements" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>6. समावेश-अपवर्जन सिद्धांत (PIE) और अव्यवस्था (Derangements)</h3>
+    <p>जब समष्टि \(U\) में उन अवयवों की गणना करनी हो जो \(P_1, P_2, \dots, P_m\) गुणों में से <em>किसी को भी</em> संतुष्ट नहीं करते (जहाँ \(A_i \subseteq U\) गुण \(P_i\) रखने वाला समुच्चय है), तब <strong>समावेश-अपवर्जन सिद्धांत</strong> कहता है:</p>
+    <div class="formula-box">
+      \[ \left| U \setminus \bigcup_{i=1}^{m} A_i \right| = |U| - \sum_{i} |A_i| + \sum_{i&lt;j} |A_i \cap A_j| - \dots + (-1)^m |A_1 \cap \dots \cap A_m| \]
+    </div>
+    <ul>
+      <li><strong>आच्छादक (Onto) फलन:</strong> \(n\)-अवयव समुच्चय से \(r\)-अवयव समुच्चय पर आच्छादक फलनों (\(n \ge r\)) की संख्या उन फलनों को घटाकर मिलती है जो सह-प्रांत के कम से कम एक अवयव को छोड़ देते हैं:
+        \[ \sum_{i=0}^{r} (-1)^i \binom{r}{i} (r-i)^n \]</li>
+      <li><strong>अव्यवस्था (\(D_n\)):</strong> अव्यवस्था \(n\) भिन्न वस्तुओं का ऐसा क्रमचय है जिसमें <em>कोई भी वस्तु</em> अपने मूल स्थान पर नहीं रहती। \(A_i\) (स्थान \(i\) को स्थिर रखने वाले क्रमचय) पर PIE लगाने से:
+        \[ D_n = n! \left( 1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \dots + \frac{(-1)^n}{n!} \right) \]
+        पुनरावृत्ति संबंध: \(n \ge 2\) के लिए \(D_n = (n-1)(D_{n-1} + D_{n-2})\), जहाँ \(D_0 = 1, D_1 = 0\)।
+        उपयोगी मान: \(D_2 = 1, \; D_3 = 2, \; D_4 = 9, \; D_5 = 44, \; D_6 = 265\)।</li>
+    </ul>
+  </section>
+
+  <!-- CONCEPT 7: EN -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c7-counting-applications" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <h3>7. Classical Counting Applications</h3>
+    <ul>
+      <li><strong>Dictionary Rank:</strong> Sort the multiset of letters alphabetically. Fix one prefix letter at a time from left to right; at each position, count all valid permutations of the remaining letters that start with a letter alphabetically smaller than the target letter, then add \(1\) at the end.</li>
+      <li><strong>Divisors from Prime Factorization:</strong> If \(N = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}\), then:
+        <ul>
+          <li>Total positive divisors: \(\tau(N) = (a_1+1)(a_2+1)\cdots(a_k+1)\).</li>
+          <li>Sum of positive divisors: \(\sigma(N) = \prod_{i=1}^{k} \left(1 + p_i + p_i^2 + \dots + p_i^{a_i}\right)\).</li>
+          <li>Number of ways to write \(N\) as an unordered product of two coprime factors: \(2^{k-1}\).</li>
+        </ul>
+      </li>
+      <li><strong>Geometric Counting:</strong> For \(n\) points in a plane where \(m\) are collinear (and no other 3 collinear): lines \(= \binom{n}{2} - \binom{m}{2} + 1\); triangles \(= \binom{n}{3} - \binom{m}{3}\). In a convex \(n\)-gon, diagonals \(= \binom{n}{2} - n = \frac{n(n-3)}{2}\).</li>
+      <li><strong>Grid / Lattice Paths:</strong> The number of shortest paths from \((0,0)\) to \((m,n)\) using unit steps Right \((+1,0)\) and Up \((0,+1)\) is \(\binom{m+n}{m}\) (since each path is a sequence of \(m\) Rights and \(n\) Ups).</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lattice path from (0,0) to (4,3)">
+        <rect x="20" y="12" width="600" height="176" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <!-- Grid: origin at (120, 155), step 40px -->
+        <line x1="120" y1="35" x2="120" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="160" y1="35" x2="160" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="200" y1="35" x2="200" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="240" y1="35" x2="240" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="280" y1="35" x2="280" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="155" x2="280" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="115" x2="280" y2="115" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="75" x2="280" y2="75" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="35" x2="280" y2="35" stroke="#CBD5E1" stroke-width="1.2"/>
+        <!-- Sample path: R, R, U, R, U, U, R -->
+        <polyline points="120,155 200,155 200,115 240,115 240,35 280,35" fill="none" stroke="#2563EB" stroke-width="3.2"/>
+        <circle cx="120" cy="155" r="5" fill="#0D9488"/>
+        <circle cx="280" cy="35" r="5" fill="#0D9488"/>
+        <text x="108" y="172" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11" font-weight="bold">(0,0)</text>
+        <text x="292" y="30" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11" font-weight="bold">(4,3)</text>
+        <text x="455" y="75" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">Path = Sequence of 4 R, 3 U</text>
+        <text x="455" y="100" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">R R U R U U R</text>
+        <text x="455" y="126" text-anchor="middle" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">Total paths = C(7, 4) = 35</text>
+      </svg>
+      <div class="diagram-caption">Figure 4: Shortest lattice paths from (0,0) to (4,3) correspond to arrangements of 4 Right steps and 3 Up steps.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 7: HI -->
+  <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c7-counting-applications" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>7. गणना के प्रमुख अनुप्रयोग</h3>
+    <ul>
+      <li><strong>शब्दकोश क्रम (Dictionary Rank):</strong> अक्षरों के बहुसमुच्चय को वर्णानुक्रम में सजाएँ। बाएँ से दाएँ एक-एक अक्षर स्थिर करें; प्रत्येक स्थान पर उन शेष अक्षरों से बनने वाले सभी वैध क्रमचयों की गणना करें जो लक्ष्य अक्षर से वर्णानुक्रम में छोटे अक्षर से प्रारंभ होते हैं, और अंत में \(1\) जोड़ें।</li>
+      <li><strong>अभाज्य गुणनखंडन से विभाजक:</strong> यदि \(N = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}\) हो, तो:
+        <ul>
+          <li>कुल धनात्मक विभाजक: \(\tau(N) = (a_1+1)(a_2+1)\cdots(a_k+1)\)।</li>
+          <li>धनात्मक विभाजकों का योग: \(\sigma(N) = \prod_{i=1}^{k} \left(1 + p_i + p_i^2 + \dots + p_i^{a_i}\right)\)।</li>
+          <li>\(N\) को दो सह-अभाज्य गुणनखंडों के अक्रमित गुणनफल के रूप में लिखने के तरीके: \(2^{k-1}\)।</li>
+        </ul>
+      </li>
+      <li><strong>ज्यामितीय गणना:</strong> समतल में \(n\) बिंदुओं में से \(m\) संरेख हों (और कोई अन्य 3 संरेख न हों), तो रेखाएँ \(= \binom{n}{2} - \binom{m}{2} + 1\) तथा त्रिभुज \(= \binom{n}{3} - \binom{m}{3}\)। एक उत्तल \(n\)-भुज में विकर्ण \(= \binom{n}{2} - n = \frac{n(n-3)}{2}\)।</li>
+      <li><strong>जालक पथ (Lattice Paths):</strong> केवल दाएँ \((+1,0)\) और ऊपर \((0,+1)\) इकाई कदम चलते हुए \((0,0)\) से \((m,n)\) तक न्यूनतम पथों की संख्या \(\binom{m+n}{m}\) होती है (क्योंकि प्रत्येक पथ \(m\) दाएँ और \(n\) ऊपर कदमों का एक अनुक्रम है)।</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="(0,0) से (4,3) तक जालक पथ">
+        <rect x="20" y="12" width="600" height="176" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="120" y1="35" x2="120" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="160" y1="35" x2="160" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="200" y1="35" x2="200" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="240" y1="35" x2="240" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="280" y1="35" x2="280" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="155" x2="280" y2="155" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="115" x2="280" y2="115" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="75" x2="280" y2="75" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="120" y1="35" x2="280" y2="35" stroke="#CBD5E1" stroke-width="1.2"/>
+        <polyline points="120,155 200,155 200,115 240,115 240,35 280,35" fill="none" stroke="#2563EB" stroke-width="3.2"/>
+        <circle cx="120" cy="155" r="5" fill="#0D9488"/>
+        <circle cx="280" cy="35" r="5" fill="#0D9488"/>
+        <text x="108" y="172" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11" font-weight="bold">(0,0)</text>
+        <text x="292" y="30" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11" font-weight="bold">(4,3)</text>
+        <text x="455" y="75" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="13" font-weight="bold">पथ = 4 दाएँ (R), 3 ऊपर (U)</text>
+        <text x="455" y="100" text-anchor="middle" fill="#1E293B" font-family="monospace" font-size="13">R R U R U U R</text>
+        <text x="455" y="126" text-anchor="middle" fill="#0D9488" font-family="sans-serif" font-size="12" font-weight="bold">कुल पथ = C(7, 4) = 35</text>
+      </svg>
+      <div class="diagram-caption">चित्र 4: (0,0) से (4,3) तक के न्यूनतम जालक पथ 4 दाएँ और 3 ऊपर कदमों के क्रमचयों के संगत हैं।</div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. WORKED EXAMPLES ==================== -->
+  <h2>Worked Examples / हल किए गए उदाहरण</h2>
+
+  <!-- EX 1: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 1: Applying Bundle and Gap Methods to Word Arrangements</h3>
+    <p><strong>Problem:</strong> Using all \(7\) letters of the word <code>COMBINE</code>, find the number of \(7\)-letter arrangements such that (a) all vowels remain together, and (b) no two vowels are adjacent.</p>
+    <p><strong>Solution:</strong> The word <code>COMBINE</code> has \(7\) distinct letters: \(3\) vowels (\(O, I, E\)) and \(4\) consonants (\(C, M, B, N\)).</p>
+    <p><strong>(a) All vowels together:</strong> Treat the \(3\) vowels as a single bundle \((OIE)\). Now we have \(4\) consonants plus \(1\) bundle, making \(5\) units, which can be arranged in \(5! = 120\) ways. Inside the bundle, the \(3\) distinct vowels can permute in \(3! = 6\) ways. By the Multiplication Principle:</p>
+    \[ 5! \times 3! = 120 \times 6 = 720 \]
+    <p><strong>(b) No two vowels adjacent:</strong> First arrange the \(4\) consonants in \(4! = 24\) ways. This creates \(4 + 1 = 5\) gaps (before, between, and after the consonants). Choose \(3\) of these \(5\) gaps and arrange the \(3\) vowels in them in \({}^5P_3 = \binom{5}{3} \times 3! = 10 \times 6 = 60\) ways. Total arrangements:</p>
+    \[ 24 \times 60 = 1440 \]
+    <p><strong>Verification:</strong> The remaining \(5040 - 720 - 1440 = 2880\) arrangements are precisely those with \(2\) vowels together and \(1\) separated (\(4! \times {}^5P_2 \times \binom{3}{2} \times 2! = 24 \times 20 \times 3 \times 2 = 2880\)).</p>
+  </article>
+
+  <!-- EX 1: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 1: शब्द व्यवस्थाओं में बंडल और अंतराल विधियों का अनुप्रयोग</h3>
+    <p><strong>प्रश्न:</strong> शब्द <code>COMBINE</code> के सभी \(7\) अक्षरों का उपयोग करते हुए \(7\)-अक्षरीय व्यवस्थाओं की संख्या ज्ञात कीजिए जबकि (a) सभी स्वर एक साथ रहें, और (b) कोई भी दो स्वर पास-पास न हों।</p>
+    <p><strong>हल:</strong> शब्द <code>COMBINE</code> में \(7\) भिन्न अक्षर हैं: \(3\) स्वर (\(O, I, E\)) और \(4\) व्यंजन (\(C, M, B, N\))।</p>
+    <p><strong>(a) सभी स्वर एक साथ:</strong> तीनों स्वरों को एक एकल बंडल \((OIE)\) मान लें। अब हमारे पास \(4\) व्यंजन और \(1\) बंडल, अर्थात कुल \(5\) इकाइयाँ हैं, जिन्हें \(5! = 120\) तरीकों से व्यवस्थित किया जा सकता है। बंडल के भीतर \(3\) भिन्न स्वर \(3! = 6\) तरीकों से क्रमबद्ध हो सकते हैं। गुणन सिद्धांत से:</p>
+    \[ 5! \times 3! = 120 \times 6 = 720 \]
+    <p><strong>(b) कोई दो स्वर पास-पास न हों:</strong> पहले \(4\) व्यंजनों को \(4! = 24\) तरीकों से व्यवस्थित करें। इससे \(4 + 1 = 5\) अंतराल (व्यंजनों के पहले, बीच में और बाद में) बनते हैं। इन \(5\) अंतरालों में से \(3\) चुनकर \(3\) स्वरों को \({}^5P_3 = \binom{5}{3} \times 3! = 10 \times 6 = 60\) तरीकों से रखें। कुल व्यवस्थाएँ:</p>
+    \[ 24 \times 60 = 1440 \]
+    <p><strong>सत्यापन:</strong> शेष \(5040 - 720 - 1440 = 2880\) व्यवस्थाएँ ठीक वे हैं जिनमें \(2\) स्वर साथ और \(1\) अलग है (\(4! \times {}^5P_2 \times \binom{3}{2} \times 2! = 24 \times 20 \times 3 \times 2 = 2880\))।</p>
+  </article>
+
+  <!-- EX 2: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 2: Circular Seating with Alternation and Pairwise Restriction</h3>
+    <p><strong>Problem:</strong> In how many ways can \(5\) boys and \(5\) girls be seated around a circular table so that no two girls sit together, and a particular boy \(B_1\) and a particular girl \(G_1\) are not adjacent?</p>
+    <p><strong>Solution:</strong> Seat the \(5\) boys around the circular table first. This can be done in \((5-1)! = 4! = 24\) ways.</p>
+    <p>Between the \(5\) boys, there are \(5\) gaps. Since no two girls may sit together, each of the \(5\) gaps must contain exactly \(1\) girl. Consider \(G_1\) first: out of the \(5\) gaps, \(2\) gaps are immediately adjacent to \(B_1\) (to his left and right), so \(G_1\) has \(5 - 2 = 3\) valid gaps. The remaining \(4\) girls can then be seated in the remaining \(4\) gaps in \(4! = 24\) ways.</p>
+    <p>By the Multiplication Principle, the required number of arrangements is:</p>
+    \[ 24 \times 3 \times 24 = 1728 \]
+  </article>
+
+  <!-- EX 2: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 2: एकांतर और युग्म-प्रतिबंध के साथ चक्रीय बैठक व्यवस्था</h3>
+    <p><strong>प्रश्न:</strong> एक वृत्ताकार मेज के चारों ओर \(5\) लड़कों और \(5\) लड़कियों को कितने तरीकों से बैठाया जा सकता है ताकि कोई दो लड़कियाँ साथ न बैठें, और एक विशेष लड़का \(B_1\) तथा एक विशेष लड़की \(G_1\) पास-पास न बैठें?</p>
+    <p><strong>हल:</strong> पहले \(5\) लड़कों को वृत्ताकार मेज के चारों ओर बैठाएँ। यह \((5-1)! = 4! = 24\) तरीकों से किया जा सकता है।</p>
+    <p>\(5\) लड़कों के बीच \(5\) अंतराल हैं। चूँकि कोई दो लड़कियाँ साथ नहीं बैठ सकतीं, अतः प्रत्येक अंतराल में ठीक \(1\) लड़की होनी चाहिए। पहले \(G_1\) पर विचार करें: \(5\) अंतरालों में से \(2\) अंतराल \(B_1\) के ठीक बगल में (बाएँ और दाएँ) हैं, इसलिए \(G_1\) के पास \(5 - 2 = 3\) वैध अंतराल हैं। शेष \(4\) लड़कियाँ शेष \(4\) अंतरालों में \(4! = 24\) तरीकों से बैठ सकती हैं।</p>
+    <p>गुणन सिद्धांत से अभीष्ट व्यवस्थाओं की संख्या:</p>
+    \[ 24 \times 3 \times 24 = 1728 \]
+  </article>
+
+  <!-- EX 3: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 3: Counting and Summing Restricted Divisors via Selection</h3>
+    <p><strong>Problem:</strong> Consider \(N = 2^4 \cdot 3^2 \cdot 5^1 \cdot 7^1 = 5040\). Find (a) the number of positive divisors of \(N\) that are divisible by \(6\), and (b) the sum of all odd positive divisors of \(N\).</p>
+    <p><strong>Solution:</strong> Every positive divisor of \(N\) has the form \(d = 2^a \cdot 3^b \cdot 5^c \cdot 7^d\), where \(0 \le a \le 4\), \(0 \le b \le 2\), \(0 \le c \le 1\), and \(0 \le d \le 1\).</p>
+    <p><strong>(a) Divisors divisible by \(6 = 2^1 \cdot 3^1\):</strong> We require \(a \ge 1\) and \(b \ge 1\). Thus \(a \in \{1, 2, 3, 4\}\) (\(4\) choices), \(b \in \{1, 2\}\) (\(2\) choices), \(c \in \{0, 1\}\) (\(2\) choices), and \(d \in \{0, 1\}\) (\(2\) choices). Total count:</p>
+    \[ 4 \times 2 \times 2 \times 2 = 32 \]
+    <p><strong>(b) Sum of all odd positive divisors:</strong> A divisor is odd if and only if \(a = 0\). Summing over all choices of \(b, c, d\) factors as:</p>
+    \[ (3^0 + 3^1 + 3^2)(5^0 + 5^1)(7^0 + 7^1) = 13 \times 6 \times 8 = 624 \]
+  </article>
+
+  <!-- EX 3: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 3: चयन द्वारा प्रतिबंधित विभाजकों की गणना और योग</h3>
+    <p><strong>प्रश्न:</strong> \(N = 2^4 \cdot 3^2 \cdot 5^1 \cdot 7^1 = 5040\) पर विचार कीजिए। ज्ञात कीजिए: (a) \(N\) के उन धनात्मक विभाजकों की संख्या जो \(6\) से विभाज्य हैं, और (b) \(N\) के सभी विषम धनात्मक विभाजकों का योग।</p>
+    <p><strong>हल:</strong> \(N\) का प्रत्येक धनात्मक विभाजक \(d = 2^a \cdot 3^b \cdot 5^c \cdot 7^d\) के रूप का होता है, जहाँ \(0 \le a \le 4\), \(0 \le b \le 2\), \(0 \le c \le 1\), और \(0 \le d \le 1\) है।</p>
+    <p><strong>(a) \(6 = 2^1 \cdot 3^1\) से विभाज्य विभाजक:</strong> इसके लिए \(a \ge 1\) और \(b \ge 1\) आवश्यक हैं। अतः \(a \in \{1, 2, 3, 4\}\) (\(4\) विकल्प), \(b \in \{1, 2\}\) (\(2\) विकल्प), \(c \in \{0, 1\}\) (\(2\) विकल्प), तथा \(d \in \{0, 1\}\) (\(2\) विकल्प)। कुल संख्या:</p>
+    \[ 4 \times 2 \times 2 \times 2 = 32 \]
+    <p><strong>(b) सभी विषम धनात्मक विभाजकों का योग:</strong> कोई विभाजक विषम होता है यदि और केवल यदि \(a = 0\) हो। \(b, c, d\) के सभी विकल्पों पर योग का गुणनखंडन:</p>
+    \[ (3^0 + 3^1 + 3^2)(5^0 + 5^1)(7^0 + 7^1) = 13 \times 6 \times 8 = 624 \]
+  </article>
+
+  <!-- EX 4: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 4: Integer Solutions with Lower and Upper Bounds</h3>
+    <p><strong>Problem:</strong> Find the number of integer solutions to \(x_1 + x_2 + x_3 + x_4 = 20\) subject to \(x_1 \ge 2\), \(x_2 \ge 1\), \(0 \le x_3 \le 6\), and \(0 \le x_4 \le 8\).</p>
+    <p><strong>Solution:</strong> Absorb the lower bounds by setting \(y_1 = x_1 - 2 \ge 0\), \(y_2 = x_2 - 1 \ge 0\), \(y_3 = x_3 \ge 0\), and \(y_4 = x_4 \ge 0\). The equation becomes:</p>
+    \[ y_1 + y_2 + y_3 + y_4 = 17, \quad \text{with } y_3 \le 6, \; y_4 \le 8 \]
+    <p>Total non-negative solutions without upper bounds: \(\binom{17+4-1}{4-1} = \binom{20}{3} = 1140\).</p>
+    <p>Let \(A\) be the set of solutions violating \(y_3 \le 6\) (so \(y_3 \ge 7\)) and \(B\) be the set violating \(y_4 \le 8\) (so \(y_4 \ge 9\)):</p>
+    <ul>
+      <li>For \(|A|\): set \(y_3 = 7 + z_3\) (\(z_3 \ge 0\)), giving \(y_1 + y_2 + z_3 + y_4 = 10\), so \(|A| = \binom{13}{3} = 286\).</li>
+      <li>For \(|B|\): set \(y_4 = 9 + z_4\) (\(z_4 \ge 0\)), giving \(y_1 + y_2 + y_3 + z_4 = 8\), so \(|B| = \binom{11}{3} = 165\).</li>
+      <li>For \(|A \cap B|\): \(y_3 \ge 7\) and \(y_4 \ge 9\) leaves sum \(17 - 7 - 9 = 1\), so \(|A \cap B| = \binom{1+4-1}{3} = \binom{4}{3} = 4\).</li>
+    </ul>
+    <p>By Inclusion-Exclusion, \(|A \cup B| = 286 + 165 - 4 = 447\). Thus, valid solutions \(= 1140 - 447 = 693\).</p>
+  </article>
+
+  <!-- EX 4: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 4: निम्न और उच्च सीमाओं सहित पूर्णांक समीकरण के हल</h3>
+    <p><strong>प्रश्न:</strong> \(x_1 + x_2 + x_3 + x_4 = 20\) के पूर्णांक हलों की संख्या ज्ञात कीजिए जबकि \(x_1 \ge 2\), \(x_2 \ge 1\), \(0 \le x_3 \le 6\), और \(0 \le x_4 \le 8\) है।</p>
+    <p><strong>हल:</strong> \(y_1 = x_1 - 2 \ge 0\), \(y_2 = x_2 - 1 \ge 0\), \(y_3 = x_3 \ge 0\), और \(y_4 = x_4 \ge 0\) रखकर निम्न सीमाओं को समायोजित करें। समीकरण बनता है:</p>
+    \[ y_1 + y_2 + y_3 + y_4 = 17, \quad y_3 \le 6, \; y_4 \le 8 \]
+    <p>उच्च सीमा के बिना कुल ऋणेतर हल: \(\binom{17+4-1}{4-1} = \binom{20}{3} = 1140\)।</p>
+    <p>मान लें \(A\) उन हलों का समुच्चय है जो \(y_3 \le 6\) का उल्लंघन करते हैं (अर्थात \(y_3 \ge 7\)) और \(B\) उन हलों का समुच्चय है जो \(y_4 \le 8\) का उल्लंघन करते हैं (अर्थात \(y_4 \ge 9\)):</p>
+    <ul>
+      <li>\(|A|\) के लिए: \(y_3 = 7 + z_3\) (\(z_3 \ge 0\)) रखने पर \(y_1 + y_2 + z_3 + y_4 = 10\), अतः \(|A| = \binom{13}{3} = 286\)।</li>
+      <li>\(|B|\) के लिए: \(y_4 = 9 + z_4\) (\(z_4 \ge 0\)) रखने पर \(y_1 + y_2 + y_3 + z_4 = 8\), अतः \(|B| = \binom{11}{3} = 165\)।</li>
+      <li>\(|A \cap B|\) के लिए: \(y_3 \ge 7\) और \(y_4 \ge 9\) से शेष योग \(17 - 7 - 9 = 1\) बचता है, अतः \(|A \cap B| = \binom{1+4-1}{3} = \binom{4}{3} = 4\)।</li>
+    </ul>
+    <p>समावेश-अपवर्जन से \(|A \cup B| = 286 + 165 - 4 = 447\)। अतः वैध हल \(= 1140 - 447 = 693\)।</p>
+  </article>
+
+  <!-- EX 5: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 5: Grouping and Distributing Distinct Objects</h3>
+    <p><strong>Problem:</strong> In how many ways can \(9\) distinct books be distributed among \(3\) students such that one student receives \(5\) books and the other two receive \(2\) books each?</p>
+    <p><strong>Solution:</strong> First partition the \(9\) distinct books into unlabeled groups of sizes \(5, 2, 2\). Because two groups have equal size \(2\), we divide by \(2!\):</p>
+    \[ \frac{9!}{5! \, 2! \, 2! \, 2!} = \frac{362880}{120 \times 8} = 378 \]
+    <p>Next, distribute these \(3\) distinct-content bundles to the \(3\) distinct students in \(3! = 6\) ways. Total ways:</p>
+    \[ 378 \times 6 = 2268 \]
+  </article>
+
+  <!-- EX 5: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 5: भिन्न वस्तुओं का समूहन और वितरण</h3>
+    <p><strong>प्रश्न:</strong> \(9\) भिन्न पुस्तकों को \(3\) विद्यार्थियों में कितने तरीकों से बाँटा जा सकता है कि एक विद्यार्थी को \(5\) पुस्तकें और शेष दोनों विद्यार्थियों को \(2\)-\(2\) पुस्तकें मिलें?</p>
+    <p><strong>हल:</strong> पहले \(9\) भिन्न पुस्तकों को \(5, 2, 2\) आकार के अचिह्नित समूहों में विभाजित करें। चूँकि दो समूहों का आकार समान (\(2\)) है, इसलिए \(2!\) से भाग दें:</p>
+    \[ \frac{9!}{5! \, 2! \, 2! \, 2!} = \frac{362880}{120 \times 8} = 378 \]
+    <p>अब इन \(3\) भिन्न-सामग्री वाले समूहों को \(3\) भिन्न विद्यार्थियों को \(3! = 6\) तरीकों से बाँटें। कुल तरीके:</p>
+    \[ 378 \times 6 = 2268 \]
+  </article>
+
+  <!-- EX 6: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 6: Bijections with Bounded Fixed Points (Derangements)</h3>
+    <p><strong>Problem:</strong> Let \(A = \{1, 2, 3, 4, 5\}\). Find the number of bijections \(f: A \to A\) such that \(f(x) = x\) for at most two elements \(x \in A\).</p>
+    <p><strong>Solution:</strong> Count directly by the exact number of fixed points \(k \in \{0, 1, 2\}\):</p>
+    <ul>
+      <li>\(k = 0\) (no fixed points): \(D_5 = 44\).</li>
+      <li>\(k = 1\) (one fixed point): choose \(1\) fixed element in \(\binom{5}{1} = 5\) ways and derange the remaining \(4\) in \(D_4 = 9\) ways \(\implies 5 \times 9 = 45\).</li>
+      <li>\(k = 2\) (two fixed points): choose \(2\) fixed elements in \(\binom{5}{2} = 10\) ways and derange the remaining \(3\) in \(D_3 = 2\) ways \(\implies 10 \times 2 = 20\).</li>
+    </ul>
+    <p>Total \(= 44 + 45 + 20 = 109\).</p>
+  </article>
+
+  <!-- EX 6: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 6: सीमित स्थिर बिंदुओं वाले एकैकी आच्छादक फलन (अव्यवस्था)</h3>
+    <p><strong>प्रश्न:</strong> मान लें \(A = \{1, 2, 3, 4, 5\}\) है। ऐसे एकैकी आच्छादक फलनों \(f: A \to A\) की संख्या ज्ञात कीजिए जिनमें अधिकतम दो अवयवों \(x \in A\) के लिए \(f(x) = x\) हो।</p>
+    <p><strong>हल:</strong> स्थिर बिंदुओं की ठीक संख्या \(k \in \{0, 1, 2\}\) के अनुसार सीधी गणना करें:</p>
+    <ul>
+      <li>\(k = 0\) (कोई स्थिर बिंदु नहीं): \(D_5 = 44\)।</li>
+      <li>\(k = 1\) (एक स्थिर बिंदु): \(\binom{5}{1} = 5\) तरीकों से \(1\) स्थिर अवयव चुनें और शेष \(4\) को \(D_4 = 9\) तरीकों से अव्यवस्थित करें \(\implies 5 \times 9 = 45\)।</li>
+      <li>\(k = 2\) (दो स्थिर बिंदु): \(\binom{5}{2} = 10\) तरीकों से \(2\) स्थिर अवयव चुनें और शेष \(3\) को \(D_3 = 2\) तरीकों से अव्यवस्थित करें \(\implies 10 \times 2 = 20\)।</li>
+    </ul>
+    <p>कुल संख्या \(= 44 + 45 + 20 = 109\)।</p>
+  </article>
+
+  <!-- EX 7: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 7: Dictionary Rank with Repeated Letters</h3>
+    <p><strong>Problem:</strong> If all permutations of the letters of the word <code>SUCCESS</code> are arranged in alphabetical (dictionary) order, find the rank of <code>SUCCESS</code>.</p>
+    <p><strong>Solution:</strong> The multiset of letters in alphabetical order is \(\{C, C, E, S, S, S, U\}\) (\(7\) letters).</p>
+    <ol>
+      <li><strong>First letter \(S\):</strong> Words starting with \(C\) or \(E\) come before \(S\):
+        <ul>
+          <li>Starts with \(C\) (remaining \(C, E, S, S, S, U\)): \(\frac{6!}{3!} = 120\).</li>
+          <li>Starts with \(E\) (remaining \(C, C, S, S, S, U\)): \(\frac{6!}{2!3!} = 60\).</li>
+        </ul>
+      </li>
+      <li><strong>Fix \(S\); second letter \(U\):</strong> Remaining letters are \(\{C, C, E, S, S, U\}\). Prefixes before \(SU\) are \(SC\), \(SE\), and \(SS\):
+        <ul>
+          <li>\(SC\dots\) (remaining \(C, E, S, S, U\)): \(\frac{5!}{2!} = 60\).</li>
+          <li>\(SE\dots\) (remaining \(C, C, S, S, U\)): \(\frac{5!}{2!2!} = 30\).</li>
+          <li>\(SS\dots\) (remaining \(C, C, E, S, U\)): \(\frac{5!}{2!} = 60\).</li>
+        </ul>
+      </li>
+      <li><strong>Fix \(SU\):</strong> Remaining \(\{C, C, E, S, S\}\). The next target letters \(C\), \(C\), \(E\), \(S\), \(S\) are already in alphabetical order at each step, so \(0\) words precede them.</li>
+    </ol>
+    <p>Rank \(= 120 + 60 + 60 + 30 + 60 + 1 = 331\).</p>
+  </article>
+
+  <!-- EX 7: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 7: पुनरावृत्त अक्षरों के साथ शब्दकोश क्रम (Rank)</h3>
+    <p><strong>प्रश्न:</strong> यदि शब्द <code>SUCCESS</code> के अक्षरों के सभी क्रमचयों को वर्णानुक्रम (शब्दकोश क्रम) में व्यवस्थित किया जाए, तो <code>SUCCESS</code> का क्रम (rank) ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> वर्णानुक्रम में अक्षरों का बहुसमुच्चय \(\{C, C, E, S, S, S, U\}\) (\(7\) अक्षर) है।</p>
+    <ol>
+      <li><strong>पहला अक्षर \(S\):</strong> \(C\) या \(E\) से शुरू होने वाले शब्द \(S\) से पहले आते हैं:
+        <ul>
+          <li>\(C\) से प्रारंभ (शेष \(C, E, S, S, S, U\)): \(\frac{6!}{3!} = 120\)।</li>
+          <li>\(E\) से प्रारंभ (शेष \(C, C, S, S, S, U\)): \(\frac{6!}{2!3!} = 60\)।</li>
+        </ul>
+      </li>
+      <li><strong>\(S\) स्थिर; दूसरा अक्षर \(U\):</strong> शेष अक्षर \(\{C, C, E, S, S, U\}\) हैं। \(SU\) से पहले आने वाले उपसर्ग \(SC\), \(SE\) और \(SS\) हैं:
+        <ul>
+          <li>\(SC\dots\) (शेष \(C, E, S, S, U\)): \(\frac{5!}{2!} = 60\)।</li>
+          <li>\(SE\dots\) (शेष \(C, C, S, S, U\)): \(\frac{5!}{2!2!} = 30\)।</li>
+          <li>\(SS\dots\) (शेष \(C, C, E, S, U\)): \(\frac{5!}{2!} = 60\)।</li>
+        </ul>
+      </li>
+      <li><strong>\(SU\) स्थिर:</strong> शेष \(\{C, C, E, S, S\}\)। अगले लक्ष्य अक्षर \(C\), \(C\), \(E\), \(S\), \(S\) प्रत्येक चरण में पहले से ही वर्णानुक्रम में सबसे छोटे हैं, अतः उनसे पहले \(0\) शब्द हैं।</li>
+    </ol>
+    <p>क्रम \(= 120 + 60 + 60 + 30 + 60 + 1 = 331\)।</p>
+  </article>
+
+  <!-- EX 8: EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex8" data-tutorial-language="english">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Example 8: Geometric Counting with Collinear Points</h3>
+    <p><strong>Problem:</strong> In a plane there are \(10\) points, of which \(4\) are collinear on a line \(L\) and no other \(3\) points are collinear. Find (a) the number of distinct straight lines formed, and (b) the number of triangles formed with vertices among these \(10\) points.</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>(a) Straight lines:</strong> Any \(2\) points determine a line, but the \(\binom{4}{2} = 6\) pairs on \(L\) all determine the same line \(L\). Hence:</p>
+    \[ \binom{10}{2} - \binom{4}{2} + 1 = 45 - 6 + 1 = 40 \]
+    <p><strong>(b) Triangles:</strong> Any \(3\) non-collinear points form a triangle, so subtract the \(\binom{4}{3}\) collinear triples on \(L\):</p>
+    \[ \binom{10}{3} - \binom{4}{3} = 120 - 4 = 116 \]
+  </article>
+
+  <!-- EX 8: HI -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex8" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>उदाहरण 8: संरेख बिंदुओं के साथ ज्यामितीय गणना</h3>
+    <p><strong>प्रश्न:</strong> एक समतल में \(10\) बिंदु हैं, जिनमें से \(4\) बिंदु एक रेखा \(L\) पर संरेख हैं और कोई अन्य \(3\) बिंदु संरेख नहीं हैं। ज्ञात कीजिए: (a) बनने वाली भिन्न सरल रेखाओं की संख्या, और (b) इन \(10\) बिंदुओं को शीर्ष मानकर बनने वाले त्रिभुजों की संख्या।</p>
+    <p><strong>हल:</strong></p>
+    <p><strong>(a) सरल रेखाएँ:</strong> कोई भी \(2\) बिंदु एक रेखा निर्धारित करते हैं, परंतु \(L\) पर स्थित \(\binom{4}{2} = 6\) युग्म एक ही रेखा \(L\) देते हैं। अतः:</p>
+    \[ \binom{10}{2} - \binom{4}{2} + 1 = 45 - 6 + 1 = 40 \]
+    <p><strong>(b) त्रिभुज:</strong> कोई भी \(3\) असंरेख बिंदु एक त्रिभुज बनाते हैं, अतः \(L\) पर स्थित \(\binom{4}{3}\) संरेख त्रिकों को घटाएँ:</p>
+    \[ \binom{10}{3} - \binom{4}{3} = 120 - 4 = 116 \]
+  </article>
+
+  <!-- ==================== 4. PRACTICE QUESTIONS ==================== -->
+  <h2>JEE Advanced Practice Questions / JEE Advanced अभ्यास प्रश्न</h2>
+  <p><em>Response Rules:</em> Questions 1–6 are Single-Correct (exactly one option is correct). Questions 7–10 are Multiple-Correct (one or more than one option may be correct). Questions 11–14 are Numerical Value (exact integer answer). Questions 15–16 test Matching and Case Analysis.</p>
+  <p lang="hi"><em>उत्तर नियम:</em> प्रश्न 1–6 एकल-सही (ठीक एक विकल्प सही) हैं। प्रश्न 7–10 बहु-सही (एक या एक से अधिक विकल्प सही) हैं। प्रश्न 11–14 संख्यात्मक मान (सटीक पूर्णांक उत्तर) हैं। प्रश्न 15–16 सुमेलन तथा स्थिति-विश्लेषण पर आधारित हैं।</p>
+
+  <!-- Q1 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 1 &nbsp;|&nbsp; Single Correct &nbsp;|&nbsp; Difficulty: Easy-Medium</div>
+    <p>How many \(4\)-digit even numbers strictly greater than \(3000\) can be formed using the digits \(\{0, 1, 2, 3, 4, 5\}\) without repetition?</p>
+    <p>(A) \(84\) &emsp; (B) \(96\) &emsp; (C) \(108\) &emsp; (D) \(120\)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(96\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The thousands digit \(d_1 \in \{3, 4, 5\}\), and the units digit \(d_4 \in \{0, 2, 4\}\). Since \(4\) appears in both sets, split by \(d_1\):</p>
+      <ul>
+        <li>If \(d_1 = 4\): \(d_4 \in \{0, 2\}\) (\(2\) choices). Remaining \(2\) middle positions take \(4 \times 3 = 12\) ways. Count \(= 1 \times 2 \times 12 = 24\).</li>
+        <li>If \(d_1 \in \{3, 5\}\) (\(2\) choices): \(d_4 \in \{0, 2, 4\}\) (\(3\) choices). Remaining \(2\) positions take \(4 \times 3 = 12\) ways. Count \(= 2 \times 3 \times 12 = 72\).</li>
+      </ul>
+      <p>Total \(= 24 + 72 = 96\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 1 &nbsp;|&nbsp; एकल सही &nbsp;|&nbsp; स्तर: सरल-मध्यम</div>
+    <p>अंकों \(\{0, 1, 2, 3, 4, 5\}\) का बिना पुनरावृत्ति उपयोग करते हुए \(3000\) से पूर्णतः बड़ी कितनी \(4\)-अंकीय सम संख्याएँ बनाई जा सकती हैं?</p>
+    <p>(A) \(84\) &emsp; (B) \(96\) &emsp; (C) \(108\) &emsp; (D) \(120\)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(96\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> हजारवाँ अंक \(d_1 \in \{3, 4, 5\}\) तथा इकाई अंक \(d_4 \in \{0, 2, 4\}\) है। चूँकि \(4\) दोनों में है, अतः \(d_1\) के अनुसार स्थितियाँ बनाएँ:</p>
+      <ul>
+        <li>यदि \(d_1 = 4\): \(d_4 \in \{0, 2\}\) (\(2\) विकल्प)। शेष \(2\) मध्य स्थानों के लिए \(4 \times 3 = 12\) तरीके। संख्या \(= 1 \times 2 \times 12 = 24\)।</li>
+        <li>यदि \(d_1 \in \{3, 5\}\) (\(2\) विकल्प): \(d_4 \in \{0, 2, 4\}\) (\(3\) विकल्प)। शेष \(2\) स्थानों के लिए \(4 \times 3 = 12\) तरीके। संख्या \(= 2 \times 3 \times 12 = 72\)।</li>
+      </ul>
+      <p>कुल संख्या \(= 24 + 72 = 96\)।</p>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 2 &nbsp;|&nbsp; Single Correct &nbsp;|&nbsp; Difficulty: Hard</div>
+    <p>Five married couples are to be seated around a circular table such that men and women alternate, and no husband sits next to his own wife. In how many ways can they be seated?</p>
+    <p>(A) \(288\) &emsp; (B) \(312\) &emsp; (C) \(336\) &emsp; (D) \(360\)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(312\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Seat the \(5\) husbands \(M_1, M_2, M_3, M_4, M_5\) around the circle in \((5-1)! = 24\) ways. Label the \(5\) gaps clockwise as \(g_1, g_2, g_3, g_4, g_5\), where \(g_i\) lies between \(M_i\) and \(M_{i+1}\) (mod \(5\)). Each wife \(W_i\) is forbidden from \(g_i\) and \(g_{i-1}\).</p>
+      <p>By Inclusion-Exclusion on the \(10\) forbidden husband-wife adjacencies (arranged in a \(10\)-cycle where no two chosen adjacencies can share a person, giving \(\frac{10}{10-k}\binom{10-k}{k}\) ways to choose \(k\) incompatible pairs):</p>
+      \[ 5! - 10 \cdot 4! + 35 \cdot 3! - 50 \cdot 2! + 25 \cdot 1! - 2 \cdot 0! = 120 - 240 + 210 - 100 + 25 - 2 = 13 \]
+      <p>Total valid seatings \(= 24 \times 13 = 312\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 2 &nbsp;|&nbsp; एकल सही &nbsp;|&nbsp; स्तर: कठिन</div>
+    <p>पाँच विवाहित जोड़ों को एक वृत्ताकार मेज के चारों ओर इस प्रकार बैठाना है कि पुरुष और महिलाएँ एकांतर क्रम में बैठें तथा कोई भी पति अपनी पत्नी के बगल में न बैठे। ऐसा कितने तरीकों से किया जा सकता है?</p>
+    <p>(A) \(288\) &emsp; (B) \(312\) &emsp; (C) \(336\) &emsp; (D) \(360\)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(312\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(5\) पतियों \(M_1, M_2, M_3, M_4, M_5\) को वृत्त के चारों ओर \((5-1)! = 24\) तरीकों से बैठाएँ। दक्षिणावर्त \(5\) अंतरालों को \(g_1, g_2, g_3, g_4, g_5\) नाम दें, जहाँ \(g_i\), \(M_i\) और \(M_{i+1}\) (mod \(5\)) के बीच है। प्रत्येक पत्नी \(W_i\) के लिए \(g_i\) और \(g_{i-1}\) वर्जित हैं।</p>
+      <p>\(10\) वर्जित पति-पत्नी आसन्नताओं पर समावेश-अपवर्जन लगाने से (\(k\) असंयुक्त वर्जित युग्म चुनने के \(\frac{10}{10-k}\binom{10-k}{k}\) तरीके):</p>
+      \[ 5! - 10 \cdot 4! + 35 \cdot 3! - 50 \cdot 2! + 25 \cdot 1! - 2 \cdot 0! = 120 - 240 + 210 - 100 + 25 - 2 = 13 \]
+      <p>कुल वैध व्यवस्थाएँ \(= 24 \times 13 = 312\)।</p>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 3 &nbsp;|&nbsp; Single Correct &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>Find the number of non-negative integer solutions to the equation \(x_1 + x_2 + x_3 + 2x_4 = 12\).</p>
+    <p>(A) \(231\) &emsp; (B) \(252\) &emsp; (C) \(276\) &emsp; (D) \(286\)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(252\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Here \(x_4 \in \{0, 1, 2, 3, 4, 5, 6\}\). For \(x_4 = k\), \(x_1 + x_2 + x_3 = 12 - 2k\) has \(\binom{14 - 2k}{2}\) non-negative integer solutions. Summing over \(k = 0, 1, \dots, 6\):</p>
+      \[ \binom{14}{2} + \binom{12}{2} + \binom{10}{2} + \binom{8}{2} + \binom{6}{2} + \binom{4}{2} + \binom{2}{2} = 91 + 66 + 45 + 28 + 15 + 6 + 1 = 252 \]
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 3 &nbsp;|&nbsp; एकल सही &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>समीकरण \(x_1 + x_2 + x_3 + 2x_4 = 12\) के ऋणेतर पूर्णांक हलों की संख्या ज्ञात कीजिए।</p>
+    <p>(A) \(231\) &emsp; (B) \(252\) &emsp; (C) \(276\) &emsp; (D) \(286\)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(252\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> यहाँ \(x_4 \in \{0, 1, 2, 3, 4, 5, 6\}\) है। \(x_4 = k\) के लिए \(x_1 + x_2 + x_3 = 12 - 2k\) के \(\binom{14 - 2k}{2}\) ऋणेतर पूर्णांक हल हैं। \(k = 0, 1, \dots, 6\) का योग:</p>
+      \[ \binom{14}{2} + \binom{12}{2} + \binom{10}{2} + \binom{8}{2} + \binom{6}{2} + \binom{4}{2} + \binom{2}{2} = 91 + 66 + 45 + 28 + 15 + 6 + 1 = 252 \]
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 4 &nbsp;|&nbsp; Single Correct &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>How many \(6\)-element subsets of \(S = \{1, 2, 3, \dots, 15\}\) contain no two consecutive integers?</p>
+    <p>(A) \(126\) &emsp; (B) \(210\) &emsp; (C) \(252\) &emsp; (D) \(330\)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(210\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Let the chosen subset be \(a_1 &lt; a_2 &lt; \dots &lt; a_6\) with \(a_{i+1} - a_i \ge 2\). Define \(b_i = a_i - (i - 1)\). Then \(1 \le b_1 &lt; b_2 &lt; \dots &lt; b_6 \le 15 - 5 = 10\). This is a bijection with \(6\)-element subsets of \(\{1, 2, \dots, 10\}\), giving \(\binom{10}{6} = \binom{10}{4} = 210\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 4 &nbsp;|&nbsp; एकल सही &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>समुच्चय \(S = \{1, 2, 3, \dots, 15\}\) के ऐसे कितने \(6\)-अवयवी उपसमुच्चय हैं जिनमें कोई भी दो क्रमागत पूर्णांक नहीं हैं?</p>
+    <p>(A) \(126\) &emsp; (B) \(210\) &emsp; (C) \(252\) &emsp; (D) \(330\)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(210\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> मान लें चुना गया उपसमुच्चय \(a_1 &lt; a_2 &lt; \dots &lt; a_6\) है जहाँ \(a_{i+1} - a_i \ge 2\) है। \(b_i = a_i - (i - 1)\) परिभाषित करें। तब \(1 \le b_1 &lt; b_2 &lt; \dots &lt; b_6 \le 15 - 5 = 10\)। यह \(\{1, 2, \dots, 10\}\) के \(6\)-अवयवी उपसमुच्चयों के साथ एकैकी संगति है, जिससे \(\binom{10}{6} = \binom{10}{4} = 210\) प्राप्त होता है।</p>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 5 &nbsp;|&nbsp; Single Correct &nbsp;|&nbsp; Difficulty: Hard</div>
+    <p>How many strictly increasing functions \(f: \{1, 2, 3, 4\} \to \{1, 2, 3, 4, 5, 6, 7\}\) satisfy \(f(i) \neq i\) for all \(i \in \{1, 2, 3, 4\}\)?</p>
+    <p>(A) \(10\) &emsp; (B) \(15\) &emsp; (C) \(20\) &emsp; (D) \(35\)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(15\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since \(f(1) \ge 1\) and \(f(1) \neq 1\), we must have \(f(1) \ge 2\). Because \(f\) is strictly increasing, \(f(2) \ge f(1)+1 \ge 3 &gt; 2\), \(f(3) \ge 4 &gt; 3\), and \(f(4) \ge 5 &gt; 4\). Thus \(f(1) \ge 2\) automatically guarantees \(f(i) \neq i\) for all \(i\). Every strictly increasing function is uniquely determined by choosing \(4\) distinct values from \(\{2, 3, 4, 5, 6, 7\}\), which can be done in \(\binom{6}{4} = 15\) ways.</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 5 &nbsp;|&nbsp; एकल सही &nbsp;|&nbsp; स्तर: कठिन</div>
+    <p>ऐसे कितने निरंतर वर्धमान (strictly increasing) फलन \(f: \{1, 2, 3, 4\} \to \{1, 2, 3, 4, 5, 6, 7\}\) हैं जो सभी \(i \in \{1, 2, 3, 4\}\) के लिए \(f(i) \neq i\) को संतुष्ट करते हैं?</p>
+    <p>(A) \(10\) &emsp; (B) \(15\) &emsp; (C) \(20\) &emsp; (D) \(35\)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(15\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> चूँकि \(f(1) \ge 1\) और \(f(1) \neq 1\), अतः \(f(1) \ge 2\) होना चाहिए। चूँकि \(f\) निरंतर वर्धमान है, इसलिए \(f(2) \ge f(1)+1 \ge 3 &gt; 2\), \(f(3) \ge 4 &gt; 3\), और \(f(4) \ge 5 &gt; 4\)। अतः \(f(1) \ge 2\) स्वतः ही सभी \(i\) के लिए \(f(i) \neq i\) सुनिश्चित करता है। प्रत्येक निरंतर वर्धमान फलन \(\{2, 3, 4, 5, 6, 7\}\) में से \(4\) भिन्न मान चुनने से अद्वितीय रूप से निर्धारित होता है, जो \(\binom{6}{4} = 15\) तरीकों से किया जा सकता है।</p>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 6 &nbsp;|&nbsp; Single Correct &nbsp;|&nbsp; Difficulty: Medium-Hard</div>
+    <p>How many \(5\)-digit natural numbers have their digits in non-decreasing order from left to right (for example, \(12258\))?</p>
+    <p>(A) \(1287\) &emsp; (B) \(2002\) &emsp; (C) \(715\) &emsp; (D) \(495\)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(1287\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Let the digits be \(d_1 \le d_2 \le d_3 \le d_4 \le d_5\). Since it is a \(5\)-digit number, \(d_1 \ge 1\), so all \(5\) digits belong to \(\{1, 2, \dots, 9\}\). Each non-decreasing \(5\)-tuple corresponds to choosing \(5\) digits from \(9\) with repetition allowed (equivalent to \(c_1 + c_2 + \dots + c_9 = 5\), where \(c_k\) is the frequency of digit \(k\)). Count \(= \binom{9+5-1}{5} = \binom{13}{5} = 1287\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 6 &nbsp;|&nbsp; एकल सही &nbsp;|&nbsp; स्तर: मध्यम-कठिन</div>
+    <p>ऐसी कितनी \(5\)-अंकीय प्राकृत संख्याएँ हैं जिनके अंक बाएँ से दाएँ अ-ह्रासमान (non-decreasing) क्रम में हैं (उदाहरण के लिए, \(12258\))?</p>
+    <p>(A) \(1287\) &emsp; (B) \(2002\) &emsp; (C) \(715\) &emsp; (D) \(495\)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(1287\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> मान लें अंक \(d_1 \le d_2 \le d_3 \le d_4 \le d_5\) हैं। चूँकि यह \(5\)-अंकीय संख्या है, अतः \(d_1 \ge 1\), अर्थात सभी \(5\) अंक \(\{1, 2, \dots, 9\}\) में हैं। प्रत्येक अ-ह्रासमान \(5\)-युग्म \(9\) अंकों में से पुनरावृत्ति सहित \(5\) अंक चुनने के समतुल्य है (\(c_1 + \dots + c_9 = 5\))। संख्या \(= \binom{9+5-1}{5} = \binom{13}{5} = 1287\)।</p>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 7 &nbsp;|&nbsp; Multiple Correct (One or More than One) &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>Consider all \(6\)-letter arrangements of the word <code>BANANA</code>. Which of the following statements is/are correct?</p>
+    <ul>
+      <li>(A) The number of arrangements in which no two \(A\)'s are adjacent is \(12\).</li>
+      <li>(B) The number of arrangements in which the two \(N\)'s are together and the three \(A\)'s are together is \(6\).</li>
+      <li>(C) The number of arrangements starting with \(A\) and ending with \(N\) is \(12\).</li>
+      <li>(D) The number of arrangements in which \(B\) appears to the left of both \(N\)'s is \(30\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Total arrangements \(= \frac{6!}{3!2!} = 60\).</p>
+      <ul>
+        <li><strong>(A)</strong> Arrange \(B, N, N\) in \(\frac{3!}{2!} = 3\) ways; choose \(3\) of the \(4\) gaps for the \(3\) identical \(A\)'s in \(\binom{4}{3} = 4\) ways. Total \(= 3 \times 4 = 12\). (Correct)</li>
+        <li><strong>(B)</strong> Bundle \((NN)\), \((AAA)\), and \(B\): \(3\) distinct units give \(3! = 6\). (Correct)</li>
+        <li><strong>(C)</strong> Fix \(A\) at the start and \(N\) at the end; remaining \(\{A, A, N, B\}\) arrange in \(\frac{4!}{2!} = 12\) ways. (Correct)</li>
+        <li><strong>(D)</strong> By symmetry among the \(3\) positions occupied by \(B, N, N\), \(B\) is leftmost in \(\frac{1}{3}\) of all arrangements: \(\frac{60}{3} = 20 \neq 30\). (Incorrect)</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 7 &nbsp;|&nbsp; बहु-सही (एक या अधिक) &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>शब्द <code>BANANA</code> की सभी \(6\)-अक्षरीय व्यवस्थाओं पर विचार कीजिए। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+    <ul>
+      <li>(A) ऐसी व्यवस्थाओं की संख्या \(12\) है जिनमें कोई दो \(A\) पास-पास नहीं हैं।</li>
+      <li>(B) ऐसी व्यवस्थाओं की संख्या \(6\) है जिनमें दोनों \(N\) साथ हैं और तीनों \(A\) साथ हैं।</li>
+      <li>(C) \(A\) से प्रारंभ और \(N\) पर समाप्त होने वाली व्यवस्थाओं की संख्या \(12\) है।</li>
+      <li>(D) ऐसी व्यवस्थाओं की संख्या \(30\) है जिनमें \(B\) दोनों \(N\) के बाईं ओर आता है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> कुल व्यवस्थाएँ \(= \frac{6!}{3!2!} = 60\)।</p>
+      <ul>
+        <li><strong>(A)</strong> \(B, N, N\) को \(\frac{3!}{2!} = 3\) तरीकों से व्यवस्थित करें; \(4\) अंतरालों में से \(3\) में \(A\) रखें: \(\binom{4}{3} = 4\)। कुल \(= 3 \times 4 = 12\)। (सही)</li>
+        <li><strong>(B)</strong> \((NN)\), \((AAA)\), और \(B\) के बंडल बनाएँ: \(3\) भिन्न इकाइयाँ \(3! = 6\) तरीके देती हैं। (सही)</li>
+        <li><strong>(C)</strong> प्रारंभ में \(A\) और अंत में \(N\) स्थिर करें; शेष \(\{A, A, N, B\}\) के \(\frac{4!}{2!} = 12\) तरीके हैं। (सही)</li>
+        <li><strong>(D)</strong> \(B, N, N\) के \(3\) स्थानों में सममिति से \(B\) सबसे बाईं ओर \(\frac{1}{3}\) व्यवस्थाओं में होगा: \(\frac{60}{3} = 20 \neq 30\)। (गलत)</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 8 &nbsp;|&nbsp; Multiple Correct (One or More than One) &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>A committee of \(5\) persons is to be formed from \(6\) men and \(4\) women. Which of the following statements is/are correct?</p>
+    <ul>
+      <li>(A) The number of committees with at least \(2\) women is \(186\).</li>
+      <li>(B) If a particular man \(M_1\) and a particular woman \(W_1\) refuse to serve together, the number of valid committees is \(196\).</li>
+      <li>(C) The number of committees having a majority of women is \(60\).</li>
+      <li>(D) The number of ways to form a committee of \(5\) with at least \(1\) woman and designate one of its members as Chairperson is \(1230\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Total committees without restriction \(= \binom{10}{5} = 252\).</p>
+      <ul>
+        <li><strong>(A)</strong> Subtract \(0\) women (\(\binom{6}{5} = 6\)) and \(1\) woman (\(\binom{6}{4}\binom{4}{1} = 60\)): \(252 - 66 = 186\). (Correct)</li>
+        <li><strong>(B)</strong> Subtract committees containing both \(M_1\) and \(W_1\): \(252 - \binom{8}{3} = 252 - 56 = 196\). (Correct)</li>
+        <li><strong>(C)</strong> Majority of women means \(3\) or \(4\) women: \(\binom{4}{3}\binom{6}{2} + \binom{4}{4}\binom{6}{1} = 60 + 6 = 66 \neq 60\). (Incorrect)</li>
+        <li><strong>(D)</strong> Committees with \(\ge 1\) woman \(= 252 - 6 = 246\); choosing a Chairperson from the \(5\) members gives \(246 \times 5 = 1230\). (Correct)</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 8 &nbsp;|&nbsp; बहु-सही (एक या अधिक) &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>\(6\) पुरुषों और \(4\) महिलाओं में से \(5\) व्यक्तियों की एक समिति बनानी है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+    <ul>
+      <li>(A) कम से कम \(2\) महिलाओं वाली समितियों की संख्या \(186\) है।</li>
+      <li>(B) यदि एक विशेष पुरुष \(M_1\) और एक विशेष महिला \(W_1\) साथ काम करने से मना करते हैं, तो वैध समितियों की संख्या \(196\) है।</li>
+      <li>(C) महिलाओं के बहुमत वाली समितियों की संख्या \(60\) है।</li>
+      <li>(D) कम से कम \(1\) महिला वाली \(5\) सदस्यों की समिति बनाकर उनमें से एक को अध्यक्ष चुनने के तरीके \(1230\) हैं।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> बिना किसी प्रतिबंध के कुल समितियाँ \(= \binom{10}{5} = 252\)।</p>
+      <ul>
+        <li><strong>(A)</strong> \(0\) महिला (\(\binom{6}{5} = 6\)) और \(1\) महिला (\(\binom{6}{4}\binom{4}{1} = 60\)) घटाएँ: \(252 - 66 = 186\)। (सही)</li>
+        <li><strong>(B)</strong> \(M_1\) और \(W_1\) दोनों वाली समितियाँ घटाएँ: \(252 - \binom{8}{3} = 252 - 56 = 196\)। (सही)</li>
+        <li><strong>(C)</strong> महिलाओं का बहुमत अर्थात \(3\) या \(4\) महिलाएँ: \(\binom{4}{3}\binom{6}{2} + \binom{4}{4}\binom{6}{1} = 60 + 6 = 66 \neq 60\)। (गलत)</li>
+        <li><strong>(D)</strong> \(\ge 1\) महिला वाली समितियाँ \(= 252 - 6 = 246\); \(5\) सदस्यों में से अध्यक्ष चुनने पर \(246 \times 5 = 1230\)। (सही)</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 9 &nbsp;|&nbsp; Multiple Correct (One or More than One) &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>Let \(A = \{1, 2, 3, 4\}\) and \(B = \{a, b, c\}\). Which of the following statements about functions \(f: A \to B\) is/are correct?</p>
+    <ul>
+      <li>(A) The total number of functions from \(A\) to \(B\) is \(81\).</li>
+      <li>(B) The number of onto (surjective) functions from \(A\) to \(B\) is \(36\).</li>
+      <li>(C) The number of functions satisfying \(f(1) \neq a\) and \(f(2) \neq b\) is \(36\).</li>
+      <li>(D) The number of one-to-one (injective) functions from \(A\) to \(B\) is \(24\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <ul>
+        <li><strong>(A)</strong> Each of the \(4\) domain elements has \(3\) choices: \(3^4 = 81\). (Correct)</li>
+        <li><strong>(B)</strong> Onto functions \(= 3^4 - \binom{3}{1}2^4 + \binom{3}{2}1^4 = 81 - 48 + 3 = 36\). (Correct)</li>
+        <li><strong>(C)</strong> \(f(1)\) has \(2\) choices, \(f(2)\) has \(2\) choices, \(f(3)\) and \(f(4)\) have \(3\) each: \(2 \times 2 \times 3 \times 3 = 36\). (Correct)</li>
+        <li><strong>(D)</strong> Since \(|A| = 4 &gt; 3 = |B|\), no injective function exists (count \(= 0\)). (Incorrect)</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 9 &nbsp;|&nbsp; बहु-सही (एक या अधिक) &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>मान लें \(A = \{1, 2, 3, 4\}\) और \(B = \{a, b, c\}\) हैं। फलनों \(f: A \to B\) के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+    <ul>
+      <li>(A) \(A\) से \(B\) पर कुल फलनों की संख्या \(81\) है।</li>
+      <li>(B) \(A\) से \(B\) पर आच्छादक (onto) फलनों की संख्या \(36\) है।</li>
+      <li>(C) \(f(1) \neq a\) और \(f(2) \neq b\) को संतुष्ट करने वाले फलनों की संख्या \(36\) है।</li>
+      <li>(D) \(A\) से \(B\) पर एकैकी (one-to-one) फलनों की संख्या \(24\) है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <ul>
+        <li><strong>(A)</strong> प्रांत के \(4\) अवयवों में से प्रत्येक के लिए \(3\) विकल्प हैं: \(3^4 = 81\)। (सही)</li>
+        <li><strong>(B)</strong> आच्छादक फलन \(= 3^4 - \binom{3}{1}2^4 + \binom{3}{2}1^4 = 81 - 48 + 3 = 36\)। (सही)</li>
+        <li><strong>(C)</strong> \(f(1)\) के \(2\) विकल्प, \(f(2)\) के \(2\) विकल्प, \(f(3)\) व \(f(4)\) के \(3\)-\(3\) विकल्प: \(2 \times 2 \times 3 \times 3 = 36\)। (सही)</li>
+        <li><strong>(D)</strong> चूँकि \(|A| = 4 &gt; 3 = |B|\), अतः कोई एकैकी फलन संभव नहीं है (संख्या \(= 0\))। (गलत)</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 10 &nbsp;|&nbsp; Multiple Correct (One or More than One) &nbsp;|&nbsp; Difficulty: Hard</div>
+    <p>Consider a regular decagon (\(10\)-sided convex polygon). Which of the following statements is/are correct?</p>
+    <ul>
+      <li>(A) The total number of diagonals is \(35\).</li>
+      <li>(B) The number of triangles formed by its vertices having no side in common with the decagon is \(50\).</li>
+      <li>(C) The number of right-angled triangles formed by its vertices is \(40\).</li>
+      <li>(D) The number of acute-angled triangles formed by its vertices is \(30\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <ul>
+        <li><strong>(A)</strong> Diagonals \(= \binom{10}{2} - 10 = 45 - 10 = 35\). (Correct)</li>
+        <li><strong>(B)</strong> Total triangles \(= \binom{10}{3} = 120\). Triangles with \(2\) polygon sides \(= 10\); with \(1\) polygon side \(= 10 \times (10 - 4) = 60\). Thus \(0\) sides in common \(= 120 - 10 - 60 = 50\). (Correct)</li>
+        <li><strong>(C)</strong> There are \(5\) diameters; each pairs with \(8\) remaining vertices to form a right-angled triangle: \(5 \times 8 = 40\). (Correct)</li>
+        <li><strong>(D)</strong> Obtuse triangles: for any starting vertex \(V_i\) and ending vertex \(V_k\) spanning \(d \in \{2, 3, 4\}\) sides clockwise (less than \(180^\circ\)), any intermediate vertex \(V_j\) gives an obtuse angle at \(V_j\). Count \(= 10 \times (1 + 2 + 3) = 60\). Hence acute triangles \(= 120 - 40 - 60 = 20 \neq 30\). (Incorrect)</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 10 &nbsp;|&nbsp; बहु-सही (एक या अधिक) &nbsp;|&nbsp; स्तर: कठिन</div>
+    <p>एक सम दशभुज (\(10\)-भुजाओं वाले उत्तल बहुभुज) पर विचार कीजिए। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+    <ul>
+      <li>(A) विकर्णों की कुल संख्या \(35\) है।</li>
+      <li>(B) इसके शीर्षों से बनने वाले ऐसे त्रिभुजों की संख्या \(50\) है जिनकी कोई भी भुजा दशभुज के साथ उभयनिष्ठ नहीं है।</li>
+      <li>(C) इसके शीर्षों से बनने वाले समकोण त्रिभुजों की संख्या \(40\) है।</li>
+      <li>(D) इसके शीर्षों से बनने वाले न्यूनकोण त्रिभुजों की संख्या \(30\) है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <ul>
+        <li><strong>(A)</strong> विकर्ण \(= \binom{10}{2} - 10 = 45 - 10 = 35\)। (सही)</li>
+        <li><strong>(B)</strong> कुल त्रिभुज \(= \binom{10}{3} = 120\)। \(2\) उभयनिष्ठ भुजाओं वाले \(= 10\); \(1\) उभयनिष्ठ भुजा वाले \(= 10 \times (10 - 4) = 60\)। अतः \(0\) उभयनिष्ठ भुजा वाले \(= 120 - 10 - 60 = 50\)। (सही)</li>
+        <li><strong>(C)</strong> \(5\) व्यास हैं; प्रत्येक व्यास शेष \(8\) शीर्षों के साथ एक समकोण त्रिभुज बनाता है: \(5 \times 8 = 40\)। (सही)</li>
+        <li><strong>(D)</strong> अधिककोण त्रिभुज: किसी प्रारंभिक शीर्ष \(V_i\) और दक्षिणावर्त \(d \in \{2, 3, 4\}\) भुजाओं की दूरी पर स्थित शीर्ष \(V_k\) के बीच कोई भी मध्यवर्ती शीर्ष \(V_j\) अधिककोण बनाता है। संख्या \(= 10 \times (1 + 2 + 3) = 60\)। अतः न्यूनकोण त्रिभुज \(= 120 - 40 - 60 = 20 \neq 30\)। (गलत)</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 11 &nbsp;|&nbsp; Numerical Value (Integer) &nbsp;|&nbsp; Difficulty: Medium-Hard</div>
+    <p>Find the number of \(4\)-letter words (with or without meaning) that can be formed using the letters of the word <code>MATHEMATICS</code>.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(2454\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The \(11\) letters are \(M(2), A(2), T(2), H(1), E(1), I(1), C(1), S(1)\) — \(8\) distinct letters, \(3\) with multiplicity \(2\).</p>
+      <ul>
+        <li>All \(4\) distinct: \(\binom{8}{4} \times 4! = 70 \times 24 = 1680\).</li>
+        <li>\(2\) alike, \(2\) distinct: \(\binom{3}{1} \times \binom{7}{2} \times \frac{4!}{2!} = 3 \times 21 \times 12 = 756\).</li>
+        <li>\(2\) alike, \(2\) alike: \(\binom{3}{2} \times \frac{4!}{2!2!} = 3 \times 6 = 18\).</li>
+      </ul>
+      <p>Total \(= 1680 + 756 + 18 = 2454\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 11 &nbsp;|&nbsp; संख्यात्मक मान (पूर्णांक) &nbsp;|&nbsp; स्तर: मध्यम-कठिन</div>
+    <p>शब्द <code>MATHEMATICS</code> के अक्षरों का उपयोग करके बनाए जा सकने वाले \(4\)-अक्षरीय शब्दों (सार्थक या निरर्थक) की संख्या ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(2454\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(11\) अक्षर हैं: \(M(2), A(2), T(2), H(1), E(1), I(1), C(1), S(1)\) — \(8\) भिन्न अक्षर, जिनमें से \(3\) दो-दो बार आते हैं।</p>
+      <ul>
+        <li>सभी \(4\) भिन्न: \(\binom{8}{4} \times 4! = 70 \times 24 = 1680\)।</li>
+        <li>\(2\) समान, \(2\) भिन्न: \(\binom{3}{1} \times \binom{7}{2} \times \frac{4!}{2!} = 3 \times 21 \times 12 = 756\)।</li>
+        <li>\(2\) समान, \(2\) समान: \(\binom{3}{2} \times \frac{4!}{2!2!} = 3 \times 6 = 18\)।</li>
+      </ul>
+      <p>कुल संख्या \(= 1680 + 756 + 18 = 2454\)।</p>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 12 &nbsp;|&nbsp; Numerical Value (Integer) &nbsp;|&nbsp; Difficulty: Easy-Medium</div>
+    <p>A grid is formed by \(5\) horizontal parallel lines and \(6\) vertical parallel lines (creating a \(4 \times 5\) array of unit squares). Find the number of rectangles formed by these lines that are <em>not</em> squares.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(110\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Total rectangles \(= \binom{5}{2}\binom{6}{2} = 10 \times 15 = 150\). Number of squares of sizes \(1\times 1, 2\times 2, 3\times 3, 4\times 4\) is:</p>
+      \[ (4 \times 5) + (3 \times 4) + (2 \times 3) + (1 \times 2) = 20 + 12 + 6 + 2 = 40 \]
+      <p>Rectangles that are not squares \(= 150 - 40 = 110\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 12 &nbsp;|&nbsp; संख्यात्मक मान (पूर्णांक) &nbsp;|&nbsp; स्तर: सरल-मध्यम</div>
+    <p>\(5\) क्षैतिज समांतर रेखाओं और \(6\) ऊर्ध्वाधर समांतर रेखाओं से एक जाल (इकाई वर्गों की \(4 \times 5\) सारणी) बनता है। इन रेखाओं से बनने वाले ऐसे आयतों की संख्या ज्ञात कीजिए जो वर्ग <em>नहीं</em> हैं।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(110\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> कुल आयत \(= \binom{5}{2}\binom{6}{2} = 10 \times 15 = 150\)। \(1\times 1, 2\times 2, 3\times 3, 4\times 4\) आकार के वर्गों की संख्या:</p>
+      \[ (4 \times 5) + (3 \times 4) + (2 \times 3) + (1 \times 2) = 20 + 12 + 6 + 2 = 40 \]
+      <p>वे आयत जो वर्ग नहीं हैं \(= 150 - 40 = 110\)।</p>
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 13 &nbsp;|&nbsp; Numerical Value (Integer) &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>Find the number of ways to distribute \(10\) identical balls into \(4\) distinct boxes such that the first box receives at least \(1\) ball, the second at least \(2\) balls, the third at least \(0\) balls, and the fourth at most \(3\) balls.</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(100\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Set \(y_1 = x_1 - 1 \ge 0\), \(y_2 = x_2 - 2 \ge 0\), \(y_3 = x_3 \ge 0\), \(y_4 = x_4 \ge 0\). Then \(y_1 + y_2 + y_3 + y_4 = 7\) with \(y_4 \le 3\). Without the upper bound: \(\binom{7+4-1}{3} = \binom{10}{3} = 120\). Subtract solutions with \(y_4 \ge 4\) (setting \(y_4 = 4 + z_4\) gives \(y_1 + y_2 + y_3 + z_4 = 3\)): \(\binom{6}{3} = 20\). Required \(= 120 - 20 = 100\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 13 &nbsp;|&nbsp; संख्यात्मक मान (पूर्णांक) &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>\(10\) समरूप गेंदों को \(4\) भिन्न डिब्बों में कितने तरीकों से बाँटा जा सकता है कि पहले डिब्बे में कम से कम \(1\), दूसरे में कम से कम \(2\), तीसरे में कम से कम \(0\), और चौथे में अधिकतम \(3\) गेंदें हों?</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(100\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \(y_1 = x_1 - 1 \ge 0\), \(y_2 = x_2 - 2 \ge 0\), \(y_3 = x_3 \ge 0\), \(y_4 = x_4 \ge 0\) रखें। तब \(y_1 + y_2 + y_3 + y_4 = 7\) जहाँ \(y_4 \le 3\) है। उच्च सीमा के बिना कुल हल: \(\binom{7+4-1}{3} = \binom{10}{3} = 120\)। \(y_4 \ge 4\) वाले हल घटाएँ (\(y_4 = 4 + z_4\) से \(y_1 + y_2 + y_3 + z_4 = 3\)): \(\binom{6}{3} = 20\)। अभीष्ट संख्या \(= 120 - 20 = 100\)।</p>
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 14 &nbsp;|&nbsp; Numerical Value (Integer) &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>A particle moves on a lattice grid from \((0, 0)\) to \((6, 4)\) taking unit steps only in the positive \(x\)-direction or positive \(y\)-direction. Find the number of such paths that pass through \((2, 2)\) but do <em>not</em> pass through \((4, 3)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(36\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Paths through \((2, 2)\): \(\binom{2+2}{2} \times \binom{4+2}{2} = 6 \times 15 = 90\). Paths through both \((2, 2)\) and \((4, 3)\): \(\binom{4}{2} \times \binom{2+1}{1} \times \binom{2+1}{1} = 6 \times 3 \times 3 = 54\). Valid paths \(= 90 - 54 = 36\).</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 14 &nbsp;|&nbsp; संख्यात्मक मान (पूर्णांक) &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>एक कण जालक पर \((0, 0)\) से \((6, 4)\) तक केवल धनात्मक \(x\)-दिशा या धनात्मक \(y\)-दिशा में इकाई कदम चलते हुए जाता है। ऐसे पथों की संख्या ज्ञात कीजिए जो \((2, 2)\) से होकर जाते हैं परंतु \((4, 3)\) से होकर <em>नहीं</em> जाते।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(36\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> \((2, 2)\) से गुजरने वाले पथ: \(\binom{2+2}{2} \times \binom{4+2}{2} = 6 \times 15 = 90\)। \((2, 2)\) और \((4, 3)\) दोनों से गुजरने वाले पथ: \(\binom{4}{2} \times \binom{2+1}{1} \times \binom{2+1}{1} = 6 \times 3 \times 3 = 54\)। वैध पथ \(= 90 - 54 = 36\)।</p>
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 15 &nbsp;|&nbsp; Matrix Match &nbsp;|&nbsp; Difficulty: Medium-Hard</div>
+    <p>Match each counting problem in Column I with its exact numerical value in Column II.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Column I</th>
+          <th>Column II</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>(P) \(5\)-digit numbers divisible by \(3\) formed from \(\{0, 1, 2, 3, 4, 5\}\) without repetition</td>
+          <td>(1) \(15\)</td>
+        </tr>
+        <tr>
+          <td>(Q) Ways to divide \(6\) distinct objects equally into \(3\) identical groups</td>
+          <td>(2) \(81\)</td>
+        </tr>
+        <tr>
+          <td>(R) Total \(6\)-digit palindromes (first digit non-zero)</td>
+          <td>(3) \(216\)</td>
+        </tr>
+        <tr>
+          <td>(S) Ordered pairs \((A, B)\) of subsets of a \(4\)-element set \(X\) such that \(A \cap B = \emptyset\)</td>
+          <td>(4) \(900\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="answer-box" data-tutorial-part="answer">Answer: P \(\to\) 3, &nbsp; Q \(\to\) 1, &nbsp; R \(\to\) 4, &nbsp; S \(\to\) 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <ul>
+        <li><strong>(P):</strong> Sum of all \(6\) digits is \(15\), so omit \(0\) (\(5! = 120\) numbers) or omit \(3\) (\(4 \times 4! = 96\) numbers). Total \(= 120 + 96 = 216\) \(\to\) (3).</li>
+        <li><strong>(Q):</strong> \(\frac{6!}{2!2!2!3!} = \frac{720}{48} = 15\) \(\to\) (1).</li>
+        <li><strong>(R):</strong> First \(3\) digits \(d_1 d_2 d_3\) determine the rest: \(9 \times 10 \times 10 = 900\) \(\to\) (4).</li>
+        <li><strong>(S):</strong> Each of the \(4\) elements of \(X\) can be in \(A\) only, \(B\) only, or neither: \(3^4 = 81\) \(\to\) (2).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 15 &nbsp;|&nbsp; स्तंभ सुमेलन &nbsp;|&nbsp; स्तर: मध्यम-कठिन</div>
+    <p>स्तंभ I में दी गई प्रत्येक गणना समस्या को स्तंभ II में दिए गए उसके सटीक संख्यात्मक मान से सुमेलित कीजिए।</p>
+    <table>
+      <thead>
+        <tr>
+          <th>स्तंभ I</th>
+          <th>स्तंभ II</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>(P) \(\{0, 1, 2, 3, 4, 5\}\) से बिना पुनरावृत्ति बनने वाली \(3\) से विभाज्य \(5\)-अंकीय संख्याएँ</td>
+          <td>(1) \(15\)</td>
+        </tr>
+        <tr>
+          <td>(Q) \(6\) भिन्न वस्तुओं को \(3\) समरूप समूहों में बराबर बाँटने के तरीके</td>
+          <td>(2) \(81\)</td>
+        </tr>
+        <tr>
+          <td>(R) कुल \(6\)-अंकीय विलोमपद (palindromes) (प्रथम अंक अशून्य)</td>
+          <td>(3) \(216\)</td>
+        </tr>
+        <tr>
+          <td>(S) \(4\)-अवयवी समुच्चय \(X\) के उपसमुच्चयों के क्रमित युग्म \((A, B)\) ताकि \(A \cap B = \emptyset\)</td>
+          <td>(4) \(900\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: P \(\to\) 3, &nbsp; Q \(\to\) 1, &nbsp; R \(\to\) 4, &nbsp; S \(\to\) 2</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <ul>
+        <li><strong>(P):</strong> सभी \(6\) अंकों का योग \(15\) है, अतः \(0\) छोड़ें (\(5! = 120\) संख्याएँ) या \(3\) छोड़ें (\(4 \times 4! = 96\) संख्याएँ)। कुल \(= 120 + 96 = 216\) \(\to\) (3)।</li>
+        <li><strong>(Q):</strong> \(\frac{6!}{2!2!2!3!} = \frac{720}{48} = 15\) \(\to\) (1)।</li>
+        <li><strong>(R):</strong> प्रथम \(3\) अंक \(d_1 d_2 d_3\) शेष अंक तय करते हैं: \(9 \times 10 \times 10 = 900\) \(\to\) (4)।</li>
+        <li><strong>(S):</strong> \(X\) के \(4\) अवयवों में से प्रत्येक केवल \(A\) में, केवल \(B\) में, या किसी में नहीं हो सकता: \(3^4 = 81\) \(\to\) (2)।</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q16 -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge lang-en">English</span>
+    <div class="q-meta">Question 16 &nbsp;|&nbsp; Single Correct &nbsp;|&nbsp; Difficulty: Medium</div>
+    <p>Five distinct letters are placed into five addressed envelopes (one letter per envelope). In how many ways can <em>at least two</em> letters be placed in their correct envelopes?</p>
+    <p>(A) \(21\) &emsp; (B) \(31\) &emsp; (C) \(41\) &emsp; (D) \(76\)</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(31\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using the Complement Principle, subtract \(0\) correct (\(D_5 = 44\)) and \(1\) correct (\(\binom{5}{1} D_4 = 5 \times 9 = 45\)) from \(5! = 120\):</p>
+      \[ 120 - (44 + 45) = 120 - 89 = 31 \]
+      <p>(Direct check: \(2\) correct gives \(\binom{5}{2}D_3 = 20\); \(3\) correct gives \(\binom{5}{3}D_2 = 10\); \(5\) correct gives \(1\); sum \(= 20 + 10 + 1 = 31\).)</p>
+    </div>
+  </article>
+
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">प्रश्न 16 &nbsp;|&nbsp; एकल सही &nbsp;|&nbsp; स्तर: मध्यम</div>
+    <p>पाँच भिन्न पत्रों को पाँच पते लिखे लिफाफों में (प्रत्येक लिफाफे में एक पत्र) रखा जाता है। कितने तरीकों से <em>कम से कम दो</em> पत्र अपने सही लिफाफे में रखे जा सकते हैं?</p>
+    <p>(A) \(21\) &emsp; (B) \(31\) &emsp; (C) \(41\) &emsp; (D) \(76\)</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(31\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>हल:</strong> पूरक सिद्धांत से, \(5! = 120\) में से \(0\) सही (\(D_5 = 44\)) और \(1\) सही (\(\binom{5}{1} D_4 = 5 \times 9 = 45\)) घटाएँ:</p>
+      \[ 120 - (44 + 45) = 120 - 89 = 31 \]
+      <p>(सीधी जाँच: \(2\) सही से \(\binom{5}{2}D_3 = 20\); \(3\) सही से \(\binom{5}{3}D_2 = 10\); \(5\) सही से \(1\); योग \(= 20 + 10 + 1 = 31\)।)</p>
+    </div>
+  </article>
+
+  <!-- ==================== 5. PITFALLS & REVISION RECAP ==================== -->
+  <h2>Common Pitfalls and Concise Revision Recap / सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+
+  <section class="recap-card">
+    <span class="lang-badge lang-en">English</span>
+    <h3>Common Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Using Complement for "No Two Together":</strong> Total minus "all together" only works for \(2\) items. For \(\ge 3\) items, use the Gap Method.</li>
+      <li><strong>Double Counting in Selection + Arrangement:</strong> Never multiply a combination count by \(r!\) if the items are identical, and never divide by \(k!\) for equal group sizes when the groups are already assigned to <em>distinct</em> recipients.</li>
+      <li><strong>Ignoring Leading Zeroes:</strong> In \(n\)-digit number formation, the leading digit cannot be \(0\); handle \(0\) separately when it shares a parity or divisibility constraint with the units digit.</li>
+      <li><strong>Stars and Bars with Upper Bounds:</strong> Stars and Bars alone handles only lower bounds; upper bounds require Inclusion-Exclusion.</li>
+    </ul>
+    <h3>Concise Formula Recap</h3>
+    <ul>
+      <li>Linear permutations: \({}^nP_r = \frac{n!}{(n-r)!}\); identical multiset: \(\frac{n!}{p_1!p_2!\cdots p_k!}\).</li>
+      <li>Circular permutations: \((n-1)!\) (oriented); \(\frac{(n-1)!}{2}\) (necklace, \(n \ge 3\)).</li>
+      <li>Combinations: \(\binom{n}{r} = \frac{n!}{r!(n-r)!}\); non-empty subsets \(= 2^n - 1\).</li>
+      <li>Stars and Bars: \(\binom{n+r-1}{r-1}\) (\(x_i \ge 0\)); \(\binom{n-1}{r-1}\) (\(x_i \ge 1\)).</li>
+      <li>Derangements: \(D_n = n!\sum_{i=0}^{n}\frac{(-1)^i}{i!}\) (\(D_2=1, D_3=2, D_4=9, D_5=44\)).</li>
+    </ul>
+  </section>
+
+  <section class="recap-card" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>"कोई दो साथ न हों" के लिए पूरक का उपयोग:</strong> कुल घटाव "सभी साथ" केवल \(2\) वस्तुओं के लिए सही है। \(\ge 3\) वस्तुओं के लिए अंतराल विधि का उपयोग करें।</li>
+      <li><strong>चयन और व्यवस्था में दोहरी गणना:</strong> समरूप वस्तुओं के लिए \(r!\) से गुणा न करें, और जब समूह पहले से ही <em>भिन्न</em> प्राप्तकर्ताओं को आवंटित हों तो समान आकार के समूहों के लिए \(k!\) से भाग न दें।</li>
+      <li><strong>प्रारंभिक शून्य की उपेक्षा:</strong> \(n\)-अंकीय संख्या निर्माण में पहला अंक \(0\) नहीं हो सकता; जब \(0\) इकाई अंक के प्रतिबंध में भी शामिल हो तो अलग स्थितियाँ बनाएँ।</li>
+      <li><strong>उच्च सीमा के साथ तारे-और-छड़ें:</strong> तारे-और-छड़ें विधि केवल निम्न सीमाओं को संभालती है; उच्च सीमाओं के लिए समावेश-अपवर्जन आवश्यक है।</li>
+    </ul>
+    <h3>संक्षिप्त सूत्र पुनरावृत्ति</h3>
+    <ul>
+      <li>रैखिक क्रमचय: \({}^nP_r = \frac{n!}{(n-r)!}\); समरूप बहुसमुच्चय: \(\frac{n!}{p_1!p_2!\cdots p_k!}\)।</li>
+      <li>चक्रीय क्रमचय: \((n-1)!\) (दिशात्मक); \(\frac{(n-1)!}{2}\) (माला, \(n \ge 3\))।</li>
+      <li>संचय: \(\binom{n}{r} = \frac{n!}{r!(n-r)!}\); अरिक्त उपसमुच्चय \(= 2^n - 1\)।</li>
+      <li>तारे और छड़ें: \(\binom{n+r-1}{r-1}\) (\(x_i \ge 0\)); \(\binom{n-1}{r-1}\) (\(x_i \ge 1\))।</li>
+      <li>अव्यवस्था: \(D_n = n!\sum_{i=0}^{n}\frac{(-1)^i}{i!}\) (\(D_2=1, D_3=2, D_4=9, D_5=44\))।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== 6. COVERAGE CHECKLIST ==================== -->
+  <h2>Syllabus Coverage Checklist / पाठ्यक्रम आवरण जाँच-सूची</h2>
+
+  <section class="checklist-card">
+    <span class="lang-badge lang-en">English</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples &amp; Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Permutations and combinations</td>
+          <td>Fundamental Principles of Counting (Multiplication, Addition, Complement, Bijection)</td>
+          <td>Concept 1 (<code>c1-counting-principles</code>)</td>
+          <td>Examples 1, 2; Questions 1, 6, 8, 15</td>
+        </tr>
+        <tr>
+          <td>1. Permutations and combinations</td>
+          <td>Linear Permutations (distinct, repeated, identical objects, bundle &amp; gap methods)</td>
+          <td>Concept 2 (<code>c2-permutations</code>)</td>
+          <td>Example 1; Questions 1, 7, 11</td>
+        </tr>
+        <tr>
+          <td>1. Permutations and combinations</td>
+          <td>Circular Permutations &amp; Reflectional Symmetry</td>
+          <td>Concept 3 (<code>c3-circular-permutations</code>)</td>
+          <td>Example 2; Question 2</td>
+        </tr>
+        <tr>
+          <td>1. Permutations and combinations</td>
+          <td>Combinations, Binomial Identities &amp; Mixed Selections</td>
+          <td>Concept 4 (<code>c4-combinations</code>)</td>
+          <td>Example 3; Questions 6, 8, 11</td>
+        </tr>
+        <tr>
+          <td>2. Counting applications</td>
+          <td>Distribution of Objects, Stars &amp; Bars, Grouping</td>
+          <td>Concept 5 (<code>c5-distribution-grouping</code>)</td>
+          <td>Examples 4, 5; Questions 3, 4, 13, 15</td>
+        </tr>
+        <tr>
+          <td>2. Counting applications</td>
+          <td>Inclusion-Exclusion (PIE), Onto Functions &amp; Derangements</td>
+          <td>Concept 6 (<code>c6-pie-derangements</code>)</td>
+          <td>Examples 4, 6; Questions 2, 9, 16</td>
+        </tr>
+        <tr>
+          <td>2. Counting applications</td>
+          <td>Dictionary Rank, Divisors, Geometry &amp; Lattice Paths</td>
+          <td>Concept 7 (<code>c7-counting-applications</code>)</td>
+          <td>Examples 3, 7, 8; Questions 5, 10, 12, 14</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="checklist-card" lang="hi">
+    <span class="lang-badge lang-hi">हिन्दी (Hindi)</span>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम बिंदु</th>
+          <th>अवधारणा</th>
+          <th>शिक्षण अनुभाग</th>
+          <th>उदाहरण एवं अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. क्रमचय और संचय</td>
+          <td>गणना के आधारभूत सिद्धांत (गुणन, योग, पूरक, एकैकी संगति)</td>
+          <td>अवधारणा 1 (<code>c1-counting-principles</code>)</td>
+          <td>उदाहरण 1, 2; प्रश्न 1, 6, 8, 15</td>
+        </tr>
+        <tr>
+          <td>1. क्रमचय और संचय</td>
+          <td>रैखिक क्रमचय (भिन्न, पुनरावृत्त, समरूप, बंडल व अंतराल विधि)</td>
+          <td>अवधारणा 2 (<code>c2-permutations</code>)</td>
+          <td>उदाहरण 1; प्रश्न 1, 7, 11</td>
+        </tr>
+        <tr>
+          <td>1. क्रमचय और संचय</td>
+          <td>चक्रीय क्रमचय एवं परावर्तन सममिति</td>
+          <td>अवधारणा 3 (<code>c3-circular-permutations</code>)</td>
+          <td>उदाहरण 2; प्रश्न 2</td>
+        </tr>
+        <tr>
+          <td>1. क्रमचय और संचय</td>
+          <td>संचय, द्विपद सर्वसमिकाएँ एवं मिश्रित चयन</td>
+          <td>अवधारणा 4 (<code>c4-combinations</code>)</td>
+          <td>उदाहरण 3; प्रश्न 6, 8, 11</td>
+        </tr>
+        <tr>
+          <td>2. गणना के अनुप्रयोग</td>
+          <td>वस्तुओं का वितरण, तारे-और-छड़ें, समूहन</td>
+          <td>अवधारणा 5 (<code>c5-distribution-grouping</code>)</td>
+          <td>उदाहरण 4, 5; प्रश्न 3, 4, 13, 15</td>
+        </tr>
+        <tr>
+          <td>2. गणना के अनुप्रयोग</td>
+          <td>समावेश-अपवर्जन (PIE), आच्छादक फलन एवं अव्यवस्था</td>
+          <td>अवधारणा 6 (<code>c6-pie-derangements</code>)</td>
+          <td>उदाहरण 4, 6; प्रश्न 2, 9, 16</td>
+        </tr>
+        <tr>
+          <td>2. गणना के अनुप्रयोग</td>
+          <td>शब्दकोश क्रम, विभाजक, ज्यामिति एवं जालक पथ</td>
+          <td>अवधारणा 7 (<code>c7-counting-applications</code>)</td>
+          <td>उदाहरण 3, 7, 8; प्रश्न 5, 10, 12, 14</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+</body>
+</html>

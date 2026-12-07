@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemical Thermodynamics — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0.25rem 0 0.75rem 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 0.75rem;
+      margin-top: 2.25rem;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin-top: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      margin: 0 0 1rem 0;
+    }
+
+    ul, ol {
+      margin: 0 0 1rem 0;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+      padding: 0.9rem 1.15rem;
+      margin: 1rem 0;
+      border-radius: 0 6px 6px 0;
+      max-width: 100%;
+    }
+
+    .caution-box {
+      background-color: #FEF2F2;
+      border-left: 4px solid #DC2626;
+      padding: 0.9rem 1.15rem;
+      margin: 1rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 1.25rem 1.45rem;
+      margin: 1.5rem 0;
+    }
+
+    .example-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #2563EB;
+      margin-bottom: 0.35rem;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0D9488;
+      margin-bottom: 0.5rem;
+    }
+
+    .options-list {
+      list-style-type: upper-alpha;
+      padding-left: 1.4rem;
+      margin: 0.75rem 0 1rem 0;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border-left: 4px solid #0D9488;
+      padding: 0.65rem 1rem;
+      margin-top: 0.85rem;
+      margin-bottom: 0.65rem;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 0.9rem 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    figure.diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    figure.diagram figcaption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 0.65rem;
+      text-align: left;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.15rem 0;
+      font-size: 0.94rem;
+      max-width: 100%;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .rules-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #000000;
+        background-color: #FFFFFF;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      h2 {
+        break-after: avoid;
+      }
+
+      .example-block,
+      .question-block,
+      figure.diagram,
+      .formula-box,
+      .caution-box {
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header class="tutorial-header">
+    <div class="exam-badge">JEE Advanced Standard · Physical Chemistry</div>
+    <h1>Chemical Thermodynamics</h1>
+    <p>A rigorous, self-contained tutorial covering thermodynamic foundations, the First and Second Laws, thermochemistry, entropy, Gibbs energy, and the criteria for equilibrium and spontaneity.</p>
+  </header>
+
+  <section class="overview-box">
+    <h2>Learning Objectives and Scope</h2>
+    <p>Chemical thermodynamics predicts whether a physical change or chemical reaction can occur spontaneously under given constraints, quantifies the energy exchanged as heat and work, and links macroscopic observables to equilibrium constants. After completing this tutorial, you will be able to:</p>
+    <ul>
+      <li>Classify thermodynamic variables as intensive or extensive, and distinguish state functions from path functions.</li>
+      <li>Apply the First Law of Thermodynamics using the IUPAC sign convention for heat and pressure–volume work across reversible and irreversible processes.</li>
+      <li>Relate enthalpy, internal energy, and heat capacities, and compute reaction, phase-change, and lattice enthalpies using standard states and Hess's law.</li>
+      <li>Evaluate entropy changes for systems, surroundings, and the universe, and apply the Second Law to test process feasibility.</li>
+      <li>Use Gibbs energy to determine spontaneity, maximum non-expansion work, and chemical equilibrium positions.</li>
+    </ul>
+  </section>
+
+  <h2>1. Foundations, First Law, Heat, and Pressure–Volume Work</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.1 Systems, Intensive and Extensive Properties, and State Functions</h3>
+    <p>A <strong>thermodynamic system</strong> is the specific portion of the universe chosen for study, separated from the <strong>surroundings</strong> by a real or imaginary boundary. Systems are classified by the exchanges permitted across their boundaries:</p>
+    <ul>
+      <li><strong>Open system:</strong> exchanges both matter and energy with the surroundings.</li>
+      <li><strong>Closed system:</strong> exchanges energy (as heat or work) but not matter with the surroundings.</li>
+      <li><strong>Isolated system:</strong> exchanges neither matter nor energy with the surroundings.</li>
+    </ul>
+
+    <p>Macroscopic properties of a system at equilibrium fall into two categories based on how they scale with system size when a uniform system is partitioned:</p>
+    <ul>
+      <li><strong>Extensive properties</strong> depend on the amount of matter present (mass or number of moles). Examples include mass \(m\), volume \(V\), number of moles \(n\), internal energy \(U\), enthalpy \(H\), entropy \(S\), Gibbs energy \(G\), and total heat capacity \(C\). Extensive properties are additive over subsystems.</li>
+      <li><strong>Intensive properties</strong> are independent of the amount of matter present. Examples include temperature \(T\), pressure \(P\), density \(\rho\), concentration, refractive index, and any <em>molar</em> or <em>specific</em> property obtained as the ratio of two extensive properties (for instance, molar volume \(V_m = V/n\), molar heat capacity \(C_{P,m} = C_P/n\), or molar enthalpy \(H_m = H/n\)).</li>
+    </ul>
+
+    <p>A <strong>state function</strong> is a property whose value depends solely on the current equilibrium state of the system, not on the history or path taken to reach that state. Mathematically, if \(X\) is a state function, its differential \(dX\) is an exact differential, so its cyclic integral vanishes: \(\oint dX = 0\), and for a change from state 1 to state 2, \(\Delta X = X_2 - X_1\) is path-independent. Variables such as \(P, V, T, U, H, S,\) and \(G\) are state functions. By contrast, heat \(q\) and work \(w\) are <strong>path functions</strong>: they represent energy in transit across the boundary during a process, not properties stored inside the system, so we write \(\delta q\) and \(\delta w\) for infinitesimal transfers.</p>
+
+    <div class="formula-box">
+      <strong>First Law of Thermodynamics (Closed System):</strong>
+      \[\Delta U = q + w\]
+      <p>where \(\Delta U = U_2 - U_1\) is the change in internal energy, \(q\) is heat transferred <em>into</em> the system, and \(w\) is work done <em>on</em> the system (IUPAC convention). In differential form: \(dU = \delta q + \delta w\).</p>
+    </div>
+
+    <p>The First Law expresses conservation of energy: although \(q\) and \(w\) individually depend on the path between two states, their sum \(\Delta U = q + w\) is strictly path-independent. For an isolated system, \(q = 0\) and \(w = 0\), so \(\Delta U = 0\) (internal energy is conserved).</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>1.2 Internal Energy, Heat, and Pressure–Volume Work</h3>
+    <p><strong>Internal energy (\(U\))</strong> is the total microscopic energy of the system—comprising translational, rotational, vibrational, electronic, and intermolecular potential energies of all constituent particles, excluding macroscopic kinetic and potential energy of the system as a whole. For an ideal gas, intermolecular interactions are absent, so \(U\) depends <em>only</em> on temperature: \(U = U(T)\), and \((\partial U / \partial V)_T = 0\).</p>
+
+    <p><strong>Heat (\(q\))</strong> is energy transfer driven by a temperature difference across the boundary (\(q > 0\) when absorbed by the system; \(q < 0\) when released). <strong>Work (\(w\))</strong> is energy transfer driven by a generalized force acting through a generalized displacement. Within this syllabus, we restrict attention to <strong>pressure–volume (\(P\)–\(V\)) work</strong> only:</p>
+
+    <div class="formula-box">
+      <strong>Pressure–Volume Work (IUPAC Convention):</strong>
+      \[\delta w = -P_{\mathrm{ext}}\,dV \qquad \Longrightarrow \qquad w = -\int_{V_1}^{V_2} P_{\mathrm{ext}}\,dV\]
+      <p>Here \(P_{\mathrm{ext}}\) is the external opposing pressure at the moving boundary. During expansion (\(dV > 0\)), \(w < 0\) (the system does work on the surroundings). During compression (\(dV < 0\)), \(w > 0\) (the surroundings do work on the system).</p>
+    </div>
+
+    <div class="caution-box">
+      <strong>Sign-Convention Alert:</strong> In chemistry (IUPAC), \(\Delta U = q + w\) with \(w = -\int P_{\mathrm{ext}}\,dV\). In some physics texts, \(W_{\mathrm{by}} = +\int P\,dV\) is used with \(\Delta U = Q - W_{\mathrm{by}}\). Both give identical physical predictions, but never mix the two conventions within a calculation.
+    </div>
+
+    <p><strong>Reversible vs. Irreversible Processes:</strong> A process is <strong>reversible</strong> if the system remains infinitesimally close to equilibrium at every instant, so \(P_{\mathrm{ext}} = P_{\mathrm{sys}} \pm dP \approx P\). Reversing an infinitesimal change in external conditions reverses the direction of the process. A real process occurring against a finite pressure difference or finite temperature gradient is <strong>irreversible</strong>. Key \(P\)–\(V\) work formulas for \(n\) moles of an ideal gas (\(PV = nRT\)) are summarized below:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Process Type</th>
+          <th>Constraint</th>
+          <th>Work \(w\)</th>
+          <th>Internal Energy \(\Delta U\)</th>
+          <th>Heat \(q\)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Isochoric</td>
+          <td>\(dV = 0\)</td>
+          <td>\(0\)</td>
+          <td>\(nC_{V,m}\Delta T\)</td>
+          <td>\(\Delta U\)</td>
+        </tr>
+        <tr>
+          <td>Isobaric</td>
+          <td>\(P_{\mathrm{ext}} = P = \mathrm{const.}\)</td>
+          <td>\(-P(V_2 - V_1) = -nR\Delta T\)</td>
+          <td>\(nC_{V,m}\Delta T\)</td>
+          <td>\(nC_{P,m}\Delta T = \Delta H\)</td>
+        </tr>
+        <tr>
+          <td>Isothermal Reversible</td>
+          <td>\(T = \mathrm{const.}, P_{\mathrm{ext}} = P\)</td>
+          <td>\(-nRT\ln\left(\dfrac{V_2}{V_1}\right) = -nRT\ln\left(\dfrac{P_1}{P_2}\right)\)</td>
+          <td>\(0\) (ideal gas)</td>
+          <td>\(-w\)</td>
+        </tr>
+        <tr>
+          <td>Isothermal Irreversible</td>
+          <td>\(T = \mathrm{const.}, P_{\mathrm{ext}} = \mathrm{const.}\)</td>
+          <td>\(-P_{\mathrm{ext}}(V_2 - V_1)\)</td>
+          <td>\(0\) (ideal gas)</td>
+          <td>\(-w\)</td>
+        </tr>
+        <tr>
+          <td>Free Expansion (Ideal Gas)</td>
+          <td>\(P_{\mathrm{ext}} = 0\) (vacuum)</td>
+          <td>\(0\)</td>
+          <td>\(0\) (if adiabatic, \(q=0 \Rightarrow \Delta T=0\))</td>
+          <td>\(0\)</td>
+        </tr>
+        <tr>
+          <td>Adiabatic Reversible</td>
+          <td>\(q = 0, PV^\gamma = \mathrm{const.}\)</td>
+          <td>\(nC_{V,m}(T_2 - T_1) = \dfrac{P_2V_2 - P_1V_1}{\gamma - 1}\)</td>
+          <td>\(w\)</td>
+          <td>\(0\)</td>
+        </tr>
+        <tr>
+          <td>Adiabatic Irreversible</td>
+          <td>\(q = 0, P_{\mathrm{ext}} = \mathrm{const.}\)</td>
+          <td>\(-P_{\mathrm{ext}}(V_2 - V_1) = nC_{V,m}(T_2 - T_1)\)</td>
+          <td>\(w\)</td>
+          <td>\(0\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="P-V indicator diagram comparing reversible and irreversible isothermal expansion">
+        <rect x="0" y="0" width="640" height="280" fill="#F8FAFC" rx="6"/>
+        <!-- Left Panel: Reversible -->
+        <text x="160" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Reversible Isothermal Expansion</text>
+        <line x1="55" y1="220" x2="285" y2="220" stroke="#1E293B" stroke-width="2"/>
+        <line x1="55" y1="220" x2="55" y2="42" stroke="#1E293B" stroke-width="2"/>
+        <text x="42" y="48" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">P</text>
+        <text x="278" y="238" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">V</text>
+        <!-- Shaded area under curve -->
+        <path d="M 90 220 L 90 70 Q 145 140 245 168 L 245 220 Z" fill="#BFDBFE" opacity="0.75"/>
+        <!-- Isotherm curve -->
+        <path d="M 90 70 Q 145 140 245 168" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="90" cy="70" r="4" fill="#2563EB"/>
+        <circle cx="245" cy="168" r="4" fill="#2563EB"/>
+        <line x1="90" y1="70" x2="55" y2="70" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="245" y1="168" x2="55" y2="168" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="34" y="74" font-family="sans-serif" font-size="11" fill="#1E293B">P₁</text>
+        <text x="34" y="172" font-family="sans-serif" font-size="11" fill="#1E293B">P₂</text>
+        <text x="84" y="236" font-family="sans-serif" font-size="11" fill="#1E293B">V₁</text>
+        <text x="239" y="236" font-family="sans-serif" font-size="11" fill="#1E293B">V₂</text>
+        <text x="168" y="182" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">|w_rev|</text>
+
+        <!-- Right Panel: Irreversible -->
+        <text x="480" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Irreversible Isothermal (P_ext = P₂)</text>
+        <line x1="375" y1="220" x2="605" y2="220" stroke="#1E293B" stroke-width="2"/>
+        <line x1="375" y1="220" x2="375" y2="42" stroke="#1E293B" stroke-width="2"/>
+        <text x="362" y="48" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">P</text>
+        <text x="598" y="238" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">V</text>
+        <!-- Shaded rectangle -->
+        <rect x="410" y="168" width="155" height="52" fill="#99F6E4" opacity="0.8"/>
+        <line x1="410" y1="168" x2="565" y2="168" stroke="#0D9488" stroke-width="2.5"/>
+        <line x1="410" y1="70" x2="410" y2="168" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="410" cy="70" r="4" fill="#0D9488"/>
+        <circle cx="565" cy="168" r="4" fill="#0D9488"/>
+        <line x1="410" y1="70" x2="375" y2="70" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="410" y1="168" x2="375" y2="168" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="354" y="74" font-family="sans-serif" font-size="11" fill="#1E293B">P₁</text>
+        <text x="354" y="172" font-family="sans-serif" font-size="11" fill="#1E293B">P₂</text>
+        <text x="404" y="236" font-family="sans-serif" font-size="11" fill="#1E293B">V₁</text>
+        <text x="559" y="236" font-family="sans-serif" font-size="11" fill="#1E293B">V₂</text>
+        <text x="488" y="198" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F766E">|w_irrev|</text>
+
+        <text x="320" y="264" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#475569">For expansion between the same states: |w_rev| &gt; |w_irrev| (reversible expansion extracts maximum work)</text>
+      </svg>
+      <figcaption>Comparison of \(P\)–\(V\) work in reversible versus single-step irreversible isothermal expansion from \((P_1, V_1)\) to \((P_2, V_2)\). In compression from \((P_2, V_2)\) to \((P_1, V_1)\), the inequality reverses: \(w_{\mathrm{irrev}} > w_{\mathrm{rev}}\) (more work must be supplied irreversibly).</figcaption>
+    </figure>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+    <div class="example-label">Worked Example 1 · Properties &amp; State Functions</div>
+    <h3>Scaling of Intensive and Extensive Properties Under Partitioning</h3>
+    <p><strong>Problem:</strong> A rigid cylinder holds \(2.0\,\mathrm{mol}\) of an ideal gas (assumed values for illustration) at \(T = 300\,\mathrm{K}\) and \(P = 2.0\,\mathrm{bar}\). A thin, rigid, thermally conducting partition is inserted, dividing the cylinder into two equal compartments, each containing \(1.0\,\mathrm{mol}\) of gas at \(300\,\mathrm{K}\) and \(2.0\,\mathrm{bar}\). Compare \(V\), \(U\), \(V_m\), and the ratio \(U/V\) in one compartment relative to the whole cylinder.</p>
+    <p><strong>Solution:</strong></p>
+    <ul>
+      <li><strong>Volume (\(V\)):</strong> Extensive. Each compartment has half the moles at the same \(T\) and \(P\), so \(V_{\mathrm{half}} = V_{\mathrm{total}}/2\). Using \(PV = nRT\) with \(R = 0.08314\,\mathrm{L\,bar\,mol^{-1}\,K^{-1}}\): \(V_{\mathrm{total}} = (2.0 \times 0.08314 \times 300)/2.0 = 24.94\,\mathrm{L}\), and \(V_{\mathrm{half}} = 12.47\,\mathrm{L}\).</li>
+      <li><strong>Internal energy (\(U\)):</strong> Extensive. Since \(U = n C_{V,m} T\) for an ideal gas, halving \(n\) at fixed \(T\) gives \(U_{\mathrm{half}} = U_{\mathrm{total}}/2\).</li>
+      <li><strong>Molar volume (\(V_m = V/n\)):</strong> Ratio of two extensive properties, hence intensive: \(V_{m,\mathrm{half}} = 12.47/1.0 = 12.47\,\mathrm{L\,mol^{-1}} = V_{m,\mathrm{total}}\).</li>
+      <li><strong>Energy density (\(U/V\)):</strong> Ratio of two extensive properties, hence intensive:
+        \[\frac{U}{V} = \frac{n C_{V,m} T}{nRT/P} = \frac{P C_{V,m}}{R}\]
+        which depends only on \(P\) and the gas type, so \((U/V)_{\mathrm{half}} = (U/V)_{\mathrm{total}}\).</li>
+    </ul>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+    <div class="example-label">Worked Example 2 · First Law &amp; Path Dependence</div>
+    <h3>Comparing Two Paths Between the Same Ideal Gas States</h3>
+    <p><strong>Problem:</strong> A sample of \(2.0\,\mathrm{mol}\) of a monoatomic ideal gas (\(C_{V,m} = \frac{3}{2}R\)) is taken from state A (\(P_1 = 4.0\,\mathrm{bar}, V_1 = 10.0\,\mathrm{L}\)) to state B (\(P_2 = 1.0\,\mathrm{bar}, V_2 = 40.0\,\mathrm{L}\)) via two paths: (I) reversible isothermal expansion from A to B; (II) isobaric expansion at \(4.0\,\mathrm{bar}\) from A to C (\(V_2 = 40.0\,\mathrm{L}\)), followed by isochoric cooling from C to B. Calculate \(\Delta U\), \(w\), and \(q\) for both paths. (Use \(1\,\mathrm{bar\cdot L} = 100\,\mathrm{J}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p>First check the temperatures at A and B: \(P_1 V_1 = 4.0 \times 10.0 = 40.0\,\mathrm{bar\cdot L} = 4000\,\mathrm{J}\), and \(P_2 V_2 = 1.0 \times 40.0 = 40.0\,\mathrm{bar\cdot L} = 4000\,\mathrm{J}\). Because \(nRT = PV\), we have \(T_A = T_B\). Since \(U\) is a state function depending only on \(T\) for an ideal gas:</p>
+    \[\Delta U_{\mathrm{I}} = \Delta U_{\mathrm{II}} = 0\]
+    <p><strong>Path I (Reversible Isothermal):</strong></p>
+    \[w_{\mathrm{I}} = -nRT_A \ln\left(\frac{V_2}{V_1}\right) = -4000\,\mathrm{J} \times \ln\left(\frac{40.0}{10.0}\right) = -4000 \times 1.3863 = -5545\,\mathrm{J} = -5.55\,\mathrm{kJ}\]
+    \[q_{\mathrm{I}} = \Delta U_{\mathrm{I}} - w_{\mathrm{I}} = 0 - (-5.55\,\mathrm{kJ}) = +5.55\,\mathrm{kJ}\]
+    <p><strong>Path II (Isobaric A \(\to\) C, then Isochoric C \(\to\) B):</strong></p>
+    <ul>
+      <li>Step A \(\to\) C: \(w_{AC} = -P_1(V_2 - V_1) = -4.0\,\mathrm{bar} \times (40.0 - 10.0)\,\mathrm{L} = -120\,\mathrm{bar\cdot L} = -12.0\,\mathrm{kJ}\).</li>
+      <li>Step C \(\to\) B: \(dV = 0 \implies w_{CB} = 0\).</li>
+      <li>Total for Path II: \(w_{\mathrm{II}} = -12.0\,\mathrm{kJ}\), and \(q_{\mathrm{II}} = \Delta U_{\mathrm{II}} - w_{\mathrm{II}} = +12.0\,\mathrm{kJ}\).</li>
+    </ul>
+    <p>Notice that \(\Delta U\) is identical for both paths, whereas \(w\) and \(q\) differ substantially, confirming that \(U\) is a state function while \(q\) and \(w\) are path functions.</p>
+  </article>
+
+  <h2>2. Enthalpy, Heat Capacity, and Thermochemistry</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>2.1 Enthalpy, Heat Capacity, Standard State, and Hess's Law</h3>
+    <p>Most laboratory chemical processes occur at constant atmospheric pressure rather than constant volume. Under constant external pressure (\(P_{\mathrm{ext}} = P\)) with \(P\)–\(V\) work only, the First Law gives \(U_2 - U_1 = q_P - P(V_2 - V_1)\), or \((U_2 + PV_2) - (U_1 + PV_1) = q_P\). This motivates defining a new state function, <strong>enthalpy (\(H\))</strong>:</p>
+
+    <div class="formula-box">
+      <strong>Enthalpy and Reaction Enthalpy–Internal Energy Relation:</strong>
+      \[H = U + PV \qquad \Longrightarrow \qquad \Delta H = q_P \quad (\text{constant } P,\; P\text{–}V \text{ work only})\]
+      <p>For a chemical reaction involving ideal gases at constant \(T\):</p>
+      \[\Delta_r H = \Delta_r U + \Delta n_g RT\]
+      <p>where \(\Delta n_g = (\text{moles of gaseous products}) - (\text{moles of gaseous reactants})\).</p>
+    </div>
+
+    <p><strong>Heat Capacity (\(C\)):</strong> Heat capacity is the heat required to raise the temperature of a system by \(1\,\mathrm{K}\) along a specified path: \(C = \delta q / dT\). Because \(q\) is path-dependent, \(C\) depends on the constraint:</p>
+    <ul>
+      <li><strong>At constant volume:</strong> \(C_V = \left(\dfrac{\partial U}{\partial T}\right)_V\), so \(dU = C_V\,dT\) (exact for ideal gases at any process; exact for general systems at constant \(V\)).</li>
+      <li><strong>At constant pressure:</strong> \(C_P = \left(\dfrac{\partial H}{\partial T}\right)_P\), so \(dH = C_P\,dT\) (exact for ideal gases at any process; exact for general systems at constant \(P\)).</li>
+      <li><strong>Mayer's relation (ideal gas):</strong> Differentiating \(H_m = U_m + RT\) with respect to \(T\) gives \(C_{P,m} - C_{V,m} = R\), and \(\gamma = C_{P,m}/C_{V,m}\).</li>
+    </ul>
+
+    <p><strong>Temperature Dependence of \(\Delta_r H\) (Kirchhoff's Equation):</strong> Since \(d(\Delta_r H)/dT = \Delta_r C_P = \sum \nu_i C_{P,m}(\text{products}) - \sum \nu_i C_{P,m}(\text{reactants})\), integrating from \(T_1\) to \(T_2\) yields:</p>
+    \[\Delta_r H(T_2) = \Delta_r H(T_1) + \int_{T_1}^{T_2} \Delta_r C_P\,dT\]
+    <p>When \(\Delta_r C_P\) is constant over \([T_1, T_2]\), this simplifies to \(\Delta_r H(T_2) = \Delta_r H(T_1) + \Delta_r C_P (T_2 - T_1)\).</p>
+
+    <p><strong>Standard State (\(^\circ\)):</strong> To tabulate thermodynamic data consistently, IUPAC defines the <strong>standard state</strong> of a substance at a specified temperature \(T\) (commonly \(298.15\,\mathrm{K}\)) as:</p>
+    <ul>
+      <li><strong>Gas:</strong> pure ideal gas at \(1\,\mathrm{bar}\) pressure. (Older data used \(1\,\mathrm{atm} = 1.01325\,\mathrm{bar}\); modern JEE/IUPAC problems use \(1\,\mathrm{bar}\)).</li>
+      <li><strong>Liquid or Solid:</strong> pure substance in its most stable form at \(1\,\mathrm{bar}\) and \(T\).</li>
+      <li><strong>Solute in solution:</strong> ideal solution at \(1\,\mathrm{mol\,L^{-1}}\) (or \(1\,\mathrm{mol\,kg^{-1}}\)) at \(1\,\mathrm{bar}\).</li>
+      <li><strong>Reference state of an element:</strong> its most stable allotrope/aggregation state at \(1\,\mathrm{bar}\) and \(T\) (e.g., \(\mathrm{C(graphite)}\), \(\mathrm{O_2(g)}\), \(\mathrm{Br_2(l)}\), \(\mathrm{S_8(rhombic)}\)), for which \(\Delta_f H^\circ = 0\) by convention.</li>
+    </ul>
+
+    <p><strong>Hess's Law of Constant Heat Summation:</strong> Because \(H\) is a state function, the enthalpy change of a chemical reaction is independent of the pathway or number of intermediate steps connecting the initial reactants to the final products. Consequently, thermochemical equations can be added, subtracted, and scaled algebraically, and \(\Delta_r H^\circ\) can be computed from standard enthalpies of formation (\(\Delta_f H^\circ\)) or combustion (\(\Delta_c H^\circ\)):</p>
+    \[\Delta_r H^\circ = \sum \nu_{\mathrm{prod}} \Delta_f H^\circ(\text{products}) - \sum \nu_{\mathrm{react}} \Delta_f H^\circ(\text{reactants})\]
+    \[\Delta_r H^\circ = \sum \nu_{\mathrm{react}} \Delta_c H^\circ(\text{reactants}) - \sum \nu_{\mathrm{prod}} \Delta_c H^\circ(\text{products})\]
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="4">
+    <h3>2.2 Enthalpies of Reaction, Phase Transitions, and Lattice Enthalpy</h3>
+    <ul>
+      <li><strong>Standard Enthalpy of Reaction (\(\Delta_r H^\circ\)):</strong> The enthalpy change when reactants in their standard states are completely converted into products in their standard states according to the balanced stoichiometric equation as written.</li>
+      <li><strong>Standard Enthalpy of Fusion (\(\Delta_{\mathrm{fus}} H^\circ\)):</strong> The enthalpy change when \(1\,\mathrm{mol}\) of a solid melts into liquid at its melting point under \(1\,\mathrm{bar}\) (always endothermic, \(\Delta_{\mathrm{fus}} H^\circ > 0\)).</li>
+      <li><strong>Standard Enthalpy of Vaporization (\(\Delta_{\mathrm{vap}} H^\circ\)):</strong> The enthalpy change when \(1\,\mathrm{mol}\) of a liquid vaporizes into gas at its boiling point under \(1\,\mathrm{bar}\) (always endothermic, \(\Delta_{\mathrm{vap}} H^\circ > 0\), typically much larger than \(\Delta_{\mathrm{fus}} H^\circ\) because intermolecular attractions are completely overcome). At the triple point, Hess's law gives \(\Delta_{\mathrm{sub}} H^\circ = \Delta_{\mathrm{fus}} H^\circ + \Delta_{\mathrm{vap}} H^\circ\).</li>
+      <li><strong>Lattice Enthalpy (\(\Delta_{\mathrm{lattice}} H^\circ\)):</strong> For an ionic crystal \(\mathrm{M}_a\mathrm{X}_b\mathrm{(s)}\), IUPAC defines lattice enthalpy as the enthalpy change for the <em>dissociation</em> of \(1\,\mathrm{mol}\) of the solid ionic lattice into isolated gaseous ions:
+        \[\mathrm{M}_a\mathrm{X}_b\mathrm{(s)} \longrightarrow a\,\mathrm{M}^{b+}\mathrm{(g)} + b\,\mathrm{X}^{a-}\mathrm{(g)}, \qquad \Delta_{\mathrm{lattice}} H^\circ > 0\]
+        (Be alert: some older sources define lattice energy as the reverse <em>formation</em> process, which is negative; always check the written equation or sign.) Because \(\Delta_{\mathrm{lattice}} H^\circ\) cannot be measured directly by calorimetry, it is determined indirectly via a <strong>Born–Haber cycle</strong>—an application of Hess's law combining sublimation, ionization, bond dissociation, electron gain, and standard formation enthalpies. Electrostratically, \(\Delta_{\mathrm{lattice}} H^\circ\) scales approximately with \(|z_+ z_-| / (r_+ + r_-)\).</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Born-Haber Cycle for NaCl(s)">
+        <rect x="0" y="0" width="640" height="310" fill="#F8FAFC" rx="6"/>
+        <text x="320" y="24" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">Born–Haber Cycle for NaCl(s) (Hess's Law)</text>
+
+        <!-- Energy levels (horizontal bars) -->
+        <!-- Base: NaCl(s) -->
+        <line x1="70" y1="265" x2="210" y2="265" stroke="#1E293B" stroke-width="2.5"/>
+        <text x="140" y="284" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">NaCl(s)</text>
+
+        <!-- Elements: Na(s) + 1/2 Cl2(g) -->
+        <line x1="70" y1="200" x2="210" y2="200" stroke="#1E293B" stroke-width="2"/>
+        <text x="140" y="192" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#1E293B">Na(s) + ½ Cl₂(g)</text>
+
+        <!-- Sublimation: Na(g) + 1/2 Cl2(g) -->
+        <line x1="230" y1="162" x2="365" y2="162" stroke="#1E293B" stroke-width="2"/>
+        <text x="297" y="154" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">Na(g) + ½ Cl₂(g)</text>
+
+        <!-- Atomization Cl: Na(g) + Cl(g) -->
+        <line x1="230" y1="120" x2="365" y2="120" stroke="#1E293B" stroke-width="2"/>
+        <text x="297" y="112" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">Na(g) + Cl(g)</text>
+
+        <!-- Ionization Na: Na+(g) + e- + Cl(g) -->
+        <line x1="395" y1="52" x2="565" y2="52" stroke="#1E293B" stroke-width="2"/>
+        <text x="480" y="44" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E293B">Na⁺(g) + e⁻ + Cl(g)</text>
+
+        <!-- Electron gain Cl: Na+(g) + Cl-(g) -->
+        <line x1="395" y1="108" x2="565" y2="108" stroke="#1E293B" stroke-width="2.5"/>
+        <text x="480" y="100" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Na⁺(g) + Cl⁻(g)</text>
+
+        <!-- Arrows -->
+        <!-- Formation: Na(s)+1/2Cl2 -> NaCl(s) -->
+        <line x1="115" y1="202" x2="115" y2="262" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="115,264 111,256 119,256" fill="#0D9488"/>
+        <text x="65" y="236" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F766E">Δ_f H°</text>
+
+        <!-- Sublimation up -->
+        <line x1="210" y1="200" x2="230" y2="164" stroke="#2563EB" stroke-width="1.8"/>
+        <polygon points="231,162 224,167 230,171" fill="#2563EB"/>
+        <text x="228" y="188" font-family="sans-serif" font-size="10.5" fill="#2563EB">Δ_sub H°</text>
+
+        <!-- 1/2 Bond Dissociation up -->
+        <line x1="297" y1="160" x2="297" y2="123" stroke="#2563EB" stroke-width="1.8"/>
+        <polygon points="297,121 293,129 301,129" fill="#2563EB"/>
+        <text x="304" y="144" font-family="sans-serif" font-size="10.5" fill="#2563EB">½ Δ_bond H°</text>
+
+        <!-- IE1 up -->
+        <line x1="365" y1="120" x2="395" y2="55" stroke="#2563EB" stroke-width="1.8"/>
+        <polygon points="396,53 389,58 395,62" fill="#2563EB"/>
+        <text x="394" y="84" font-family="sans-serif" font-size="10.5" fill="#2563EB">Δ_IE H°</text>
+
+        <!-- Electron gain down -->
+        <line x1="510" y1="54" x2="510" y2="105" stroke="#0D9488" stroke-width="1.8"/>
+        <polygon points="510,107 506,99 514,99" fill="#0D9488"/>
+        <text x="516" y="82" font-family="sans-serif" font-size="10.5" fill="#0F766E">Δ_eg H°</text>
+
+        <!-- Lattice enthalpy: NaCl(s) <-> Na+(g) + Cl-(g) -->
+        <line x1="480" y1="112" x2="212" y2="262" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,3"/>
+        <polygon points="481,111 472,112 476,119" fill="#DC2626"/>
+        <text x="372" y="212" font-family="sans-serif" font-size="11" font-weight="700" fill="#DC2626">Δ_lattice H° (&gt; 0)</text>
+      </svg>
+      <figcaption>Born–Haber cycle for \(\mathrm{NaCl(s)}\). By Hess's law, \(\Delta_f H^\circ = \Delta_{\mathrm{sub}} H^\circ + \frac{1}{2}\Delta_{\mathrm{bond}} H^\circ + \Delta_{\mathrm{IE}} H^\circ + \Delta_{\mathrm{eg}} H^\circ - \Delta_{\mathrm{lattice}} H^\circ\).</figcaption>
+    </figure>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+    <div class="example-label">Worked Example 3 · Kirchhoff's Equation &amp; \(\Delta_r H^\circ\) vs. \(\Delta_r U^\circ\)</div>
+    <h3>Temperature Dependence of Reaction Enthalpy for Ammonia Synthesis</h3>
+    <p><strong>Problem:</strong> For the gas-phase synthesis \(\mathrm{N_2(g) + 3H_2(g) \rightarrow 2NH_3(g)}\), assume \(\Delta_r H^\circ(298\,\mathrm{K}) = -92.0\,\mathrm{kJ\,mol^{-1}}\), and constant molar heat capacities \(C_{P,m}(\mathrm{N_2}) = 29.1\,\mathrm{J\,mol^{-1}\,K^{-1}}\), \(C_{P,m}(\mathrm{H_2}) = 28.8\,\mathrm{J\,mol^{-1}\,K^{-1}}\), and \(C_{P,m}(\mathrm{NH_3}) = 35.1\,\mathrm{J\,mol^{-1}\,K^{-1}}\). Calculate \(\Delta_r U^\circ(298\,\mathrm{K})\) and estimate \(\Delta_r H^\circ(498\,\mathrm{K})\). (\(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li><strong>Standard internal energy change at \(298\,\mathrm{K}\):</strong>
+        <br>\(\Delta n_g = 2 - (1 + 3) = -2\).
+        \[\Delta_r U^\circ(298\,\mathrm{K}) = \Delta_r H^\circ - \Delta n_g RT = -92.0\,\mathrm{kJ\,mol^{-1}} - (-2)(8.314 \times 10^{-3}\,\mathrm{kJ\,mol^{-1}\,K^{-1}})(298\,\mathrm{K})\]
+        \[\Delta_r U^\circ(298\,\mathrm{K}) = -92.0 + 4.955 = -87.05\,\mathrm{kJ\,mol^{-1}}\]
+      </li>
+      <li><strong>Reaction heat capacity change \(\Delta_r C_P^\circ\):</strong>
+        \[\Delta_r C_P^\circ = 2(35.1) - [29.1 + 3(28.8)] = 70.2 - 115.5 = -45.3\,\mathrm{J\,mol^{-1}\,K^{-1}}\]
+      </li>
+      <li><strong>Kirchhoff's equation to \(498\,\mathrm{K}\):</strong>
+        \[\Delta_r H^\circ(498\,\mathrm{K}) = -92.0\,\mathrm{kJ\,mol^{-1}} + (-45.3 \times 10^{-3}\,\mathrm{kJ\,mol^{-1}\,K^{-1}})(498 - 298)\,\mathrm{K}\]
+        \[\Delta_r H^\circ(498\,\mathrm{K}) = -92.0 - 9.06 = -101.06\,\mathrm{kJ\,mol^{-1}}\]
+      </li>
+    </ol>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+    <div class="example-label">Worked Example 4 · Born–Haber Cycle</div>
+    <h3>Determining the Lattice Enthalpy of Magnesium Oxide</h3>
+    <p><strong>Problem:</strong> Using the following assumed standard enthalpy values at \(298\,\mathrm{K}\) (in \(\mathrm{kJ\,mol^{-1}}\)), calculate the lattice dissociation enthalpy \(\Delta_{\mathrm{lattice}} H^\circ\) of \(\mathrm{MgO(s)}\):
+    \(\Delta_f H^\circ[\mathrm{MgO(s)}] = -602\); \(\Delta_{\mathrm{sub}} H^\circ[\mathrm{Mg(s)}] = +148\); \(\Delta_{\mathrm{IE_1}} H^\circ[\mathrm{Mg(g)}] = +738\); \(\Delta_{\mathrm{IE_2}} H^\circ[\mathrm{Mg^+(g)}] = +1451\); \(\Delta_{\mathrm{bond}} H^\circ[\mathrm{O_2(g)}] = +498\); \(\Delta_{\mathrm{eg_1}} H^\circ[\mathrm{O(g)}] = -141\); \(\Delta_{\mathrm{eg_2}} H^\circ[\mathrm{O^-(g)}] = +744\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Forming \(1\,\mathrm{mol}\) of \(\mathrm{MgO(s)}\) from \(\mathrm{Mg(s)} + \frac{1}{2}\mathrm{O_2(g)}\) can be decomposed via Hess's law into: atomization of \(\mathrm{Mg}\) and \(\mathrm{O_2}\), double ionization of \(\mathrm{Mg}\), double electron gain of \(\mathrm{O}\) (note \(\Delta_{\mathrm{eg_2}} H^\circ > 0\) due to electrostatic repulsion), and finally lattice formation (\(-\Delta_{\mathrm{lattice}} H^\circ\)):</p>
+    \[\Delta_f H^\circ[\mathrm{MgO(s)}] = \Delta_{\mathrm{sub}} H^\circ + \Delta_{\mathrm{IE_1}} H^\circ + \Delta_{\mathrm{IE_2}} H^\circ + \frac{1}{2}\Delta_{\mathrm{bond}} H^\circ + \Delta_{\mathrm{eg_1}} H^\circ + \Delta_{\mathrm{eg_2}} H^\circ - \Delta_{\mathrm{lattice}} H^\circ\]
+    \[-602 = 148 + 738 + 1451 + \frac{498}{2} - 141 + 744 - \Delta_{\mathrm{lattice}} H^\circ\]
+    \[-602 = 3189 - \Delta_{\mathrm{lattice}} H^\circ \qquad \Longrightarrow \qquad \Delta_{\mathrm{lattice}} H^\circ = 3189 + 602 = +3791\,\mathrm{kJ\,mol^{-1}}\]
+  </article>
+
+  <h2>3. Second Law of Thermodynamics and Entropy</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="5">
+    <h3>3.1 The Second Law of Thermodynamics</h3>
+    <p>The First Law conserves energy in any process, yet many energy-conserving processes never occur spontaneously in reverse—heat flows from hot to cold, gases expand into vacuum, and iron rusts in air. The <strong>Second Law of Thermodynamics</strong> identifies the direction of natural (spontaneous) change:</p>
+    <ul>
+      <li><strong>Entropy Statement:</strong> Every spontaneous process in an isolated system (or in the universe as a whole: system + surroundings) increases total entropy:
+        \[\Delta S_{\mathrm{univ}} = \Delta S_{\mathrm{sys}} + \Delta S_{\mathrm{surr}} > 0 \quad (\text{spontaneous/irreversible})\]
+        \[\Delta S_{\mathrm{univ}} = 0 \quad (\text{reversible/equilibrium})\]
+        Processes with \(\Delta S_{\mathrm{univ}} < 0\) are impossible without external work input.</li>
+      <li><strong>Clausius &amp; Kelvin–Planck Equivalence:</strong> Heat cannot spontaneously flow from a colder body to a hotter body without external work (Clausius), and no cyclic heat engine can convert heat from a single reservoir completely into work with \(100\%\) efficiency (Kelvin–Planck). For a reversible Carnot engine operating between temperatures \(T_{\mathrm{hot}}\) and \(T_{\mathrm{cold}}\), the maximum efficiency is \(\eta_{\mathrm{max}} = 1 - T_{\mathrm{cold}}/T_{\mathrm{hot}} < 1\).</li>
+    </ul>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="6">
+    <h3>3.2 Entropy (\(S\)): Definition, Calculation, and Molecular Interpretation</h3>
+    <p><strong>Entropy (\(S\))</strong> is an extensive state function measuring energy dispersal (and, microscopically, the number of accessible microstates \(\Omega\) via Boltzmann's relation \(S = k_B \ln \Omega\)). Macroscopically, Clausius defined the differential entropy change of a system using a <em>reversible</em> heat transfer between the same initial and final states:</p>
+
+    <div class="formula-box">
+      <strong>Thermodynamic Definition of Entropy and Clausius Inequality:</strong>
+      \[dS = \frac{\delta q_{\mathrm{rev}}}{T} \qquad \text{and for any process:} \qquad dS \ge \frac{\delta q}{T}\]
+      <p>Equality holds for a reversible process; strict inequality (\(dS > \delta q / T\)) holds for an irreversible process.</p>
+    </div>
+
+    <p>Because \(S\) is a state function, \(\Delta S_{\mathrm{sys}}\) between two equilibrium states is identical whether the actual path is reversible or irreversible. We always evaluate \(\Delta S_{\mathrm{sys}}\) by designing a convenient <em>reversible</em> path between the same endpoints:</p>
+    <ul>
+      <li><strong>Ideal gas changing \((T_1, V_1) \to (T_2, V_2)\) (constant \(C_{V,m}\)):</strong>
+        \[\Delta S = nC_{V,m}\ln\left(\frac{T_2}{T_1}\right) + nR\ln\left(\frac{V_2}{V_1}\right) = nC_{P,m}\ln\left(\frac{T_2}{T_1}\right) - nR\ln\left(\frac{P_2}{P_1}\right)\]
+      </li>
+      <li><strong>Constant-pressure heating/cooling of a condensed phase or ideal gas:</strong>
+        \[\Delta S = \int_{T_1}^{T_2} \frac{C_P}{T}\,dT = C_P \ln\left(\frac{T_2}{T_1}\right) \quad (\text{constant } C_P)\]
+      </li>
+      <li><strong>Isothermal phase transition at equilibrium temperature \(T_{\mathrm{trs}}\) and constant \(P\):</strong>
+        \[\Delta_{\mathrm{trs}} S = \frac{\Delta_{\mathrm{trs}} H}{T_{\mathrm{trs}}}\]
+        (For vaporization at the normal boiling point, many non-associated liquids obey Trouton's rule: \(\Delta_{\mathrm{vap}} S^\circ \approx 85\text{–}88\,\mathrm{J\,mol^{-1}\,K^{-1}}\); hydrogen-bonded liquids like \(\mathrm{H_2O}\) have higher values.)</li>
+      <li><strong>Isothermal, isobaric mixing of ideal gases:</strong>
+        \[\Delta_{\mathrm{mix}} S = -R \sum_i n_i \ln x_i > 0\]
+      </li>
+      <li><strong>Surroundings (acting as a thermal reservoir at constant \(T_{\mathrm{surr}}\)):</strong>
+        \[\Delta S_{\mathrm{surr}} = \frac{q_{\mathrm{surr}}}{T_{\mathrm{surr}}} = -\frac{q_{\mathrm{sys}}}{T_{\mathrm{surr}}}\]
+      </li>
+    </ul>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+    <div class="example-label">Worked Example 5 · Phase-Change &amp; Mixing Entropy</div>
+    <h3>Entropy of Vaporization and Ideal Gas Mixing</h3>
+    <p><strong>Problem:</strong> (a) Calculate \(\Delta S_{\mathrm{sys}}\), \(\Delta S_{\mathrm{surr}}\), and \(\Delta S_{\mathrm{univ}}\) when \(2.0\,\mathrm{mol}\) of liquid benzene vaporizes reversibly at its normal boiling point \(353\,\mathrm{K}\) (assumed \(\Delta_{\mathrm{vap}} H^\circ = 30.8\,\mathrm{kJ\,mol^{-1}}\)). (b) Calculate \(\Delta_{\mathrm{mix}} S\) when \(1.0\,\mathrm{mol}\) of \(\mathrm{He(g)}\) and \(2.0\,\mathrm{mol}\) of \(\mathrm{Ne(g)}\), initially at the same \(T\) and \(P\), are mixed isothermally and isobarically.</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>Part (a):</strong> At the normal boiling point, vaporization is a reversible equilibrium process at \(T = 353\,\mathrm{K}\):</p>
+    \[\Delta S_{\mathrm{sys}} = \frac{n\Delta_{\mathrm{vap}} H^\circ}{T_b} = \frac{2.0 \times 30800\,\mathrm{J}}{353\,\mathrm{K}} = +174.5\,\mathrm{J\,K^{-1}}\]
+    <p>Because the process is reversible, \(\Delta S_{\mathrm{surr}} = -\Delta S_{\mathrm{sys}} = -174.5\,\mathrm{J\,K^{-1}}\), so \(\Delta S_{\mathrm{univ}} = 0\).</p>
+    <p><strong>Part (b):</strong> Total moles \(n = 1.0 + 2.0 = 3.0\,\mathrm{mol}\), so \(x_{\mathrm{He}} = 1/3\) and \(x_{\mathrm{Ne}} = 2/3\):</p>
+    \[\Delta_{\mathrm{mix}} S = -R\left[1.0\ln\left(\frac{1}{3}\right) + 2.0\ln\left(\frac{2}{3}\right)\right] = -8.314[-1.0986 - 0.8109] = +15.88\,\mathrm{J\,K^{-1}}\]
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+    <div class="example-label">Worked Example 6 · Second Law Verification</div>
+    <h3>Irreversible Cooling of Copper in a Water Bath</h3>
+    <p><strong>Problem:</strong> A \(100\,\mathrm{g}\) block of copper (\(c_P = 0.385\,\mathrm{J\,g^{-1}\,K^{-1}}\), assumed constant) at \(400\,\mathrm{K}\) is dropped into a large water bath maintained at \(300\,\mathrm{K}\). Calculate \(\Delta S_{\mathrm{Cu}}\), \(\Delta S_{\mathrm{bath}}\), and \(\Delta S_{\mathrm{univ}}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Total heat capacity of the copper block is \(C_P = 100\,\mathrm{g} \times 0.385\,\mathrm{J\,g^{-1}\,K^{-1}} = 38.5\,\mathrm{J\,K^{-1}}\). The copper cools from \(400\,\mathrm{K}\) to \(300\,\mathrm{K}\):</p>
+    \[\Delta S_{\mathrm{Cu}} = C_P \ln\left(\frac{T_2}{T_1}\right) = 38.5 \ln\left(\frac{300}{400}\right) = 38.5 \times (-0.2877) = -11.08\,\mathrm{J\,K^{-1}}\]
+    <p>The heat lost by the copper is absorbed by the bath at constant \(T_{\mathrm{bath}} = 300\,\mathrm{K}\): \(q_{\mathrm{bath}} = -C_P(300 - 400) = +3850\,\mathrm{J}\).</p>
+    \[\Delta S_{\mathrm{bath}} = \frac{q_{\mathrm{bath}}}{T_{\mathrm{bath}}} = \frac{3850}{300} = +12.83\,\mathrm{J\,K^{-1}}\]
+    \[\Delta S_{\mathrm{univ}} = \Delta S_{\mathrm{Cu}} + \Delta S_{\mathrm{bath}} = -11.08 + 12.83 = +1.75\,\mathrm{J\,K^{-1}} > 0\]
+    <p>Even though the copper loses entropy, the bath gains more entropy, yielding \(\Delta S_{\mathrm{univ}} > 0\) in accordance with the Second Law for an irreversible spontaneous process.</p>
+  </article>
+
+  <h2>4. Gibbs Energy, Spontaneity, and Equilibrium Criteria</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="english" data-syllabus-items="7">
+    <h3>4.1 Gibbs Energy (\(G\)) and Maximum Non-Expansion Work</h3>
+    <p>Applying \(\Delta S_{\mathrm{univ}} > 0\) directly requires tracking the surroundings. At constant temperature and pressure—the standard conditions of bench chemistry—we can fold the surroundings' entropy change into a single system state function, the <strong>Gibbs energy (\(G\))</strong>:</p>
+
+    <div class="formula-box">
+      <strong>Gibbs Energy Definition and Isothermal Change:</strong>
+      \[G = H - TS \qquad \Longrightarrow \qquad \Delta G = \Delta H - T\Delta S \quad (\text{constant } T)\]
+      <p>Since \(\Delta S_{\mathrm{surr}} = -q_P / T = -\Delta H / T\) at constant \(T\) and \(P\) (with \(P\)–\(V\) work only):</p>
+      \[-T\Delta S_{\mathrm{univ}} = \Delta H - T\Delta S = \Delta G\]
+    </div>
+
+    <p><strong>Physical Meaning of \(\Delta G\):</strong> When a process at constant \(T\) and \(P\) can perform <em>non-expansion</em> (useful) work \(w_{\mathrm{non-}PV}\) (such as electrical work in a galvanic cell), the First and Second Laws combine to give \(\Delta G \le w_{\mathrm{non-}PV}\), or \(-\Delta G \ge -w_{\mathrm{non-}PV}\). Thus, \(-\Delta G\) equals the <strong>maximum useful (non-\(P\)–\(V\)) work</strong> obtainable from a spontaneous process at constant \(T\) and \(P\) (achieved only in the reversible limit).</p>
+
+    <p><strong>Reaction Gibbs Energy (\(\Delta_r G\)) and Equilibrium Constant (\(K\)):</strong> For any chemical reaction at temperature \(T\), \(\Delta_r G\) depends on the reaction quotient \(Q\):</p>
+    \[\Delta_r G = \Delta_r G^\circ + RT\ln Q\]
+    <p>At chemical equilibrium, \(\Delta_r G = 0\) and \(Q = K\), yielding the fundamental bridge between thermodynamics and chemical equilibrium:</p>
+    \[\Delta_r G^\circ = -RT\ln K\]
+    <p>Combining \(\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ\) with \(\Delta_r G^\circ = -RT\ln K\) yields the integrated <strong>van 't Hoff equation</strong> (assuming \(\Delta_r H^\circ\) is constant over \([T_1, T_2]\)):</p>
+    \[\ln\left(\frac{K_2}{K_1}\right) = -\frac{\Delta_r H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)\]
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-8" data-tutorial-language="english" data-syllabus-items="8">
+    <h3>4.2 Thermodynamic Criteria of Equilibrium and Spontaneity</h3>
+    <p>The Second Law takes specific, convenient forms depending on which macroscopic variables are held fixed:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Constraint</th>
+          <th>Spontaneous Process</th>
+          <th>Equilibrium Condition</th>
+          <th>Non-Spontaneous (Reverse Spontaneous)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Isolated system (constant \(U, V\))</td>
+          <td>\(dS_{\mathrm{sys}} > 0\)</td>
+          <td>\(dS_{\mathrm{sys}} = 0\) (\(S\) maximum)</td>
+          <td>\(dS_{\mathrm{sys}} < 0\)</td>
+        </tr>
+        <tr>
+          <td>Any system + surroundings</td>
+          <td>\(dS_{\mathrm{univ}} > 0\)</td>
+          <td>\(dS_{\mathrm{univ}} = 0\)</td>
+          <td>\(dS_{\mathrm{univ}} < 0\)</td>
+        </tr>
+        <tr>
+          <td>Constant \(T, P\) (\(P\)–\(V\) work only)</td>
+          <td>\(dG < 0\) (\(\Delta G < 0\))</td>
+          <td>\(dG = 0\) (\(G\) minimum)</td>
+          <td>\(dG > 0\) (\(\Delta G > 0\))</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Temperature Regimes of Spontaneity (\(\Delta G = \Delta H - T\Delta S\)):</strong></p>
+    <ul>
+      <li>\(\Delta H < 0, \; \Delta S > 0\): \(\Delta G < 0\) at <em>all</em> temperatures (always spontaneous).</li>
+      <li>\(\Delta H > 0, \; \Delta S < 0\): \(\Delta G > 0\) at <em>all</em> temperatures (never spontaneous in forward direction).</li>
+      <li>\(\Delta H < 0, \; \Delta S < 0\): \(\Delta G < 0\) at <em>low</em> temperatures (\(T < \Delta H / \Delta S\)).</li>
+      <li>\(\Delta H > 0, \; \Delta S > 0\): \(\Delta G < 0\) at <em>high</em> temperatures (\(T > \Delta H / \Delta S\)).</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 640 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Gibbs energy versus extent of reaction showing equilibrium minimum">
+        <rect x="0" y="0" width="640" height="270" fill="#F8FAFC" rx="6"/>
+        <text x="320" y="24" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">Gibbs Energy (G) vs. Extent of Reaction (ξ) at Constant T, P</text>
+
+        <!-- Axes -->
+        <line x1="85" y1="220" x2="565" y2="220" stroke="#1E293B" stroke-width="2"/>
+        <line x1="85" y1="220" x2="85" y2="45" stroke="#1E293B" stroke-width="2"/>
+        <text x="68" y="52" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">G</text>
+        <text x="556" y="238" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E293B">ξ</text>
+        <text x="95" y="238" font-family="sans-serif" font-size="11" fill="#475569">Pure Reactants (ξ = 0)</text>
+        <text x="455" y="238" font-family="sans-serif" font-size="11" fill="#475569">Pure Products (ξ = 1)</text>
+
+        <!-- Convex G(xi) curve -->
+        <path d="M 105 72 Q 320 260 535 108" fill="none" stroke="#2563EB" stroke-width="3"/>
+
+        <!-- Equilibrium minimum -->
+        <circle cx="332" cy="176" r="5" fill="#0D9488"/>
+        <line x1="332" y1="176" x2="332" y2="220" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="332" y="238" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F766E">ξ_eq</text>
+        <text x="332" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F766E">Equilibrium: Δ_r G = 0</text>
+
+        <!-- Tangent arrows -->
+        <text x="180" y="110" font-family="sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">Δ_r G &lt; 0 (Q &lt; K)</text>
+        <text x="180" y="125" font-family="sans-serif" font-size="10.5" fill="#475569">Spontaneous forward →</text>
+
+        <text x="415" y="110" font-family="sans-serif" font-size="11" font-weight="700" fill="#DC2626">Δ_r G &gt; 0 (Q &gt; K)</text>
+        <text x="415" y="125" font-family="sans-serif" font-size="10.5" fill="#475569">← Spontaneous reverse</text>
+      </svg>
+      <figcaption>At constant \(T\) and \(P\), a reacting mixture spontaneously lowers its total Gibbs energy \(G\) toward the equilibrium minimum \(\xi_{\mathrm{eq}}\), where \(\Delta_r G = (\partial G / \partial \xi)_{T,P} = 0\). Notice that the equilibrium mixture has lower \(G\) than either pure reactants or pure products because of the entropy of mixing.</figcaption>
+    </figure>
+  </section>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+    <div class="example-label">Worked Example 7 · Gibbs Energy &amp; Equilibrium</div>
+    <h3>Crossover Temperature and Equilibrium Constant</h3>
+    <p><strong>Problem:</strong> For a gas-phase reaction \(\mathrm{A(g) \rightleftharpoons B(g)}\), assume \(\Delta_r H^\circ = +50.0\,\mathrm{kJ\,mol^{-1}}\) and \(\Delta_r S^\circ = +125\,\mathrm{J\,mol^{-1}\,K^{-1}}\), both independent of temperature. (a) Above what temperature does the reaction become spontaneous under standard conditions? (b) Calculate \(\Delta_r G^\circ\) and \(K_P\) at \(500\,\mathrm{K}\). (\(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\)).</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>Part (a):</strong> At the crossover temperature \(T_{\mathrm{eq}}\), \(\Delta_r G^\circ = 0\):</p>
+    \[T_{\mathrm{eq}} = \frac{\Delta_r H^\circ}{\Delta_r S^\circ} = \frac{50000\,\mathrm{J\,mol^{-1}}}{125\,\mathrm{J\,mol^{-1}\,K^{-1}}} = 400\,\mathrm{K}\]
+    <p>Since \(\Delta_r H^\circ > 0\) and \(\Delta_r S^\circ > 0\), \(\Delta_r G^\circ < 0\) for \(T > 400\,\mathrm{K}\).</p>
+    <p><strong>Part (b):</strong> At \(T = 500\,\mathrm{K}\):</p>
+    \[\Delta_r G^\circ = 50000 - 500(125) = -12500\,\mathrm{J\,mol^{-1}} = -12.5\,\mathrm{kJ\,mol^{-1}}\]
+    \[\ln K_P = -\frac{\Delta_r G^\circ}{RT} = \frac{12500}{8.314 \times 500} = 3.007 \qquad \Longrightarrow \qquad K_P = e^{3.007} \approx 20.2\]
+  </article>
+
+  <h2>5. Practice Questions (JEE Advanced Style)</h2>
+
+  <div class="rules-box">
+    <strong>Practice Question Format &amp; Response Rules:</strong>
+    <ul>
+      <li><strong>Single-Correct:</strong> Exactly one option (A, B, C, or D) is correct.</li>
+      <li><strong>Multiple-Correct:</strong> One or more options (among A, B, C, D) may be correct.</li>
+      <li><strong>Numerical-Value:</strong> Report the exact numerical value rounded to two decimal places (or exact integer where specified).</li>
+      <li><strong>Matching-Style:</strong> Match List I with List II and select the single correct option (A, B, C, or D).</li>
+      <li><em>Note: All questions below are original practice problems designed for JEE Advanced preparation, not past examination papers.</em></li>
+    </ul>
+  </div>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-meta">Question 1 · Single-Correct · Item 1</div>
+    <p>Which of the following sets consists <strong>exclusively</strong> of intensive state functions?</p>
+    <ol class="options-list">
+      <li>Pressure, molar enthalpy, heat capacity, density</li>
+      <li>Temperature, specific volume, molar entropy, pressure</li>
+      <li>Internal energy, temperature, molar Gibbs energy, work</li>
+      <li>Density, heat, molar volume, refractive index</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Temperature, specific volume (\(V/m\)), molar entropy (\(S/n\)), and pressure are all independent of system size (intensive) and depend only on the equilibrium state (state functions). In (A), total heat capacity is extensive; in (C), internal energy is extensive and work is a path function; in (D), heat is a path function.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1,2">
+    <div class="question-meta">Question 2 · Single-Correct · Items 1, 2</div>
+    <p>One mole of an ideal gas expands isothermally at temperature \(T\) from volume \(V_1\) to \(2V_1\) via two different routes: (I) reversibly, and (II) irreversibly against a constant external pressure equal to the final gas pressure \(P_2\). Which statement is correct?</p>
+    <ol class="options-list">
+      <li>\(\Delta U_{\mathrm{I}} > \Delta U_{\mathrm{II}}\) and \(q_{\mathrm{I}} > q_{\mathrm{II}}\)</li>
+      <li>\(\Delta U_{\mathrm{I}} = \Delta U_{\mathrm{II}} = 0\) and \(|w_{\mathrm{I}}| > |w_{\mathrm{II}}|\)</li>
+      <li>\(\Delta U_{\mathrm{I}} = \Delta U_{\mathrm{II}} = 0\) and \(q_{\mathrm{I}} < q_{\mathrm{II}}\)</li>
+      <li>\(w_{\mathrm{I}} = w_{\mathrm{II}}\) because the initial and final states are identical</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Because the gas is ideal and the process is isothermal, \(\Delta U = 0\) for both routes. For reversible expansion, \(w_{\mathrm{I}} = -RT\ln 2 = -0.693\,RT\), so \(|w_{\mathrm{I}}| = 0.693\,RT\). For irreversible expansion against \(P_{\mathrm{ext}} = P_2 = RT/(2V_1)\), \(w_{\mathrm{II}} = -P_2(2V_1 - V_1) = -0.500\,RT\), so \(|w_{\mathrm{II}}| = 0.500\,RT\). Thus \(|w_{\mathrm{I}}| > |w_{\mathrm{II}}|\), and since \(q = -w\), \(q_{\mathrm{I}} > q_{\mathrm{II}}\).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 3 · Numerical-Value · Item 2</div>
+    <p>One mole of an ideal gas undergoes a quasi-static expansion from \(V_1 = 1.00\,\mathrm{L}\) to \(V_2 = 3.00\,\mathrm{L}\) along a path governed by \(P = \alpha V^2\), where \(\alpha = 2.00\,\mathrm{bar\,L^{-2}}\). Calculate the magnitude of work done by the gas in \(\mathrm{kJ}\) (to two decimal places; use \(1\,\mathrm{bar\cdot L} = 100\,\mathrm{J}\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 1.73</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since the process is quasi-static, \(P_{\mathrm{ext}} = P = \alpha V^2\):</p>
+      \[w = -\int_{V_1}^{V_2} \alpha V^2\,dV = -\frac{\alpha}{3}\left(V_2^3 - V_1^3\right) = -\frac{2.00}{3}\left(3.00^3 - 1.00^3\right) = -\frac{2.00 \times 26}{3} = -17.333\,\mathrm{bar\cdot L}\]
+      <p>Converting to kilojoules: \(|w| = 17.333 \times 100\,\mathrm{J} = 1733.3\,\mathrm{J} = 1.73\,\mathrm{kJ}\).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="1,2,3">
+    <div class="question-meta">Question 4 · Single-Correct · Items 1, 2, 3</div>
+    <p>One mole of a monoatomic ideal gas (\(C_{V,m} = \frac{3}{2}R\)) initially at \(300\,\mathrm{K}\) and \(4.0\,\mathrm{bar}\) expands adiabatically against a constant external pressure of \(1.0\,\mathrm{bar}\) until mechanical equilibrium is reached at \(P_2 = 1.0\,\mathrm{bar}\). What is the final temperature \(T_2\) of the gas?</p>
+    <ol class="options-list">
+      <li>\(172.3\,\mathrm{K}\)</li>
+      <li>\(210.0\,\mathrm{K}\)</li>
+      <li>\(225.0\,\mathrm{K}\)</li>
+      <li>\(250.0\,\mathrm{K}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For an adiabatic process, \(q = 0\), so \(\Delta U = w\):</p>
+      \[C_{V,m}(T_2 - T_1) = -P_{\mathrm{ext}}\left(\frac{RT_2}{P_2} - \frac{RT_1}{P_1}\right)\]
+      <p>Substituting \(C_{V,m} = \frac{3}{2}R\), \(T_1 = 300\,\mathrm{K}\), \(P_1 = 4.0\,\mathrm{bar}\), and \(P_{\mathrm{ext}} = P_2 = 1.0\,\mathrm{bar}\):</p>
+      \[\frac{3}{2}R(T_2 - 300) = -R\left(T_2 - \frac{300}{4}\right) \implies \frac{3}{2}T_2 - 450 = -T_2 + 75 \implies \frac{5}{2}T_2 = 525 \implies T_2 = 210.0\,\mathrm{K}\]
+      <p>(Note: \(PV^\gamma = \mathrm{const.}\) does <em>not</em> apply here because the expansion is irreversible.)</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="question-meta">Question 5 · Multiple-Correct · Item 3</div>
+    <p>For an ideal gas undergoing a chemical reaction at constant temperature \(T\), which of the following statements are always correct?</p>
+    <ol class="options-list">
+      <li>\(C_{P,m} - C_{V,m} = R\) for every ideal gas</li>
+      <li>If \(\Delta n_g = 0\), then \(\Delta_r H = \Delta_r U\)</li>
+      <li>\(\Delta_r H\) is independent of temperature whenever \(\Delta_r C_P = 0\)</li>
+      <li>\(\Delta_r H\) is always greater than \(\Delta_r U\) for exothermic reactions</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: A, B, C</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> (A) Mayer's relation \(C_{P,m} - C_{V,m} = R\) holds for all ideal gases. (B) Since \(\Delta_r H = \Delta_r U + \Delta n_g RT\), \(\Delta n_g = 0 \implies \Delta_r H = \Delta_r U\). (C) By Kirchhoff's equation, \(d(\Delta_r H)/dT = \Delta_r C_P = 0 \implies \Delta_r H\) is constant. (D) False: \(\Delta_r H - \Delta_r U = \Delta n_g RT\) depends on the sign of \(\Delta n_g\), not on exothermicity.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="3,4">
+    <div class="question-meta">Question 6 · Numerical-Value · Items 3, 4</div>
+    <p>Using the following standard enthalpies of combustion at \(298\,\mathrm{K}\): \(\Delta_c H^\circ[\mathrm{C(graphite)}] = -393.5\,\mathrm{kJ\,mol^{-1}}\), \(\Delta_c H^\circ[\mathrm{H_2(g)}] = -285.8\,\mathrm{kJ\,mol^{-1}}\), and \(\Delta_c H^\circ[\mathrm{CH_3OH(l)}] = -726.0\,\mathrm{kJ\,mol^{-1}}\), calculate \(\Delta_f H^\circ[\mathrm{CH_3OH(l)}]\) in \(\mathrm{kJ\,mol^{-1}}\) (to one decimal place).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: -239.1</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The formation reaction is \(\mathrm{C(graphite) + 2H_2(g) + \frac{1}{2}O_2(g) \rightarrow CH_3OH(l)}\). Applying Hess's law via combustion enthalpies:</p>
+      \[\Delta_f H^\circ[\mathrm{CH_3OH(l)}] = \Delta_c H^\circ[\mathrm{C}] + 2\Delta_c H^\circ[\mathrm{H_2}] - \Delta_c H^\circ[\mathrm{CH_3OH}]\]
+      \[= (-393.5) + 2(-285.8) - (-726.0) = -393.5 - 571.6 + 726.0 = -239.1\,\mathrm{kJ\,mol^{-1}}\]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="question-meta">Question 7 · Single-Correct · Item 4</div>
+    <p>At \(373\,\mathrm{K}\) and \(1\,\mathrm{bar}\), the molar enthalpy of vaporization of water is \(\Delta_{\mathrm{vap}} H^\circ = 40.66\,\mathrm{kJ\,mol^{-1}}\). Neglecting the molar volume of liquid water relative to water vapor and treating the vapor as an ideal gas (\(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\)), what is \(\Delta_{\mathrm{vap}} U^\circ\) at \(373\,\mathrm{K}\)?</p>
+    <ol class="options-list">
+      <li>\(43.76\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>\(40.66\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>\(37.56\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>\(35.12\,\mathrm{kJ\,mol^{-1}}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: C</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> For \(\mathrm{H_2O(l) \rightarrow H_2O(g)}\), \(\Delta n_g = 1\). Thus:</p>
+      \[\Delta_{\mathrm{vap}} U^\circ = \Delta_{\mathrm{vap}} H^\circ - \Delta n_g RT = 40.66\,\mathrm{kJ\,mol^{-1}} - (1)(8.314 \times 10^{-3}\,\mathrm{kJ\,mol^{-1}\,K^{-1}})(373\,\mathrm{K})\]
+      \[= 40.66 - 3.10 = 37.56\,\mathrm{kJ\,mol^{-1}}\]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="question-meta">Question 8 · Multiple-Correct · Item 4</div>
+    <p>Which of the following statements regarding lattice enthalpy (\(\Delta_{\mathrm{lattice}} H^\circ\), defined for \(\mathrm{MX(s)} \rightarrow \mathrm{M^+(g)} + \mathrm{X^-(g)}\)) are correct?</p>
+    <ol class="options-list">
+      <li>\(\Delta_{\mathrm{lattice}} H^\circ\) is always positive (endothermic)</li>
+      <li>\(\Delta_{\mathrm{lattice}} H^\circ[\mathrm{MgO(s)}] > \Delta_{\mathrm{lattice}} H^\circ[\mathrm{NaCl(s)}]\)</li>
+      <li>\(\Delta_{\mathrm{lattice}} H^\circ[\mathrm{LiF(s)}] < \Delta_{\mathrm{lattice}} H^\circ[\mathrm{CsI(s)}]\)</li>
+      <li>It can be calculated indirectly from a Born–Haber cycle using Hess's law</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: A, B, D</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> (A) Separating oppositely charged ions from a crystal lattice to infinity requires energy input, so lattice dissociation enthalpy is always positive. (B) \(\mathrm{MgO}\) has \(|z_+ z_-| = 4\) and smaller interionic distance than \(\mathrm{NaCl}\) (\(|z_+ z_-| = 1\)), so \(\Delta_{\mathrm{lattice}} H^\circ(\mathrm{MgO}) \gg \Delta_{\mathrm{lattice}} H^\circ(\mathrm{NaCl})\). (C) False: \(\mathrm{Li^+}\) and \(\mathrm{F^-}\) are much smaller than \(\mathrm{Cs^+}\) and \(\mathrm{I^-}\), so \(\Delta_{\mathrm{lattice}} H^\circ(\mathrm{LiF}) > \Delta_{\mathrm{lattice}} H^\circ(\mathrm{CsI})\). (D) Correct by definition of the Born–Haber cycle.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="5">
+    <div class="question-meta">Question 9 · Single-Correct · Item 5</div>
+    <p>A reversible Carnot heat engine operates between a hot reservoir at \(600\,\mathrm{K}\) and a cold reservoir at \(300\,\mathrm{K}\). In each cycle, it absorbs \(1200\,\mathrm{J}\) of heat from the hot reservoir. What is the entropy change of the cold reservoir per cycle, and what is the magnitude of work delivered?</p>
+    <ol class="options-list">
+      <li>\(\Delta S_{\mathrm{cold}} = +2.0\,\mathrm{J\,K^{-1}}\), \(|w| = 600\,\mathrm{J}\)</li>
+      <li>\(\Delta S_{\mathrm{cold}} = -2.0\,\mathrm{J\,K^{-1}}\), \(|w| = 600\,\mathrm{J}\)</li>
+      <li>\(\Delta S_{\mathrm{cold}} = +4.0\,\mathrm{J\,K^{-1}}\), \(|w| = 1200\,\mathrm{J}\)</li>
+      <li>\(\Delta S_{\mathrm{cold}} = +1.0\,\mathrm{J\,K^{-1}}\), \(|w| = 900\,\mathrm{J}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: A</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Efficiency \(\eta = 1 - T_C/T_H = 1 - 300/600 = 0.50\). Thus \(|w| = \eta q_H = 0.50 \times 1200 = 600\,\mathrm{J}\), and heat rejected to the cold reservoir is \(q_C = 1200 - 600 = 600\,\mathrm{J}\). The cold reservoir absorbs \(+600\,\mathrm{J}\), so \(\Delta S_{\mathrm{cold}} = +600 / 300 = +2.0\,\mathrm{J\,K^{-1}}\) (which cancels \(\Delta S_{\mathrm{hot}} = -1200/600 = -2.0\,\mathrm{J\,K^{-1}}\) for a reversible cycle).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="2,6">
+    <div class="question-meta">Question 10 · Numerical-Value · Items 2, 6</div>
+    <p>Two moles of an ideal diatomic gas (\(C_{V,m} = \frac{5}{2}R\)) are heated from \(300\,\mathrm{K}\) to \(600\,\mathrm{K}\) while the volume simultaneously doubles from \(10.0\,\mathrm{L}\) to \(20.0\,\mathrm{L}\). Calculate the entropy change \(\Delta S\) of the gas in \(\mathrm{J\,K^{-1}}\) (to two decimal places; use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) and \(\ln 2 = 0.693\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: 40.33</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Using the state-function formula for an ideal gas:</p>
+      \[\Delta S = nC_{V,m}\ln\left(\frac{T_2}{T_1}\right) + nR\ln\left(\frac{V_2}{V_1}\right) = 2\left(\frac{5}{2}R\right)\ln 2 + 2R\ln 2 = 7R\ln 2\]
+      \[\Delta S = 7 \times 8.314 \times 0.693 = 40.33\,\mathrm{J\,K^{-1}}\]
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="5,6">
+    <div class="question-meta">Question 11 · Multiple-Correct · Items 5, 6</div>
+    <p>One mole of an ideal gas undergoes free expansion into an evacuated, rigid, thermally insulated chamber, doubling its volume from \(V_1\) to \(2V_1\). Which of the following statements are correct?</p>
+    <ol class="options-list">
+      <li>\(q = 0\), \(w = 0\), and \(\Delta U = 0\)</li>
+      <li>\(\Delta S_{\mathrm{sys}} = R\ln 2\)</li>
+      <li>\(\Delta S_{\mathrm{surr}} = -R\ln 2\)</li>
+      <li>\(\Delta S_{\mathrm{univ}} = R\ln 2 > 0\), confirming irreversibility</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: A, B, D</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> Since the chamber is insulated (\(q = 0\)) and expands against vacuum (\(P_{\mathrm{ext}} = 0 \implies w = 0\)), \(\Delta U = 0\), and for an ideal gas \(\Delta T = 0\). Because \(S\) is a state function, \(\Delta S_{\mathrm{sys}}\) equals that of a reversible isothermal expansion from \(V_1\) to \(2V_1\): \(\Delta S_{\mathrm{sys}} = R\ln 2\). Since \(q = 0\), the surroundings experience no heat exchange, so \(\Delta S_{\mathrm{surr}} = 0\) (making C false). Thus \(\Delta S_{\mathrm{univ}} = R\ln 2 > 0\).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="7">
+    <div class="question-meta">Question 12 · Single-Correct · Item 7</div>
+    <p>For a chemical process at \(298\,\mathrm{K}\) and \(1\,\mathrm{bar}\), \(\Delta_r H^\circ = -286\,\mathrm{kJ\,mol^{-1}}\) and \(T\Delta_r S^\circ = -49\,\mathrm{kJ\,mol^{-1}}\). What is the maximum non-expansion (useful) work that can be extracted per mole of reaction under these conditions?</p>
+    <ol class="options-list">
+      <li>\(335\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>\(286\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>\(237\,\mathrm{kJ\,mol^{-1}}\)</li>
+      <li>\(49\,\mathrm{kJ\,mol^{-1}}\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: C</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> At constant \(T\) and \(P\), maximum non-\(P\)–\(V\) work obtainable equals \(-\Delta_r G^\circ\):</p>
+      \[\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ = -286 - (-49) = -237\,\mathrm{kJ\,mol^{-1}}\]
+      <p>Hence, maximum useful work obtainable is \(-\Delta_r G^\circ = 237\,\mathrm{kJ\,mol^{-1}}\).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="7,8">
+    <div class="question-meta">Question 13 · Numerical-Value · Items 7, 8</div>
+    <p>For the equilibrium \(\mathrm{N_2(g) + 3H_2(g) \rightleftharpoons 2NH_3(g)}\) at \(500\,\mathrm{K}\), assume \(\Delta_r G^\circ = +10.00\,\mathrm{kJ\,mol^{-1}}\). If a reaction mixture at \(500\,\mathrm{K}\) has partial pressures \(P_{\mathrm{N_2}} = 2.0\,\mathrm{bar}\), \(P_{\mathrm{H_2}} = 2.0\,\mathrm{bar}\), and \(P_{\mathrm{NH_3}} = 0.50\,\mathrm{bar}\), calculate \(\Delta_r G\) in \(\mathrm{kJ\,mol^{-1}}\) (to two decimal places; use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) and \(\ln 2 = 0.6931\)).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: -7.29</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> The reaction quotient \(Q_P\) is:</p>
+      \[Q_P = \frac{P_{\mathrm{NH_3}}^2}{P_{\mathrm{N_2}} P_{\mathrm{H_2}}^3} = \frac{(0.50)^2}{(2.0)(2.0)^3} = \frac{0.25}{16} = \frac{1}{64} = 2^{-6}\]
+      <p>Thus \(\ln Q_P = -6\ln 2 = -6(0.6931) = -4.1586\). Computing \(RT\ln Q_P\):</p>
+      \[RT\ln Q_P = (8.314 \times 10^{-3}\,\mathrm{kJ\,mol^{-1}\,K^{-1}})(500\,\mathrm{K})(-4.1586) = 4.157(-4.1586) = -17.29\,\mathrm{kJ\,mol^{-1}}\]
+      \[\Delta_r G = \Delta_r G^\circ + RT\ln Q_P = 10.00 - 17.29 = -7.29\,\mathrm{kJ\,mol^{-1}}\]
+      <p>Since \(\Delta_r G < 0\), the reaction proceeds spontaneously in the forward direction under these partial pressures despite \(\Delta_r G^\circ > 0\).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="8">
+    <div class="question-meta">Question 14 · Single-Correct · Item 8</div>
+    <p>Which set of conditions correctly defines thermodynamic equilibrium for (i) an isolated system, and (ii) a closed system at constant temperature and pressure with \(P\)–\(V\) work only?</p>
+    <ol class="options-list">
+      <li>(i) \(dS_{\mathrm{sys}} = 0\) (\(S\) minimum); (ii) \(dG = 0\) (\(G\) maximum)</li>
+      <li>(i) \(dS_{\mathrm{sys}} = 0\) (\(S\) maximum); (ii) \(dG = 0\) (\(G\) minimum)</li>
+      <li>(i) \(dU_{\mathrm{sys}} = 0\) (\(U\) minimum); (ii) \(dH = 0\) (\(H\) minimum)</li>
+      <li>(i) \(dS_{\mathrm{sys}} > 0\); (ii) \(dG < 0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> In an isolated system, spontaneous processes increase \(S_{\mathrm{sys}}\), so equilibrium corresponds to a maximum in \(S_{\mathrm{sys}}\) (\(dS_{\mathrm{sys}} = 0\)). At constant \(T\) and \(P\) with \(P\)–\(V\) work only, spontaneous processes decrease \(G\), so equilibrium corresponds to a minimum in \(G\) (\(dG = 0\)).</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="7,8">
+    <div class="question-meta">Question 15 · Multiple-Correct · Items 7, 8</div>
+    <p>For a reversible chemical reaction, a plot of \(\ln K\) against \(1/T\) is linear with a <strong>negative</strong> slope over a moderate temperature range. Which of the following conclusions are valid?</p>
+    <ol class="options-list">
+      <li>The forward reaction is endothermic (\(\Delta_r H^\circ > 0\))</li>
+      <li>Increasing the temperature increases the equilibrium constant \(K\)</li>
+      <li>If \(\Delta_r S^\circ > 0\), the reaction becomes spontaneous under standard conditions above \(T = \Delta_r H^\circ / \Delta_r S^\circ\)</li>
+      <li>At all temperatures, \(\Delta_r G^\circ < 0\)</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: A, B, C</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> From \(\ln K = -\frac{\Delta_r H^\circ}{R}\left(\frac{1}{T}\right) + \frac{\Delta_r S^\circ}{R}\), the slope is \(-\Delta_r H^\circ / R\). A negative slope means \(\Delta_r H^\circ > 0\) (endothermic, A). As \(T\) increases, \(1/T\) decreases, so \(\ln K\) and \(K\) increase (B). With \(\Delta_r H^\circ > 0\) and \(\Delta_r S^\circ > 0\), \(\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ < 0\) for \(T > \Delta_r H^\circ / \Delta_r S^\circ\) (C). (D) is false because \(\Delta_r G^\circ > 0\) at low temperatures.</p>
+    </div>
+  </article>
+
+  <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q-16" data-tutorial-language="english" data-syllabus-items="1,2,3,6,7,8">
+    <div class="question-meta">Question 16 · Matching-Style · Items 1, 2, 3, 6, 7, 8</div>
+    <p>Match each process in <strong>List I</strong> (for an ideal gas or reacting system) with the corresponding thermodynamic condition in <strong>List II</strong>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>List I</th>
+          <th>List II</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>(P) Reversible isothermal compression of an ideal gas</td>
+          <td>(1) \(\Delta U = 0, \; \Delta H = 0, \; w > 0\)</td>
+        </tr>
+        <tr>
+          <td>(Q) Adiabatic free expansion of an ideal gas into vacuum</td>
+          <td>(2) \(\Delta_r G = 0, \; Q = K\)</td>
+        </tr>
+        <tr>
+          <td>(R) Reversible phase change at normal boiling point</td>
+          <td>(3) \(\Delta S_{\mathrm{univ}} = 0, \; \Delta S_{\mathrm{sys}} = \Delta_{\mathrm{vap}} H^\circ / T_b\)</td>
+        </tr>
+        <tr>
+          <td>(S) Chemical reaction at equilibrium under constant \(T, P\)</td>
+          <td>(4) \(q = 0, \; w = 0, \; \Delta S_{\mathrm{univ}} > 0\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <ol class="options-list">
+      <li>P–1, Q–4, R–3, S–2</li>
+      <li>P–4, Q–1, R–3, S–2</li>
+      <li>P–1, Q–3, R–4, S–2</li>
+      <li>P–3, Q–4, R–1, S–2</li>
+    </ol>
+    <div class="answer-box" data-tutorial-part="answer">Answer: A</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <p><strong>Solution:</strong> (P) Isothermal ideal gas \(\implies \Delta U = \Delta H = 0\); compression (\(dV < 0\)) \(\implies w > 0\), matching (1). (Q) Free expansion in an insulated vessel \(\implies q = 0, w = 0\), irreversible \(\implies \Delta S_{\mathrm{univ}} > 0\), matching (4). (R) Reversible vaporization at \(T_b\) \(\implies \Delta S_{\mathrm{univ}} = 0\) and \(\Delta S_{\mathrm{sys}} = \Delta_{\mathrm{vap}} H^\circ / T_b\), matching (3). (S) Equilibrium at constant \(T, P\) \(\implies \Delta_r G = 0\) and \(Q = K\), matching (2).</p>
+    </div>
+  </article>
+
+  <h2>6. Common Pitfalls and Concise Revision Recap</h2>
+  <section class="overview-box">
+    <h3>Frequent Exam Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Mixing sign conventions:</strong> Always use \(\Delta U = q + w\) with \(w = -\int P_{\mathrm{ext}}\,dV\) in chemistry. Expansion means \(w < 0\); compression means \(w > 0\).</li>
+      <li><strong>Applying \(PV^\gamma = \mathrm{const.}\) to irreversible adiabatic processes:</strong> \(PV^\gamma = \mathrm{const.}\) holds <em>only</em> for a reversible adiabatic process of an ideal gas with constant \(C_V\). For irreversible adiabatic expansion against constant \(P_{\mathrm{ext}}\), equate \(nC_{V,m}(T_2 - T_1) = -P_{\mathrm{ext}}(V_2 - V_1)\).</li>
+      <li><strong>Confusing \(\Delta_{\mathrm{lattice}} H^\circ\) signs:</strong> IUPAC defines lattice enthalpy for dissociation (\(\mathrm{MX(s)} \to \mathrm{M^+(g)} + \mathrm{X^-(g)}\), endothermic, \(>0\)). Check whether a question defines it as formation (\(<0\)).</li>
+      <li><strong>Using \(\Delta_r G^\circ\) instead of \(\Delta_r G\) for spontaneity:</strong> \(\Delta_r G^\circ\) predicts spontaneity only when all species are in their standard states (\(Q = 1\)). For general mixtures, use \(\Delta_r G = \Delta_r G^\circ + RT\ln Q\).</li>
+      <li><strong>Forgetting \(\Delta S_{\mathrm{surr}}\) in the Second Law:</strong> A system can have \(\Delta S_{\mathrm{sys}} < 0\) (e.g., freezing below \(0\,^\circ\mathrm{C}\)) and still be spontaneous if \(\Delta S_{\mathrm{surr}} > |\Delta S_{\mathrm{sys}}|\) so that \(\Delta S_{\mathrm{univ}} > 0\).</li>
+    </ul>
+  </section>
+
+  <h2>7. Syllabus Coverage Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Item &amp; Individual Concept</th>
+        <th>Teaching Section</th>
+        <th>Worked Examples</th>
+        <th>Practice Questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1a. Intensive &amp; extensive properties</td>
+        <td>Section 1.1</td>
+        <td>Example 1</td>
+        <td>Q1</td>
+      </tr>
+      <tr>
+        <td>1b. State functions (vs. path functions)</td>
+        <td>Section 1.1</td>
+        <td>Example 2</td>
+        <td>Q1, Q2, Q16</td>
+      </tr>
+      <tr>
+        <td>1c. First law of thermodynamics</td>
+        <td>Section 1.1</td>
+        <td>Example 2</td>
+        <td>Q2, Q4, Q16</td>
+      </tr>
+      <tr>
+        <td>2a. Internal energy (\(U\))</td>
+        <td>Section 1.2</td>
+        <td>Examples 1, 2</td>
+        <td>Q2, Q4, Q16</td>
+      </tr>
+      <tr>
+        <td>2b. Work (\(P\)–\(V\) only)</td>
+        <td>Section 1.2</td>
+        <td>Example 2</td>
+        <td>Q2, Q3, Q4, Q16</td>
+      </tr>
+      <tr>
+        <td>2c. Heat (\(q\))</td>
+        <td>Section 1.2</td>
+        <td>Example 2</td>
+        <td>Q2, Q10, Q11</td>
+      </tr>
+      <tr>
+        <td>3a. Enthalpy (\(H\))</td>
+        <td>Section 2.1</td>
+        <td>Example 3</td>
+        <td>Q5, Q7, Q16</td>
+      </tr>
+      <tr>
+        <td>3b. Heat capacity (\(C_P, C_V\), Kirchhoff)</td>
+        <td>Section 2.1</td>
+        <td>Example 3</td>
+        <td>Q4, Q5</td>
+      </tr>
+      <tr>
+        <td>3c. Standard state (\(^\circ\))</td>
+        <td>Section 2.1</td>
+        <td>Examples 3, 4</td>
+        <td>Q6, Q8</td>
+      </tr>
+      <tr>
+        <td>3d. Hess's law</td>
+        <td>Section 2.1</td>
+        <td>Example 4</td>
+        <td>Q6, Q8</td>
+      </tr>
+      <tr>
+        <td>4a. Enthalpy of reaction</td>
+        <td>Section 2.2</td>
+        <td>Example 3</td>
+        <td>Q5, Q6</td>
+      </tr>
+      <tr>
+        <td>4b. Enthalpy of fusion &amp; vaporization</td>
+        <td>Section 2.2</td>
+        <td>Example 5</td>
+        <td>Q7, Q16</td>
+      </tr>
+      <tr>
+        <td>4c. Lattice enthalpy &amp; Born–Haber cycle</td>
+        <td>Section 2.2</td>
+        <td>Example 4</td>
+        <td>Q8</td>
+      </tr>
+      <tr>
+        <td>5. Second law of thermodynamics</td>
+        <td>Section 3.1</td>
+        <td>Examples 5, 6</td>
+        <td>Q9, Q11</td>
+      </tr>
+      <tr>
+        <td>6. Entropy (\(S\), \(\Delta S_{\mathrm{sys}}, \Delta S_{\mathrm{surr}}, \Delta S_{\mathrm{univ}}\))</td>
+        <td>Section 3.2</td>
+        <td>Examples 5, 6</td>
+        <td>Q10, Q11, Q16</td>
+      </tr>
+      <tr>
+        <td>7. Gibbs energy (\(G, \Delta_r G, \Delta_r G^\circ, K\))</td>
+        <td>Section 4.1</td>
+        <td>Example 7</td>
+        <td>Q12, Q13, Q15, Q16</td>
+      </tr>
+      <tr>
+        <td>8a. Criteria of equilibrium</td>
+        <td>Section 4.2</td>
+        <td>Example 7</td>
+        <td>Q14, Q15, Q16</td>
+      </tr>
+      <tr>
+        <td>8b. Criteria of spontaneity</td>
+        <td>Section 4.2</td>
+        <td>Example 7</td>
+        <td>Q13, Q14, Q15</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemical Kinetics — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+    body {
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      max-width: 900px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+    }
+    h1 {
+      font-size: 2rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 0.35em;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 1.45rem;
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 0.25em;
+    }
+    h3 {
+      font-size: 1.15rem;
+      color: #1E40AF;
+    }
+    p {
+      margin: 0.65em 0;
+      overflow-wrap: break-word;
+    }
+    ul, ol {
+      margin: 0.6em 0 0.9em;
+      padding-left: 1.5em;
+    }
+    li {
+      margin-bottom: 0.35em;
+    }
+    .meta-banner {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #2563EB;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+    .meta-banner p {
+      margin: 0.3em 0;
+      font-size: 0.95rem;
+    }
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #1E293B;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+    .q-header {
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #E2E8F0;
+      color: #1E293B;
+      margin-left: 6px;
+    }
+    .answer-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .note-box {
+      background-color: #FEFCE8;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+    figure.diagram {
+      margin: 18px auto;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+    figure.diagram svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 640px;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+    .options-list {
+      list-style-type: none;
+      padding-left: 0.4em;
+    }
+    .options-list li {
+      margin-bottom: 0.4em;
+    }
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+      body {
+        max-width: 100%;
+        padding: 0;
+        font-size: 10.5pt;
+      }
+      .concept-block, .example-block, .question-block, figure.diagram {
+        break-inside: avoid;
+      }
+      h1, h2, h3 {
+        break-after: avoid;
+      }
+      a {
+        color: #1E293B;
+        text-decoration: none;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header>
+    <h1>Chemical Kinetics</h1>
+    <div class="meta-banner">
+      <p><strong>Exam Standard:</strong> JEE Advanced (Class 11–12 Physical Chemistry)</p>
+      <p><strong>Learning Objectives:</strong> By the end of this tutorial, you will be able to (1) express and relate reaction rates using stoichiometry, (2) distinguish reaction order from molecularity and deduce rate laws from multi-step mechanisms, (3) derive and apply zero- and first-order integrated rate laws including gas-phase pressure and parallel pathways, (4) analyze temperature dependence via the Arrhenius equation and energy profiles, and (5) explain homogeneous, heterogeneous, solid-surface, and enzyme catalysis.</p>
+      <p><strong>Prerequisites:</strong> Basic stoichiometry, ideal gas law (\(PV = nRT\)), logarithms and exponentials, and elementary differential and integral calculus.</p>
+    </div>
+  </header>
+
+  <main>
+    <h2>Core Concepts</h2>
+
+    <!-- CONCEPT 1 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1. Rates of Chemical Reactions</h3>
+      <p>Chemical thermodynamics predicts whether a reaction is spontaneous (\(\Delta G &lt; 0\)), but it says nothing about how fast the conversion occurs. <strong>Chemical kinetics</strong> studies reaction speeds, the factors that govern them, and the microscopic pathways (mechanisms) by which reactants transform into products.</p>
+
+      <h4>Average and Instantaneous Rates</h4>
+      <p>Consider a general homogeneous reaction in a closed vessel of constant volume:</p>
+      <div class="formula-box">
+        \[a\,\mathrm{A} + b\,\mathrm{B} \longrightarrow c\,\mathrm{C} + d\,\mathrm{D}\]
+      </div>
+      <p>Over a finite time interval \(\Delta t = t_2 - t_1\), the <strong>average rate of reaction</strong> is defined positively by dividing the change in molar concentration by the stoichiometric coefficient:</p>
+      <div class="formula-box">
+        \[\bar{r} = -\frac{1}{a}\frac{\Delta [\mathrm{A}]}{\Delta t} = -\frac{1}{b}\frac{\Delta [\mathrm{B}]}{\Delta t} = +\frac{1}{c}\frac{\Delta [\mathrm{C}]}{\Delta t} = +\frac{1}{d}\frac{\Delta [\mathrm{D}]}{\Delta t}\]
+      </div>
+      <p>Because reactant concentrations decrease (\(\Delta [\mathrm{A}] &lt; 0\)), a minus sign ensures that \(\bar{r} \ge 0\). Taking the limit as \(\Delta t \to 0\) gives the <strong>instantaneous rate of reaction</strong> \(r\) at time \(t\):</p>
+      <div class="formula-box">
+        \[r = -\frac{1}{a}\frac{d[\mathrm{A}]}{dt} = -\frac{1}{b}\frac{d[\mathrm{B}]}{dt} = +\frac{1}{c}\frac{d[\mathrm{C}]}{dt} = +\frac{1}{d}\frac{d[\mathrm{D}]}{dt}\]
+      </div>
+
+      <div class="note-box">
+        <strong>Crucial Distinction:</strong> Distinguish the <em>rate of reaction</em> \(r\) from the <em>rate of disappearance</em> of \(\mathrm{A}\) (\(-d[\mathrm{A}]/dt = a\,r\)) or the <em>rate of appearance</em> of \(\mathrm{C}\) (\(+d[\mathrm{C}]/dt = c\,r\)). The rate of reaction is unique for a given balanced equation, whereas species-specific rates scale with stoichiometric coefficients.
+      </div>
+
+      <p><strong>Units:</strong> For reactions in solution, concentration is in \(\mathrm{mol\,L^{-1}}\), so rate has units of \(\mathrm{mol\,L^{-1}\,s^{-1}}\) (or \(\mathrm{mol\,L^{-1}\,min^{-1}}\)). For gas-phase reactions monitored by partial pressure, rate may be expressed in \(\mathrm{atm\,s^{-1}}\) or \(\mathrm{Pa\,s^{-1}}\); using \(P_i = c_i RT\), we have \(\frac{dP_i}{dt} = RT\frac{dc_i}{dt}\) at constant temperature.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 600 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Concentration versus time graph showing reactant consumption and product formation">
+          <!-- Axes -->
+          <line x1="60" y1="230" x2="560" y2="230" stroke="#1E293B" stroke-width="2"/>
+          <line x1="60" y1="230" x2="60" y2="25" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="560,230 552,226 552,234" fill="#1E293B"/>
+          <polygon points="60,25 56,33 64,33" fill="#1E293B"/>
+          <text x="568" y="234" font-family="sans-serif" font-size="13" fill="#1E293B">t</text>
+          <text x="20" y="34" font-family="sans-serif" font-size="13" fill="#1E293B">Conc.</text>
+
+          <!-- Reactant curve [A] -->
+          <path d="M 60 50 Q 170 155 520 212" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="480" y="200" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">[A]</text>
+          <text x="28" y="54" font-family="sans-serif" font-size="12" fill="#1E293B">[A]₀</text>
+
+          <!-- Product curve [C] -->
+          <path d="M 60 230 Q 170 125 520 68" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="480" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">[C]</text>
+
+          <!-- Secant line on [A] between t1 and t2 -->
+          <line x1="120" y1="100" x2="310" y2="175" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <circle cx="120" cy="100" r="3.5" fill="#1E293B"/>
+          <circle cx="310" cy="175" r="3.5" fill="#1E293B"/>
+          <text x="195" y="118" font-family="sans-serif" font-size="11" fill="#475569">Secant (avg. rate)</text>
+
+          <!-- Tangent line on [A] at t_i -->
+          <line x1="130" y1="88" x2="290" y2="188" stroke="#DC2626" stroke-width="1.8"/>
+          <circle cx="205" cy="135" r="4" fill="#DC2626"/>
+          <text x="220" y="148" font-family="sans-serif" font-size="11" fill="#DC2626">Tangent (inst. rate)</text>
+
+          <!-- Time ticks -->
+          <line x1="120" y1="230" x2="120" y2="235" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="115" y="248" font-family="sans-serif" font-size="11" fill="#1E293B">t₁</text>
+          <line x1="205" y1="230" x2="205" y2="235" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="200" y="248" font-family="sans-serif" font-size="11" fill="#1E293B">tᵢ</text>
+          <line x1="310" y1="230" x2="310" y2="235" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="305" y="248" font-family="sans-serif" font-size="11" fill="#1E293B">t₂</text>
+        </svg>
+        <figcaption>Concentration–time profiles for reactant \(\mathrm{A}\) and product \(\mathrm{C}\) (1:1 stoichiometry). The slope of the secant gives the average rate; the slope of the tangent at \(t_i\) gives the instantaneous rate.</figcaption>
+      </figure>
+
+      <p><strong>Factors Affecting Rate:</strong> Concentration of reactants (or pressure of gases), temperature, presence of a catalyst, surface area of solid reactants, and nature of reactants (bond strengths and physical state).</p>
+    </section>
+
+    <!-- CONCEPT 2 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2. Order and Molecularity of Reactions</h3>
+
+      <h4>Order of a Reaction</h4>
+      <p>Experimentally, the instantaneous rate of many reactions depends on reactant concentrations raised to specific powers:</p>
+      <div class="formula-box">
+        \[r = k[\mathrm{A}]^x[\mathrm{B}]^y\]
+      </div>
+      <p>Here \(x\) is the <strong>order with respect to \(\mathrm{A}\)</strong>, \(y\) is the <strong>order with respect to \(\mathrm{B}\)</strong>, and \(n = x + y\) is the <strong>overall order of the reaction</strong>. Order is an <em>experimental</em> quantity: it cannot be read off from the balanced overall stoichiometry unless the reaction is known to be elementary. Order can be zero, a positive integer, a fraction (e.g., \(3/2\) in \(\mathrm{CH_3CHO} \to \mathrm{CH_4} + \mathrm{CO}\) at certain conditions), or even negative (inhibitory species).</p>
+
+      <h4>Molecularity and Elementary vs. Complex Reactions</h4>
+      <p>An <strong>elementary reaction</strong> occurs in a single concerted collision/rearrangement step without detectable intermediates. The <strong>molecularity</strong> of an elementary step is the number of reacting species (atoms, ions, or molecules) that must collide simultaneously to effect that step:</p>
+      <ul>
+        <li><strong>Unimolecular</strong> (molecularity = 1): e.g., isomerization of cyclopropane to propene.</li>
+        <li><strong>Bimolecular</strong> (molecularity = 2): e.g., \(\mathrm{NO} + \mathrm{O_3} \to \mathrm{NO_2} + \mathrm{O_2}\).</li>
+        <li><strong>Termolecular</strong> (molecularity = 3): e.g., \(2\mathrm{NO} + \mathrm{O_2} \to 2\mathrm{NO_2}\). Molecularity greater than 3 is virtually unknown because simultaneous 4-body collision with sufficient energy and proper orientation is statistically negligible.</li>
+      </ul>
+      <p>For an elementary step, the rate law follows the law of mass action directly, so order equals molecularity. By contrast, a <strong>complex (multi-step) reaction</strong> proceeds through two or more elementary steps involving reactive intermediates. Molecularity is defined <em>only</em> for individual elementary steps, never for an overall complex reaction.</p>
+
+      <h4>Rate-Determining Step (RDS) and Pseudo-First-Order Reactions</h4>
+      <p>In a sequential mechanism, if one step is much slower than all others, it acts as a kinetic bottleneck called the <strong>rate-determining step (RDS)</strong>. The overall rate equals the rate of the RDS. If the RDS involves an intermediate formed in a fast preceding equilibrium, substitute the intermediate's concentration using the equilibrium constant \(K_c\) so the final rate law contains only stable reactants (and/or catalysts).</p>
+      <p>A <strong>pseudo-first-order reaction</strong> is an intrinsically higher-order (typically bimolecular) reaction that behaves as first-order because one reactant is present in large excess, keeping its concentration virtually constant. For example, in acid-catalyzed ester hydrolysis:</p>
+      <div class="formula-box">
+        \[\mathrm{CH_3COOC_2H_5} + \mathrm{H_2O} \xrightarrow{\mathrm{H^+}} \mathrm{CH_3COOH} + \mathrm{C_2H_5OH}, \qquad r = k[\mathrm{CH_3COOC_2H_5}][\mathrm{H_2O}] \approx k'[\mathrm{CH_3COOC_2H_5}]\]
+      </div>
+      <p>where \(k' = k[\mathrm{H_2O}]\) is the pseudo-first-order rate constant.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Order of Reaction</th>
+            <th>Molecularity of an Elementary Step</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Definition</td>
+            <td>Sum of exponents of concentration terms in the experimental rate law</td>
+            <td>Number of reacting species colliding in a single elementary step</td>
+          </tr>
+          <tr>
+            <td>Nature</td>
+            <td>Experimental quantity</td>
+            <td>Theoretical/mechanistic quantity</td>
+          </tr>
+          <tr>
+            <td>Allowed values</td>
+            <td>Zero, positive/negative integer, or fraction</td>
+            <td>Positive integer only (1, 2, or rarely 3)</td>
+          </tr>
+          <tr>
+            <td>Applicability</td>
+            <td>Both elementary and complex reactions</td>
+            <td>Elementary steps only (meaningless for overall complex reactions)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CONCEPT 3 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3. Rate Law, Rate Constant, and Half-Life</h3>
+
+      <h4>Rate Law and Specific Reaction Rate</h4>
+      <p>The differential <strong>rate law</strong> relates the instantaneous rate to concentrations: \(r = k[\mathrm{A}]^x[\mathrm{B}]^y\). The proportionality constant \(k\) is the <strong>rate constant</strong> (or specific reaction rate, since \(r = k\) when all reactant concentrations are \(1\,\mathrm{mol\,L^{-1}}\)). Key properties of \(k\):</p>
+      <ul>
+        <li>\(k\) depends strongly on temperature and the presence of a catalyst, but is <em>independent</em> of reactant concentrations.</li>
+        <li>For an overall \(n\)-th order reaction, the units of \(k\) are:
+          <div class="formula-box">
+            \[\mathrm{Unit}(k) = \frac{\mathrm{mol\,L^{-1}\,s^{-1}}}{(\mathrm{mol\,L^{-1}})^n} = \mathrm{mol}^{1-n}\,\mathrm{L}^{n-1}\,\mathrm{s}^{-1}\]
+          </div>
+          Thus, for \(n = 0\): \(\mathrm{mol\,L^{-1}\,s^{-1}}\); for \(n = 1\): \(\mathrm{s}^{-1}\); for \(n = 2\): \(\mathrm{L\,mol^{-1}\,s^{-1}}\).
+        </li>
+      </ul>
+
+      <h4>Half-Life (\(t_{1/2}\)) and General Order Scaling</h4>
+      <p>The <strong>half-life</strong> \(t_{1/2}\) is the time required for the concentration of a reactant to drop to half its initial value (\([\mathrm{A}]_0 \to [\mathrm{A}]_0/2\)). For any \(n\)-th order reaction of the form \(r = -\frac{d[\mathrm{A}]}{dt} = k[\mathrm{A}]^n\) with \(n \neq 1\), integration from \([\mathrm{A}]_0\) to \([\mathrm{A}]_t\) gives:</p>
+      <div class="formula-box">
+        \[\frac{1}{[\mathrm{A}]_t^{n-1}} - \frac{1}{[\mathrm{A}]_0^{n-1}} = (n-1)kt \quad (n \neq 1)\]
+      </div>
+      <p>Setting \([\mathrm{A}]_t = [\mathrm{A}]_0/2\) yields the general half-life scaling:</p>
+      <div class="formula-box">
+        \[t_{1/2} = \frac{2^{n-1}-1}{(n-1)k[\mathrm{A}]_0^{n-1}} \implies t_{1/2} \propto [\mathrm{A}]_0^{1-n}\]
+      </div>
+      <p>Notice the three landmark cases: for \(n=0\), \(t_{1/2} \propto [\mathrm{A}]_0^1\) (half-life halves as concentration halves); for \(n=1\), \(t_{1/2} \propto [\mathrm{A}]_0^0\) (half-life is independent of \([\mathrm{A}]_0\)); for \(n=2\), \(t_{1/2} \propto [\mathrm{A}]_0^{-1}\) (half-life doubles as concentration halves).</p>
+
+      <h4>Experimental Methods to Determine Rate Laws</h4>
+      <ol>
+        <li><strong>Initial Rates Method:</strong> Measure initial rate \(r_0\) across multiple runs while varying one reactant's initial concentration at a time. Comparing two runs where only \([\mathrm{A}]_0\) changes gives \(r_{0,2}/r_{0,1} = ([\mathrm{A}]_{0,2}/[\mathrm{A}]_{0,1})^x\), from which \(x\) is solved.</li>
+        <li><strong>Half-Life Ratio Method:</strong> For a single reactant, measure \(t_{1/2}\) at two initial concentrations \([\mathrm{A}]_{0,1}\) and \([\mathrm{A}]_{0,2}\). Using \(t_{1/2} \propto [\mathrm{A}]_0^{1-n}\):
+          \[n = 1 + \frac{\ln(t_{1/2,1}/t_{1/2,2})}{\ln([\mathrm{A}]_{0,2}/[\mathrm{A}]_{0,1})}\]
+        </li>
+        <li><strong>Isolation Method:</strong> Keep all reactants except one in large excess so their concentrations remain constant; determine the partial order of the isolated reactant, then repeat for each reactant.</li>
+      </ol>
+    </section>
+
+    <!-- CONCEPT 4 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4. Differential and Integrated Rate Expressions: Zero and First Order</h3>
+
+      <h4>Zero-Order Reactions</h4>
+      <p>For \(\mathrm{A} \longrightarrow \mathrm{P}\) with \(r = -\frac{d[\mathrm{A}]}{dt} = k[\mathrm{A}]^0 = k\) (valid while \([\mathrm{A}] &gt; 0\)), separating variables and integrating from \(t = 0\) (\([\mathrm{A}] = [\mathrm{A}]_0\)) to time \(t\) (\([\mathrm{A}] = [\mathrm{A}]_t\)):</p>
+      <div class="formula-box">
+        \[\int_{[\mathrm{A}]_0}^{[\mathrm{A}]_t} d[\mathrm{A}] = -k\int_0^t dt \implies [\mathrm{A}]_t = [\mathrm{A}]_0 - kt\]
+      </div>
+      <ul>
+        <li><strong>Half-life:</strong> Setting \([\mathrm{A}]_t = [\mathrm{A}]_0/2\) gives \(t_{1/2} = \frac{[\mathrm{A}]_0}{2k}\).</li>
+        <li><strong>Completion time:</strong> Unlike higher-order reactions, a zero-order reaction reaches \(100\%\) completion in a finite time \(t_f = \frac{[\mathrm{A}]_0}{k} = 2t_{1/2}\).</li>
+        <li><strong>Linear plot:</strong> \([\mathrm{A}]_t\) vs \(t\) is a straight line with slope \(-k\) and y-intercept \([\mathrm{A}]_0\).</li>
+        <li><strong>Examples:</strong> Thermal decomposition of \(\mathrm{NH_3}\) on hot Pt surface at high pressure; photochemical reaction \(\mathrm{H_2(g)} + \mathrm{Cl_2(g)} \xrightarrow{h\nu} 2\mathrm{HCl(g)}\) over water.</li>
+      </ul>
+
+      <h4>First-Order Reactions</h4>
+      <p>For \(\mathrm{A} \longrightarrow \mathrm{P}\) with \(r = -\frac{d[\mathrm{A}]}{dt} = k[\mathrm{A}]\):</p>
+      <div class="formula-box">
+        \[\int_{[\mathrm{A}]_0}^{[\mathrm{A}]_t} \frac{d[\mathrm{A}]}{[\mathrm{A}]} = -k\int_0^t dt \implies \ln\left(\frac{[\mathrm{A}]_0}{[\mathrm{A}]_t}\right) = kt \implies [\mathrm{A}]_t = [\mathrm{A}]_0 e^{-kt}\]
+      </div>
+      <p>In base-10 logarithms, \(k = \frac{2.303}{t}\log_{10}\left(\frac{[\mathrm{A}]_0}{[\mathrm{A}]_t}\right)\). Setting \([\mathrm{A}]_t = [\mathrm{A}]_0/2\) gives:</p>
+      <div class="formula-box">
+        \[t_{1/2} = \frac{\ln 2}{k} \approx \frac{0.693}{k}\]
+      </div>
+      <p>Because \(t_{1/2}\) is independent of \([\mathrm{A}]_0\), equal time intervals reduce concentration by equal <em>fractions</em>: after \(m\) half-lives, \([\mathrm{A}]_t = [\mathrm{A}]_0 / 2^m\). Useful benchmarks: \(t_{75\%} = 2t_{1/2}\), \(t_{87.5\%} = 3t_{1/2}\), \(t_{99.9\%} \approx 10\,t_{1/2}\).</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 600 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Comparison of zero-order and first-order concentration-time plots">
+          <!-- Left Panel: Zero Order -->
+          <line x1="45" y1="205" x2="265" y2="205" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="45" y1="205" x2="45" y2="30" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="270" y="209" font-family="sans-serif" font-size="12" fill="#1E293B">t</text>
+          <text x="15" y="34" font-family="sans-serif" font-size="12" fill="#1E293B">[A]</text>
+          <line x1="45" y1="55" x2="235" y2="205" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="18" y="60" font-family="sans-serif" font-size="11" fill="#1E293B">[A]₀</text>
+          <text x="225" y="220" font-family="sans-serif" font-size="11" fill="#1E293B">[A]₀/k</text>
+          <text x="95" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Zero Order (Slope = -k)</text>
+
+          <!-- Right Panel: First Order -->
+          <line x1="345" y1="205" x2="565" y2="205" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="345" y1="205" x2="345" y2="30" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="570" y="209" font-family="sans-serif" font-size="12" fill="#1E293B">t</text>
+          <text x="315" y="34" font-family="sans-serif" font-size="12" fill="#1E293B">[A]</text>
+          <path d="M 345 55 Q 400 165 555 198" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="318" y="60" font-family="sans-serif" font-size="11" fill="#1E293B">[A]₀</text>
+          <!-- Half-life markers -->
+          <line x1="345" y1="130" x2="408" y2="130" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="408" y1="130" x2="408" y2="205" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="308" y="134" font-family="sans-serif" font-size="10" fill="#475569">[A]₀/2</text>
+          <text x="400" y="220" font-family="sans-serif" font-size="10" fill="#475569">t₁/₂</text>
+          <text x="375" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">First Order (Exponential Decay)</text>
+        </svg>
+        <figcaption>Zero-order decay reaches zero in finite time \([\mathrm{A}]_0/k\), whereas first-order decay approaches zero asymptotically with constant half-life \(t_{1/2} = \ln 2/k\).</figcaption>
+      </figure>
+
+      <h4>Monitoring First-Order Reactions via Physical Properties</h4>
+      <p>Often \([\mathrm{A}]_t\) is tracked indirectly using total pressure \(P_t\) (gas phase in a rigid vessel), titration volume \(V_t\), or optical rotation \(\alpha_t\). If a property \(X\) is linear in species concentrations, then:</p>
+      <div class="formula-box">
+        \[k = \frac{1}{t}\ln\left(\frac{X_\infty - X_0}{X_\infty - X_t}\right) = \frac{1}{t}\ln\left(\frac{X_0 - X_\infty}{X_t - X_\infty}\right)\]
+      </div>
+      <p>For a gas-phase reaction \(\mathrm{A(g)} \to n\mathrm{B(g)}\) starting with pure \(\mathrm{A}\) at pressure \(P_0\), if the pressure drop of \(\mathrm{A}\) is \(x\), then \(P_t = (P_0 - x) + nx = P_0 + (n-1)x\), so \(x = \frac{P_t - P_0}{n-1}\) and \(P_{\mathrm{A}}(t) = P_0 - x = \frac{nP_0 - P_t}{n-1}\).</p>
+
+      <h4>Parallel First-Order Reactions</h4>
+      <p>If \(\mathrm{A}\) decomposes simultaneously into \(\mathrm{B}\) (rate constant \(k_1\)) and \(\mathrm{C}\) (rate constant \(k_2\)), then:</p>
+      <div class="formula-box">
+        \[-\frac{d[\mathrm{A}]}{dt} = (k_1 + k_2)[\mathrm{A}] = k'[\mathrm{A}], \qquad [\mathrm{A}]_t = [\mathrm{A}]_0 e^{-(k_1+k_2)t}, \qquad \frac{[\mathrm{B}]_t}{[\mathrm{C}]_t} = \frac{k_1}{k_2}\]
+      </div>
+      <p>The effective rate constant is \(k' = k_1 + k_2\), the effective half-life is \(t_{1/2} = \frac{\ln 2}{k_1 + k_2}\), and the product branching ratio remains constant at \(k_1/k_2\) at all times.</p>
+    </section>
+
+    <!-- CONCEPT 5 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="5">
+      <h3>5. Temperature Dependence: Arrhenius Equation and Activation Energy</h3>
+
+      <h4>The Arrhenius Equation and Temperature Coefficient</h4>
+      <p>For most chemical reactions, raising the temperature increases the rate constant markedly (often by a factor of 2 to 3 for a \(10\,\mathrm{K}\) rise near room temperature; this factor \(k_{T+10}/k_T\) is called the <strong>temperature coefficient</strong>). Svante Arrhenius expressed this dependence as:</p>
+      <div class="formula-box">
+        \[k = A\,e^{-E_a/(RT)}\]
+      </div>
+      <p>where \(A\) is the <strong>pre-exponential factor</strong> (or frequency factor, having the same units as \(k\)), \(E_a\) is the <strong>activation energy</strong> (in \(\mathrm{J\,mol^{-1}}\) or \(\mathrm{kJ\,mol^{-1}}\)), \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\), and \(T\) is the absolute temperature in kelvin (\(\mathrm{K}\)).</p>
+
+      <h4>Physical Meaning: Collision Theory and Energy Profiles</h4>
+      <p>According to collision theory for bimolecular gas-phase reactions, \(A = Z\,P\), where \(Z\) is the collision frequency and \(P\) is the steric (orientation) factor accounting for the fraction of collisions with proper geometry. The Boltzmann factor \(e^{-E_a/(RT)}\) represents the fraction of collisions possessing kinetic energy along the line of centers equal to or greater than \(E_a\).</p>
+      <ul>
+        <li><strong>Threshold Energy (\(E_T\)):</strong> The minimum total energy colliding molecules must possess to form the activated complex (transition state).</li>
+        <li><strong>Activation Energy (\(E_a\)):</strong> The excess energy above the average energy of reactants needed to reach the transition state: \(E_a = E_T - E_R\).</li>
+        <li><strong>Enthalpy of Reaction (\(\Delta H\)):</strong> Relating forward (\(E_{a,f}\)) and reverse (\(E_{a,r}\)) activation energies:
+          <div class="formula-box">
+            \[\Delta H = E_{a,f} - E_{a,r}\]
+          </div>
+          For an exothermic reaction (\(\Delta H &lt; 0\)), \(E_{a,f} &lt; E_{a,r}\); for an endothermic reaction (\(\Delta H &gt; 0\)), \(E_{a,f} &gt; E_{a,r}\).
+        </li>
+      </ul>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 600 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Potential energy profile for exothermic reaction showing uncatalyzed and catalyzed pathways">
+          <!-- Axes -->
+          <line x1="60" y1="220" x2="550" y2="220" stroke="#1E293B" stroke-width="2"/>
+          <line x1="60" y1="220" x2="60" y2="25" stroke="#1E293B" stroke-width="2"/>
+          <text x="395" y="242" font-family="sans-serif" font-size="12" fill="#1E293B">Reaction Coordinate</text>
+          <text x="12" y="36" font-family="sans-serif" font-size="12" fill="#1E293B">Energy</text>
+
+          <!-- Reactant and Product levels -->
+          <line x1="80" y1="130" x2="170" y2="130" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="90" y="122" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Reactants</text>
+          <line x1="420" y1="185" x2="520" y2="185" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="435" y="177" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Products</text>
+
+          <!-- Uncatalyzed curve -->
+          <path d="M 150 130 C 220 130, 240 42, 295 42 C 350 42, 375 185, 440 185" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="245" y="34" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">Uncatalyzed</text>
+
+          <!-- Catalyzed curve -->
+          <path d="M 150 130 C 215 130, 245 85, 295 85 C 345 85, 380 185, 440 185" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <text x="255" y="103" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">Catalyzed</text>
+
+          <!-- Energy arrows -->
+          <line x1="170" y1="130" x2="295" y2="130" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="295" y1="42" x2="295" y2="130" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="301" y="75" font-family="sans-serif" font-size="11" fill="#DC2626">Eₐ,f</text>
+
+          <!-- Delta H arrow -->
+          <line x1="170" y1="185" x2="420" y2="185" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="400" y1="130" x2="400" y2="185" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="406" y="160" font-family="sans-serif" font-size="11" fill="#1E293B">ΔH &lt; 0</text>
+        </svg>
+        <figcaption>Potential energy diagram for an exothermic reaction. A catalyst lowers the activation barrier for both forward and reverse steps while leaving \(\Delta H\) unchanged.</figcaption>
+      </figure>
+
+      <h4>Graphical Form and Two-Temperature Relation</h4>
+      <p>Taking the natural logarithm of the Arrhenius equation gives a linear form:</p>
+      <div class="formula-box">
+        \[\ln k = \ln A - \frac{E_a}{R}\left(\frac{1}{T}\right) \qquad \text{or} \qquad \log_{10} k = \log_{10} A - \frac{E_a}{2.303\,R}\left(\frac{1}{T}\right)\]
+      </div>
+      <p>A plot of \(\ln k\) versus \(1/T\) is a straight line with slope \(-E_a/R\) and y-intercept \(\ln A\) (assuming \(A\) and \(E_a\) are constant over the temperature range). Evaluating at two temperatures \(T_1\) and \(T_2\) and subtracting yields:</p>
+      <div class="formula-box">
+        \[\ln\left(\frac{k_2}{k_1}\right) = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) = \frac{E_a}{R}\left(\frac{T_2 - T_1}{T_1 T_2}\right)\]
+      </div>
+    </section>
+
+    <!-- CONCEPT 6 -->
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="6">
+      <h3>6. Catalysis: Homogeneous, Heterogeneous, Solid Catalysts, and Enzymes</h3>
+
+      <h4>General Principles of Catalysis</h4>
+      <p>A <strong>catalyst</strong> is a substance that increases the rate of a chemical reaction without being consumed in the overall stoichiometry. Mechanistically, it provides an alternative reaction pathway with a <em>lower activation energy</em> \(E_a\). Key thermodynamic and kinetic rules:</p>
+      <ul>
+        <li>A catalyst lowers \(E_{a,f}\) and \(E_{a,r}\) by the exact same amount, accelerating both forward and reverse reactions equally.</li>
+        <li>Therefore, a catalyst <strong>does not alter</strong> \(\Delta H\), \(\Delta G\), or the equilibrium constant \(K_c\); it only reduces the time required to reach equilibrium.</li>
+        <li>A catalyst cannot make a thermodynamically non-spontaneous reaction (\(\Delta G &gt; 0\)) spontaneous.</li>
+      </ul>
+
+      <h4>Homogeneous vs. Heterogeneous Catalysis</h4>
+      <ul>
+        <li><strong>Homogeneous Catalysis:</strong> The catalyst and reactants exist in the same phase (usually liquid or gas). Examples: \(\mathrm{NO(g)}\)-catalyzed oxidation of \(\mathrm{SO_2(g)}\) in the lead chamber process; \(\mathrm{H^+}\)-catalyzed ester hydrolysis. It typically proceeds via intermediate compound formation (e.g., \(\mathrm{A} + \mathrm{C} \to \mathrm{AC}\), followed by \(\mathrm{AC} + \mathrm{B} \to \mathrm{AB} + \mathrm{C}\)).</li>
+        <li><strong>Heterogeneous Catalysis:</strong> The catalyst is in a different phase from the reactants—most commonly a solid catalyst with gaseous or liquid reactants (e.g., finely divided \(\mathrm{Fe}\) in Haber's \(\mathrm{NH_3}\) synthesis; \(\mathrm{V_2O_5}\) in the Contact process; \(\mathrm{Pt/Pd/Ni}\) in hydrogenation).</li>
+      </ul>
+
+      <h4>Modern Adsorption Theory of Heterogeneous Catalysis</h4>
+      <p>Solid catalysis proceeds through five sequential steps at active sites (surface atoms with unsatisfied valencies):</p>
+      <ol>
+        <li>Diffusion of reactants to the catalyst surface.</li>
+        <li><strong>Adsorption</strong> (chemisorption) of reactant molecules onto active sites, weakening internal reactant bonds.</li>
+        <li>Surface chemical reaction between adsorbed species to form adsorbed products.</li>
+        <li><strong>Desorption</strong> of product molecules from the surface, regenerating active sites.</li>
+        <li>Diffusion of products away from the surface.</li>
+      </ol>
+
+      <h4>Activity and Selectivity of Solid Catalysts</h4>
+      <ul>
+        <li><strong>Activity:</strong> The ability of a catalyst to accelerate a reaction (often by factors of \(10^{10}\) or more). Activity depends strongly on the strength of chemisorption: adsorption must be strong enough to activate the reactants, yet weak enough so products can desorb (Sabatier principle; e.g., Group 7–9 transition metals show peak activity in \(\mathrm{H_2}\)–\(\mathrm{O_2}\) or \(\mathrm{NH_3}\) synthesis).</li>
+        <li><strong>Selectivity:</strong> The ability of a catalyst to direct a reaction toward one specific product when multiple thermodynamically feasible products exist. For example, starting from \(\mathrm{CO(g)} + \mathrm{H_2(g)}\):
+          <ul>
+            <li>Using \(\mathrm{Ni}\) catalyst yields \(\mathrm{CH_4} + \mathrm{H_2O}\).</li>
+            <li>Using \(\mathrm{Cu/ZnO\text{-}Cr_2O_3}\) yields \(\mathrm{CH_3OH}\).</li>
+            <li>Using \(\mathrm{Cu}\) yields \(\mathrm{HCHO}\).</li>
+          </ul>
+        </li>
+        <li><strong>Shape-Selective Catalysis by Zeolites:</strong> Zeolites are microporous aluminosilicates with honeycomb-like cages and channels of molecular dimensions. Only reactant molecules of matching size/shape can enter the pores, and only product molecules of compatible dimensions can exit (e.g., ZSM-5 converting alcohols directly into gasoline-range hydrocarbons).</li>
+      </ul>
+
+      <h4>Enzyme Catalysis and Its Mechanism</h4>
+      <p><strong>Enzymes</strong> are biological catalysts (mostly globular proteins) that accelerate biochemical reactions under mild physiological conditions. Characteristics include extraordinary efficiency, high substrate and reaction specificity, sensitivity to temperature (optimum around \(298\text{–}310\,\mathrm{K}\); denaturation above), sensitivity to pH (optimum pH typically \(5\text{–}7\)), and regulation by activators/coenzymes or inhibitors.</p>
+      <p><strong>Mechanism:</strong> An enzyme \(\mathrm{E}\) binds a substrate \(\mathrm{S}\) at its active site via non-covalent interactions (lock-and-key or induced-fit model) to form an enzyme–substrate complex \(\mathrm{ES}\), which converts to product \(\mathrm{P}\) and releases \(\mathrm{E}\):</p>
+      <div class="formula-box">
+        \[\mathrm{E} + \mathrm{S} \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} \mathrm{ES} \overset{k_2}{\longrightarrow} \mathrm{E} + \mathrm{P}\]
+      </div>
+      <p>At low \([\mathrm{S}]\), the rate is first-order in \([\mathrm{S}]\) because most active sites are free. At very high \([\mathrm{S}]\), nearly all enzyme molecules are saturated as \(\mathrm{ES}\), so the reaction becomes <strong>zero-order</strong> with respect to \([\mathrm{S}]\) and reaches its maximum velocity \(r_m = k_2[\mathrm{E}]_0\).</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 600 165" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Schematic of enzyme catalysis mechanism showing E + S forming ES complex and releasing E + P">
+          <!-- Step 1: E + S -->
+          <path d="M 30 45 L 95 45 L 95 68 L 72 68 L 72 95 L 95 95 L 95 120 L 30 120 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="46" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">E</text>
+          <text x="108" y="88" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">+</text>
+          <rect x="130" y="68" width="26" height="27" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="138" y="87" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">S</text>
+
+          <!-- Equilibrium arrow -->
+          <line x1="175" y1="78" x2="225" y2="78" stroke="#1E293B" stroke-width="1.8"/>
+          <polygon points="225,78 218,74 218,82" fill="#1E293B"/>
+          <line x1="175" y1="88" x2="225" y2="88" stroke="#1E293B" stroke-width="1.8"/>
+          <polygon points="175,88 182,84 182,92" fill="#1E293B"/>
+
+          <!-- Step 2: ES complex -->
+          <path d="M 245 45 L 310 45 L 310 68 L 287 68 L 287 95 L 310 95 L 310 120 L 245 120 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <rect x="287" y="68" width="26" height="27" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="258" y="88" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">E</text>
+          <text x="295" y="87" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">S</text>
+          <text x="255" y="142" font-family="sans-serif" font-size="12" fill="#475569">ES Complex</text>
+
+          <!-- Forward arrow -->
+          <line x1="335" y1="83" x2="390" y2="83" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="390,83 382,78 382,88" fill="#1E293B"/>
+
+          <!-- Step 3: E + P -->
+          <path d="M 410 45 L 475 45 L 475 68 L 452 68 L 452 95 L 475 95 L 475 120 L 410 120 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="426" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">E</text>
+          <text x="488" y="88" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1E293B">+</text>
+          <circle cx="525" cy="82" r="13" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="520" y="87" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">P</text>
+        </svg>
+        <figcaption>Enzyme catalysis mechanism: complementary binding of substrate \(\mathrm{S}\) to active site \(\mathrm{E}\) forms complex \(\mathrm{ES}\), which converts to product \(\mathrm{P}\) and regenerates \(\mathrm{E}\).</figcaption>
+      </figure>
+    </section>
+
+    <!-- WORKED EXAMPLES -->
+    <h2>Worked Examples</h2>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <h3>Example 1: Relating Stoichiometric Rates and Instantaneous Consumption</h3>
+      <p><strong>Problem:</strong> Consider the gas-phase reaction \(4\mathrm{NH_3(g)} + 5\mathrm{O_2(g)} \longrightarrow 4\mathrm{NO(g)} + 6\mathrm{H_2O(g)}\) in a rigid \(2.0\,\mathrm{L}\) vessel. At a certain instant, \(0.030\,\mathrm{mol}\) of \(\mathrm{H_2O}\) is formed per second. Calculate (a) the instantaneous rate of reaction \(r\), (b) the rate of disappearance of \(\mathrm{O_2}\), and (c) the rate of change of \(\mathrm{NH_3}\) concentration.</p>
+      <p><strong>Solution:</strong></p>
+      <p>First convert the molar formation rate into concentration rate by dividing by the constant vessel volume \(V = 2.0\,\mathrm{L}\):</p>
+      \[\frac{d[\mathrm{H_2O}]}{dt} = \frac{0.030\,\mathrm{mol\,s^{-1}}}{2.0\,\mathrm{L}} = 1.5 \times 10^{-2}\,\mathrm{mol\,L^{-1}\,s^{-1}}\]
+      <p>(a) Using the stoichiometric rate relation:</p>
+      \[r = \frac{1}{6}\frac{d[\mathrm{H_2O}]}{dt} = \frac{1.5 \times 10^{-2}}{6} = 2.5 \times 10^{-3}\,\mathrm{mol\,L^{-1}\,s^{-1}}\]
+      <p>(b) Rate of disappearance of \(\mathrm{O_2}\) is \(-\frac{d[\mathrm{O_2}]}{dt} = 5r\):</p>
+      \[-\frac{d[\mathrm{O_2}]}{dt} = 5 \times (2.5 \times 10^{-3}) = 1.25 \times 10^{-2}\,\mathrm{mol\,L^{-1}\,s^{-1}}\]
+      <p>(c) Rate of change of \([\mathrm{NH_3}]\) is negative because \(\mathrm{NH_3}\) is consumed: \(\frac{d[\mathrm{NH_3}]}{dt} = -4r = -1.0 \times 10^{-2}\,\mathrm{mol\,L^{-1}\,s^{-1}}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <h3>Example 2: Deducing a Rate Law from a Pre-Equilibrium Mechanism</h3>
+      <p><strong>Problem:</strong> The gas-phase reaction \(2\mathrm{NO(g)} + \mathrm{Br_2(g)} \longrightarrow 2\mathrm{NOBr(g)}\) is proposed to proceed via:</p>
+      <ul>
+        <li>Step 1 (fast reversible): \(\mathrm{NO} + \mathrm{Br_2} \rightleftharpoons \mathrm{NOBr_2}\) (equilibrium constant \(K_c\))</li>
+        <li>Step 2 (slow): \(\mathrm{NOBr_2} + \mathrm{NO} \xrightarrow{k_2} 2\mathrm{NOBr}\)</li>
+      </ul>
+      <p>Derive the predicted rate law, identify the overall order, and state the molecularity of Step 2.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Step 2 is the rate-determining step, so the overall rate equals the rate of Step 2:</p>
+      \[r = k_2[\mathrm{NOBr_2}][\mathrm{NO}]\]
+      <p>Since \(\mathrm{NOBr_2}\) is a reactive intermediate, we eliminate it using the fast pre-equilibrium in Step 1:</p>
+      \[K_c = \frac{[\mathrm{NOBr_2}]}{[\mathrm{NO}][\mathrm{Br_2}]} \implies [\mathrm{NOBr_2}] = K_c[\mathrm{NO}][\mathrm{Br_2}]\]
+      <p>Substituting into the rate expression gives:</p>
+      \[r = k_2 K_c [\mathrm{NO}]^2 [\mathrm{Br_2}] = k' [\mathrm{NO}]^2 [\mathrm{Br_2}]\]
+      <p>where \(k' = k_2 K_c\). The reaction is second-order in \(\mathrm{NO}\), first-order in \(\mathrm{Br_2}\), and <strong>third-order overall</strong>. Step 2 is an elementary bimolecular step (molecularity \(= 2\)), even though the overall order is \(3\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <h3>Example 3: Determining Rate Law and Rate Constant by Initial Rates</h3>
+      <p><strong>Problem:</strong> For the reaction \(\mathrm{A} + 2\mathrm{B} \longrightarrow \mathrm{C}\), the following initial-rate data were collected at \(298\,\mathrm{K}\):</p>
+      <table>
+        <thead>
+          <tr><th>Run</th><th>\([\mathrm{A}]_0\) (\(\mathrm{mol\,L^{-1}}\))</th><th>\([\mathrm{B}]_0\) (\(\mathrm{mol\,L^{-1}}\))</th><th>Initial rate \(r_0\) (\(\mathrm{mol\,L^{-1}\,s^{-1}}\))</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>\(0.10\)</td><td>\(0.10\)</td><td>\(4.0 \times 10^{-4}\)</td></tr>
+          <tr><td>2</td><td>\(0.20\)</td><td>\(0.10\)</td><td>\(1.6 \times 10^{-3}\)</td></tr>
+          <tr><td>3</td><td>\(0.20\)</td><td>\(0.30\)</td><td>\(4.8 \times 10^{-3}\)</td></tr>
+        </tbody>
+      </table>
+      <p>Find the rate law and the value of \(k\) with proper units.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(r = k[\mathrm{A}]^x[\mathrm{B}]^y\). Comparing Run 2 and Run 1 (where \([\mathrm{B}]_0\) is constant at \(0.10\,\mathrm{mol\,L^{-1}}\)):</p>
+      \[\frac{r_{0,2}}{r_{0,1}} = \frac{1.6 \times 10^{-3}}{4.0 \times 10^{-4}} = 4 = \left(\frac{0.20}{0.10}\right)^x = 2^x \implies x = 2\]
+      <p>Comparing Run 3 and Run 2 (where \([\mathrm{A}]_0\) is constant at \(0.20\,\mathrm{mol\,L^{-1}}\)):</p>
+      \[\frac{r_{0,3}}{r_{0,2}} = \frac{4.8 \times 10^{-3}}{1.6 \times 10^{-3}} = 3 = \left(\frac{0.30}{0.10}\right)^y = 3^y \implies y = 1\]
+      <p>Thus, \(r = k[\mathrm{A}]^2[\mathrm{B}]\) (overall order \(n = 3\)). Using Run 1:</p>
+      \[k = \frac{4.0 \times 10^{-4}}{(0.10)^2(0.10)} = \frac{4.0 \times 10^{-4}}{1.0 \times 10^{-3}} = 0.40\,\mathrm{L^2\,mol^{-2}\,s^{-1}}\]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <h3>Example 4: Gas-Phase First-Order Decomposition by Total Pressure</h3>
+      <p><strong>Problem:</strong> A gaseous compound \(\mathrm{A(g)}\) decomposes via a first-order reaction \(\mathrm{A(g)} \longrightarrow \mathrm{B(g)} + \mathrm{C(g)}\) in a constant-volume vessel at \(400\,\mathrm{K}\). Starting with pure \(\mathrm{A(g)}\) at \(P_0 = 0.50\,\mathrm{atm}\), the total pressure after \(100\,\mathrm{s}\) is \(0.80\,\mathrm{atm}\). Calculate the rate constant \(k\) and the half-life \(t_{1/2}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(x\) be the partial pressure of \(\mathrm{A}\) that has reacted by time \(t\). By stoichiometry, \(P_{\mathrm{A}} = P_0 - x\), \(P_{\mathrm{B}} = x\), and \(P_{\mathrm{C}} = x\). Total pressure:</p>
+      \[P_t = (P_0 - x) + x + x = P_0 + x \implies x = P_t - P_0\]
+      <p>Therefore, \(P_{\mathrm{A}}(t) = P_0 - (P_t - P_0) = 2P_0 - P_t\). At \(t = 100\,\mathrm{s}\):</p>
+      \[P_{\mathrm{A}}(100) = 2(0.50) - 0.80 = 0.20\,\mathrm{atm}\]
+      <p>Using the first-order integrated rate law (with \(\ln(2.5) \approx 0.9163\)):</p>
+      \[k = \frac{1}{t}\ln\left(\frac{P_0}{P_{\mathrm{A}}(t)}\right) = \frac{1}{100\,\mathrm{s}}\ln\left(\frac{0.50}{0.20}\right) = \frac{0.9163}{100\,\mathrm{s}} = 9.16 \times 10^{-3}\,\mathrm{s}^{-1}\]
+      <p>The half-life is:</p>
+      \[t_{1/2} = \frac{\ln 2}{k} = \frac{0.6931}{9.163 \times 10^{-3}\,\mathrm{s}^{-1}} \approx 75.6\,\mathrm{s}\]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <h3>Example 5: Parallel First-Order Pathways and Yield Distribution</h3>
+      <p><strong>Problem:</strong> Species \(\mathrm{A}\) undergoes parallel first-order reactions to form \(\mathrm{B}\) (\(k_1 = 3.0 \times 10^{-4}\,\mathrm{s}^{-1}\)) and \(\mathrm{C}\) (\(k_2 = 1.0 \times 10^{-4}\,\mathrm{s}^{-1}\)). Starting with \([\mathrm{A}]_0 = 0.80\,\mathrm{mol\,L^{-1}}\) and no \(\mathrm{B}\) or \(\mathrm{C}\), find (a) the effective half-life of \(\mathrm{A}\), and (b) the concentration of \(\mathrm{B}\) after one effective half-life.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) The effective decay constant of \(\mathrm{A}\) is \(k' = k_1 + k_2 = 4.0 \times 10^{-4}\,\mathrm{s}^{-1}\). Thus:</p>
+      \[t_{1/2} = \frac{0.693}{4.0 \times 10^{-4}\,\mathrm{s}^{-1}} = 1732.5\,\mathrm{s} \approx 28.9\,\mathrm{min}\]
+      <p>(b) After one effective half-life, \([\mathrm{A}]_{t_{1/2}} = 0.40\,\mathrm{mol\,L^{-1}}\), so \(0.40\,\mathrm{mol\,L^{-1}}\) of \(\mathrm{A}\) has reacted in total: \([\mathrm{B}] + [\mathrm{C}] = 0.40\,\mathrm{mol\,L^{-1}}\). Since \(\mathrm{B}\) and \(\mathrm{C}\) form in the ratio \(k_1 : k_2 = 3 : 1\):</p>
+      \[[\mathrm{B}] = \frac{k_1}{k_1 + k_2}([\mathrm{A}]_0 - [\mathrm{A}]_{t_{1/2}}) = \frac{3.0}{4.0}(0.40) = 0.30\,\mathrm{mol\,L^{-1}}\]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <h3>Example 6: Determining \(E_a\) and \(A\) from Two-Temperature Rate Data</h3>
+      <p><strong>Problem:</strong> A first-order reaction has \(k_1 = 2.0 \times 10^{-4}\,\mathrm{s}^{-1}\) at \(300\,\mathrm{K}\) and \(k_2 = 2.0 \times 10^{-2}\,\mathrm{s}^{-1}\) at \(350\,\mathrm{K}\). Calculate the activation energy \(E_a\) in \(\mathrm{kJ\,mol^{-1}}\) (take \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) and \(\ln 10 = 2.303\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Using the two-temperature Arrhenius equation:</p>
+      \[\ln\left(\frac{k_2}{k_1}\right) = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)\]
+      <p>Here \(k_2/k_1 = 100\), so \(\ln(100) = 2\ln 10 = 4.606\). Also:</p>
+      \[\frac{1}{300} - \frac{1}{350} = \frac{50}{300 \times 350} = \frac{1}{2100}\,\mathrm{K}^{-1}\]
+      <p>Solving for \(E_a\):</p>
+      \[E_a = 4.606 \times 8.314 \times 2100\,\mathrm{J\,mol^{-1}} \approx 80418\,\mathrm{J\,mol^{-1}} \approx 80.4\,\mathrm{kJ\,mol^{-1}}\]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <h3>Example 7: Equal Rate Constants for Catalyzed and Uncatalyzed Pathways</h3>
+      <p><strong>Problem:</strong> An uncatalyzed reaction has \(E_{a,u} = 90\,\mathrm{kJ\,mol^{-1}}\). A catalyst lowers the activation energy to \(E_{a,c} = 60\,\mathrm{kJ\,mol^{-1}}\) without altering the pre-exponential factor \(A\). At what temperature \(T_c\) does the catalyzed reaction have the same rate constant as the uncatalyzed reaction at \(600\,\mathrm{K}\)?</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(A\) is identical for both pathways, setting \(k_c(T_c) = k_u(T_u)\) gives:</p>
+      \[A\,e^{-E_{a,c}/(RT_c)} = A\,e^{-E_{a,u}/(RT_u)} \implies \frac{E_{a,c}}{T_c} = \frac{E_{a,u}}{T_u}\]
+      <p>Substituting \(E_{a,c} = 60\,\mathrm{kJ\,mol^{-1}}\), \(E_{a,u} = 90\,\mathrm{kJ\,mol^{-1}}\), and \(T_u = 600\,\mathrm{K}\):</p>
+      \[T_c = T_u \left(\frac{E_{a,c}}{E_{a,u}}\right) = 600\,\mathrm{K} \times \frac{60}{90} = 400\,\mathrm{K}\]
+      <p>Thus, the catalyst achieves the same rate constant at \(400\,\mathrm{K}\) that would otherwise require \(600\,\mathrm{K}\).</p>
+    </article>
+
+    <!-- PRACTICE QUESTIONS -->
+    <h2>Practice Questions</h2>
+    <p><em>Note: The following are original JEE Advanced-style practice questions. Response rules: for <strong>Single-Correct</strong>, choose the single best option; for <strong>Multiple-Correct</strong>, select all correct options; for <strong>Numerical-Value</strong>, report the exact integer or decimal to the specified precision.</em></p>
+
+    <!-- Q1 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-header">Question 1 <span class="q-tag">Single-Correct</span></div>
+      <p>For the decomposition \(2\mathrm{N_2O_5(g)} \longrightarrow 4\mathrm{NO_2(g)} + \mathrm{O_2(g)}\), at a certain instant the rate of formation of \(\mathrm{NO_2}\) is \(2.4 \times 10^{-3}\,\mathrm{mol\,L^{-1}\,s^{-1}}\). What are the instantaneous rate of reaction \(r\) and the rate of disappearance of \(\mathrm{N_2O_5}\), respectively (in \(\mathrm{mol\,L^{-1}\,s^{-1}}\))?</p>
+      <ul class="options-list">
+        <li>(A) \(6.0 \times 10^{-4}\) and \(1.2 \times 10^{-3}\)</li>
+        <li>(B) \(1.2 \times 10^{-3}\) and \(2.4 \times 10^{-3}\)</li>
+        <li>(C) \(2.4 \times 10^{-3}\) and \(1.2 \times 10^{-3}\)</li>
+        <li>(D) \(6.0 \times 10^{-4}\) and \(6.0 \times 10^{-4}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> From stoichiometry, \(r = -\frac{1}{2}\frac{d[\mathrm{N_2O_5}]}{dt} = \frac{1}{4}\frac{d[\mathrm{NO_2}]}{dt} = \frac{d[\mathrm{O_2}]}{dt}\). Thus:</p>
+        \[r = \frac{1}{4}(2.4 \times 10^{-3}) = 6.0 \times 10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}\]
+        \[-\frac{d[\mathrm{N_2O_5}]}{dt} = 2r = 2(6.0 \times 10^{-4}) = 1.2 \times 10^{-3}\,\mathrm{mol\,L^{-1}\,s^{-1}}\]
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,4">
+      <div class="q-header">Question 2 <span class="q-tag">Numerical-Value</span></div>
+      <p>A zero-order reaction \(\mathrm{A} \longrightarrow 2\mathrm{B}\) begins with \([\mathrm{A}]_0 = 0.80\,\mathrm{mol\,L^{-1}}\) and rate constant \(k = 0.020\,\mathrm{mol\,L^{-1}\,s^{-1}}\) (defined with respect to the rate of reaction \(r = -\frac{d[\mathrm{A}]}{dt}\)). Calculate the concentration of \(\mathrm{B}\) in \(\mathrm{mol\,L^{-1}}\) at \(t = 25\,\mathrm{s}\) (give your answer to two decimal places).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1.00</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> First verify the reaction has not reached completion: \(t_f = \frac{[\mathrm{A}]_0}{k} = \frac{0.80}{0.020} = 40\,\mathrm{s} &gt; 25\,\mathrm{s}\). At \(t = 25\,\mathrm{s}\):</p>
+        \[[\mathrm{A}]_{25} = [\mathrm{A}]_0 - kt = 0.80 - 0.020(25) = 0.30\,\mathrm{mol\,L^{-1}}\]
+        <p>The amount of \(\mathrm{A}\) consumed is \(\Delta [\mathrm{A}] = 0.80 - 0.30 = 0.50\,\mathrm{mol\,L^{-1}}\). Since \(1\,\mathrm{mol}\) of \(\mathrm{A}\) produces \(2\,\mathrm{mol}\) of \(\mathrm{B}\):</p>
+        \[[\mathrm{B}]_{25} = 2 \times 0.50 = 1.00\,\mathrm{mol\,L^{-1}}\]
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-header">Question 3 <span class="q-tag">Multiple-Correct</span></div>
+      <p>Which of the following statements regarding reaction order and molecularity are correct?</p>
+      <ul class="options-list">
+        <li>(A) Molecularity of an elementary step is always a positive integer, whereas reaction order can be zero or fractional.</li>
+        <li>(B) For a complex reaction, the overall order always equals the molecularity of the slowest elementary step.</li>
+        <li>(C) A bimolecular elementary reaction can follow first-order kinetics under pseudo-first-order conditions.</li>
+        <li>(D) Elementary steps with molecularity greater than 3 are extremely rare because simultaneous multi-body collisions with proper orientation and threshold energy are statistically improbable.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) is true by definition. (B) is false: if the rate-determining step consumes an intermediate formed in a fast pre-equilibrium, substituting the intermediate concentration changes the overall order (which may even become fractional or differ from the RDS molecularity). (C) is true when one reactant is in large excess. (D) is true based on collision probability.</p>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="q-header">Question 4 <span class="q-tag">Single-Correct</span></div>
+      <p>The reaction \(2\mathrm{X} + \mathrm{Y} \longrightarrow \mathrm{Z}\) follows a two-step mechanism: Step 1 (fast equilibrium): \(\mathrm{X} + \mathrm{X} \rightleftharpoons \mathrm{X_2}\) with equilibrium constant \(K_c\); Step 2 (slow): \(\mathrm{X_2} + \mathrm{Y} \xrightarrow{k_2} \mathrm{Z}\). What is the overall rate law and the SI-based unit of the observed rate constant \(k'\)?</p>
+      <ul class="options-list">
+        <li>(A) \(r = k'[\mathrm{X}][\mathrm{Y}]\), \(\mathrm{L\,mol^{-1}\,s^{-1}}\)</li>
+        <li>(B) \(r = k'[\mathrm{X}]^2[\mathrm{Y}]\), \(\mathrm{L^2\,mol^{-2}\,s^{-1}}\)</li>
+        <li>(C) \(r = k'[\mathrm{X}]^2[\mathrm{Y}]\), \(\mathrm{mol\,L^{-1}\,s^{-1}}\)</li>
+        <li>(D) \(r = k'[\mathrm{X}][\mathrm{Y}]^2\), \(\mathrm{L^2\,mol^{-2}\,s^{-1}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> From the slow step, \(r = k_2[\mathrm{X_2}][\mathrm{Y}]\). From Step 1 equilibrium, \([\mathrm{X_2}] = K_c[\mathrm{X}]^2\). Substituting gives \(r = k_2 K_c [\mathrm{X}]^2[\mathrm{Y}] = k'[\mathrm{X}]^2[\mathrm{Y}]\). The overall order is \(n = 3\), so the units of \(k'\) are \(\mathrm{mol}^{1-3}\,\mathrm{L}^{3-1}\,\mathrm{s}^{-1} = \mathrm{L^2\,mol^{-2}\,s^{-1}}\).</p>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-header">Question 5 <span class="q-tag">Numerical-Value</span></div>
+      <p>For a reaction \(\mathrm{A} \longrightarrow \mathrm{P}\) of constant order \(n\), tripling the initial concentration \([\mathrm{A}]_0\) causes the half-life \(t_{1/2}\) to decrease by a factor of \(9\). What is the order \(n\) of the reaction? (Report as an integer.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> For an \(n\)-th order reaction, \(t_{1/2} \propto [\mathrm{A}]_0^{1-n}\). Taking the ratio of half-lives:</p>
+        \[\frac{t_{1/2,2}}{t_{1/2,1}} = \left(\frac{[\mathrm{A}]_{0,2}}{[\mathrm{A}]_{0,1}}\right)^{1-n} \implies \frac{1}{9} = 3^{1-n} \implies 3^{-2} = 3^{1-n} \implies 1 - n = -2 \implies n = 3\]
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="q-header">Question 6 <span class="q-tag">Multiple-Correct</span></div>
+      <p>For a first-order reaction \(\mathrm{A} \longrightarrow \mathrm{P}\) with rate constant \(k\) and half-life \(t_{1/2}\), which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) The time required for \(75\%\) completion is \(2t_{1/2}\).</li>
+        <li>(B) The time required for \(87.5\%\) completion is \(3t_{1/2}\).</li>
+        <li>(C) The ratio \(t_{99.9\%}/t_{50\%}\) is approximately \(10\).</li>
+        <li>(D) A plot of \(\ln([\mathrm{A}]_0/[\mathrm{A}]_t)\) versus \(t\) is a straight line with slope \(-k\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> After \(m\) half-lives, the remaining fraction is \(2^{-m}\). For \(m=2\), \(25\%\) remains (\(75\%\) complete), so (A) is true. For \(m=3\), \(12.5\%\) remains (\(87.5\%\) complete), so (B) is true. For (C), \(\frac{t_{99.9\%}}{t_{50\%}} = \frac{\log_{10}(100/0.1)}{\log_{10}(2)} = \frac{3}{0.3010} \approx 9.97 \approx 10\), so (C) is true. For (D), \(\ln([\mathrm{A}]_0/[\mathrm{A}]_t) = +kt\), so the slope is \(+k\), making (D) false.</p>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-header">Question 7 <span class="q-tag">Single-Correct</span></div>
+      <p>A zero-order reaction \(\mathrm{A} \longrightarrow \mathrm{P}\) starts with \([\mathrm{A}]_0 = 0.60\,\mathrm{mol\,L^{-1}}\) and reaches \(50\%\) completion in \(15\,\mathrm{min}\). What is the total time from \(t = 0\) required for \(75\%\) completion?</p>
+      <ul class="options-list">
+        <li>(A) \(20.0\,\mathrm{min}\)</li>
+        <li>(B) \(22.5\,\mathrm{min}\)</li>
+        <li>(C) \(30.0\,\mathrm{min}\)</li>
+        <li>(D) \(45.0\,\mathrm{min}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> For a zero-order reaction, \([\mathrm{A}]_0 - [\mathrm{A}]_t = kt\). Since \(50\%\) completion (\(0.50[\mathrm{A}]_0\) reacted) takes \(15\,\mathrm{min}\), \(75\%\) completion (\(0.75[\mathrm{A}]_0\) reacted) takes:</p>
+        \[t_{75\%} = \frac{0.75}{0.50} \times t_{50\%} = 1.5 \times 15\,\mathrm{min} = 22.5\,\mathrm{min}\]
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-header">Question 8 <span class="q-tag">Numerical-Value</span></div>
+      <p>A gas-phase first-order decomposition \(\mathrm{A(g)} \longrightarrow 2\mathrm{B(g)} + \mathrm{C(g)}\) is carried out in a rigid vessel at constant temperature. Initially only \(\mathrm{A(g)}\) is present at \(P_0 = 200\,\mathrm{mmHg}\). After \(10\,\mathrm{min}\), the total pressure is \(400\,\mathrm{mmHg}\). What is the total pressure (in \(\mathrm{mmHg}\)) after \(20\,\mathrm{min}\)?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 500</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(x\) be the pressure drop of \(\mathrm{A}\). Then \(P_{\mathrm{A}} = P_0 - x\), \(P_{\mathrm{B}} = 2x\), \(P_{\mathrm{C}} = x\), giving total pressure \(P_t = P_0 + 2x\). At \(t = 10\,\mathrm{min}\):</p>
+        \[400 = 200 + 2x \implies x = 100\,\mathrm{mmHg} \implies P_{\mathrm{A}}(10) = 200 - 100 = 100\,\mathrm{mmHg} = \frac{P_0}{2}\]
+        <p>Thus \(t_{1/2} = 10\,\mathrm{min}\). At \(t = 20\,\mathrm{min} = 2t_{1/2}\), \(P_{\mathrm{A}}(20) = P_0/4 = 50\,\mathrm{mmHg}\), so \(x = 200 - 50 = 150\,\mathrm{mmHg}\). Therefore:</p>
+        \[P_{20} = 200 + 2(150) = 500\,\mathrm{mmHg}\]
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="q-header">Question 9 <span class="q-tag">Single-Correct</span></div>
+      <p>Reactant \(\mathrm{A}\) undergoes parallel first-order decomposition to \(\mathrm{B}\) (\(k_1 = 2.0 \times 10^{-3}\,\mathrm{s}^{-1}\)) and \(\mathrm{C}\) (\(k_2 = 6.0 \times 10^{-3}\,\mathrm{s}^{-1}\)). Starting with pure \(\mathrm{A}\), what are the effective half-life of \(\mathrm{A}\) and the mole fraction of \(\mathrm{B}\) among the products \(\frac{[\mathrm{B}]}{[\mathrm{B}]+[\mathrm{C}]}\) at any \(t &gt; 0\)? (Take \(\ln 2 = 0.693\).)</p>
+      <ul class="options-list">
+        <li>(A) \(86.6\,\mathrm{s}\) and \(0.25\)</li>
+        <li>(B) \(115.5\,\mathrm{s}\) and \(0.33\)</li>
+        <li>(C) \(86.6\,\mathrm{s}\) and \(0.75\)</li>
+        <li>(D) \(346.5\,\mathrm{s}\) and \(0.25\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Effective rate constant \(k' = k_1 + k_2 = 8.0 \times 10^{-3}\,\mathrm{s}^{-1}\). Thus:</p>
+        \[t_{1/2} = \frac{0.693}{8.0 \times 10^{-3}} = 86.625\,\mathrm{s} \approx 86.6\,\mathrm{s}\]
+        <p>The mole fraction of \(\mathrm{B}\) in the product mixture is \(\frac{k_1}{k_1 + k_2} = \frac{2.0 \times 10^{-3}}{8.0 \times 10^{-3}} = 0.25\).</p>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-header">Question 10 <span class="q-tag">Multiple-Correct</span></div>
+      <p>A first-order reaction \(\mathrm{A} \longrightarrow \mathrm{P}\) is monitored by an extensive or linear physical property \(X\) (such as optical rotation) whose values are \(X_0\) at \(t=0\), \(X_t\) at time \(t\), and \(X_\infty\) at \(t \to \infty\). Which of the following expressions are valid?</p>
+      <ul class="options-list">
+        <li>(A) \(k = \frac{1}{t}\ln\left(\frac{X_\infty - X_0}{X_\infty - X_t}\right)\)</li>
+        <li>(B) \(k = \frac{1}{t}\ln\left(\frac{X_0 - X_\infty}{X_t - X_\infty}\right)\)</li>
+        <li>(C) \(k = \frac{1}{t}\ln\left(\frac{X_0}{X_t}\right)\) for any \(X_\infty \neq 0\)</li>
+        <li>(D) For \(\mathrm{A(g)} \longrightarrow 2\mathrm{B(g)}\) at constant \(T\) and \(V\) starting with pure \(\mathrm{A}\) at \(P_0\), \(k = \frac{1}{t}\ln\left(\frac{P_0}{2P_0 - P_t}\right)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Because \(X_t - X_\infty\) is proportional to \([\mathrm{A}]_t\), the ratio \(\frac{X_0 - X_\infty}{X_t - X_\infty} = \frac{X_\infty - X_0}{X_\infty - X_t} = \frac{[\mathrm{A}]_0}{[\mathrm{A}]_t}\), making (A) and (B) correct. (C) is false unless \(X_\infty = 0\). For (D), \(P_t = P_0 + x \implies P_{\mathrm{A}} = P_0 - x = 2P_0 - P_t\), so (D) is correct.</p>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="q-header">Question 11 <span class="q-tag">Numerical-Value</span></div>
+      <p>The rate constant of a reaction doubles when the temperature increases from \(300\,\mathrm{K}\) to \(310\,\mathrm{K}\). Calculate the activation energy \(E_a\) in \(\mathrm{kJ\,mol^{-1}}\) (round to one decimal place; use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) and \(\ln 2 = 0.693\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 53.6</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using the two-temperature Arrhenius equation:</p>
+        \[\ln 2 = \frac{E_a}{8.314}\left(\frac{1}{300} - \frac{1}{310}\right) = \frac{E_a}{8.314}\left(\frac{10}{93000}\right)\]
+        \[E_a = 0.693 \times 8.314 \times 9300\,\mathrm{J\,mol^{-1}} = 53582.9\,\mathrm{J\,mol^{-1}} \approx 53.6\,\mathrm{kJ\,mol^{-1}}\]
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="q-header">Question 12 <span class="q-tag">Single-Correct</span></div>
+      <p>For a reversible reaction \(\mathrm{A} \rightleftharpoons \mathrm{B}\), the forward activation energy is \(E_{a,f} = 65\,\mathrm{kJ\,mol^{-1}}\) and the enthalpy change is \(\Delta H = -25\,\mathrm{kJ\,mol^{-1}}\). What is the activation energy of the reverse reaction \(E_{a,r}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(40\,\mathrm{kJ\,mol^{-1}}\)</li>
+        <li>(B) \(65\,\mathrm{kJ\,mol^{-1}}\)</li>
+        <li>(C) \(90\,\mathrm{kJ\,mol^{-1}}\)</li>
+        <li>(D) \(25\,\mathrm{kJ\,mol^{-1}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using \(\Delta H = E_{a,f} - E_{a,r}\):</p>
+        \[-25 = 65 - E_{a,r} \implies E_{a,r} = 65 + 25 = 90\,\mathrm{kJ\,mol^{-1}}\]
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="q-header">Question 13 <span class="q-tag">Multiple-Correct</span></div>
+      <p>Assuming the Arrhenius parameters \(A\) and \(E_a\) are independent of temperature in \(k = A\,e^{-E_a/(RT)}\), which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) A plot of \(\ln k\) versus \(1/T\) is linear with slope \(-E_a/R\) and y-intercept \(\ln A\).</li>
+        <li>(B) In the theoretical limit \(T \to \infty\), the rate constant \(k\) approaches \(A\).</li>
+        <li>(C) A reaction with a higher \(E_a\) always has a smaller rate constant than a reaction with a lower \(E_a\) at the same temperature.</li>
+        <li>(D) For two reactions at the same temperature with identical \(A\), the one with lower \(E_a\) has the larger rate constant and shows a smaller fractional increase in \(k\) per kelvin rise in temperature.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) follows from \(\ln k = \ln A - \frac{E_a}{R}\frac{1}{T}\). (B) follows since \(e^{-E_a/(RT)} \to e^0 = 1\) as \(T \to \infty\). (C) is false because the pre-exponential factor \(A\) can differ greatly between reactions. (D) is true: smaller \(E_a\) gives larger \(e^{-E_a/(RT)}\), and \(\frac{d\ln k}{dT} = \frac{E_a}{RT^2}\) is smaller when \(E_a\) is smaller.</p>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="5,6">
+      <div class="q-header">Question 14 <span class="q-tag">Numerical-Value</span></div>
+      <p>An uncatalyzed reaction has activation energy \(E_{a,u} = 83.14\,\mathrm{kJ\,mol^{-1}}\). Adding a catalyst lowers the activation energy to \(E_{a,c} = 66.512\,\mathrm{kJ\,mol^{-1}}\) at \(400\,\mathrm{K}\) without changing \(A\). By what factor \(k_c / k_u\) does the rate constant increase? Round to the nearest integer (use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\) and \(e^5 = 148.4\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 148</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Since \(A\) is unchanged:</p>
+        \[\ln\left(\frac{k_c}{k_u}\right) = \frac{E_{a,u} - E_{a,c}}{RT} = \frac{83140 - 66512}{8.314 \times 400} = \frac{16628}{8.314 \times 400} = \frac{2000}{400} = 5.0\]
+        <p>Thus \(\frac{k_c}{k_u} = e^5 = 148.4\), which rounds to \(148\).</p>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="q-header">Question 15 <span class="q-tag">Multiple-Correct</span></div>
+      <p>Which of the following statements accurately describe catalysis and solid catalysts?</p>
+      <ul class="options-list">
+        <li>(A) A catalyst makes a thermodynamically non-spontaneous reaction spontaneous by lowering \(\Delta G\).</li>
+        <li>(B) In heterogeneous catalysis, the catalyst and reactants are in different phases, and reactants adsorb onto active sites on the solid surface.</li>
+        <li>(C) Selectivity of a solid catalyst is its ability to direct a reaction toward a particular product when multiple reactions are thermodynamically possible.</li>
+        <li>(D) Zeolites act as shape-selective catalysts because their microporous cage-and-channel structure restricts reactant entry and product exit by molecular size and geometry.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) is false because \(\Delta G\) is a thermodynamic state function and is unaffected by a catalyst. (B), (C), and (D) accurately state the phase/adsorption basis of heterogeneous catalysis, catalyst selectivity, and zeolite shape-selectivity.</p>
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="q-header">Question 16 <span class="q-tag">Single-Correct</span></div>
+      <p>In an enzyme-catalyzed reaction following \(\mathrm{E} + \mathrm{S} \rightleftharpoons \mathrm{ES} \longrightarrow \mathrm{E} + \mathrm{P}\), what is the apparent order with respect to substrate \(\mathrm{S}\) at very high substrate concentration (saturation), and why?</p>
+      <ul class="options-list">
+        <li>(A) First order, because every collision between \(\mathrm{E}\) and \(\mathrm{S}\) yields product.</li>
+        <li>(B) Zero order, because almost all enzyme active sites are occupied as \(\mathrm{ES}\), so the rate reaches a constant maximum.</li>
+        <li>(C) Second order, because both \([\mathrm{E}]\) and \([\mathrm{S}]\) limit the rate equally.</li>
+        <li>(D) Negative first order, because excess substrate blocks product release.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> At high \([\mathrm{S}]\), nearly all enzyme molecules are bound in the \(\mathrm{ES}\) complex (\([\mathrm{ES}] \approx [\mathrm{E}]_0\)). Since the product-forming step has rate \(r = k_2[\mathrm{ES}] \approx k_2[\mathrm{E}]_0\), the rate becomes independent of \([\mathrm{S}]\) (zero-order in \(\mathrm{S}\)).</p>
+      </div>
+    </article>
+
+    <!-- COMMON PITFALLS & REVISION RECAP -->
+    <section>
+      <h2>Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Confusing species rate with reaction rate:</strong> Always divide \(-d[\mathrm{A}]/dt\) or \(+d[\mathrm{C}]/dt\) by the stoichiometric coefficient to obtain \(r\).</li>
+        <li><strong>Reading order from overall stoichiometry:</strong> Only elementary steps obey mass-action exponents directly; complex reaction orders must be found experimentally or derived from a mechanism.</li>
+        <li><strong>Using \(P_t\) directly in place of \(P_{\mathrm{A}}\):</strong> In gas-phase first-order problems, always convert total pressure \(P_t\) to the partial pressure of the decomposing reactant \(P_{\mathrm{A}}(t)\) using stoichiometry before applying \(\ln(P_0/P_{\mathrm{A}}(t)) = kt\).</li>
+        <li><strong>Forgetting units in Arrhenius calculations:</strong> Convert \(E_a\) from \(\mathrm{kJ\,mol^{-1}}\) to \(\mathrm{J\,mol^{-1}}\) when using \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\), and always use temperature in kelvin (\(\mathrm{K}\)).</li>
+        <li><strong>Thermodynamic vs. kinetic effects of catalysts:</strong> Catalysts lower \(E_a\) and speed up attainment of equilibrium, but never alter \(\Delta H\), \(\Delta G\), or \(K_c\).</li>
+      </ul>
+    </section>
+
+    <!-- COVERAGE CHECKLIST -->
+    <section>
+      <h2>Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Concept Section</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Rates of chemical reactions</td>
+            <td>Average &amp; instantaneous rates, stoichiometric relations, units, graphical slopes, factors affecting rate</td>
+            <td>Section 1 (<code>c1</code>)</td>
+            <td>Q1, Q2</td>
+          </tr>
+          <tr>
+            <td>2. Order and molecularity of reactions</td>
+            <td>Reaction order (zero, integer, fractional, negative)</td>
+            <td>Section 2 (<code>c2</code>)</td>
+            <td>Q3, Q4</td>
+          </tr>
+          <tr>
+            <td>2. Order and molecularity of reactions</td>
+            <td>Molecularity, elementary vs. complex reactions, RDS, pseudo-first-order</td>
+            <td>Section 2 (<code>c2</code>)</td>
+            <td>Q3, Q4</td>
+          </tr>
+          <tr>
+            <td>3. Rate law, rate constant, half-life</td>
+            <td>Differential rate law, units of \(k\), experimental determination methods</td>
+            <td>Section 3 (<code>c3</code>)</td>
+            <td>Q4, Q5, Q6</td>
+          </tr>
+          <tr>
+            <td>3. Rate law, rate constant, half-life</td>
+            <td>Half-life definition and general scaling \(t_{1/2} \propto [\mathrm{A}]_0^{1-n}\)</td>
+            <td>Section 3 (<code>c3</code>)</td>
+            <td>Q5, Q6, Q9</td>
+          </tr>
+          <tr>
+            <td>4. Differential &amp; integrated rate expressions (0 &amp; 1st order)</td>
+            <td>Zero-order differential/integrated expressions, \(t_{1/2}\), completion time</td>
+            <td>Section 4 (<code>c4</code>)</td>
+            <td>Q2, Q7</td>
+          </tr>
+          <tr>
+            <td>4. Differential &amp; integrated rate expressions (0 &amp; 1st order)</td>
+            <td>First-order differential/integrated expressions, \(t_{1/2}\), pressure/property monitoring, parallel pathways</td>
+            <td>Section 4 (<code>c4</code>)</td>
+            <td>Q6, Q8, Q9, Q10</td>
+          </tr>
+          <tr>
+            <td>5. Temperature dependence of rate constant</td>
+            <td>Arrhenius equation, frequency factor, collision theory, two-temperature &amp; \(\ln k\) vs \(1/T\) plots</td>
+            <td>Section 5 (<code>c5</code>)</td>
+            <td>Q11, Q13, Q14</td>
+          </tr>
+          <tr>
+            <td>5. Temperature dependence of rate constant</td>
+            <td>Activation energy, threshold energy, exothermic/endothermic profiles (\(\Delta H = E_{a,f} - E_{a,r}\))</td>
+            <td>Section 5 (<code>c5</code>)</td>
+            <td>Q12, Q14</td>
+          </tr>
+          <tr>
+            <td>6. Catalysis</td>
+            <td>Homogeneous vs. heterogeneous catalysis &amp; adsorption theory</td>
+            <td>Section 6 (<code>c6</code>)</td>
+            <td>Q14, Q15</td>
+          </tr>
+          <tr>
+            <td>6. Catalysis</td>
+            <td>Activity and selectivity of solid catalysts (including zeolites)</td>
+            <td>Section 6 (<code>c6</code>)</td>
+            <td>Q15</td>
+          </tr>
+          <tr>
+            <td>6. Catalysis</td>
+            <td>Enzyme catalysis, \(\mathrm{E} + \mathrm{S} \rightleftharpoons \mathrm{ES} \to \mathrm{E} + \mathrm{P}\) mechanism, saturation kinetics</td>
+            <td>Section 6 (<code>c6</code>)</td>
+            <td>Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</body>
+</html>

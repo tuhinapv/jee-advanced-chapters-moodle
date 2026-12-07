@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrostatic Potential and Capacitance — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --primary: #2563EB;
+      --primary-light: #EFF6FF;
+      --accent: #0D9488;
+      --accent-light: #F0FDFA;
+      --warn: #B45309;
+      --warn-light: #FFFBEB;
+      --border: #CBD5E1;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    header.doc-header {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge.accent {
+      background-color: var(--accent-light);
+      color: var(--accent);
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.3;
+      margin: 8px 0 10px;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      line-height: 1.35;
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary);
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.4;
+      margin: 18px 0 10px;
+      color: #1E293B;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.4;
+      margin: 14px 0 8px;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .lang-hi {
+      background-color: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99F6E4;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .card.hindi-block {
+      border-left: 4px solid var(--accent);
+    }
+
+    .card.english-block {
+      border-left: 4px solid var(--primary);
+    }
+
+    .example-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid #0284C7;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .example-card.hindi-block {
+      border-left-color: var(--accent);
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .question-card.english-block {
+      border-top: 3px solid var(--primary);
+    }
+
+    .question-card.hindi-block {
+      border-top: 3px solid var(--accent);
+    }
+
+    .q-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .note-box {
+      background-color: var(--warn-light);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--warn);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .answer-box {
+      background-color: var(--accent-light);
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0 8px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .diagram-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .diagram-box svg {
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 12px;
+    }
+
+    .options-list li {
+      padding: 5px 10px;
+      margin-bottom: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        font-size: 11.5pt;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .card, .example-card, .question-card, .diagram-box, .note-box, .formula-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+
+    <!-- HEADER: ENGLISH & HINDI -->
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced Standard</span>
+        <span class="badge accent">Bilingual: English &amp; हिन्दी</span>
+      </div>
+      <h1>Electrostatic Potential and Capacitance<br><span style="font-size: 1.35rem; color: #0D9488;">स्थिरवैद्युत विभव एवं धारिता</span></h1>
+      <p><strong>Scope &amp; Exam Context:</strong> This self-contained tutorial covers electrostatic field and potential, electrostatic potential energy of point charge systems and dipoles in a uniform field, parallel plate capacitors with and without dielectrics, series and parallel capacitor networks, and energy stored in capacitors at the JEE Advanced level. All worked examples and practice questions are original practice items.</p>
+      <p><strong>पाठ्यक्रम एवं परीक्षा संदर्भ:</strong> यह स्व-निहित ट्यूटोरियल JEE Advanced स्तर पर विद्युत क्षेत्र एवं विभव, बिंदु आवेश निकायों तथा एकसमान विद्युत क्षेत्र में विद्युत द्विध्रुवों की स्थिरवैद्युत स्थितिज ऊर्जा, परावैद्युत सहित एवं रहित समांतर पट्टिका संधारित्र, श्रेणीक्रम एवं समांतरक्रम संधारित्र परिपथ, तथा संधारित्र में संचित ऊर्जा को समाहित करता है। सभी हल किए गए उदाहरण और अभ्यास प्रश्न मौलिक अभ्यास प्रश्न हैं।</p>
+    </header>
+
+    <!-- LEARNING OBJECTIVES & PREREQUISITES (EN) -->
+    <section class="card english-block">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Learning Objectives &amp; Prerequisites</h3>
+      <ul>
+        <li><strong>Prerequisites:</strong> Coulomb's law, superposition principle, conservative forces, basic vector calculus (line integrals and partial derivatives), and Gauss's law for symmetric charge distributions.</li>
+        <li><strong>Objectives:</strong> Relate electric field and potential via integrals and gradients; compute potential energy of multi-charge assemblies and dipoles; analyze dielectric-filled capacitors under isolated and battery-connected conditions; solve complex capacitor networks using symmetry and nodal charge conservation; and track energy, battery work, and heat dissipation in switched circuits.</li>
+      </ul>
+    </section>
+
+    <!-- LEARNING OBJECTIVES & PREREQUISITES (HI) -->
+    <section class="card hindi-block" lang="hi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>अधिगम उद्देश्य एवं पूर्व-आवश्यकताएँ</h3>
+      <ul>
+        <li><strong>पूर्व-आवश्यकताएँ:</strong> कूलॉम का नियम, अध्यारोपण का सिद्धांत, संरक्षी बल, मूल सदिश कलन (रेखा समाकलन एवं आंशिक अवकलन), तथा सममित आवेश वितरणों के लिए गाउस का नियम।</li>
+        <li><strong>उद्देश्य:</strong> समाकलन और प्रवणता के माध्यम से विद्युत क्षेत्र और विभव में संबंध स्थापित करना; बहु-आवेश निकायों एवं द्विध्रुवों की स्थितिज ऊर्जा की गणना करना; विलगित तथा बैटरी से जुड़े परावैद्युत-युक्त संधारित्रों का विश्लेषण करना; सममिति और नोडल आवेश संरक्षण से जटिल संधारित्र परिपथ हल करना; तथा स्विच परिपथों में ऊर्जा, बैटरी कार्य और ऊष्मा क्षय का हिसाब रखना।</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 1: ELECTRIC FIELD AND POTENTIAL -->
+    <h2>1. Electric Field and Electrostatic Potential / विद्युत क्षेत्र एवं स्थिरवैद्युत विभव</h2>
+
+    <!-- CONCEPT 1 (EN) -->
+    <section class="card english-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Conservative Nature, Potential Difference, and Field–Potential Relations</h3>
+      <p>The electrostatic field \(\vec{E}\) produced by stationary charges is conservative: the work done by the field on a test charge \(q_0\) along any path between two points depends only on the endpoints, so the closed-loop line integral vanishes:</p>
+      <div class="formula-box">
+        \[
+          \oint \vec{E} \cdot d\vec{r} = 0
+        \]
+      </div>
+      <p>The electrostatic potential difference between points \(B\) and \(A\) is defined as the negative of the line integral of \(\vec{E}\) from \(A\) to \(B\) (equivalently, the work done per unit positive test charge by an external agent moving it quasistatically from \(A\) to \(B\)):</p>
+      <div class="formula-box">
+        \[
+          V_B - V_A = -\int_A^B \vec{E} \cdot d\vec{r}
+        \]
+      </div>
+      <p>Choosing the reference potential \(V(\infty) = 0\) (valid for finite charge distributions), the absolute potential at position \(\vec{r}\) is \(V(\vec{r}) = -\int_\infty^{\vec{r}} \vec{E}\cdot d\vec{r}\). Inverting the integral gives the differential gradient relation:</p>
+      <div class="formula-box">
+        \[
+          \vec{E} = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat{i} + \frac{\partial V}{\partial y}\hat{j} + \frac{\partial V}{\partial z}\hat{k}\right)
+        \]
+      </div>
+      <p>In any direction \(\hat{s}\), the field component is \(E_s = -\partial V / \partial s\); thus, \(\vec{E}\) always points in the direction of steepest decrease of \(V\).</p>
+
+      <h4>Standard Potentials &amp; Equipotential Surfaces</h4>
+      <ul>
+        <li><strong>Point charge \(q\):</strong> \(V(r) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r}\), where \(\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{F/m}\). By superposition, for discrete charges, \(V = \frac{1}{4\pi\varepsilon_0}\sum_i \frac{q_i}{r_i}\) (algebraic sum, keeping signs).</li>
+        <li><strong>Uniformly charged ring (radius \(R\), charge \(Q\)):</strong> On the axis at distance \(x\) from center, \(V(x) = \frac{1}{4\pi\varepsilon_0}\frac{Q}{\sqrt{R^2 + x^2}}\).</li>
+        <li><strong>Charged conducting sphere (radius \(R\), charge \(Q\)):</strong> \(V(r) = \frac{1}{4\pi\varepsilon_0}\frac{Q}{r}\) for \(r \ge R\), and constant \(V(r) = \frac{1}{4\pi\varepsilon_0}\frac{Q}{R}\) for \(r \le R\) (since \(\vec{E} = \vec{0}\) inside).</li>
+        <li><strong>Uniformly charged non-conducting solid sphere (radius \(R\), charge \(Q\)):</strong> For \(r \le R\), \(V(r) = \frac{Q}{8\pi\varepsilon_0 R}\left(3 - \frac{r^2}{R^2}\right)\), so \(V_{\mathrm{center}} = \frac{3}{2}V_{\mathrm{surface}}\).</li>
+        <li><strong>Equipotential surfaces:</strong> Surfaces of constant \(V\). Because \(dV = -\vec{E}\cdot d\vec{r} = 0\) along any displacement \(d\vec{r}\) on the surface, \(\vec{E}\) is strictly perpendicular to equipotential surfaces everywhere. Two equipotential surfaces can never intersect (otherwise \(\vec{E}\) would have two directions at the intersection).</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>Key Misconception Check:</strong> \(\vec{E} = \vec{0}\) at a point does <em>not</em> imply \(V = 0\) (e.g., inside a charged conducting shell, \(\vec{E} = \vec{0}\) while \(V \neq 0\)). Conversely, \(V = 0\) at a point does <em>not</em> imply \(\vec{E} = \vec{0}\) (e.g., on the equatorial plane of an electric dipole, \(V = 0\) everywhere while \(\vec{E} \neq \vec{0}\)).
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="6"/>
+          <!-- Left: Point charge equipotentials & field lines -->
+          <circle cx="130" cy="110" r="8" fill="#2563EB"/>
+          <text x="130" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">+q</text>
+          <circle cx="130" cy="110" r="32" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="130" cy="110" r="60" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="130" cy="110" r="90" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Radial field lines -->
+          <line x1="142" y1="110" x2="230" y2="110" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="230,110 222,106 222,114" fill="#1E293B"/>
+          <line x1="118" y1="110" x2="30" y2="110" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="30,110 38,106 38,114" fill="#1E293B"/>
+          <line x1="130" y1="98" x2="130" y2="16" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="130,16 126,24 134,24" fill="#1E293B"/>
+          <line x1="130" y1="122" x2="130" y2="204" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="130,204 126,196 134,196" fill="#1E293B"/>
+          <text x="165" y="75" font-family="sans-serif" font-size="11" fill="#0D9488">V1 &gt; V2 &gt; V3</text>
+          <text x="130" y="216" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">Point Charge (E ⊥ V)</text>
+
+          <!-- Divider -->
+          <line x1="275" y1="15" x2="275" y2="205" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- Right: Dipole equatorial plane V = 0, E != 0 -->
+          <line x1="420" y1="20" x2="420" y2="195" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="345" cy="110" r="8" fill="#2563EB"/>
+          <text x="345" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">+q</text>
+          <circle cx="495" cy="110" r="8" fill="#DC2626"/>
+          <text x="495" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-q</text>
+          <!-- Field arrows across equatorial plane -->
+          <line x1="357" y1="110" x2="483" y2="110" stroke="#1E293B" stroke-width="1.5"/>
+          <polygon points="483,110 475,106 475,114" fill="#1E293B"/>
+          <path d="M 351 102 Q 420 45 489 102" fill="none" stroke="#1E293B" stroke-width="1.3"/>
+          <polygon points="424,74 416,71 416,78" fill="#1E293B"/>
+          <path d="M 351 118 Q 420 175 489 118" fill="none" stroke="#1E293B" stroke-width="1.3"/>
+          <polygon points="424,146 416,142 416,149" fill="#1E293B"/>
+          <text x="425" y="34" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">V = 0, E ≠ 0</text>
+          <text x="420" y="216" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">Dipole Equatorial Plane</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Equipotential surfaces (dashed teal) are always perpendicular to electric field lines (solid). On a dipole's equatorial plane, \(V=0\) while \(\vec{E} \neq \vec{0}\).</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 1 (HI) -->
+    <section class="card hindi-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>संरक्षी प्रकृति, विभवांतर एवं क्षेत्र–विभव संबंध</h3>
+      <p>स्थिर आवेशों द्वारा उत्पन्न स्थिरवैद्युत क्षेत्र \(\vec{E}\) संरक्षी होता है: दो बिंदुओं के बीच किसी भी पथ के अनुदिश परीक्षण आवेश \(q_0\) पर क्षेत्र द्वारा किया गया कार्य केवल अंतिम बिंदुओं पर निर्भर करता है, इसलिए बंद लूप में रेखा समाकलन शून्य होता है:</p>
+      <div class="formula-box">
+        \[
+          \oint \vec{E} \cdot d\vec{r} = 0
+        \]
+      </div>
+      <p>बिंदु \(B\) और \(A\) के बीच स्थिरवैद्युत विभवांतर को \(A\) से \(B\) तक \(\vec{E}\) के रेखा समाकलन के ऋणात्मक मान के रूप में परिभाषित किया जाता है (समतुल्यतः, किसी बाह्य कारक द्वारा एकांक धनात्मक परीक्षण आवेश को \(A\) से \(B\) तक अर्ध-स्थैतिक रूप से ले जाने में किया गया कार्य):</p>
+      <div class="formula-box">
+        \[
+          V_B - V_A = -\int_A^B \vec{E} \cdot d\vec{r}
+        \]
+      </div>
+      <p>अनंत पर संदर्भ विभव \(V(\infty) = 0\) चुनने पर (जो परिमित आवेश वितरणों के लिए वैध है), स्थिति \(\vec{r}\) पर निरपेक्ष विभव \(V(\vec{r}) = -\int_\infty^{\vec{r}} \vec{E}\cdot d\vec{r}\) होता है। समाकलन का व्युत्क्रम करने पर अवकल प्रवणता संबंध प्राप्त होता है:</p>
+      <div class="formula-box">
+        \[
+          \vec{E} = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat{i} + \frac{\partial V}{\partial y}\hat{j} + \frac{\partial V}{\partial z}\hat{k}\right)
+        \]
+      </div>
+      <p>किसी भी दिशा \(\hat{s}\) में क्षेत्र का घटक \(E_s = -\partial V / \partial s\) होता है; अतः \(\vec{E}\) सदैव \(V\) के तीव्रतम घटने की दिशा में इंगित करता है।</p>
+
+      <h4>मानक विभव एवं समविभव पृष्ठ</h4>
+      <ul>
+        <li><strong>बिंदु आवेश \(q\):</strong> \(V(r) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r}\), जहाँ \(\varepsilon_0 \approx 8.854 \times 10^{-12}\,\mathrm{F/m}\)। अध्यारोपण द्वारा, असतत आवेशों के लिए \(V = \frac{1}{4\pi\varepsilon_0}\sum_i \frac{q_i}{r_i}\) (चिह्नों सहित बीजगणितीय योग)।</li>
+        <li><strong>एकसमान आवेशित वलय (त्रिज्या \(R\), आवेश \(Q\)):</strong> केंद्र से \(x\) दूरी पर अक्ष पर, \(V(x) = \frac{1}{4\pi\varepsilon_0}\frac{Q}{\sqrt{R^2 + x^2}}\)।</li>
+        <li><strong>आवेशित चालक गोला (त्रिज्या \(R\), आवेश \(Q\)):</strong> \(r \ge R\) के लिए \(V(r) = \frac{1}{4\pi\varepsilon_0}\frac{Q}{r}\), और \(r \le R\) के लिए नियत \(V(r) = \frac{1}{4\pi\varepsilon_0}\frac{Q}{R}\) (क्योंकि भीतर \(\vec{E} = \vec{0}\) होता है)।</li>
+        <li><strong>एकसमान आवेशित अचालक ठोस गोला (त्रिज्या \(R\), आवेश \(Q\)):</strong> \(r \le R\) के लिए \(V(r) = \frac{Q}{8\pi\varepsilon_0 R}\left(3 - \frac{r^2}{R^2}\right)\), जिससे \(V_{\mathrm{center}} = \frac{3}{2}V_{\mathrm{surface}}\)।</li>
+        <li><strong>समविभव पृष्ठ:</strong> नियत \(V\) वाले पृष्ठ। चूँकि पृष्ठ पर किसी भी विस्थापन \(d\vec{r}\) के अनुदिश \(dV = -\vec{E}\cdot d\vec{r} = 0\) होता है, \(\vec{E}\) प्रत्येक बिंदु पर समविभव पृष्ठ के ठीक लंबवत होता है। दो समविभव पृष्ठ कभी प्रतिच्छेद नहीं कर सकते (अन्यथा प्रतिच्छेद बिंदु पर \(\vec{E}\) की दो दिशाएँ होंगी)।</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>मुख्य भ्रांति जाँच:</strong> किसी बिंदु पर \(\vec{E} = \vec{0}\) होने का अर्थ यह <em>नहीं</em> है कि \(V = 0\) हो (उदाहरण: आवेशित चालक कोश के भीतर \(\vec{E} = \vec{0}\) परंतु \(V \neq 0\))। इसके विपरीत, \(V = 0\) होने का अर्थ यह <em>नहीं</em> है कि \(\vec{E} = \vec{0}\) हो (उदाहरण: विद्युत द्विध्रुव के निरक्षीय तल पर सर्वत्र \(V = 0\) परंतु \(\vec{E} \neq \vec{0}\))।
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="6"/>
+          <circle cx="130" cy="110" r="8" fill="#2563EB"/>
+          <text x="130" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">+q</text>
+          <circle cx="130" cy="110" r="32" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="130" cy="110" r="60" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="130" cy="110" r="90" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="142" y1="110" x2="230" y2="110" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="230,110 222,106 222,114" fill="#1E293B"/>
+          <line x1="118" y1="110" x2="30" y2="110" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="30,110 38,106 38,114" fill="#1E293B"/>
+          <line x1="130" y1="98" x2="130" y2="16" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="130,16 126,24 134,24" fill="#1E293B"/>
+          <line x1="130" y1="122" x2="130" y2="204" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="130,204 126,196 134,196" fill="#1E293B"/>
+          <text x="165" y="75" font-family="sans-serif" font-size="11" fill="#0D9488">V1 &gt; V2 &gt; V3</text>
+          <text x="130" y="216" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">बिंदु आवेश (E ⊥ V)</text>
+
+          <line x1="275" y1="15" x2="275" y2="205" stroke="#CBD5E1" stroke-width="1"/>
+
+          <line x1="420" y1="20" x2="420" y2="195" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="345" cy="110" r="8" fill="#2563EB"/>
+          <text x="345" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">+q</text>
+          <circle cx="495" cy="110" r="8" fill="#DC2626"/>
+          <text x="495" y="114" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-q</text>
+          <line x1="357" y1="110" x2="483" y2="110" stroke="#1E293B" stroke-width="1.5"/>
+          <polygon points="483,110 475,106 475,114" fill="#1E293B"/>
+          <path d="M 351 102 Q 420 45 489 102" fill="none" stroke="#1E293B" stroke-width="1.3"/>
+          <polygon points="424,74 416,71 416,78" fill="#1E293B"/>
+          <path d="M 351 118 Q 420 175 489 118" fill="none" stroke="#1E293B" stroke-width="1.3"/>
+          <polygon points="424,146 416,142 416,149" fill="#1E293B"/>
+          <text x="425" y="34" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">V = 0, E ≠ 0</text>
+          <text x="420" y="216" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">द्विध्रुव निरक्षीय तल</text>
+        </svg>
+        <div class="diagram-caption">चित्र 1: समविभव पृष्ठ (डैश टील) सदैव विद्युत क्षेत्र रेखाओं (ठोस) के लंबवत होते हैं। द्विध्रुव के निरक्षीय तल पर \(V=0\) होता है जबकि \(\vec{E} \neq \vec{0}\)।</div>
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLE 1 (EN) -->
+    <article class="example-card english-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Worked Example 1: Deriving Electric Field from a 3D Potential Function</h3>
+      <p><strong>Problem:</strong> In a certain region of space, the electrostatic potential is given by \(V(x, y, z) = A(x^2 - y^2) + Bz^2\), where we assume \(A = 10\,\mathrm{V/m^2}\) and \(B = -5\,\mathrm{V/m^2}\). Find the electric field vector \(\vec{E}\) at the point \(P(1, 2, 1)\,\mathrm{m}\) and the magnitude of the electrostatic force on a charge \(q = 2\,\mathrm{\mu C}\) placed at \(P\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Using \(\vec{E} = -\left(\frac{\partial V}{\partial x}\hat{i} + \frac{\partial V}{\partial y}\hat{j} + \frac{\partial V}{\partial z}\hat{k}\right)\):</p>
+      \[
+        \frac{\partial V}{\partial x} = 2Ax, \qquad \frac{\partial V}{\partial y} = -2Ay, \qquad \frac{\partial V}{\partial z} = 2Bz
+      \]
+      <p>At \(P(1, 2, 1)\,\mathrm{m}\) with \(A = 10\,\mathrm{V/m^2}\) and \(B = -5\,\mathrm{V/m^2}\):</p>
+      \[
+        E_x = -2(10)(1) = -20\,\mathrm{V/m}, \quad E_y = -(-2)(10)(2) = +40\,\mathrm{V/m}, \quad E_z = -2(-5)(1) = +10\,\mathrm{V/m}
+      \]
+      <p>Thus, \(\vec{E} = (-20\hat{i} + 40\hat{j} + 10\hat{k})\,\mathrm{V/m}\). Its magnitude is:</p>
+      \[
+        |\vec{E}| = \sqrt{(-20)^2 + 40^2 + 10^2} = \sqrt{400 + 1600 + 100} = \sqrt{2100} = 10\sqrt{21}\,\mathrm{V/m} \approx 45.83\,\mathrm{V/m}
+      \]
+      <p>The force magnitude on \(q = 2 \times 10^{-6}\,\mathrm{C}\) is \(F = q|\vec{E}| = 2\times 10^{-6} \times 10\sqrt{21} = 20\sqrt{21}\,\mathrm{\mu N} \approx 91.65\,\mathrm{\mu N}\).</p>
+    </article>
+
+    <!-- WORKED EXAMPLE 1 (HI) -->
+    <article class="example-card hindi-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 1: त्रिविमीय विभव फलन से विद्युत क्षेत्र ज्ञात करना</h3>
+      <p><strong>प्रश्न:</strong> आकाश के किसी क्षेत्र में स्थिरवैद्युत विभव \(V(x, y, z) = A(x^2 - y^2) + Bz^2\) द्वारा दिया गया है, जहाँ मान लें \(A = 10\,\mathrm{V/m^2}\) तथा \(B = -5\,\mathrm{V/m^2}\) है। बिंदु \(P(1, 2, 1)\,\mathrm{m}\) पर विद्युत क्षेत्र सदिश \(\vec{E}\) तथा \(P\) पर रखे \(q = 2\,\mathrm{\mu C}\) आवेश पर लगने वाले स्थिरवैद्युत बल का परिमाण ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>\(\vec{E} = -\left(\frac{\partial V}{\partial x}\hat{i} + \frac{\partial V}{\partial y}\hat{j} + \frac{\partial V}{\partial z}\hat{k}\right)\) का उपयोग करने पर:</p>
+      \[
+        \frac{\partial V}{\partial x} = 2Ax, \qquad \frac{\partial V}{\partial y} = -2Ay, \qquad \frac{\partial V}{\partial z} = 2Bz
+      \]
+      <p>\(P(1, 2, 1)\,\mathrm{m}\) पर \(A = 10\,\mathrm{V/m^2}\) तथा \(B = -5\,\mathrm{V/m^2}\) रखने पर:</p>
+      \[
+        E_x = -2(10)(1) = -20\,\mathrm{V/m}, \quad E_y = -(-2)(10)(2) = +40\,\mathrm{V/m}, \quad E_z = -2(-5)(1) = +10\,\mathrm{V/m}
+      \]
+      <p>अतः \(\vec{E} = (-20\hat{i} + 40\hat{j} + 10\hat{k})\,\mathrm{V/m}\)। इसका परिमाण:</p>
+      \[
+        |\vec{E}| = \sqrt{(-20)^2 + 40^2 + 10^2} = \sqrt{400 + 1600 + 100} = \sqrt{2100} = 10\sqrt{21}\,\mathrm{V/m} \approx 45.83\,\mathrm{V/m}
+      \]
+      <p>\(q = 2 \times 10^{-6}\,\mathrm{C}\) आवेश पर बल का परिमाण \(F = q|\vec{E}| = 2\times 10^{-6} \times 10\sqrt{21} = 20\sqrt{21}\,\mathrm{\mu N} \approx 91.65\,\mathrm{\mu N}\) है।</p>
+    </article>
+
+    <!-- SECTION 2: POTENTIAL ENERGY OF POINT CHARGES AND DIPOLES -->
+    <h2>2. Electrostatic Potential Energy &amp; Dipoles / स्थिरवैद्युत स्थितिज ऊर्जा एवं द्विध्रुव</h2>
+
+    <!-- CONCEPT 2 (EN) -->
+    <section class="card english-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Potential Energy of Point Charge Systems and Dipoles in a Uniform Field</h3>
+      <p>The electrostatic potential energy \(U\) of a system of point charges is the total work done by an external agent in assembling the charges quasistatically from infinite separation to their final positions (with \(U = 0\) at infinite separation).</p>
+      <ul>
+        <li><strong>Two-charge system:</strong> \(U_{12} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r_{12}}\). It is positive for like charges (repulsive) and negative for unlike charges (attractive).</li>
+        <li><strong>System of \(N\) point charges:</strong> Summing over all distinct pairs \(\binom{N}{2}\):
+          <div class="formula-box">
+            \[
+              U = \frac{1}{2}\sum_{i=1}^N \sum_{j \neq i} \frac{1}{4\pi\varepsilon_0}\frac{q_i q_j}{r_{ij}} = \frac{1}{2}\sum_{i=1}^N q_i V_i
+            \]
+          </div>
+          where \(V_i\) is the potential at the position of \(q_i\) due to all <em>other</em> charges.
+        </li>
+        <li><strong>Self-energy of a conducting sphere:</strong> Charging an isolated conducting sphere of radius \(R\) from \(0\) to \(Q\) requires external work \(U_{\mathrm{self}} = \frac{Q^2}{8\pi\varepsilon_0 R}\).</li>
+      </ul>
+
+      <h4>Electric Dipole in a Uniform Electrostatic Field</h4>
+      <p>An electric dipole consists of charges \(+q\) and \(-q\) separated by vector \(\vec{d}\) (from \(-q\) to \(+q\)), with dipole moment \(\vec{p} = q\vec{d}\). Placed in a uniform field \(\vec{E}\):</p>
+      <ul>
+        <li><strong>Net force:</strong> \(\vec{F}_{\mathrm{net}} = (+q)\vec{E} + (-q)\vec{E} = \vec{0}\) (valid only when \(\vec{E}\) is uniform).</li>
+        <li><strong>Torque:</strong> \(\vec{\tau} = \vec{p} \times \vec{E}\), with magnitude \(\tau = pE\sin\theta\), tending to align \(\vec{p}\) with \(\vec{E}\).</li>
+        <li><strong>Potential energy:</strong> Integrating \(\tau\,d\theta\) from the reference \(\theta = \pi/2\) (where \(U = 0\)) gives:
+          <div class="formula-box">
+            \[
+              U(\theta) = -\vec{p} \cdot \vec{E} = -pE\cos\theta
+            \]
+          </div>
+        </li>
+        <li><strong>Work done by external agent</strong> in slowly rotating the dipole from \(\theta_1\) to \(\theta_2\): \(W_{\mathrm{ext}} = U(\theta_2) - U(\theta_1) = pE(\cos\theta_1 - \cos\theta_2)\).</li>
+        <li><strong>Equilibrium &amp; Small Oscillations:</strong> \(\theta = 0\) is stable equilibrium (\(U_{\mathrm{min}} = -pE\)); for small angular displacements \(\theta\), \(\tau \approx -pE\theta = I\ddot{\theta}\), giving simple harmonic motion with angular frequency \(\omega = \sqrt{pE/I}\). \(\theta = \pi\) is unstable equilibrium (\(U_{\mathrm{max}} = +pE\)).</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="190" fill="#F8FAFC" rx="6"/>
+          <!-- Uniform E field lines -->
+          <line x1="40" y1="40" x2="500" y2="40" stroke="#94A3B8" stroke-width="1.3"/>
+          <polygon points="500,40 492,36 492,44" fill="#94A3B8"/>
+          <line x1="40" y1="95" x2="500" y2="95" stroke="#94A3B8" stroke-width="1.3"/>
+          <polygon points="500,95 492,91 492,99" fill="#94A3B8"/>
+          <line x1="40" y1="150" x2="500" y2="150" stroke="#94A3B8" stroke-width="1.3"/>
+          <polygon points="500,150 492,146 492,154" fill="#94A3B8"/>
+          <text x="512" y="99" font-family="sans-serif" font-size="13" font-weight="bold" fill="#475569">E</text>
+
+          <!-- Dipole tilted at angle theta -->
+          <line x1="210" y1="135" x2="330" y2="55" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="210" cy="135" r="9" fill="#DC2626"/>
+          <text x="210" y="139" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-q</text>
+          <circle cx="330" cy="55" r="9" fill="#2563EB"/>
+          <text x="330" y="59" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">+q</text>
+
+          <!-- Forces on charges -->
+          <line x1="339" y1="55" x2="415" y2="55" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="415,55 407,51 407,59" fill="#2563EB"/>
+          <text x="422" y="59" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">+qE</text>
+
+          <line x1="201" y1="135" x2="125" y2="135" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="125,135 133,131 133,139" fill="#DC2626"/>
+          <text x="95" y="139" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">-qE</text>
+
+          <!-- Angle theta arc -->
+          <path d="M 300 95 A 30 30 0 0 0 293 79" fill="none" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="307" y="88" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">θ</text>
+          <text x="255" y="82" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">p</text>
+        </svg>
+        <div class="diagram-caption">Figure 2: An electric dipole \(\vec{p}\) at angle \(\theta\) to a uniform field \(\vec{E}\) experiences zero net force and a restoring torque \(\tau = pE\sin\theta\).</div>
+      </div>
+    </section>
+
+    <!-- CONCEPT 2 (HI) -->
+    <section class="card hindi-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>बिंदु आवेश निकायों तथा एकसमान क्षेत्र में द्विध्रुव की स्थितिज ऊर्जा</h3>
+      <p>बिंदु आवेशों के किसी निकाय की स्थिरवैद्युत स्थितिज ऊर्जा \(U\) अनंत पृथक्करण से आवेशों को उनकी अंतिम स्थितियों तक अर्ध-स्थैतिक रूप से संयोजित करने में बाह्य कारक द्वारा किए गए कुल कार्य के बराबर होती है (जहाँ अनंत पर \(U = 0\) माना जाता है)।</p>
+      <ul>
+        <li><strong>द्वि-आवेश निकाय:</strong> \(U_{12} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r_{12}}\)। यह समान आवेशों (प्रतिकर्षी) के लिए धनात्मक और विपरीत आवेशों (आकर्षी) के लिए ऋणात्मक होती है।</li>
+        <li><strong>\(N\) बिंदु आवेशों का निकाय:</strong> सभी भिन्न युग्मों \(\binom{N}{2}\) पर योग करने पर:
+          <div class="formula-box">
+            \[
+              U = \frac{1}{2}\sum_{i=1}^N \sum_{j \neq i} \frac{1}{4\pi\varepsilon_0}\frac{q_i q_j}{r_{ij}} = \frac{1}{2}\sum_{i=1}^N q_i V_i
+            \]
+          </div>
+          जहाँ \(V_i\), अन्य सभी आवेशों के कारण \(q_i\) की स्थिति पर विभव है।
+        </li>
+        <li><strong>चालक गोले की स्व-ऊर्जा:</strong> त्रिज्या \(R\) के विलगित चालक गोले को \(0\) से \(Q\) तक आवेशित करने में आवश्यक बाह्य कार्य \(U_{\mathrm{self}} = \frac{Q^2}{8\pi\varepsilon_0 R}\) होता है।</li>
+      </ul>
+
+      <h4>एकसमान स्थिरवैद्युत क्षेत्र में विद्युत द्विध्रुव</h4>
+      <p>विद्युत द्विध्रुव में \(+q\) और \(-q\) आवेश सदिश \(\vec{d}\) (\(-q\) से \(+q\) की ओर) द्वारा पृथक रहते हैं, तथा द्विध्रुव आघूर्ण \(\vec{p} = q\vec{d}\) होता है। एकसमान क्षेत्र \(\vec{E}\) में रखने पर:</p>
+      <ul>
+        <li><strong>कुल बल:</strong> \(\vec{F}_{\mathrm{net}} = (+q)\vec{E} + (-q)\vec{E} = \vec{0}\) (केवल तभी वैध जब \(\vec{E}\) एकसमान हो)।</li>
+        <li><strong>बल-आघूर्ण:</strong> \(\vec{\tau} = \vec{p} \times \vec{E}\), परिमाण \(\tau = pE\sin\theta\), जो \(\vec{p}\) को \(\vec{E}\) के अनुदिश संरेखित करने का प्रयास करता है।</li>
+        <li><strong>स्थितिज ऊर्जा:</strong> संदर्भ \(\theta = \pi/2\) (जहाँ \(U = 0\)) से \(\tau\,d\theta\) का समाकलन करने पर:
+          <div class="formula-box">
+            \[
+              U(\theta) = -\vec{p} \cdot \vec{E} = -pE\cos\theta
+            \]
+          </div>
+        </li>
+        <li><strong>बाह्य कारक द्वारा किया गया कार्य</strong> जब द्विध्रुव को धीरे-धीरे \(\theta_1\) से \(\theta_2\) तक घुमाया जाए: \(W_{\mathrm{ext}} = U(\theta_2) - U(\theta_1) = pE(\cos\theta_1 - \cos\theta_2)\)।</li>
+        <li><strong>साम्यावस्था एवं लघु दोलन:</strong> \(\theta = 0\) स्थायी साम्यावस्था है (\(U_{\mathrm{min}} = -pE\)); लघु कोणीय विस्थापन \(\theta\) के लिए \(\tau \approx -pE\theta = I\ddot{\theta}\), जिससे कोणीय आवृत्ति \(\omega = \sqrt{pE/I}\) के साथ सरल आवर्त गति प्राप्त होती है। \(\theta = \pi\) अस्थायी साम्यावस्था है (\(U_{\mathrm{max}} = +pE\))।</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="190" fill="#F8FAFC" rx="6"/>
+          <line x1="40" y1="40" x2="500" y2="40" stroke="#94A3B8" stroke-width="1.3"/>
+          <polygon points="500,40 492,36 492,44" fill="#94A3B8"/>
+          <line x1="40" y1="95" x2="500" y2="95" stroke="#94A3B8" stroke-width="1.3"/>
+          <polygon points="500,95 492,91 492,99" fill="#94A3B8"/>
+          <line x1="40" y1="150" x2="500" y2="150" stroke="#94A3B8" stroke-width="1.3"/>
+          <polygon points="500,150 492,146 492,154" fill="#94A3B8"/>
+          <text x="512" y="99" font-family="sans-serif" font-size="13" font-weight="bold" fill="#475569">E</text>
+
+          <line x1="210" y1="135" x2="330" y2="55" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="210" cy="135" r="9" fill="#DC2626"/>
+          <text x="210" y="139" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">-q</text>
+          <circle cx="330" cy="55" r="9" fill="#2563EB"/>
+          <text x="330" y="59" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">+q</text>
+
+          <line x1="339" y1="55" x2="415" y2="55" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="415,55 407,51 407,59" fill="#2563EB"/>
+          <text x="422" y="59" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">+qE</text>
+
+          <line x1="201" y1="135" x2="125" y2="135" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="125,135 133,131 133,139" fill="#DC2626"/>
+          <text x="95" y="139" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">-qE</text>
+
+          <path d="M 300 95 A 30 30 0 0 0 293 79" fill="none" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="307" y="88" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">θ</text>
+          <text x="255" y="82" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">p</text>
+        </svg>
+        <div class="diagram-caption">चित्र 2: एकसमान क्षेत्र \(\vec{E}\) से \(\theta\) कोण पर स्थित विद्युत द्विध्रुव \(\vec{p}\) पर कुल बल शून्य होता है तथा प्रत्यानयन बल-आघूर्ण \(\tau = pE\sin\theta\) कार्य करता है।</div>
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLE 2 (EN) -->
+    <article class="example-card english-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Worked Example 2: Work Done in Rearranging a Three-Charge System</h3>
+      <p><strong>Problem:</strong> Three point charges \(+q\), \(+q\), and \(-2q\) are initially placed at the vertices of an equilateral triangle of side \(a\). Assuming \(q = 1\,\mathrm{\mu C}\), \(a = 0.1\,\mathrm{m}\), and \(k = \frac{1}{4\pi\varepsilon_0} = 9 \times 10^9\,\mathrm{N\cdot m^2/C^2}\), find the work done by an external agent in slowly expanding the triangle to an equilateral triangle of side \(2a\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The initial potential energy of the three-pair system is:</p>
+      \[
+        U_i = \frac{k}{a}\left[(q)(q) + (q)(-2q) + (q)(-2q)\right] = -\frac{3kq^2}{a}
+      \]
+      <p>When each side is doubled to \(2a\), the final potential energy is:</p>
+      \[
+        U_f = -\frac{3kq^2}{2a}
+      \]
+      <p>Because the charges are moved slowly (quasistatically, \(\Delta K = 0\)), the external work equals the change in potential energy:</p>
+      \[
+        W_{\mathrm{ext}} = U_f - U_i = -\frac{3kq^2}{2a} - \left(-\frac{3kq^2}{a}\right) = +\frac{3kq^2}{2a}
+      \]
+      <p>Substituting the assumed values:</p>
+      \[
+        W_{\mathrm{ext}} = \frac{3 \times 9 \times 10^9 \times (1 \times 10^{-6})^2}{2 \times 0.1} = \frac{2.7 \times 10^{-2}}{0.2} = 0.135\,\mathrm{J}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 2 (HI) -->
+    <article class="example-card hindi-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 2: तीन-आवेश निकाय को पुनर्व्यवस्थित करने में किया गया कार्य</h3>
+      <p><strong>प्रश्न:</strong> तीन बिंदु आवेश \(+q\), \(+q\), और \(-2q\) प्रारंभ में \(a\) भुजा वाले समबाहु त्रिभुज के शीर्षों पर रखे हैं। मान लें \(q = 1\,\mathrm{\mu C}\), \(a = 0.1\,\mathrm{m}\) और \(k = \frac{1}{4\pi\varepsilon_0} = 9 \times 10^9\,\mathrm{N\cdot m^2/C^2}\) है। त्रिभुज को धीरे-धीरे बढ़ाकर \(2a\) भुजा का समबाहु त्रिभुज बनाने में बाह्य कारक द्वारा किया गया कार्य ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>तीन-युग्म निकाय की प्रारंभिक स्थितिज ऊर्जा:</p>
+      \[
+        U_i = \frac{k}{a}\left[(q)(q) + (q)(-2q) + (q)(-2q)\right] = -\frac{3kq^2}{a}
+      \]
+      <p>जब प्रत्येक भुजा को दोगुना करके \(2a\) कर दिया जाता है, तो अंतिम स्थितिज ऊर्जा:</p>
+      \[
+        U_f = -\frac{3kq^2}{2a}
+      \]
+      <p>चूँकि आवेशों को धीरे-धीरे (अर्ध-स्थैतिक रूप से, \(\Delta K = 0\)) ले जाया जाता है, बाह्य कार्य स्थितिज ऊर्जा में परिवर्तन के बराबर होता है:</p>
+      \[
+        W_{\mathrm{ext}} = U_f - U_i = -\frac{3kq^2}{2a} - \left(-\frac{3kq^2}{a}\right) = +\frac{3kq^2}{2a}
+      \]
+      <p>माने गए मान रखने पर:</p>
+      \[
+        W_{\mathrm{ext}} = \frac{3 \times 9 \times 10^9 \times (1 \times 10^{-6})^2}{2 \times 0.1} = \frac{2.7 \times 10^{-2}}{0.2} = 0.135\,\mathrm{J}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 3 (EN) -->
+    <article class="example-card english-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Worked Example 3: Dipole Rotation and Small-Amplitude Oscillation</h3>
+      <p><strong>Problem:</strong> An electric dipole with dipole moment \(p = 4 \times 10^{-9}\,\mathrm{C\cdot m}\) and moment of inertia \(I = 1.6 \times 10^{-11}\,\mathrm{kg\cdot m^2}\) (assumed values) is placed in a uniform electric field \(E = 10^5\,\mathrm{N/C}\). Calculate: (a) the external work required to rotate it slowly from stable equilibrium (\(\theta = 0^\circ\)) to \(\theta = 120^\circ\), and (b) the angular frequency of small oscillations about stable equilibrium.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Using \(W_{\mathrm{ext}} = pE(\cos\theta_1 - \cos\theta_2)\):</p>
+      \[
+        W_{\mathrm{ext}} = (4 \times 10^{-9})(10^5)\left(\cos 0^\circ - \cos 120^\circ\right) = 4 \times 10^{-4}\left(1 - (-0.5)\right) = 6 \times 10^{-4}\,\mathrm{J}
+      \]
+      <p>(b) For small angular displacement about \(\theta = 0^\circ\), the angular frequency is:</p>
+      \[
+        \omega = \sqrt{\frac{pE}{I}} = \sqrt{\frac{4 \times 10^{-4}}{1.6 \times 10^{-11}}} = \sqrt{2.5 \times 10^7} = 5000\,\mathrm{rad/s}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 3 (HI) -->
+    <article class="example-card hindi-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 3: द्विध्रुव का घूर्णन एवं लघु-आयाम दोलन</h3>
+      <p><strong>प्रश्न:</strong> द्विध्रुव आघूर्ण \(p = 4 \times 10^{-9}\,\mathrm{C\cdot m}\) तथा जड़त्व आघूर्ण \(I = 1.6 \times 10^{-11}\,\mathrm{kg\cdot m^2}\) (माने गए मान) वाला एक विद्युत द्विध्रुव एकसमान विद्युत क्षेत्र \(E = 10^5\,\mathrm{N/C}\) में रखा है। गणना कीजिए: (a) इसे स्थायी साम्यावस्था (\(\theta = 0^\circ\)) से \(\theta = 120^\circ\) तक धीरे-धीरे घुमाने में आवश्यक बाह्य कार्य, तथा (b) स्थायी साम्यावस्था के परितः लघु दोलनों की कोणीय आवृत्ति।</p>
+      <p><strong>हल:</strong></p>
+      <p>(a) \(W_{\mathrm{ext}} = pE(\cos\theta_1 - \cos\theta_2)\) का उपयोग करने पर:</p>
+      \[
+        W_{\mathrm{ext}} = (4 \times 10^{-9})(10^5)\left(\cos 0^\circ - \cos 120^\circ\right) = 4 \times 10^{-4}\left(1 - (-0.5)\right) = 6 \times 10^{-4}\,\mathrm{J}
+      \]
+      <p>(b) \(\theta = 0^\circ\) के परितः लघु कोणीय विस्थापन के लिए कोणीय आवृत्ति:</p>
+      \[
+        \omega = \sqrt{\frac{pE}{I}} = \sqrt{\frac{4 \times 10^{-4}}{1.6 \times 10^{-11}}} = \sqrt{2.5 \times 10^7} = 5000\,\mathrm{rad/s}
+      \]
+    </article>
+
+    <!-- SECTION 3: PARALLEL PLATE CAPACITOR WITH AND WITHOUT DIELECTRICS -->
+    <h2>3. Parallel Plate Capacitor With and Without Dielectrics / परावैद्युत सहित एवं रहित समांतर पट्टिका संधारित्र</h2>
+
+    <!-- CONCEPT 3 (EN) -->
+    <section class="card english-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Capacitance, Plate Force, and Dielectric Insertion</h3>
+      <p>Capacitance \(C = Q/V\) measures the charge stored per unit potential difference and depends solely on conductor geometry and the intervening medium. For a parallel plate capacitor with plate area \(A\) and separation \(d \ll \sqrt{A}\) (neglecting fringing fields):</p>
+      <ul>
+        <li><strong>Vacuum/Air:</strong> The electric field between plates carrying \(+Q\) and \(-Q\) is uniform, \(E_0 = \frac{\sigma}{\varepsilon_0} = \frac{Q}{A\varepsilon_0}\), giving \(V_0 = E_0 d\) and:
+          <div class="formula-box">
+            \[
+              C_0 = \frac{\varepsilon_0 A}{d}
+            \]
+          </div>
+        </li>
+        <li><strong>Force between plates:</strong> Each plate experiences the field produced <em>only by the other plate</em>, which is \(E_{\mathrm{other}} = \frac{\sigma}{2\varepsilon_0} = \frac{E_0}{2}\). Therefore, the attractive force magnitude is:
+          <div class="formula-box">
+            \[
+              F = Q \left(\frac{E_0}{2}\right) = \frac{Q^2}{2A\varepsilon_0} = \frac{1}{2}C_0 V_0 E_0
+            \]
+          </div>
+        </li>
+        <li><strong>Dielectric slab (dielectric constant \(K\)):</strong> Polarization induces bound surface charge density \(\sigma_b = \sigma_f \left(1 - \frac{1}{K}\right)\) opposing the free-charge field \(\sigma_f/\varepsilon_0\). The net field inside the dielectric drops to \(E = E_0 / K\).</li>
+        <li><strong>Partially filled (slab of thickness \(t \le d\), parallel to plates):</strong> Integrating \(V = E_0(d - t) + \frac{E_0}{K}t\) yields:
+          <div class="formula-box">
+            \[
+              C = \frac{\varepsilon_0 A}{d - t + \frac{t}{K}}
+            \]
+          </div>
+          Notice \(C\) is independent of where the slab is positioned between the plates. For a conducting slab (\(K \to \infty\)), \(C = \frac{\varepsilon_0 A}{d - t}\). For full filling (\(t = d\)), \(C = K C_0\).
+        </li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="180" fill="#F8FAFC" rx="6"/>
+          <!-- Left plate (+Q) -->
+          <rect x="110" y="25" width="12" height="130" fill="#2563EB"/>
+          <text x="95" y="45" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">+σf</text>
+          <!-- Right plate (-Q) -->
+          <rect x="438" y="25" width="12" height="130" fill="#DC2626"/>
+          <text x="458" y="45" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">-σf</text>
+          <!-- Dielectric slab -->
+          <rect x="210" y="25" width="140" height="130" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="280" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488" text-anchor="middle">K (t)</text>
+          <text x="220" y="45" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DC2626">-σb</text>
+          <text x="322" y="45" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">+σb</text>
+          <!-- Field arrows -->
+          <line x1="130" y1="70" x2="200" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+          <polygon points="200,70 192,66 192,74" fill="#1E293B"/>
+          <text x="165" y="63" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">E0</text>
+          <line x1="230" y1="120" x2="330" y2="120" stroke="#0D9488" stroke-width="1.5"/>
+          <polygon points="330,120 322,116 322,124" fill="#0D9488"/>
+          <text x="280" y="136" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">E = E0/K</text>
+          <!-- Dimension d -->
+          <line x1="122" y1="168" x2="438" y2="168" stroke="#475569" stroke-width="1.2"/>
+          <text x="280" y="165" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">d</text>
+        </svg>
+        <div class="diagram-caption">Figure 3: Parallel plate capacitor partially filled with a dielectric slab of thickness \(t\) and constant \(K\).</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Quantity (full dielectric \(K\) inserted)</th>
+            <th>Isolated Capacitor (\(Q\) constant)</th>
+            <th>Battery Connected (\(V\) constant)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Capacitance \(C\)</td>
+            <td>Increases to \(KC_0\)</td>
+            <td>Increases to \(KC_0\)</td>
+          </tr>
+          <tr>
+            <td>Charge \(Q\)</td>
+            <td>Constant (\(Q_0\))</td>
+            <td>Increases to \(KQ_0\)</td>
+          </tr>
+          <tr>
+            <td>Potential Difference \(V\)</td>
+            <td>Decreases to \(V_0/K\)</td>
+            <td>Constant (\(V_0\))</td>
+          </tr>
+          <tr>
+            <td>Electric Field \(E\)</td>
+            <td>Decreases to \(E_0/K\)</td>
+            <td>Constant (\(E_0\))</td>
+          </tr>
+          <tr>
+            <td>Stored Energy \(U\)</td>
+            <td>Decreases to \(U_0/K\)</td>
+            <td>Increases to \(KU_0\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CONCEPT 3 (HI) -->
+    <section class="card hindi-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>धारिता, पट्टिका बल एवं परावैद्युत प्रवेश</h3>
+      <p>धारिता \(C = Q/V\) एकांक विभवांतर पर संचित आवेश को मापती है और यह केवल चालक की ज्यामिति तथा मध्यवर्ती माध्यम पर निर्भर करती है। पट्टिका क्षेत्रफल \(A\) और पृथक्करण \(d \ll \sqrt{A}\) (उपांत क्षेत्रों को नगण्य मानते हुए) वाले समांतर पट्टिका संधारित्र के लिए:</p>
+      <ul>
+        <li><strong>निर्वात/वायु:</strong> \(+Q\) और \(-Q\) आवेश वाली पट्टिकाओं के बीच विद्युत क्षेत्र एकसमान होता है, \(E_0 = \frac{\sigma}{\varepsilon_0} = \frac{Q}{A\varepsilon_0}\), जिससे \(V_0 = E_0 d\) और:
+          <div class="formula-box">
+            \[
+              C_0 = \frac{\varepsilon_0 A}{d}
+            \]
+          </div>
+        </li>
+        <li><strong>पट्टिकाओं के बीच बल:</strong> प्रत्येक पट्टिका पर <em>केवल दूसरी पट्टिका</em> द्वारा उत्पन्न क्षेत्र का अनुभव होता है, जो \(E_{\mathrm{other}} = \frac{\sigma}{2\varepsilon_0} = \frac{E_0}{2}\) है। अतः आकर्षण बल का परिमाण:
+          <div class="formula-box">
+            \[
+              F = Q \left(\frac{E_0}{2}\right) = \frac{Q^2}{2A\varepsilon_0} = \frac{1}{2}C_0 V_0 E_0
+            \]
+          </div>
+        </li>
+        <li><strong>परावैद्युत पट्टिका (परावैद्युतांक \(K\)):</strong> ध्रुवण के कारण बद्ध पृष्ठ आवेश घनत्व \(\sigma_b = \sigma_f \left(1 - \frac{1}{K}\right)\) प्रेरित होता है जो मुक्त-आवेश क्षेत्र \(\sigma_f/\varepsilon_0\) का विरोध करता है। परावैद्युत के भीतर परिणामी क्षेत्र घटकर \(E = E_0 / K\) हो जाता है।</li>
+        <li><strong>आंशिक रूप से भरा (पट्टिकाओं के समांतर मोटाई \(t \le d\) का स्लैब):</strong> \(V = E_0(d - t) + \frac{E_0}{K}t\) का समाकलन करने पर:
+          <div class="formula-box">
+            \[
+              C = \frac{\varepsilon_0 A}{d - t + \frac{t}{K}}
+            \]
+          </div>
+          ध्यान दें कि \(C\) इस बात पर निर्भर नहीं करता कि स्लैब पट्टिकाओं के बीच कहाँ स्थित है। चालक स्लैब (\(K \to \infty\)) के लिए, \(C = \frac{\varepsilon_0 A}{d - t}\)। पूर्णतः भरने (\(t = d\)) पर, \(C = K C_0\)।
+        </li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="180" fill="#F8FAFC" rx="6"/>
+          <rect x="110" y="25" width="12" height="130" fill="#2563EB"/>
+          <text x="95" y="45" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">+σf</text>
+          <rect x="438" y="25" width="12" height="130" fill="#DC2626"/>
+          <text x="458" y="45" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">-σf</text>
+          <rect x="210" y="25" width="140" height="130" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="280" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488" text-anchor="middle">K (t)</text>
+          <text x="220" y="45" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DC2626">-σb</text>
+          <text x="322" y="45" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">+σb</text>
+          <line x1="130" y1="70" x2="200" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+          <polygon points="200,70 192,66 192,74" fill="#1E293B"/>
+          <text x="165" y="63" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">E0</text>
+          <line x1="230" y1="120" x2="330" y2="120" stroke="#0D9488" stroke-width="1.5"/>
+          <polygon points="330,120 322,116 322,124" fill="#0D9488"/>
+          <text x="280" y="136" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">E = E0/K</text>
+          <line x1="122" y1="168" x2="438" y2="168" stroke="#475569" stroke-width="1.2"/>
+          <text x="280" y="165" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">d</text>
+        </svg>
+        <div class="diagram-caption">चित्र 3: मोटाई \(t\) और परावैद्युतांक \(K\) के परावैद्युत स्लैब से आंशिक रूप से भरा समांतर पट्टिका संधारित्र।</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>भौतिक राशि (पूर्ण परावैद्युत \(K\) डालने पर)</th>
+            <th>विलगित संधारित्र (\(Q\) नियत)</th>
+            <th>बैटरी से जुड़ा (\(V\) नियत)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>धारिता \(C\)</td>
+            <td>बढ़कर \(KC_0\) होती है</td>
+            <td>बढ़कर \(KC_0\) होती है</td>
+          </tr>
+          <tr>
+            <td>आवेश \(Q\)</td>
+            <td>नियत (\(Q_0\))</td>
+            <td>बढ़कर \(KQ_0\) होता है</td>
+          </tr>
+          <tr>
+            <td>विभवांतर \(V\)</td>
+            <td>घटकर \(V_0/K\) होता है</td>
+            <td>नियत (\(V_0\))</td>
+          </tr>
+          <tr>
+            <td>विद्युत क्षेत्र \(E\)</td>
+            <td>घटकर \(E_0/K\) होता है</td>
+            <td>नियत (\(E_0\))</td>
+          </tr>
+          <tr>
+            <td>संचित ऊर्जा \(U\)</td>
+            <td>घटकर \(U_0/K\) होती है</td>
+            <td>बढ़कर \(KU_0\) होती है</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- WORKED EXAMPLE 4 (EN) -->
+    <article class="example-card english-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Worked Example 4: Electrostatic Force on a Dielectric Slab at Constant Voltage</h3>
+      <p><strong>Problem:</strong> A parallel plate capacitor has square plates of side \(L = 0.2\,\mathrm{m}\) and plate separation \(d = 2\,\mathrm{mm}\), connected across a constant-voltage battery of \(V = 100\,\mathrm{V}\). A dielectric slab of dielectric constant \(K = 4\), thickness \(d\), and width \(L\) is inserted a distance \(x\) (\(0 &lt; x &lt; L\)) between the plates. Assuming \(\varepsilon_0 = 8.85 \times 10^{-12}\,\mathrm{F/m}\), find the magnitude of the electrostatic force pulling the slab into the capacitor.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The capacitor behaves as two parallel sections: an air-filled region of area \(L(L - x)\) and a dielectric-filled region of area \(Lx\). Therefore, the capacitance as a function of \(x\) is:</p>
+      \[
+        C(x) = \frac{\varepsilon_0 L(L - x)}{d} + \frac{K\varepsilon_0 L x}{d} = \frac{\varepsilon_0 L}{d}\left[L + (K - 1)x\right]
+      \]
+      <p>At constant potential \(V\), an infinitesimal displacement \(dx\) changes the stored energy by \(dU = \frac{1}{2}V^2\,dC\), while the battery supplies charge \(dQ = V\,dC\) and does work \(dW_{\mathrm{bat}} = V\,dQ = V^2\,dC\). By virtual work, \(F\,dx = dW_{\mathrm{bat}} - dU = \frac{1}{2}V^2\,dC\), so:</p>
+      \[
+        F = +\frac{1}{2}V^2 \frac{dC}{dx} = \frac{\varepsilon_0 L (K - 1) V^2}{2d}
+      \]
+      <p>Substituting the given values:</p>
+      \[
+        F = \frac{8.85 \times 10^{-12} \times 0.2 \times (4 - 1) \times (100)^2}{2 \times 2 \times 10^{-3}} = \frac{5.31 \times 10^{-8}}{4 \times 10^{-3}} = 1.3275 \times 10^{-5}\,\mathrm{N} \approx 13.3\,\mathrm{\mu N}
+      \]
+      <p>Note that the force is independent of \(x\) (while partially inserted) and pulls the slab inward.</p>
+    </article>
+
+    <!-- WORKED EXAMPLE 4 (HI) -->
+    <article class="example-card hindi-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 4: नियत वोल्टता पर परावैद्युत स्लैब पर स्थिरवैद्युत बल</h3>
+      <p><strong>प्रश्न:</strong> एक समांतर पट्टिका संधारित्र की वर्गाकार पट्टिकाओं की भुजा \(L = 0.2\,\mathrm{m}\) और पट्टिकाओं के बीच की दूरी \(d = 2\,\mathrm{mm}\) है, जिसे \(V = 100\,\mathrm{V}\) की नियत-वोल्टता बैटरी से जोड़ा गया है। परावैद्युतांक \(K = 4\), मोटाई \(d\), तथा चौड़ाई \(L\) का एक परावैद्युत स्लैब पट्टिकाओं के बीच \(x\) (\(0 &lt; x &lt; L\)) दूरी तक डाला जाता है। \(\varepsilon_0 = 8.85 \times 10^{-12}\,\mathrm{F/m}\) मानते हुए, स्लैब को संधारित्र के भीतर खींचने वाले स्थिरवैद्युत बल का परिमाण ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>संधारित्र दो समांतर भागों की तरह व्यवहार करता है: \(L(L - x)\) क्षेत्रफल का वायु-युक्त भाग तथा \(Lx\) क्षेत्रफल का परावैद्युत-युक्त भाग। अतः \(x\) के फलन के रूप में धारिता:</p>
+      \[
+        C(x) = \frac{\varepsilon_0 L(L - x)}{d} + \frac{K\varepsilon_0 L x}{d} = \frac{\varepsilon_0 L}{d}\left[L + (K - 1)x\right]
+      \]
+      <p>नियत विभव \(V\) पर, सूक्ष्म विस्थापन \(dx\) से संचित ऊर्जा में परिवर्तन \(dU = \frac{1}{2}V^2\,dC\) होता है, जबकि बैटरी \(dQ = V\,dC\) आवेश प्रदान करती है और \(dW_{\mathrm{bat}} = V\,dQ = V^2\,dC\) कार्य करती है। आभासी कार्य सिद्धांत से, \(F\,dx = dW_{\mathrm{bat}} - dU = \frac{1}{2}V^2\,dC\), अतः:</p>
+      \[
+        F = +\frac{1}{2}V^2 \frac{dC}{dx} = \frac{\varepsilon_0 L (K - 1) V^2}{2d}
+      \]
+      <p>दिए गए मान रखने पर:</p>
+      \[
+        F = \frac{8.85 \times 10^{-12} \times 0.2 \times (4 - 1) \times (100)^2}{2 \times 2 \times 10^{-3}} = \frac{5.31 \times 10^{-8}}{4 \times 10^{-3}} = 1.3275 \times 10^{-5}\,\mathrm{N} \approx 13.3\,\mathrm{\mu N}
+      \]
+      <p>ध्यान दें कि आंशिक प्रवेश की स्थिति में यह बल \(x\) से स्वतंत्र होता है और स्लैब को भीतर की ओर खींचता है।</p>
+    </article>
+
+    <!-- SECTION 4: CAPACITORS IN SERIES AND PARALLEL -->
+    <h2>4. Capacitors in Series and Parallel / श्रेणीक्रम एवं समांतरक्रम में संधारित्र</h2>
+
+    <!-- CONCEPT 4 (EN) -->
+    <section class="card english-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Series, Parallel, and Network Analysis Techniques</h3>
+      <ul>
+        <li><strong>Series Combination:</strong> Capacitors connected end-to-end (initially uncharged) carry the same charge \(Q\) on each capacitor, while total potential difference divides: \(V = \sum_{i=1}^n V_i = Q \sum_{i=1}^n \frac{1}{C_i}\). Thus:
+          <div class="formula-box">
+            \[
+              \frac{1}{C_{\mathrm{eq}}} = \sum_{i=1}^n \frac{1}{C_i}, \qquad V_i = V \frac{C_{\mathrm{eq}}}{C_i}
+            \]
+          </div>
+          \(C_{\mathrm{eq}}\) is smaller than the smallest individual capacitance.
+        </li>
+        <li><strong>Parallel Combination:</strong> Capacitors connected across the same two nodes share the same potential difference \(V\), while total charge adds: \(Q = \sum_{i=1}^n Q_i = V \sum_{i=1}^n C_i\). Thus:
+          <div class="formula-box">
+            \[
+              C_{\mathrm{eq}} = \sum_{i=1}^n C_i, \qquad Q_i = Q \frac{C_i}{C_{\mathrm{eq}}}
+            \]
+          </div>
+          \(C_{\mathrm{eq}}\) is larger than the largest individual capacitance.
+        </li>
+        <li><strong>JEE Advanced Network Strategies:</strong>
+          <ol>
+            <li><em>Balanced Wheatstone Bridge:</em> In a 5-capacitor bridge with \(C_1/C_2 = C_3/C_4\), the central nodes are at equal potential; the central capacitor \(C_5\) carries zero charge and can be removed.</li>
+            <li><em>Mirror &amp; Folding Symmetry:</em> Identify equipotential nodes by symmetry and merge them, or disconnect zero-charge branches across a mirror plane of symmetry.</li>
+            <li><em>Nodal Charge Conservation:</em> For any isolated conductor island (not connected to a battery), total charge remains conserved: \(\sum_j C_j (V_{\mathrm{node}} - V_j) = Q_{\mathrm{initial}}\).</li>
+          </ol>
+        </li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="155" fill="#F8FAFC" rx="6"/>
+          <!-- Series -->
+          <line x1="25" y1="65" x2="75" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="75" y1="48" x2="75" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="85" y1="48" x2="85" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="80" y="40" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C1</text>
+          <line x1="85" y1="65" x2="145" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="145" y1="48" x2="145" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="155" y1="48" x2="155" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="150" y="40" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C2</text>
+          <line x1="155" y1="65" x2="205" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="115" y="138" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="middle">Series (Same Q)</text>
+
+          <line x1="230" y1="15" x2="230" y2="140" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- Parallel -->
+          <line x1="255" y1="70" x2="295" y2="70" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="295" y1="40" x2="295" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="295" y1="40" x2="345" y2="40" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="345" y1="27" x2="345" y2="53" stroke="#0D9488" stroke-width="2.5"/>
+          <line x1="355" y1="27" x2="355" y2="53" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="350" y="21" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C1</text>
+          <line x1="355" y1="40" x2="405" y2="40" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="295" y1="100" x2="345" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="345" y1="87" x2="345" y2="113" stroke="#0D9488" stroke-width="2.5"/>
+          <line x1="355" y1="87" x2="355" y2="113" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="350" y="81" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C2</text>
+          <line x1="355" y1="100" x2="405" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="405" y1="40" x2="405" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="405" y1="70" x2="445" y2="70" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="350" y="138" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="middle">Parallel (Same V)</text>
+        </svg>
+        <div class="diagram-caption">Figure 4: Series combination (identical charge \(Q\) on each capacitor) and parallel combination (identical potential difference \(V\) across each capacitor).</div>
+      </div>
+
+      <div class="note-box">
+        <strong>Multi-Dielectric Capacitors:</strong> A dielectric boundary <em>parallel</em> to the plates splits the capacitor into a <strong>series</strong> combination; a boundary <em>perpendicular</em> to the plates splits it into a <strong>parallel</strong> combination.
+      </div>
+    </section>
+
+    <!-- CONCEPT 4 (HI) -->
+    <section class="card hindi-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>श्रेणीक्रम, समांतरक्रम एवं परिपथ विश्लेषण तकनीकें</h3>
+      <ul>
+        <li><strong>श्रेणीक्रम संयोजन:</strong> सिरे-से-सिरे जुड़े संधारित्रों (प्रारंभ में अनावेशित) पर प्रत्येक संधारित्र में समान आवेश \(Q\) होता है, जबकि कुल विभवांतर विभाजित होता है: \(V = \sum_{i=1}^n V_i = Q \sum_{i=1}^n \frac{1}{C_i}\)। अतः:
+          <div class="formula-box">
+            \[
+              \frac{1}{C_{\mathrm{eq}}} = \sum_{i=1}^n \frac{1}{C_i}, \qquad V_i = V \frac{C_{\mathrm{eq}}}{C_i}
+            \]
+          </div>
+          \(C_{\mathrm{eq}}\) सबसे छोटी व्यक्तिगत धारिता से भी कम होता है।
+        </li>
+        <li><strong>समांतरक्रम संयोजन:</strong> समान दो नोडों के बीच जुड़े संधारित्रों पर समान विभवांतर \(V\) होता है, जबकि कुल आवेश जुड़ता है: \(Q = \sum_{i=1}^n Q_i = V \sum_{i=1}^n C_i\)। अतः:
+          <div class="formula-box">
+            \[
+              C_{\mathrm{eq}} = \sum_{i=1}^n C_i, \qquad Q_i = Q \frac{C_i}{C_{\mathrm{eq}}}
+            \]
+          </div>
+          \(C_{\mathrm{eq}}\) सबसे बड़ी व्यक्तिगत धारिता से भी अधिक होता है।
+        </li>
+        <li><strong>JEE Advanced परिपथ रणनीतियाँ:</strong>
+          <ol>
+            <li><em>संतुलित व्हीटस्टोन सेतु:</em> 5-संधारित्र सेतु में यदि \(C_1/C_2 = C_3/C_4\) हो, तो केंद्रीय नोड समान विभव पर होते हैं; केंद्रीय संधारित्र \(C_5\) पर शून्य आवेश होता है और इसे हटाया जा सकता है।</li>
+            <li><em>दर्पण एवं तह सममिति:</em> सममिति से समविभव नोडों की पहचान कर उन्हें मिला दें, या सममिति के दर्पण तल के आर-पार शून्य-आवेश शाखाओं को विच्छेदित कर दें।</li>
+            <li><em>नोडल आवेश संरक्षण:</em> किसी भी विलगित चालक द्वीप (जो बैटरी से नहीं जुड़ा है) के लिए कुल आवेश संरक्षित रहता है: \(\sum_j C_j (V_{\mathrm{node}} - V_j) = Q_{\mathrm{initial}}\)।</li>
+          </ol>
+        </li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 560 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="560" height="155" fill="#F8FAFC" rx="6"/>
+          <line x1="25" y1="65" x2="75" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="75" y1="48" x2="75" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="85" y1="48" x2="85" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="80" y="40" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C1</text>
+          <line x1="85" y1="65" x2="145" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="145" y1="48" x2="145" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <line x1="155" y1="48" x2="155" y2="82" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="150" y="40" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C2</text>
+          <line x1="155" y1="65" x2="205" y2="65" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="115" y="138" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="middle">श्रेणीक्रम (समान Q)</text>
+
+          <line x1="230" y1="15" x2="230" y2="140" stroke="#CBD5E1" stroke-width="1"/>
+
+          <line x1="255" y1="70" x2="295" y2="70" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="295" y1="40" x2="295" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="295" y1="40" x2="345" y2="40" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="345" y1="27" x2="345" y2="53" stroke="#0D9488" stroke-width="2.5"/>
+          <line x1="355" y1="27" x2="355" y2="53" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="350" y="21" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C1</text>
+          <line x1="355" y1="40" x2="405" y2="40" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="295" y1="100" x2="345" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="345" y1="87" x2="345" y2="113" stroke="#0D9488" stroke-width="2.5"/>
+          <line x1="355" y1="87" x2="355" y2="113" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="350" y="81" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">C2</text>
+          <line x1="355" y1="100" x2="405" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="405" y1="40" x2="405" y2="100" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="405" y1="70" x2="445" y2="70" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="350" y="138" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="middle">समांतरक्रम (समान V)</text>
+        </svg>
+        <div class="diagram-caption">चित्र 4: श्रेणीक्रम संयोजन (प्रत्येक संधारित्र पर समान आवेश \(Q\)) तथा समांतरक्रम संयोजन (प्रत्येक संधारित्र पर समान विभवांतर \(V\))।</div>
+      </div>
+
+      <div class="note-box">
+        <strong>बहु-परावैद्युत संधारित्र:</strong> पट्टिकाओं के <em>समांतर</em> परावैद्युत सीमा संधारित्र को <strong>श्रेणीक्रम</strong> संयोजन में विभाजित करती है; पट्टिकाओं के <em>लंबवत</em> सीमा इसे <strong>समांतरक्रम</strong> संयोजन में विभाजित करती है।
+      </div>
+    </section>
+
+    <!-- WORKED EXAMPLE 5 (EN) -->
+    <article class="example-card english-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Worked Example 5: Equivalent Capacitance of a Multi-Dielectric &amp; Bridge Network</h3>
+      <p><strong>Problem:</strong> A parallel plate capacitor of plate area \(A\) and separation \(d\) has its left half (area \(A/2\), thickness \(d\)) filled with a dielectric \(K_1 = 2\). Its right half (area \(A/2\)) is split horizontally into two layers of equal thickness \(d/2\) with dielectric constants \(K_2 = 3\) and \(K_3 = 6\). Assuming \(\frac{\varepsilon_0 A}{d} = C_0 = 12\,\mathrm{\mu F}\), find the total equivalent capacitance.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The left half and right half are in parallel across the same two plates. For the left half:</p>
+      \[
+        C_{\mathrm{left}} = \frac{K_1 \varepsilon_0 (A/2)}{d} = \frac{2}{2}C_0 = C_0 = 12\,\mathrm{\mu F}
+      \]
+      <p>The right half consists of two layers of area \(A/2\) and thickness \(d/2\) in series:</p>
+      \[
+        C_2 = \frac{K_2 \varepsilon_0 (A/2)}{d/2} = K_2 C_0 = 3C_0, \qquad C_3 = \frac{K_3 \varepsilon_0 (A/2)}{d/2} = K_3 C_0 = 6C_0
+      \]
+      <p>Combining \(C_2\) and \(C_3\) in series:</p>
+      \[
+        C_{\mathrm{right}} = \frac{C_2 C_3}{C_2 + C_3} = \frac{(3C_0)(6C_0)}{3C_0 + 6C_0} = 2C_0 = 24\,\mathrm{\mu F}
+      \]
+      <p>Adding the parallel branches:</p>
+      \[
+        C_{\mathrm{eq}} = C_{\mathrm{left}} + C_{\mathrm{right}} = 12\,\mathrm{\mu F} + 24\,\mathrm{\mu F} = 36\,\mathrm{\mu F}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 5 (HI) -->
+    <article class="example-card hindi-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 5: बहु-परावैद्युत संधारित्र की तुल्य धारिता</h3>
+      <p><strong>प्रश्न:</strong> पट्टिका क्षेत्रफल \(A\) और दूरी \(d\) वाले एक समांतर पट्टिका संधारित्र के बाएँ आधे भाग (क्षेत्रफल \(A/2\), मोटाई \(d\)) में परावैद्युतांक \(K_1 = 2\) भरा है। इसके दाएँ आधे भाग (क्षेत्रफल \(A/2\)) को क्षैतिज रूप से \(d/2\) समान मोटाई की दो परतों में विभाजित किया गया है जिनके परावैद्युतांक \(K_2 = 3\) और \(K_3 = 6\) हैं। \(\frac{\varepsilon_0 A}{d} = C_0 = 12\,\mathrm{\mu F}\) मानते हुए, कुल तुल्य धारिता ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>बायाँ आधा भाग और दायाँ आधा भाग समान दोनों पट्टिकाओं के बीच समांतरक्रम में हैं। बाएँ आधे भाग के लिए:</p>
+      \[
+        C_{\mathrm{left}} = \frac{K_1 \varepsilon_0 (A/2)}{d} = \frac{2}{2}C_0 = C_0 = 12\,\mathrm{\mu F}
+      \]
+      <p>दायाँ आधा भाग क्षेत्रफल \(A/2\) और मोटाई \(d/2\) की दो परतों के श्रेणीक्रम संयोजन से बना है:</p>
+      \[
+        C_2 = \frac{K_2 \varepsilon_0 (A/2)}{d/2} = K_2 C_0 = 3C_0, \qquad C_3 = \frac{K_3 \varepsilon_0 (A/2)}{d/2} = K_3 C_0 = 6C_0
+      \]
+      <p>\(C_2\) और \(C_3\) को श्रेणीक्रम में संयोजित करने पर:</p>
+      \[
+        C_{\mathrm{right}} = \frac{C_2 C_3}{C_2 + C_3} = \frac{(3C_0)(6C_0)}{3C_0 + 6C_0} = 2C_0 = 24\,\mathrm{\mu F}
+      \]
+      <p>समांतर शाखाओं को जोड़ने पर:</p>
+      \[
+        C_{\mathrm{eq}} = C_{\mathrm{left}} + C_{\mathrm{right}} = 12\,\mathrm{\mu F} + 24\,\mathrm{\mu F} = 36\,\mathrm{\mu F}
+      \]
+    </article>
+
+    <!-- SECTION 5: ENERGY STORED IN A CAPACITOR -->
+    <h2>5. Energy Stored in a Capacitor &amp; Energy Balance / संधारित्र में संचित ऊर्जा एवं ऊर्जा संतुलन</h2>
+
+    <!-- CONCEPT 5 (EN) -->
+    <section class="card english-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="5">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Stored Energy, Energy Density, and Heat Dissipation in Circuits</h3>
+      <p>Charging a capacitor \(C\) from \(0\) to \(Q\) requires moving infinitesimal charge \(dq\) against instantaneous potential difference \(v = q/C\). Integrating \(dU = v\,dq\) from \(0\) to \(Q\) yields:</p>
+      <div class="formula-box">
+        \[
+          U = \frac{Q^2}{2C} = \frac{1}{2}CV^2 = \frac{1}{2}QV
+        \]
+      </div>
+      <ul>
+        <li><strong>Electrostatic energy density:</strong> For a parallel plate capacitor with dielectric \(K\), \(U = \frac{1}{2}(K\varepsilon_0 A/d)(Ed)^2 = \left(\frac{1}{2}K\varepsilon_0 E^2\right)(Ad)\). Thus, the energy per unit volume in any electric field \(E\) in a linear isotropic dielectric is:
+          <div class="formula-box">
+            \[
+              u = \frac{1}{2}K\varepsilon_0 E^2
+            \]
+          </div>
+        </li>
+        <li><strong>Battery work &amp; heat dissipation:</strong> When a battery of emf \(\mathcal{E}\) transfers charge \(\Delta Q\) through itself (from negative to positive terminal), the work done by the battery is \(W_{\mathrm{bat}} = \mathcal{E}\,\Delta Q\). By energy conservation, for any switching process with no mechanical work:
+          <div class="formula-box">
+            \[
+              H = W_{\mathrm{bat}} - (U_f - U_i)
+            \]
+          </div>
+          where \(H \ge 0\) is the heat (and electromagnetic radiation) dissipated in the circuit wires/resistors. In particular, charging an initially uncharged capacitor \(C\) to voltage \(\mathcal{E}\) via a battery dissipates \(H = \mathcal{E}(C\mathcal{E}) - \frac{1}{2}C\mathcal{E}^2 = \frac{1}{2}C\mathcal{E}^2\)—exactly 50% of the battery's work, independent of resistance!
+        </li>
+        <li><strong>Charge sharing between two capacitors:</strong> When \(C_1\) (charged to \(V_1\)) and \(C_2\) (charged to \(V_2\)) are connected in parallel, the common potential is \(V_c = \frac{C_1 V_1 \pm C_2 V_2}{C_1 + C_2}\) (+ for like-polarity connection, − for opposite-polarity). The heat lost is:
+          <div class="formula-box">
+            \[
+              H = U_i - U_f = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 \mp V_2)^2
+            \]
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONCEPT 5 (HI) -->
+    <section class="card hindi-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="hindi" data-syllabus-items="5">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>संचित ऊर्जा, ऊर्जा घनत्व एवं परिपथों में ऊष्मा क्षय</h3>
+      <p>संधारित्र \(C\) को \(0\) से \(Q\) तक आवेशित करने में तात्क्षणिक विभवांतर \(v = q/C\) के विरुद्ध सूक्ष्म आवेश \(dq\) को स्थानांतरित करना पड़ता है। \(0\) से \(Q\) तक \(dU = v\,dq\) का समाकलन करने पर:</p>
+      <div class="formula-box">
+        \[
+          U = \frac{Q^2}{2C} = \frac{1}{2}CV^2 = \frac{1}{2}QV
+        \]
+      </div>
+      <ul>
+        <li><strong>स्थिरवैद्युत ऊर्जा घनत्व:</strong> परावैद्युत \(K\) वाले समांतर पट्टिका संधारित्र के लिए, \(U = \frac{1}{2}(K\varepsilon_0 A/d)(Ed)^2 = \left(\frac{1}{2}K\varepsilon_0 E^2\right)(Ad)\)। अतः किसी रेखीय समदैशिक परावैद्युत में विद्युत क्षेत्र \(E\) के एकांक आयतन में संचित ऊर्जा:
+          <div class="formula-box">
+            \[
+              u = \frac{1}{2}K\varepsilon_0 E^2
+            \]
+          </div>
+        </li>
+        <li><strong>बैटरी कार्य एवं ऊष्मा क्षय:</strong> जब विद्युत वाहक बल \(\mathcal{E}\) की बैटरी अपने भीतर से \(\Delta Q\) आवेश (ऋण टर्मिनल से धन टर्मिनल की ओर) प्रवाहित करती है, तो बैटरी द्वारा किया गया कार्य \(W_{\mathrm{bat}} = \mathcal{E}\,\Delta Q\) होता है। बिना यांत्रिक कार्य के किसी भी स्विचिंग प्रक्रम में ऊर्जा संरक्षण से:
+          <div class="formula-box">
+            \[
+              H = W_{\mathrm{bat}} - (U_f - U_i)
+            \]
+          </div>
+          जहाँ \(H \ge 0\) परिपथ के तारों/प्रतिरोधकों में क्षयित ऊष्मा (तथा विद्युतचुंबकीय विकिरण) है। विशेष रूप से, प्रारंभ में अनावेशित संधारित्र \(C\) को बैटरी द्वारा \(\mathcal{E}\) वोल्टता तक आवेशित करने पर \(H = \mathcal{E}(C\mathcal{E}) - \frac{1}{2}C\mathcal{E}^2 = \frac{1}{2}C\mathcal{E}^2\) ऊष्मा क्षयित होती है—जो प्रतिरोध से स्वतंत्र रूप से बैटरी के कार्य का ठीक 50% है!
+        </li>
+        <li><strong>दो संधारित्रों के बीच आवेश वितरण:</strong> जब \(C_1\) (\(V_1\) तक आवेशित) और \(C_2\) (\(V_2\) तक आवेशित) को समांतरक्रम में जोड़ा जाता है, तो उभयनिष्ठ विभव \(V_c = \frac{C_1 V_1 \pm C_2 V_2}{C_1 + C_2}\) होता है (समान-ध्रुवता संयोजन के लिए +, विपरीत-ध्रुवता के लिए −)। क्षयित ऊष्मा:
+          <div class="formula-box">
+            \[
+              H = U_i - U_f = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 \mp V_2)^2
+            \]
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- WORKED EXAMPLE 6 (EN) -->
+    <article class="example-card english-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Worked Example 6: Heat Dissipated During Capacitor Reconnection with a Battery</h3>
+      <p><strong>Problem:</strong> A \(4\,\mathrm{\mu F}\) capacitor is charged to \(50\,\mathrm{V}\) and then disconnected from the charging source. Its positive plate is now connected to the negative terminal, and its negative plate to the positive terminal, of a \(30\,\mathrm{V}\) battery (assumed ideal). Find the heat dissipated in the circuit until steady state is reached.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let the plate connected to the positive terminal of the \(30\,\mathrm{V}\) battery be tracked. Initially, this plate had charge \(Q_i = -CV_i = -(4\,\mathrm{\mu F})(50\,\mathrm{V}) = -200\,\mathrm{\mu C}\).</p>
+      <p>In the final steady state, this same plate is at \(+30\,\mathrm{V}\) relative to the other plate, so its final charge is \(Q_f = +CV_f = +(4\,\mathrm{\mu F})(30\,\mathrm{V}) = +120\,\mathrm{\mu C}\).</p>
+      <p>Thus, the charge driven through the \(30\,\mathrm{V}\) battery from its negative to positive terminal is:</p>
+      \[
+        \Delta Q = Q_f - Q_i = 120\,\mathrm{\mu C} - (-200\,\mathrm{\mu C}) = 320\,\mathrm{\mu C}
+      \]
+      <p>Work done by the battery:</p>
+      \[
+        W_{\mathrm{bat}} = \mathcal{E}\,\Delta Q = (30\,\mathrm{V})(320\,\mathrm{\mu C}) = 9600\,\mathrm{\mu J} = 9.6\,\mathrm{mJ}
+      \]
+      <p>Initial and final stored energies are:</p>
+      \[
+        U_i = \frac{1}{2}CV_i^2 = \frac{1}{2}(4)(50)^2 = 5000\,\mathrm{\mu J} = 5.0\,\mathrm{mJ}, \qquad U_f = \frac{1}{2}CV_f^2 = \frac{1}{2}(4)(30)^2 = 1800\,\mathrm{\mu J} = 1.8\,\mathrm{mJ}
+      \]
+      <p>Therefore, the heat dissipated is:</p>
+      \[
+        H = W_{\mathrm{bat}} - (U_f - U_i) = 9.6 - (1.8 - 5.0) = 12.8\,\mathrm{mJ}
+      \]
+    </article>
+
+    <!-- WORKED EXAMPLE 6 (HI) -->
+    <article class="example-card hindi-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>हल किया गया उदाहरण 6: बैटरी के साथ संधारित्र के पुनः संयोजन में ऊष्मा क्षय</h3>
+      <p><strong>प्रश्न:</strong> एक \(4\,\mathrm{\mu F}\) संधारित्र को \(50\,\mathrm{V}\) तक आवेशित करके आवेशन स्रोत से अलग कर दिया जाता है। अब इसकी धनात्मक पट्टिका को \(30\,\mathrm{V}\) की आदर्श बैटरी के ऋणात्मक टर्मिनल से तथा ऋणात्मक पट्टिका को धनात्मक टर्मिनल से जोड़ा जाता है। स्थायी अवस्था प्राप्त होने तक परिपथ में क्षयित ऊष्मा ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>आइए \(30\,\mathrm{V}\) बैटरी के धनात्मक टर्मिनल से जुड़ी पट्टिका पर विचार करें। प्रारंभ में इस पट्टिका पर आवेश \(Q_i = -CV_i = -(4\,\mathrm{\mu F})(50\,\mathrm{V}) = -200\,\mathrm{\mu C}\) था।</p>
+      <p>अंतिम स्थायी अवस्था में, यही पट्टिका दूसरी पट्टिका के सापेक्ष \(+30\,\mathrm{V}\) पर है, अतः इसका अंतिम आवेश \(Q_f = +CV_f = +(4\,\mathrm{\mu F})(30\,\mathrm{V}) = +120\,\mathrm{\mu C}\) है।</p>
+      <p>इस प्रकार, \(30\,\mathrm{V}\) बैटरी के ऋणात्मक से धनात्मक टर्मिनल की ओर प्रवाहित आवेश:</p>
+      \[
+        \Delta Q = Q_f - Q_i = 120\,\mathrm{\mu C} - (-200\,\mathrm{\mu C}) = 320\,\mathrm{\mu C}
+      \]
+      <p>बैटरी द्वारा किया गया कार्य:</p>
+      \[
+        W_{\mathrm{bat}} = \mathcal{E}\,\Delta Q = (30\,\mathrm{V})(320\,\mathrm{\mu C}) = 9600\,\mathrm{\mu J} = 9.6\,\mathrm{mJ}
+      \]
+      <p>प्रारंभिक एवं अंतिम संचित ऊर्जाएँ:</p>
+      \[
+        U_i = \frac{1}{2}CV_i^2 = \frac{1}{2}(4)(50)^2 = 5000\,\mathrm{\mu J} = 5.0\,\mathrm{mJ}, \qquad U_f = \frac{1}{2}CV_f^2 = \frac{1}{2}(4)(30)^2 = 1800\,\mathrm{\mu J} = 1.8\,\mathrm{mJ}
+      \]
+      <p>अतः क्षयित ऊष्मा:</p>
+      \[
+        H = W_{\mathrm{bat}} - (U_f - U_i) = 9.6 - (1.8 - 5.0) = 12.8\,\mathrm{mJ}
+      \]
+    </article>
+
+    <!-- SECTION 6: PRACTICE QUESTIONS -->
+    <h2>6. JEE Advanced Practice Questions / JEE Advanced अभ्यास प्रश्न</h2>
+    <p><strong>Response Rules:</strong> <em>Single-Correct MCQ</em>: exactly one option is correct. <em>Multiple-Correct MCQ</em>: one or more options may be correct. <em>Numerical</em>: provide the exact numerical value (rounded to two decimal places if non-terminating) in the specified unit. All questions below are original practice items.</p>
+    <p><strong>उत्तर नियम:</strong> <em>एकल-सही MCQ</em>: ठीक एक विकल्प सही है। <em>बहु-सही MCQ</em>: एक या अधिक विकल्प सही हो सकते हैं। <em>संख्यात्मक</em>: निर्दिष्ट मात्रक में सटीक संख्यात्मक मान (यदि असांत हो तो दो दशमलव स्थानों तक पूर्णांकित) दें। नीचे दिए गए सभी प्रश्न मौलिक अभ्यास प्रश्न हैं।</p>
+
+    <!-- QUESTION 1 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 1 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>In a region of space, the electrostatic potential is given by \(V(x, y) = 3x^2 y - y^3\) (in volts, with \(x, y\) in meters). What is the magnitude of the electric field at the point \((1\,\mathrm{m}, 1\,\mathrm{m})\)?</p>
+      <ul class="options-list">
+        <li>(A) \(3\,\mathrm{V/m}\)</li>
+        <li>(B) \(6\,\mathrm{V/m}\)</li>
+        <li>(C) \(0\,\mathrm{V/m}\)</li>
+        <li>(D) \(6\sqrt{2}\,\mathrm{V/m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(6\,\mathrm{V/m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(E_x = -\frac{\partial V}{\partial x} = -6xy\) and \(E_y = -\frac{\partial V}{\partial y} = -(3x^2 - 3y^2)\). At \((1, 1)\), \(E_x = -6(1)(1) = -6\,\mathrm{V/m}\) and \(E_y = -(3 - 3) = 0\,\mathrm{V/m}\). Thus, \(|\vec{E}| = \sqrt{(-6)^2 + 0^2} = 6\,\mathrm{V/m}\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 1 | एकल-सही MCQ | कठिनाई: सरल</div>
+      <p>आकाश के किसी क्षेत्र में स्थिरवैद्युत विभव \(V(x, y) = 3x^2 y - y^3\) (वोल्ट में, जहाँ \(x, y\) मीटर में हैं) द्वारा दिया गया है। बिंदु \((1\,\mathrm{m}, 1\,\mathrm{m})\) पर विद्युत क्षेत्र का परिमाण क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(3\,\mathrm{V/m}\)</li>
+        <li>(B) \(6\,\mathrm{V/m}\)</li>
+        <li>(C) \(0\,\mathrm{V/m}\)</li>
+        <li>(D) \(6\sqrt{2}\,\mathrm{V/m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(6\,\mathrm{V/m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(E_x = -\frac{\partial V}{\partial x} = -6xy\) तथा \(E_y = -\frac{\partial V}{\partial y} = -(3x^2 - 3y^2)\) है। \((1, 1)\) पर, \(E_x = -6(1)(1) = -6\,\mathrm{V/m}\) और \(E_y = -(3 - 3) = 0\,\mathrm{V/m}\)। अतः \(|\vec{E}| = \sqrt{(-6)^2 + 0^2} = 6\,\mathrm{V/m}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 2 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 2 | Multiple-Correct MCQ | Difficulty: Medium</div>
+      <p>A thin non-conducting ring of radius \(R\) carries a non-uniform total charge \(Q &gt; 0\) distributed around its circumference. Let \(O\) be the center of the ring and \(P\) be a point on its axis at distance \(x\) from \(O\). Which of the following statements is/are necessarily true?</p>
+      <ul class="options-list">
+        <li>(A) The electrostatic potential at \(P\) is \(V_P = \frac{Q}{4\pi\varepsilon_0 \sqrt{R^2 + x^2}}\).</li>
+        <li>(B) The electric field at \(O\) is zero.</li>
+        <li>(C) The electric field at \(P\) is directed purely along the axis of the ring.</li>
+        <li>(D) The potential at \(O\) is \(V_O = \frac{Q}{4\pi\varepsilon_0 R}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Every charge element \(dq\) on the ring is at the exact same distance \(\sqrt{R^2 + x^2}\) from \(P\) (and \(R\) from \(O\)). Since potential is a scalar, \(V_P = \int \frac{dq}{4\pi\varepsilon_0\sqrt{R^2+x^2}} = \frac{Q}{4\pi\varepsilon_0\sqrt{R^2+x^2}}\) regardless of uniformity, making (A) and (D) true. However, because the charge is non-uniform, transverse field components do not cancel, so \(\vec{E}\) at \(O\) need not be zero and \(\vec{E}\) at \(P\) need not be purely axial; thus (B) and (C) are false.
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 2 | बहु-सही MCQ | कठिनाई: मध्यम</div>
+      <p>त्रिज्या \(R\) की एक पतली अचालक वलय की परिधि पर असमान कुल आवेश \(Q &gt; 0\) वितरित है। माना \(O\) वलय का केंद्र है और \(P\) इसकी अक्ष पर \(O\) से \(x\) दूरी पर एक बिंदु है। निम्नलिखित में से कौन-सा/से कथन आवश्यक रूप से सत्य है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(P\) पर स्थिरवैद्युत विभव \(V_P = \frac{Q}{4\pi\varepsilon_0 \sqrt{R^2 + x^2}}\) है।</li>
+        <li>(B) \(O\) पर विद्युत क्षेत्र शून्य है।</li>
+        <li>(C) \(P\) पर विद्युत क्षेत्र पूर्णतः वलय की अक्ष के अनुदिश दिष्ट है।</li>
+        <li>(D) \(O\) पर विभव \(V_O = \frac{Q}{4\pi\varepsilon_0 R}\) है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> वलय पर प्रत्येक आवेश अल्पांश \(dq\) बिंदु \(P\) से ठीक समान दूरी \(\sqrt{R^2 + x^2}\) पर (तथा \(O\) से \(R\) दूरी पर) है। चूँकि विभव एक अदिश राशि है, \(V_P = \int \frac{dq}{4\pi\varepsilon_0\sqrt{R^2+x^2}} = \frac{Q}{4\pi\varepsilon_0\sqrt{R^2+x^2}}\) एकसमानता की परवाह किए बिना सत्य है, जिससे (A) और (D) सही हैं। परंतु आवेश असमान होने के कारण अनुप्रस्थ क्षेत्र घटक निरस्त नहीं होते, इसलिए \(O\) पर \(\vec{E}\) शून्य होना आवश्यक नहीं है और \(P\) पर \(\vec{E}\) पूर्णतः अक्षीय होना आवश्यक नहीं है; अतः (B) और (C) असत्य हैं।
+      </div>
+    </article>
+
+    <!-- QUESTION 3 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 3 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Two concentric conducting spherical shells of radii \(R\) and \(2R\) carry charges \(+Q\) and \(-2Q\) respectively. If the outer shell is earthed (\(V = 0\)), what is the electrostatic potential of the inner shell?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{Q}{4\pi\varepsilon_0 R}\)</li>
+        <li>(B) \(\frac{Q}{8\pi\varepsilon_0 R}\)</li>
+        <li>(C) \(-\frac{Q}{8\pi\varepsilon_0 R}\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{Q}{8\pi\varepsilon_0 R}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> When the outer shell is earthed, its potential becomes zero, so its net charge adjusts to \(-Q\) (ensuring zero field for \(r &gt; 2R\)). The potential of the inner shell is the sum of potentials due to its own charge \(+Q\) at radius \(R\) and the outer shell's charge \(-Q\) at radius \(2R\):
+        \(V_{\mathrm{inner}} = \frac{1}{4\pi\varepsilon_0}\left(\frac{Q}{R} - \frac{Q}{2R}\right) = \frac{Q}{8\pi\varepsilon_0 R}\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 3 | एकल-सही MCQ | कठिनाई: मध्यम</div>
+      <p>\(R\) और \(2R\) त्रिज्या के दो संकेंद्री चालक गोलीय कोशों पर क्रमशः \(+Q\) और \(-2Q\) आवेश हैं। यदि बाहरी कोश को भूसंपर्कित (\(V = 0\)) कर दिया जाए, तो आंतरिक कोश का स्थिरवैद्युत विभव क्या होगा?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{Q}{4\pi\varepsilon_0 R}\)</li>
+        <li>(B) \(\frac{Q}{8\pi\varepsilon_0 R}\)</li>
+        <li>(C) \(-\frac{Q}{8\pi\varepsilon_0 R}\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{Q}{8\pi\varepsilon_0 R}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> बाहरी कोश को भूसंपर्कित करने पर उसका विभव शून्य हो जाता है, अतः उसका कुल आवेश समायोजित होकर \(-Q\) हो जाता है (जिससे \(r &gt; 2R\) के लिए क्षेत्र शून्य हो)। आंतरिक कोश का विभव उसके स्वयं के आवेश \(+Q\) (त्रिज्या \(R\) पर) और बाहरी कोश के आवेश \(-Q\) (त्रिज्या \(2R\) पर) के विभवों का योग है:
+        \(V_{\mathrm{inner}} = \frac{1}{4\pi\varepsilon_0}\left(\frac{Q}{R} - \frac{Q}{2R}\right) = \frac{Q}{8\pi\varepsilon_0 R}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 4 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 4 | Numerical | Difficulty: Medium</div>
+      <p>Four identical point charges \(q = +2\,\mathrm{\mu C}\) are placed at the four corners of a square of side \(a = 0.3\,\mathrm{m}\). Taking \(\frac{1}{4\pi\varepsilon_0} = 9 \times 10^9\,\mathrm{N\cdot m^2/C^2}\), calculate the total electrostatic potential energy of the system in joules (rounded to two decimal places).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(0.65\,\mathrm{J}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> There are \(\binom{4}{2} = 6\) pairs: 4 side pairs of distance \(a\) and 2 diagonal pairs of distance \(\sqrt{2}a\).
+        \[
+          U = \frac{kq^2}{a}\left(4 + \frac{2}{\sqrt{2}}\right) = \frac{kq^2}{a}(4 + \sqrt{2})
+        \]
+        With \(k = 9 \times 10^9\), \(q = 2 \times 10^{-6}\,\mathrm{C}\), \(a = 0.3\,\mathrm{m}\):
+        \(\frac{kq^2}{a} = \frac{9 \times 10^9 \times 4 \times 10^{-12}}{0.3} = 0.12\,\mathrm{J}\).
+        Thus, \(U = 0.12 \times (4 + 1.4142) = 0.12 \times 5.4142 \approx 0.65\,\mathrm{J}\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 4 | संख्यात्मक | कठिनाई: मध्यम</div>
+      <p>भुजा \(a = 0.3\,\mathrm{m}\) वाले एक वर्ग के चारों कोनों पर चार एकसमान बिंदु आवेश \(q = +2\,\mathrm{\mu C}\) रखे हैं। \(\frac{1}{4\pi\varepsilon_0} = 9 \times 10^9\,\mathrm{N\cdot m^2/C^2}\) लेते हुए, निकाय की कुल स्थिरवैद्युत स्थितिज ऊर्जा जूल में (दो दशमलव स्थानों तक पूर्णांकित) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(0.65\,\mathrm{J}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(\binom{4}{2} = 6\) युग्म हैं: \(a\) दूरी के 4 भुजा युग्म और \(\sqrt{2}a\) दूरी के 2 विकर्ण युग्म।
+        \[
+          U = \frac{kq^2}{a}\left(4 + \frac{2}{\sqrt{2}}\right) = \frac{kq^2}{a}(4 + \sqrt{2})
+        \]
+        \(k = 9 \times 10^9\), \(q = 2 \times 10^{-6}\,\mathrm{C}\), \(a = 0.3\,\mathrm{m}\) रखने पर:
+        \(\frac{kq^2}{a} = \frac{9 \times 10^9 \times 4 \times 10^{-12}}{0.3} = 0.12\,\mathrm{J}\)।
+        अतः \(U = 0.12 \times (4 + 1.4142) = 0.12 \times 5.4142 \approx 0.65\,\mathrm{J}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 5 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 5 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>An electric dipole of dipole moment \(\vec{p}\) is placed in a uniform electric field \(\vec{E}\) at an angle of \(60^\circ\) to \(\vec{E}\) and released from rest. What is its kinetic energy when it passes through the position of stable equilibrium?</p>
+      <ul class="options-list">
+        <li>(A) \(pE\)</li>
+        <li>(B) \(\frac{1}{2}pE\)</li>
+        <li>(C) \(\frac{3}{2}pE\)</li>
+        <li>(D) \(\frac{\sqrt{3}}{2}pE\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{1}{2}pE\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By conservation of mechanical energy, \(K_f - 0 = U_i - U_f = (-pE\cos 60^\circ) - (-pE\cos 0^\circ) = -\frac{1}{2}pE + pE = \frac{1}{2}pE\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 5 | एकल-सही MCQ | कठिनाई: मध्यम</div>
+      <p>द्विध्रुव आघूर्ण \(\vec{p}\) का एक विद्युत द्विध्रुव एकसमान विद्युत क्षेत्र \(\vec{E}\) से \(60^\circ\) के कोण पर रखकर विराम से छोड़ा जाता है। जब यह स्थायी साम्यावस्था की स्थिति से गुजरता है, तो इसकी गतिज ऊर्जा क्या होगी?</p>
+      <ul class="options-list">
+        <li>(A) \(pE\)</li>
+        <li>(B) \(\frac{1}{2}pE\)</li>
+        <li>(C) \(\frac{3}{2}pE\)</li>
+        <li>(D) \(\frac{\sqrt{3}}{2}pE\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(\frac{1}{2}pE\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यांत्रिक ऊर्जा संरक्षण से, \(K_f - 0 = U_i - U_f = (-pE\cos 60^\circ) - (-pE\cos 0^\circ) = -\frac{1}{2}pE + pE = \frac{1}{2}pE\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 6 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 6 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>A particle of mass \(m\) and charge \(+q\) is projected from infinity toward a fixed charge \(+Q\) with initial speed \(v_0\) along a line passing at a perpendicular distance \(b\) (impact parameter) from \(+Q\). What is the distance of closest approach \(r_{\mathrm{min}}\) to \(+Q\)? (Let \(k = \frac{1}{4\pi\varepsilon_0}\)).</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{kqQ}{mv_0^2}\)</li>
+        <li>(B) \(\frac{2kqQ}{mv_0^2}\)</li>
+        <li>(C) \(\frac{kqQ}{mv_0^2} + \sqrt{\left(\frac{kqQ}{mv_0^2}\right)^2 + b^2}\)</li>
+        <li>(D) \(\sqrt{\left(\frac{kqQ}{mv_0^2}\right)^2 + b^2} - \frac{kqQ}{mv_0^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{kqQ}{mv_0^2} + \sqrt{\left(\frac{kqQ}{mv_0^2}\right)^2 + b^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At closest approach \(r_{\mathrm{min}}\), velocity \(v\) is perpendicular to \(\vec{r}_{\mathrm{min}}\). By angular momentum conservation: \(mv_0 b = m v r_{\mathrm{min}} \implies v = v_0 b / r_{\mathrm{min}}\). By energy conservation:
+        \[
+          \frac{1}{2}mv_0^2 = \frac{1}{2}m\left(\frac{v_0 b}{r_{\mathrm{min}}}\right)^2 + \frac{kqQ}{r_{\mathrm{min}}}
+        \]
+        Multiplying by \(\frac{2 r_{\mathrm{min}}^2}{mv_0^2}\) gives \(r_{\mathrm{min}}^2 - \frac{2kqQ}{mv_0^2} r_{\mathrm{min}} - b^2 = 0\). Taking the positive root yields (C).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 6 | एकल-सही MCQ | कठिनाई: कठिन</div>
+      <p>द्रव्यमान \(m\) और आवेश \(+q\) का एक कण अनंत से एक स्थिर आवेश \(+Q\) की ओर प्रारंभिक चाल \(v_0\) से ऐसी रेखा के अनुदिश प्रक्षेपित किया जाता है जो \(+Q\) से लंबवत दूरी \(b\) (संघट्ट प्राचल) पर गुजरती है। \(+Q\) से निकटतम पहुँच की दूरी \(r_{\mathrm{min}}\) क्या है? (माना \(k = \frac{1}{4\pi\varepsilon_0}\))।</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{kqQ}{mv_0^2}\)</li>
+        <li>(B) \(\frac{2kqQ}{mv_0^2}\)</li>
+        <li>(C) \(\frac{kqQ}{mv_0^2} + \sqrt{\left(\frac{kqQ}{mv_0^2}\right)^2 + b^2}\)</li>
+        <li>(D) \(\sqrt{\left(\frac{kqQ}{mv_0^2}\right)^2 + b^2} - \frac{kqQ}{mv_0^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(\frac{kqQ}{mv_0^2} + \sqrt{\left(\frac{kqQ}{mv_0^2}\right)^2 + b^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> निकटतम पहुँच \(r_{\mathrm{min}}\) पर, वेग \(v\) सदिश \(\vec{r}_{\mathrm{min}}\) के लंबवत होता है। कोणीय संवेग संरक्षण से: \(mv_0 b = m v r_{\mathrm{min}} \implies v = v_0 b / r_{\mathrm{min}}\)। ऊर्जा संरक्षण से:
+        \[
+          \frac{1}{2}mv_0^2 = \frac{1}{2}m\left(\frac{v_0 b}{r_{\mathrm{min}}}\right)^2 + \frac{kqQ}{r_{\mathrm{min}}}
+        \]
+        \(\frac{2 r_{\mathrm{min}}^2}{mv_0^2}\) से गुणा करने पर \(r_{\mathrm{min}}^2 - \frac{2kqQ}{mv_0^2} r_{\mathrm{min}} - b^2 = 0\) प्राप्त होता है। धनात्मक मूल लेने पर (C) प्राप्त होता है।
+      </div>
+    </article>
+
+    <!-- QUESTION 7 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 7 | Multiple-Correct MCQ | Difficulty: Medium</div>
+      <p>An isolated parallel plate capacitor (disconnected from any battery) holds charge \(Q_0\) with plate separation \(d_0\), capacitance \(C_0\), potential difference \(V_0\), electric field \(E_0\), and stored energy \(U_0\). A dielectric slab of constant \(K = 3\) and thickness \(d_0\) is now completely inserted between the plates. Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The capacitance increases to \(3C_0\).</li>
+        <li>(B) The electric field between the plates decreases to \(E_0/3\).</li>
+        <li>(C) The potential difference across the plates remains \(V_0\).</li>
+        <li>(D) The stored electrostatic energy decreases to \(U_0/3\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Because the capacitor is isolated, charge \(Q_0\) stays constant. Full insertion of \(K = 3\) increases capacitance to \(C = 3C_0\), reduces \(V = Q_0/C = V_0/3\), reduces \(E = V/d_0 = E_0/3\), and reduces \(U = Q_0^2/(2C) = U_0/3\). Thus (A), (B), and (D) are correct.
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 7 | बहु-सही MCQ | कठिनाई: मध्यम</div>
+      <p>एक विलगित समांतर पट्टिका संधारित्र (किसी बैटरी से अलग) पर आवेश \(Q_0\), पट्टिका दूरी \(d_0\), धारिता \(C_0\), विभवांतर \(V_0\), विद्युत क्षेत्र \(E_0\), तथा संचित ऊर्जा \(U_0\) है। अब पट्टिकाओं के बीच परावैद्युतांक \(K = 3\) और मोटाई \(d_0\) का एक परावैद्युत स्लैब पूर्णतः डाल दिया जाता है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) धारिता बढ़कर \(3C_0\) हो जाती है।</li>
+        <li>(B) पट्टिकाओं के बीच विद्युत क्षेत्र घटकर \(E_0/3\) हो जाता है।</li>
+        <li>(C) पट्टिकाओं के बीच विभवांतर \(V_0\) ही रहता है।</li>
+        <li>(D) संचित स्थिरवैद्युत ऊर्जा घटकर \(U_0/3\) हो जाती है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि संधारित्र विलगित है, आवेश \(Q_0\) नियत रहता है। \(K = 3\) को पूर्णतः डालने पर धारिता \(C = 3C_0\) हो जाती है, \(V = Q_0/C = V_0/3\) घट जाता है, \(E = V/d_0 = E_0/3\) घट जाता है, और \(U = Q_0^2/(2C) = U_0/3\) घट जाता है। अतः (A), (B), और (D) सही हैं।
+      </div>
+    </article>
+
+    <!-- QUESTION 8 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 8 | Numerical | Difficulty: Easy</div>
+      <p>An air-filled parallel plate capacitor has capacitance \(C_0 = 10\,\mathrm{pF}\) and plate separation \(d = 6\,\mathrm{mm}\). A metallic slab of thickness \(t = 2\,\mathrm{mm}\) and same plate area is inserted parallel to the plates without touching either plate. What is the new capacitance in \(\mathrm{pF}\)?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(15\,\mathrm{pF}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a conducting slab (\(K \to \infty\)) of thickness \(t\), \(C = \frac{\varepsilon_0 A}{d - t} = C_0 \frac{d}{d - t} = 10 \times \frac{6}{6 - 2} = 15\,\mathrm{pF}\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 8 | संख्यात्मक | कठिनाई: सरल</div>
+      <p>एक वायु-युक्त समांतर पट्टिका संधारित्र की धारिता \(C_0 = 10\,\mathrm{pF}\) और पट्टिका दूरी \(d = 6\,\mathrm{mm}\) है। समान पट्टिका क्षेत्रफल और मोटाई \(t = 2\,\mathrm{mm}\) की एक धात्विक पट्टी किसी भी पट्टिका को स्पर्श किए बिना पट्टिकाओं के समांतर डाली जाती है। \(\mathrm{pF}\) में नई धारिता क्या है?</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(15\,\mathrm{pF}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मोटाई \(t\) की चालक पट्टी (\(K \to \infty\)) के लिए, \(C = \frac{\varepsilon_0 A}{d - t} = C_0 \frac{d}{d - t} = 10 \times \frac{6}{6 - 2} = 15\,\mathrm{pF}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 9 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="3,5">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 9 | Single-Correct MCQ | Difficulty: Hard</div>
+      <p>A parallel plate capacitor of plate area \(A\), separation \(d\), and air capacitance \(C_0\) is charged to potential \(V_0\) and disconnected from the battery. A dielectric slab of constant \(K\) and thickness \(d\) is then inserted completely. How much mechanical work is done by an external agent in slowly allowing the slab to enter?</p>
+      <ul class="options-list">
+        <li>(A) \(-\frac{1}{2}C_0 V_0^2 \left(1 - \frac{1}{K}\right)\)</li>
+        <li>(B) \(+\frac{1}{2}C_0 V_0^2 \left(1 - \frac{1}{K}\right)\)</li>
+        <li>(C) \(-\frac{1}{2}C_0 V_0^2 (K - 1)\)</li>
+        <li>(D) \(+\frac{1}{2}C_0 V_0^2 (K - 1)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-\frac{1}{2}C_0 V_0^2 \left(1 - \frac{1}{K}\right)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since the capacitor is isolated, no battery is present, so \(W_{\mathrm{ext}} = U_f - U_i\). Here \(U_i = \frac{1}{2}C_0 V_0^2\) and \(U_f = \frac{U_i}{K} = \frac{1}{2K}C_0 V_0^2\). Thus, \(W_{\mathrm{ext}} = \frac{1}{2}C_0 V_0^2\left(\frac{1}{K} - 1\right) = -\frac{1}{2}C_0 V_0^2\left(1 - \frac{1}{K}\right)\). The negative sign confirms that the capacitor pulls the slab inward, so the external agent must hold it back.
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="hindi" data-syllabus-items="3,5">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 9 | एकल-सही MCQ | कठिनाई: कठिन</div>
+      <p>पट्टिका क्षेत्रफल \(A\), दूरी \(d\) और वायु धारिता \(C_0\) वाले एक समांतर पट्टिका संधारित्र को विभव \(V_0\) तक आवेशित करके बैटरी से अलग कर दिया जाता है। फिर परावैद्युतांक \(K\) और मोटाई \(d\) का एक परावैद्युत स्लैब पूर्णतः डाला जाता है। स्लैब को धीरे-धीरे प्रवेश करने देने में बाह्य कारक द्वारा कितना यांत्रिक कार्य किया जाता है?</p>
+      <ul class="options-list">
+        <li>(A) \(-\frac{1}{2}C_0 V_0^2 \left(1 - \frac{1}{K}\right)\)</li>
+        <li>(B) \(+\frac{1}{2}C_0 V_0^2 \left(1 - \frac{1}{K}\right)\)</li>
+        <li>(C) \(-\frac{1}{2}C_0 V_0^2 (K - 1)\)</li>
+        <li>(D) \(+\frac{1}{2}C_0 V_0^2 (K - 1)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(-\frac{1}{2}C_0 V_0^2 \left(1 - \frac{1}{K}\right)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि संधारित्र विलगित है, कोई बैटरी नहीं है, अतः \(W_{\mathrm{ext}} = U_f - U_i\)। यहाँ \(U_i = \frac{1}{2}C_0 V_0^2\) और \(U_f = \frac{U_i}{K} = \frac{1}{2K}C_0 V_0^2\)। इसलिए \(W_{\mathrm{ext}} = \frac{1}{2}C_0 V_0^2\left(\frac{1}{K} - 1\right) = -\frac{1}{2}C_0 V_0^2\left(1 - \frac{1}{K}\right)\)। ऋणात्मक चिह्न दर्शाता है कि संधारित्र स्लैब को भीतर खींचता है, इसलिए बाह्य कारक को उसे रोककर रखना पड़ता है।
+      </div>
+    </article>
+
+    <!-- QUESTION 10 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 10 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>In a Wheatstone bridge of five capacitors between terminals \(A\) and \(B\), the four outer arms have capacitances \(C_1 = 2\,\mathrm{\mu F}\), \(C_2 = 4\,\mathrm{\mu F}\), \(C_3 = 3\,\mathrm{\mu F}\), and \(C_4 = 6\,\mathrm{\mu F}\) (with \(C_1, C_3\) connected to \(A\), and \(C_2, C_4\) connected to \(B\)). A fifth capacitor \(C_5 = 10\,\mathrm{\mu F}\) connects the two internal nodes. What is the equivalent capacitance between \(A\) and \(B\)?</p>
+      <ul class="options-list">
+        <li>(A) \(3.33\,\mathrm{\mu F}\)</li>
+        <li>(B) \(5.00\,\mathrm{\mu F}\)</li>
+        <li>(C) \(2.50\,\mathrm{\mu F}\)</li>
+        <li>(D) \(4.20\,\mathrm{\mu F}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(3.33\,\mathrm{\mu F}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(\frac{C_1}{C_2} = \frac{2}{4} = \frac{1}{2}\) and \(\frac{C_3}{C_4} = \frac{3}{6} = \frac{1}{2}\), the bridge is balanced, so \(C_5\) carries zero charge and can be removed. Upper branch: \(C_{12} = \frac{2 \times 4}{2 + 4} = \frac{4}{3}\,\mathrm{\mu F}\). Lower branch: \(C_{34} = \frac{3 \times 6}{3 + 6} = 2\,\mathrm{\mu F}\). In parallel: \(C_{\mathrm{eq}} = \frac{4}{3} + 2 = \frac{10}{3} \approx 3.33\,\mathrm{\mu F}\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 10 | एकल-सही MCQ | कठिनाई: मध्यम</div>
+      <p>टर्मिनलों \(A\) और \(B\) के बीच पाँच संधारित्रों के व्हीटस्टोन सेतु में चार बाहरी भुजाओं की धारिताएँ \(C_1 = 2\,\mathrm{\mu F}\), \(C_2 = 4\,\mathrm{\mu F}\), \(C_3 = 3\,\mathrm{\mu F}\), और \(C_4 = 6\,\mathrm{\mu F}\) हैं (\(C_1, C_3\) टर्मिनल \(A\) से, और \(C_2, C_4\) टर्मिनल \(B\) से जुड़े हैं)। पाँचवाँ संधारित्र \(C_5 = 10\,\mathrm{\mu F}\) दोनों आंतरिक नोडों को जोड़ता है। \(A\) और \(B\) के बीच तुल्य धारिता क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(3.33\,\mathrm{\mu F}\)</li>
+        <li>(B) \(5.00\,\mathrm{\mu F}\)</li>
+        <li>(C) \(2.50\,\mathrm{\mu F}\)</li>
+        <li>(D) \(4.20\,\mathrm{\mu F}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(3.33\,\mathrm{\mu F}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(\frac{C_1}{C_2} = \frac{2}{4} = \frac{1}{2}\) और \(\frac{C_3}{C_4} = \frac{3}{6} = \frac{1}{2}\), सेतु संतुलित है, अतः \(C_5\) पर शून्य आवेश होगा और इसे हटाया जा सकता है। ऊपरी शाखा: \(C_{12} = \frac{2 \times 4}{2 + 4} = \frac{4}{3}\,\mathrm{\mu F}\)। निचली शाखा: \(C_{34} = \frac{3 \times 6}{3 + 6} = 2\,\mathrm{\mu F}\)। समांतरक्रम में: \(C_{\mathrm{eq}} = \frac{4}{3} + 2 = \frac{10}{3} \approx 3.33\,\mathrm{\mu F}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 11 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 11 | Numerical | Difficulty: Hard</div>
+      <p>Consider an infinite ladder network of capacitors between terminals \(A\) and \(B\): each series link along the upper rail has capacitance \(C = 6\,\mathrm{\mu F}\), and each vertical shunt branch to the lower rail has capacitance \(2C = 12\,\mathrm{\mu F}\) (starting with a series \(C\) at terminal \(A\), followed by shunt \(2C\), then another series \(C\), shunt \(2C\), repeating to infinity). Find the equivalent capacitance between \(A\) and \(B\) in \(\mathrm{\mu F}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(4.39\,\mathrm{\mu F}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let the equivalent capacitance of the infinite ladder be \(C_{\mathrm{eq}}\). Removing the first section (series \(C\) followed by shunt \(2C\)) leaves an identical infinite ladder of capacitance \(C_{\mathrm{eq}}\) in parallel with \(2C\). Thus:
+        \[
+          C_{\mathrm{eq}} = \frac{C(2C + C_{\mathrm{eq}})}{C + 2C + C_{\mathrm{eq}}}
+        \]
+        Cross-multiplying: \(C_{\mathrm{eq}}(3C + C_{\mathrm{eq}}) = 2C^2 + C C_{\mathrm{eq}} \implies C_{\mathrm{eq}}^2 + 2C C_{\mathrm{eq}} - 2C^2 = 0\). Taking the positive root:
+        \(C_{\mathrm{eq}} = \frac{-2C + \sqrt{4C^2 + 8C^2}}{2} = (\sqrt{3} - 1)C \approx 0.732 \times 6 = 4.39\,\mathrm{\mu F}\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 11 | संख्यात्मक | कठिनाई: कठिन</div>
+      <p>टर्मिनलों \(A\) और \(B\) के बीच संधारित्रों के एक अनंत सीढ़ी परिपथ पर विचार करें: ऊपरी रेल के अनुदिश प्रत्येक श्रेणी कड़ी की धारिता \(C = 6\,\mathrm{\mu F}\) है, और निचली रेल तक प्रत्येक ऊर्ध्वाधर शंट शाखा की धारिता \(2C = 12\,\mathrm{\mu F}\) है (टर्मिनल \(A\) पर श्रेणी \(C\) से प्रारंभ होकर, फिर शंट \(2C\), फिर श्रेणी \(C\), शंट \(2C\), अनंत तक दोहराव)। \(A\) और \(B\) के बीच तुल्य धारिता \(\mathrm{\mu F}\) में (दो दशमलव स्थानों तक) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(4.39\,\mathrm{\mu F}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> माना अनंत सीढ़ी की तुल्य धारिता \(C_{\mathrm{eq}}\) है। प्रथम खंड (श्रेणी \(C\) और उसके बाद शंट \(2C\)) को हटाने पर \(2C\) के समांतरक्रम में \(C_{\mathrm{eq}}\) धारिता की एक समरूप अनंत सीढ़ी शेष बचती है। अतः:
+        \[
+          C_{\mathrm{eq}} = \frac{C(2C + C_{\mathrm{eq}})}{C + 2C + C_{\mathrm{eq}}}
+        \]
+        वज्र-गुणन करने पर: \(C_{\mathrm{eq}}(3C + C_{\mathrm{eq}}) = 2C^2 + C C_{\mathrm{eq}} \implies C_{\mathrm{eq}}^2 + 2C C_{\mathrm{eq}} - 2C^2 = 0\)। धनात्मक मूल लेने पर:
+        \(C_{\mathrm{eq}} = (\sqrt{3} - 1)C \approx 0.73205 \times 6 = 4.39\,\mathrm{\mu F}\)।
+      </div>
+    </article>
+
+
+    <!-- QUESTION 12 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="4,5">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 12 | Single-Correct MCQ | Difficulty: Medium</div>
+      <p>Two capacitors \(C_1 = 2\,\mathrm{\mu F}\) and \(C_2 = 4\,\mathrm{\mu F}\) are connected in series across a \(120\,\mathrm{V}\) DC battery. What is the ratio of the electrostatic energy stored in \(C_1\) to that stored in \(C_2\)?</p>
+      <ul class="options-list">
+        <li>(A) \(1:2\)</li>
+        <li>(B) \(2:1\)</li>
+        <li>(C) \(1:4\)</li>
+        <li>(D) \(4:1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2:1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> In series, both capacitors carry the same charge \(Q\). Since \(U = \frac{Q^2}{2C}\), \(U \propto \frac{1}{C}\). Therefore, \(\frac{U_1}{U_2} = \frac{C_2}{C_1} = \frac{4}{2} = \frac{2}{1}\).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="hindi" data-syllabus-items="4,5">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 12 | एकल-सही MCQ | कठिनाई: मध्यम</div>
+      <p>दो संधारित्र \(C_1 = 2\,\mathrm{\mu F}\) और \(C_2 = 4\,\mathrm{\mu F}\) एक \(120\,\mathrm{V}\) DC बैटरी के सिरों पर श्रेणीक्रम में जुड़े हैं। \(C_1\) में संचित स्थिरवैद्युत ऊर्जा का \(C_2\) में संचित ऊर्जा से अनुपात क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(1:2\)</li>
+        <li>(B) \(2:1\)</li>
+        <li>(C) \(1:4\)</li>
+        <li>(D) \(4:1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(2:1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> श्रेणीक्रम में दोनों संधारित्रों पर समान आवेश \(Q\) होता है। चूँकि \(U = \frac{Q^2}{2C}\), अतः \(U \propto \frac{1}{C}\)। इसलिए \(\frac{U_1}{U_2} = \frac{C_2}{C_1} = \frac{4}{2} = \frac{2}{1}\)।
+      </div>
+    </article>
+
+    <!-- QUESTION 13 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="5">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 13 | Numerical | Difficulty: Medium</div>
+      <p>A \(3\,\mathrm{\mu F}\) capacitor charged to \(40\,\mathrm{V}\) and a \(6\,\mathrm{\mu F}\) capacitor charged to \(20\,\mathrm{V}\) are disconnected from their sources and connected in parallel with opposite polarities (positive plate of one to negative plate of the other). Calculate the heat dissipated in the connecting wires in \(\mathrm{mJ}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(3.60\,\mathrm{mJ}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For opposite-polarity parallel connection:
+        \[
+          H = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 + V_2)^2 = \frac{1}{2}\left(\frac{3 \times 6}{3 + 6}\right)(40 + 20)^2\,\mathrm{\mu J} = \frac{1}{2}(2)(3600)\,\mathrm{\mu J} = 3600\,\mathrm{\mu J} = 3.60\,\mathrm{mJ}
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="hindi" data-syllabus-items="5">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 13 | संख्यात्मक | कठिनाई: मध्यम</div>
+      <p>\(40\,\mathrm{V}\) तक आवेशित एक \(3\,\mathrm{\mu F}\) संधारित्र और \(20\,\mathrm{V}\) तक आवेशित एक \(6\,\mathrm{\mu F}\) संधारित्र को उनके स्रोतों से अलग करके विपरीत ध्रुवताओं (एक की धनात्मक पट्टिका को दूसरे की ऋणात्मक पट्टिका से) के साथ समांतरक्रम में जोड़ा जाता है। संयोजक तारों में क्षयित ऊष्मा \(\mathrm{mJ}\) में ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(3.60\,\mathrm{mJ}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> विपरीत-ध्रुवता समांतर संयोजन के लिए:
+        \[
+          H = \frac{1}{2}\frac{C_1 C_2}{C_1 + C_2}(V_1 + V_2)^2 = \frac{1}{2}\left(\frac{3 \times 6}{3 + 6}\right)(40 + 20)^2\,\mathrm{\mu J} = \frac{1}{2}(2)(3600)\,\mathrm{\mu J} = 3600\,\mathrm{\mu J} = 3.60\,\mathrm{mJ}
+        \]
+      </div>
+    </article>
+
+    <!-- QUESTION 14 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="4,5">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 14 | Multiple-Correct MCQ | Difficulty: Hard</div>
+      <p>Two identical capacitors \(C_1 = C_2 = C\) are connected in series across a battery of emf \(V\). Initially both are air-filled. While the battery remains connected, a dielectric slab of constant \(K = 2\) is slowly inserted to completely fill \(C_1\). Which of the following statements is/are correct regarding the final steady state compared to the initial state?</p>
+      <ul class="options-list">
+        <li>(A) The potential difference across \(C_1\) becomes \(V/3\) and across \(C_2\) becomes \(2V/3\).</li>
+        <li>(B) The total equivalent capacitance increases from \(C/2\) to \(2C/3\).</li>
+        <li>(C) The charge on each capacitor increases by \(\frac{1}{6}CV\).</li>
+        <li>(D) The total electrostatic energy stored in the two capacitors increases by \(\frac{1}{12}CV^2\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Initially \(C_{\mathrm{eq},i} = C/2\), \(Q_i = CV/2\), and \(U_i = \frac{1}{2}(C/2)V^2 = \frac{1}{4}CV^2\). After filling \(C_1\) with \(K = 2\), \(C_1' = 2C\) and \(C_2' = C\). In series, \(C_{\mathrm{eq},f} = \frac{(2C)(C)}{2C + C} = \frac{2}{3}C\), confirming (B). Charge becomes \(Q_f = \frac{2}{3}CV\), so \(\Delta Q = \frac{2}{3}CV - \frac{1}{2}CV = \frac{1}{6}CV\), confirming (C). Voltages are \(V_1 = Q_f/(2C) = V/3\) and \(V_2 = Q_f/C = 2V/3\), confirming (A). Final energy \(U_f = \frac{1}{2}\left(\frac{2}{3}C\right)V^2 = \frac{1}{3}CV^2\), so \(\Delta U = \left(\frac{1}{3} - \frac{1}{4}\right)CV^2 = \frac{1}{12}CV^2\), confirming (D).
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="hindi" data-syllabus-items="4,5">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 14 | बहु-सही MCQ | कठिनाई: कठिन</div>
+      <p>दो एकसमान संधारित्र \(C_1 = C_2 = C\) विद्युत वाहक बल \(V\) की बैटरी के सिरों पर श्रेणीक्रम में जुड़े हैं। प्रारंभ में दोनों वायु-युक्त हैं। बैटरी जुड़े रहते हुए, परावैद्युतांक \(K = 2\) का एक परावैद्युत स्लैब धीरे-धीरे डालकर \(C_1\) को पूर्णतः भर दिया जाता है। प्रारंभिक अवस्था की तुलना में अंतिम स्थायी अवस्था के संबंध में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(C_1\) पर विभवांतर \(V/3\) तथा \(C_2\) पर विभवांतर \(2V/3\) हो जाता है।</li>
+        <li>(B) कुल तुल्य धारिता \(C/2\) से बढ़कर \(2C/3\) हो जाती है।</li>
+        <li>(C) प्रत्येक संधारित्र पर आवेश में \(\frac{1}{6}CV\) की वृद्धि होती है।</li>
+        <li>(D) दोनों संधारित्रों में संचित कुल स्थिरवैद्युत ऊर्जा में \(\frac{1}{12}CV^2\) की वृद्धि होती है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> प्रारंभ में \(C_{\mathrm{eq},i} = C/2\), \(Q_i = CV/2\), और \(U_i = \frac{1}{2}(C/2)V^2 = \frac{1}{4}CV^2\)। \(C_1\) को \(K = 2\) से भरने के बाद \(C_1' = 2C\) और \(C_2' = C\)। श्रेणीक्रम में \(C_{\mathrm{eq},f} = \frac{(2C)(C)}{2C + C} = \frac{2}{3}C\), अतः (B) सही है। आवेश \(Q_f = \frac{2}{3}CV\) हो जाता है, जिससे \(\Delta Q = \frac{2}{3}CV - \frac{1}{2}CV = \frac{1}{6}CV\), अतः (C) सही है। विभवांतर \(V_1 = Q_f/(2C) = V/3\) और \(V_2 = Q_f/C = 2V/3\), अतः (A) सही है। अंतिम ऊर्जा \(U_f = \frac{1}{2}\left(\frac{2}{3}C\right)V^2 = \frac{1}{3}CV^2\), जिससे \(\Delta U = \left(\frac{1}{3} - \frac{1}{4}\right)CV^2 = \frac{1}{12}CV^2\), अतः (D) सही है।
+      </div>
+    </article>
+
+    <!-- QUESTION 15 (EN & HI) -->
+    <article class="question-card english-block" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,3,5">
+      <span class="lang-tag lang-en">English</span>
+      <div class="q-meta">Practice Question 15 | Single-Correct MCQ | Difficulty: Easy</div>
+      <p>A parallel plate air capacitor has plate area \(A = 0.05\,\mathrm{m^2}\) and plate separation \(d = 1\,\mathrm{mm}\), and is charged to a potential difference of \(V = 200\,\mathrm{V}\). What is the electrostatic energy density in the region between the plates? (Take \(\varepsilon_0 = 8.85 \times 10^{-12}\,\mathrm{F/m}\)).</p>
+      <ul class="options-list">
+        <li>(A) \(0.177\,\mathrm{J/m^3}\)</li>
+        <li>(B) \(0.354\,\mathrm{J/m^3}\)</li>
+        <li>(C) \(1.77\,\mathrm{J/m^3}\)</li>
+        <li>(D) \(0.0885\,\mathrm{J/m^3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0.177\,\mathrm{J/m^3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The electric field between the plates is \(E = \frac{V}{d} = \frac{200}{10^{-3}} = 2 \times 10^5\,\mathrm{V/m}\). The energy density is:
+        \[
+          u = \frac{1}{2}\varepsilon_0 E^2 = \frac{1}{2}(8.85 \times 10^{-12})(2 \times 10^5)^2 = 4.425 \times 10^{-12} \times 4 \times 10^{10} = 0.177\,\mathrm{J/m^3}
+        \]
+      </div>
+    </article>
+
+    <article class="question-card hindi-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="hindi" data-syllabus-items="1,3,5">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <div class="q-meta">अभ्यास प्रश्न 15 | एकल-सही MCQ | कठिनाई: सरल</div>
+      <p>एक समांतर पट्टिका वायु संधारित्र का पट्टिका क्षेत्रफल \(A = 0.05\,\mathrm{m^2}\) और पट्टिका दूरी \(d = 1\,\mathrm{mm}\) है, तथा इसे \(V = 200\,\mathrm{V}\) के विभवांतर तक आवेशित किया गया है। पट्टिकाओं के बीच के क्षेत्र में स्थिरवैद्युत ऊर्जा घनत्व क्या है? (\(\varepsilon_0 = 8.85 \times 10^{-12}\,\mathrm{F/m}\) लें)।</p>
+      <ul class="options-list">
+        <li>(A) \(0.177\,\mathrm{J/m^3}\)</li>
+        <li>(B) \(0.354\,\mathrm{J/m^3}\)</li>
+        <li>(C) \(1.77\,\mathrm{J/m^3}\)</li>
+        <li>(D) \(0.0885\,\mathrm{J/m^3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(0.177\,\mathrm{J/m^3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> पट्टिकाओं के बीच विद्युत क्षेत्र \(E = \frac{V}{d} = \frac{200}{10^{-3}} = 2 \times 10^5\,\mathrm{V/m}\) है। ऊर्जा घनत्व:
+        \[
+          u = \frac{1}{2}\varepsilon_0 E^2 = \frac{1}{2}(8.85 \times 10^{-12})(2 \times 10^5)^2 = 4.425 \times 10^{-12} \times 4 \times 10^{10} = 0.177\,\mathrm{J/m^3}
+        \]
+      </div>
+    </article>
+
+    <!-- SECTION 7: COMMON PITFALLS & REVISION RECAP -->
+    <h2>7. Common Pitfalls &amp; Revision Recap / सामान्य त्रुटियाँ एवं संक्षिप्त पुनरावृत्ति</h2>
+
+    <section class="card english-block">
+      <span class="lang-tag lang-en">English</span>
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Confusing \(E=0\) with \(V=0\):</strong> Always verify whether \(\vec{E}\) is zero throughout a region (making \(V\) constant, not necessarily zero) or only at a point.</li>
+        <li><strong>Sign errors in \(W_{\mathrm{ext}}\) vs. \(W_{\mathrm{field}}\):</strong> External work in quasistatic assembly is \(+\Delta U\), whereas electrostatic field work is \(-\Delta U\).</li>
+        <li><strong>Using \(E = \sigma/\varepsilon_0\) for plate force:</strong> A plate does not exert a force on itself; use the other plate's field \(\sigma/(2\varepsilon_0)\) to get \(F = Q^2/(2A\varepsilon_0)\).</li>
+        <li><strong>Forgetting battery work in heat calculations:</strong> When a battery is connected, \(H = W_{\mathrm{bat}} - \Delta U\), never just \(-\Delta U\).</li>
+      </ul>
+      <h3>Concise Revision Formula Sheet</h3>
+      <ul>
+        <li>Field–potential: \(V_B - V_A = -\int_A^B \vec{E}\cdot d\vec{r}\), \(\vec{E} = -\nabla V\).</li>
+        <li>System &amp; dipole energy: \(U = \frac{1}{2}\sum_{i\neq j}\frac{kq_iq_j}{r_{ij}}\); \(U_{\mathrm{dipole}} = -\vec{p}\cdot\vec{E}\), \(\vec{\tau} = \vec{p}\times\vec{E}\).</li>
+        <li>Parallel plate capacitor: \(C = \frac{\varepsilon_0 A}{d - t + t/K}\); \(C_{\mathrm{series}}^{-1} = \sum C_i^{-1}\); \(C_{\mathrm{parallel}} = \sum C_i\).</li>
+        <li>Energy &amp; density: \(U = \frac{Q^2}{2C} = \frac{1}{2}CV^2\); \(u = \frac{1}{2}K\varepsilon_0 E^2\).</li>
+      </ul>
+    </section>
+
+    <section class="card hindi-block" lang="hi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>\(E=0\) और \(V=0\) में भ्रम:</strong> सदैव जाँचें कि \(\vec{E}\) पूरे क्षेत्र में शून्य है (जिससे \(V\) नियत होता है, आवश्यक नहीं कि शून्य हो) या केवल एक बिंदु पर।</li>
+        <li><strong>\(W_{\mathrm{ext}}\) बनाम \(W_{\mathrm{field}}\) में चिह्न त्रुटि:</strong> अर्ध-स्थैतिक संयोजन में बाह्य कार्य \(+\Delta U\) होता है, जबकि स्थिरवैद्युत क्षेत्र का कार्य \(-\Delta U\) होता है।</li>
+        <li><strong>पट्टिका बल के लिए \(E = \sigma/\varepsilon_0\) का उपयोग:</strong> कोई पट्टिका स्वयं पर बल नहीं लगाती; दूसरी पट्टिका के क्षेत्र \(\sigma/(2\varepsilon_0)\) का उपयोग करके \(F = Q^2/(2A\varepsilon_0)\) प्राप्त करें।</li>
+        <li><strong>ऊष्मा गणना में बैटरी कार्य भूलना:</strong> जब बैटरी जुड़ी हो, तो \(H = W_{\mathrm{bat}} - \Delta U\) होता है, केवल \(-\Delta U\) नहीं।</li>
+      </ul>
+      <h3>संक्षिप्त पुनरावृत्ति सूत्र सारणी</h3>
+      <ul>
+        <li>क्षेत्र–विभव: \(V_B - V_A = -\int_A^B \vec{E}\cdot d\vec{r}\), \(\vec{E} = -\nabla V\)।</li>
+        <li>निकाय एवं द्विध्रुव ऊर्जा: \(U = \frac{1}{2}\sum_{i\neq j}\frac{kq_iq_j}{r_{ij}}\); \(U_{\mathrm{dipole}} = -\vec{p}\cdot\vec{E}\), \(\vec{\tau} = \vec{p}\times\vec{E}\)।</li>
+        <li>समांतर पट्टिका संधारित्र: \(C = \frac{\varepsilon_0 A}{d - t + t/K}\); \(C_{\mathrm{series}}^{-1} = \sum C_i^{-1}\); \(C_{\mathrm{parallel}} = \sum C_i\)।</li>
+        <li>ऊर्जा एवं ऊर्जा घनत्व: \(U = \frac{Q^2}{2C} = \frac{1}{2}CV^2\); \(u = \frac{1}{2}K\varepsilon_0 E^2\)।</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 8: COVERAGE CHECKLIST -->
+    <h2>8. Syllabus Coverage Checklist / पाठ्यक्रम कवरेज जाँच-सूची</h2>
+
+    <section class="card english-block">
+      <span class="lang-tag lang-en">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Section &amp; Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Electric field and electrostatic potential (line integral, gradient, equipotentials, standard distributions)</td>
+            <td>Section 1 (concept-1), Worked Example 1</td>
+            <td>Q1, Q2, Q3, Q6, Q15</td>
+          </tr>
+          <tr>
+            <td>2 (part a)</td>
+            <td>Electrical potential energy of a system of point charges</td>
+            <td>Section 2 (concept-2), Worked Example 2</td>
+            <td>Q3, Q4, Q6</td>
+          </tr>
+          <tr>
+            <td>2 (part b)</td>
+            <td>Electrical dipoles in a uniform electrostatic field (torque, potential energy, oscillations)</td>
+            <td>Section 2 (concept-2), Worked Example 3</td>
+            <td>Q5</td>
+          </tr>
+          <tr>
+            <td>3 (part a)</td>
+            <td>Parallel plate capacitor without dielectrics (capacitance, plate force)</td>
+            <td>Section 3 (concept-3)</td>
+            <td>Q8, Q15</td>
+          </tr>
+          <tr>
+            <td>3 (part b)</td>
+            <td>Parallel plate capacitor with dielectrics (partial/full slab, isolated vs. battery-connected, slab force)</td>
+            <td>Section 3 (concept-3), Worked Examples 4, 5</td>
+            <td>Q7, Q8, Q9, Q14</td>
+          </tr>
+          <tr>
+            <td>4 (part a)</td>
+            <td>Capacitors in series</td>
+            <td>Section 4 (concept-4), Worked Example 5</td>
+            <td>Q10, Q11, Q12, Q14</td>
+          </tr>
+          <tr>
+            <td>4 (part b)</td>
+            <td>Capacitors in parallel</td>
+            <td>Section 4 (concept-4), Worked Example 5</td>
+            <td>Q10, Q11, Q13</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Energy stored in a capacitor (energy density, battery work, heat dissipation)</td>
+            <td>Section 5 (concept-5), Worked Example 6</td>
+            <td>Q9, Q12, Q13, Q14, Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card hindi-block" lang="hi">
+      <span class="lang-tag lang-hi">हिन्दी</span>
+      <table>
+        <thead>
+          <tr>
+            <th>पाठ्यक्रम मद</th>
+            <th>व्यक्तिगत अवधारणा</th>
+            <th>शिक्षण अनुभाग एवं उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>विद्युत क्षेत्र एवं स्थिरवैद्युत विभव (रेखा समाकलन, प्रवणता, समविभव पृष्ठ, मानक वितरण)</td>
+            <td>अनुभाग 1 (concept-1), उदाहरण 1</td>
+            <td>प्रश्न 1, 2, 3, 6, 15</td>
+          </tr>
+          <tr>
+            <td>2 (भाग क)</td>
+            <td>बिंदु आवेशों के निकाय की विद्युत स्थितिज ऊर्जा</td>
+            <td>अनुभाग 2 (concept-2), उदाहरण 2</td>
+            <td>प्रश्न 3, 4, 6</td>
+          </tr>
+          <tr>
+            <td>2 (भाग ख)</td>
+            <td>एकसमान स्थिरवैद्युत क्षेत्र में विद्युत द्विध्रुव (बल-आघूर्ण, स्थितिज ऊर्जा, दोलन)</td>
+            <td>अनुभाग 2 (concept-2), उदाहरण 3</td>
+            <td>प्रश्न 5</td>
+          </tr>
+          <tr>
+            <td>3 (भाग क)</td>
+            <td>परावैद्युत रहित समांतर पट्टिका संधारित्र (धारिता, पट्टिका बल)</td>
+            <td>अनुभाग 3 (concept-3)</td>
+            <td>प्रश्न 8, 15</td>
+          </tr>
+          <tr>
+            <td>3 (भाग ख)</td>
+            <td>परावैद्युत सहित समांतर पट्टिका संधारित्र (आंशिक/पूर्ण स्लैब, विलगित बनाम बैटरी से जुड़ा, स्लैब बल)</td>
+            <td>अनुभाग 3 (concept-3), उदाहरण 4, 5</td>
+            <td>प्रश्न 7, 8, 9, 14</td>
+          </tr>
+          <tr>
+            <td>4 (भाग क)</td>
+            <td>श्रेणीक्रम में संधारित्र</td>
+            <td>अनुभाग 4 (concept-4), उदाहरण 5</td>
+            <td>प्रश्न 10, 11, 12, 14</td>
+          </tr>
+          <tr>
+            <td>4 (भाग ख)</td>
+            <td>समांतरक्रम में संधारित्र</td>
+            <td>अनुभाग 4 (concept-4), उदाहरण 5</td>
+            <td>प्रश्न 10, 11, 13</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>संधारित्र में संचित ऊर्जा (ऊर्जा घनत्व, बैटरी कार्य, ऊष्मा क्षय)</td>
+            <td>अनुभाग 5 (concept-5), उदाहरण 6</td>
+            <td>प्रश्न 9, 12, 13, 14, 15</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</body>
+</html>

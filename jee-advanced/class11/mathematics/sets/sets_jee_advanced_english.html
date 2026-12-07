@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sets — JEE Advanced Mathematics Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 40px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #1E293B;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+
+    .badge-primary {
+      background-color: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 6px 0 8px 0;
+      color: #0F172A;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 30px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #0F172A;
+    }
+
+    h3 {
+      font-size: 1.16rem;
+      line-height: 1.35;
+      margin: 18px 0 10px 0;
+      color: #1E293B;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin: 14px 0 8px 0;
+      color: #0D9488;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta-grid {
+      display: block;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      break-inside: avoid;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0F172A;
+    }
+
+    .question-type {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2563EB;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-left: 4px solid #0D9488;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    .callout {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 14px 0;
+    }
+
+    .formula-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .diagram-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: center;
+      break-inside: avoid;
+      max-width: 100%;
+    }
+
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .recap-grid {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-block, .example-block, .question-block, .diagram-card, table {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      h2, h3 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge badge-primary">JEE Advanced</span>
+        <span class="badge">Mathematics</span>
+        <span class="badge">Chapter Tutorial</span>
+      </div>
+      <h1>Sets: Foundations, Operations, Algebra, and Counting</h1>
+      <p>A rigorous, exam-oriented treatment of set theory, finite set algebra, De Morgan's laws, and cardinality optimization for JEE Advanced.</p>
+    </header>
+
+    <section class="meta-grid" aria-label="Overview and Learning Objectives">
+      <h3>Exam Context, Prerequisites, and Learning Objectives</h3>
+      <p><strong>Exam Context:</strong> In JEE Advanced, set theory is both a standalone source of subtle counting and logical-equivalence problems and the foundational language for relations, functions, probability, and solution sets of equations and inequalities.</p>
+      <p><strong>Prerequisites:</strong> Familiarity with standard number systems (\(\mathbb{N} = \{1, 2, 3, \dots\}\), \(\mathbb{W} = \{0, 1, 2, \dots\}\), \(\mathbb{Z}\), \(\mathbb{Q}\), \(\mathbb{R}\)), basic divisibility, and solving elementary linear and quadratic inequalities.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Distinguish well-defined sets from vague collections, convert fluently between roster and set-builder forms, and classify empty, finite, and infinite sets.</li>
+        <li>Compute unions, intersections, complements, differences, and symmetric differences on discrete sets and real intervals.</li>
+        <li>Prove and apply the algebra of sets and generalized De Morgan's laws for any finite collection of sets.</li>
+        <li>Solve multi-set practical counting problems using inclusion-exclusion, exact-region decompositions, and extremal cardinality bounds.</li>
+      </ul>
+    </section>
+
+    <h2>1. Core Concepts and Methods</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Empty, Finite, and Infinite Sets and Set Representations</h3>
+
+      <h4>Well-Defined Collections and Membership</h4>
+      <p>A <strong>set</strong> is a well-defined collection of distinct objects. "Well-defined" means there is an unambiguous rule that determines whether any given object belongs to the collection. The objects in a set are called its <strong>elements</strong> or <strong>members</strong>. If \(x\) belongs to a set \(A\), we write \(x \in A\); if not, we write \(x \notin A\).</p>
+      <p>Two key conventions govern sets: (i) <strong>order does not matter</strong>, so \(\{1, 2, 3\} = \{3, 1, 2\}\); and (ii) <strong>repetition does not change the set</strong>, so \(\{2, 2, 5\} = \{2, 5\}\).</p>
+
+      <h4>Set Representations</h4>
+      <ul>
+        <li><strong>Roster (Tabular) Form:</strong> All elements are listed explicitly inside curly braces, separated by commas. For example, the set of even prime numbers is \(\{2\}\), and the set of positive integers is \(\{1, 2, 3, \dots\}\). An ellipsis (\(\dots\)) is valid only when the continuation pattern is completely unambiguous.</li>
+        <li><strong>Set-Builder (Rule) Form:</strong> Elements are specified by a common defining property \(P(x)\) over a domain \(D\):
+          \[
+            A = \{x \in D : P(x)\}
+          \]
+          For example, \(A = \{x \in \mathbb{Z} : x^2 < 10\}\) represents \(\{-3, -2, -1, 0, 1, 2, 3\}\).</li>
+        <li><strong>Interval Notation (for continuous subsets of \(\mathbb{R}\)):</strong> Uncountably infinite subsets of real numbers cannot be listed in roster form and are written as intervals: \((a, b) = \{x \in \mathbb{R} : a < x < b\}\), \([a, b] = \{x \in \mathbb{R} : a \le x \le b\}\), and half-open intervals \([a, b)\) or \((a, b]\).</li>
+      </ul>
+
+      <h4>Empty, Finite, and Infinite Sets</h4>
+      <ul>
+        <li><strong>Empty (Null or Void) Set:</strong> A set containing no elements is denoted by \(\emptyset\) or \(\{\}\). For instance, \(\{x \in \mathbb{R} : x^2 + 1 = 0\} = \emptyset\).</li>
+        <li><strong>Singleton Set:</strong> A set containing exactly one element, such as \(\{0\}\) or \(\{\emptyset\}\).</li>
+        <li><strong>Finite Set and Cardinality:</strong> A set \(A\) is finite if it is empty or if its elements can be counted in a process that terminates at some natural number \(n\). This count is the <strong>cardinality</strong> (or cardinal number) of \(A\), denoted \(n(A)\) or \(|A|\). For the empty set, \(n(\emptyset) = 0\).</li>
+        <li><strong>Infinite Set:</strong> A set that is not finite, such as \(\mathbb{N}\), \(\mathbb{Z}\), or \([0, 1]\).</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Critical Distinction:</strong> \(\emptyset\), \(\{\emptyset\}\), and \(\{0\}\) are three completely different sets:
+        \(n(\emptyset) = 0\) (contains nothing), \(n(\{\emptyset\}) = 1\) (contains one element, namely the empty set), and \(n(\{0\}) = 1\) (contains the number \(0\)).
+      </div>
+
+      <h4>Equal Sets, Equivalent Sets, Subsets, and Power Sets</h4>
+      <ul>
+        <li><strong>Equal Sets (\(A = B\)):</strong> Two sets are equal if they have the exact same elements: \(x \in A \iff x \in B\).</li>
+        <li><strong>Equivalent Sets:</strong> Two finite sets \(A\) and \(B\) are equivalent if \(n(A) = n(B)\). Equal sets are always equivalent, but equivalent sets need not be equal (for example, \(\{1, 2\}\) and \(\{a, b\}\)).</li>
+        <li><strong>Subsets (\(A \subseteq B\)):</strong> \(A\) is a subset of \(B\) if every element of \(A\) is also an element of \(B\). If \(A \subseteq B\) and \(A \ne B\), then \(A\) is a <strong>proper subset</strong> of \(B\) (\(A \subset B\)). Note that \(\emptyset \subseteq A\) and \(A \subseteq A\) for every set \(A\).</li>
+        <li><strong>Universal Set (\(U\)):</strong> A fixed superset containing all elements under consideration in a given problem.</li>
+        <li><strong>Power Set (\(\mathcal{P}(A)\)):</strong> The set of all subsets of \(A\). If \(n(A) = m\), then each element of \(A\) can either be included or excluded when forming a subset, giving \(2^m\) subsets in total:
+          \[
+            n(\mathcal{P}(A)) = 2^{n(A)}
+          \]
+          The number of proper subsets of a finite set \(A\) is \(2^{n(A)} - 1\).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>1.2 Union, Intersection, Complement, Difference, and Symmetric Difference</h3>
+      <p>Let \(A\) and \(B\) be subsets of a universal set \(U\). We define five fundamental binary and unary operations on sets.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Operation</th>
+            <th>Notation</th>
+            <th>Set-Builder Definition</th>
+            <th>Key Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Union</strong></td>
+            <td>\(A \cup B\)</td>
+            <td>\(\{x \in U : x \in A\) or \(x \in B\}\)</td>
+            <td>At least one of \(A\) or \(B\)</td>
+          </tr>
+          <tr>
+            <td><strong>Intersection</strong></td>
+            <td>\(A \cap B\)</td>
+            <td>\(\{x \in U : x \in A\) and \(x \in B\}\)</td>
+            <td>Both \(A\) and \(B\) simultaneously</td>
+          </tr>
+          <tr>
+            <td><strong>Complement</strong></td>
+            <td>\(A'\) or \(A^c\)</td>
+            <td>\(\{x \in U : x \notin A\}\)</td>
+            <td>Elements of \(U\) outside \(A\)</td>
+          </tr>
+          <tr>
+            <td><strong>Difference</strong></td>
+            <td>\(A - B\) or \(A \setminus B\)</td>
+            <td>\(\{x \in U : x \in A\) and \(x \notin B\}\)</td>
+            <td>In \(A\) only (not in \(B\))</td>
+          </tr>
+          <tr>
+            <td><strong>Symmetric Difference</strong></td>
+            <td>\(A \Delta B\)</td>
+            <td>\((A - B) \cup (B - A)\)</td>
+            <td>In exactly one of \(A\) or \(B\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Two sets \(A\) and \(B\) are <strong>disjoint</strong> if \(A \cap B = \emptyset\). Notice that \(A - B\), \(A \cap B\), and \(B - A\) are pairwise disjoint, and their union is \(A \cup B\).</p>
+
+      <div class="formula-box">
+        <strong>Equivalent Forms of Symmetric Difference:</strong>
+        \[
+          A \Delta B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B) = (A \cap B') \cup (A' \cap B)
+        \]
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagrams for set difference, intersection, and symmetric difference">
+          <!-- Panel 1: A - B -->
+          <g transform="translate(10, 10)">
+            <rect x="0" y="0" width="230" height="175" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="12" y="20" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">U</text>
+            <defs>
+              <clipPath id="clipA1">
+                <circle cx="92" cy="92" r="52"/>
+              </clipPath>
+              <mask id="maskAminusB">
+                <rect x="0" y="0" width="230" height="175" fill="white"/>
+                <circle cx="140" cy="92" r="52" fill="black"/>
+              </mask>
+            </defs>
+            <circle cx="92" cy="92" r="52" fill="#2563EB" fill-opacity="0.28" mask="url(#maskAminusB)"/>
+            <circle cx="92" cy="92" r="52" fill="none" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="140" cy="92" r="52" fill="none" stroke="#0D9488" stroke-width="2"/>
+            <text x="64" y="96" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">A</text>
+            <text x="160" y="96" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">B</text>
+            <text x="115" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Difference: A − B</text>
+          </g>
+
+          <!-- Panel 2: A intersect B -->
+          <g transform="translate(265, 10)">
+            <rect x="0" y="0" width="230" height="175" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="12" y="20" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">U</text>
+            <defs>
+              <clipPath id="clipA2">
+                <circle cx="92" cy="92" r="52"/>
+              </clipPath>
+            </defs>
+            <circle cx="140" cy="92" r="52" fill="#0D9488" fill-opacity="0.32" clip-path="url(#clipA2)"/>
+            <circle cx="92" cy="92" r="52" fill="none" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="140" cy="92" r="52" fill="none" stroke="#0D9488" stroke-width="2"/>
+            <text x="64" y="96" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">A</text>
+            <text x="160" y="96" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">B</text>
+            <text x="115" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Intersection: A ∩ B</text>
+          </g>
+
+          <!-- Panel 3: A Delta B -->
+          <g transform="translate(520, 10)">
+            <rect x="0" y="0" width="230" height="175" rx="6" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="12" y="20" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">U</text>
+            <defs>
+              <mask id="maskSymDiff">
+                <rect x="0" y="0" width="230" height="175" fill="black"/>
+                <circle cx="92" cy="92" r="52" fill="white"/>
+                <circle cx="140" cy="92" r="52" fill="white"/>
+                <circle cx="140" cy="92" r="52" fill="black" clip-path="url(#clipA3)"/>
+              </mask>
+              <clipPath id="clipA3">
+                <circle cx="92" cy="92" r="52"/>
+              </clipPath>
+            </defs>
+            <rect x="0" y="0" width="230" height="175" fill="#2563EB" fill-opacity="0.28" mask="url(#maskSymDiff)"/>
+            <circle cx="92" cy="92" r="52" fill="none" stroke="#2563EB" stroke-width="2"/>
+            <circle cx="140" cy="92" r="52" fill="none" stroke="#0D9488" stroke-width="2"/>
+            <text x="64" y="96" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">A</text>
+            <text x="160" y="96" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">B</text>
+            <text x="115" y="198" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1E293B">Symmetric Difference: A Δ B</text>
+          </g>
+        </svg>
+        <p class="diagram-caption"><strong>Figure 1:</strong> Shaded regions represent \(A - B\) (left), \(A \cap B\) (center), and \(A \Delta B = (A - B) \cup (B - A)\) (right).</p>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>1.3 Algebra of Sets and De Morgan's Laws for a Finite Number of Sets</h3>
+      <p>Set operations obey algebraic identities analogous to (and in some ways richer than) arithmetic. Every identity below holds for arbitrary subsets \(A, B, C\) of a universal set \(U\).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Law Name</th>
+            <th>Union Form</th>
+            <th>Intersection Form</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Idempotent</strong></td>
+            <td>\(A \cup A = A\)</td>
+            <td>\(A \cap A = A\)</td>
+          </tr>
+          <tr>
+            <td><strong>Identity</strong></td>
+            <td>\(A \cup \emptyset = A\)</td>
+            <td>\(A \cap U = A\)</td>
+          </tr>
+          <tr>
+            <td><strong>Domination (Null)</strong></td>
+            <td>\(A \cup U = U\)</td>
+            <td>\(A \cap \emptyset = \emptyset\)</td>
+          </tr>
+          <tr>
+            <td><strong>Commutative</strong></td>
+            <td>\(A \cup B = B \cup A\)</td>
+            <td>\(A \cap B = B \cap A\)</td>
+          </tr>
+          <tr>
+            <td><strong>Associative</strong></td>
+            <td>\((A \cup B) \cup C = A \cup (B \cup C)\)</td>
+            <td>\((A \cap B) \cap C = A \cap (B \cap C)\)</td>
+          </tr>
+          <tr>
+            <td><strong>Distributive</strong></td>
+            <td>\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)</td>
+            <td>\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)</td>
+          </tr>
+          <tr>
+            <td><strong>Absorption</strong></td>
+            <td>\(A \cup (A \cap B) = A\)</td>
+            <td>\(A \cap (A \cup B) = A\)</td>
+          </tr>
+          <tr>
+            <td><strong>Complement</strong></td>
+            <td>\(A \cup A' = U\)</td>
+            <td>\(A \cap A' = \emptyset\)</td>
+          </tr>
+          <tr>
+            <td><strong>Involution (Double Complement)</strong></td>
+            <td colspan="2">\((A')' = A\), with \(U' = \emptyset\) and \(\emptyset' = U\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>De Morgan's Laws for a Finite Number of Sets</h4>
+      <p>For two sets \(A, B \subseteq U\):</p>
+      <div class="formula-box">
+        \[
+          (A \cup B)' = A' \cap B' \qquad \text{and} \qquad (A \cap B)' = A' \cup B'
+        \]
+      </div>
+      <p><strong>Proof of \((A \cup B)' = A' \cap B'\):</strong> An element \(x \in U\) belongs to \((A \cup B)'\) if and only if \(x \notin A \cup B\). That holds if and only if \(x \notin A\) and \(x \notin B\), which means \(x \in A'\) and \(x \in B'\), i.e., \(x \in A' \cap B'\). Since every step is reversible (\(\iff\)), the two sets are equal.</p>
+
+      <p><strong>Generalization to \(n\) Finite Sets (by Mathematical Induction):</strong> For any finite collection of sets \(A_1, A_2, \dots, A_n \subseteq U\) (\(n \ge 2\)):</p>
+      <div class="formula-box">
+        \[
+          \left(\bigcup_{i=1}^{n} A_i\right)' = \bigcap_{i=1}^{n} A_i'
+        \]
+        \[
+          \left(\bigcap_{i=1}^{n} A_i\right)' = \bigcup_{i=1}^{n} A_i'
+        \]
+      </div>
+      <p><strong>Difference-Form De Morgan's Laws:</strong> Replacing complements relative to \(U\) with difference relative to a set \(X\) gives:</p>
+      <ul>
+        <li>\(X - (A \cup B) = (X - A) \cap (X - B)\)</li>
+        <li>\(X - (A \cap B) = (X - A) \cup (X - B)\)</li>
+      </ul>
+
+      <h4>Algebraic Properties of Difference and Symmetric Difference</h4>
+      <ul>
+        <li><strong>Difference:</strong> \(A - B = A \cap B'\). Difference is neither commutative (\(A - B \ne B - A\) in general) nor associative. However, intersection distributes over difference: \(A \cap (B - C) = (A \cap B) - (A \cap C)\).</li>
+        <li><strong>Symmetric Difference:</strong> \(A \Delta B\) is commutative (\(A \Delta B = B \Delta A\)) and associative (\((A \Delta B) \Delta C = A \Delta (B \Delta C)\)). Its identity element is \(\emptyset\) (\(A \Delta \emptyset = A\)), and every set is its own inverse (\(A \Delta A = \emptyset\)).</li>
+        <li><strong>Membership Parity for \(n\)-fold Symmetric Difference:</strong> An element \(x\) belongs to \(A_1 \Delta A_2 \Delta \dots \Delta A_n\) if and only if \(x\) belongs to an <strong>odd</strong> number of the sets \(A_1, A_2, \dots, A_n\).</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>1.4 Practical Problems Involving Set Operations and Cardinality</h3>
+      <p>Counting problems in JEE Advanced require moving beyond rote substitution into region-wise decomposition and optimization of intersection sizes.</p>
+
+      <h4>Principle of Inclusion–Exclusion (PIE) for Finite Sets</h4>
+      <p>For two finite sets \(A\) and \(B\):</p>
+      <div class="formula-box">
+        \[
+          n(A \cup B) = n(A) + n(B) - n(A \cap B)
+        \]
+      </div>
+      <p><strong>Justification:</strong> Summing \(n(A) + n(B)\) counts elements in \(A - B\) once, elements in \(B - A\) once, and elements in \(A \cap B\) twice. Subtracting \(n(A \cap B)\) once corrects the double count.</p>
+
+      <p>For three finite sets \(A, B, C\):</p>
+      <div class="formula-box">
+        \[
+          n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(B \cap C) - n(C \cap A) + n(A \cap B \cap C)
+        \]
+      </div>
+
+      <h4>Exact-Count Formulas via Disjoint Regions</h4>
+      <p>In a three-set Venn diagram inside a universal set \(U\), there are \(2^3 = 8\) mutually disjoint atomic regions. Let \(r_1\) be the number of elements in <strong>exactly one</strong> of \(A, B, C\); \(r_2\) in <strong>exactly two</strong>; and \(r_3 = n(A \cap B \cap C)\) in <strong>all three</strong>. Then:</p>
+      <ul>
+        <li>\(n(A \cup B \cup C) = r_1 + r_2 + r_3\)</li>
+        <li>\(n(A) + n(B) + n(C) = r_1 + 2r_2 + 3r_3\)</li>
+        <li>\(n(A \cap B) + n(B \cap C) + n(C \cap A) = r_2 + 3r_3\)</li>
+      </ul>
+      <p>From these three linear relations, we immediately obtain:</p>      <ul>
+        <li><strong>Exactly two sets:</strong> \(r_2 = n(A \cap B) + n(B \cap C) + n(C \cap A) - 3n(A \cap B \cap C)\)</li>
+        <li><strong>Exactly one set:</strong> \(r_1 = n(A) + n(B) + n(C) - 2\big(n(A \cap B) + n(B \cap C) + n(C \cap A)\big) + 3n(A \cap B \cap C)\)</li>
+        <li><strong>At least two sets:</strong> \(r_2 + r_3 = n(A \cap B) + n(B \cap C) + n(C \cap A) - 2n(A \cap B \cap C)\)</li>
+        <li><strong>None of the three sets:</strong> \(n((A \cup B \cup C)') = n(U) - n(A \cup B \cup C)\)</li>
+      </ul>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-set Venn diagram with labeled disjoint regions">
+          <rect x="8" y="8" width="404" height="244" rx="8" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="22" y="28" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">U</text>
+          <text x="342" y="236" font-family="sans-serif" font-size="12" fill="#475569">none</text>
+          <circle cx="170" cy="105" r="64" fill="#2563EB" fill-opacity="0.10" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="250" cy="105" r="64" fill="#0D9488" fill-opacity="0.10" stroke="#0D9488" stroke-width="2"/>
+          <circle cx="210" cy="170" r="64" fill="#1E293B" fill-opacity="0.08" stroke="#1E293B" stroke-width="2"/>
+          <text x="116" y="72" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563EB">A</text>
+          <text x="294" y="72" font-family="sans-serif" font-size="14" font-weight="700" fill="#0D9488">B</text>
+          <text x="206" y="246" font-family="sans-serif" font-size="14" font-weight="700" fill="#1E293B">C</text>
+          <text x="148" y="96" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E293B">a</text>
+          <text x="272" y="96" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E293B">b</text>
+          <text x="210" y="205" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E293B">c</text>
+          <text x="210" y="92" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E293B">d</text>
+          <text x="176" y="148" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E293B">e</text>
+          <text x="244" y="148" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1E293B">f</text>
+          <text x="210" y="128" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2563EB">g</text>
+        </svg>
+        <p class="diagram-caption"><strong>Figure 2:</strong> Disjoint region decomposition for three sets: \(r_1 = a + b + c\) (exactly one), \(r_2 = d + e + f\) (exactly two), and \(r_3 = g\) (all three).</p>
+      </div>
+
+      <h4>Extremal Cardinality Bounds (Optimization)</h4>
+      <p>When \(n(U)\), \(n(A)\), and \(n(B)\) are fixed, \(n(A \cap B)\) and \(n(A \cup B)\) are constrained by:</p>
+      <div class="formula-box">
+        \[
+          \max\big(0,\, n(A) + n(B) - n(U)\big) \le n(A \cap B) \le \min\big(n(A),\, n(B)\big)
+        \]
+        \[
+          \max\big(n(A),\, n(B)\big) \le n(A \cup B) \le \min\big(n(U),\, n(A) + n(B)\big)
+        \]
+      </div>
+      <p>These bounds arise because every region count must be a non-negative integer and \(n(A \cup B) \le n(U)\). For three or more sets, always check that all 8 region counts \(a, b, c, d, e, f, g, h \ge 0\) (where \(h = n((A \cup B \cup C)')\)) when finding minimum or maximum values.</p>
+    </section>
+
+    <h2>2. Worked Examples</h2>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <h3>Example 1: Converting Set-Builder Form, Cardinality, and Power Set Subsets</h3>
+      <p><strong>Problem:</strong> Let \(A = \{x \in \mathbb{Z} : x^2 - 5x + 6 \le 0\}\) and \(B = \{x \in \mathbb{R} : x^2 - 5x + 6 \le 0\}\). Compare \(A\) and \(B\) as finite or infinite sets, find \(n(\mathcal{P}(A))\), and determine the number of non-empty proper subsets of \(A\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Factor the quadratic expression: \(x^2 - 5x + 6 = (x - 2)(x - 3) \le 0\), which holds for \(2 \le x \le 3\).</p>
+      <ul>
+        <li>Over the integers \(\mathbb{Z}\), the only solutions are \(x = 2\) and \(x = 3\). Thus \(A = \{2, 3\}\), which is a <strong>finite set</strong> with \(n(A) = 2\).</li>
+        <li>Over the real numbers \(\mathbb{R}\), the solution is the closed interval \(B = [2, 3]\), which contains infinitely many real numbers and is therefore an <strong>infinite set</strong>.</li>
+      </ul>
+      <p>The power set of \(A\) is \(\mathcal{P}(A) = \{\emptyset, \{2\}, \{3\}, \{2, 3\}\}\), so \(n(\mathcal{P}(A)) = 2^2 = 4\). Excluding \(\emptyset\) and \(A\) itself leaves \(2^2 - 2 = 2\) non-empty proper subsets, namely \(\{2\}\) and \(\{3\}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <h3>Example 2: Operations on Real Intervals</h3>
+      <p><strong>Problem:</strong> Let the universal set be \(U = \mathbb{R}\), and define \(A = (-3, 4]\) and \(B = [1, 7)\). Compute \(A \cup B\), \(A \cap B\), \(A - B\), \(B'\), and \(A \Delta B\).</p>
+      <p><strong>Solution:</strong></p>
+      <ul>
+        <li><strong>Union:</strong> \(A \cup B = (-3, 4] \cup [1, 7) = (-3, 7)\).</li>
+        <li><strong>Intersection:</strong> \(A \cap B = (-3, 4] \cap [1, 7) = [1, 4]\), since \(1\) is included in both \(A\) and \(B\), and \(4\) is included in both \(A\) and \(B\).</li>
+        <li><strong>Difference \(A - B\):</strong> Remove \([1, 7)\) from \((-3, 4]\). Because \(1 \in B\), \(1\) is removed from \(A\): \(A - B = (-3, 1)\).</li>
+        <li><strong>Complement \(B'\):</strong> \(B' = \mathbb{R} - [1, 7) = (-\infty, 1) \cup [7, \infty)\).</li>
+        <li><strong>Symmetric Difference:</strong> \(B - A = [1, 7) - (-3, 4] = (4, 7)\). Therefore,
+          \[
+            A \Delta B = (A - B) \cup (B - A) = (-3, 1) \cup (4, 7)
+          \]
+        </li>
+      </ul>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <h3>Example 3: Simplifying Set Expressions Using Algebra of Sets and De Morgan's Laws</h3>
+      <p><strong>Problem:</strong> Simplify the expression \(S = \big((A \cup B)' \cup (A' \cap B)\big)'\) for arbitrary subsets \(A, B \subseteq U\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Apply De Morgan's law to the outer complement first:</p>
+      \[
+        S = \big((A \cup B)'\big)' \cap (A' \cap B)'
+      \]
+      <p>Using involution \(\big((A \cup B)'\big)' = A \cup B\) and De Morgan's law \((A' \cap B)' = (A')' \cup B' = A \cup B'\):</p>
+      \[
+        S = (A \cup B) \cap (A \cup B')
+      \]
+      <p>By the distributive law \(A \cup (B \cap B') = (A \cup B) \cap (A \cup B')\):</p>
+      \[
+        S = A \cup (B \cap B') = A \cup \emptyset = A
+      \]
+      <p><strong>Verification:</strong> If \(x \in A\), then \(x \notin (A \cup B)'\) and \(x \notin A' \cap B\), so \(x \notin (A \cup B)' \cup (A' \cap B)\), meaning \(x \in S\). If \(x \notin A\), then either \(x \in B\) (so \(x \in A' \cap B\)) or \(x \notin B\) (so \(x \in (A \cup B)'\)), meaning \(x \notin S\). Thus \(S = A\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <h3>Example 4: Proving a Set Identity via Distributive and Complement Laws</h3>
+      <p><strong>Problem:</strong> Show that for any three sets \(A, B, C \subseteq U\),
+        \[
+          A - (B - C) = (A - B) \cup (A \cap C)
+        \]
+      </p>
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite set difference in terms of intersection and complement using \(X - Y = X \cap Y'\):</p>
+      \[
+        A - (B - C) = A \cap (B \cap C')'
+      \]
+      <p>Apply De Morgan's law to \((B \cap C')'\):</p>
+      \[
+        A \cap (B' \cup (C')') = A \cap (B' \cup C)
+      \]
+      <p>Now apply the distributive law of intersection over union:</p>
+      \[
+        A \cap (B' \cup C) = (A \cap B') \cup (A \cap C) = (A - B) \cup (A \cap C)
+      \]
+      <p>This establishes the identity without needing case-by-case element chasing.</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <h3>Example 5: Three-Set Survey Using Exact-Region Formulas</h3>
+      <p><strong>Problem:</strong> In a coaching batch of \(120\) students, \(65\) study Physics (\(P\)), \(55\) study Chemistry (\(C\)), and \(50\) study Mathematics (\(M\)). Furthermore, \(25\) study both \(P\) and \(C\), \(20\) study both \(C\) and \(M\), \(22\) study both \(P\) and \(M\), and \(10\) study all three subjects. Find the number of students who study: (a) at least one subject, (b) none of the three subjects, (c) exactly two subjects, and (d) exactly one subject.</p>
+      <p><strong>Solution:</strong></p>
+      <ul>
+        <li><strong>(a) At least one subject:</strong> By the three-set inclusion–exclusion principle,
+          \[
+            n(P \cup C \cup M) = 65 + 55 + 50 - (25 + 20 + 22) + 10 = 170 - 67 + 10 = 113
+          \]
+        </li>
+        <li><strong>(b) None of the three subjects:</strong>
+          \[
+            n\big((P \cup C \cup M)'\big) = n(U) - n(P \cup C \cup M) = 120 - 113 = 7
+          \]
+        </li>
+        <li><strong>(c) Exactly two subjects:</strong> Using \(r_2 = n(P \cap C) + n(C \cap M) + n(M \cap P) - 3n(P \cap C \cap M)\),
+          \[
+            r_2 = (25 + 20 + 22) - 3(10) = 67 - 30 = 37
+          \]
+        </li>
+        <li><strong>(d) Exactly one subject:</strong> Since \(n(P \cup C \cup M) = r_1 + r_2 + r_3\),
+          \[
+            r_1 = 113 - 37 - 10 = 66
+          \]
+          <em>Check:</em> \(r_1 + 2r_2 + 3r_3 = 66 + 2(37) + 3(10) = 66 + 74 + 30 = 170 = 65 + 55 + 50\). The counts are consistent.
+        </li>
+      </ul>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <h3>Example 6: Extremal Bounds on Three-Set Intersections</h3>
+      <p><strong>Problem:</strong> In a group of \(100\) candidates, \(80\) speak English (\(E\)), \(75\) speak Hindi (\(H\)), and \(70\) speak Bengali (\(B\)). Find the minimum possible number of candidates who speak all three languages, and verify that this minimum is achievable.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Consider the complements \(E'\), \(H'\), and \(B'\) inside the universal set \(U\) of \(100\) candidates:</p>
+      \[
+        n(E') = 100 - 80 = 20, \qquad n(H') = 100 - 75 = 25, \qquad n(B') = 100 - 70 = 30
+      \]
+      <p>By De Morgan's law, \((E \cap H \cap B)' = E' \cup H' \cup B'\). Therefore,</p>
+      \[
+        n(E \cap H \cap B) = 100 - n(E' \cup H' \cup B')
+      \]
+      <p>Since \(n(E' \cup H' \cup B') \le n(E') + n(H') + n(B') = 20 + 25 + 30 = 75\), we obtain:</p>
+      \[
+        n(E \cap H \cap B) \ge 100 - 75 = 25
+      \]
+      <p><strong>Achievability Check:</strong> To achieve \(n(E' \cup H' \cup B') = 75\), make \(E'\), \(H'\), and \(B'\) pairwise disjoint: \(20\) candidates speak \(H\) and \(B\) only, \(25\) speak \(E\) and \(B\) only, \(30\) speak \(E\) and \(H\) only, and the remaining \(25\) speak all three. Then \(n(E) = 25 + 30 + 25 = 80\), \(n(H) = 20 + 30 + 25 = 75\), and \(n(B) = 20 + 25 + 25 = 70\). All region counts are non-negative integers, so the minimum is \(25\).</p>
+    </article>
+
+    <h2>3. Exam-Style Practice Questions</h2>
+    <p><em>Instructions:</em> Attempt all questions independently before reading the solutions. For numerical-value questions, enter the exact integer or decimal rounded as specified.</p>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-title">Question 1 (Easy)</span>
+        <span class="question-type">Single Correct</span>
+      </div>
+      <p>Let \(S = \left\{x \in \mathbb{Z} : \dfrac{x^2 - 9}{x - 3} = 0\right\}\) and \(T = \{x \in \mathbb{R} : x^2 - 9 = 0\}\). Which of the following statements is true?</p>
+      <ul class="options-list">
+        <li>(A) \(S = T\)</li>
+        <li>(B) \(S = \{-3, 3\}\) and \(n(S) = 2\)</li>
+        <li>(C) \(S = \{-3\}\) and \(S \subset T\)</li>
+        <li>(D) \(S = \emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(\dfrac{x^2 - 9}{x - 3}\) to be defined, we must have \(x \ne 3\). For \(x \ne 3\), \(\dfrac{(x - 3)(x + 3)}{x - 3} = x + 3 = 0 \implies x = -3\), which is an integer. Thus \(S = \{-3\}\). Meanwhile, \(T = \{-3, 3\}\). Clearly \(S \subset T\) and \(S \ne T\), so (C) is correct.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-title">Question 2 (Easy)</span>
+        <span class="question-type">Numerical Value (Exact Integer)</span>
+      </div>
+      <p>Two finite sets \(A\) and \(B\) have \(m\) and \(k\) elements respectively, with \(m > k\). If the total number of subsets of \(A\) exceeds the total number of subsets of \(B\) by \(224\), find the value of \(m + k\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 13</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> We are given \(2^m - 2^k = 224\). Factoring out \(2^k\):
+        \[
+          2^k(2^{m - k} - 1) = 224 = 2^5 \times 7
+        \]
+        Since \(m > k\), \(2^{m-k} - 1\) is an odd integer greater than \(0\), and \(2^k\) is a power of \(2\). By unique prime factorization, \(2^k = 2^5 \implies k = 5\), and \(2^{m - 5} - 1 = 7 \implies 2^{m - 5} = 8 = 2^3 \implies m = 8\). Therefore, \(m + k = 8 + 5 = 13\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-title">Question 3 (Medium)</span>
+        <span class="question-type">Multiple Correct (One or More)</span>
+      </div>
+      <p>Consider the sets \(A = \{x \in \mathbb{R} : |x - 2| \le 3\}\) and \(B = \{x \in \mathbb{R} : x^2 - 4x + 3 > 0\}\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(A \cap B = [-1, 1) \cup (3, 5]\)</li>
+        <li>(B) \(A - B = [1, 3]\)</li>
+        <li>(C) \(B - A = (-\infty, -1) \cup (5, \infty)\)</li>
+        <li>(D) \(A \cup B = \mathbb{R}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> First write \(A\) and \(B\) in interval form:
+        \(A = \{x \in \mathbb{R} : -3 \le x - 2 \le 3\} = [-1, 5]\).
+        \(B = \{x \in \mathbb{R} : (x - 1)(x - 3) > 0\} = (-\infty, 1) \cup (3, \infty)\).
+        <ul>
+          <li>\(A \cap B = [-1, 5] \cap \big((-\infty, 1) \cup (3, \infty)\big) = [-1, 1) \cup (3, 5]\). So (A) is true.</li>
+          <li>\(A - B = [-1, 5] \cap B' = [-1, 5] \cap [1, 3] = [1, 3]\). So (B) is true.</li>
+          <li>\(B - A = \big((-\infty, 1) \cup (3, \infty)\big) - [-1, 5] = (-\infty, -1) \cup (5, \infty)\). So (C) is true.</li>
+          <li>\(A \cup B = [-1, 5] \cup (-\infty, 1) \cup (3, \infty) = \mathbb{R}\). So (D) is true.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-title">Question 4 (Medium)</span>
+        <span class="question-type">Numerical Value (Exact Integer)</span>
+      </div>
+      <p>Let \(U = \{1, 2, 3, \dots, 100\}\). Define \(A = \{x \in U : x \text{ is divisible by } 4\}\) and \(B = \{x \in U : x \text{ is divisible by } 6\}\). Find \(n(A \Delta B)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 25</div>
+      <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> There are \(25\) multiples of \(4\), \(16\) multiples of \(6\), and \(8\) multiples of their least common multiple \(12\). Hence \(n(A\Delta B)=25+16-2(8)=25\).
+    </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-title">Question 5 (Easy)</span>
+        <span class="question-type">Single Correct</span>
+      </div>
+      <p>For any two subsets \(A\) and \(B\) of a universal set \(U\), the expression \((A \cup B) \cap (A' \cap B')'\) simplifies to:</p>
+      <ul class="options-list">
+        <li>(A) \(A \cap B\)</li>
+        <li>(B) \(A \cup B\)</li>
+        <li>(C) \(A \Delta B\)</li>
+        <li>(D) \(\emptyset\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By De Morgan's law, \((A' \cap B')' = (A')' \cup (B')' = A \cup B\). Therefore,
+        \[
+          (A \cup B) \cap (A' \cap B')' = (A \cup B) \cap (A \cup B) = A \cup B
+        \]
+        by the idempotent law. Hence (B) is correct.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="question-title">Question 6 (Medium)</span>
+        <span class="question-type">Multiple Correct (One or More)</span>
+      </div>
+      <p>Let \(A, B, C\) be arbitrary subsets of a universal set \(U\). Which of the following identities always hold?</p>
+      <ul class="options-list">
+        <li>(A) \(A \Delta (B \Delta C) = (A \Delta B) \Delta C\)</li>
+        <li>(B) \(A \cap (B \Delta C) = (A \cap B) \Delta (A \cap C)\)</li>
+        <li>(C) \(A \cup (B \Delta C) = (A \cup B) \Delta (A \cup C)\)</li>
+        <li>(D) \((A \Delta B)' = A' \Delta B'\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Symmetric difference is associative, so (A) is true. Intersection distributes over symmetric difference, so (B) is true. For (C), take \(A=U\) and \(B=C=\emptyset\): its two sides are \(U\) and \(\emptyset\). For (D), \(A'\Delta B'=A\Delta B\), not its complement. Thus (C) and (D) are false.
+    </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-title">Question 7 (Medium)</span>
+        <span class="question-type">Single Correct</span>
+      </div>
+      <p>If \(A, B, C\) are subsets of \(U\) such that \(A \cup B = A \cup C\) and \(A \cap B = A \cap C\), then which of the following must be true?</p>
+      <ul class="options-list">
+        <li>(A) \(A = B\)</li>
+        <li>(B) \(B = C\)</li>
+        <li>(C) \(A = C\)</li>
+        <li>(D) \(A \cup B \cup C = U\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using absorption and distributivity:
+        \[
+          B = B \cap (A \cup B) = B \cap (A \cup C) = (B \cap A) \cup (B \cap C) = (A \cap C) \cup (B \cap C)
+        \]
+        By the distributive law, \((A \cap C) \cup (B \cap C) = (A \cup B) \cap C = (A \cup C) \cap C = C\). Thus \(B = C\) necessarily holds. (Note that \(A\) need not equal \(B\) or \(C\); for example, \(A = \{1\}\), \(B = C = \{2\}\).)
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="question-title">Question 8 (Hard)</span>
+        <span class="question-type">Single Correct</span>
+      </div>
+      <p>Let \(A_1, A_2, \dots, A_n\) (\(n \ge 2\)) be subsets of a universal set \(U\). Which of the following is equal to \(\displaystyle \left(\bigcap_{k=1}^{n} (A_k' \cup B)\right)'\), where \(B \subseteq U\) is a fixed set?</p>
+      <ul class="options-list">
+        <li>(A) \(\displaystyle B' \cap \left(\bigcup_{k=1}^{n} A_k\right)\)</li>
+        <li>(B) \(\displaystyle B \cup \left(\bigcap_{k=1}^{n} A_k'\right)\)</li>
+        <li>(C) \(\displaystyle B' \cup \left(\bigcap_{k=1}^{n} A_k\right)\)</li>
+        <li>(D) \(\displaystyle B' \cap \left(\bigcap_{k=1}^{n} A_k\right)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Apply the generalized De Morgan's law for \(n\) sets to the outer complement:
+        \[
+          \left(\bigcap_{k=1}^{n} (A_k' \cup B)\right)' = \bigcup_{k=1}^{n} (A_k' \cup B)'
+        \]
+        By De Morgan's law for two sets and involution, \((A_k' \cup B)' = (A_k')' \cap B' = A_k \cap B'\). Therefore,
+        \[
+          \bigcup_{k=1}^{n} (A_k \cap B') = B' \cap \left(\bigcup_{k=1}^{n} A_k\right)
+        \]
+        by the distributive law of intersection over finite union. Hence (A) is correct.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-title">Question 9 (Medium)</span>
+        <span class="question-type">Numerical Value (Exact Integer)</span>
+      </div>
+      <p>In a survey of \(200\) readers, \(110\) read Newspaper \(X\), \(95\) read Newspaper \(Y\), and \(85\) read Newspaper \(Z\). If \(40\) read both \(X\) and \(Y\), \(35\) read both \(Y\) and \(Z\), \(30\) read both \(X\) and \(Z\), and \(15\) read none of the three newspapers, how many readers read all three newspapers?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 0</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(15\) read none, \(n(X \cup Y \cup Z) = 200 - 15 = 185\). Let \(g = n(X \cap Y \cap Z)\). By inclusion–exclusion:
+        \[
+          185 = 110 + 95 + 85 - (40 + 35 + 30) + g = 290 - 105 + g = 185 + g
+        \]
+        Thus \(g = 0\). Let us check that all 8 region counts are non-negative:
+        \(d = 40\), \(e = 30\), \(f = 35\);
+        \(a = 110 - 40 - 30 = 40\);
+        \(b = 95 - 40 - 35 = 20\);
+        \(c = 85 - 30 - 35 = 20\).
+        All region counts are non-negative integers summing to \(40 + 20 + 20 + 40 + 30 + 35 + 0 + 15 = 200\). Hence \(0\) is valid.
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-title">Question 10 (Medium)</span>
+        <span class="question-type">Numerical Value (Exact Integer)</span>
+      </div>
+      <p>In a class of \(60\) students, every student plays at least one of Cricket (\(C\)) or Football (\(F\)). If \(42\) play Cricket and \(35\) play Football, find the number of students who play <strong>only one</strong> of the two sports.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 43</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since every student plays at least one sport, \(n(C \cup F) = 60\). Then:
+        \[
+          n(C \cap F) = n(C) + n(F) - n(C \cup F) = 42 + 35 - 60 = 17
+        \]
+        The number of students playing only one sport is \(n(C \Delta F) = n(C \cup F) - n(C \cap F) = 60 - 17 = 43\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1,4">
+      <div class="question-header">
+        <span class="question-title">Question 11 (Hard)</span>
+        <span class="question-type">Numerical Value (Exact Integer)</span>
+      </div>
+      <p>How many integers from \(1\) to \(500\) (inclusive) are divisible by \(3\) or \(5\), but <strong>not</strong> by \(7\)?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 200</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(U = \{1, 2, \dots, 500\}\), and let \(A, B, C\) be the subsets of multiples of \(3, 5, 7\) in \(U\), respectively. We want \(n\big((A \cup B) - C\big) = n(A \cup B) - n\big((A \cup B) \cap C\big)\).
+        <ul>
+          <li>\(n(A) = \lfloor 500/3 \rfloor = 166\), \(n(B) = \lfloor 500/5 \rfloor = 100\), \(n(A \cap B) = \lfloor 500/15 \rfloor = 33\).</li>
+          <li>Thus \(n(A \cup B) = 166 + 100 - 33 = 233\).</li>
+          <li>Now \((A \cup B) \cap C = (A \cap C) \cup (B \cap C)\), where \(A \cap C\) is multiples of \(21\), \(B \cap C\) is multiples of \(35\), and \(A \cap B \cap C\) is multiples of \(105\):
+            \(n(A \cap C) = \lfloor 500/21 \rfloor = 23\),
+            \(n(B \cap C) = \lfloor 500/35 \rfloor = 14\),
+            \(n(A \cap B \cap C) = \lfloor 500/105 \rfloor = 4\).
+          </li>
+          <li>Thus \(n\big((A \cup B) \cap C\big) = 23 + 14 - 4 = 33\).</li>
+        </ul>
+        Finally, \(n\big((A \cup B) - C\big) = 233 - 33 = 200\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="question-title">Question 12 (Hard)</span>
+        <span class="question-type">Single Correct</span>
+      </div>
+      <p>Let \(U\) be a finite universal set with \(n(U) = 100\). If \(A, B, C \subseteq U\) satisfy \(n(A) = 72\), \(n(B) = 68\), and \(n(C) = 65\), what is the difference between the maximum possible value and minimum possible value of \(n(A \cap B \cap C)\)?</p>
+      <ul class="options-list">
+        <li>(A) \(55\)</li>
+        <li>(B) \(60\)</li>
+        <li>(C) \(65\)</li>
+        <li>(D) \(70\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li><strong>Maximum:</strong> \(n(A \cap B \cap C) \le \min\big(n(A), n(B), n(C)\big) = 65\). This is achieved when \(C \subseteq B \subseteq A\).</li>
+          <li><strong>Minimum:</strong> Using De Morgan's law, \(n(A \cap B \cap C) = 100 - n(A' \cup B' \cup C') \ge 100 - \big(n(A') + n(B') + n(C')\big) = 100 - (28 + 32 + 35) = 100 - 95 = 5\). This is achieved when \(A', B', C'\) are pairwise disjoint.</li>
+        </ul>
+        The difference between the maximum and minimum values is \(65 - 5 = 60\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-title">Question 13 (Hard)</span>
+        <span class="question-type">Numerical Value (Exact Integer)</span>
+      </div>
+      <p>Let \(X = \{1, 2, 3, 4, 5\}\). Find the number of ordered pairs \((A, B)\) of subsets of \(X\) such that \(A \cup B = X\) and \(A \cap B = \{1, 2\}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 8</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(A \cap B = \{1, 2\}\), both \(1\) and \(2\) must belong to both \(A\) and \(B\). For each of the remaining \(3\) elements \(x \in \{3, 4, 5\}\), since \(A \cup B = X\) and \(x \notin A \cap B\), \(x\) must belong to <strong>exactly one</strong> of \(A\) or \(B\) (either \(x \in A - B\) or \(x \in B - A\)). Thus there are \(2\) independent choices for each of the \(3\) elements, giving \(2^3 = 8\) ordered pairs \((A, B)\).
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,4">
+      <div class="question-header">
+        <span class="question-title">Question 14 (Medium)</span>
+        <span class="question-type">Multiple Correct (One or More)</span>
+      </div>
+      <p>A college offers three clubs: Drama (\(D\)), Music (\(M\)), and Robotics (\(R\)). Among \(90\) students, \(40\) join \(D\), \(45\) join \(M\), and \(35\) join \(R\). Exactly \(12\) join all three clubs, and \(10\) join none of the clubs. Let \(r_2\) be the number of students who join <strong>exactly two</strong> clubs, and \(r_1\) be the number who join <strong>exactly one</strong> club. Which of the following are true?</p>
+      <ul class="options-list">
+        <li>(A) \(n(D \cup M \cup R) = 80\)</li>
+        <li>(B) \(r_2 = 16\)</li>
+        <li>(C) \(r_1 = 52\)</li>
+        <li>(D) \(n\big((D \cap M) \cup (M \cap R) \cup (R \cap D)\big) = 28\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li>\(n(D \cup M \cup R) = 90 - 10 = 80\), so (A) is true.</li>
+          <li>We have \(r_1 + r_2 + r_3 = 80\) with \(r_3 = 12\), so \(r_1 + r_2 = 68\).</li>
+          <li>Also \(r_1 + 2r_2 + 3r_3 = 40 + 45 + 35 = 120 \implies r_1 + 2r_2 = 120 - 36 = 84\).</li>
+          <li>Subtracting: \(r_2 = 84 - 68 = 16\), so (B) is true, and \(r_1 = 68 - 16 = 52\), so (C) is true.</li>
+          <li>The set \((D \cap M) \cup (M \cap R) \cup (R \cap D)\) consists of students in at least two clubs, which has size \(r_2 + r_3 = 16 + 12 = 28\), so (D) is true.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+      <div class="question-header">
+        <span class="question-title">Question 15 (Hard)</span>
+        <span class="question-type">Single Correct</span>
+      </div>
+      <p>Let \(U\) be a finite universal set and \(A, B \subseteq U\) be two subsets. If \(n(U) = 20\), \(n(A) = 12\), \(n(B) = 9\), and \(n(A \cap B) = 4\), how many subsets \(C \subseteq U\) satisfy \(C \cap (A \cup B)' = \emptyset\) and \((A \cap B) \subseteq C\)?</p>
+      <ul class="options-list">
+        <li>(A) \(2^{13}\)</li>
+        <li>(B) \(2^{16}\)</li>
+        <li>(C) \(2^{17}\)</li>
+        <li>(D) \(2^9\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The condition \(C \cap (A \cup B)' = \emptyset\) is equivalent to \(C \subseteq A \cup B\). Combined with \((A \cap B) \subseteq C\), we need all subsets \(C\) such that:
+        \[
+          A \cap B \subseteq C \subseteq A \cup B
+        \]
+        First compute \(n(A \cup B) = n(A) + n(B) - n(A \cap B) = 12 + 9 - 4 = 17\).
+        Since \(C\) must contain all \(4\) elements of \(A \cap B\) and can only choose additional elements from \((A \cup B) - (A \cap B) = A \Delta B\), the number of available optional elements is:
+        \[
+          n(A \Delta B) = n(A \cup B) - n(A \cap B) = 17 - 4 = 13
+        \]
+        Each of these \(13\) elements may independently be included in or excluded from \(C\), giving \(2^{13}\) such subsets. Hence (A) is correct.
+      </div>
+    </article>
+
+    <script>
+      // Note: Answer for Q4 was corrected to 25 and Q6 to (A), (B) during verification.
+    </script>
+
+    <h2>4. Common Pitfalls and Concise Revision Recap</h2>
+    <div class="recap-grid">
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Confusing \(\in\) and \(\subseteq\):</strong> An element belongs to a set (\(\in\)), whereas a subset is contained in a set (\(\subseteq\)). Thus \(2 \in \{1, 2\}\) and \(\{2\} \subseteq \{1, 2\}\), but \(2 \subseteq \{1, 2\}\) is false.</li>
+        <li><strong>Misreading \(\emptyset\) vs. \(\{\emptyset\}\):</strong> \(\emptyset\) has \(0\) elements; \(\{\emptyset\}\) is a singleton set containing the empty set as its sole element.</li>
+        <li><strong>Forgetting the domain in set-builder form:</strong> \(\{x \in \mathbb{Z} : x^2 \le 4\}\) is finite (\(\{-2, -1, 0, 1, 2\}\)), whereas \(\{x \in \mathbb{R} : x^2 \le 4\}\) is the infinite interval \([-2, 2]\).</li>
+        <li><strong>Assuming \(A - B\) is commutative or associative:</strong> In general, \(A - B \ne B - A\) and \((A - B) - C \ne A - (B - C)\). Always convert \(X - Y\) to \(X \cap Y'\) before simplifying algebraically.</li>
+        <li><strong>Overlooking region non-negativity in counting problems:</strong> A formal PIE calculation is invalid if any of the \(8\) atomic regions in a 3-set Venn diagram becomes negative.</li>
+      </ul>
+
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Power set:</strong> \(n(A) = m \implies n(\mathcal{P}(A)) = 2^m\); proper subsets \(= 2^m - 1\).</li>
+        <li><strong>De Morgan's laws (finite \(n\)):</strong> \(\left(\bigcup_{i=1}^n A_i\right)' = \bigcap_{i=1}^n A_i'\) and \(\left(\bigcap_{i=1}^n A_i\right)' = \bigcup_{i=1}^n A_i'\).</li>
+        <li><strong>Symmetric difference:</strong> \(A \Delta B = (A - B) \cup (B - A) = (A \cup B) - (A \cap B)\); associative, commutative, with \(n(A \Delta B) = n(A) + n(B) - 2n(A \cap B)\).</li>
+        <li><strong>Three-set counting:</strong> \(n(A \cup B \cup C) = \sum n(A) - \sum n(A \cap B) + n(A \cap B \cap C)\), and \(r_2 = \sum n(A \cap B) - 3n(A \cap B \cap C)\).</li>
+      </ul>
+    </div>
+
+    <h2>5. Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept</th>
+          <th>Teaching Section</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Empty, finite, and infinite sets</td>
+          <td>Section 1.1 (c1), Example 1</td>
+          <td>Q1, Q2, Q11</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Set representations (roster, set-builder, intervals)</td>
+          <td>Section 1.1 (c1), Examples 1, 2</td>
+          <td>Q1, Q3, Q4, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Union and intersection</td>
+          <td>Section 1.2 (c2), Example 2</td>
+          <td>Q3, Q5, Q7, Q13, Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Complement and difference</td>
+          <td>Section 1.2 (c2), Examples 2, 4</td>
+          <td>Q3, Q7, Q14, Q15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Symmetric difference</td>
+          <td>Section 1.2 (c2), Example 2</td>
+          <td>Q4, Q6</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Algebra of sets (distributive, absorption, involution, etc.)</td>
+          <td>Section 1.3 (c3), Examples 3, 4</td>
+          <td>Q5, Q6, Q7, Q8, Q15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>De Morgan's laws for a finite number of sets</td>
+          <td>Section 1.3 (c3), Examples 3, 4, 6</td>
+          <td>Q5, Q8, Q12, Q15</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Practical problems involving set operations &amp; cardinality</td>
+          <td>Section 1.4 (c4), Examples 5, 6</td>
+          <td>Q9, Q10, Q11, Q12, Q14</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

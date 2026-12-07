@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydrogen — JEE Advanced Chemistry Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-right: 8px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #0F172A;
+      margin: 6px 0 8px 0;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 32px 0 14px 0;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #1E293B;
+      margin: 20px 0 10px 0;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .concept-block, .example-block, .question-block, .pitfalls-box, .checklist-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .concept-block {
+      border-top: 3px solid #0D9488;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .example-label {
+      display: inline-block;
+      background-color: #CCFBF1;
+      color: #0F766E;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .question-block {
+      border-left: 4px solid #2563EB;
+    }
+
+    .question-header {
+      margin-bottom: 8px;
+    }
+
+    .q-meta {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .q-diff {
+      display: inline-block;
+      background-color: #F1F5F9;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 3px solid #2563EB;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 3px solid #D97706;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .svg-box {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    ol.options-list {
+      list-style-type: upper-alpha;
+      margin: 8px 0 12px 0;
+      padding-left: 24px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm 14mm;
+    }
+
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block, .example-block, .question-block, .overview-box, .pitfalls-box, .checklist-box {
+        border-color: #94A3B8;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .svg-box, .formula-box {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced Chemistry</span>
+        <span class="badge">Inorganic &amp; Physical Foundations</span>
+        <span class="badge">Standalone Tutorial</span>
+      </div>
+      <h1>Hydrogen</h1>
+      <p>A rigorous, concept-integrated tutorial covering the periodic position, isotopes, preparation, and reactions of dihydrogen; ionic, covalent, and interstitial hydrides; water and heavy water; hydrogen peroxide; and hydrogen as an energy carrier.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2>Exam Context, Prerequisites &amp; Learning Objectives</h2>
+      <p><strong>Exam Context:</strong> In JEE Advanced, <em>Hydrogen</em> bridges atomic structure, chemical bonding, thermodynamics, redox stoichiometry, and descriptive inorganic chemistry. Questions frequently integrate volume strength of \(\mathrm{H_2O_2}\), water hardness calculations, kinetic isotope effects, non-stoichiometric hydrides, and \(^{18}\mathrm{O}\) mechanistic tracing.</p>
+      <p><strong>Brief Prerequisites:</strong> Basic familiarity with electronic configurations, VSEPR theory, hydrogen bonding, oxidation numbers, and molarity/normality stoichiometry.</p>
+      <p><strong>Learning Objectives:</strong></p>
+      <ul>
+        <li>Justify the unique placement of hydrogen in the periodic table using ionization enthalpy, electron gain enthalpy, and \(1s^1\) orbital energetics.</li>
+        <li>Compare protium, deuterium, and tritium, including kinetic isotope effects and nuclear spin isomers (ortho- and para-dihydrogen).</li>
+        <li>Master laboratory and industrial preparations, reactivity patterns, and uses of \(\mathrm{H_2}\).</li>
+        <li>Classify ionic, covalent, and metallic (interstitial) hydrides and predict their structures, densities, and hydrolysis products.</li>
+        <li>Explain the anomalous density of ice, compare \(\mathrm{H_2O}\) and \(\mathrm{D_2O}\), and solve water-hardness and softening problems.</li>
+        <li>Analyze the open-book structure, preparation, stabilization, volume strength, and dual redox behavior of \(\mathrm{H_2O_2}\).</li>
+        <li>Evaluate hydrogen as a clean fuel, including calorific values, fuel-cell electrochemistry, and storage via hydrides.</li>
+      </ul>
+    </section>
+
+    <h2>1. Hydrogen: Position, Isotopes, Preparation &amp; Properties</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Position in the Periodic Table and Occurrence</h3>
+      <p>Hydrogen has the ground-state electronic configuration \(1s^1\), the simplest of all elements. Because its valence shell can either lose one electron to form \(\mathrm{H^+}\) or gain one electron to attain the noble-gas configuration of helium (\(1s^2\)) as \(\mathrm{H^-}\), hydrogen shows dual resemblance—yet fits cleanly into neither Group 1 nor Group 17.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property / Criterion</th>
+            <th>Resemblance to Alkali Metals (Group 1)</th>
+            <th>Resemblance to Halogens (Group 17)</th>
+            <th>Why Hydrogen Is Unique</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Electronic configuration</td>
+            <td>\(1s^1\) (one valence electron like \(ns^1\))</td>
+            <td>One electron short of noble gas (\(\mathrm{He}\), \(1s^2\))</td>
+            <td>No inner core electrons; bare proton \(\mathrm{H^+}\) has tiny radius (\(\approx 1.5\times 10^{-3}\,\mathrm{pm}\))</td>
+          </tr>
+          <tr>
+            <td>Ionization enthalpy (\(\Delta_i H_1\))</td>
+            <td>Forms \(+1\) state in polar covalent/hydrated species</td>
+            <td>Very high \(\Delta_i H_1 = 1312\,\mathrm{kJ\,mol^{-1}}\) (close to \(\mathrm{F}\): \(1680\,\mathrm{kJ\,mol^{-1}}\))</td>
+            <td>\(\mathrm{Li}\) is \(520\,\mathrm{kJ\,mol^{-1}}\); free \(\mathrm{H^+}\) cannot exist in condensed phases and hydrates to \(\mathrm{H_3O^+}\) or \(\mathrm{H_9O_4^+}\)</td>
+          </tr>
+          <tr>
+            <td>Electron gain enthalpy (\(\Delta_{eg} H\))</td>
+            <td>—</td>
+            <td>Exothermic (\(-73\,\mathrm{kJ\,mol^{-1}}\)); forms \(\mathrm{H^-}\) in saline hydrides</td>
+            <td>Much less negative than halogens (\(\mathrm{F}\): \(-328\,\mathrm{kJ\,mol^{-1}}\)); \(\mathrm{H^-}\) is a powerful base and reducing agent</td>
+          </tr>
+          <tr>
+            <td>Elemental form &amp; oxide</td>
+            <td>Good reducing agent at high \(T\); forms halides \(\mathrm{HX}\)</td>
+            <td>Diatomic non-metal \(\mathrm{H_2}\); forms covalent hydrides (\(\mathrm{CH_4, SiH_4}\))</td>
+            <td>Oxide \(\mathrm{H_2O}\) is neutral (Group 1 oxides are basic; Group 17 oxides are acidic)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Occurrence:</strong> Hydrogen is the most abundant element in the universe (about \(70\%\) of total mass), dominating stars and gas-giant planets. On Earth, it accounts for roughly \(0.15\%\) by mass (and \(15.4\%\) by atom count) of the crust and oceans combined, mainly as water, hydrocarbons, carbohydrates, and proteins. Free \(\mathrm{H_2}\) is scarce in Earth's lower atmosphere (\(&lt;1\,\mathrm{ppm}\) by volume) because its low molecular mass gives thermal speeds exceeding Earth's escape velocity over geological timescales.</p>
+    </article>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.2 Isotopes of Hydrogen and Nuclear Spin Isomers</h3>
+      <p>Hydrogen has three naturally occurring isotopes differing in neutron count:</p>
+      <ul>
+        <li><strong>Protium (\(^1_1\mathrm{H}\)):</strong> \(0\) neutrons, natural abundance \(99.985\%\), non-radioactive.</li>
+        <li><strong>Deuterium (\(^2_1\mathrm{H}\) or \(\mathrm{D}\)):</strong> \(1\) neutron, natural abundance \(0.0156\%\), non-radioactive (discovered by Urey).</li>
+        <li><strong>Tritium (\(^3_1\mathrm{H}\) or \(\mathrm{T}\)):</strong> \(2\) neutrons, trace abundance (\(\approx 10^{-15}\%\)), radioactive \(\beta^-\)-emitter with half-life \(t_{1/2} \approx 12.33\,\mathrm{years}\):
+          \[ ^3_1\mathrm{H} \longrightarrow ^3_2\mathrm{He} + ^0_{-1}\mathrm{e} + \bar{\nu}_e \]
+        </li>
+      </ul>
+
+      <p><strong>Isotopic Effects:</strong> Because all three isotopes share the same \(1s^1\) electronic configuration, their chemical reactions are qualitatively identical. However, mass differences strongly affect physical properties and reaction rates:</p>
+      <ul>
+        <li><strong>Physical properties:</strong> Boiling point, melting point, density, and enthalpy of vaporization increase in the order \(\mathrm{H_2} &lt; \mathrm{D_2} &lt; \mathrm{T_2}\) because heavier molecules have lower zero-point vibrational energy and slightly greater polarizability/dispersion interactions.</li>
+        <li><strong>Bond dissociation enthalpy &amp; Kinetic Isotope Effect (KIE):</strong> Zero-point energy is inversely proportional to \(\sqrt{\mu}\) (where \(\mu\) is reduced mass). Thus \(\mathrm{D_2}\) (\(443.35\,\mathrm{kJ\,mol^{-1}}\)) has a higher bond dissociation enthalpy than \(\mathrm{H_2}\) (\(435.88\,\mathrm{kJ\,mol^{-1}}\)). Consequently, bonds to protium cleave faster than bonds to deuterium (\(k_{\mathrm{H}} &gt; k_{\mathrm{D}} &gt; k_{\mathrm{T}}\)).</li>
+      </ul>
+
+      <p><strong>Ortho- and Para-Dihydrogen:</strong> In \(\mathrm{H_2}\), the two proton spins (\(s = 1/2\)) can couple either parallel (<strong>ortho-hydrogen</strong>, total nuclear spin \(I = 1\), triply degenerate) or antiparallel (<strong>para-hydrogen</strong>, \(I = 0\), singly degenerate). By statistical mechanics, the high-temperature (\(T \ge 298\,\mathrm{K}\)) equilibrium mixture is \(75\%\) ortho and \(25\%\) para (\(3:1\) ratio). At \(0\,\mathrm{K}\), only the lowest rotational state (\(J = 0\)) is populated, which symmetry restricts to \(100\%\) para-hydrogen. Ortho and para forms have identical chemical properties but differ in thermal conductivity and specific heat.</p>
+    </article>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <span class="example-label">Worked Example 1 — Kinetic Isotope Effect and Spin Isomers</span>
+      <p><strong>Problem:</strong> (a) Explain why electrolysis of ordinary water initially enriches the residual water in \(\mathrm{D_2O}\). (b) If a sample of \(\mathrm{H_2}\) gas is cooled from \(300\,\mathrm{K}\) to \(20\,\mathrm{K}\) in the presence of an activated charcoal catalyst, what happens to the ortho-to-para ratio?</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) During electrolysis, \(\mathrm{O-H}\) bonds cleave faster than \(\mathrm{O-D}\) bonds because \(\mathrm{O-H}\) has a higher zero-point vibrational energy and therefore a lower activation barrier for reduction to \(\mathrm{H_2}\) at the cathode. Since \(\mathrm{H_2}\) evolves preferentially, the unelectrolyzed liquid becomes progressively enriched in \(\mathrm{D_2O}\).</p>
+      <p>(b) At \(300\,\mathrm{K}\), equilibrium \(\mathrm{H_2}\) consists of \(75\%\) ortho and \(25\%\) para (\(3:1\)). Para-hydrogen occupies the lower rotational energy level (\(J=0\)). Cooling to \(20\,\mathrm{K}\) in the presence of a paramagnetic/surface catalyst (activated charcoal) allows nuclear spin relaxation, shifting the equilibrium to almost \(99.8\%\) para-hydrogen (ratio \(\approx 0.002:1\)).</p>
+    </div>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.3 Preparation, Properties, and Uses of Dihydrogen</h3>
+      <p><strong>Laboratory Preparation:</strong></p>
+      <ul>
+        <li><strong>Granulated zinc with dilute acid:</strong>
+          \[ \mathrm{Zn(s)} + 2\mathrm{H^+(aq)} \longrightarrow \mathrm{Zn^{2+}(aq)} + \mathrm{H_2(g)} \]
+          Granulated zinc contains trace copper impurities that form local galvanic couples, accelerating \(\mathrm{H_2}\) evolution. Oxidizing acids such as concentrated \(\mathrm{H_2SO_4}\) or \(\mathrm{HNO_3}\) are avoided because they oxidize \(\mathrm{Zn}\) while reducing to \(\mathrm{SO_2}\) or \(\mathrm{NO_2/NO}\) instead of \(\mathrm{H_2}\).</li>
+        <li><strong>Amphoteric metals with aqueous alkali:</strong> Metals such as \(\mathrm{Zn, Al, Sn, Pb, Be}\) react with hot aqueous \(\mathrm{NaOH}\):
+          \[ \mathrm{Zn(s)} + 2\mathrm{NaOH(aq)} \longrightarrow \mathrm{Na_2ZnO_2(aq)} + \mathrm{H_2(g)} \]
+        </li>
+      </ul>
+
+      <p><strong>Commercial / Industrial Preparation:</strong></p>
+      <ul>
+        <li><strong>Electrolysis of water:</strong> Electrolysis of acidified or alkaline water using \(\mathrm{Pt}\) electrodes yields \(\mathrm{H_2}\) at the cathode. Ultra-pure \(\mathrm{H_2}\) (\(&gt;99.95\%\)) is prepared by electrolyzing warm aqueous \(\mathrm{Ba(OH)_2}\) between \(\mathrm{Ni}\) electrodes.</li>
+        <li><strong>Chlor-alkali byproduct:</strong> Electrolysis of brine produces \(\mathrm{H_2}\) at the cathode alongside \(\mathrm{Cl_2}\) and \(\mathrm{NaOH}\).</li>
+        <li><strong>Coal gasification &amp; Steam reforming of hydrocarbons (major industrial route):</strong>
+          \[ \mathrm{C(s)} + \mathrm{H_2O(g)} \xrightarrow{1270\,\mathrm{K}} \mathrm{CO(g)} + \mathrm{H_2(g)} \quad (\text{water gas / syngas}) \]
+          \[ \mathrm{CH_4(g)} + \mathrm{H_2O(g)} \xrightarrow{1270\,\mathrm{K},\,\mathrm{Ni}} \mathrm{CO(g)} + 3\mathrm{H_2(g)} \]
+          To maximize \(\mathrm{H_2}\) yield, \(\mathrm{CO}\) is converted via the <strong>water-gas shift reaction</strong>:
+          \[ \mathrm{CO(g)} + \mathrm{H_2O(g)} \xrightarrow{673\,\mathrm{K},\,\mathrm{FeCrO_4}} \mathrm{CO_2(g)} + \mathrm{H_2(g)} \]
+          The \(\mathrm{CO_2}\) is then scrubbed out using sodium arsenite solution or water under pressure.</li>
+      </ul>
+
+      <p><strong>Physical and Chemical Properties:</strong> Dihydrogen is a colorless, odorless, tasteless, combustible gas with very low water solubility and the lowest density of any gas. Because of its high \(\mathrm{H-H}\) bond dissociation enthalpy (\(435.88\,\mathrm{kJ\,mol^{-1}}\)), \(\mathrm{H_2}\) is kinetically inert at \(298\,\mathrm{K}\) and requires heat, light, or a catalyst:</p>
+      <ul>
+        <li><strong>With halogens:</strong> \(\mathrm{H_2} + \mathrm{X_2} \rightarrow 2\mathrm{HX}\). Reactivity order: \(\mathrm{F_2}\) (explosive even in dark) \(&gt; \mathrm{Cl_2}\) (requires sunlight) \(&gt; \mathrm{Br_2}\) (requires heating) \(&gt; \mathrm{I_2}\) (requires catalyst, reversible).</li>
+        <li><strong>With \(\mathrm{O_2}\):</strong> \(2\mathrm{H_2(g)} + \mathrm{O_2(g)} \rightarrow 2\mathrm{H_2O(l)}\), \(\Delta H^\circ = -285.9\,\mathrm{kJ\,mol^{-1}}\) of \(\mathrm{H_2O(l)}\).</li>
+        <li><strong>With \(\mathrm{N_2}\) (Haber process):</strong> \(\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightleftharpoons 2\mathrm{NH_3(g)}\) at \(673\,\mathrm{K}\), \(200\,\mathrm{atm}\), \(\mathrm{Fe}\) catalyst with \(\mathrm{Mo}\) promoter.</li>
+        <li><strong>Reduction of metal oxides:</strong> Reduces oxides of metals less electropositive than iron (e.g., \(\mathrm{CuO, PbO, Fe_3O_4}\) at high \(T\)): \(\mathrm{CuO(s)} + \mathrm{H_2(g)} \rightarrow \mathrm{Cu(s)} + \mathrm{H_2O(g)}\).</li>
+        <li><strong>Organic reactions:</strong> Hydrogenation of vegetable oils using \(\mathrm{Ni}\) catalyst; hydroformylation of alkenes with \(\mathrm{CO}+\mathrm{H_2}\) to aldehydes; methanol synthesis: \(\mathrm{CO(g)} + 2\mathrm{H_2(g)} \xrightarrow{\mathrm{Co}} \mathrm{CH_3OH(l)}\).</li>
+      </ul>
+      <p><strong>Uses:</strong> Manufacture of \(\mathrm{NH_3}\), \(\mathrm{CH_3OH}\), \(\mathrm{HCl}\), and vanaspati fat; oxy-hydrogen torch (\(\approx 3000\,\mathrm{K}\)) for cutting and welding; liquid \(\mathrm{H_2}\) rocket propellant; and fuel cells.</p>
+    </article>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <span class="example-label">Worked Example 2 — Syngas &amp; Water-Gas Shift Stoichiometry</span>
+      <p><strong>Problem:</strong> Suppose \(100\,\mathrm{L}\) of \(\mathrm{CH_4(g)}\) measured at \(1\,\mathrm{atm}\) and \(273\,\mathrm{K}\) undergoes complete steam reforming over \(\mathrm{Ni}\) at \(1270\,\mathrm{K}\), followed by complete water-gas shift reaction over \(\mathrm{FeCrO_4}\) at \(673\,\mathrm{K}\). Calculate the maximum volume of \(\mathrm{H_2(g)}\) obtainable at \(1\,\mathrm{atm}\) and \(273\,\mathrm{K}\) after \(\mathrm{CO_2}\) removal.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Step 1 (Steam reforming): \(\mathrm{CH_4(g)} + \mathrm{H_2O(g)} \rightarrow \mathrm{CO(g)} + 3\mathrm{H_2(g)}\). Thus \(100\,\mathrm{L}\) of \(\mathrm{CH_4}\) produces \(100\,\mathrm{L}\) of \(\mathrm{CO}\) and \(300\,\mathrm{L}\) of \(\mathrm{H_2}\).</p>
+      <p>Step 2 (Water-gas shift): \(\mathrm{CO(g)} + \mathrm{H_2O(g)} \rightarrow \mathrm{CO_2(g)} + \mathrm{H_2(g)}\). The \(100\,\mathrm{L}\) of \(\mathrm{CO}\) yields an additional \(100\,\mathrm{L}\) of \(\mathrm{H_2}\).</p>
+      <p>Overall equation: \(\mathrm{CH_4(g)} + 2\mathrm{H_2O(g)} \rightarrow \mathrm{CO_2(g)} + 4\mathrm{H_2(g)}\).</p>
+      <p>Total volume of \(\mathrm{H_2(g)} = 300\,\mathrm{L} + 100\,\mathrm{L} = 400\,\mathrm{L}\).</p>
+    </div>
+
+    <h2>2. Hydrides: Ionic, Covalent, and Interstitial</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.1 Classification, Structure, and Reactivity of Hydrides</h3>
+      <p>Binary compounds of hydrogen with other elements (\(\mathrm{EH}_x\)) fall into three principal classes based on bonding and electronic structure:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Ionic (Saline) Hydrides</th>
+            <th>Covalent (Molecular) Hydrides</th>
+            <th>Metallic (Interstitial) Hydrides</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Elements involved</td>
+            <td>s-block (Group 1; Group 2: \(\mathrm{Ca, Sr, Ba}\))</td>
+            <td>p-block elements (plus \(\mathrm{Be, Mg}\))</td>
+            <td>d-block (Groups 3, 4, 5; \(\mathrm{Cr}\); \(\mathrm{Ni, Pd}\)) and f-block</td>
+          </tr>
+          <tr>
+            <td>Bonding &amp; stoichiometry</td>
+            <td>Ionic (\(\mathrm{M^+H^-}\)), stoichiometric; \(\mathrm{LiH, BeH_2, MgH_2}\) have significant covalent character</td>
+            <td>Covalent, discrete molecules or polymeric chains (\(\mathrm{(BeH_2)_n}\))</td>
+            <td>Metallic / delocalized; non-stoichiometric (e.g., \(\mathrm{LaH_{2.87}}, \mathrm{TiH_{1.5-1.8}}, \mathrm{PdH_{0.6-0.8}}\))</td>
+          </tr>
+          <tr>
+            <td>Physical state &amp; conductivity</td>
+            <td>Crystalline, high m.p.; conduct only when molten (\(\mathrm{H_2}\) at <strong>anode</strong>)</td>
+            <td>Volatile gases/liquids/low-m.p. solids; non-conductors</td>
+            <td>Metallic luster, conduct heat/electricity (often less than parent metal)</td>
+          </tr>
+          <tr>
+            <td>Density vs parent metal</td>
+            <td>Higher than parent metal (e.g., \(\mathrm{LiH}\): \(0.78\) vs \(\mathrm{Li}\): \(0.53\,\mathrm{g\,cm^{-3}}\))</td>
+            <td>Not applicable</td>
+            <td>Lower than parent metal due to lattice expansion</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Subclasses of Covalent Hydrides:</strong></p>
+      <ul>
+        <li><strong>Electron-deficient (Group 13):</strong> \(\mathrm{B_2H_6}\), \(\mathrm{(AlH_3)_n}\). Have fewer than 8 valence electrons around the central atom; act as <strong>Lewis acids</strong> and form \(3\mathrm{c}\text{–}2\mathrm{e}^-\) bridging bonds (banana bonds in diborane).</li>
+        <li><strong>Electron-precise (Group 14):</strong> \(\mathrm{CH_4, SiH_4, GeH_4, SnH_4}\). Exactly 8 valence electrons in tetrahedral geometry; neither strong Lewis acids nor bases (though \(\mathrm{SiH_4}\) can expand its octet in reactions with strong nucleophiles).</li>
+        <li><strong>Electron-rich (Groups 15, 16, 17):</strong> \(\mathrm{NH_3, H_2O, HF}\), etc. Possess lone pairs and act as <strong>Lewis bases</strong>. Strong intermolecular hydrogen bonding in \(\mathrm{NH_3, H_2O, HF}\) causes anomalously high boiling points compared to heavier congeners.</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>The Hydride Gap:</strong> Transition metals of <strong>Groups 7, 8, and 9</strong> (\(\mathrm{Mn, Tc, Re; Fe, Ru, Os; Co, Rh, Ir}\)) do not form stable binary hydrides at ordinary pressures. In Group 6, only \(\mathrm{Cr}\) forms a hydride (\(\mathrm{CrH}\)). Palladium (\(\mathrm{Pd}\), Group 10) is exceptional for absorbing large volumes of \(\mathrm{H_2}\) reversibly.
+      </div>
+
+      <p><strong>Key Reactions of Ionic Hydrides:</strong></p>
+      <ul>
+        <li><strong>Violent hydrolysis:</strong> \(\mathrm{NaH(s)} + \mathrm{H_2O(l)} \rightarrow \mathrm{NaOH(aq)} + \mathrm{H_2(g)}\uparrow\). Note that \(\mathrm{LiH}\) is unreactive toward \(\mathrm{O_2}\) or \(\mathrm{Cl_2}\) at moderate temperatures and is used to synthesize complex hydrides:
+          \[ 8\mathrm{LiH} + \mathrm{Al_2Cl_6} \xrightarrow{\text{ether}} 2\mathrm{LiAlH_4} + 6\mathrm{LiCl}, \qquad 2\mathrm{LiH} + \mathrm{B_2H_6} \xrightarrow{\text{ether}} 2\mathrm{LiBH_4} \]
+        </li>
+        <li><strong>Molten electrolysis:</strong> \(2\mathrm{H^-(l)} \rightarrow \mathrm{H_2(g)} + 2\mathrm{e^-}\) at the <strong>anode</strong> (proving the existence of the \(\mathrm{H^-}\) hydride ion).</li>
+      </ul>
+    </article>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <span class="example-label">Worked Example 3 — Hydride Classification and Electrolysis</span>
+      <p><strong>Problem:</strong> Identify the hydride class for \(\mathrm{BeH_2}\), \(\mathrm{CaH_2}\), and \(\mathrm{ZrH_{1.6}}\). Predict what happens when (a) molten \(\mathrm{CaH_2}\) is electrolyzed, and (b) \(\mathrm{CaH_2}\) is added to \(\mathrm{D_2O}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>\(\mathrm{BeH_2}\) is a polymeric <strong>covalent</strong> (electron-deficient) hydride; \(\mathrm{CaH_2}\) is an <strong>ionic (saline)</strong> hydride; \(\mathrm{ZrH_{1.6}}\) is a <strong>metallic (interstitial)</strong> non-stoichiometric hydride.</p>
+      <p>(a) In molten \(\mathrm{CaH_2}\) (\(\mathrm{Ca^{2+}} + 2\mathrm{H^-}\)), \(\mathrm{Ca}\) deposits at the cathode (\(\mathrm{Ca^{2+}} + 2\mathrm{e^-} \rightarrow \mathrm{Ca}\)) while \(\mathrm{H_2(g)}\) is liberated at the <strong>anode</strong> (\(2\mathrm{H^-} \rightarrow \mathrm{H_2} + 2\mathrm{e^-}\)).</p>
+      <p>(b) \(\mathrm{H^-}\) abstracts \(\mathrm{D^+}\) from \(\mathrm{D_2O}\) to produce \(\mathrm{HD(g)}\) exclusively:
+        \[ \mathrm{CaH_2(s)} + 2\mathrm{D_2O(l)} \longrightarrow \mathrm{Ca(OD)_2(aq)} + 2\mathrm{HD(g)}\uparrow \]
+      </p>
+    </div>
+
+    <h2>3. Water and Heavy Water</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.1 Structure, Ice Network, and Physical Properties of \(\mathrm{H_2O}\) vs \(\mathrm{D_2O}\)</h3>
+      <p>In the gas phase, \(\mathrm{H_2O}\) is a bent molecule (\(C_{2v}\)) with \(sp^3\)-hybridized oxygen, an \(\mathrm{O-H}\) bond length of \(95.7\,\mathrm{pm}\), and an \(\mathrm{H-O-H}\) bond angle of \(104.5^\circ\) (compressed from \(109.5^\circ\) because lone-pair–lone-pair repulsion exceeds bond-pair–bond-pair repulsion). Its high dipole moment (\(1.85\,\mathrm{D}\)) and ability to form up to four hydrogen bonds per molecule govern its condensed-phase anomalies.</p>
+
+      <p><strong>Structure of Ice:</strong> Crystalline ice (ice \(I_h\)) forms a three-dimensional hexagonal network in which each oxygen atom is tetrahedrally surrounded by four other oxygen atoms at \(276\,\mathrm{pm}\)—two via covalent \(\mathrm{O-H}\) bonds and two via hydrogen bonds. This open, cage-like lattice leaves large empty voids, making ice (\(0.917\,\mathrm{g\,cm^{-3}}\) at \(0^\circ\mathrm{C}\)) less dense than liquid water. Upon melting, some hydrogen bonds break and the lattice partially collapses, increasing density until thermal expansion dominates above \(3.98^\circ\mathrm{C}\) (\(\approx 4^\circ\mathrm{C}\)). For \(\mathrm{D_2O}\), maximum density occurs at \(11.6^\circ\mathrm{C}\).</p>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bent water molecule and tetrahedral hydrogen bonding in ice">
+          <!-- Left: H2O Molecule -->
+          <rect x="12" y="12" width="275" height="206" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="150" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Gas-Phase H₂O Molecule</text>
+          <!-- O atom -->
+          <circle cx="150" cy="110" r="18" fill="#2563EB"/>
+          <text x="150" y="115" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+          <!-- H atoms -->
+          <line x1="136" y1="122" x2="95" y2="165" stroke="#1E293B" stroke-width="3"/>
+          <line x1="164" y1="122" x2="205" y2="165" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="88" cy="172" r="13" fill="#0D9488"/>
+          <text x="88" y="177" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+          <circle cx="212" cy="172" r="13" fill="#0D9488"/>
+          <text x="212" y="177" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+          <!-- Angle arc -->
+          <path d="M 122 140 A 38 38 0 0 0 178 140" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="150" y="162" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">104.5°</text>
+          <text x="95" y="138" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">95.7 pm</text>
+          <!-- Lone pairs -->
+          <circle cx="137" cy="83" r="3" fill="#64748B"/>
+          <circle cx="145" cy="81" r="3" fill="#64748B"/>
+          <circle cx="155" cy="81" r="3" fill="#64748B"/>
+          <circle cx="163" cy="83" r="3" fill="#64748B"/>
+          <text x="150" y="68" font-family="sans-serif" font-size="11" fill="#64748B" text-anchor="middle">2 lone pairs</text>
+
+          <!-- Right: Tetrahedral H-bonding in Ice -->
+          <rect x="305" y="12" width="323" height="206" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="466" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B" text-anchor="middle">Tetrahedral H-Bonding in Ice</text>
+          <!-- Central O -->
+          <circle cx="466" cy="122" r="14" fill="#2563EB"/>
+          <text x="466" y="127" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+          <!-- Top O (H-bond) -->
+          <line x1="466" y1="108" x2="466" y2="84" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="466" cy="74" r="9" fill="#0D9488"/>
+          <text x="466" y="78" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+          <line x1="466" y1="65" x2="466" y2="54" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="466" cy="48" r="10" fill="#2563EB"/>
+          <text x="466" y="52" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+          <!-- Bottom-left O (covalent H then H-bond) -->
+          <line x1="454" y1="130" x2="424" y2="152" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="417" cy="157" r="9" fill="#0D9488"/>
+          <text x="417" y="161" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+          <line x1="409" y1="163" x2="383" y2="181" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="375" cy="187" r="10" fill="#2563EB"/>
+          <text x="375" y="191" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+          <!-- Bottom-right O (covalent H then H-bond) -->
+          <line x1="478" y1="130" x2="508" y2="152" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="515" cy="157" r="9" fill="#0D9488"/>
+          <text x="515" y="161" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+          <line x1="523" y1="163" x2="549" y2="181" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="557" cy="187" r="10" fill="#2563EB"/>
+          <text x="557" y="191" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+          <!-- Legend -->
+          <line x1="322" y1="74" x2="350" y2="74" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="356" y="78" font-family="sans-serif" font-size="10" fill="#334155">Covalent</text>
+          <line x1="322" y1="92" x2="350" y2="92" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="356" y="96" font-family="sans-serif" font-size="10" fill="#334155">H-bond</text>
+          <text x="556" y="96" font-family="sans-serif" font-size="10" fill="#475569" text-anchor="middle">O···O = 276 pm</text>
+        </svg>
+        <div class="svg-caption">Figure 1: Bent geometry of gaseous \(\mathrm{H_2O}\) (left) and tetrahedral hydrogen-bonded coordination in crystalline ice (right).</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Physical Property</th>
+            <th>Ordinary Water (\(\mathrm{H_2O}\))</th>
+            <th>Heavy Water (\(\mathrm{D_2O}\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Molecular mass (\(\mathrm{g\,mol^{-1}}\))</td>
+            <td>\(18.015\)</td>
+            <td>\(20.028\)</td>
+          </tr>
+          <tr>
+            <td>Melting point (\(\mathrm{K}\))</td>
+            <td>\(273.15\) (\(0.00^\circ\mathrm{C}\))</td>
+            <td>\(276.97\) (\(3.82^\circ\mathrm{C}\))</td>
+          </tr>
+          <tr>
+            <td>Boiling point (\(\mathrm{K}\))</td>
+            <td>\(373.15\) (\(100.00^\circ\mathrm{C}\))</td>
+            <td>\(374.57\) (\(101.42^\circ\mathrm{C}\))</td>
+          </tr>
+          <tr>
+            <td>Density at \(298\,\mathrm{K}\) (\(\mathrm{g\,cm^{-3}}\))</td>
+            <td>\(0.997\)</td>
+            <td>\(1.104\)</td>
+          </tr>
+          <tr>
+            <td>Temperature of max density (\(^\circ\mathrm{C}\))</td>
+            <td>\(3.98\)</td>
+            <td>\(11.6\)</td>
+          </tr>
+          <tr>
+            <td>Dielectric constant at \(298\,\mathrm{K}\)</td>
+            <td>\(78.39\)</td>
+            <td>\(78.06\)</td>
+          </tr>
+          <tr>
+            <td>Ionic product \(K_w\) at \(298\,\mathrm{K}\)</td>
+            <td>\(1.00 \times 10^{-14}\)</td>
+            <td>\(1.95 \times 10^{-15}\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Because \(\mathrm{D_2O}\) has a slightly lower dielectric constant and stronger hydrogen bonds, ionic salts are generally less soluble in \(\mathrm{D_2O}\) than in \(\mathrm{H_2O}\).</p>
+    </article>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.2 Chemical Properties of Water, Hardness Removal, and Heavy Water</h3>
+      <p><strong>Chemical Properties of Water:</strong></p>
+      <ul>
+        <li><strong>Amphoteric (Brønsted–Lowry) behavior:</strong> Acts as a base with strong acids (\(\mathrm{HCl} + \mathrm{H_2O} \rightarrow \mathrm{H_3O^+} + \mathrm{Cl^-}\)) and as an acid with bases (\(\mathrm{NH_3} + \mathrm{H_2O} \rightleftharpoons \mathrm{NH_4^+} + \mathrm{OH^-}\)). Auto-ionization: \(2\mathrm{H_2O} \rightleftharpoons \mathrm{H_3O^+} + \mathrm{OH^-}\).</li>
+        <li><strong>Redox reactions:</strong> Reduced to \(\mathrm{H_2}\) by active metals (\(2\mathrm{Na} + 2\mathrm{H_2O} \rightarrow 2\mathrm{NaOH} + \mathrm{H_2}\)) and oxidized to \(\mathrm{O_2}\) by \(\mathrm{F_2}\) (\(2\mathrm{F_2} + 2\mathrm{H_2O} \rightarrow 4\mathrm{HF} + \mathrm{O_2}\)) or in photosynthesis.</li>
+        <li><strong>Hydrolysis:</strong> Covalent halides and oxides hydrolyze cleanly:
+          \[ \mathrm{SiCl_4} + 2\mathrm{H_2O} \longrightarrow \mathrm{SiO_2} + 4\mathrm{HCl}, \qquad \mathrm{P_4O_{10}} + 6\mathrm{H_2O} \longrightarrow 4\mathrm{H_3PO_4} \]
+          Ionic carbides and nitrides yield characteristic gases: \(\mathrm{CaC_2} + 2\mathrm{H_2O} \rightarrow \mathrm{C_2H_2} + \mathrm{Ca(OH)_2}\), \(\mathrm{Al_4C_3} + 12\mathrm{H_2O} \rightarrow 3\mathrm{CH_4} + 4\mathrm{Al(OH)_3}\), \(\mathrm{Mg_3N_2} + 6\mathrm{H_2O} \rightarrow 3\mathrm{Mg(OH)_2} + 2\mathrm{NH_3}\).</li>
+        <li><strong>Hydrate formation:</strong> Water binds in salts as coordinated water (\(\mathrm{[Cr(H_2O)_6]^{3+}3Cl^-}\)), interstitial water (\(\mathrm{BaCl_2\cdot 2H_2O}\)), or hydrogen-bonded water (e.g., the fifth \(\mathrm{H_2O}\) in \(\mathrm{[Cu(H_2O)_4]SO_4\cdot H_2O}\)).</li>
+      </ul>
+
+      <p><strong>Hard and Soft Water:</strong> Hardness is caused by dissolved \(\mathrm{Ca^{2+}}\) and \(\mathrm{Mg^{2+}}\) ions, which precipitate soap (sodium stearate) as insoluble scum. Hardness is expressed in parts per million (\(\mathrm{ppm}\)) of equivalent \(\mathrm{CaCO_3}\):</p>
+      <div class="formula-box">
+        \[ \text{Hardness (ppm of }\mathrm{CaCO_3}\text{)} = \frac{\text{Mass of equivalent }\mathrm{CaCO_3}\text{ (g)}}{\text{Mass of water sample (g)}} \times 10^6 \]
+      </div>
+      <ul>
+        <li><strong>Temporary hardness</strong> (due to \(\mathrm{Ca(HCO_3)_2}\) and \(\mathrm{Mg(HCO_3)_2}\)): Removed by <strong>boiling</strong> (\(\mathrm{Ca(HCO_3)_2} \rightarrow \mathrm{CaCO_3}\downarrow + \mathrm{H_2O} + \mathrm{CO_2}\uparrow\); note \(\mathrm{Mg(HCO_3)_2}\) precipitates \(\mathrm{Mg(OH)_2}\downarrow\) because \(K_{sp}(\mathrm{Mg(OH)_2}) &lt; K_{sp}(\mathrm{MgCO_3})\)) or by <strong>Clark's method</strong> using calculated slaked lime \(\mathrm{Ca(OH)_2}\):
+          \[ \mathrm{Ca(HCO_3)_2} + \mathrm{Ca(OH)_2} \longrightarrow 2\mathrm{CaCO_3}\downarrow + 2\mathrm{H_2O} \]
+        </li>
+        <li><strong>Permanent hardness</strong> (due to \(\mathrm{CaCl_2, MgCl_2, CaSO_4, MgSO_4}\)): Removed by (i) <strong>washing soda</strong> (\(\mathrm{Na_2CO_3}\)) precipitating \(\mathrm{MCO_3}\); (ii) <strong>Calgon's method</strong> using sodium hexametaphosphate \(\mathrm{Na_6P_6O_{18}}\) (\(\mathrm{Na_2[Na_4(PO_3)_6]}\)), which sequesters \(\mathrm{Ca^{2+}/Mg^{2+}}\) in a soluble anionic complex \(\mathrm{[Na_2Ca(PO_3)_6]^{2-}}\); (iii) <strong>ion-exchange (zeolite/permutit)</strong> \(\mathrm{NaAlSiO_4}\); and (iv) <strong>synthetic resins</strong> (cation exchanger \(\mathrm{R-SO_3H}\) followed by anion exchanger \(\mathrm{R-NH_3^+OH^-}\)) producing completely deionized water.</li>
+      </ul>
+
+      <p><strong>Heavy Water (\(\mathrm{D_2O}\)):</strong> Prepared by exhaustive electrolysis of alkaline water or Girdler-sulfide \(\mathrm{H_2S/H_2O}\) exchange. It undergoes deuterolysis analogous to hydrolysis but at slower rates: \(\mathrm{CaC_2} + 2\mathrm{D_2O} \rightarrow \mathrm{C_2D_2} + \mathrm{Ca(OD)_2}\), \(\mathrm{SO_3} + \mathrm{D_2O} \rightarrow \mathrm{D_2SO_4}\). Used as a neutron moderator and coolant in nuclear reactors and as an isotopic tracer in reaction mechanisms.</p>
+    </article>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <span class="example-label">Worked Example 4 — Degree of Hardness in ppm of \(\mathrm{CaCO_3}\)</span>
+      <p><strong>Problem:</strong> A \(1.0\,\mathrm{L}\) sample of hard water (density \(1.0\,\mathrm{g\,mL^{-1}}\)) contains \(16.2\,\mathrm{mg}\) of \(\mathrm{Ca(HCO_3)_2}\) and \(12.0\,\mathrm{mg}\) of \(\mathrm{MgSO_4}\). Calculate the total hardness in \(\mathrm{ppm}\) of \(\mathrm{CaCO_3}\). (Molar masses: \(\mathrm{Ca(HCO_3)_2} = 162\,\mathrm{g\,mol^{-1}}\), \(\mathrm{MgSO_4} = 120\,\mathrm{g\,mol^{-1}}\), \(\mathrm{CaCO_3} = 100\,\mathrm{g\,mol^{-1}}\).)</p>
+      <p><strong>Solution:</strong></p>
+      <p>Moles of \(\mathrm{Ca(HCO_3)_2} = \dfrac{16.2 \times 10^{-3}\,\mathrm{g}}{162\,\mathrm{g\,mol^{-1}}} = 1.0 \times 10^{-4}\,\mathrm{mol}\).</p>
+      <p>Moles of \(\mathrm{MgSO_4} = \dfrac{12.0 \times 10^{-3}\,\mathrm{g}}{120\,\mathrm{g\,mol^{-1}}} = 1.0 \times 10^{-4}\,\mathrm{mol}\).</p>
+      <p>Each mole of \(\mathrm{Ca^{2+}}\) or \(\mathrm{Mg^{2+}}\) is equivalent to \(1\,\mathrm{mol}\) of \(\mathrm{CaCO_3}\). Total moles of equivalent \(\mathrm{CaCO_3} = 2.0 \times 10^{-4}\,\mathrm{mol}\).</p>
+      <p>Mass of equivalent \(\mathrm{CaCO_3} = 2.0 \times 10^{-4}\,\mathrm{mol} \times 100\,\mathrm{g\,mol^{-1}} = 0.020\,\mathrm{g}\).</p>
+      <p>Mass of \(1.0\,\mathrm{L}\) water \(= 1000\,\mathrm{g}\). Therefore:
+        \[ \text{Hardness} = \frac{0.020\,\mathrm{g}}{1000\,\mathrm{g}} \times 10^6 = 20\,\mathrm{ppm} \]
+      </p>
+    </div>
+
+    <h2>4. Hydrogen Peroxide (\(\mathrm{H_2O_2}\))</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4.1 Preparation, Open-Book Structure, Concentration &amp; Storage</h3>
+      <p><strong>Preparation:</strong></p>
+      <ul>
+        <li><strong>Laboratory method:</strong> Acidifying hydrated barium peroxide paste (\(\mathrm{BaO_2\cdot 8H_2O}\)) with ice-cold dilute \(\mathrm{H_2SO_4}\) and filtering off \(\mathrm{BaSO_4}\):
+          \[ \mathrm{BaO_2\cdot 8H_2O(s)} + \mathrm{H_2SO_4(aq)} \longrightarrow \mathrm{BaSO_4(s)}\downarrow + \mathrm{H_2O_2(aq)} + 8\mathrm{H_2O(l)} \]
+          Hydrated \(\mathrm{BaO_2\cdot 8H_2O}\) is essential because anhydrous \(\mathrm{BaO_2}\) gets coated by insoluble \(\mathrm{BaSO_4}\), halting the reaction. Often \(\mathrm{H_3PO_4}\) is preferred over \(\mathrm{H_2SO_4}\) because \(\mathrm{H_2SO_4}\) catalyzes \(\mathrm{H_2O_2}\) decomposition.</li>
+        <li><strong>Electrolytic peroxodisulfate route:</strong> Electrolysis of \(50\%\) \(\mathrm{H_2SO_4}\) (or acidified \(\mathrm{(NH_4)_2SO_4}\)) at high current density produces peroxodisulfate at the anode, which upon vacuum distillation with water yields \(\mathrm{H_2O_2}\):
+          \[ 2\mathrm{HSO_4^-} \xrightarrow{\text{electrolysis}} \mathrm{S_2O_8^{2-}} + 2\mathrm{H^+} + 2\mathrm{e^-}, \qquad \mathrm{H_2S_2O_8} + 2\mathrm{H_2O} \longrightarrow 2\mathrm{H_2SO_4} + \mathrm{H_2O_2} \]
+          (Replacing \(\mathrm{H_2O}\) with \(\mathrm{D_2O}\) and using \(\mathrm{K_2S_2O_8}\) gives \(\mathrm{D_2O_2}\).)</li>
+        <li><strong>Industrial auto-oxidation process:</strong> Cyclic oxidation of 2-ethylanthraquinol in an organic solvent by air (\(\mathrm{O_2}\)) gives \(\mathrm{H_2O_2}\) and 2-ethylanthraquinone; the quinone is hydrogenated back over \(\mathrm{Pd}\) catalyst.</li>
+      </ul>
+
+      <p><strong>Structure:</strong> \(\mathrm{H_2O_2}\) has a non-planar <strong>open-book</strong> geometry that minimizes lone-pair–lone-pair repulsion between the two oxygen atoms. Intermolecular hydrogen bonding in the solid phase alters the dihedral angle significantly:</p>
+      <ul>
+        <li><strong>Gas phase:</strong> \(\mathrm{O-O} = 147.5\,\mathrm{pm}\), \(\mathrm{O-H} = 95.0\,\mathrm{pm}\), \(\angle\mathrm{H-O-O} = 94.8^\circ\), dihedral angle \(= 111.5^\circ\).</li>
+        <li><strong>Solid phase (\(110\,\mathrm{K}\)):</strong> \(\mathrm{O-O} = 145.8\,\mathrm{pm}\), \(\mathrm{O-H} = 98.8\,\mathrm{pm}\), \(\angle\mathrm{H-O-O} = 101.9^\circ\), dihedral angle \(= 90.2^\circ\).</li>
+      </ul>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Non-planar open-book structure of hydrogen peroxide">
+          <!-- Open book planes -->
+          <polygon points="150,45 230,75 230,155 150,125" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+          <polygon points="230,75 335,45 335,125 230,155" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+          <!-- O-O axis -->
+          <line x1="230" y1="75" x2="230" y2="155" stroke="#1E293B" stroke-width="3"/>
+          <!-- O atoms -->
+          <circle cx="230" cy="75" r="12" fill="#2563EB"/>
+          <text x="230" y="79" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+          <circle cx="230" cy="155" r="12" fill="#2563EB"/>
+          <text x="230" y="159" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+          <!-- H atoms -->
+          <line x1="220" y1="80" x2="172" y2="62" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="165" cy="60" r="9" fill="#0D9488"/>
+          <text x="165" y="64" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+
+          <line x1="240" y1="150" x2="305" y2="112" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="312" cy="108" r="9" fill="#0D9488"/>
+          <text x="312" y="112" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+
+          <!-- Annotations -->
+          <text x="200" y="118" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">O-O = 147.5 pm</text>
+          <text x="165" y="42" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">O-H = 95.0 pm</text>
+          <text x="355" y="88" font-family="sans-serif" font-size="11" fill="#1D4ED8">Dihedral angle</text>
+          <text x="355" y="103" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">111.5° (gas)</text>
+          <text x="355" y="118" font-family="sans-serif" font-size="11" fill="#0F766E">90.2° (solid)</text>
+          <text x="95" y="100" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">∠H-O-O = 94.8°</text>
+        </svg>
+        <div class="svg-caption">Figure 2: Non-planar open-book geometry of \(\mathrm{H_2O_2}\) showing the dihedral angle between the two \(\mathrm{H-O-O}\) planes.</div>
+      </div>
+
+      <p><strong>Volume Strength &amp; Concentration:</strong> A "\(V\)-volume" \(\mathrm{H_2O_2}\) solution means \(1\,\mathrm{L}\) of the solution decomposes completely to give \(V\,\mathrm{L}\) of \(\mathrm{O_2(g)}\) at STP:
+        \[ 2\mathrm{H_2O_2(aq)} \longrightarrow 2\mathrm{H_2O(l)} + \mathrm{O_2(g)} \]
+      Since \(2\,\mathrm{mol}\) of \(\mathrm{H_2O_2}\) produce \(1\,\mathrm{mol}\) of \(\mathrm{O_2}\) (\(22.4\,\mathrm{L}\) at \(0^\circ\mathrm{C}, 1\,\mathrm{atm}\); or \(22.7\,\mathrm{L}\) at \(0^\circ\mathrm{C}, 1\,\mathrm{bar}\)), a \(1\,\mathrm{M}\) solution produces \(11.2\,\mathrm{L}\) of \(\mathrm{O_2}\) per liter at \(1\,\mathrm{atm}\) STP. Using \(N = 2M\) (as redox \(n\)-factor of \(\mathrm{H_2O_2}\) is \(2\)):</p>
+      <div class="formula-box">
+        \[ V = 11.2 \times M = 5.6 \times N \quad (\text{at } 1\,\mathrm{atm},\, 273\,\mathrm{K}); \qquad \%\text{ (w/v)} = \frac{M \times 34}{10} = \frac{V \times 34}{112} \]
+      </div>
+
+      <p><strong>Storage:</strong> \(\mathrm{H_2O_2}\) decomposes slowly on exposure to light, heat, rough glass surfaces, dust, or trace transition-metal ions. It is stored in wax-lined glass or dark plastic bottles with stabilizers such as urea, \(\mathrm{H_3PO_4}\), or acetanilide.</p>
+    </article>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <span class="example-label">Worked Example 5 — Volume Strength and Redox Titration</span>
+      <p><strong>Problem:</strong> A \(20.0\,\mathrm{mL}\) sample of \(\mathrm{H_2O_2}\) solution requires \(25.0\,\mathrm{mL}\) of \(0.040\,\mathrm{M}\) \(\mathrm{KMnO_4}\) in acidic medium for complete oxidation. Calculate the molarity and volume strength (at \(1\,\mathrm{atm}, 273\,\mathrm{K}\)) of the \(\mathrm{H_2O_2}\) solution.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Balanced ionic equation: \(2\mathrm{MnO_4^-} + 5\mathrm{H_2O_2} + 6\mathrm{H^+} \rightarrow 2\mathrm{Mn^{2+}} + 5\mathrm{O_2} + 8\mathrm{H_2O}\).</p>
+      <p>Equating gram-equivalents (\(n\)-factor of \(\mathrm{MnO_4^-} = 5\), \(n\)-factor of \(\mathrm{H_2O_2} = 2\)):
+        \[ 2 \times M_{\mathrm{H_2O_2}} \times 20.0\,\mathrm{mL} = 5 \times 0.040\,\mathrm{M} \times 25.0\,\mathrm{mL} \]
+        \[ 40.0\,M_{\mathrm{H_2O_2}} = 5.0 \implies M_{\mathrm{H_2O_2}} = 0.125\,\mathrm{M} \]
+      </p>
+      <p>Volume strength \(V = 11.2 \times 0.125 = 1.4\,\mathrm{V}\).</p>
+    </div>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4.2 Reactions and Uses of Hydrogen Peroxide</h3>
+      <p>In \(\mathrm{H_2O_2}\), oxygen has an intermediate oxidation state of \(-1\) (between \(0\) in \(\mathrm{O_2}\) and \(-2\) in \(\mathrm{H_2O}\)). Consequently, \(\mathrm{H_2O_2}\) acts as both an <strong>oxidizing agent</strong> and a <strong>reducing agent</strong> in acidic and basic media, and also behaves as a very weak dibasic acid (\(K_{a1} \approx 2.4 \times 10^{-12}\)).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Medium</th>
+            <th>As Oxidizing Agent (\(\mathrm{O}^{-1} \rightarrow \mathrm{O}^{-2}\))</th>
+            <th>As Reducing Agent (\(\mathrm{O}^{-1} \rightarrow \mathrm{O}^0\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Acidic</strong></td>
+            <td>
+              \(\mathrm{H_2O_2} + 2\mathrm{H^+} + 2\mathrm{e^-} \rightarrow 2\mathrm{H_2O}\) (\(E^\circ = +1.77\,\mathrm{V}\))<br/>
+              \(2\mathrm{Fe^{2+}} + \mathrm{H_2O_2} + 2\mathrm{H^+} \rightarrow 2\mathrm{Fe^{3+}} + 2\mathrm{H_2O}\)<br/>
+              \(\mathrm{PbS} + 4\mathrm{H_2O_2} \rightarrow \mathrm{PbSO_4} + 4\mathrm{H_2O}\) (restoring blackened paintings)
+            </td>
+            <td>
+              \(\mathrm{H_2O_2} \rightarrow \mathrm{O_2} + 2\mathrm{H^+} + 2\mathrm{e^-}\) (\(E^\circ = -0.68\,\mathrm{V}\))<br/>
+              \(2\mathrm{MnO_4^-} + 5\mathrm{H_2O_2} + 6\mathrm{H^+} \rightarrow 2\mathrm{Mn^{2+}} + 5\mathrm{O_2} + 8\mathrm{H_2O}\)<br/>
+              \(\mathrm{HOCl} + \mathrm{H_2O_2} \rightarrow \mathrm{H_3O^+} + \mathrm{Cl^-} + \mathrm{O_2}\)
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Basic</strong></td>
+            <td>
+              \(\mathrm{H_2O_2} + 2\mathrm{e^-} \rightarrow 2\mathrm{OH^-}\) (\(E^\circ = +0.88\,\mathrm{V}\))<br/>
+              \(\mathrm{Mn^{2+}} + \mathrm{H_2O_2} + 2\mathrm{OH^-} \rightarrow \mathrm{MnO_2}\downarrow + 2\mathrm{H_2O}\)<br/>
+              \(2\mathrm{Cr(OH)_3} + 3\mathrm{H_2O_2} + 4\mathrm{OH^-} \rightarrow 2\mathrm{CrO_4^{2-}} + 8\mathrm{H_2O}\)
+            </td>
+            <td>
+              \(\mathrm{H_2O_2} + 2\mathrm{OH^-} \rightarrow \mathrm{O_2} + 2\mathrm{H_2O} + 2\mathrm{e^-}\)<br/>
+              \(\mathrm{I_2} + \mathrm{H_2O_2} + 2\mathrm{OH^-} \rightarrow 2\mathrm{I^-} + 2\mathrm{H_2O} + \mathrm{O_2}\)<br/>
+              \(2\mathrm{[Fe(CN)_6]^{3-}} + \mathrm{H_2O_2} + 2\mathrm{OH^-} \rightarrow 2\mathrm{[Fe(CN)_6]^{4-}} + 2\mathrm{H_2O} + \mathrm{O_2}\)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Crucial Mechanistic Fact (\(^{18}\mathrm{O}\) Labeling):</strong> In all reactions where \(\mathrm{H_2O_2}\) acts as a reducing agent (e.g., with \(\mathrm{MnO_4^-}\), \(\mathrm{O_3}\), \(\mathrm{Ag_2O}\), or \(\mathrm{Cl_2}\)), the \(\mathrm{O-O}\) bond remains intact and all evolved \(\mathrm{O_2}\) originates exclusively from \(\mathrm{H_2O_2}\).</p>
+      <p><strong>Chromate Test (\(\mathrm{CrO_5}\)):</strong> Acidified dichromate reacts with \(\mathrm{H_2O_2}\) in ether to form deep-blue chromium pentoxide (\(\mathrm{CrO_5}\)), which has a butterfly structure containing two peroxo (\(-\mathrm{O-O}-\)) linkages and one oxo (\(\mathrm{=O}\)) group, keeping chromium in the \(+6\) oxidation state:
+        \[ \mathrm{Cr_2O_7^{2-}} + 4\mathrm{H_2O_2} + 2\mathrm{H^+} \longrightarrow 2\mathrm{CrO_5} + 5\mathrm{H_2O} \]
+      </p>
+      <p><strong>Uses:</strong> Gentle bleaching agent for hair, silk, wool, and paper pulp; antiseptic (perhydrol, \(\approx 30\%\) w/v); green oxidant in effluent treatment; synthesis of sodium perborate (detergents) and hydroquinone; high-test peroxide in rocket propulsion.</p>
+    </article>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <span class="example-label">Worked Example 6 — Isotopic Labeling and \(\mathrm{CrO_5}\)</span>
+      <p><strong>Problem:</strong> (a) When \(\mathrm{H_2^{18}O_2}\) reacts with \(\mathrm{O_3}\) (unlabeled), what is the isotopic composition of the \(\mathrm{O_2}\) gas evolved? (b) Why does \(\mathrm{CrO_5}\) decompose rapidly in aqueous acid unless extracted into diethyl ether?</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) \(\mathrm{H_2O_2} + \mathrm{O_3} \rightarrow \mathrm{H_2O} + 2\mathrm{O_2}\). Here \(\mathrm{H_2^{18}O_2}\) is oxidized to \(^{18}\mathrm{O_2}\) with its \(\mathrm{O-O}\) bond intact, while \(\mathrm{O_3}\) loses one oxygen atom to \(\mathrm{H_2O}\) and forms one unlabeled \(\mathrm{O_2}\). Thus, an equimolar mixture of \(^{18}\mathrm{O_2}\) and \(^{16}\mathrm{O_2}\) is evolved.</p>
+      <p>(b) In aqueous acid, \(\mathrm{CrO_5}\) is unstable and undergoes internal redox decomposition to \(\mathrm{Cr^{3+}}\) and \(\mathrm{O_2}\): \(4\mathrm{CrO_5} + 12\mathrm{H^+} \rightarrow 4\mathrm{Cr^{3+}} + 7\mathrm{O_2} + 6\mathrm{H_2O}\). Diethyl ether coordinates to the \(\mathrm{Cr(VI)}\) center, stabilizing the blue complex.</p>
+    </div>
+
+    <h2>5. Hydrogen as a Fuel (Hydrogen Economy)</h2>
+
+    <article class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="english" data-syllabus-items="5">
+      <h3>5.1 Energy Density, Fuel Cells, and Storage Challenges</h3>
+      <p>The <strong>hydrogen economy</strong> envisions \(\mathrm{H_2}\) as a clean secondary energy carrier to replace fossil fuels.</p>
+      <ul>
+        <li><strong>Gravimetric energy density:</strong> Combustion of \(\mathrm{H_2(g)}\) releases \(\approx 142\,\mathrm{kJ\,g^{-1}}\) (higher heating value, to \(\mathrm{H_2O(l)}\)), nearly \(3\times\) that of petrol/octane (\(\approx 47\,\mathrm{kJ\,g^{-1}}\)) and \(2.5\times\) that of methane (\(\approx 55\,\mathrm{kJ\,g^{-1}}\)). However, because \(\mathrm{H_2}\) is a low-density gas, its <em>volumetric</em> energy density at \(1\,\mathrm{atm}\) is low, necessitating compression, liquefaction, or solid-state storage.</li>
+        <li><strong>Environmental profile:</strong> Combustion produces only \(\mathrm{H_2O}\), eliminating \(\mathrm{CO_2}\), \(\mathrm{SO_x}\), and soot (though high-temperature air combustion can still form trace \(\mathrm{NO_x}\), which fuel cells avoid).</li>
+        <li><strong>\(\mathrm{H_2\text{–}O_2}\) Fuel Cells:</strong> Convert chemical free energy directly to electrical energy with efficiencies around \(60\text{–}70\%\) (compared to \(25\text{–}35\%\) for internal combustion engines). In an alkaline fuel cell (with \(\mathrm{KOH(aq)}\) electrolyte):
+          \[ \text{Anode: } 2\mathrm{H_2(g)} + 4\mathrm{OH^-(aq)} \longrightarrow 4\mathrm{H_2O(l)} + 4\mathrm{e^-} \]
+          \[ \text{Cathode: } \mathrm{O_2(g)} + 2\mathrm{H_2O(l)} + 4\mathrm{e^-} \longrightarrow 4\mathrm{OH^-(aq)} \]
+          \[ \text{Overall: } 2\mathrm{H_2(g)} + \mathrm{O_2(g)} \longrightarrow 2\mathrm{H_2O(l)} \]
+        </li>
+        <li><strong>Storage &amp; Infrastructure Challenges:</strong> High-pressure cylinders (\(350\text{–}700\,\mathrm{bar}\)) are heavy; liquid \(\mathrm{H_2}\) requires cryogenic insulation at \(20\,\mathrm{K}\); interstitial metal hydrides (e.g., \(\mathrm{LaNi_5H_6}\), \(\mathrm{TiFeH_2}\)) offer safe, reversible solid-state storage but add weight. Hydrogen also has a wide flammability range in air (\(4\%\text{–}75\%\)) and can cause hydrogen embrittlement in steel pipelines.</li>
+      </ul>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 560 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alkaline hydrogen-oxygen fuel cell schematic">
+          <!-- External circuit -->
+          <polyline points="175,36 175,18 385,18 385,36" fill="none" stroke="#1E293B" stroke-width="2"/>
+          <rect x="255" y="8" width="50" height="20" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="280" y="22" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="middle">Load</text>
+          <text x="225" y="14" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">e⁻ →</text>
+
+          <!-- Cell housing -->
+          <rect x="135" y="36" width="290" height="145" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+          <!-- Anode -->
+          <rect x="155" y="46" width="40" height="125" fill="#1E293B" rx="3"/>
+          <text x="175" y="112" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Anode</text>
+          <!-- Electrolyte -->
+          <rect x="195" y="46" width="170" height="125" fill="#CCFBF1"/>
+          <text x="280" y="96" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E" text-anchor="middle">KOH(aq)</text>
+          <text x="280" y="122" font-family="sans-serif" font-size="11" fill="#0F766E" text-anchor="middle">← OH⁻</text>
+          <!-- Cathode -->
+          <rect x="365" y="46" width="40" height="125" fill="#2563EB" rx="3"/>
+          <text x="385" y="112" font-family="sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Cathode</text>
+
+          <!-- Gas inlets and outlets -->
+          <line x1="75" y1="80" x2="148" y2="80" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="148,80 140,75 140,85" fill="#0D9488"/>
+          <text x="70" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E" text-anchor="end">H₂ in</text>
+
+          <line x1="485" y1="80" x2="412" y2="80" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="412,80 420,75 420,85" fill="#2563EB"/>
+          <text x="490" y="84" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="start">O₂ in</text>
+
+          <line x1="155" y1="150" x2="82" y2="150" stroke="#475569" stroke-width="2"/>
+          <polygon points="82,150 90,145 90,155" fill="#475569"/>
+          <text x="76" y="154" font-family="sans-serif" font-size="11" fill="#334155" text-anchor="end">H₂O out</text>
+        </svg>
+        <div class="svg-caption">Figure 3: Schematic of an alkaline \(\mathrm{H_2\text{–}O_2}\) fuel cell showing \(\mathrm{OH^-}\) migration and external electron flow.</div>
+      </div>
+    </article>
+
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+      <span class="example-label">Worked Example 7 — Fuel Cell Charge and Energy Comparison</span>
+      <p><strong>Problem:</strong> An alkaline \(\mathrm{H_2\text{–}O_2}\) fuel cell consumes \(10.0\,\mathrm{g}\) of \(\mathrm{H_2}\) (\(M = 2.0\,\mathrm{g\,mol^{-1}}\)). Assuming \(100\%\) Faradaic efficiency, calculate the total electric charge (in Coulombs) passed through the external circuit. (\(F = 96500\,\mathrm{C\,mol^{-1}}\).)</p>
+      <p><strong>Solution:</strong></p>
+      <p>Moles of \(\mathrm{H_2}\) consumed \(= \dfrac{10.0\,\mathrm{g}}{2.0\,\mathrm{g\,mol^{-1}}} = 5.0\,\mathrm{mol}\).</p>
+      <p>From the anode half-reaction (\(\mathrm{H_2} + 2\mathrm{OH^-} \rightarrow 2\mathrm{H_2O} + 2\mathrm{e^-}\)), each mole of \(\mathrm{H_2}\) releases \(2\,\mathrm{mol}\) of electrons.</p>
+      <p>Moles of electrons \(= 2 \times 5.0 = 10.0\,\mathrm{mol}\).</p>
+      <p>Total charge \(Q = n_e F = 10.0 \times 96500\,\mathrm{C} = 9.65 \times 10^5\,\mathrm{C}\).</p>
+    </div>
+
+    <h2>6. Practice Questions (JEE Advanced Style)</h2>
+    <p><em>Note:</em> These are original practice questions designed for JEE Advanced preparation. For numerical questions, round only where explicitly instructed.</p>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="q-meta">Q1 · Single Correct</span>
+        <span class="q-diff">Easy · Item 1</span>
+      </div>
+      <p>Which statement accurately explains why hydrogen cannot be placed unambiguously in Group 1 alongside alkali metals?</p>
+      <ol class="options-list">
+        <li>Hydrogen forms only covalent compounds, whereas alkali metals form only ionic compounds.</li>
+        <li>The first ionization enthalpy of hydrogen (\(1312\,\mathrm{kJ\,mol^{-1}}\)) is comparable to halogens and far higher than that of alkali metals, so \(\mathrm{H^+}\) does not exist as a free cation in condensed phases.</li>
+        <li>Hydrogen has a more negative electron gain enthalpy than fluorine.</li>
+        <li>Hydrogen forms a basic oxide \(\mathrm{H_2O}\) just like \(\mathrm{Li_2O}\).</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Option B is correct: \(\Delta_i H_1(\mathrm{H}) = 1312\,\mathrm{kJ\,mol^{-1}}\) is much larger than \(\mathrm{Li}\) (\(520\,\mathrm{kJ\,mol^{-1}}\)) and closer to halogens. A bare proton has an extremely high charge density and always hydrates (e.g., \(\mathrm{H_3O^+}\)). Option A is false because \(\mathrm{H}\) forms ionic hydrides (\(\mathrm{NaH}\)) and \(\mathrm{Li}\) forms covalent organolithiums. Option C is false (\(\Delta_{eg}H(\mathrm{H}) = -73\,\mathrm{kJ\,mol^{-1}}\) vs \(\mathrm{F} = -328\,\mathrm{kJ\,mol^{-1}}\)). Option D is false because \(\mathrm{H_2O}\) is neutral.</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="q-meta">Q2 · Multiple Correct</span>
+        <span class="q-diff">Medium · Item 1</span>
+      </div>
+      <p>Identify all correct statements regarding the isotopes and nuclear spin isomers of hydrogen.</p>
+      <ol class="options-list">
+        <li>Tritium decays by \(\beta^-\)-emission to give \(^3_2\mathrm{He}\).</li>
+        <li>The bond dissociation enthalpy of \(\mathrm{D_2}\) is greater than that of \(\mathrm{H_2}\).</li>
+        <li>At \(298\,\mathrm{K}\), ordinary dihydrogen contains \(75\%\) para-hydrogen and \(25\%\) ortho-hydrogen.</li>
+        <li>Ortho- and para-hydrogen have identical chemical properties but different thermal conductivities.</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: A, B, D</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) Correct: \(^3_1\mathrm{H} \rightarrow ^3_2\mathrm{He} + ^0_{-1}\mathrm{e} + \bar{\nu}_e\). (B) Correct: \(\mathrm{D_2}\) has lower zero-point vibrational energy, giving a higher bond dissociation enthalpy (\(443.35\) vs \(435.88\,\mathrm{kJ\,mol^{-1}}\)). (C) Incorrect: at \(298\,\mathrm{K}\), the equilibrium ratio is \(75\%\) <strong>ortho</strong> and \(25\%\) <strong>para</strong>. (D) Correct: nuclear spin does not alter electronic potential energy surfaces, so chemical properties are identical, while rotational heat capacity and thermal conductivity differ.</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="q-meta">Q3 · Single Correct</span>
+        <span class="q-diff">Easy · Item 1</span>
+      </div>
+      <p>Which reagent pair produces \(\mathrm{H_2(g)}\) smoothly in the laboratory without generating polluting sulfur or nitrogen oxides?</p>
+      <ol class="options-list">
+        <li>Granulated \(\mathrm{Zn}\) + concentrated \(\mathrm{H_2SO_4}\)</li>
+        <li>Copper turnings + dilute \(\mathrm{HCl}\)</li>
+        <li>Granulated \(\mathrm{Zn}\) + hot aqueous \(\mathrm{NaOH}\)</li>
+        <li>Granulated \(\mathrm{Zn}\) + dilute \(\mathrm{HNO_3}\)</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: C</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Amphoteric \(\mathrm{Zn}\) reacts with hot aqueous \(\mathrm{NaOH}\) to form \(\mathrm{Na_2ZnO_2}\) and \(\mathrm{H_2(g)}\). Conc. \(\mathrm{H_2SO_4}\) (A) and \(\mathrm{HNO_3}\) (D) act as oxidizing agents, yielding \(\mathrm{SO_2}\) and \(\mathrm{N_2O/NO}\) respectively. Copper (B) lies below hydrogen in the electrochemical series and does not displace \(\mathrm{H_2}\) from \(\mathrm{HCl}\).</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="q-meta">Q4 · Numerical Value</span>
+        <span class="q-diff">Hard · Item 1</span>
+      </div>
+      <p>A \(50\,\mathrm{mL}\) gaseous mixture of \(\mathrm{CH_4(g)}\) and \(\mathrm{H_2(g)}\) undergoes complete steam reforming over \(\mathrm{Ni}\) at \(1270\,\mathrm{K}\), followed by complete water-gas shift reaction over \(\mathrm{FeCrO_4}\) at \(673\,\mathrm{K}\). After scrubbing out all \(\mathrm{CO_2(g)}\), the dry \(\mathrm{H_2(g)}\) collected occupies \(110\,\mathrm{mL}\) at the same temperature and pressure. Calculate the volume percentage of \(\mathrm{CH_4}\) in the original mixture.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 40</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let the original volume of \(\mathrm{CH_4}\) be \(x\,\mathrm{mL}\); then \(\mathrm{H_2}\) is \((50 - x)\,\mathrm{mL}\). Combining steam reforming and water-gas shift gives \(\mathrm{CH_4} + 2\mathrm{H_2O} \rightarrow \mathrm{CO_2} + 4\mathrm{H_2}\), so \(x\,\mathrm{mL}\) of \(\mathrm{CH_4}\) yields \(4x\,\mathrm{mL}\) of \(\mathrm{H_2}\). Total \(\mathrm{H_2}\) after \(\mathrm{CO_2}\) removal:
+          \[ 4x + (50 - x) = 110 \implies 3x = 60 \implies x = 20\,\mathrm{mL} \]
+          Volume percentage of \(\mathrm{CH_4} = \dfrac{20}{50} \times 100 = 40\%\).
+        </p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="q-meta">Q5 · Multiple Correct</span>
+        <span class="q-diff">Medium · Item 2</span>
+      </div>
+      <p>Which of the following statements about hydrides are correct?</p>
+      <ol class="options-list">
+        <li>Electrolysis of molten \(\mathrm{LiH}\) liberates \(\mathrm{H_2(g)}\) at the anode.</li>
+        <li>Elements of Groups 7, 8, and 9 form non-stoichiometric interstitial hydrides readily at \(1\,\mathrm{atm}\).</li>
+        <li>Metallic hydrides generally have lower densities than their parent metals.</li>
+        <li>\(\mathrm{B_2H_6}\) is an electron-deficient covalent hydride containing \(3\mathrm{c}\text{–}2\mathrm{e}^-\) bonds.</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: A, C, D</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) Correct: \(2\mathrm{H^-} \rightarrow \mathrm{H_2} + 2\mathrm{e^-}\) occurs at the anode. (B) Incorrect: Groups 7, 8, and 9 constitute the "hydride gap" and do not form hydrides under ordinary conditions. (C) Correct: hydrogen incorporation expands the metal crystal lattice, lowering density. (D) Correct: diborane has two \(\mathrm{B-H-B}\) \(3\mathrm{c}\text{–}2\mathrm{e}^-\) bridging bonds.</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="q-meta">Q6 · Single Correct</span>
+        <span class="q-diff">Medium · Item 2</span>
+      </div>
+      <p>When \(\mathrm{LiH}\) reacts with \(\mathrm{B_2H_6}\) in dry diethyl ether, the product formed is:</p>
+      <ol class="options-list">
+        <li>\(\mathrm{Li_2B_2H_6}\)</li>
+        <li>\(\mathrm{LiBH_4}\)</li>
+        <li>\(\mathrm{Li_3B}\) + \(\mathrm{H_2}\)</li>
+        <li>\(\mathrm{B(OH)_3}\) + \(\mathrm{LiOH}\)</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Hydride transfer from ionic \(\mathrm{LiH}\) to electron-deficient \(\mathrm{B_2H_6}\) cleaves the diborane bridges to form lithium borohydride: \(2\mathrm{LiH} + \mathrm{B_2H_6} \xrightarrow{\text{ether}} 2\mathrm{LiBH_4}\).</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="q-meta">Q7 · Multiple Correct</span>
+        <span class="q-diff">Medium · Item 3</span>
+      </div>
+      <p>Select all correct statements comparing \(\mathrm{H_2O}\) and \(\mathrm{D_2O}\).</p>
+      <ol class="options-list">
+        <li>In crystalline ice, each oxygen atom is tetrahedrally surrounded by four other oxygen atoms.</li>
+        <li>The temperature of maximum density is higher for \(\mathrm{D_2O}\) (\(11.6^\circ\mathrm{C}\)) than for \(\mathrm{H_2O}\) (\(3.98^\circ\mathrm{C}\)).</li>
+        <li>The ionic product \(K_w\) of \(\mathrm{D_2O}\) at \(298\,\mathrm{K}\) is larger than that of \(\mathrm{H_2O}\).</li>
+        <li>Ionic salts like \(\mathrm{NaCl}\) are slightly less soluble in \(\mathrm{D_2O}\) than in \(\mathrm{H_2O}\).</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: A, B, D</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) Correct: each \(\mathrm{O}\) forms two covalent \(\mathrm{O-H}\) bonds and two hydrogen bonds in a tetrahedral arrangement. (B) Correct: stronger \(\mathrm{O-D\cdots O}\) hydrogen bonding shifts maximum density to \(11.6^\circ\mathrm{C}\). (C) Incorrect: \(K_w(\mathrm{D_2O}) = 1.95\times 10^{-15} &lt; K_w(\mathrm{H_2O}) = 1.00\times 10^{-14}\) at \(298\,\mathrm{K}\). (D) Correct: \(\mathrm{D_2O}\) has a slightly lower dielectric constant (\(78.06\) vs \(78.39\)).</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="q-meta">Q8 · Numerical Value</span>
+        <span class="q-diff">Medium · Item 3</span>
+      </div>
+      <p>A \(500\,\mathrm{mL}\) sample of hard water (density \(1.0\,\mathrm{g\,mL^{-1}}\)) contains \(8.1\,\mathrm{mg}\) of \(\mathrm{Ca(HCO_3)_2}\) and \(9.5\,\mathrm{mg}\) of \(\mathrm{MgCl_2}\). Calculate the total hardness of this water sample in \(\mathrm{ppm}\) of \(\mathrm{CaCO_3}\). (Molar masses: \(\mathrm{Ca(HCO_3)_2} = 162\,\mathrm{g\,mol^{-1}}\), \(\mathrm{MgCl_2} = 95\,\mathrm{g\,mol^{-1}}\), \(\mathrm{CaCO_3} = 100\,\mathrm{g\,mol^{-1}}\).)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 30</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Moles of \(\mathrm{Ca(HCO_3)_2} = \dfrac{8.1\times 10^{-3}}{162} = 5.0\times 10^{-5}\,\mathrm{mol}\). Moles of \(\mathrm{MgCl_2} = \dfrac{9.5\times 10^{-3}}{95} = 1.0\times 10^{-4}\,\mathrm{mol}\). Total moles of hardness-causing ions \(= 1.5\times 10^{-4}\,\mathrm{mol}\), equivalent to \(1.5\times 10^{-4}\times 100 = 0.015\,\mathrm{g}\) of \(\mathrm{CaCO_3}\) in \(500\,\mathrm{g}\) of water.
+          \[ \text{Hardness} = \frac{0.015\,\mathrm{g}}{500\,\mathrm{g}} \times 10^6 = 30\,\mathrm{ppm} \]
+        </p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="q-meta">Q9 · Single Correct</span>
+        <span class="q-diff">Medium · Item 3</span>
+      </div>
+      <p>Which reaction set correctly identifies the products of \(\mathrm{D_2O}\) deuterolysis of \(\mathrm{Al_4C_3}\) and \(\mathrm{Mg_3N_2}\), respectively?</p>
+      <ol class="options-list">
+        <li>\(\mathrm{C_2D_2}\) and \(\mathrm{ND_3}\)</li>
+        <li>\(\mathrm{CD_4}\) and \(\mathrm{ND_3}\)</li>
+        <li>\(\mathrm{CD_4}\) and \(\mathrm{N_2D_4}\)</li>
+        <li>\(\mathrm{C_2D_4}\) and \(\mathrm{ND_3}\)</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(\mathrm{Al_4C_3} + 12\mathrm{D_2O} \rightarrow 3\mathrm{CD_4} + 4\mathrm{Al(OD)_3}\) (methanide carbide yields deuteromethane), and \(\mathrm{Mg_3N_2} + 6\mathrm{D_2O} \rightarrow 3\mathrm{Mg(OD)_2} + 2\mathrm{ND_3}\) (nitride yields deuteroammonia).</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="q-meta">Q10 · Single Correct</span>
+        <span class="q-diff">Easy · Item 4</span>
+      </div>
+      <p>Regarding the structure and laboratory preparation of \(\mathrm{H_2O_2}\), which statement is correct?</p>
+      <ol class="options-list">
+        <li>The dihedral angle of \(\mathrm{H_2O_2}\) is \(111.5^\circ\) in the solid phase and \(90.2^\circ\) in the gas phase.</li>
+        <li>Anhydrous \(\mathrm{BaO_2}\) is preferred over \(\mathrm{BaO_2\cdot 8H_2O}\) when reacting with dilute \(\mathrm{H_2SO_4}\) because it gives higher purity.</li>
+        <li>Electrolysis of \(50\%\) \(\mathrm{H_2SO_4}\) produces \(\mathrm{S_2O_8^{2-}}\) at the anode, which hydrolyzes upon distillation to give \(\mathrm{H_2O_2}\).</li>
+        <li>\(\mathrm{H_2O_2}\) is planar with \(sp^2\)-hybridized oxygen atoms.</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: C</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Option C is correct: \(2\mathrm{HSO_4^-} \rightarrow \mathrm{S_2O_8^{2-}} + 2\mathrm{H^+} + 2\mathrm{e^-}\) at the anode, followed by \(\mathrm{H_2S_2O_8} + 2\mathrm{H_2O} \rightarrow 2\mathrm{H_2SO_4} + \mathrm{H_2O_2}\). Option A reverses the phases (\(111.5^\circ\) is gas phase; \(90.2^\circ\) is solid phase). Option B is false because anhydrous \(\mathrm{BaO_2}\) forms an insoluble \(\mathrm{BaSO_4}\) coating that stops the reaction. Option D is false because \(\mathrm{H_2O_2}\) has a non-planar open-book structure.</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="q-meta">Q11 · Numerical Value</span>
+        <span class="q-diff">Hard · Item 4</span>
+      </div>
+      <p>A \(100\,\mathrm{mL}\) sample of "\(22.4\,\mathrm{V}\)" \(\mathrm{H_2O_2}\) solution (defined at \(1\,\mathrm{atm}\) and \(273\,\mathrm{K}\), \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) is diluted with water to \(500\,\mathrm{mL}\). A \(25.0\,\mathrm{mL}\) aliquot of this diluted solution is titrated with \(0.050\,\mathrm{M}\) \(\mathrm{KMnO_4}\) in acidic medium. Calculate the volume (in \(\mathrm{mL}\)) of \(\mathrm{KMnO_4}\) solution required at the equivalence point.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 80</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Original molarity \(M_1 = \dfrac{22.4}{11.2} = 2.0\,\mathrm{M}\). After dilution from \(100\,\mathrm{mL}\) to \(500\,\mathrm{mL}\), \(M_2 = 2.0 \times \dfrac{100}{500} = 0.40\,\mathrm{M}\). In a \(25.0\,\mathrm{mL}\) aliquot, millimoles of \(\mathrm{H_2O_2} = 0.40 \times 25.0 = 10.0\,\mathrm{mmol}\). Using equivalence (\(n\)-factor of \(\mathrm{H_2O_2} = 2\); \(n\)-factor of \(\mathrm{KMnO_4} = 5\)):
+          \[ 2 \times 10.0 = 5 \times 0.050 \times V_{\mathrm{KMnO_4}} \implies V_{\mathrm{KMnO_4}} = \frac{20.0}{0.25} = 80\,\mathrm{mL} \]
+        </p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="q-meta">Q12 · Multiple Correct</span>
+        <span class="q-diff">Hard · Item 4</span>
+      </div>
+      <p>Which of the following statements regarding the redox chemistry of \(\mathrm{H_2O_2}\) are correct?</p>
+      <ol class="options-list">
+        <li>In alkaline medium, \(\mathrm{H_2O_2}\) oxidizes \(\mathrm{Mn^{2+}}\) to \(\mathrm{MnO_2}\).</li>
+        <li>In alkaline medium, \(\mathrm{H_2O_2}\) reduces \(\mathrm{[Fe(CN)_6]^{3-}}\) to \(\mathrm{[Fe(CN)_6]^{4-}}\).</li>
+        <li>When \(\mathrm{H_2^{18}O_2}\) reduces \(\mathrm{MnO_4^-}\) in acidic medium, the evolved \(\mathrm{O_2}\) is exclusively \(^{18}\mathrm{O_2}\).</li>
+        <li>\(\mathrm{H_2O_2}\) reduces \(\mathrm{PbS}\) to \(\mathrm{Pb}\) and \(\mathrm{SO_2}\).</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: A, B, C</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) Correct: \(\mathrm{Mn^{2+}} + \mathrm{H_2O_2} + 2\mathrm{OH^-} \rightarrow \mathrm{MnO_2}\downarrow + 2\mathrm{H_2O}\). (B) Correct: \(2\mathrm{[Fe(CN)_6]^{3-}} + \mathrm{H_2O_2} + 2\mathrm{OH^-} \rightarrow 2\mathrm{[Fe(CN)_6]^{4-}} + 2\mathrm{H_2O} + \mathrm{O_2}\). (C) Correct: in all reducing reactions of \(\mathrm{H_2O_2}\), its \(\mathrm{O-O}\) bond remains intact and all evolved \(\mathrm{O_2}\) comes from \(\mathrm{H_2O_2}\). (D) Incorrect: \(\mathrm{H_2O_2}\) <em>oxidizes</em> black \(\mathrm{PbS}\) to white \(\mathrm{PbSO_4}\).</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="q-meta">Q13 · Single Correct</span>
+        <span class="q-diff">Medium · Item 4</span>
+      </div>
+      <p>When acidified \(\mathrm{K_2Cr_2O_7}\) reacts with \(\mathrm{H_2O_2}\) in the presence of diethyl ether, a deep-blue complex \(\mathrm{CrO_5}\) is formed. What are the oxidation state of \(\mathrm{Cr}\) and the number of peroxo (\(-\mathrm{O-O}-\)) linkages in one molecule of \(\mathrm{CrO_5}\)?</p>
+      <ol class="options-list">
+        <li>\(+10\) and \(0\)</li>
+        <li>\(+6\) and \(2\)</li>
+        <li>\(+5\) and \(2\)</li>
+        <li>\(+6\) and \(1\)</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: B</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(\mathrm{CrO_5}\) has a butterfly structure with one oxo oxygen (\(-2\)) and two peroxo linkages (four oxygen atoms each at \(-1\)). Thus \(\mathrm{Cr}\) has oxidation state \(x + (-2) + 4(-1) = 0 \implies x = +6\), and there are \(2\) peroxo linkages.</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="question-header">
+        <span class="q-meta">Q14 · Numerical Value</span>
+        <span class="q-diff">Easy · Item 5</span>
+      </div>
+      <p>The standard enthalpy of combustion of \(\mathrm{H_2(g)}\) to \(\mathrm{H_2O(l)}\) is \(-286\,\mathrm{kJ\,mol^{-1}}\), and that of \(\mathrm{CH_4(g)}\) to \(\mathrm{CO_2(g)} + 2\mathrm{H_2O(l)}\) is \(-890\,\mathrm{kJ\,mol^{-1}}\). Using molar masses \(M(\mathrm{H_2}) = 2.0\,\mathrm{g\,mol^{-1}}\) and \(M(\mathrm{CH_4}) = 16.0\,\mathrm{g\,mol^{-1}}\), calculate the ratio of the gravimetric calorific value (in \(\mathrm{kJ\,g^{-1}}\)) of \(\mathrm{H_2(g)}\) to that of \(\mathrm{CH_4(g)}\), rounded to two decimal places.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2.57</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Calorific value of \(\mathrm{H_2} = \dfrac{286\,\mathrm{kJ\,mol^{-1}}}{2.0\,\mathrm{g\,mol^{-1}}} = 143\,\mathrm{kJ\,g^{-1}}\). Calorific value of \(\mathrm{CH_4} = \dfrac{890\,\mathrm{kJ\,mol^{-1}}}{16.0\,\mathrm{g\,mol^{-1}}} = 55.625\,\mathrm{kJ\,g^{-1}}\).
+          \[ \text{Ratio} = \frac{143}{55.625} \approx 2.57 \]
+        </p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="question-header">
+        <span class="q-meta">Q15 · Multiple Correct</span>
+        <span class="q-diff">Medium · Item 5</span>
+      </div>
+      <p>Which of the following statements about hydrogen as a fuel and the hydrogen economy are correct?</p>
+      <ol class="options-list">
+        <li>On a per-gram basis, \(\mathrm{H_2(g)}\) releases more energy on combustion than petrol (octane).</li>
+        <li>In an alkaline \(\mathrm{H_2\text{–}O_2}\) fuel cell, \(\mathrm{O_2}\) is reduced at the cathode to \(\mathrm{OH^-}\).</li>
+        <li>At \(1\,\mathrm{atm}\) and \(298\,\mathrm{K}\), gaseous \(\mathrm{H_2}\) has a higher volumetric energy density than liquid petrol.</li>
+        <li>Interstitial metal hydrides such as \(\mathrm{LaNi_5H_6}\) are studied for reversible solid-state hydrogen storage.</li>
+      </ol>
+      <div class="answer-box" data-tutorial-part="answer">Answer: A, B, D</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> (A) Correct: \(\mathrm{H_2}\) gives \(\approx 142\,\mathrm{kJ\,g^{-1}}\) vs \(\approx 47\,\mathrm{kJ\,g^{-1}}\) for petrol. (B) Correct: \(\mathrm{O_2} + 2\mathrm{H_2O} + 4\mathrm{e^-} \rightarrow 4\mathrm{OH^-}\) at the cathode. (C) Incorrect: gaseous \(\mathrm{H_2}\) at \(1\,\mathrm{atm}\) has a very low <em>volumetric</em> energy density compared to liquid petrol, which is why compression, liquefaction, or hydride storage is needed. (D) Correct: intermetallic hydrides store \(\mathrm{H_2}\) safely and reversibly.</p>
+      </div>
+    </div>
+
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2,4,5">
+      <div class="question-header">
+        <span class="q-meta">Q16 · Numerical Value (Integrated)</span>
+        <span class="q-diff">Hard · Items 2, 4, 5</span>
+      </div>
+      <p>Palladium absorbs \(900\) times its own volume of \(\mathrm{H_2}\) gas (measured at \(1\,\mathrm{atm}\) and \(273\,\mathrm{K}\), \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) to form an interstitial hydride for hydrogen storage. If all the \(\mathrm{H_2}\) desorbed from \(1.12\,\mathrm{L}\) of \(\mathrm{Pd}\) is used with \(100\%\) yield to hydrogenate 2-ethylanthraquinone to 2-ethylanthraquinol, which is then completely oxidized with \(\mathrm{O_2}\) to regenerate 2-ethylanthraquinone and produce \(\mathrm{H_2O_2}\), how many moles of \(\mathrm{H_2O_2}\) are formed?</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 45</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Volume of \(\mathrm{H_2}\) stored in \(1.12\,\mathrm{L}\) of \(\mathrm{Pd} = 900 \times 1.12\,\mathrm{L} = 1008\,\mathrm{L}\) at STP (\(1\,\mathrm{atm}, 273\,\mathrm{K}\)). Moles of \(\mathrm{H_2} = \dfrac{1008\,\mathrm{L}}{22.4\,\mathrm{L\,mol^{-1}}} = 45\,\mathrm{mol}\). In the anthraquinol cycle, \(1\,\mathrm{mol}\) of \(\mathrm{H_2}\) reduces \(1\,\mathrm{mol}\) of 2-ethylanthraquinone to 2-ethylanthraquinol, which then reacts with \(\mathrm{O_2}\) to yield \(1\,\mathrm{mol}\) of \(\mathrm{H_2O_2}\). Hence, \(45\,\mathrm{mol}\) of \(\mathrm{H_2O_2}\) are formed.</p>
+      </div>
+    </div>
+
+    <section class="pitfalls-box">
+      <h2>7. Common Pitfalls &amp; Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Molten ionic hydride electrolysis:</strong> \(\mathrm{H_2}\) evolves at the <strong>anode</strong> (\(2\mathrm{H^-} \rightarrow \mathrm{H_2} + 2\mathrm{e^-}\)), not the cathode.</li>
+        <li><strong>Hydride gap:</strong> Groups 7, 8, and 9 do not form binary hydrides under ordinary conditions.</li>
+        <li><strong>Boiling temporary hard water:</strong> \(\mathrm{Ca(HCO_3)_2}\) precipitates \(\mathrm{CaCO_3}\), whereas \(\mathrm{Mg(HCO_3)_2}\) precipitates \(\mathrm{Mg(OH)_2}\) because \(K_{sp}(\mathrm{Mg(OH)_2}) &lt; K_{sp}(\mathrm{MgCO_3})\).</li>
+        <li><strong>\(\mathrm{H_2O_2}\) dihedral angle:</strong> \(111.5^\circ\) in gas phase, \(90.2^\circ\) in solid phase—do not swap them.</li>
+        <li><strong>\(^{18}\mathrm{O}\) in \(\mathrm{H_2O_2}\) reductions:</strong> Whenever \(\mathrm{H_2O_2}\) acts as a reducing agent, its \(\mathrm{O-O}\) bond stays intact and all \(\mathrm{O_2}\) evolved comes from \(\mathrm{H_2O_2}\).</li>
+        <li><strong>Volume strength:</strong> \(V = 11.2 \times M = 5.6 \times N\) (at \(1\,\mathrm{atm}, 273\,\mathrm{K}\); \(11.35 \times M\) at \(1\,\mathrm{bar}, 273\,\mathrm{K}\)).</li>
+      </ul>
+    </section>
+
+    <section class="checklist-box">
+      <h2>8. Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Individual Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Example / Practice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Item 1</td>
+            <td>Position of hydrogen in periodic table</td>
+            <td>Section 1.1 (`c1`)</td>
+            <td>Q1</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Occurrence of hydrogen</td>
+            <td>Section 1.1 (`c1`)</td>
+            <td>Q1</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Isotopes &amp; ortho/para dihydrogen</td>
+            <td>Section 1.2 (`c2`)</td>
+            <td>Ex 1, Q2</td>
+          </tr>
+          <tr>
+            <td>Item 1</td>
+            <td>Preparation, properties &amp; uses of \(\mathrm{H_2}\)</td>
+            <td>Section 1.3 (`c3`)</td>
+            <td>Ex 2, Q3, Q4</td>
+          </tr>
+          <tr>
+            <td>Item 2</td>
+            <td>Ionic, covalent &amp; interstitial hydrides</td>
+            <td>Section 2.1 (`c4`)</td>
+            <td>Ex 3, Q5, Q6, Q16</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Physical properties &amp; structure of \(\mathrm{H_2O}\) and \(\mathrm{D_2O}\)</td>
+            <td>Section 3.1 (`c5`)</td>
+            <td>Q7</td>
+          </tr>
+          <tr>
+            <td>Item 3</td>
+            <td>Chemical properties of \(\mathrm{H_2O}\), hardness &amp; \(\mathrm{D_2O}\)</td>
+            <td>Section 3.2 (`c6`)</td>
+            <td>Ex 4, Q8, Q9</td>
+          </tr>
+          <tr>
+            <td>Item 4</td>
+            <td>\(\mathrm{H_2O_2}\) preparation, structure &amp; concentration</td>
+            <td>Section 4.1 (`c7`)</td>
+            <td>Ex 5, Q10, Q11, Q16</td>
+          </tr>
+          <tr>
+            <td>Item 4</td>
+            <td>\(\mathrm{H_2O_2}\) reactions &amp; uses</td>
+            <td>Section 4.2 (`c8`)</td>
+            <td>Ex 6, Q12, Q13</td>
+          </tr>
+          <tr>
+            <td>Item 5</td>
+            <td>Hydrogen as a fuel (hydrogen economy &amp; fuel cells)</td>
+            <td>Section 5.1 (`c9`)</td>
+            <td>Ex 7, Q14, Q15, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

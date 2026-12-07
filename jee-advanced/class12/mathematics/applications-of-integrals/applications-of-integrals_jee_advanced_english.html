@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications of Integrals — Areas Bounded by Simple Curves (JEE Advanced)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 5px solid #2563EB;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      margin-bottom: 4px;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+    }
+
+    h2 {
+      margin: 32px 0 14px 0;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #1E293B;
+    }
+
+    h4 {
+      margin: 14px 0 6px 0;
+      font-size: 1rem;
+      color: #0F172A;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .concept-card, .example-card, .question-card, .recap-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .concept-card {
+      border-left: 4px solid #2563EB;
+    }
+
+    .example-card {
+      border-left: 4px solid #0D9488;
+    }
+
+    .question-card {
+      border-left: 4px solid #475569;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .svg-wrap {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 520px;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #0F766E;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .match-table {
+      margin: 10px 0 14px 0;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .overview-box, .concept-card, .example-card, .question-card, .recap-card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14px;
+      }
+
+      .svg-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced Mathematics</span>
+        <span class="badge badge-teal">Integral Calculus</span>
+      </div>
+      <h1>Applications of Integrals: Areas Bounded by Simple Curves</h1>
+      <p>A rigorous, exam-oriented tutorial developing geometric area integration from Riemann-sum foundations to multi-curve intersections, symmetry, inequalities, inverse-function identities, and parameter optimization.</p>
+    </header>
+
+    <section class="overview-box">
+      <h2>1. Exam Context, Prerequisites, and Learning Objectives</h2>
+      <p>In JEE Advanced, problems on <strong>areas bounded by simple curves</strong> rarely test routine antidifferentiation alone. Instead, they combine curve sketching, inequality analysis, symmetry, inverse functions, and careful case splitting. A single sign error or missed intersection point changes the entire result.</p>
+      <h4>Brief Prerequisites</h4>
+      <ul>
+        <li>Standard definite integration techniques (substitution, integration by parts, King's property, and standard algebraic/trigonometric forms).</li>
+        <li>Graphing elementary curves: lines, parabolas, circles, ellipses, hyperbolas, exponential/logarithmic curves, trigonometric functions, and modulus expressions.</li>
+        <li>Solving polynomial and transcendental equations or inequalities to locate intersection points and sign changes.</li>
+      </ul>
+      <h4>Learning Objectives</h4>
+      <ul>
+        <li>Distinguish between the net signed definite integral and the geometric (non-negative) area bounded by a curve.</li>
+        <li>Select optimally between vertical strips (\(dx\)) and horizontal strips (\(dy\)) to minimize integral splitting.</li>
+        <li>Apply symmetry, translation invariance, and standard conic area results within their exact domains of validity.</li>
+        <li>Sketch and integrate regions defined by inequalities, absolute values, and \(\max/\min\) functions.</li>
+        <li>Use inverse-function area identities and analyze parameter-dependent area bisection and optimization problems.</li>
+      </ul>
+    </section>
+
+    <h2>2. Core Concepts and Methods</h2>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Concept C1</span>
+      <h3>Signed Definite Integral vs. Geometric Area</h3>
+      <p>Let \(f : [a, b] \to \mathbb{R}\) be a continuous (or piecewise continuous) function with \(a &lt; b\). When we partition \([a, b]\) into \(n\) subintervals of width \(\Delta x_i\), the definite integral \(\int_a^b f(x)\,dx\) is the limit of the Riemann sum \(\sum_{i=1}^n f(x_i^*)\,\Delta x_i\). Because \(f(x_i^*)\) carries a sign, regions below the \(x\)-axis contribute negatively.</p>
+      <p>By contrast, <strong>geometric area</strong> is always non-negative. Every thin vertical strip of width \(dx\) has height \(|f(x)|\), so the total area \(A\) bounded by \(y = f(x)\), the \(x\)-axis, and the ordinates \(x = a\) and \(x = b\) is:</p>
+      <div class="formula-box">
+        \[A = \int_a^b |f(x)|\,dx\]
+      </div>
+      <p><strong>Sign-Change Rule:</strong> If \(f(x)\) changes sign at \(c_1, c_2, \dots, c_k \in (a, b)\) with \(a &lt; c_1 &lt; c_2 &lt; \dots &lt; c_k &lt; b\), split the integral at every root where \(f\) changes sign and integrate \(f(x)\) where \(f(x) \ge 0\) and \(-f(x)\) where \(f(x) \le 0\).</p>
+      <div class="note-box">
+        <strong>Common Misconception:</strong> Computing \(\left|\int_a^b f(x)\,dx\right|\) instead of \(\int_a^b |f(x)|\,dx\). The former takes the absolute value of the <em>net</em> signed area, causing regions above and below the \(x\)-axis to cancel each other out.
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="220" fill="#F8FAFC" rx="4"/>
+          <!-- Axes -->
+          <line x1="30" y1="115" x2="430" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="205" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="435" y="119" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="55" y="15" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <!-- Positive shaded area A1 -->
+          <path d="M 95 115 Q 165 30 235 115 Z" fill="#BFDBFE" opacity="0.75"/>
+          <!-- Negative shaded area A2 -->
+          <path d="M 235 115 Q 315 195 390 115 Z" fill="#99F6E4" opacity="0.75"/>
+          <!-- Representative vertical strip -->
+          <rect x="155" y="73" width="10" height="42" fill="#2563EB" opacity="0.55" stroke="#1D4ED8" stroke-width="1"/>
+          <text x="154" y="130" font-family="sans-serif" font-size="11" fill="#1D4ED8">dx</text>
+          <!-- Curve y = f(x) -->
+          <path d="M 85 130 Q 165 25 235 115 T 395 105" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Boundary lines -->
+          <line x1="95" y1="108" x2="95" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="235" y1="108" x2="235" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="390" y1="108" x2="390" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Labels -->
+          <text x="91" y="135" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+          <text x="231" y="103" font-family="sans-serif" font-size="12" fill="#1E293B">c</text>
+          <text x="386" y="135" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+          <text x="130" y="95" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">A₁ (+)</text>
+          <text x="295" y="145" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">A₂ (−)</text>
+          <text x="350" y="45" font-family="sans-serif" font-size="12" fill="#2563EB">y = f(x)</text>
+        </svg>
+        <p class="svg-caption">Figure 1: Geometric area is \(A_1 + A_2 = \int_a^c f(x)\,dx - \int_c^b f(x)\,dx\), whereas the definite integral gives \(A_1 - A_2\).</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Concept C2</span>
+      <h3>Vertical vs. Horizontal Strips and Area Between Two Curves</h3>
+      <p>To find the area enclosed between two curves, we slice the region into thin rectangular strips parallel to one of the coordinate axes and integrate the strip length over the span of the region.</p>
+      <ul>
+        <li><strong>Vertical Strips (\(dx\)):</strong> Used when the region lies between \(x = a\) and \(x = b\) (\(a &lt; b\)), with an upper curve \(y = y_U(x)\) and a lower curve \(y = y_L(x)\) such that \(y_U(x) \ge y_L(x)\) on \([a, b]\):
+          <div class="formula-box">
+            \[A = \int_a^b \left(y_U(x) - y_L(x)\right)\,dx\]
+          </div>
+          If the curves cross at \(c \in (a, b)\), split at \(c\) and reverse \(y_U\) and \(y_L\) accordingly, or write \(\int_a^b |f(x) - g(x)|\,dx\).
+        </li>
+        <li><strong>Horizontal Strips (\(dy\)):</strong> Used when the region lies between \(y = c\) and \(y = d\) (\(c &lt; d\)), with a right-hand boundary \(x = x_R(y)\) and a left-hand boundary \(x = x_L(y)\) such that \(x_R(y) \ge x_L(y)\) on \([c, d]\):
+          <div class="formula-box">
+            \[A = \int_c^d \left(x_R(y) - x_L(y)\right)\,dy\]
+          </div>
+        </li>
+      </ul>
+      <p><strong>Strategic Choice:</strong> Always choose the orientation that keeps the upper/lower (or right/left) boundary given by a <em>single pair of functions</em> over the entire interval. For example, for a sideways parabola \(x = ay^2 + by + c\) and a line \(x = my + k\), vertical strips require splitting into two subintervals and handling \(\pm\sqrt{\cdot}\) branches, whereas horizontal strips require only one elementary polynomial integral.</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="210" fill="#F8FAFC" rx="4"/>
+          <!-- Left panel: Vertical strip -->
+          <line x1="25" y1="175" x2="210" y2="175" stroke="#1E293B" stroke-width="1.3"/>
+          <line x1="40" y1="20" x2="40" y2="190" stroke="#1E293B" stroke-width="1.3"/>
+          <path d="M 55 150 Q 120 35 190 120" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <path d="M 55 150 Q 125 170 190 120" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <rect x="112" y="84" width="10" height="65" fill="#2563EB" opacity="0.35" stroke="#1D4ED8" stroke-width="1"/>
+          <text x="108" y="190" font-family="sans-serif" font-size="11" fill="#1D4ED8">dx</text>
+          <text x="140" y="55" font-family="sans-serif" font-size="11" fill="#2563EB">y_U(x)</text>
+          <text x="138" y="162" font-family="sans-serif" font-size="11" fill="#0F766E">y_L(x)</text>
+          <text x="70" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Vertical Strip</text>
+          <!-- Divider -->
+          <line x1="230" y1="15" x2="230" y2="195" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,4"/>
+          <!-- Right panel: Horizontal strip -->
+          <line x1="245" y1="175" x2="435" y2="175" stroke="#1E293B" stroke-width="1.3"/>
+          <line x1="265" y1="20" x2="265" y2="190" stroke="#1E293B" stroke-width="1.3"/>
+          <path d="M 320 40 Q 270 105 310 160" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <path d="M 320 40 Q 415 100 310 160" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <rect x="287" y="95" width="77" height="10" fill="#0D9488" opacity="0.35" stroke="#0F766E" stroke-width="1"/>
+          <text x="247" y="104" font-family="sans-serif" font-size="11" fill="#0F766E">dy</text>
+          <text x="275" y="65" font-family="sans-serif" font-size="11" fill="#0F766E">x_L(y)</text>
+          <text x="380" y="90" font-family="sans-serif" font-size="11" fill="#2563EB">x_R(y)</text>
+          <text x="295" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Horizontal Strip</text>
+        </svg>
+        <p class="svg-caption">Figure 2: Vertical strips integrate \((y_U - y_L)\,dx\); horizontal strips integrate \((x_R - x_L)\,dy\).</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Concept C3</span>
+      <h3>Symmetry, Translation Invariance, and Standard Conic Areas</h3>
+      <p>Recognizing symmetry and applying coordinate shifts dramatically simplifies area calculations:</p>
+      <ul>
+        <li><strong>Axis &amp; Origin Symmetry:</strong> If a region is symmetric about the \(y\)-axis (unchanged under \(x \mapsto -x\)), its total area is twice the area in \(x \ge 0\). If symmetric about both axes (unchanged under \(x \mapsto -x\) and \(y \mapsto -y\)), total area is four times the first-quadrant area.</li>
+        <li><strong>Translation Invariance:</strong> Shifting the origin via \(X = x - h\), \(Y = y - k\) preserves area because \(dX = dx\) and \(dY = dy\). For instance, \((x - 3)^2 + (y + 2)^2 = r^2\) encloses the exact same area as \(X^2 + Y^2 = r^2\).</li>
+        <li><strong>Diagonal Symmetry (\(y = x\)):</strong> If swapping \(x\) and \(y\) leaves the region's defining equations unchanged, the region is symmetric about the line \(y = x\).</li>
+      </ul>
+      <h4>Key Standard Conic Areas (with Validity Conditions)</h4>
+      <div class="formula-box">
+        <ul>
+          <li><strong>Ellipse</strong> \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\) (\(a, b &gt; 0\)): Total area \(= \pi ab\). (Justification: \(4 \int_0^a b\sqrt{1 - x^2/a^2}\,dx = \pi ab\).) When \(a = b = r\), this gives \(\pi r^2\) for a circle.</li>
+          <li><strong>Parabolic Segment</strong> bounded by \(y^2 = 4ax\) and \(x = h\) (\(a, h &gt; 0\)): the full height is \(4\sqrt{ah}\), so the area is \(\frac{2}{3}h(4\sqrt{ah}) = \frac{8}{3}\sqrt{a}\,h^{3/2}\).</li>
+          <li><strong>Two Perpendicular Parabolas</strong> \(y^2 = 4ax\) and \(x^2 = 4by\) (\(a, b &gt; 0\)): They intersect at \((0, 0)\) and \((4a^{1/3}b^{2/3}, 4a^{2/3}b^{1/3})\). Enclosed area \(= \frac{16ab}{3}\). (Valid only when \(a, b &gt; 0\) and both parabolas open into the first quadrant.)</li>
+          <li><strong>Parabola and Line</strong> \(y = ax^2 + bx + c\) (\(a \neq 0\)) and \(y = mx + k\): If they intersect at \(x = \alpha\) and \(x = \beta\) (\(\alpha &lt; \beta\)), the enclosed area is
+            \[\Delta = \frac{|a|}{6}(\beta - \alpha)^3\]
+            <em>Validity:</em> Holds for any quadratic \(y = ax^2 + bx + c\) and any non-vertical line \(y = mx + k\) with two distinct real intersections. If the parabola is \(x = ay^2 + by + c\) and the line intersects it at \(y = \gamma, \delta\) (\(\gamma &lt; \delta\)), then symmetrically \(\Delta = \frac{|a|}{6}(\delta - \gamma)^3\).
+          </li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <strong>Shortcut Check:</strong> Never apply \(\frac{|a|}{6}(\beta - \alpha)^3\) when the boundary is a cubic or higher-degree curve, or when a vertical/horizontal cutoff line truncates the segment before the second intersection.
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Concept C4</span>
+      <h3>Regions Defined by Inequalities, Modulus, and \(\max/\min\) Functions</h3>
+      <p>JEE Advanced frequently specifies a region as a set \(S = \{(x, y) \in \mathbb{R}^2 : \text{conditions}\}\) rather than listing boundary equations directly. Systematic sketching is essential:</p>
+      <ol>
+        <li><strong>Replace inequalities with equalities</strong> to plot all boundary curves.</li>
+        <li><strong>Test a convenient point</strong> (often \((0, 0)\) if it does not lie on the boundary) to determine which side of each boundary satisfies the inequality.</li>
+        <li><strong>Handle absolute values</strong> by splitting into sign cases or using symmetry. For example, \(|x| + |y| \le c\) (\(c &gt; 0\)) is a square with vertices \((\pm c, 0), (0, \pm c)\), and \(y \ge |x - a|\) is a V-shaped region with vertex \((a, 0)\).</li>
+        <li><strong>Handle \(\max\{f(x), g(x)\}\) and \(\min\{f(x), g(x)\}\):</strong> Find all points where \(f(x) = g(x)\). On each subinterval between roots, one function dominates; \(\max\) selects the upper envelope and \(\min\) selects the lower envelope.</li>
+      </ol>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="210" fill="#F8FAFC" rx="4"/>
+          <!-- Axes -->
+          <line x1="40" y1="165" x2="420" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="90" y1="20" x2="90" y2="185" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="425" y="169" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="85" y="15" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <!-- Shaded region between max(x^2, 2x) and the x-axis -->
+          <path d="M 90 165 L 290 65 Q 190 165 90 165 Z" fill="#BFDBFE" opacity="0.75"/>
+          <!-- Curve y = 2x -->
+          <line x1="90" y1="165" x2="340" y2="40" stroke="#0D9488" stroke-width="2.2"/>
+          <!-- Curve y = x^2 -->
+          <path d="M 90 165 Q 215 165 340 9" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- Intersection point (2, 4) -->
+          <circle cx="290" cy="65" r="4" fill="#1E293B"/>
+          <line x1="290" y1="65" x2="290" y2="165" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <!-- Labels -->
+          <text x="80" y="180" font-family="sans-serif" font-size="11" fill="#1E293B">0</text>
+          <text x="286" y="180" font-family="sans-serif" font-size="11" fill="#1E293B">2</text>
+          <text x="297" y="63" font-family="sans-serif" font-size="11" fill="#1E293B">(2, 4)</text>
+          <text x="345" y="44" font-family="sans-serif" font-size="11" fill="#0F766E">y = 2x</text>
+          <text x="345" y="18" font-family="sans-serif" font-size="11" fill="#2563EB">y = x²</text>
+        </svg>
+        <p class="svg-caption">Figure 3: On \([0, 2]\), \(\max\{x^2, 2x\} = 2x\) and \(\min\{x^2, 2x\} = x^2\); for \(x &gt; 2\), the roles reverse.</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Concept C5</span>
+      <h3>Inverse Functions, Area Identities, and Parametric Curves</h3>
+      <p>When a curve \(y = f(x)\) is strictly monotonic and continuous on \([a, b]\) with \(a \ge 0\) and \(f(a) \ge 0\), its inverse \(x = f^{-1}(y)\) is well-defined on \([f(a), f(b)]\) (assuming \(f\) is strictly increasing). Geometrically, the rectangle \([0, b] \times [0, f(b)]\) minus the rectangle \([0, a] \times [0, f(a)]\) is partitioned by the curve \(y = f(x)\) into the region under \(y = f(x)\) and the region to the left of \(y = f(x)\).</p>
+      <div class="formula-box">
+        \[\int_a^b f(x)\,dx + \int_{f(a)}^{f(b)} f^{-1}(y)\,dy = b f(b) - a f(a)\]
+      </div>
+      <p><strong>Why This Matters in JEE Advanced:</strong> Often \(f^{-1}(x)\) cannot be written in closed elementary form (for example, \(f(x) = x^5 + x + 1\)), yet \(\int_{f(a)}^{f(b)} f^{-1}(x)\,dx\) can be evaluated immediately using the identity above, or by recognizing that the graphs of \(y = f(x)\) and \(y = f^{-1}(x)\) are reflections of each other across the line \(y = x\).</p>
+      <p><strong>Symmetry About \(y = x\):</strong> If \(f\) is strictly increasing and \(f(x) \ge x\) on \([\alpha, \beta]\) with \(f(\alpha) = \alpha\) and \(f(\beta) = \beta\), then the area enclosed between \(y = f(x)\) and \(y = f^{-1}(x)\) on \([\alpha, \beta]\) is:</p>
+      <div class="formula-box">
+        \[A = 2\int_\alpha^\beta \left(f(x) - x\right)\,dx\]
+      </div>
+      <p><strong>Parametric Curves:</strong> If a simple curve is given parametrically by \(x = x(t), y = y(t)\) for \(t \in [t_1, t_2]\) with \(x(t)\) monotonic and \(y(t) \ge 0\), substituting \(dx = x'(t)\,dt\) yields:</p>
+      <div class="formula-box">
+        \[A = \int_{t_1}^{t_2} |y(t)\,x'(t)|\,dt\]
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="210" fill="#F8FAFC" rx="4"/>
+          <!-- Axes -->
+          <line x1="45" y1="175" x2="410" y2="175" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="70" y1="20" x2="70" y2="195" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="415" y="179" font-family="sans-serif" font-size="13" fill="#1E293B">x</text>
+          <text x="65" y="15" font-family="sans-serif" font-size="13" fill="#1E293B">y</text>
+          <!-- Outer rectangle [0, b] x [0, f(b)] -->
+          <rect x="70" y="45" width="230" height="130" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Inner rectangle [0, a] x [0, f(a)] -->
+          <rect x="70" y="135" width="80" height="40" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+          <!-- Region under f(x) from a to b -->
+          <path d="M 150 175 L 150 135 Q 230 115 300 45 L 300 175 Z" fill="#BFDBFE" opacity="0.75"/>
+          <!-- Region left of f(x) from f(a) to f(b) -->
+          <path d="M 70 135 L 150 135 Q 230 115 300 45 L 70 45 Z" fill="#99F6E4" opacity="0.75"/>
+          <!-- Curve y = f(x) -->
+          <path d="M 120 148 Q 225 122 325 25" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Labels -->
+          <text x="147" y="190" font-family="sans-serif" font-size="11" fill="#1E293B">a</text>
+          <text x="297" y="190" font-family="sans-serif" font-size="11" fill="#1E293B">b</text>
+          <text x="42" y="139" font-family="sans-serif" font-size="11" fill="#1E293B">f(a)</text>
+          <text x="42" y="49" font-family="sans-serif" font-size="11" fill="#1E293B">f(b)</text>
+          <text x="210" y="150" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">∫ f(x) dx</text>
+          <text x="135" y="85" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0F766E">∫ f⁻¹(y) dy</text>
+          <text x="330" y="32" font-family="sans-serif" font-size="12" fill="#2563EB">y = f(x)</text>
+        </svg>
+        <p class="svg-caption">Figure 4: Geometric proof of \(\int_a^b f(x)\,dx + \int_{f(a)}^{f(b)} f^{-1}(y)\,dy = b f(b) - a f(a)\).</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Concept C6</span>
+      <h3>Area Bisection, Parameter Determination, and Optimization</h3>
+      <p>Many advanced problems introduce a parameter \(k\) (or \(m, \lambda\)) in a boundary curve and ask you to:</p>
+      <ul>
+        <li><strong>Divide an area in a given ratio (e.g., \(1:1\) bisection):</strong> Express the sub-area \(A_1(k)\) and the total area \(A_{\text{total}}\), set \(A_1(k) = \frac{1}{2}A_{\text{total}}\) (or \(A_1(k) : A_2(k) = p : q\)), and solve for \(k\) within its geometric bounds.</li>
+        <li><strong>Optimize an enclosed area:</strong> Express \(A(k)\) explicitly as a function of \(k\), verify the domain of \(k\) where the region remains bounded, and apply the first/second derivative test (or AM-GM) to find the minimum or maximum area.</li>
+      </ul>
+      <p><strong>Verification Habit:</strong> Always check boundary cases for \(k\)! A parameter value obtained algebraically may correspond to a line that misses the region entirely or intersects a different branch of a piecewise curve.</p>
+    </section>
+
+    <h2>3. Worked Examples</h2>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="meta-tag">Worked Example 1 (Concept C1)</span>
+      <h3>Sign-Splitting with a Trigonometric Curve</h3>
+      <p><strong>Problem:</strong> Find the total geometric area bounded by \(y = \sin x + \cos x\) and the \(x\)-axis for \(x \in [0, \pi]\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Write \(y = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right)\). On \([0, \pi]\), \(x + \frac{\pi}{4} \in \left[\frac{\pi}{4}, \frac{5\pi}{4}\right]\).</p>
+      <p>The function is zero at \(x + \frac{\pi}{4} = \pi\), i.e., \(x = \frac{3\pi}{4}\). It is non-negative on \(\left[0, \frac{3\pi}{4}\right]\) and non-positive on \(\left[\frac{3\pi}{4}, \pi\right]\).</p>
+      <p>Therefore, the geometric area is:</p>
+      \[A = \int_0^{3\pi/4} (\sin x + \cos x)\,dx - \int_{3\pi/4}^{\pi} (\sin x + \cos x)\,dx\]
+      <p>Since \(\int (\sin x + \cos x)\,dx = -\cos x + \sin x\):</p>
+      <ul>
+        <li>First integral: \(\left[-\cos x + \sin x\right]_0^{3\pi/4} = \left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}\right) - (-1 + 0) = \sqrt{2} + 1\).</li>
+        <li>Second integral (with minus sign): \(-\left[-\cos x + \sin x\right]_{3\pi/4}^{\pi} = -\left[(1 + 0) - \sqrt{2}\right] = \sqrt{2} - 1\).</li>
+      </ul>
+      <p>Adding both parts gives \(A = (\sqrt{2} + 1) + (\sqrt{2} - 1) = 2\sqrt{2}\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="meta-tag">Worked Example 2 (Concept C2 &amp; C3)</span>
+      <h3>Choosing Horizontal Strips for a Parabola and a Line</h3>
+      <p><strong>Problem:</strong> Find the area enclosed between the parabola \(x = y^2 - 2y\) and the line \(x - y - 4 = 0\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First find the intersection points by substituting \(x = y + 4\) into \(x = y^2 - 2y\):</p>
+      \[y^2 - 2y = y + 4 \implies y^2 - 3y - 4 = 0 \implies (y - 4)(y + 1) = 0\]
+      <p>Thus \(y = -1\) and \(y = 4\), giving intersection points \((3, -1)\) and \((8, 4)\).</p>
+      <p>Using horizontal strips (\(dy\)) from \(y = -1\) to \(y = 4\), the line \(x_R(y) = y + 4\) lies to the right of the parabola \(x_L(y) = y^2 - 2y\) (check at \(y = 0\): \(4 &gt; 0\)). Hence:</p>
+      \[A = \int_{-1}^{4} \left[(y + 4) - (y^2 - 2y)\right]\,dy = \int_{-1}^{4} (4 + 3y - y^2)\,dy\]
+      \[A = \left[4y + \frac{3y^2}{2} - \frac{y^3}{3}\right]_{-1}^{4} = \frac{56}{3} - \left(-\frac{13}{6}\right) = \frac{125}{6}.\]
+      <p><em>Check via parabolic segment formula:</em> Here \(|a| = 1\), \(\gamma = -1\), \(\delta = 4\), so \(\Delta = \frac{1}{6}(4 - (-1))^3 = \frac{125}{6}\) square units. Both methods agree.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="meta-tag">Worked Example 3 (Concept C4)</span>
+      <h3>Region Defined by Inequalities and Absolute Value</h3>
+      <p><strong>Problem:</strong> Find the area of the region \(R = \{(x, y) : x^2 \le y \le |x| + 2\}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Both boundary curves \(y = x^2\) and \(y = |x| + 2\) are even functions of \(x\), so \(R\) is symmetric about the \(y\)-axis. We compute the area for \(x \ge 0\) and double it.</p>
+      <p>For \(x \ge 0\), \(|x| + 2 = x + 2\). Find the intersection in \(x \ge 0\):</p>
+      \[x^2 = x + 2 \implies x^2 - x - 2 = 0 \implies (x - 2)(x + 1) = 0 \implies x = 2\]
+      <p>On \([0, 2]\), \(x + 2 \ge x^2\) (at \(x = 0\), \(2 &gt; 0\)). Thus:</p>
+      \[A = 2\int_0^2 (x + 2 - x^2)\,dx = 2\left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_0^2 = 2\left(2 + 4 - \frac{8}{3}\right) = 2\cdot \frac{10}{3} = \frac{20}{3}\]
+      <p>The area of \(R\) is \(\frac{20}{3}\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="meta-tag">Worked Example 4 (Concept C4)</span>
+      <h3>Envelope of \(\max\) and \(\min\) Functions</h3>
+      <p><strong>Problem:</strong> Find the area enclosed between \(y = \max\{x^2, 4 - x^2\}\) and \(y = \min\{x^2, 4 - x^2\}\) for \(x \in [-\sqrt{2}, \sqrt{2}]\) (where the curves intersect at \(x = \pm \sqrt{2}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Observe that for any two numbers \(u\) and \(v\), \(\max\{u, v\} - \min\{u, v\} = |u - v|\). Here \(u = x^2\) and \(v = 4 - x^2\), so the vertical height between the upper and lower envelopes is \(|2x^2 - 4|\).</p>
+      <p>On \([-\sqrt{2}, \sqrt{2}]\), \(x^2 \le 2\), so \(4 - x^2 \ge x^2\), meaning \(|2x^2 - 4| = 4 - 2x^2\). Using symmetry about the \(y\)-axis:</p>
+      \[A = \int_{-\sqrt{2}}^{\sqrt{2}} (4 - 2x^2)\,dx = 2\int_0^{\sqrt{2}} (4 - 2x^2)\,dx = 2\left[4x - \frac{2x^3}{3}\right]_0^{\sqrt{2}}\]
+      \[A = 2\left(4\sqrt{2} - \frac{4\sqrt{2}}{3}\right) = \frac{16\sqrt{2}}{3}\]
+      <p>The enclosed area is \(\frac{16\sqrt{2}}{3}\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="meta-tag">Worked Example 5 (Concept C5)</span>
+      <h3>Using the Inverse-Function Area Identity</h3>
+      <p><strong>Problem:</strong> Let \(f(x) = x^3 + 2x + 1\) for \(x \in \mathbb{R}\), and let \(g = f^{-1}\). Find the area bounded by \(y = g(x)\), the \(x\)-axis, \(x = 1\), and \(x = 13\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(f'(x) = 3x^2 + 2 &gt; 0\) for all \(x\), \(f\) is strictly increasing and invertible. Note that \(f(0) = 1\) and \(f(2) = 8 + 4 + 1 = 13\).</p>
+      <p>For \(x \in [1, 13]\), \(g(x) \in [0, 2]\), so \(g(x) \ge 0\). Thus the required area is \(\int_1^{13} g(x)\,dx\).</p>
+      <p>Applying the inverse-function area identity with \(a = 0, b = 2, f(a) = 1, f(b) = 13\):</p>
+      \[\int_0^2 f(x)\,dx + \int_1^{13} g(y)\,dy = 2\cdot 13 - 0\cdot 1 = 26\]
+      <p>Compute \(\int_0^2 (x^3 + 2x + 1)\,dx = \left[\frac{x^4}{4} + x^2 + x\right]_0^2 = 4 + 4 + 2 = 10\).</p>
+      <p>Hence \(\int_1^{13} g(x)\,dx = 26 - 10 = 16\) square units.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="meta-tag">Worked Example 6 (Concept C6)</span>
+      <h3>Bisecting a Parabolic Area</h3>
+      <p><strong>Problem:</strong> Find \(k \in (0, 4)\) such that the line \(y = k\) bisects the area bounded by \(y = 4 - x^2\) and the \(x\)-axis.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The parabola \(y = 4 - x^2\) meets the \(x\)-axis at \(x = \pm 2\). Its total area above the \(x\)-axis is:</p>
+      \[A_{\text{total}} = 2\int_0^2 (4 - x^2)\,dx = 2\left[4x - \frac{x^3}{3}\right]_0^2 = 2\left(8 - \frac{8}{3}\right) = \frac{32}{3}\]
+      <p>The line \(y = k\) (\(0 &lt; k &lt; 4\)) intersects \(y = 4 - x^2\) at \(x = \pm \sqrt{4 - k}\). The area above \(y = k\) is:</p>
+      \[A_{\text{top}}(k) = 2\int_0^{\sqrt{4-k}} \left((4 - x^2) - k\right)\,dx = 2\left[(4 - k)x - \frac{x^3}{3}\right]_0^{\sqrt{4-k}} = \frac{4}{3}(4 - k)^{3/2}\]
+      <p>Setting \(A_{\text{top}}(k) = \frac{1}{2}A_{\text{total}} = \frac{16}{3}\):</p>
+      \[\frac{4}{3}(4 - k)^{3/2} = \frac{16}{3} \implies (4 - k)^{3/2} = 4 \implies 4 - k = 4^{2/3} \implies k = 4 - 2^{4/3}\]
+      <p>Since \(0 &lt; 2^{4/3} &lt; 4\), this value of \(k = 4 - 2^{4/3}\) lies in \((0, 4)\) and is valid.</p>
+    </article>
+
+    <h2>4. Practice Questions (JEE Advanced Level)</h2>
+    <p><em>Instructions:</em> Attempt all questions independently before reading the answers and solutions. Question types include Single-Correct, Multiple-Correct (one or more than one correct), Numerical Value (round to two decimal places if non-integer, unless an exact integer is requested), and Matrix-Match.</p>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 1 &bull; Single-Correct &bull; Easy</span>
+      <p>The area bounded by the curve \(y = x(x - 1)(x - 2)\) and the \(x\)-axis between \(x = 0\) and \(x = 2\) (in square units) is:</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(\frac{1}{4}\)</li>
+        <li>(C) \(\frac{1}{2}\)</li>
+        <li>(D) \(1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(\frac{1}{2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Note that \(y = x^3 - 3x^2 + 2x\). On \([0, 1]\), \(x \ge 0, x-1 \le 0, x-2 \le 0\), so \(y \ge 0\). On \([1, 2]\), \(y \le 0\). Also, \(f(2 - x) = (2 - x)(1 - x)(-x) = -f(x)\), so the two lobes have equal area. Thus:
+        \[A = 2\int_0^1 (x^3 - 3x^2 + 2x)\,dx = 2\left[\frac{x^4}{4} - x^3 + x^2\right]_0^1 = 2\left(\frac{1}{4} - 1 + 1\right) = \frac{1}{2}.\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 2 &bull; Single-Correct &bull; Easy</span>
+      <p>The area of the region bounded by the parabola \(y^2 = 8x\) and the line \(x = 2\) (in square units) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{16}{3}\)</li>
+        <li>(B) \(\frac{32}{3}\)</li>
+        <li>(C) \(\frac{64}{3}\)</li>
+        <li>(D) \(16\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{32}{3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The parabola \(y^2 = 8x\) is symmetric about the \(x\)-axis and meets \(x = 2\) at \(y = \pm 4\). Integrating with respect to \(x\) from \(0\) to \(2\):
+        \[A = 2\int_0^2 \sqrt{8x}\,dx = 4\sqrt{2}\left[\frac{2}{3}x^{3/2}\right]_0^2 = \frac{8\sqrt{2}}{3}(2\sqrt{2}) = \frac{32}{3}.\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 3 &bull; Single-Correct &bull; Medium</span>
+      <p>The area enclosed between the curves \(y = \sin x\) and \(y = \cos x\) on the interval \(\left[\frac{\pi}{4}, \frac{5\pi}{4}\right]\) (in square units) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{2}\)</li>
+        <li>(B) \(2\sqrt{2}\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(4\sqrt{2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2\sqrt{2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> On \(\left[\frac{\pi}{4}, \frac{5\pi}{4}\right]\), \(\sin x \ge \cos x\) everywhere, with equality at the endpoints. Therefore:
+        \[A = \int_{\pi/4}^{5\pi/4} (\sin x - \cos x)\,dx = \left[-\cos x - \sin x\right]_{\pi/4}^{5\pi/4} = \left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}\right) - \left(-\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}\right) = 2\sqrt{2}.\]
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 4 &bull; Single-Correct &bull; Medium</span>
+      <p>The area of the region \(\{(x, y) : y^2 \le 4x,\; 4x^2 + 4y^2 \le 9\}\) (in square units) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{\sqrt{2}}{6} + \frac{9}{4}\sin^{-1}\left(\frac{2\sqrt{2}}{3}\right)\)</li>
+        <li>(B) \(\frac{\sqrt{2}}{3} + \frac{9}{4}\sin^{-1}\left(\frac{2\sqrt{2}}{3}\right)\)</li>
+        <li>(C) \(\frac{\sqrt{2}}{6} + \frac{9}{8}\sin^{-1}\left(\frac{2\sqrt{2}}{3}\right)\)</li>
+        <li>(D) \(\frac{\sqrt{2}}{3} + \frac{9}{8}\sin^{-1}\left(\frac{1}{3}\right)\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{\sqrt{2}}{6} + \frac{9}{4}\sin^{-1}\left(\frac{2\sqrt{2}}{3}\right)\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The boundary curves are the parabola \(y^2 = 4x\) and the circle \(x^2 + y^2 = \frac{9}{4}\) (radius \(R = \frac{3}{2}\)). Solving simultaneously: \(x^2 + 4x = \frac{9}{4} \implies 4x^2 + 16x - 9 = 0 \implies (2x - 1)(2x + 9) = 0\). Since \(x \ge 0\), \(x = \frac{1}{2}\), and \(y = \pm \sqrt{2}\).
+        By symmetry about the \(x\)-axis, \(A = 2\left[\int_0^{1/2} 2\sqrt{x}\,dx + \int_{1/2}^{3/2} \sqrt{\frac{9}{4} - x^2}\,dx\right]\).
+        First integral: \(2\left[\int_0^{1/2} 2\sqrt{x}\,dx\right] = \frac{8}{3} \cdot \frac{1}{2\sqrt{2}} = \frac{2\sqrt{2}}{3}\).
+        Second integral: \(2 \left[\frac{x}{2}\sqrt{\frac{9}{4}-x^2} + \frac{9}{8}\sin^{-1}\left(\frac{2x}{3}\right)\right]_{1/2}^{3/2} = 2\left[\left(0 + \frac{9}{8}\cdot\frac{\pi}{2}\right) - \left(\frac{1}{4}\sqrt{2} + \frac{9}{8}\sin^{-1}\left(\frac{1}{3}\right)\right)\right] = \frac{9\pi}{8} - \frac{\sqrt{2}}{2} - \frac{9}{4}\sin^{-1}\left(\frac{1}{3}\right)\).
+        Since \(\frac{\pi}{2} - \sin^{-1}\left(\frac{1}{3}\right) = \cos^{-1}\left(\frac{1}{3}\right) = \sin^{-1}\left(\frac{2\sqrt{2}}{3}\right)\), the second term is \(-\frac{\sqrt{2}}{2} + \frac{9}{4}\sin^{-1}\left(\frac{2\sqrt{2}}{3}\right)\).
+        Adding the first term \(\frac{2\sqrt{2}}{3} - \frac{\sqrt{2}}{2} = \frac{\sqrt{2}}{6}\).
+        Thus \(A = \frac{\sqrt{2}}{6} + \frac{9}{4}\sin^{-1}\left(\frac{2\sqrt{2}}{3}\right)\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 5 &bull; Single-Correct &bull; Medium</span>
+      <p>The area bounded by the curve \(y = |x - 1| + |x - 3|\) and the line \(y = 4\) (in square units) is:</p>
+      <ul class="options-list">
+        <li>(A) \(4\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(8\)</li>
+        <li>(D) \(12\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(6\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The function \(y = |x - 1| + |x - 3|\) equals:
+        \(4 - 2x\) for \(x &lt; 1\); \(2\) for \(1 \le x \le 3\); and \(2x - 4\) for \(x &gt; 3\).
+        It intersects \(y = 4\) at \(4 - 2x = 4 \implies x = 0\) and \(2x - 4 = 4 \implies x = 4\).
+        The region between \(y = |x - 1| + |x - 3|\) and \(y = 4\) is a trapezoid with vertices \((0, 4), (4, 4), (3, 2), (1, 2)\). Its parallel sides have lengths \(4\) and \(2\), and its height is \(4 - 2 = 2\).
+        Area \(= \frac{1}{2}(4 + 2) \times 2 = 6\) square units.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 6 &bull; Single-Correct &bull; Medium</span>
+      <p>Let \(f(x) = x^5 + 3x + 2\) and let \(g = f^{-1}\). The area bounded by \(y = g(x)\), the \(x\)-axis, \(x = 2\), and \(x = 6\) (in square units) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{7}{3}\)</li>
+        <li>(B) \(\frac{13}{6}\)</li>
+        <li>(C) \(\frac{11}{3}\)</li>
+        <li>(D) \(\frac{17}{6}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{7}{3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Note that \(f'(x) = 5x^4 + 3 &gt; 0\), so \(f\) is strictly increasing. Also \(f(0) = 2\) and \(f(1) = 1 + 3 + 2 = 6\). Since \(g(x) \ge 0\) on \([2, 6]\), the required area is \(\int_2^6 g(x)\,dx\).
+        By the inverse-function area identity:
+        \[\int_0^1 f(x)\,dx + \int_2^6 g(y)\,dy = 1\cdot 6 - 0\cdot 2 = 6.\]
+        Now \(\int_0^1 (x^5 + 3x + 2)\,dx = \left[\frac{x^6}{6} + \frac{3x^2}{2} + 2x\right]_0^1 = \frac{1}{6} + \frac{3}{2} + 2 = \frac{1 + 9 + 12}{6} = \frac{22}{6} = \frac{11}{3}\).
+        Therefore, \(\int_2^6 g(x)\,dx = 6 - \frac{11}{3} = \frac{7}{3}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 7 &bull; Single-Correct &bull; Hard</span>
+      <p>The area of the region \(\{(x, y) : 0 \le y \le x^2 + 1,\; 0 \le y \le x + 1,\; 0 \le x \le 2\}\) (in square units) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{17}{6}\)</li>
+        <li>(B) \(\frac{23}{6}\)</li>
+        <li>(C) \(\frac{19}{6}\)</li>
+        <li>(D) \(\frac{13}{6}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{23}{6}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The two upper bounds meet at \(x=0\) and \(x=1\). On \([0,1]\), \(x^2+1\) is lower; on \([1,2]\), \(x+1\) is lower. Thus \(A=\int_0^1(x^2+1)\,dx+\int_1^2(x+1)\,dx=4/3+5/2=23/6\), option (B).
+    </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 8 &bull; Single-Correct &bull; Hard</span>
+      <p>The line \(y = mx\) (\(m &gt; 0\)) divides the area bounded by the parabola \(y = x - x^2\) and the \(x\)-axis into two regions of equal area. The value of \(m\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(1 - 2^{-1/3}\)</li>
+        <li>(B) \(1 - 2^{-2/3}\)</li>
+        <li>(C) \(2^{-1/3}\)</li>
+        <li>(D) \(1 - \frac{1}{\sqrt{2}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(1 - 2^{-1/3}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The parabola \(y = x - x^2\) meets the \(x\)-axis at \(x = 0\) and \(x = 1\). Its total area is \(\frac{1}{6}(1 - 0)^3 = \frac{1}{6}\).
+        The line \(y = mx\) intersects \(y = x - x^2\) at \(x = 0\) and \(x = 1 - m\) (for \(0 &lt; m &lt; 1\)).
+        The area above \(y = mx\) and below \(y = x - x^2\) is also a parabolic segment with \(|a| = 1\):
+        \[A_{\text{top}} = \frac{1}{6}(1 - m)^3.\]
+        Setting \(A_{\text{top}} = \frac{1}{2} \cdot \frac{1}{6} = \frac{1}{12}\) gives \((1 - m)^3 = \frac{1}{2} \implies 1 - m = 2^{-1/3} \implies m = 1 - 2^{-1/3}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 9 &bull; Multiple-Correct &bull; Medium</span>
+      <p>Consider the region \(S\) bounded by the curves \(y = x^2\) and \(y = 2 - x^2\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The curves intersect at \((\pm 1, 1)\).</li>
+        <li>(B) The area of \(S\) is \(\frac{8}{3}\) square units.</li>
+        <li>(C) The line \(y = 1\) divides \(S\) into two regions of equal area.</li>
+        <li>(D) The region \(S\) is symmetric about both coordinate axes.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Solving \(x^2 = 2 - x^2\) gives \(x^2 = 1 \implies x = \pm 1, y = 1\), so (A) is true.
+        Area \(= \int_{-1}^{1} (2 - x^2 - x^2)\,dx = 2\int_0^1 (2 - 2x^2)\,dx = 4\left(1 - \frac{1}{3}\right) = \frac{8}{3}\), so (B) is true.
+        Substituting \(y \mapsto 2 - y\) maps \(y = x^2\) to \(2 - y = x^2 \iff y = 2 - x^2\), so \(S\) is symmetric about the line \(y = 1\); hence \(y = 1\) bisects \(S\), making (C) true.
+        For (D), \(S\) is symmetric about the \(y\)-axis (\(x \mapsto -x\)), but not about the \(x\)-axis (\(y \ge 0\) everywhere in \(S\)), so (D) is false.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 10 &bull; Multiple-Correct &bull; Hard</span>
+      <p>Let \(A(m)\) be the area bounded by the parabola \(y = x^2\) and the line \(y = mx + 1\) (where \(m \in \mathbb{R}\)). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) For every \(m \in \mathbb{R}\), the line intersects the parabola at two distinct points.</li>
+        <li>(B) \(A(m) = \frac{1}{6}(m^2 + 4)^{3/2}\).</li>
+        <li>(C) The minimum value of \(A(m)\) is \(\frac{4}{3}\).</li>
+        <li>(D) The minimum area occurs when \(m = 1\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        Intersection equation: \(x^2 - mx - 1 = 0\). Its discriminant is \(\Delta = m^2 + 4 &gt; 0\) for all \(m \in \mathbb{R}\), so (A) is true.
+        If \(\alpha &lt; \beta\) are the roots, then \(\beta - \alpha = \sqrt{\Delta} = \sqrt{m^2 + 4}\). By the parabolic segment formula with \(|a| = 1\):
+        \[A(m) = \frac{1}{6}(\beta - \alpha)^3 = \frac{1}{6}(m^2 + 4)^{3/2},\]
+        so (B) is true.
+        Since \(m^2 \ge 0\), \(A(m)\) is minimized at \(m = 0\), giving \(A(0) = \frac{1}{6}(4)^{3/2} = \frac{8}{6} = \frac{4}{3}\). Thus (C) is true and (D) is false.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 11 &bull; Multiple-Correct &bull; Hard</span>
+      <p>Consider the curves \(C_1 : y = e^x\), \(C_2 : y = \ln x\), and the lines \(x + y = 1\) and \(x + y = e + 1\). Let \(R\) be the region enclosed by these four boundaries. Which of the following is/are true?</p>
+      <ul class="options-list">
+        <li>(A) \(C_1\) and \(C_2\) are reflections of each other across the line \(y = x\).</li>
+        <li>(B) The region \(R\) is symmetric about the line \(y = x\).</li>
+        <li>(C) The area of \(R\) is \(\frac{e^2}{2}+e-3\) square units.</li>
+        <li>(D) The area of \(R\) is \(e\) square units.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The curves are inverse graphs, so (A) holds. The two lines are invariant under exchanging \(x\) and \(y\), hence the region is symmetric about \(y=x\), proving (B). Its area is \(\int_0^1[e^x-(1-x)]\,dx+\int_1^e[(e+1-x)-\ln x]\,dx=(e-\frac32)+(\frac{e^2}{2}-\frac32)=\frac{e^2}{2}+e-3\). Thus (C) is true and (D) is false.
+    </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 12 &bull; Numerical Value &bull; Medium</span>
+      <p>Find the area (in square units) of the region bounded by \(y = \cos x\), \(y = \sin x\), the \(y\)-axis, and the first point of intersection for \(x &gt; 0\). Give your answer rounded to two decimal places.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 0.41</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For \(x &gt; 0\), \(\cos x = \sin x\) first occurs at \(x = \frac{\pi}{4}\). On \(\left[0, \frac{\pi}{4}\right]\), \(\cos x \ge \sin x\). Thus:
+        \[A = \int_0^{\pi/4} (\cos x - \sin x)\,dx = \left[\sin x + \cos x\right]_0^{\pi/4} = \left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}\right) - (0 + 1) = \sqrt{2} - 1 \approx 1.4142 - 1 = 0.4142.\]
+        Rounded to two decimal places, the answer is \(0.41\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 13 &bull; Numerical Value &bull; Hard</span>
+      <p>Find the area (in square units) of the region \(\{(x, y) : x^2 + y^2 \le 4,\; |x| + |y| \ge 2\}\). Give your answer rounded to two decimal places.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4.57</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The region \(x^2 + y^2 \le 4\) is a disk of radius \(2\) centered at the origin, with area \(\pi (2)^2 = 4\pi\).
+        The region \(|x| + |y| &lt; 2\) is the interior of a square with vertices \((\pm 2, 0)\) and \((0, \pm 2)\), which lies completely inside the circle \(x^2 + y^2 = 4\) (since \(|x| + |y| \le 2 \implies x^2 + y^2 \le (|x| + |y|)^2 \le 4\)).
+        The diagonals of this square have length \(4\), so its area is \(\frac{1}{2}(4)(4) = 8\).
+        Therefore, the required area is \(4\pi - 8 \approx 4(3.14159) - 8 = 12.5664 - 8 = 4.5664 \approx 4.57\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 14 &bull; Numerical Value &bull; Hard</span>
+      <p>The area enclosed by the curve \(y = \sqrt{4 - x^2}\) and the line \(y = |x|\) (in square units) is \(\frac{\pi}{k}\). Find the integer \(k\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The curve \(y = \sqrt{4 - x^2}\) is the upper semicircle of radius \(2\) centered at the origin. The rays \(y = |x|\) make angles of \(45^\circ\) (\(\frac{\pi}{4}\) radians) and \(135^\circ\) (\(\frac{3\pi}{4}\) radians) with the positive \(x\)-axis.
+        Thus, the region above \(y = |x|\) and below the semicircle is a circular sector of radius \(2\) and central angle \(\frac{3\pi}{4} - \frac{\pi}{4} = \frac{\pi}{2}\).
+        Its area is \(\frac{1}{2} R^2 \theta = \frac{1}{2}(2^2)\left(\frac{\pi}{2}\right) = \pi\).
+        Comparing with \(\frac{\pi}{k}\), we get \(k = 1\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="meta-tag">Question 15 &bull; Matrix-Match &bull; Hard</span>
+      <p>Match each region described in Column I with its exact area (in square units) in Column II.</p>
+      <table class="match-table">
+        <thead>
+          <tr>
+            <th>Column I (Region)</th>
+            <th>Column II (Area)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) Bounded by \(y^2 = 4x\) and \(x^2 = 4y\)</td>
+            <td>(1) \(\frac{16}{3}\)</td>
+          </tr>
+          <tr>
+            <td>(Q) Bounded by \(\frac{x^2}{9} + \frac{y^2}{4} = 1\)</td>
+            <td>(2) \(6\pi\)</td>
+          </tr>
+          <tr>
+            <td>(R) Bounded by \(y = |x - 2|\) and \(y = 4 - |x - 2|\)</td>
+            <td>(3) \(8\)</td>
+          </tr>
+          <tr>
+            <td>(S) Bounded by \(y = \sin x\) and \(x\)-axis on \([0, 2\pi]\)</td>
+            <td>(4) \(4\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (P) &rarr; (1), (Q) &rarr; (2), (R) &rarr; (3), (S) &rarr; (4)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <ul>
+          <li><strong>(P):</strong> Two perpendicular parabolas \(y^2 = 4ax, x^2 = 4by\) with \(a = 1, b = 1\) enclose area \(\frac{16ab}{3} = \frac{16}{3}\), matching (1).</li>
+          <li><strong>(Q):</strong> Ellipse with semi-axes \(a = 3, b = 2\) has area \(\pi ab = 6\pi\), matching (2).</li>
+          <li><strong>(R):</strong> Shifting \(X = x - 2\), the region is \(|X| \le y \le 4 - |X|\). The boundary \(y = |X|\) and \(y = 4 - |X|\) intersect at \(X = \pm 2, y = 2\), forming a square of side \(2\sqrt{2}\) rotated by \(45^\circ\). Its area is \((2\sqrt{2})^2 = 8\), matching (3).</li>
+          <li><strong>(S):</strong> Geometric area \(\int_0^{2\pi} |\sin x|\,dx = 2\int_0^\pi \sin x\,dx = 2(2) = 4\), matching (4).</li>
+        </ul>
+      </div>
+    </article>
+
+
+    <h2>5. Common Pitfalls and Concise Revision Recap</h2>
+    <section class="recap-card">
+      <h4>Common Pitfalls</h4>
+      <ul>
+        <li><strong>Ignoring sign changes:</strong> Always locate all roots of \(f(x) = 0\) or \(f(x) = g(x)\) inside \([a, b]\) before integrating; never take \(\left|\int_a^b f(x)\,dx\right|\) as the geometric area.</li>
+        <li><strong>Overlooking vertical/horizontal strip efficiency:</strong> If solving for \(y\) introduces \(\pm\sqrt{\cdot}\) branches or splits the integral, switch to \(dy\) strips immediately.</li>
+        <li><strong>Misapplying the \(\frac{|a|}{6}(\beta - \alpha)^3\) shortcut:</strong> This formula applies <em>only</em> to the full segment between a quadratic parabola and a secant line, not to truncated segments or higher-degree polynomials.</li>
+        <li><strong>Forgetting domain constraints in parameter problems:</strong> Always verify that a parameter \(k\) or \(m\) keeps the intersection points real and inside the bounded region.</li>
+      </ul>
+      <h4>Concise Revision Recap</h4>
+      <ul>
+        <li>Area under \(y = f(x)\) on \([a, b]\): \(\int_a^b |f(x)|\,dx\).</li>
+        <li>Area between curves: \(\int_a^b (y_U - y_L)\,dx\) or \(\int_c^d (x_R - x_L)\,dy\).</li>
+        <li>Ellipse \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\): \(\pi ab\). Two parabolas \(y^2 = 4ax, x^2 = 4by\): \(\frac{16ab}{3}\).</li>
+        <li>Inverse-function identity: \(\int_a^b f(x)\,dx + \int_{f(a)}^{f(b)} f^{-1}(y)\,dy = b f(b) - a f(a)\).</li>
+      </ul>
+    </section>
+
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <section class="recap-card">
+      <p>Mapping of all sub-concepts within Syllabus Item 1 (<em>Areas bounded by simple curves</em>) to the tutorial's teaching blocks and practice questions:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item</th>
+            <th>Concept / Sub-topic</th>
+            <th>Teaching &amp; Example Sections</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Signed definite integral vs. geometric area &amp; sign-splitting</td>
+            <td>Concept C1, Worked Example 1</td>
+            <td>Q1, Q12, Q15(S)</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Vertical (\(dx\)) vs. horizontal (\(dy\)) strips &amp; area between two curves</td>
+            <td>Concept C2, Worked Example 2</td>
+            <td>Q2, Q3, Q4, Q9</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Symmetry, translation invariance &amp; standard conic area formulas</td>
+            <td>Concept C3, Worked Examples 2 &amp; 3</td>
+            <td>Q4, Q13, Q14, Q15(P, Q)</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Regions defined by inequalities, modulus &amp; \(\max/\min\) envelopes</td>
+            <td>Concept C4, Worked Examples 3 &amp; 4</td>
+            <td>Q5, Q7, Q13, Q15(R)</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Inverse-function area identities &amp; parametric curve areas</td>
+            <td>Concept C5, Worked Example 5</td>
+            <td>Q6, Q11</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Area bisection, parameter determination &amp; area optimization</td>
+            <td>Concept C6, Worked Example 6</td>
+            <td>Q8, Q9, Q10</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

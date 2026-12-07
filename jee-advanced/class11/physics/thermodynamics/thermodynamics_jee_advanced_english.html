@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermodynamics — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 8px;
+      margin-bottom: 4px;
+    }
+
+    .badge-teal {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border-color: #99F6E4;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 8px 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 34px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 22px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #334155;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .info-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0 24px 0;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .warning-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .question-stem {
+      margin-bottom: 12px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .figure-container {
+      margin: 18px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .figure-container svg {
+      max-width: 580px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .concept-block,
+      .example-block,
+      .question-block,
+      .figure-container,
+      .info-box,
+      .formula-box,
+      .warning-box,
+      table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="page-wrapper">
+
+  <header class="tutorial-header">
+    <div class="badge-row">
+      <span class="badge">JEE Advanced</span>
+      <span class="badge badge-teal">Thermal Physics</span>
+      <span class="badge">English</span>
+    </div>
+    <h1>Thermodynamics: Equivalence of Heat &amp; Work, Second Law, and the Carnot Engine</h1>
+    <p><strong>Scope &amp; Exam Context:</strong> This tutorial develops the principles of heat-work equivalence, reversible and irreversible processes, the Second Law of Thermodynamics, and the Carnot engine at the JEE Advanced level. Emphasis is placed on physical intuition, rigorous derivations, limiting cases, and multi-concept problem solving.</p>
+  </header>
+
+  <section class="info-box">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Relate mechanical work and heat quantitatively using Joule's mechanical equivalent of heat, both in mixed units and in SI units.</li>
+      <li>Distinguish between reversible and irreversible processes using thermodynamic equilibrium, quasi-staticity, and dissipative effects.</li>
+      <li>State and apply the Kelvin–Planck and Clausius forms of the Second Law of Thermodynamics, and understand why they are logically equivalent.</li>
+      <li>Analyze the four-stage Carnot cycle, derive its maximum theoretical efficiency, apply Carnot's theorem, and extend the reasoning to refrigerators, heat pumps, and finite-capacity reservoirs.</li>
+    </ul>
+
+    <h3>Brief Prerequisites (Foundational Tools)</h3>
+    <p>Throughout this tutorial, we use the standard physics sign convention for the First Law of Thermodynamics: \(\Delta U = Q - W\), where \(Q > 0\) is heat absorbed <em>by</em> the system, \(W > 0\) is work done <em>by</em> the system on its surroundings, and \(\Delta U\) is the change in internal energy (a state function). For an ideal gas, \(PV = nRT\), \(U = n C_V T\), and the work in a quasi-static process is \(W = \int P\,dV\).</p>
+  </section>
+
+  <h2>1. Core Concepts</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.1 Equivalence of Heat and Work</h3>
+    <p>Before the mid-nineteenth century, heat was widely modeled as an indestructible fluid ("caloric") stored inside bodies. Experiments by Benjamin Thompson (Count Rumford) on cannon boring and by James Prescott Joule on mechanical stirring demonstrated that heat is not a conserved substance—it is <strong>energy in transit</strong>, interchangeable with mechanical work.</p>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 560 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="560" height="230" fill="#F8FAFC" rx="6"/>
+        <!-- Pulley and Mass on Left -->
+        <circle cx="95" cy="48" r="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+        <circle cx="95" cy="48" r="4" fill="#1E293B"/>
+        <line x1="95" y1="30" x2="290" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <line x1="77" y1="48" x2="77" y2="120" stroke="#1E293B" stroke-width="2"/>
+        <rect x="57" y="120" width="40" height="36" fill="#2563EB" stroke="#1E293B" stroke-width="2" rx="3"/>
+        <text x="77" y="143" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">m</text>
+        <!-- Fall arrow -->
+        <line x1="38" y1="115" x2="38" y2="175" stroke="#0D9488" stroke-width="2"/>
+        <polygon points="33,170 43,170 38,180" fill="#0D9488"/>
+        <text x="38" y="106" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">h</text>
+        <!-- Drum / Shaft -->
+        <rect x="282" y="22" width="16" height="22" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
+        <line x1="290" y1="44" x2="290" y2="172" stroke="#1E293B" stroke-width="3"/>
+        <!-- Insulated Calorimeter Vessel -->
+        <rect x="195" y="75" width="190" height="125" fill="#E2E8F0" stroke="#1E293B" stroke-width="2.5" rx="4"/>
+        <rect x="210" y="85" width="160" height="102" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+        <!-- Paddle blades -->
+        <rect x="242" y="118" width="96" height="10" fill="#0D9488" stroke="#1E293B" stroke-width="1.5"/>
+        <rect x="242" y="148" width="96" height="10" fill="#0D9488" stroke="#1E293B" stroke-width="1.5"/>
+        <!-- Thermometer -->
+        <rect x="342" y="42" width="10" height="92" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" rx="5"/>
+        <circle cx="347" cy="140" r="9" fill="#DC2626" stroke="#1E293B" stroke-width="1.5"/>
+        <rect x="345" y="74" width="4" height="62" fill="#DC2626"/>
+        <!-- Labels -->
+        <text x="412" y="68" font-family="sans-serif" font-size="12" fill="#1E293B">Thermometer (ΔT)</text>
+        <line x1="354" y1="64" x2="406" y2="64" stroke="#64748B" stroke-width="1.2"/>
+        <text x="412" y="112" font-family="sans-serif" font-size="12" fill="#1E293B">Insulated walls</text>
+        <line x1="385" y1="108" x2="406" y2="108" stroke="#64748B" stroke-width="1.2"/>
+        <text x="412" y="152" font-family="sans-serif" font-size="12" fill="#1E293B">Water &amp; paddles</text>
+        <line x1="340" y1="150" x2="406" y2="150" stroke="#64748B" stroke-width="1.2"/>
+        <text x="290" y="217" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">W = mgh  →  Q = W / J</text>
+      </svg>
+      <div class="figure-caption">Figure 1: Schematic of Joule's paddle-wheel calorimeter demonstrating conversion of gravitational work into thermal energy.</div>
+    </div>
+
+    <p>In Joule's experiment, falling weights turn a paddle wheel submerged in an insulated water vessel. As viscous friction brings the water to rest, the mechanical work \(W\) performed by gravity produces the exact same temperature rise \(\Delta T\) as supplying a quantity of heat \(Q\). The proportionality constant is the <strong>mechanical equivalent of heat</strong>, \(J\):</p>
+
+    <div class="formula-box">
+      \[
+      W = J Q
+      \]
+      <p>where \(W\) is mechanical work in joules (\(\mathrm{J}\)), \(Q\) is heat in calories (\(\mathrm{cal}\)), and \(J \approx 4.186\,\mathrm{J\,cal^{-1}}\) (frequently approximated as \(4.2\,\mathrm{J\,cal^{-1}}\) when specified in numerical problems). In pure SI units, both \(W\) and \(Q\) are measured in joules, so \(J = 1\) (dimensionless).</p>
+    </div>
+
+    <h4>Deeper Implications for JEE Advanced</h4>
+    <ul>
+      <li><strong>Path Dependence vs. Cyclic Equivalence:</strong> In any non-cyclic process connecting two equilibrium states, \(Q\) and \(W\) individually depend on the path, whereas \(Q - W = \Delta U\) is path-independent. In a <em>complete cycle</em> (\(\Delta U = 0\)), the net work output equals the net heat absorbed:
+      \[
+      \oint dW = J \oint dQ \quad (\text{or } W_1 = Q_1 \text{ in SI units})
+      \]</li>
+      <li><strong>Asymmetry of Conversion:</strong> Mechanical work can be converted <em>100%</em> into heat in a single process or cycle (for example, via friction, inelastic collisions, or Joule heating \(I^2 R t\)). However, as the Second Law reveals, heat <em>cannot</em> be converted 100% into work in a cyclic process.</li>
+    </ul>
+
+    <div class="warning-box">
+      <strong>Common Misconception:</strong> A body does <em>not</em> "contain heat" or "contain work." Heat and work exist only as energy transfers across a system boundary. What a system possesses is <strong>internal energy</strong> \(U\).
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>1.2 Reversible and Irreversible Processes</h3>
+    <p>A thermodynamic process is <strong>reversible</strong> if, after the system undergoes the process from state \(A\) to state \(B\), both the system and its entire surroundings can be restored to their exact initial states without leaving any net change anywhere in the universe. Any process that fails this criterion is <strong>irreversible</strong>.</p>
+
+    <h4>Necessary Conditions for Reversibility</h4>
+    <ol>
+      <li><strong>Quasi-static evolution:</strong> The process must proceed infinitely slowly so the system passes through a continuous sequence of equilibrium states. Only then are macroscopic variables like \(P\) and \(T\) well-defined throughout the system, allowing the process to be plotted as a curve on a \(P\)-\(V\) diagram.</li>
+      <li><strong>Absence of all dissipative effects:</strong> Friction, viscosity, inelastic deformation, magnetic hysteresis, and electrical resistance must be zero. Dissipative forces convert ordered mechanical or electrical energy into disordered thermal energy, which cannot be spontaneously undone.</li>
+      <li><strong>Infinitesimal driving gradients:</strong> Heat transfer can occur only across an infinitesimal temperature difference \(dT\), and mechanical expansion or compression can occur only against an infinitesimal pressure difference \(dP\).</li>
+    </ol>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="6"/>
+        <!-- Left panel: Reversible -->
+        <line x1="55" y1="175" x2="245" y2="175" stroke="#1E293B" stroke-width="2"/>
+        <line x1="55" y1="175" x2="55" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <text x="240" y="192" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">V</text>
+        <text x="40" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P</text>
+        <path d="M 85 60 Q 130 125 215 148" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <circle cx="85" cy="60" r="4.5" fill="#1E293B"/>
+        <circle cx="215" cy="148" r="4.5" fill="#1E293B"/>
+        <text x="93" y="56" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A</text>
+        <text x="220" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">B</text>
+        <text x="150" y="208" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Reversible (well-defined path)</text>
+
+        <!-- Right panel: Irreversible -->
+        <line x1="325" y1="175" x2="515" y2="175" stroke="#1E293B" stroke-width="2"/>
+        <line x1="325" y1="175" x2="325" y2="30" stroke="#1E293B" stroke-width="2"/>
+        <text x="510" y="192" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">V</text>
+        <text x="310" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">P</text>
+        <path d="M 355 60 Q 405 125 485 148" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6,5"/>
+        <circle cx="355" cy="60" r="4.5" fill="#1E293B"/>
+        <circle cx="485" cy="148" r="4.5" fill="#1E293B"/>
+        <text x="363" y="56" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">A</text>
+        <text x="490" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">B</text>
+        <text x="425" y="100" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Non-equilibrium</text>
+        <text x="425" y="114" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">intermediate states</text>
+        <text x="420" y="208" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Irreversible (dashed: no P-V curve)</text>
+      </svg>
+      <div class="figure-caption">Figure 2: A reversible process traces a continuous equilibrium curve on a P–V diagram; an irreversible process has non-equilibrium intermediate states and cannot be represented by a true P–V path.</div>
+    </div>
+
+    <h4>Key Distinctions &amp; Examples</h4>
+    <ul>
+      <li><strong>Quasi-static is NOT sufficient for reversibility:</strong> A piston moving infinitesimally slowly against dry friction is quasi-static (it has a well-defined \(P\) and \(T\) at each step), yet it is <em>irreversible</em> because mechanical work is dissipated as heat.</li>
+      <li><strong>Work in irreversible expansion:</strong> When a gas expands irreversibly against a constant external pressure \(P_e\), the work done by the gas is \(W = P_e \Delta V\), NOT \(\int P_{\text{gas}}\,dV\). In <strong>free expansion</strong> into a vacuum (\(P_e = 0\)), \(W = 0\) and (if insulated) \(Q = 0\), so \(\Delta U = 0\) and \(\Delta T = 0\) for an ideal gas—yet the process is strongly irreversible.</li>
+      <li><strong>State functions remain path-independent:</strong> Even if a process from \(A\) to \(B\) is irreversible, \(\Delta U = U_B - U_A\) and \(\Delta S = S_B - S_A\) equal the values computed along any convenient <em>reversible</em> path connecting \(A\) and \(B\).</li>
+    </ul>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>1.3 The Second Law of Thermodynamics</h3>
+    <p>The First Law forbids creating energy from nothing, but it places no restriction on the <em>direction</em> of spontaneous processes. For instance, an engine that extracts heat from the ocean and converts it completely into work to propel a ship obeys the First Law, yet it never occurs in nature. The Second Law captures this directional asymmetry in two classic, equivalent statements.</p>
+
+    <div class="formula-box">
+      <p><strong>Kelvin–Planck Statement (Heat Engines):</strong> It is impossible for any device operating in a cycle to absorb heat from a single thermal reservoir and convert it completely into work without producing any other effect.</p>
+      <p><strong>Clausius Statement (Refrigerators):</strong> It is impossible for any self-acting device, operating in a cycle without external work input, to transfer heat from a colder body to a hotter body.</p>
+    </div>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 560 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="560" height="235" fill="#F8FAFC" rx="6"/>
+        <!-- Left: Heat Engine -->
+        <rect x="65" y="18" width="150" height="36" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" rx="4"/>
+        <text x="140" y="41" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991B1B">Hot Reservoir (T₁)</text>
+
+        <line x1="140" y1="54" x2="140" y2="92" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="135,88 145,88 140,96" fill="#1E293B"/>
+        <text x="155" y="78" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Q₁</text>
+
+        <circle cx="140" cy="122" r="26" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="140" y="127" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">Engine</text>
+
+        <line x1="166" y1="122" x2="222" y2="122" stroke="#0D9488" stroke-width="2.5"/>
+        <polygon points="218,117 218,127 228,122" fill="#0D9488"/>
+        <text x="234" y="126" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">W = Q₁ − Q₂</text>
+
+        <line x1="140" y1="148" x2="140" y2="180" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="135,176 145,176 140,184" fill="#1E293B"/>
+        <text x="155" y="169" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Q₂</text>
+
+        <rect x="65" y="185" width="150" height="36" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" rx="4"/>
+        <text x="140" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">Cold Reservoir (T₂)</text>
+
+        <!-- Right: Refrigerator -->
+        <rect x="345" y="18" width="150" height="36" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" rx="4"/>
+        <text x="420" y="41" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991B1B">Hot Reservoir (T₁)</text>
+
+        <line x1="420" y1="96" x2="420" y2="60" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="415,64 425,64 420,54" fill="#1E293B"/>
+        <text x="435" y="78" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Q₁ = Q₂ + W</text>
+
+        <circle cx="420" cy="122" r="26" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5"/>
+        <text x="420" y="127" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F766E">Refrig.</text>
+
+        <line x1="335" y1="122" x2="388" y2="122" stroke="#2563EB" stroke-width="2.5"/>
+        <polygon points="384,117 384,127 394,122" fill="#2563EB"/>
+        <text x="315" y="126" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">W</text>
+
+        <line x1="420" y1="184" x2="420" y2="154" stroke="#1E293B" stroke-width="2"/>
+        <polygon points="415,158 425,158 420,148" fill="#1E293B"/>
+        <text x="435" y="169" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Q₂</text>
+
+        <rect x="345" y="185" width="150" height="36" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" rx="4"/>
+        <text x="420" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E40AF">Cold Reservoir (T₂)</text>
+      </svg>
+      <div class="figure-caption">Figure 3: Energy-flow diagrams for a cyclic Heat Engine (left) and a cyclic Refrigerator / Heat Pump (right).</div>
+    </div>
+
+    <h4>Performance Metrics &amp; Equivalence Proof</h4>
+    <p>For a <strong>heat engine</strong> absorbing \(Q_1\) from the hot reservoir and rejecting \(Q_2\) to the cold reservoir, the thermal efficiency is:</p>
+    \[
+    \eta = \frac{W}{Q_1} = \frac{Q_1 - Q_2}{Q_1} = 1 - \frac{Q_2}{Q_1}
+    \]
+    <p>By Kelvin–Planck, \(Q_2 > 0\) for any cyclic engine, so \(\eta < 1\) (100% efficiency is impossible).</p>
+
+    <p>For a <strong>refrigerator</strong> extracting \(Q_2\) from the cold reservoir using work input \(W = Q_1 - Q_2\), the Coefficient of Performance (\(\mathrm{COP}\)) is:</p>
+    \[
+    K_R = \frac{Q_2}{W} = \frac{Q_2}{Q_1 - Q_2}
+    \]
+    <p>When the same device is used as a <strong>heat pump</strong> to deliver \(Q_1\) to the warm space, its coefficient of performance is \(K_P = \frac{Q_1}{W} = 1 + K_R\).</p>
+
+    <p><strong>Logical Equivalence of Kelvin–Planck and Clausius:</strong></p>
+    <ul>
+      <li><em>Violation of Clausius \(\implies\) Violation of Kelvin–Planck:</em> Suppose a forbidden refrigerator transfers heat \(Q_2\) from \(T_2\) to \(T_1\) with \(W = 0\). Couple it to a normal heat engine that absorbs \(Q_1\) from \(T_1\), produces work \(W = Q_1 - Q_2\), and rejects \(Q_2\) to \(T_2\). The combined cyclic device produces net work \(W = Q_1 - Q_2\) while drawing net heat \(Q_1 - Q_2\) from the single reservoir \(T_1\) and leaving \(T_2\) unchanged—violating Kelvin–Planck.</li>
+      <li><em>Violation of Kelvin–Planck \(\implies\) Violation of Clausius:</em> Suppose a forbidden engine draws \(Q\) from \(T_1\) and converts it completely into work \(W = Q\). Use this work to drive a normal refrigerator that extracts \(Q_2\) from \(T_2\) and delivers \(Q_2 + W\) to \(T_1\). The combined cyclic device transfers \(Q_2\) from \(T_2\) to \(T_1\) with zero net external work—violating Clausius.</li>
+    </ul>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>1.4 The Carnot Engine, Carnot's Theorem, and Efficiency</h3>
+    <p>Sadi Carnot proved that the maximum possible efficiency of any heat engine operating between two fixed thermal reservoirs at absolute temperatures \(T_H\) and \(T_C\) (\(T_H > T_C > 0\)) is achieved by a <strong>completely reversible</strong> cycle. Using an ideal gas as the working substance, the Carnot cycle consists of four reversible steps:</p>
+
+    <div class="figure-container">
+      <svg viewBox="0 0 540 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="540" height="250" fill="#F8FAFC" rx="6"/>
+        <!-- Axes -->
+        <line x1="70" y1="210" x2="490" y2="210" stroke="#1E293B" stroke-width="2"/>
+        <line x1="70" y1="210" x2="70" y2="25" stroke="#1E293B" stroke-width="2"/>
+        <text x="485" y="230" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">V</text>
+        <text x="52" y="34" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">P</text>
+
+        <!-- Shaded work area -->
+        <path d="M 130 58 Q 200 82 285 98 Q 345 145 415 166 Q 315 152 215 128 Q 165 92 130 58 Z" fill="#DBEAFE" opacity="0.7"/>
+
+        <!-- A -> B Isothermal expansion at T_H -->
+        <path d="M 130 58 Q 200 82 285 98" fill="none" stroke="#DC2626" stroke-width="3"/>
+        <!-- B -> C Adiabatic expansion -->
+        <path d="M 285 98 Q 345 145 415 166" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+        <!-- C -> D Isothermal compression at T_C -->
+        <path d="M 415 166 Q 315 152 215 128" fill="none" stroke="#2563EB" stroke-width="3"/>
+        <!-- D -> A Adiabatic compression -->
+        <path d="M 215 128 Q 165 92 130 58" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+
+        <!-- State points -->
+        <circle cx="130" cy="58" r="4.5" fill="#1E293B"/>
+        <circle cx="285" cy="98" r="4.5" fill="#1E293B"/>
+        <circle cx="415" cy="166" r="4.5" fill="#1E293B"/>
+        <circle cx="215" cy="128" r="4.5" fill="#1E293B"/>
+
+        <text x="118" y="52" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">A</text>
+        <text x="292" y="92" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">B</text>
+        <text x="424" y="170" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">C</text>
+        <text x="198" y="138" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">D</text>
+
+        <!-- Annotations -->
+        <text x="220" y="64" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">Q₁ absorbed (T₁)</text>
+        <text x="310" y="178" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Q₂ rejected (T₂)</text>
+        <text x="260" y="125" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">W (Area)</text>
+        <text x="380" y="122" font-family="sans-serif" font-size="11" fill="#475569">Adiabatic</text>
+        <text x="122" y="106" font-family="sans-serif" font-size="11" fill="#475569">Adiabatic</text>
+      </svg>
+      <div class="figure-caption">Figure 4: The Carnot cycle on a P–V diagram, bounded by two isotherms (at T₁ and T₂) and two adiabats.</div>
+    </div>
+
+    <h4>Step-by-Step Derivation of Carnot Efficiency</h4>
+    <ol>
+      <li><strong>\(A \to B\) (Reversible Isothermal Expansion at \(T_H\)):</strong> Since \(\Delta U = 0\), the heat absorbed equals the work done:
+      \[
+      Q_H = n R T_H \ln\left(\frac{V_B}{V_A}\right)
+      \]</li>
+      <li><strong>\(B \to C\) (Reversible Adiabatic Expansion from \(T_H\) to \(T_C\)):</strong> \(Q = 0\), and \(T_H V_B^{\gamma - 1} = T_C V_C^{\gamma - 1}\).</li>
+      <li><strong>\(C \to D\) (Reversible Isothermal Compression at \(T_C\)):</strong> The heat rejected to the cold reservoir is:
+      \[
+      Q_C = n R T_C \ln\left(\frac{V_C}{V_D}\right)
+      \]</li>
+      <li><strong>\(D \to A\) (Reversible Adiabatic Compression from \(T_C\) to \(T_H\)):</strong> \(Q = 0\), and \(T_H V_A^{\gamma - 1} = T_C V_D^{\gamma - 1}\).</li>
+    </ol>
+    <p>Dividing the two adiabatic equations gives \(\left(\frac{V_B}{V_A}\right)^{\gamma - 1} = \left(\frac{V_C}{V_D}\right)^{\gamma - 1}\), so \(\frac{V_B}{V_A} = \frac{V_C}{V_D}\). Substituting this into the heat ratio yields \(\frac{Q_C}{Q_H} = \frac{T_C}{T_H}\), and therefore:</p>
+
+    <div class="formula-box">
+      \[
+      \eta_C = 1 - \frac{Q_C}{Q_H} = 1 - \frac{T_C}{T_H}
+      \]
+      <p>where \(T_C\) and \(T_H\) are <strong>absolute temperatures in Kelvin</strong> (\(\mathrm{K}\)). For a reversed Carnot cycle acting as a refrigerator or heat pump:</p>
+      \[
+      K_{R,C} = \frac{T_C}{T_H - T_C}, \qquad K_{P,C} = \frac{T_H}{T_H - T_C}
+      \]
+    </div>
+
+    <h4>Carnot's Theorem &amp; Clausius Inequality</h4>
+    <ul>
+      <li><strong>Carnot's Theorem:</strong> (i) No heat engine operating between two given reservoirs at \(T_H\) and \(T_C\) can have an efficiency greater than that of a reversible Carnot engine operating between the same two reservoirs: \(\eta \le 1 - T_C / T_H\). (ii) All reversible engines operating between the same two reservoirs have the <em>same</em> efficiency, regardless of the working substance.</li>
+      <li><strong>Clausius Inequality:</strong> For any cyclic process exchanging heat \(dQ\) at reservoir temperature \(T\), \(\oint \frac{dQ}{T} \le 0\), with equality holding if and only if the cycle is reversible. For a two-reservoir cycle, \(\frac{Q_H}{T_H} - \frac{Q_C}{T_C} \le 0\).</li>
+      <li><strong>Range of Validity:</strong> The formula \(\eta_C = 1 - T_C/T_H\) applies <em>only</em> to a reversible engine exchanging heat with two <em>constant-temperature</em> reservoirs. If heat is exchanged with finite-heat-capacity bodies whose temperatures change during the process, you must integrate \(dS = dQ/T\) with \(\Delta S_u = 0\) for maximum work.</li>
+    </ul>
+  </section>
+
+  <h2>2. Worked Examples</h2>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+    <h3>Example 1: Mechanical Equivalent of Heat in a Falling-Mass Calorimeter</h3>
+    <p><strong>Problem:</strong> In a Joule-type experiment, a block of mass \(m = 20\,\mathrm{kg}\) descends through a height \(h = 15\,\mathrm{m}\) at constant speed, turning a paddle wheel inside an insulated vessel containing \(500\,\mathrm{g}\) of water and a copper calorimeter of water equivalent \(50\,\mathrm{g}\). Assuming all mechanical work goes into heating the water and calorimeter, calculate the rise in temperature. (Assume \(g = 9.8\,\mathrm{m\,s^{-2}}\), specific heat of water \(s = 1\,\mathrm{cal\,g^{-1}\,K^{-1}}\), and \(J = 4.2\,\mathrm{J\,cal^{-1}}\).)</p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>Since the block descends at constant speed, its kinetic energy does not change. The mechanical work done by gravity on the paddle-wheel system is:
+      \[
+      W = m g h = (20\,\mathrm{kg})(9.8\,\mathrm{m\,s^{-2}})(15\,\mathrm{m}) = 2940\,\mathrm{J}
+      \]</li>
+      <li>Convert this mechanical work into heat energy in calories using \(Q = W / J\):
+      \[
+      Q = \frac{2940\,\mathrm{J}}{4.2\,\mathrm{J\,cal^{-1}}} = 700\,\mathrm{cal}
+      \]</li>
+      <li>The total thermal capacity (water equivalent) of the water plus calorimeter is \(M = 500\,\mathrm{g} + 50\,\mathrm{g} = 550\,\mathrm{g}\). Using \(Q = M s \Delta T\):
+      \[
+      \Delta T = \frac{700\,\mathrm{cal}}{(550\,\mathrm{g})(1\,\mathrm{cal\,g^{-1}\,K^{-1}})} = \frac{14}{11}\,\mathrm{K} \approx 1.27\,\mathrm{K}
+      \]</li>
+    </ol>
+    <p><strong>Answer:</strong> The temperature rises by \(1.27\,\mathrm{K}\) (or \(1.27\,^\circ\mathrm{C}\)).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+    <h3>Example 2: Thermal Energy from an Inelastic Collision</h3>
+    <p><strong>Problem:</strong> Two identical lead bullets, each of mass \(m = 20\,\mathrm{g}\), travel directly toward each other with equal speeds \(v = 210\,\mathrm{m\,s^{-1}}\). They collide head-on in a completely inelastic collision and come to rest together. If \(60\%\) of the lost kinetic energy is absorbed by the bullets as heat, find their temperature rise. (Assume specific heat of lead \(c = 0.03\,\mathrm{cal\,g^{-1}\,K^{-1}}\) and \(J = 4.2\,\mathrm{J\,cal^{-1}}\).)</p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>By momentum conservation, the final speed of the combined mass is zero. Total initial kinetic energy is:
+      \[
+      K_i = 2 \times \frac{1}{2} m v^2 = (0.020\,\mathrm{kg})(210\,\mathrm{m\,s^{-1}})^2 = 882\,\mathrm{J}
+      \]</li>
+      <li>The heat absorbed by the two bullets (total mass \(2m = 40\,\mathrm{g}\)) is \(60\%\) of \(K_i\):
+      \[
+      Q = \frac{0.60 \times 882\,\mathrm{J}}{4.2\,\mathrm{J\,cal^{-1}}} = \frac{529.2}{4.2} = 126\,\mathrm{cal}
+      \]</li>
+      <li>Using \(Q = (2m) c \Delta T\):
+      \[
+      \Delta T = \frac{126\,\mathrm{cal}}{(40\,\mathrm{g})(0.03\,\mathrm{cal\,g^{-1}\,K^{-1}})} = \frac{126}{1.2} = 105\,\mathrm{K}
+      \]</li>
+    </ol>
+    <p><strong>Answer:</strong> The temperature of the bullets rises by \(105\,\mathrm{K}\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+    <h3>Example 3: Reversible vs. Irreversible Isothermal Expansion</h3>
+    <p><strong>Problem:</strong> \(2\,\mathrm{mol}\) of an ideal gas initially at \(T_0 = 300\,\mathrm{K}\) and volume \(V_0\) expands to \(2V_0\) while in thermal contact with a reservoir at \(300\,\mathrm{K}\). Compare \(W\), \(Q\), \(\Delta U\), and the entropy change of the universe \(\Delta S_u\) when the expansion is (a) reversible isothermal, and (b) irreversible against a constant external pressure \(P_e = P_0 / 2\), where \(P_0\) is the initial gas pressure. (Take \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\).)</p>
+    <p><strong>Solution:</strong></p>
+    <p>In both cases, the initial and final states are equilibrium states at the same temperature \(T_0 = 300\,\mathrm{K}\). Since internal energy and entropy are state functions, \(\Delta U = 0\) and \(\Delta S = n R \ln(2V_0 / V_0) = 2(8.314)\ln 2 \approx 11.53\,\mathrm{J\,K^{-1}}\) in both cases.</p>
+    <ul>
+      <li><strong>Case (a) Reversible Isothermal:</strong>
+      \[
+      W_a = n R T_0 \ln 2 = 2(8.314)(300)\ln 2 \approx 3457.7\,\mathrm{J}
+      \]
+      Since \(\Delta U = 0\), \(Q_a = W_a \approx 3457.7\,\mathrm{J}\). The reservoir loses \(Q_a\), so \(\Delta S_r = -Q_a / T_0 = -n R \ln 2 \approx -11.53\,\mathrm{J\,K^{-1}}\). Thus \(\Delta S_u = 11.53 - 11.53 = 0\).</li>
+      <li><strong>Case (b) Irreversible against \(P_e = P_0 / 2\):</strong>
+      \[
+      W_b = P_e (2V_0 - V_0) = \frac{P_0 V_0}{2} = \frac{n R T_0}{2} = \frac{2(8.314)(300)}{2} = 2494.2\,\mathrm{J}
+      \]
+      Since \(\Delta U = 0\), \(Q_b = W_b = 2494.2\,\mathrm{J}\). The reservoir entropy change is \(\Delta S_r = -Q_b / T_0 = -n R / 2 \approx -8.314\,\mathrm{J\,K^{-1}}\). Thus:
+      \[
+      \Delta S_u = 11.53 - 8.314 \approx +3.21\,\mathrm{J\,K^{-1}} > 0
+      \]</li>
+    </ul>
+    <p><strong>Key Insight:</strong> A reversible expansion extracts the <em>maximum</em> work (\(W_a > W_b\)) and produces zero net entropy change (\(\Delta S_u = 0\)).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+    <h3>Example 4: Carnot Engine Coupled to a Carnot Refrigerator</h3>
+    <p><strong>Problem:</strong> A Carnot engine absorbs \(Q_1 = 1200\,\mathrm{J}\) of heat from a reservoir at \(600\,\mathrm{K}\) and rejects heat to a reservoir at \(300\,\mathrm{K}\). Half of the mechanical work output of the engine is used to drive a Carnot refrigerator operating between \(250\,\mathrm{K}\) and \(300\,\mathrm{K}\). Find (a) the heat extracted from the \(250\,\mathrm{K}\) reservoir, and (b) the total heat rejected to the \(300\,\mathrm{K}\) reservoir.</p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>For the Carnot engine:
+      \[
+      \eta = 1 - \frac{300}{600} = 0.50 \implies W = 0.50 \times 1200\,\mathrm{J} = 600\,\mathrm{J}
+      \]
+      Heat rejected by the engine to the \(300\,\mathrm{K}\) reservoir is \(Q_2 = 1200 - 600 = 600\,\mathrm{J}\).</li>
+      <li>The work supplied to the refrigerator is \(W_R = \frac{1}{2} W = 300\,\mathrm{J}\). Its coefficient of performance is:
+      \[
+      K_R = \frac{T_C}{T_H - T_C} = \frac{250}{300 - 250} = 5
+      \]</li>
+      <li>Heat extracted from the \(250\,\mathrm{K}\) reservoir:
+      \[
+      Q_C = K_R W_R = 5 \times 300\,\mathrm{J} = 1500\,\mathrm{J}
+      \]</li>
+      <li>Heat rejected by the refrigerator to the \(300\,\mathrm{K}\) reservoir is \(Q_H = Q_C + W_R = 1500 + 300 = 1800\,\mathrm{J}\). Therefore, total heat rejected to the \(300\,\mathrm{K}\) reservoir is \(600\,\mathrm{J} + 1800\,\mathrm{J} = 2400\,\mathrm{J}\).</li>
+    </ol>
+    <p><strong>Answer:</strong> (a) \(1500\,\mathrm{J}\); (b) \(2400\,\mathrm{J}\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+    <h3>Example 5: Sensitivity of Carnot Efficiency to Source vs. Sink Temperature</h3>
+    <p><strong>Problem:</strong> A Carnot engine operates between \(T_H = 500\,\mathrm{K}\) and \(T_C = 300\,\mathrm{K}\). Compare the new efficiencies if (a) \(T_H\) is raised by \(\Delta T = 50\,\mathrm{K}\) at constant \(T_C\), and (b) \(T_C\) is lowered by \(\Delta T = 50\,\mathrm{K}\) at constant \(T_H\). Prove why lowering \(T_C\) is always more effective than raising \(T_H\) by the same amount.</p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>Initial efficiency: \(\eta_0 = 1 - \frac{300}{500} = 0.40\) (\(40\%\)).</li>
+      <li>Case (a): \(\eta_a = 1 - \frac{300}{550} = \frac{5}{11} \approx 0.4545\) (\(45.45\%\)).</li>
+      <li>Case (b): \(\eta_b = 1 - \frac{250}{500} = 0.50\) (\(50.0\%\)).</li>
+      <li><strong>General Proof:</strong> Compare \(\eta_b - \eta_0\) and \(\eta_a - \eta_0\) for any \(\Delta T > 0\) with \(T_H > T_C > \Delta T\):
+      \[
+      \eta_b - \eta_0 = \frac{\Delta T}{T_H}, \qquad \eta_a - \eta_0 = \frac{T_C \Delta T}{T_H (T_H + \Delta T)}
+      \]
+      Since \(T_C < T_H < T_H + \Delta T\), the fraction \(\frac{T_C}{T_H + \Delta T} < 1\), so \(\eta_b - \eta_0 > \eta_a - \eta_0\) always holds.</li>
+    </ol>
+    <p><strong>Answer:</strong> Raising \(T_H\) gives \(45.45\%\), whereas lowering \(T_C\) gives \(50.0\%\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+    <h3>Example 6: Maximum Work from Two Finite-Capacity Bodies</h3>
+    <p><strong>Problem:</strong> Two identical solid blocks, each of constant heat capacity \(C\), are initially at temperatures \(T_1\) and \(T_2\) (\(T_1 > T_2\)). A reversible heat engine operates between them until they reach a common final temperature \(T_f\). Find \(T_f\) and the maximum work \(W_m\) obtainable.</p>
+    <p><strong>Solution:</strong></p>
+    <ol>
+      <li>Because the engine operates reversibly and is isolated with the two blocks, the total entropy change of the universe is zero:
+      \[
+      \Delta S_1 + \Delta S_2 = \int_{T_1}^{T_f} \frac{C\,dT}{T} + \int_{T_2}^{T_f} \frac{C\,dT}{T} = 0
+      \]</li>
+      <li>Evaluating the integrals:
+      \[
+      C \ln\left(\frac{T_f}{T_1}\right) + C \ln\left(\frac{T_f}{T_2}\right) = 0 \implies \ln\left(\frac{T_f^2}{T_1 T_2}\right) = 0 \implies T_f = \sqrt{T_1 T_2}
+      \]</li>
+      <li>By energy conservation (First Law), the work extracted equals the net decrease in internal energy of the two blocks:
+      \[
+      W_m = C(T_1 - T_f) + C(T_2 - T_f) = C(T_1 + T_2 - 2\sqrt{T_1 T_2}) = C\left(\sqrt{T_1} - \sqrt{T_2}\right)^2
+      \]</li>
+    </ol>
+    <p><strong>Answer:</strong> \(T_f = \sqrt{T_1 T_2}\) and \(W_m = C\left(\sqrt{T_1} - \sqrt{T_2}\right)^2\). Note that if the blocks were simply placed in direct thermal contact (irreversible), \(T_f = (T_1 + T_2)/2\) and \(W = 0\).</p>
+  </article>
+
+  <h2>3. Practice Questions</h2>
+  <p><strong>Response Rules:</strong> For <em>Single-Correct</em> questions, choose the single best option (A, B, C, or D). For <em>Multiple-Correct</em> questions, one or more than one option may be correct; identify all correct options. For <em>Numerical-Value</em> questions, compute the exact value or round to two decimal places as specified. For <em>Matching</em> questions, match each item in Column I to its corresponding entry in Column II.</p>
+
+  <!-- Q1 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-meta">Question 1 &bull; Single-Correct &bull; Difficulty: Easy</div>
+    <div class="question-stem">Water falls from a height of \(84\,\mathrm{m}\) into a pool at the bottom. Assuming that all of the gravitational potential energy lost by the water is converted into internal energy of the water, what is the rise in temperature of the water? (Take \(g = 10\,\mathrm{m\,s^{-2}}\) and specific heat capacity of water \(s = 4200\,\mathrm{J\,kg^{-1}\,K^{-1}}\).)</div>
+    <ul class="options-list">
+      <li>(A) \(0.10\,\mathrm{K}\)</li>
+      <li>(B) \(0.20\,\mathrm{K}\)</li>
+      <li>(C) \(0.42\,\mathrm{K}\)</li>
+      <li>(D) \(2.00\,\mathrm{K}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.20\,\mathrm{K}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For a mass \(m\) of water falling through height \(h\), gravitational potential energy lost is \(W = mgh\). Equating this to the thermal energy gained \(Q = m s \Delta T\):
+      \[
+      \Delta T = \frac{gh}{s} = \frac{10 \times 84}{4200} = 0.20\,\mathrm{K}
+      \]
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-meta">Question 2 &bull; Numerical-Value (Integer) &bull; Difficulty: Medium</div>
+    <div class="question-stem">A mechanical drill bores into a block of ice at \(0\,^\circ\mathrm{C}\). If \(50\,\mathrm{g}\) of ice melts due to the frictional work done by the drill, calculate the mechanical work done by the drill in kilojoules (\(\mathrm{kJ}\)). (Assume latent heat of fusion of ice \(L = 80\,\mathrm{cal\,g^{-1}}\), \(J = 4.2\,\mathrm{J\,cal^{-1}}\), and no heat loss to the surroundings.)</div>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(16.8\,\mathrm{kJ}\) (or \(16.80\,\mathrm{kJ}\))</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Heat required to melt \(50\,\mathrm{g}\) of ice at \(0\,^\circ\mathrm{C}\) is:
+      \[
+      Q = m L = (50\,\mathrm{g})(80\,\mathrm{cal\,g^{-1}}) = 4000\,\mathrm{cal}
+      \]
+      Using \(W = J Q\):
+      \[
+      W = (4.2\,\mathrm{J\,cal^{-1}})(4000\,\mathrm{cal}) = 16800\,\mathrm{J} = 16.8\,\mathrm{kJ}
+      \]
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-meta">Question 3 &bull; Multiple-Correct &bull; Difficulty: Medium</div>
+    <div class="question-stem">Which of the following statements regarding heat (\(Q\)), work (\(W\)), and Joule's mechanical equivalent of heat (\(J\)) are correct?</div>
+    <ul class="options-list">
+      <li>(A) In any thermodynamic process between two fixed equilibrium states, \(Q\) and \(W\) depend on the path, but \(Q - W\) is path-independent.</li>
+      <li>(B) In a cyclic process, the net heat absorbed equals the net work done by the system (when both are expressed in \(\mathrm{J}\)).</li>
+      <li>(C) \(J\) is a physical property of the working substance used in the calorimeter.</li>
+      <li>(D) Mechanical energy can be completely converted into heat in a single process, whereas heat cannot be completely converted into mechanical work in a cyclic process.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <br>(A) True: \(Q - W = \Delta U\), and internal energy \(U\) is a state function.
+      <br>(B) True: For a cycle, \(\Delta U = 0\), so \(\oint dQ = \oint dW\).
+      <br>(C) False: \(J \approx 4.186\,\mathrm{J\,cal^{-1}}\) is a universal unit-conversion factor between calories and joules, independent of the substance.
+      <br>(D) True: Friction/dissipation converts work completely to heat, whereas cyclic heat-to-work conversion is bounded by the Second Law.
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="question-meta">Question 4 &bull; Numerical-Value (Round to 2 decimal places) &bull; Difficulty: Hard</div>
+    <div class="question-stem">A flywheel of moment of inertia \(I = 4.0\,\mathrm{kg\,m^2}\) rotating at \(\omega = 50\,\mathrm{rad\,s^{-1}}\) is brought to rest by a friction brake submerged in an insulated water bath. The total water equivalent of the bath and brake assembly is \(500\,\mathrm{g}\). If \(80\%\) of the flywheel's initial rotational kinetic energy is absorbed by the bath, find the rise in temperature of the water in kelvin (\(\mathrm{K}\)). (Take specific heat of water \(s = 4200\,\mathrm{J\,kg^{-1}\,K^{-1}}\).)</div>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(1.90\,\mathrm{K}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> The initial rotational kinetic energy of the flywheel is:
+      \[
+      K = \frac{1}{2} I \omega^2 = \frac{1}{2}(4.0)(50)^2 = 5000\,\mathrm{J}
+      \]
+      Heat absorbed by the water bath (mass equivalent \(m = 0.50\,\mathrm{kg}\)) is:
+      \[
+      Q = 0.80 \times 5000\,\mathrm{J} = 4000\,\mathrm{J}
+      \]
+      Therefore, the temperature rise is:
+      \[
+      \Delta T = \frac{Q}{m s} = \frac{4000}{(0.50)(4200)} = \frac{40}{21}\,\mathrm{K} \approx 1.90\,\mathrm{K}
+      \]
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 5 &bull; Single-Correct &bull; Difficulty: Easy</div>
+    <div class="question-stem">Which of the following processes is thermodynamically <em>reversible</em>?</div>
+    <ul class="options-list">
+      <li>(A) Infinitesimally slow compression of a gas in a cylinder where dry friction acts between the piston and the cylinder walls.</li>
+      <li>(B) Sudden expansion of an ideal gas into an evacuated chamber.</li>
+      <li>(C) Infinitesimally slow isothermal expansion of an ideal gas in a frictionless cylinder in thermal equilibrium with a reservoir.</li>
+      <li>(D) Heat conduction from a block at \(400\,\mathrm{K}\) to a block at \(300\,\mathrm{K}\) placed in direct contact.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Reversibility requires both quasi-staticity and the absence of dissipative forces or finite gradients. (A) has dry friction (dissipative); (B) is free expansion (non-equilibrium); (D) involves heat transfer across a finite temperature difference \(\Delta T = 100\,\mathrm{K}\). Only (C) satisfies all conditions for reversibility.
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 6 &bull; Multiple-Correct &bull; Difficulty: Medium</div>
+    <div class="question-stem">An ideal gas in an insulated rigid container is separated by a thin partition from an evacuated chamber of equal volume. The partition is suddenly ruptured, allowing the gas to undergo free expansion to twice its initial volume. Which of the following statements are correct?</div>
+    <ul class="options-list">
+      <li>(A) The process is irreversible and cannot be represented by a continuous curve on a \(P\)-\(V\) diagram.</li>
+      <li>(B) Both the work done by the gas and the heat absorbed by the gas are zero.</li>
+      <li>(C) The entropy of the gas remains unchanged because \(Q = 0\).</li>
+      <li>(D) The final temperature of the gas equals its initial temperature.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <br>(A) True: Free expansion is rapid and passes through non-equilibrium states.
+      <br>(B) True: The container is insulated (\(Q = 0\)) and the gas expands into vacuum (\(P_e = 0 \implies W = 0\)).
+      <br>(C) False: \(\Delta S = \int dQ_{\text{rev}}/T\) is computed along a <em>reversible</em> isothermal path connecting the same two states, giving \(\Delta S = n R \ln 2 > 0\).
+      <br>(D) True: \(\Delta U = Q - W = 0\), and for an ideal gas \(U\) depends only on \(T\), so \(T_f = T_i\).
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 7 &bull; Single-Correct &bull; Difficulty: Easy</div>
+    <div class="question-stem">A proposed cyclic device operates by extracting \(500\,\mathrm{J}\) of heat per cycle from a single thermal reservoir at \(300\,\mathrm{K}\) and delivering \(500\,\mathrm{J}\) of mechanical work per cycle, with no other thermal exchanges. This device violates:</div>
+    <ul class="options-list">
+      <li>(A) Only the First Law of Thermodynamics</li>
+      <li>(B) Only the Zeroth Law of Thermodynamics</li>
+      <li>(C) The Second Law of Thermodynamics (Kelvin–Planck statement)</li>
+      <li>(D) Neither the First Law nor the Second Law</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Energy is conserved (\(Q = W = 500\,\mathrm{J}\)), so the First Law is satisfied. However, converting heat from a <em>single</em> reservoir completely into work in a cycle is forbidden by the Kelvin–Planck statement of the Second Law.
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 8 &bull; Single-Correct &bull; Difficulty: Medium</div>
+    <div class="question-stem">A Carnot engine operates between a source at \(327\,^\circ\mathrm{C}\) and a sink at \(27\,^\circ\mathrm{C}\). If the engine rejects \(300\,\mathrm{J}\) of heat to the sink per cycle, the mechanical work performed by the engine per cycle is:</div>
+    <ul class="options-list">
+      <li>(A) \(150\,\mathrm{J}\)</li>
+      <li>(B) \(300\,\mathrm{J}\)</li>
+      <li>(C) \(600\,\mathrm{J}\)</li>
+      <li>(D) \(3300\,\mathrm{J}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(300\,\mathrm{J}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Convert temperatures to Kelvin: \(T_H = 327 + 273 = 600\,\mathrm{K}\) and \(T_C = 27 + 273 = 300\,\mathrm{K}\). For a Carnot engine:
+      \[
+      \frac{Q_H}{Q_C} = \frac{T_H}{T_C} = \frac{600}{300} = 2 \implies Q_H = 2 Q_C = 600\,\mathrm{J}
+      \]
+      Thus \(W = Q_H - Q_C = 600 - 300 = 300\,\mathrm{J}\).
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 9 &bull; Numerical-Value (Round to 2 decimal places) &bull; Difficulty: Medium</div>
+    <div class="question-stem">A Carnot refrigerator freezes \(1.0\,\mathrm{kg}\) of water at \(0\,^\circ\mathrm{C}\) into ice at \(0\,^\circ\mathrm{C}\) in \(10\,\mathrm{min}\) while rejecting heat to a room at \(27\,^\circ\mathrm{C}\). Find the minimum average mechanical power (in \(\mathrm{W}\)) required to run the refrigerator. (Take \(0\,^\circ\mathrm{C} = 273\,\mathrm{K}\) and latent heat of fusion of ice \(L = 3.36 \times 10^5\,\mathrm{J\,kg^{-1}}\).)</div>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(55.38\,\mathrm{W}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Here \(T_C = 273\,\mathrm{K}\) and \(T_H = 27 + 273 = 300\,\mathrm{K}\). The Carnot COP is:
+      \[
+      K_R = \frac{T_C}{T_H - T_C} = \frac{273}{300 - 273} = \frac{273}{27} = \frac{91}{9}
+      \]
+      Heat extracted in \(t = 10\,\mathrm{min} = 600\,\mathrm{s}\) is \(Q_C = m L = 3.36 \times 10^5\,\mathrm{J}\). The minimum work required is \(W = Q_C / K_R\), so the minimum power is:
+      \[
+      P = \frac{W}{t} = \frac{3.36 \times 10^5}{600} \times \frac{9}{91} = 560 \times \frac{9}{91} = \frac{5040}{91}\,\mathrm{W} \approx 55.38\,\mathrm{W}
+      \]
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 10 &bull; Multiple-Correct &bull; Difficulty: Medium</div>
+    <div class="question-stem">An ideal gas undergoes a Carnot cycle \(A \to B \to C \to D \to A\), where \(A \to B\) is isothermal expansion at \(T_H\) and \(C \to D\) is isothermal compression at \(T_C\). Which of the following statements are always true?</div>
+    <ul class="options-list">
+      <li>(A) The expansion ratio \(V_B / V_A\) equals the compression ratio \(V_C / V_D\).</li>
+      <li>(B) The magnitude of work done during adiabatic expansion \(B \to C\) equals the magnitude of work done during adiabatic compression \(D \to A\).</li>
+      <li>(C) The efficiency of the cycle increases if a monatomic gas is replaced by a diatomic gas operating between the same \(T_H\) and \(T_C\).</li>
+      <li>(D) The ratio of work done in the two isothermal stages satisfies \(|W_{AB}| / |W_{CD}| = T_H / T_C\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <br>(A) True: From \(T_H V_B^{\gamma - 1} = T_C V_C^{\gamma - 1}\) and \(T_H V_A^{\gamma - 1} = T_C V_D^{\gamma - 1}\), dividing gives \(V_B / V_A = V_C / V_D\).
+      <br>(B) True: For both adiabats, \(|W| = |\Delta U| = n C_V (T_H - T_C)\).
+      <br>(C) False: \(\eta_C = 1 - T_C / T_H\) is independent of \(\gamma\) and the working substance.
+      <br>(D) True: Since \(\Delta U = 0\) on isotherms, \(|W_{AB}| = Q_H\) and \(|W_{CD}| = Q_C\), so \(|W_{AB}|/|W_{CD}| = Q_H/Q_C = T_H/T_C\).
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 11 &bull; Single-Correct &bull; Difficulty: Hard</div>
+    <div class="question-stem">Two Carnot engines \(E_1\) and \(E_2\) operate in series between a hot reservoir at \(T_1 = 900\,\mathrm{K}\) and a cold reservoir at \(T_3 = 400\,\mathrm{K}\). Engine \(E_1\) absorbs heat from \(T_1\) and rejects its entire exhaust heat to an intermediate reservoir at temperature \(T_2\), which serves as the heat source for \(E_2\). Let \(T_a\) be the value of \(T_2\) for which both engines produce equal work, and \(T_b\) be the value of \(T_2\) for which both engines have equal efficiency. Then \((T_a, T_b)\) is:</div>
+    <ul class="options-list">
+      <li>(A) \((650\,\mathrm{K},\, 600\,\mathrm{K})\)</li>
+      <li>(B) \((600\,\mathrm{K},\, 650\,\mathrm{K})\)</li>
+      <li>(C) \((650\,\mathrm{K},\, 650\,\mathrm{K})\)</li>
+      <li>(D) \((625\,\mathrm{K},\, 600\,\mathrm{K})\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \((650\,\mathrm{K},\, 600\,\mathrm{K})\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(E_1\) absorb \(Q_1\) at \(T_1\), reject \(Q_2\) at \(T_2\), and \(E_2\) reject \(Q_3\) at \(T_3\). Since both are Carnot engines:
+      \[
+      \frac{Q_1}{T_1} = \frac{Q_2}{T_2} = \frac{Q_3}{T_3}
+      \]
+      For equal work (\(W_1 = W_2\)): \(Q_1 - Q_2 = Q_2 - Q_3 \implies T_1 - T_2 = T_2 - T_3 \implies T_a = \frac{T_1 + T_3}{2} = \frac{900 + 400}{2} = 650\,\mathrm{K}\).
+      <br>For equal efficiency (\(\eta_1 = \eta_2\)): \(1 - \frac{T_2}{T_1} = 1 - \frac{T_3}{T_2} \implies T_b = \sqrt{T_1 T_3} = \sqrt{900 \times 400} = 600\,\mathrm{K}\).
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 12 &bull; Numerical-Value (Integer) &bull; Difficulty: Hard</div>
+    <div class="question-stem">Two solid bodies with constant heat capacities \(C_1 = 100\,\mathrm{J\,K^{-1}}\) and \(C_2 = 200\,\mathrm{J\,K^{-1}}\) are initially at temperatures \(T_1 = 800\,\mathrm{K}\) and \(T_2 = 100\,\mathrm{K}\), respectively. A reversible heat engine operates between them until they reach a common final temperature. Calculate the maximum work (in \(\mathrm{kJ}\)) that can be extracted.</div>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(40\,\mathrm{kJ}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For maximum work, the process is reversible, so \(\Delta S_u = 0\):
+      \[
+      C_1 \ln\left(\frac{T_f}{T_1}\right) + C_2 \ln\left(\frac{T_f}{T_2}\right) = 0 \implies T_f^{C_1 + C_2} = T_1^{C_1} T_2^{C_2}
+      \]
+      With \(C_1 = 100\) and \(C_2 = 200\):
+      \[
+      T_f^{300} = 800^{100} \times 100^{200} \implies T_f = \left(800 \times 100^2\right)^{1/3} = \left(8 \times 10^6\right)^{1/3} = 200\,\mathrm{K}
+      \]
+      By energy conservation, the maximum work extracted is:
+      \[
+      W_m = C_1(T_1 - T_f) + C_2(T_2 - T_f) = 100(800 - 200) + 200(100 - 200) = 60000 - 20000 = 40000\,\mathrm{J} = 40\,\mathrm{kJ}
+      \]
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 13 &bull; Multiple-Correct &bull; Difficulty: Hard</div>
+    <div class="question-stem">An irreversible cyclic heat engine \(E\) operates between a hot reservoir at \(T_H\) and a cold reservoir at \(T_C\), absorbing heat \(Q_H\) and rejecting heat \(Q_C\) per cycle. Compare \(E\) with a reversible Carnot engine operating between the same two reservoirs. Which of the following statements are necessarily true?</div>
+    <ul class="options-list">
+      <li>(A) \(\frac{Q_H}{T_H} - \frac{Q_C}{T_C} &lt; 0\)</li>
+      <li>(B) The thermal efficiency of \(E\) satisfies \(\eta_E &lt; 1 - \frac{T_C}{T_H}\).</li>
+      <li>(C) In each complete cycle, the total entropy of the universe increases by \(\Delta S_u = \frac{Q_C}{T_C} - \frac{Q_H}{T_H} &gt; 0\).</li>
+      <li>(D) If \(E\) is run in reverse with the same magnitudes of \(Q_H\) and \(Q_C\), it functions as a valid refrigerator.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <br>(A) True: By the Clausius inequality for an irreversible cycle, \(\oint \frac{dQ}{T} = \frac{Q_H}{T_H} - \frac{Q_C}{T_C} < 0\).
+      <br>(B) True: Rearranging (A) gives \(\frac{Q_C}{Q_H} > \frac{T_C}{T_H}\), so \(\eta_E = 1 - \frac{Q_C}{Q_H} < 1 - \frac{T_C}{T_H}\).
+      <br>(C) True: The working substance returns to its initial state (\(\Delta S = 0\)), while the hot reservoir loses \(Q_H / T_H\) and the cold reservoir gains \(Q_C / T_C\). Hence \(\Delta S_u = \frac{Q_C}{T_C} - \frac{Q_H}{T_H} > 0\).
+      <br>(D) False: An irreversible engine cannot simply be reversed to trace the exact same \(Q_H, Q_C\) magnitudes.
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,2">
+    <div class="question-meta">Question 14 &bull; Matching &bull; Difficulty: Medium</div>
+    <div class="question-stem">Match each thermodynamic process or device in Column I with its defining relation or property in Column II.
+      <table>
+        <thead>
+          <tr><th>Column I</th><th>Column II</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>(P) Joule paddle-wheel experiment</td><td>(1) \(\eta = 1 - T_C / T_H\)</td></tr>
+          <tr><td>(Q) Insulated free expansion of an ideal gas</td><td>(2) \(W = J Q\)</td></tr>
+          <tr><td>(R) Carnot engine</td><td>(3) \(K_R = T_C / (T_H - T_C)\)</td></tr>
+          <tr><td>(S) Carnot refrigerator</td><td>(4) \(W = 0,\; Q = 0,\; \Delta S_u > 0\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (P) → (2), (Q) → (4), (R) → (1), (S) → (3)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <br>(P) Joule's paddle-wheel experiment establishes \(W = J Q\).
+      <br>(Q) Insulated free expansion has \(W = 0\) and \(Q = 0\), yet is irreversible so \(\Delta S_u > 0\).
+      <br>(R) Carnot engine efficiency is \(\eta = 1 - T_C / T_H\).
+      <br>(S) Carnot refrigerator COP is \(K_R = T_C / (T_H - T_C)\).
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2">
+    <div class="question-meta">Question 15 &bull; Numerical-Value (Round to 2 decimal places) &bull; Difficulty: Hard</div>
+    <div class="question-stem">One mole of a monatomic ideal gas is taken through a rectangular cyclic process \(A \to B \to C \to D \to A\) on a \(P\)-\(V\) diagram, where \(A = (P_0, V_0)\), \(B = (3P_0, V_0)\), \(C = (3P_0, 2V_0)\), and \(D = (P_0, 2V_0)\). Calculate the ratio \(\eta / \eta_C\), where \(\eta\) is the thermal efficiency of this cycle and \(\eta_C\) is the efficiency of a Carnot engine operating between the maximum and minimum temperatures reached in the cycle.</div>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(0.23\) (exact fraction \(8/35 \approx 0.2286\))</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <ol>
+        <li>Net work done per cycle equals the enclosed area:
+        \[
+        W = (3P_0 - P_0)(2V_0 - V_0) = 2 P_0 V_0
+        \]</li>
+        <li>For a monatomic ideal gas, \(C_V = \frac{3}{2} R\) and \(C_P = \frac{5}{2} R\). Heat is absorbed only along \(A \to B\) (isochoric heating) and \(B \to C\) (isobaric expansion):
+        \[
+        Q_{AB} = n C_V \Delta T_{AB} = \frac{3}{2}(3P_0 V_0 - P_0 V_0) = 3 P_0 V_0
+        \]
+        \[
+        Q_{BC} = n C_P \Delta T_{BC} = \frac{5}{2}(6P_0 V_0 - 3P_0 V_0) = 7.5 P_0 V_0
+        \]
+        Total heat absorbed is \(Q_1 = 3 P_0 V_0 + 7.5 P_0 V_0 = 10.5 P_0 V_0\). Thus:
+        \[
+        \eta = \frac{W}{Q_1} = \frac{2}{10.5} = \frac{4}{21}
+        \]</li>
+        <li>The extreme temperatures are \(T_m = \frac{P_0 V_0}{R}\) (at \(A\)) and \(T_M = \frac{6 P_0 V_0}{R}\) (at \(C\)). Therefore:
+        \[
+        \eta_C = 1 - \frac{T_m}{T_M} = 1 - \frac{1}{6} = \frac{5}{6}
+        \]</li>
+        <li>The required ratio is:
+        \[
+        \frac{\eta}{\eta_C} = \frac{4/21}{5/6} = \frac{24}{105} = \frac{8}{35} \approx 0.2286 \approx 0.23
+        \]</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="question-meta">Question 16 &bull; Single-Correct &bull; Difficulty: Hard</div>
+    <div class="question-stem">A Carnot engine operates between a furnace at \(600\,\mathrm{K}\) and a room at \(300\,\mathrm{K}\). Its entire mechanical work output is used to drive a Carnot heat pump that extracts heat from the outdoors at \(270\,\mathrm{K}\) and delivers heat to the same room at \(300\,\mathrm{K}\). What is the ratio of the <em>total</em> heat delivered to the room (from both the engine exhaust and the heat pump) to the heat absorbed from the furnace?</div>
+    <ul class="options-list">
+      <li>(A) \(2.5\)</li>
+      <li>(B) \(5.0\)</li>
+      <li>(C) \(5.5\)</li>
+      <li>(D) \(10.0\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(5.5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(Q_1\) be the heat absorbed by the engine from the \(600\,\mathrm{K}\) furnace.
+      <br>1. Engine efficiency: \(\eta = 1 - \frac{300}{600} = 0.5\). Thus \(W = 0.5 Q_1\), and the engine rejects \(Q_2 = 0.5 Q_1\) directly to the \(300\,\mathrm{K}\) room.
+      <br>2. Heat pump COP: \(K_P = \frac{T_H}{T_H - T_C} = \frac{300}{300 - 270} = 10\).
+      <br>3. Heat delivered to the room by the heat pump: \(Q_P = K_P W = 10(0.5 Q_1) = 5.0 Q_1\).
+      <br>4. Total heat delivered to the room: \(Q_2 + Q_P = 0.5 Q_1 + 5.0 Q_1 = 5.5 Q_1\). Hence the ratio is \(5.5\).
+    </div>
+  </div>
+
+  <h2>4. Common Pitfalls &amp; Concise Revision Recap</h2>
+  <div class="info-box">
+    <h3>Common JEE Advanced Pitfalls</h3>
+    <ul>
+      <li><strong>Celsius vs. Kelvin:</strong> Never substitute temperatures in \(^\circ\mathrm{C}\) into \(\eta_C = 1 - T_C/T_H\) or \(K_R = T_C/(T_H - T_C)\). Always convert to Kelvin first.</li>
+      <li><strong>Quasi-static vs. Reversible:</strong> A quasi-static process with friction or finite temperature gradients is still <em>irreversible</em>.</li>
+      <li><strong>Using \(\int P_{\text{gas}}\,dV\) for Irreversible Work:</strong> In an irreversible expansion against external pressure \(P_e\), use \(W = \int P_e\,dV\), not the ideal gas pressure.</li>
+      <li><strong>Applying Carnot's Formula to Variable-Temperature Reservoirs:</strong> When reservoirs have finite heat capacity, temperatures change continuously; use \(\Delta S_u = 0\) and integrate.</li>
+      <li><strong>Units of \(J\):</strong> Remember \(W = JQ\) applies when \(W\) is in \(\mathrm{J}\) and \(Q\) is in \(\mathrm{cal}\). When both are in \(\mathrm{J}\), \(J = 1\).</li>
+    </ul>
+
+    <h3>Concise Formula Summary</h3>
+    <table>
+      <thead>
+        <tr><th>Concept</th><th>Key Equation</th><th>Conditions / Validity</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Equivalence of Heat &amp; Work</td><td>\(W = J Q\)</td><td>\(J \approx 4.186\,\mathrm{J\,cal^{-1}}\) (or \(1\) in pure SI)</td></tr>
+        <tr><td>Heat Engine Efficiency</td><td>\(\eta = \frac{W}{Q_H} = 1 - \frac{Q_C}{Q_H}\)</td><td>Any cyclic heat engine; \(\eta < 1\)</td></tr>
+        <tr><td>Carnot Engine Efficiency</td><td>\(\eta_C = 1 - \frac{T_C}{T_H}\)</td><td>Reversible cycle; constant \(T_H, T_C\) in \(\mathrm{K}\)</td></tr>
+        <tr><td>Carnot Refrigerator / Heat Pump</td><td>\(K_{R,C} = \frac{T_C}{T_H - T_C},\; K_{P,C} = 1 + K_{R,C}\)</td><td>Reversed Carnot cycle; \(T_H, T_C\) in \(\mathrm{K}\)</td></tr>
+        <tr><td>Clausius Inequality</td><td>\(\oint \frac{dQ}{T} \le 0\)</td><td>Equality for reversible cycles only</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Syllabus Coverage Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Item</th>
+        <th>Specific Concept</th>
+        <th>Teaching Section</th>
+        <th>Worked Examples</th>
+        <th>Practice Questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Item 1</td>
+        <td>Equivalence of heat and work (Joule's law \(W = JQ\), cyclic equivalence)</td>
+        <td>Section 1.1 (`c1`)</td>
+        <td>Example 1 (`ex1`), Example 2 (`ex2`)</td>
+        <td>Q1, Q2, Q3, Q4, Q14, Q15</td>
+      </tr>
+      <tr>
+        <td>Item 2</td>
+        <td>Reversible and irreversible processes (quasi-staticity, dissipation, free expansion)</td>
+        <td>Section 1.2 (`c2`)</td>
+        <td>Example 3 (`ex3`)</td>
+        <td>Q5, Q6, Q14</td>
+      </tr>
+      <tr>
+        <td>Item 2</td>
+        <td>Second law of thermodynamics (Kelvin–Planck &amp; Clausius statements, equivalence)</td>
+        <td>Section 1.3 (`c3`)</td>
+        <td>Example 4 (`ex4`)</td>
+        <td>Q7, Q13, Q14</td>
+      </tr>
+      <tr>
+        <td>Item 2</td>
+        <td>Carnot engine and its efficiency (cycle, Carnot's theorem, refrigerator/heat pump, finite reservoirs)</td>
+        <td>Section 1.4 (`c4`)</td>
+        <td>Example 4 (`ex4`), Example 5 (`ex5`), Example 6 (`ex6`)</td>
+        <td>Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

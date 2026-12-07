@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Dimensional Geometry — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 0.5rem;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 0.75rem;
+      margin-top: 2.25rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #1E3A8A;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 0.9rem;
+    }
+
+    ul, ol {
+      margin-top: 0.4rem;
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #475569;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-banner {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .concept-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+    }
+
+    .warning-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #0D9488;
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 0.4rem;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: #0F172A;
+      font-size: 1.05rem;
+    }
+
+    .q-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1E40AF;
+      background-color: #DBEAFE;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0.25rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .options-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .answer-block {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 5px;
+      padding: 0.55rem 0.9rem;
+      margin-top: 0.75rem;
+      font-weight: 600;
+      color: #0F766E;
+    }
+
+    .solution-block {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.65rem;
+    }
+
+    .svg-container {
+      margin: 1.25rem auto;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm 14mm;
+      }
+
+      body {
+        padding: 0;
+        max-width: 100%;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+
+      h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .example-card, .question-card, .formula-box, .note-box, .warning-box, .svg-container {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .concept-card {
+        border-color: #CBD5E1;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header>
+    <h1>Three Dimensional Geometry</h1>
+    <p class="subtitle">JEE Advanced Analytical Geometry Tutorial: Foundations, Derivations, Geometric Synthesis, and Practice</p>
+
+    <div class="meta-banner">
+      <p><strong>Exam Alignment:</strong> JEE Advanced (Class 11–12 Mathematics). Emphasis is placed on geometric interpretation, vector–Cartesian equivalence, boundary and degenerate cases, and multi-concept synthesis.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>Relate 3D distances, projections, direction ratios, and direction cosines, and apply the identity \(l^2 + m^2 + n^2 = 1\).</li>
+        <li>Formulate and convert equations of straight lines and planes across vector, symmetric, normal, intercept, and general forms.</li>
+        <li>Compute angles between two lines, two planes, and a line and a plane, and use angle bisectors to distinguish acute from obtuse dihedral regions.</li>
+        <li>Determine perpendicular distances, feet of perpendiculars, images of points, and conditions for coplanarity versus skewness of lines.</li>
+        <li>Calculate the shortest distance between skew or parallel lines and construct the equation of their common perpendicular.</li>
+      </ul>
+      <p><strong>Prerequisites:</strong> Basic vector algebra in \(\mathbb{R}^3\) (dot product, cross product, scalar triple product) and 2D coordinate geometry.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="sec-concepts">
+      <h2>1. Core Concepts, Equations, and Geometric Methods</h2>
+
+      <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+        <h3>1.1 Distance, Direction Cosines, Direction Ratios, and Projections</h3>
+        <p>In a right-handed 3D Cartesian coordinate system, any point \(P\) is uniquely represented by an ordered triple \((x, y, z)\), corresponding to its position vector \(\mathbf{r} = x\hat{\mathbf{i}} + y\hat{\mathbf{j}} + z\hat{\mathbf{k}}\). The coordinate planes \(XY\), \(YZ\), and \(ZX\) divide space into eight octants.</p>
+
+        <div class="formula-box">
+          <p><strong>Distance Formula:</strong> The Euclidean distance between \(P(x_1, y_1, z_1)\) and \(Q(x_2, y_2, z_2)\) is</p>
+          \[PQ = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}.\]
+          <p><strong>Section Formula:</strong> A point \(R\) dividing the segment \(PQ\) in the ratio \(m:n\) internally (with \(m+n \neq 0\)) has coordinates</p>
+          \[R = \left(\frac{mx_2 + nx_1}{m+n},\; \frac{my_2 + ny_1}{m+n},\; \frac{mz_2 + nz_1}{m+n}\right).\]
+          <p>For external division in the ratio \(m:n\) (\(m \neq n\)), replace \(n\) with \(-n\).</p>
+        </div>
+
+        <p><strong>Direction Cosines (DCs):</strong> Consider a directed line \(L\) passing through the origin making angles \(\alpha, \beta, \gamma \in [0, \pi]\) with the positive \(X\), \(Y\), and \(Z\) axes respectively. The cosines \(l = \cos\alpha\), \(m = \cos\beta\), and \(n = \cos\gamma\) are called the direction cosines of \(L\). If the orientation of \(L\) is reversed, the angles become \(\pi - \alpha\), \(\pi - \beta\), \(\pi - \gamma\), so the DCs change sign to \((-l, -m, -n)\). Thus, an undirected line has two sets of DCs: \(\pm(l, m, n)\).</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 460 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Direction angles alpha, beta, gamma of a vector OP in 3D axes">
+            <rect x="0" y="0" width="460" height="280" fill="#F8FAFC" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+            <!-- Axes -->
+            <line x1="160" y1="185" x2="160" y2="30" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="160,24 155,34 165,34" fill="#1E293B"/>
+            <text x="155" y="18" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Z</text>
+
+            <line x1="160" y1="185" x2="390" y2="185" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="396,185 386,180 386,190" fill="#1E293B"/>
+            <text x="404" y="190" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Y</text>
+
+            <line x1="160" y1="185" x2="65" y2="255" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="60,259 71,257 65,249" fill="#1E293B"/>
+            <text x="44" y="266" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">X</text>
+
+            <!-- Cuboid projections -->
+            <line x1="310" y1="75" x2="310" y2="215" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="310" y1="215" x2="119" y2="215" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="310" y1="215" x2="351" y2="185" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="310" y1="75" x2="160" y2="75" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+            <!-- Vector OP -->
+            <line x1="160" y1="185" x2="310" y2="75" stroke="#2563EB" stroke-width="3"/>
+            <polygon points="315,71 303,74 309,82" fill="#2563EB"/>
+            <circle cx="160" cy="185" r="3.5" fill="#1E293B"/>
+            <circle cx="310" cy="75" r="4" fill="#2563EB"/>
+            <text x="142" y="180" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">O</text>
+            <text x="320" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">P(x, y, z)</text>
+            <text x="242" y="118" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">r</text>
+
+            <!-- Angle arcs -->
+            <path d="M 160 142 A 43 43 0 0 1 195 159" fill="none" stroke="#0D9488" stroke-width="2"/>
+            <text x="178" y="140" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">γ</text>
+
+            <path d="M 205 185 A 45 45 0 0 0 196 158" fill="none" stroke="#0D9488" stroke-width="2"/>
+            <text x="210" y="172" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">β</text>
+
+            <path d="M 134 204 A 32 32 0 0 0 185 166" fill="none" stroke="#0D9488" stroke-width="2"/>
+            <text x="148" y="216" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">α</text>
+          </svg>
+          <div class="svg-caption">Figure 1: Position vector \(OP\) of length \(r\) making direction angles \(\alpha, \beta, \gamma\) with the coordinate axes.</div>
+        </div>
+
+        <p><strong>Fundamental Identity:</strong> If \(P(x, y, z)\) lies at distance \(r = |\overrightarrow{OP}| > 0\) from the origin, projecting \(\overrightarrow{OP}\) onto the coordinate axes gives \(x = rl\), \(y = rm\), \(z = rn\). Since \(x^2 + y^2 + z^2 = r^2\), dividing by \(r^2\) yields:</p>
+        \[l^2 + m^2 + n^2 = 1, \quad \text{or equivalently,} \quad \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1.\]
+        <p>Consequently, \(\hat{\mathbf{u}} = l\hat{\mathbf{i}} + m\hat{\mathbf{j}} + n\hat{\mathbf{k}}\) is a unit vector along the directed line.</p>
+
+        <p><strong>Direction Ratios (DRs):</strong> Any three numbers \(a, b, c\) (not all zero) proportional to the direction cosines \(l, m, n\) are called direction ratios of the line: \(\frac{l}{a} = \frac{m}{b} = \frac{n}{c} = \pm\frac{1}{\sqrt{a^2+b^2+c^2}}\). Therefore, given DRs \((a, b, c)\), the DCs are</p>
+        \[(l, m, n) = \pm\left(\frac{a}{\sqrt{a^2+b^2+c^2}},\; \frac{b}{\sqrt{a^2+b^2+c^2}},\; \frac{c}{\sqrt{a^2+b^2+c^2}}\right).\]
+        <p>For a segment joining \(A(x_1, y_1, z_1)\) and \(B(x_2, y_2, z_2)\), a natural set of DRs is \((x_2 - x_1,\; y_2 - y_1,\; z_2 - z_1)\).</p>
+
+        <div class="formula-box">
+          <p><strong>Projection of a Segment on a Line:</strong> The signed projection of segment \(\overrightarrow{AB}\) onto a directed line with DCs \((l, m, n)\) is \(\overrightarrow{AB}\cdot\hat{\mathbf{u}} = (x_2 - x_1)l + (y_2 - y_1)m + (z_2 - z_1)n\). Its absolute length is \(|(x_2 - x_1)l + (y_2 - y_1)m + (z_2 - z_1)n|\).</p>
+        </div>
+
+        <div class="warning-box">
+          <p><strong>Common Misconception:</strong> Direction cosines are unique up to a global sign \(\pm 1\), whereas direction ratios are non-unique (any non-zero scalar multiple \((ka, kb, kc)\) represents the same line). Never assume \(a^2 + b^2 + c^2 = 1\) for arbitrary DRs.</p>
+        </div>
+      </article>
+
+      <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+        <h3>1.2 Equations of a Straight Line in Space</h3>
+        <p>A straight line in \(\mathbb{R}^3\) is uniquely determined by one point on it and a direction vector, or by two distinct points on it, or as the intersection of two non-parallel planes.</p>
+
+        <div class="formula-box">
+          <p><strong>1. Vector Form:</strong> Passing through point \(A\) (position vector \(\mathbf{a}\)) and parallel to non-zero vector \(\mathbf{b}\):</p>
+          \[\mathbf{r} = \mathbf{a} + \lambda \mathbf{b}, \quad \lambda \in \mathbb{R}.\]
+          <p><strong>2. Cartesian Symmetric Form:</strong> If \(\mathbf{a} = (x_1, y_1, z_1)\) and \(\mathbf{b} = (a, b, c)\) with \(a, b, c \neq 0\):</p>
+          \[\frac{x - x_1}{a} = \frac{y - y_1}{b} = \frac{z - z_1}{c} = \lambda.\]
+          <p>A general point on the line is \((x_1 + a\lambda,\; y_1 + b\lambda,\; z_1 + c\lambda)\).</p>
+          <p><strong>3. Two-Point Form:</strong> Passing through \(A(x_1, y_1, z_1)\) and \(B(x_2, y_2, z_2)\):</p>
+          \[\mathbf{r} = \mathbf{a} + \lambda(\mathbf{b} - \mathbf{a}) \quad \text{or} \quad \frac{x - x_1}{x_2 - x_1} = \frac{y - y_1}{y_2 - y_1} = \frac{z - z_1}{z_2 - z_1}.\]
+        </div>
+
+        <p><strong>Handling Zero Direction Ratios:</strong> In symmetric form, a zero in the denominator is a notational convention meaning the corresponding numerator is zero. For example, \(\frac{x - 2}{3} = \frac{y - 5}{0} = \frac{z + 1}{-2}\) means \(y = 5\) and \(\frac{x - 2}{3} = \frac{z + 1}{-2}\); its direction vector is \((3, 0, -2)\).</p>
+
+        <p><strong>General (Unsymmetric) Form:</strong> Two non-parallel planes \(a_1 x + b_1 y + c_1 z + d_1 = 0\) and \(a_2 x + b_2 y + c_2 z + d_2 = 0\) intersect in a line. To convert this into symmetric form:</p>
+        <ol>
+          <li><strong>Find the direction vector \(\mathbf{b}\):</strong> Since the line lies in both planes, \(\mathbf{b}\) is perpendicular to both normals \(\mathbf{n}_1 = (a_1, b_1, c_1)\) and \(\mathbf{n}_2 = (a_2, b_2, c_2)\). Hence \(\mathbf{b} = \mathbf{n}_1 \times \mathbf{n}_2\).</li>
+          <li><strong>Find a point on the line:</strong> Set one coordinate (say \(z = 0\), provided \(a_1 b_2 - a_2 b_1 \neq 0\)) and solve the resulting \(2\times 2\) linear system for \(x\) and \(y\).</li>
+        </ol>
+      </article>
+
+      <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+        <h3>1.3 Equations of a Plane</h3>
+        <p>A plane is a flat two-dimensional surface in \(\mathbb{R}^3\) uniquely specified by a point on it and a non-zero normal vector \(\mathbf{n}\) perpendicular to it. Every plane is represented by a linear equation in \(x, y, z\).</p>
+
+        <div class="formula-box">
+          <p><strong>1. Point-Normal Form:</strong> Passing through \(\mathbf{a} = (x_1, y_1, z_1)\) with normal \(\mathbf{n} = (A, B, C) \neq \mathbf{0}\):</p>
+          \[(\mathbf{r} - \mathbf{a}) \cdot \mathbf{n} = 0 \quad \Longleftrightarrow \quad A(x - x_1) + B(y - y_1) + C(z - z_1) = 0.\]
+          <p><strong>2. General Linear Form:</strong> \(Ax + By + Cz + D = 0\), where \((A, B, C)\) are the DRs of the normal.</p>
+          <p><strong>3. Normal Form:</strong> If \(\hat{\mathbf{n}} = (l, m, n)\) is the unit normal from the origin to the plane and \(p \ge 0\) is the perpendicular distance from the origin:</p>
+          \[\mathbf{r} \cdot \hat{\mathbf{n}} = p \quad \Longleftrightarrow \quad lx + my + nz = p.\]
+          <p><strong>4. Intercept Form:</strong> Meeting the \(X, Y, Z\) axes at \((a,0,0)\), \((0,b,0)\), \((0,0,c)\) with \(a, b, c \neq 0\):</p>
+          \[\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1.\]
+          <p><strong>5. Three-Point Form:</strong> Passing through non-collinear points \(A(x_1,y_1,z_1)\), \(B(x_2,y_2,z_2)\), \(C(x_3,y_3,z_3)\):</p>
+          \[\begin{vmatrix} x - x_1 & y - y_1 & z - z_1 \\ x_2 - x_1 & y_2 - y_1 & z_2 - z_1 \\ x_3 - x_1 & y_3 - y_1 & z_3 - z_1 \end{vmatrix} = 0.\]
+        </div>
+
+        <p><strong>Family of Planes:</strong> Any plane passing through the line of intersection of two non-parallel planes \(P_1 \equiv a_1 x + b_1 y + c_1 z + d_1 = 0\) and \(P_2 \equiv a_2 x + b_2 y + c_2 z + d_2 = 0\) has the equation</p>
+        \[P_1 + \lambda P_2 = 0, \quad \lambda \in \mathbb{R}\]
+        <p>(except the plane \(P_2 = 0\) itself, which corresponds to the limiting case \(\lambda \to \infty\)). In vector form, if \(\mathbf{r}\cdot\mathbf{n}_1 = d_1\) and \(\mathbf{r}\cdot\mathbf{n}_2 = d_2\), the family is \(\mathbf{r}\cdot(\mathbf{n}_1 + \lambda\mathbf{n}_2) = d_1 + \lambda d_2\).</p>
+      </article>
+
+      <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+        <h3>1.4 Angles Between Lines, Planes, and a Line and a Plane</h3>
+        <p>All angle formulas in 3D geometry reduce to computing the dot product of either direction vectors or normal vectors. By convention, when we speak of "the angle" between two undirected lines or planes, we report the acute (or right) angle \(\theta \in [0, \pi/2]\).</p>
+
+        <div class="formula-box">
+          <p><strong>1. Angle Between Two Lines:</strong> With direction vectors \(\mathbf{b}_1 = (a_1, b_1, c_1)\) and \(\mathbf{b}_2 = (a_2, b_2, c_2)\):</p>
+          \[\cos\theta = \frac{|\mathbf{b}_1 \cdot \mathbf{b}_2|}{|\mathbf{b}_1|\,|\mathbf{b}_2|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2 + b_1^2 + c_1^2}\sqrt{a_2^2 + b_2^2 + c_2^2}}.\]
+          <ul>
+            <li>Perpendicularity: \(a_1 a_2 + b_1 b_2 + c_1 c_2 = 0\).</li>
+            <li>Parallelism: \(\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}\) (or \(\mathbf{b}_1 \times \mathbf{b}_2 = \mathbf{0}\)).</li>
+          </ul>
+          <p><strong>2. Angle Between Two Planes:</strong> Defined as the angle between their normal vectors \(\mathbf{n}_1\) and \(\mathbf{n}_2\):</p>
+          \[\cos\theta = \frac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1|\,|\mathbf{n}_2|}.\]
+          <p><strong>3. Angle Between a Line and a Plane:</strong> Defined as the angle \(\phi \in [0, \pi/2]\) between the line (direction \(\mathbf{b}\)) and its orthogonal projection onto the plane. Since \(\phi\) is complementary to the angle between \(\mathbf{b}\) and the plane's normal \(\mathbf{n}\):</p>
+          \[\sin\phi = \frac{|\mathbf{b} \cdot \mathbf{n}|}{|\mathbf{b}|\,|\mathbf{n}|}.\]
+          <ul>
+            <li>Line parallel to (or lying in) the plane: \(\mathbf{b}\cdot\mathbf{n} = 0\).</li>
+            <li>Line perpendicular to the plane: \(\mathbf{b} \times \mathbf{n} = \mathbf{0}\).</li>
+          </ul>
+        </div>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Angle phi between a line and a plane and its complement with the normal">
+            <rect x="0" y="0" width="460" height="250" fill="#F8FAFC" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+            <!-- Plane -->
+            <polygon points="50,200 130,130 410,130 330,200" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <text x="360" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0369A1">Plane</text>
+
+            <!-- Normal vector n -->
+            <line x1="210" y1="168" x2="210" y2="42" stroke="#0D9488" stroke-width="2.5"/>
+            <polygon points="210,36 205,46 215,46" fill="#0D9488"/>
+            <text x="218" y="52" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">n</text>
+
+            <!-- Right angle mark -->
+            <polyline points="210,154 224,154 224,168" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+
+            <!-- Line and projection -->
+            <line x1="210" y1="168" x2="345" y2="168" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <line x1="210" y1="168" x2="345" y2="70" stroke="#2563EB" stroke-width="2.5"/>
+            <polygon points="350,66 339,69 345,77" fill="#2563EB"/>
+            <text x="354" y="72" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">b</text>
+
+            <!-- Angles -->
+            <path d="M 262 168 A 52 52 0 0 0 252 137" fill="none" stroke="#2563EB" stroke-width="2"/>
+            <text x="270" y="156" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">φ</text>
+
+            <path d="M 210 122 A 46 46 0 0 1 247 141" fill="none" stroke="#0D9488" stroke-width="2"/>
+            <text x="220" y="114" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">π/2 − φ</text>
+
+            <circle cx="210" cy="168" r="3.5" fill="#1E293B"/>
+          </svg>
+          <div class="svg-caption">Figure 2: The angle \(\phi\) between line \(\mathbf{b}\) and the plane is the complement of the angle between \(\mathbf{b}\) and normal \(\mathbf{n}\).</div>
+        </div>
+
+        <div class="warning-box">
+          <p><strong>Exam Trap:</strong> Students frequently compute \(\cos\phi = \frac{|\mathbf{b}\cdot\mathbf{n}|}{|\mathbf{b}||\mathbf{n}|}\) for a line and a plane. Remember that \(\mathbf{n}\) is <em>perpendicular</em> to the plane, so \(\frac{|\mathbf{b}\cdot\mathbf{n}|}{|\mathbf{b}||\mathbf{n}|}\) gives \(\sin\phi\), not \(\cos\phi\).</p>
+        </div>
+      </article>
+
+      <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="4">
+        <h3>1.5 Distance from a Plane, Foot of Perpendicular, Image, and Angle Bisectors</h3>
+        <p>Given a point \(P(x_0, y_0, z_0)\) (position vector \(\mathbf{a}\)) and a plane \(\Pi: Ax + By + Cz + D = 0\) (or \(\mathbf{r}\cdot\mathbf{n} = d\)), the perpendicular dropped from \(P\) to \(\Pi\) is the foundation for distance, reflection, and bisector problems.</p>
+
+        <div class="formula-box">
+          <p><strong>1. Perpendicular Distance from \(P(x_0, y_0, z_0)\) to \(\Pi\):</strong></p>
+          \[p = \frac{|Ax_0 + By_0 + Cz_0 + D|}{\sqrt{A^2 + B^2 + C^2}} = \frac{|\mathbf{a}\cdot\mathbf{n} - d|}{|\mathbf{n}|}.\]
+          <p><strong>2. Distance Between Parallel Planes:</strong> For \(Ax + By + Cz + D_1 = 0\) and \(Ax + By + Cz + D_2 = 0\) (coefficients of \(x, y, z\) must be identical):</p>
+          \[d_{\parallel} = \frac{|D_1 - D_2|}{\sqrt{A^2 + B^2 + C^2}}.\]
+          <p><strong>3. Foot of Perpendicular \(F(x_1, y_1, z_1)\) and Image \(P'(x', y', z')\) of \(P\) in \(\Pi\):</strong></p>
+          \[\frac{x_1 - x_0}{A} = \frac{y_1 - y_0}{B} = \frac{z_1 - z_0}{C} = -\frac{Ax_0 + By_0 + Cz_0 + D}{A^2 + B^2 + C^2},\]
+          \[\frac{x' - x_0}{A} = \frac{y' - y_0}{B} = \frac{z' - z_0}{C} = -\frac{2(Ax_0 + By_0 + Cz_0 + D)}{A^2 + B^2 + C^2}.\]
+        </div>
+
+        <p><strong>Same Side vs. Opposite Sides:</strong> Two points \(P(x_1, y_1, z_1)\) and \(Q(x_2, y_2, z_2)\) not on \(\Pi\) lie on the same side of \(\Pi\) if \(Ax_1+By_1+Cz_1+D\) and \(Ax_2+By_2+Cz_2+D\) have the same sign, and on opposite sides if they have opposite signs.</p>
+
+        <p><strong>Planes Bisecting the Angles Between Two Planes:</strong> A point \((x, y, z)\) equidistant from \(P_1: a_1x+b_1y+c_1z+d_1=0\) and \(P_2: a_2x+b_2y+c_2z+d_2=0\) lies on one of the two perpendicular bisector planes:</p>
+        \[\frac{a_1 x + b_1 y + c_1 z + d_1}{\sqrt{a_1^2 + b_1^2 + c_1^2}} = \pm \frac{a_2 x + b_2 y + c_2 z + d_2}{\sqrt{a_2^2 + b_2^2 + c_2^2}}.\]
+        <p><strong>Identifying Acute vs. Obtuse Bisector:</strong> Instead of memorizing sign rules blindly, pick either bisector \(B\) and compute the angle \(\alpha\) between \(B\) and \(P_1\). If \(\cos\alpha > \frac{1}{\sqrt{2}}\) (i.e., \(\alpha &lt; 45^\circ\)), then \(B\) bisects the <strong>acute</strong> angle; if \(\cos\alpha &lt; \frac{1}{\sqrt{2}}\) (\(\alpha &gt; 45^\circ\)), then \(B\) bisects the <strong>obtuse</strong> angle. Alternatively, rewrite both planes so that \(d_1 &gt; 0\) and \(d_2 &gt; 0\); then the bisector using the \(+\) sign (i.e., \(\frac{P_1}{|\mathbf{n}_1|} = +\frac{P_2}{|\mathbf{n}_2|}\)) bisects the angle containing the origin, which is acute when \(a_1a_2+b_1b_2+c_1c_2 &lt; 0\) and obtuse when \(a_1a_2+b_1b_2+c_1c_2 &gt; 0\).</p>
+      </article>
+
+      <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="4,5">
+        <h3>1.6 Skew Lines, Coplanarity, and Shortest Distance</h3>
+        <p>In 2D, two lines either intersect or are parallel. In 3D, two lines can be <strong>non-parallel and non-intersecting</strong>; such lines do not lie in any common plane and are called <strong>skew lines</strong>.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two skew lines L1 and L2 in parallel planes with common perpendicular PQ">
+            <rect x="0" y="0" width="460" height="250" fill="#F8FAFC" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+            <!-- Top plane -->
+            <polygon points="70,85 150,35 390,35 310,85" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+            <!-- Bottom plane -->
+            <polygon points="70,210 150,160 390,160 310,210" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+
+            <!-- Line L1 -->
+            <line x1="115" y1="73" x2="340" y2="47" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="346" y="50" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">L₁</text>
+
+            <!-- Line L2 -->
+            <line x1="120" y1="168" x2="320" y2="202" stroke="#0D9488" stroke-width="2.5"/>
+            <text x="326" y="205" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">L₂</text>
+
+            <!-- Common perpendicular PQ -->
+            <line x1="225" y1="60" x2="225" y2="186" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+            <circle cx="225" cy="60" r="4" fill="#2563EB"/>
+            <circle cx="225" cy="186" r="4" fill="#0D9488"/>
+            <text x="234" y="56" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">P</text>
+            <text x="234" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Q</text>
+            <text x="234" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">d (shortest)</text>
+
+            <!-- Right angle indicators -->
+            <polyline points="225,73 237,71 237,59" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+            <polyline points="225,173 237,175 237,188" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+          </svg>
+          <div class="svg-caption">Figure 3: Skew lines \(L_1\) and \(L_2\) lie in unique parallel planes; the common perpendicular \(PQ\) gives the shortest distance \(d\).</div>
+        </div>
+
+        <p><strong>Derivation of Shortest Distance:</strong> Let \(L_1: \mathbf{r} = \mathbf{a}_1 + \lambda\mathbf{b}_1\) and \(L_2: \mathbf{r} = \mathbf{a}_2 + \mu\mathbf{b}_2\) be two non-parallel lines (\(\mathbf{b}_1 \times \mathbf{b}_2 \neq \mathbf{0}\)). The line of shortest distance \(PQ\) is perpendicular to both \(L_1\) and \(L_2\), so its direction is parallel to \(\mathbf{b}_1 \times \mathbf{b}_2\). The length \(PQ\) is simply the absolute projection of the vector \(\overrightarrow{AB} = \mathbf{a}_2 - \mathbf{a}_1\) (joining any point \(A \in L_1\) to any point \(B \in L_2\)) onto the unit vector along \(\mathbf{b}_1 \times \mathbf{b}_2\):</p>
+        \[d = \left| (\mathbf{a}_2 - \mathbf{a}_1) \cdot \frac{\mathbf{b}_1 \times \mathbf{b}_2}{|\mathbf{b}_1 \times \mathbf{b}_2|} \right| = \frac{\left| \left[\mathbf{a}_2 - \mathbf{a}_1 \;\;\; \mathbf{b}_1 \;\;\; \mathbf{b}_2\right] \right|}{|\mathbf{b}_1 \times \mathbf{b}_2|}.\]
+
+        <div class="formula-box">
+          <p><strong>1. Condition for Coplanarity of Two Lines:</strong> Two lines are coplanar if and only if \(d = 0\) (when non-parallel, this means they intersect) or they are parallel. In determinant form, for \(\frac{x-x_1}{a_1} = \frac{y-y_1}{b_1} = \frac{z-z_1}{c_1}\) and \(\frac{x-x_2}{a_2} = \frac{y-y_2}{b_2} = \frac{z-z_2}{c_2}\):</p>
+          \[\begin{vmatrix} x_2 - x_1 & y_2 - y_1 & z_2 - z_1 \\ a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \end{vmatrix} = 0.\]
+          <p>When this determinant is zero and \(\mathbf{b}_1 \times \mathbf{b}_2 \neq \mathbf{0}\), the plane containing both lines passes through \((x_1, y_1, z_1)\) with normal \(\mathbf{b}_1 \times \mathbf{b}_2\).</p>
+          <p><strong>2. Shortest Distance Between Two Parallel Lines:</strong> When \(\mathbf{b}_1 = k\mathbf{b}_2 = \mathbf{b}\) (so \(\mathbf{b}_1 \times \mathbf{b}_2 = \mathbf{0}\)), the skew-line formula degenerates to \(0/0\). Instead, the perpendicular distance from \(\mathbf{a}_2\) to \(L_1\) is</p>
+          \[d = \frac{|(\mathbf{a}_2 - \mathbf{a}_1) \times \mathbf{b}|}{|\mathbf{b}|}.\]
+        </div>
+
+        <p><strong>Finding the Line of Shortest Distance:</strong> Take general points \(P(\lambda) \in L_1\) and \(Q(\mu) \in L_2\). Solve the two linear equations \(\overrightarrow{PQ}\cdot\mathbf{b}_1 = 0\) and \(\overrightarrow{PQ}\cdot\mathbf{b}_2 = 0\) simultaneously for \(\lambda\) and \(\mu\) to obtain the exact endpoints \(P\) and \(Q\) of the common perpendicular.</p>
+      </article>
+    </section>
+
+    <section id="sec-examples">
+      <h2>2. Worked Examples</h2>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+        <h3>Example 1: Direction Cosines and Projection of a Segment</h3>
+        <p><strong>Problem:</strong> A line segment \(AB\) of length \(14\) units has direction ratios \(2, -3, 6\). If \(A = (1, -2, 3)\) and the \(x\)-coordinate of \(B\) is greater than that of \(A\), find the coordinates of \(B\) and the length of the projection of \(AB\) on a line whose direction ratios are \(1, 1, 1\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>The magnitude of the direction vector \((2, -3, 6)\) is \(\sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{4 + 9 + 36} = 7\). Thus, the direction cosines of \(AB\) are \(\pm\left(\frac{2}{7}, -\frac{3}{7}, \frac{6}{7}\right)\).</p>
+        <p>Since \(x_B &gt; x_A\), the \(x\)-direction cosine of \(\overrightarrow{AB}\) must be positive, so \((l, m, n) = \left(\frac{2}{7}, -\frac{3}{7}, \frac{6}{7}\right)\). With \(AB = 14\):</p>
+        \[B = \left(1 + 14\cdot\frac{2}{7},\; -2 + 14\cdot\left(-\frac{3}{7}\right),\; 3 + 14\cdot\frac{6}{7}\right) = (5, -8, 15).\]
+        <p>For the second line with DRs \((1, 1, 1)\), the DCs are \(\pm\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\). Using \(\overrightarrow{AB} = (4, -6, 12)\), the projection length is</p>
+        \[\left| 4\left(\frac{1}{\sqrt{3}}\right) + (-6)\left(\frac{1}{\sqrt{3}}\right) + 12\left(\frac{1}{\sqrt{3}}\right) \right| = \frac{10}{\sqrt{3}} \text{ units.}\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+        <h3>Example 2: Symmetric Form from Intersecting Planes and Foot of Perpendicular</h3>
+        <p><strong>Problem:</strong> Reduce the line \(x + y + z - 1 = 0 = 2x - y + 3z - 4\) to symmetric form, and find the foot of the perpendicular from \(P(1, 2, 3)\) to this line.</p>
+        <p><strong>Solution:</strong></p>
+        <p>The normals to the two planes are \(\mathbf{n}_1 = (1, 1, 1)\) and \(\mathbf{n}_2 = (2, -1, 3)\). The direction vector of the line of intersection is</p>
+        \[\mathbf{b} = \mathbf{n}_1 \times \mathbf{n}_2 = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ 1 & 1 & 1 \\ 2 & -1 & 3 \end{vmatrix} = 4\hat{\mathbf{i}} - \hat{\mathbf{j}} - 3\hat{\mathbf{k}}.\]
+        <p>To find a point on the line, set \(y = 1\): the equations become \(x + z = 0\) and \(2x + 3z = 5\), giving \(z = 5\) and \(x = -5\). Hence \((-5, 1, 5)\) lies on the line, and its symmetric form is</p>
+        \[\frac{x + 5}{4} = \frac{y - 1}{-1} = \frac{z - 5}{-3} = \lambda.\]
+        <p>Any point \(Q\) on the line is \((-5 + 4\lambda,\; 1 - \lambda,\; 5 - 3\lambda)\). Then \(\overrightarrow{PQ} = (-6 + 4\lambda,\; -1 - \lambda,\; 2 - 3\lambda)\). Setting \(\overrightarrow{PQ}\cdot\mathbf{b} = 0\):</p>
+        \[4(-6 + 4\lambda) - 1(-1 - \lambda) - 3(2 - 3\lambda) = 0 \implies 26\lambda - 29 = 0 \implies \lambda = \frac{29}{26}.\]
+        <p>Substituting \(\lambda = \frac{29}{26}\) gives the foot of the perpendicular:</p>
+        \[Q = \left(-5 + \frac{58}{13},\; 1 - \frac{29}{26},\; 5 - \frac{87}{26}\right) = \left(-\frac{7}{13},\; -\frac{3}{26},\; \frac{43}{26}\right).\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+        <h3>Example 3: Family of Planes Through the Intersection of Two Planes</h3>
+        <p><strong>Problem:</strong> Find the equation of the plane passing through the line of intersection of the planes \(2x - y + z = 3\) and \(x + 3y - 2z = 5\), and perpendicular to the plane \(x - 2y + 4z = 7\).</p>
+        <p><strong>Solution:</strong></p>
+        <p>Any plane through the line of intersection of the first two planes has the form</p>
+        \[(2x - y + z - 3) + \lambda(x + 3y - 2z - 5) = 0,\]
+        <p>which rearranges to \((2 + \lambda)x + (-1 + 3\lambda)y + (1 - 2\lambda)z - (3 + 5\lambda) = 0\).</p>
+        <p>Since this plane is perpendicular to \(x - 2y + 4z = 7\), the dot product of their normal vectors must be zero:</p>
+        \[(2 + \lambda)(1) + (-1 + 3\lambda)(-2) + (1 - 2\lambda)(4) = 0 \implies 8 - 13\lambda = 0 \implies \lambda = \frac{8}{13}.\]
+        <p>Substituting \(\lambda = \frac{8}{13}\) and multiplying throughout by \(13\) gives the required plane:</p>
+        \[34x + 11y - 3z - 79 = 0.\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+        <h3>Example 4: Angle Between a Line and a Plane, and Containing Plane</h3>
+        <p><strong>Problem:</strong> Find the angle between the line \(\frac{x-1}{2} = \frac{y+2}{1} = \frac{z-3}{-2}\) and the plane \(3x - 4y + 12z = 10\). Also find the equation of the plane containing this line and perpendicular to the given plane.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Here \(\mathbf{b} = (2, 1, -2)\) with \(|\mathbf{b}| = 3\), and \(\mathbf{n} = (3, -4, 12)\) with \(|\mathbf{n}| = \sqrt{9 + 16 + 144} = 13\). The angle \(\phi\) between the line and the plane satisfies</p>
+        \[\sin\phi = \frac{|\mathbf{b}\cdot\mathbf{n}|}{|\mathbf{b}|\,|\mathbf{n}|} = \frac{|2(3) + 1(-4) + (-2)(12)|}{3 \times 13} = \frac{|-22|}{39} = \frac{22}{39},\]
+        <p>so \(\phi = \arcsin\left(\frac{22}{39}\right)\).</p>
+        <p>The required plane contains the line, so it passes through \((1, -2, 3)\) and its normal \(\mathbf{N}\) is perpendicular to \(\mathbf{b}\). Because it is also perpendicular to the given plane, \(\mathbf{N}\) is perpendicular to \(\mathbf{n}\). Therefore,</p>
+        \[\mathbf{N} = \mathbf{b} \times \mathbf{n} = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ 2 & 1 & -2 \\ 3 & -4 & 12 \end{vmatrix} = (4, -30, -11).\]
+        <p>The equation of the plane is \(4(x - 1) - 30(y + 2) - 11(z - 3) = 0\), which simplifies to \(4x - 30y - 11z - 31 = 0\).</p>
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+        <h3>Example 5: Image of a Point and Reflection of a Line in a Plane</h3>
+        <p><strong>Problem:</strong> Find the image of \(A(1, 3, 4)\) in the plane \(2x - y + z + 3 = 0\). Hence find the equation of the reflection of the line \(\frac{x-1}{1} = \frac{y-3}{2} = \frac{z-4}{-1}\) in this plane.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Let \(A'(x', y', z')\) be the image of \(A(1, 3, 4)\) in \(2x - y + z + 3 = 0\). Using the image formula:</p>
+        \[\frac{x' - 1}{2} = \frac{y' - 3}{-1} = \frac{z' - 4}{1} = \frac{-2(2(1) - 3 + 4 + 3)}{2^2 + (-1)^2 + 1^2} = \frac{-12}{6} = -2.\]
+        <p>Thus \(A' = (1 - 4,\; 3 + 2,\; 4 - 2) = (-3, 5, 2)\).</p>
+        <p>Notice that \(A(1, 3, 4)\) lies on the given line. The reflected line must pass through \(A'\) and through the point \(B\) where the given line intersects the plane. A general point on the line is \((1 + \lambda,\; 3 + 2\lambda,\; 4 - \lambda)\). Substituting into the plane equation:</p>
+        \[2(1 + \lambda) - (3 + 2\lambda) + (4 - \lambda) + 3 = 0 \implies 6 - \lambda = 0 \implies \lambda = 6.\]
+        <p>Hence \(B = (7, 15, -2)\). The direction ratios of \(\overrightarrow{A'B}\) are \((7 - (-3),\; 15 - 5,\; -2 - 2) = (10, 10, -4)\), proportional to \((5, 5, -2)\). The reflected line is</p>
+        \[\frac{x + 3}{5} = \frac{y - 5}{5} = \frac{z - 2}{-2}.\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+        <h3>Example 6: Coplanarity of Two Lines and the Containing Plane</h3>
+        <p><strong>Problem:</strong> Show that the lines \(\frac{x-1}{2} = \frac{y-2}{3} = \frac{z-3}{4}\) and \(\frac{x-4}{5} = \frac{y-1}{2} = \frac{z}{1}\) are coplanar, and find the equation of the plane containing them.</p>
+        <p><strong>Solution:</strong></p>
+        <p>We have \(\mathbf{a}_1 = (1, 2, 3)\), \(\mathbf{b}_1 = (2, 3, 4)\) and \(\mathbf{a}_2 = (4, 1, 0)\), \(\mathbf{b}_2 = (5, 2, 1)\). Thus \(\mathbf{a}_2 - \mathbf{a}_1 = (3, -1, -3)\). Checking the scalar triple product:</p>
+        \[\begin{vmatrix} 3 & -1 & -3 \\ 2 & 3 & 4 \\ 5 & 2 & 1 \end{vmatrix} = 3(3 - 8) + 1(2 - 20) - 3(4 - 15) = -15 - 18 + 33 = 0.\]
+        <p>Since the determinant is zero, the lines are coplanar (and non-parallel, so they intersect). The normal to the containing plane is</p>
+        \[\mathbf{n} = \mathbf{b}_1 \times \mathbf{b}_2 = (-5, 18, -11).\]
+        <p>Using the point \((1, 2, 3)\), the plane equation is \(-5(x - 1) + 18(y - 2) - 11(z - 3) = 0\), or</p>
+        \[5x - 18y + 11z - 2 = 0.\]
+      </article>
+
+      <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+        <h3>Example 7: Shortest Distance Between Skew Lines and the Common Perpendicular</h3>
+        <p><strong>Problem:</strong> Find the shortest distance between \(L_1: \mathbf{r} = (\hat{\mathbf{i}} + 2\hat{\mathbf{j}} + 3\hat{\mathbf{k}}) + \lambda(2\hat{\mathbf{i}} + 3\hat{\mathbf{j}} + 4\hat{\mathbf{k}})\) and \(L_2: \mathbf{r} = (2\hat{\mathbf{i}} + 4\hat{\mathbf{j}} + 5\hat{\mathbf{k}}) + \mu(3\hat{\mathbf{i}} + 4\hat{\mathbf{j}} + 5\hat{\mathbf{k}})\), and find the endpoints \(P \in L_1\) and \(Q \in L_2\) of the line of shortest distance.</p>
+        <p><strong>Solution:</strong></p>
+        <p>Here \(\mathbf{a}_2 - \mathbf{a}_1 = (1, 2, 2)\), \(\mathbf{b}_1 = (2, 3, 4)\), and \(\mathbf{b}_2 = (3, 4, 5)\). Then</p>
+        \[\mathbf{b}_1 \times \mathbf{b}_2 = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ 2 & 3 & 4 \\ 3 & 4 & 5 \end{vmatrix} = -\hat{\mathbf{i}} + 2\hat{\mathbf{j}} - \hat{\mathbf{k}}, \quad |\mathbf{b}_1 \times \mathbf{b}_2| = \sqrt{6}.\]
+        <p>The shortest distance is</p>
+        \[d = \frac{|(1)(-1) + (2)(2) + (2)(-1)|}{\sqrt{6}} = \frac{1}{\sqrt{6}} \text{ units.}\]
+        <p>To locate \(P(1+2\lambda, 2+3\lambda, 3+4\lambda)\) and \(Q(2+3\mu, 4+4\mu, 5+5\mu)\), form \(\overrightarrow{PQ} = (1+3\mu-2\lambda,\; 2+4\mu-3\lambda,\; 2+5\mu-4\lambda)\). Applying \(\overrightarrow{PQ}\cdot\mathbf{b}_1 = 0\) and \(\overrightarrow{PQ}\cdot\mathbf{b}_2 = 0\):</p>
+        \[16 + 38\mu - 29\lambda = 0, \qquad 21 + 50\mu - 38\lambda = 0.\]
+        <p>Solving this linear system yields \(\mu = -\frac{1}{6}\) and \(\lambda = \frac{1}{3}\). Therefore,</p>
+        \[P = \left(\frac{5}{3},\; 3,\; \frac{13}{3}\right), \qquad Q = \left(\frac{3}{2},\; \frac{10}{3},\; \frac{25}{6}\right).\]
+      </article>
+    </section>
+
+    <section id="sec-practice">
+      <h2>3. JEE Advanced Practice Questions</h2>
+      <p><strong>Response Rules:</strong> Each question below is an original practice problem aligned with JEE Advanced standards. <em>Single-Correct</em> questions have exactly one correct option; <em>Multiple-Correct</em> questions may have one or more than one correct option (all correct options must be identified); <em>Numerical Value</em> questions require an exact integer or rational number as specified; <em>List-Matching</em> questions require matching each item in List I to the correct entry in List II.</p>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+        <div class="q-header">
+          <span class="q-title">Question 1</span>
+          <span class="q-tag">Single-Correct MCQ</span>
+        </div>
+        <p>A line makes angles \(\alpha, \beta, \gamma\) with the positive \(X, Y, Z\) axes respectively. What is the value of \(\sin^2\alpha + \sin^2\beta + \sin^2\gamma\)?</p>
+        <ul class="options-list">
+          <li>(A) \(1\)</li>
+          <li>(B) \(2\)</li>
+          <li>(C) \(3\)</li>
+          <li>(D) \(0\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> The direction cosines satisfy \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1\). Rewriting each term as \(\cos^2\theta = 1 - \sin^2\theta\) gives</p>
+          \[(1 - \sin^2\alpha) + (1 - \sin^2\beta) + (1 - \sin^2\gamma) = 1 \implies \sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2.\]
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,3">
+        <div class="q-header">
+          <span class="q-title">Question 2</span>
+          <span class="q-tag">Single-Correct MCQ</span>
+        </div>
+        <p>The direction cosines \((l, m, n)\) of two lines satisfy the relations \(l + m + n = 0\) and \(l^2 + m^2 - n^2 = 0\). The acute angle between the two lines is:</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{\pi}{6}\)</li>
+          <li>(B) \(\dfrac{\pi}{4}\)</li>
+          <li>(C) \(\dfrac{\pi}{3}\)</li>
+          <li>(D) \(\dfrac{\pi}{2}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Substituting \(n = -(l + m)\) into \(l^2 + m^2 - n^2 = 0\) yields \(l^2 + m^2 - (l + m)^2 = 0 \implies -2lm = 0\), so either \(l = 0\) or \(m = 0\).</p>
+          <ul>
+            <li>If \(l = 0\), then \(m = -n\), giving direction ratios \((0, 1, -1)\).</li>
+            <li>If \(m = 0\), then \(l = -n\), giving direction ratios \((1, 0, -1)\).</li>
+          </ul>
+          <p>The angle \(\theta\) between them satisfies \(\cos\theta = \frac{|0\cdot 1 + 1\cdot 0 + (-1)(-1)|}{\sqrt{2}\sqrt{2}} = \frac{1}{2}\), so \(\theta = \frac{\pi}{3}\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1,2">
+        <div class="q-header">
+          <span class="q-title">Question 3</span>
+          <span class="q-tag">Multiple-Correct MCQ</span>
+        </div>
+        <p>Let \(P(4, 0, 4)\) be a point and \(L\) be the line \(\frac{x-1}{2} = \frac{y+1}{-1} = \frac{z-2}{2}\). Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) A set of direction cosines of \(L\) is \(\left(\dfrac{2}{3}, -\dfrac{1}{3}, \dfrac{2}{3}\right)\).</li>
+          <li>(B) The foot of the perpendicular from \(P\) to \(L\) is \((3, -2, 4)\).</li>
+          <li>(C) The perpendicular distance from \(P\) to \(L\) is \(\sqrt{5}\).</li>
+          <li>(D) The image of \(P\) in \(L\) is \((2, -4, 2)\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> The direction vector of \(L\) is \(\mathbf{b} = (2, -1, 2)\) with \(|\mathbf{b}| = \sqrt{4+1+4} = 3\), so \(\left(\frac{2}{3}, -\frac{1}{3}, \frac{2}{3}\right)\) is a valid set of DCs; (A) is correct.</p>
+          <p>A general point on \(L\) is \(Q(1+2\lambda, -1-\lambda, 2+2\lambda)\). Then \(\overrightarrow{PQ} = (-3+2\lambda, -1-\lambda, -2+2\lambda)\). Requiring \(\overrightarrow{PQ}\cdot\mathbf{b} = 0\):</p>
+          \[2(-3+2\lambda) - 1(-1-\lambda) + 2(-2+2\lambda) = 0 \implies 9\lambda - 9 = 0 \implies \lambda = 1.\]
+          <p>Thus \(Q = (3, -2, 4)\), so (B) is correct. The perpendicular distance is \(|\overrightarrow{PQ}| = \sqrt{(-1)^2 + (-2)^2 + 0^2} = \sqrt{5}\), so (C) is correct. The image \(P' = 2Q - P = (2, -4, 4)\), so (D) is incorrect.</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,4">
+        <div class="q-header">
+          <span class="q-title">Question 4</span>
+          <span class="q-tag">Numerical Value</span>
+        </div>
+        <p>A plane passes through the point \((1, -2, 1)\) and is perpendicular to both the planes \(2x - 2y + z = 0\) and \(x - y + 2z = 4\). If the distance of this plane from the origin is \(\frac{k}{\sqrt{2}}\), find the positive integer \(k\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: 1</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> The normal \(\mathbf{n}\) to the required plane is perpendicular to \((2, -2, 1)\) and \((1, -1, 2)\):</p>
+          \[\mathbf{n} = (2, -2, 1) \times (1, -1, 2) = (-3, -3, 0),\]
+          <p>which is parallel to \((1, 1, 0)\). Passing through \((1, -2, 1)\), the plane is \(1(x - 1) + 1(y + 2) + 0(z - 1) = 0\), or \(x + y + 1 = 0\). Its distance from \((0, 0, 0)\) is \(\frac{|1|}{\sqrt{1^2 + 1^2}} = \frac{1}{\sqrt{2}}\), giving \(k = 1\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2,4">
+        <div class="q-header">
+          <span class="q-title">Question 5</span>
+          <span class="q-tag">Single-Correct MCQ</span>
+        </div>
+        <p>A variable plane at a constant distance \(p &gt; 0\) from the origin meets the coordinate axes at \(A, B, C\). The locus of the centroid of \(\triangle ABC\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(x^{-2} + y^{-2} + z^{-2} = p^{-2}\)</li>
+          <li>(B) \(x^{-2} + y^{-2} + z^{-2} = 9p^{-2}\)</li>
+          <li>(C) \(x^{-2} + y^{-2} + z^{-2} = 3p^{-2}\)</li>
+          <li>(D) \(x^2 + y^2 + z^2 = 9p^2\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Let the plane be \(\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1\), so \(A(a,0,0)\), \(B(0,b,0)\), \(C(0,0,c)\). Its distance from the origin is</p>
+          \[\frac{1}{\sqrt{a^{-2} + b^{-2} + c^{-2}}} = p \implies a^{-2} + b^{-2} + c^{-2} = p^{-2}.\]
+          <p>The centroid of \(\triangle ABC\) is \((x_0, y_0, z_0) = \left(\frac{a}{3}, \frac{b}{3}, \frac{c}{3}\right)\), so \(a = 3x_0\), \(b = 3y_0\), \(c = 3z_0\). Substituting these gives \((3x_0)^{-2} + (3y_0)^{-2} + (3z_0)^{-2} = p^{-2}\), hence \(x^{-2} + y^{-2} + z^{-2} = 9p^{-2}\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2,3,4">
+        <div class="q-header">
+          <span class="q-title">Question 6</span>
+          <span class="q-tag">Multiple-Correct MCQ</span>
+        </div>
+        <p>Consider the planes \(P_1: x - y + z = 1\) and \(P_2: x + y - z = 1\). Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) The acute angle between \(P_1\) and \(P_2\) is \(\arccos\left(\dfrac{1}{3}\right)\).</li>
+          <li>(B) The plane bisecting the acute angle between \(P_1\) and \(P_2\) is \(x = 1\).</li>
+          <li>(C) The plane bisecting the obtuse angle between \(P_1\) and \(P_2\) is \(x = 1\).</li>
+          <li>(D) The line of intersection of \(P_1\) and \(P_2\) is \(\dfrac{x-1}{0} = \dfrac{y}{1} = \dfrac{z}{1}\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> With \(\mathbf{n}_1 = (1, -1, 1)\) and \(\mathbf{n}_2 = (1, 1, -1)\), we have \(\cos\theta = \frac{|1 - 1 - 1|}{\sqrt{3}\sqrt{3}} = \frac{1}{3}\), so (A) is correct.</p>
+          <p>The angle bisectors are \(\frac{x-y+z-1}{\sqrt{3}} = \pm \frac{x+y-z-1}{\sqrt{3}}\), yielding \(y - z = 0\) and \(x = 1\). For \(x = 1\) (normal \((1, 0, 0)\)), the angle \(\alpha\) with \(P_1\) satisfies \(\cos\alpha = \frac{1}{\sqrt{3}} &lt; \frac{1}{\sqrt{2}}\), so \(\alpha &gt; 45^\circ\). Thus \(x = 1\) bisects the obtuse angle (making (C) correct and (B) incorrect), while \(y - z = 0\) bisects the acute angle.</p>
+          <p>Setting \(z = \lambda\) in \(P_1\) and \(P_2\) gives \(y = \lambda\) and \(x = 1\), matching \(\frac{x-1}{0} = \frac{y}{1} = \frac{z}{1}\); hence (D) is correct.</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+        <div class="q-header">
+          <span class="q-title">Question 7</span>
+          <span class="q-tag">Single-Correct MCQ</span>
+        </div>
+        <p>If the line \(\frac{x-2}{3} = \frac{y+1}{2} = \frac{z-1}{-1}\) makes an angle \(\theta\) with the plane \(2x - y + 2z = 5\), then \(\cos\theta\) is equal to:</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{2}{3\sqrt{14}}\)</li>
+          <li>(B) \(\dfrac{\sqrt{122}}{3\sqrt{14}}\)</li>
+          <li>(C) \(\dfrac{2}{\sqrt{14}}\)</li>
+          <li>(D) \(\dfrac{1}{\sqrt{14}}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Here \(\mathbf{b} = (3, 2, -1)\) with \(|\mathbf{b}| = \sqrt{14}\), and \(\mathbf{n} = (2, -1, 2)\) with \(|\mathbf{n}| = 3\). Then</p>
+          \[\sin\theta = \frac{|\mathbf{b}\cdot\mathbf{n}|}{|\mathbf{b}|\,|\mathbf{n}|} = \frac{|6 - 2 - 2|}{3\sqrt{14}} = \frac{2}{3\sqrt{14}}.\]
+          <p>Therefore, \(\cos\theta = \sqrt{1 - \sin^2\theta} = \sqrt{1 - \frac{4}{126}} = \frac{\sqrt{122}}{3\sqrt{14}}\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+        <div class="q-header">
+          <span class="q-title">Question 8</span>
+          <span class="q-tag">Numerical Value</span>
+        </div>
+        <p>A line \(L\) passes through \((1, 1, 1)\) and is perpendicular to both \(\frac{x-1}{2} = \frac{y-2}{3} = \frac{z-3}{4}\) and \(\frac{x+2}{1} = \frac{y-3}{2} = \frac{z+1}{4}\). If \(L\) intersects the plane \(x + y + z = 9\) at \((\alpha, \beta, \gamma)\), find the value of \(2\alpha + \beta + \gamma\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: 34</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> The direction vector of \(L\) is \((2, 3, 4) \times (1, 2, 4) = (4, -4, 1)\). Thus \(L\) is parameterized as \((1 + 4\lambda,\; 1 - 4\lambda,\; 1 + \lambda)\).</p>
+          <p>Substituting into \(x + y + z = 9\):</p>
+          \[(1 + 4\lambda) + (1 - 4\lambda) + (1 + \lambda) = 9 \implies 3 + \lambda = 9 \implies \lambda = 6.\]
+          <p>Hence \((\alpha, \beta, \gamma) = (25, -23, 7)\), and \(2\alpha + \beta + \gamma = 50 - 23 + 7 = 34\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+        <div class="q-header">
+          <span class="q-title">Question 9</span>
+          <span class="q-tag">Single-Correct MCQ</span>
+        </div>
+        <p>The distance between the parallel planes \(2x - 3y + 6z + 5 = 0\) and \(4x - 6y + 12z - 11 = 0\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{16}{7}\)</li>
+          <li>(B) \(3\)</li>
+          <li>(C) \(\dfrac{8}{7}\)</li>
+          <li>(D) \(\dfrac{3}{2}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (D) \(\frac{3}{2}\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Rewriting the second plane as \(2x - 3y + 6z - \frac{11}{2} = 0\), the distance is</p>
+          \[d = \frac{\left|5 - \left(-\frac{11}{2}\right)\right|}{\sqrt{2^2 + (-3)^2 + 6^2}} = \frac{21/2}{7} = \frac{3}{2}.\]
+          <p>Therefore (D) is correct.</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2,4">
+        <div class="q-header">
+          <span class="q-title">Question 10</span>
+          <span class="q-tag">Multiple-Correct MCQ</span>
+        </div>
+        <p>Let \(P\) be the plane \(x + 2y - 2z = 9\) and \(A(2, 1, -1)\) be a point. Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) The perpendicular distance of \(A\) from \(P\) is \(1\).</li>
+          <li>(B) The foot of the perpendicular from \(A\) to \(P\) is \(\left(\dfrac{7}{3}, \dfrac{5}{3}, -\dfrac{5}{3}\right)\).</li>
+          <li>(C) The image of \(A\) in \(P\) is \(\left(\dfrac{8}{3}, \dfrac{7}{3}, -\dfrac{7}{3}\right)\).</li>
+          <li>(D) The plane \(x + 2y - 2z = -15\) is at a distance of \(3\) units from \(A\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Evaluating \(x + 2y - 2z - 9\) at \(A(2, 1, -1)\) gives \(2 + 2 + 2 - 9 = -3\). Thus the distance is \(\frac{|-3|}{\sqrt{1+4+4}} = 1\); (A) is correct.</p>
+          <p>For the foot \(F\): \(\frac{x-2}{1} = \frac{y-1}{2} = \frac{z+1}{-2} = \frac{-(-3)}{9} = \frac{1}{3}\), giving \(F = \left(\frac{7}{3}, \frac{5}{3}, -\frac{5}{3}\right)\); (B) is correct. For the image \(A'\), doubling the parameter to \(\frac{2}{3}\) gives \(A' = \left(\frac{8}{3}, \frac{7}{3}, -\frac{7}{3}\right)\); (C) is correct.</p>
+          <p>The distance of \(A\) from \(x + 2y - 2z + 15 = 0\) is \(\frac{|6 + 15|}{3} = 7 \neq 3\), so (D) is incorrect.</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4,5">
+        <div class="q-header">
+          <span class="q-title">Question 11</span>
+          <span class="q-tag">Numerical Value</span>
+        </div>
+        <p>If the lines \(\frac{x-1}{2} = \frac{y+1}{3} = \frac{z-1}{4}\) and \(\frac{x-3}{1} = \frac{y-k}{2} = \frac{z}{1}\) intersect, find the value of \(2k\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: 9</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Since the lines are non-parallel and intersect, they are coplanar:</p>
+          \[\begin{vmatrix} 3 - 1 & k - (-1) & 0 - 1 \\ 2 & 3 & 4 \\ 1 & 2 & 1 \end{vmatrix} = \begin{vmatrix} 2 & k+1 & -1 \\ 2 & 3 & 4 \\ 1 & 2 & 1 \end{vmatrix} = 0.\]
+          <p>Expanding along the first row: \(2(3 - 8) - (k + 1)(2 - 4) - 1(4 - 3) = 0 \implies -10 + 2k + 2 - 1 = 0 \implies 2k = 9\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="5">
+        <div class="q-header">
+          <span class="q-title">Question 12</span>
+          <span class="q-tag">Single-Correct MCQ</span>
+        </div>
+        <p>The shortest distance between the lines \(\frac{x-3}{3} = \frac{y-8}{-1} = \frac{z-3}{1}\) and \(\frac{x+3}{-3} = \frac{y+7}{2} = \frac{z-6}{4}\) is:</p>
+        <ul class="options-list">
+          <li>(A) \(\sqrt{30}\)</li>
+          <li>(B) \(2\sqrt{30}\)</li>
+          <li>(C) \(3\sqrt{30}\)</li>
+          <li>(D) \(5\sqrt{30}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Here \(\mathbf{a}_2 - \mathbf{a}_1 = (-6, -15, 3)\), \(\mathbf{b}_1 = (3, -1, 1)\), and \(\mathbf{b}_2 = (-3, 2, 4)\). Computing the cross product:</p>
+          \[\mathbf{b}_1 \times \mathbf{b}_2 = (-4 - 2,\; -3 - 12,\; 6 - 3) = (-6, -15, 3),\]
+          <p>with \(|\mathbf{b}_1 \times \mathbf{b}_2| = \sqrt{36 + 225 + 9} = \sqrt{270} = 3\sqrt{30}\). Then</p>
+          \[d = \frac{|(-6)(-6) + (-15)(-15) + (3)(3)|}{3\sqrt{30}} = \frac{270}{3\sqrt{30}} = 3\sqrt{30}.\]
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+        <div class="q-header">
+          <span class="q-title">Question 13</span>
+          <span class="q-tag">Numerical Value</span>
+        </div>
+        <p>The shortest distance between the lines \(\frac{x-1}{1} = \frac{y-2}{-1} = \frac{z-1}{2}\) and \(\frac{x+1}{2} = \frac{y-1}{-2} = \frac{z+2}{4}\) is \(\frac{\sqrt{m}}{n}\), where \(m\) is a square-free positive integer and \(n\) is a positive integer. Find \(m + n\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: 216</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Notice that \(\mathbf{b}_1 = (1, -1, 2)\) and \(\mathbf{b}_2 = (2, -2, 4) = 2\mathbf{b}_1\), so the lines are <strong>parallel</strong>. Using the parallel-lines distance formula with \(\mathbf{a}_2 - \mathbf{a}_1 = (-2, -1, -3)\):</p>
+          \[(\mathbf{a}_2 - \mathbf{a}_1) \times \mathbf{b}_1 = \begin{vmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ -2 & -1 & -3 \\ 1 & -1 & 2 \end{vmatrix} = (-5, 1, 3).\]
+          <p>Thus \(d = \frac{\sqrt{(-5)^2 + 1^2 + 3^2}}{\sqrt{1^2 + (-1)^2 + 2^2}} = \frac{\sqrt{35}}{\sqrt{6}} = \frac{\sqrt{210}}{6}\). Since \(210 = 2\cdot 3\cdot 5\cdot 7\) is square-free, \(m = 210\) and \(n = 6\), giving \(m + n = 216\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3,4,5">
+        <div class="q-header">
+          <span class="q-title">Question 14</span>
+          <span class="q-tag">List-Matching MCQ</span>
+        </div>
+        <p>Match each geometric quantity in List I with its exact value in List II:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>List I</th>
+              <th>List II</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(P) Distance of \((1, 2, 3)\) from the plane \(2x - y + 2z = 5\)</td>
+              <td>(1) \(\dfrac{1}{\sqrt{3}}\)</td>
+            </tr>
+            <tr>
+              <td>(Q) Sine of the angle between \(\frac{x}{1} = \frac{y}{2} = \frac{z}{2}\) and \(x - 2y + 2z = 7\)</td>
+              <td>(2) \(1\)</td>
+            </tr>
+            <tr>
+              <td>(R) Shortest distance between \(\frac{x-1}{1} = \frac{y}{1} = \frac{z}{0}\) and \(\frac{x}{0} = \frac{y-1}{1} = \frac{z-1}{1}\)</td>
+              <td>(3) \(\dfrac{1}{3}\)</td>
+            </tr>
+            <tr>
+              <td>(S) Distance between parallel planes \(x - 2y + 2z = 3\) and \(2x - 4y + 4z = 12\)</td>
+              <td>(4) \(\dfrac{1}{9}\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="options-list">
+          <li>(A) P-3, Q-4, R-1, S-2</li>
+          <li>(B) P-3, Q-1, R-4, S-2</li>
+          <li>(C) P-2, Q-4, R-1, S-3</li>
+          <li>(D) P-3, Q-4, R-2, S-1</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li><strong>(P):</strong> \(\frac{|2(1) - 2 + 2(3) - 5|}{\sqrt{4+1+4}} = \frac{1}{3} \to (3)\).</li>
+            <li><strong>(Q):</strong> \(\sin\phi = \frac{|1(1) + 2(-2) + 2(2)|}{3 \times 3} = \frac{1}{9} \to (4)\).</li>
+            <li><strong>(R):</strong> \(\mathbf{a}_2 - \mathbf{a}_1 = (-1, 1, 1)\), \(\mathbf{b}_1 \times \mathbf{b}_2 = (1, -1, 1)\), so \(d = \frac{|-1 - 1 + 1|}{\sqrt{3}} = \frac{1}{\sqrt{3}} \to (1)\).</li>
+            <li><strong>(S):</strong> Rewriting the second plane as \(x - 2y + 2z = 6\), \(d = \frac{|6 - 3|}{\sqrt{1+4+4}} = 1 \to (2)\).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2,4">
+        <div class="q-header">
+          <span class="q-title">Question 15</span>
+          <span class="q-tag">Single-Correct MCQ</span>
+        </div>
+        <p>A line \(L\) intersects both the skew lines \(L_1: \frac{x-1}{1} = \frac{y-2}{2} = \frac{z-3}{3}\) and \(L_2: \frac{x+1}{2} = \frac{y-1}{1} = \frac{z}{1}\), and is parallel to the plane \(x + y + z = 0\). If \(L\) passes through \((0, 0, \alpha)\), then \(\alpha\) equals:</p>
+        <ul class="options-list">
+          <li>(A) \(2\)</li>
+          <li>(B) \(3\)</li>
+          <li>(C) \(4\)</li>
+          <li>(D) \(6\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> Let \(L\) meet \(L_1\) at \(P(1+t, 2+2t, 3+3t)\) and \(L_2\) at \(Q(-1+2s, 1+s, s)\). Since \(L\) is parallel to \(x + y + z = 0\), the direction \(\overrightarrow{PQ} = (-2+2s-t,\; -1+s-2t,\; -3+s-3t)\) is perpendicular to \((1, 1, 1)\):</p>
+          \[-6 + 4s - 6t = 0 \implies 2s - 3t = 3.\]
+          <p>Because \(P, Q,\) and \(R(0, 0, \alpha)\) are collinear, \(\overrightarrow{RP}\) and \(\overrightarrow{RQ}\) are proportional in their \(x\) and \(y\) coordinates:</p>
+          \[\frac{-1+2s}{1+t} = \frac{1+s}{2(1+t)} \implies 2(-1+2s) = 1+s \implies s = 1.\]
+          <p>Then \(2(1) - 3t = 3 \implies t = -\frac{1}{3}\), giving \(P = \left(\frac{2}{3}, \frac{4}{3}, 2\right)\) and \(Q = (1, 2, 1)\). For \(R(0, 0, \alpha) = P + k\overrightarrow{PQ}\), the \(x\)-coordinate gives \(0 = \frac{2}{3} + k\left(\frac{1}{3}\right) \implies k = -2\), and the \(z\)-coordinate gives \(\alpha = 2 + (-2)(-1) = 4\).</p>
+        </div>
+      </article>
+
+      <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="2,3,4">
+        <div class="q-header">
+          <span class="q-title">Question 16</span>
+          <span class="q-tag">Multiple-Correct MCQ</span>
+        </div>
+        <p>A tetrahedron has vertices \(O(0, 0, 0)\), \(A(2, 0, 0)\), \(B(0, 3, 0)\), and \(C(0, 0, 6)\). Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) The equation of the plane \(ABC\) is \(3x + 2y + z = 6\).</li>
+          <li>(B) The perpendicular distance from \(O\) to the plane \(ABC\) is \(\dfrac{6}{\sqrt{14}}\).</li>
+          <li>(C) The acute angle between the plane \(ABC\) and the \(xy\)-plane is \(\arcsin\left(\dfrac{1}{\sqrt{14}}\right)\).</li>
+          <li>(D) The foot of the perpendicular from \(O\) to the plane \(ABC\) is \(\left(\dfrac{9}{7}, \dfrac{6}{7}, \dfrac{3}{7}\right)\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <p><strong>Solution:</strong> By the intercept form, the plane \(ABC\) is \(\frac{x}{2} + \frac{y}{3} + \frac{z}{6} = 1 \implies 3x + 2y + z = 6\); (A) is correct.</p>
+          <p>The distance from \(O(0,0,0)\) to \(3x + 2y + z - 6 = 0\) is \(\frac{6}{\sqrt{9+4+1}} = \frac{6}{\sqrt{14}}\); (B) is correct.</p>
+          <p>The \(xy\)-plane has normal \((0, 0, 1)\), so the angle \(\theta\) between the planes satisfies \(\cos\theta = \frac{1}{\sqrt{14}}\), making (C) incorrect.</p>
+          <p>The foot of the perpendicular from \(O\) is \(\frac{x}{3} = \frac{y}{2} = \frac{z}{1} = \frac{6}{14} = \frac{3}{7}\), yielding \(\left(\frac{9}{7}, \frac{6}{7}, \frac{3}{7}\right)\); (D) is correct.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="sec-pitfalls">
+      <h2>4. Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Line–Plane Angle Mix-Up:</strong> Always use \(\sin\phi = \frac{|\mathbf{b}\cdot\mathbf{n}|}{|\mathbf{b}||\mathbf{n}|}\) for a line and a plane, whereas \(\cos\theta\) is used for two lines or two planes.</li>
+        <li><strong>Parallel Planes Distance:</strong> Before applying \(\frac{|D_1 - D_2|}{\sqrt{A^2+B^2+C^2}}\), ensure the coefficients \((A, B, C)\) of \(x, y, z\) in both plane equations are scaled to be identical.</li>
+        <li><strong>Zero Denominators in Symmetric Line Form:</strong> A zero in the denominator means the numerator is identically zero (the line lies in a plane parallel to the other two coordinate planes).</li>
+        <li><strong>Parallel Lines in Shortest Distance:</strong> Check \(\mathbf{b}_1 \times \mathbf{b}_2\) first. If it is \(\mathbf{0}\), the lines are parallel and you must use \(d = \frac{|(\mathbf{a}_2 - \mathbf{a}_1)\times\mathbf{b}|}{|\mathbf{b}|}\).</li>
+        <li><strong>Acute vs. Obtuse Angle Bisector:</strong> Verify the angle of a candidate bisector against either original plane (\(\cos\alpha &gt; \frac{1}{\sqrt{2}}\) means acute bisector).</li>
+      </ul>
+    </section>
+
+    <section id="sec-checklist">
+      <h2>5. Syllabus Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples &amp; Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Distance &amp; Section Formulae in 3D</td>
+            <td>Section 1.1</td>
+            <td>Example 1; Q1, Q3</td>
+          </tr>
+          <tr>
+            <td>Direction Ratios &amp; Direction Cosines</td>
+            <td>Section 1.1</td>
+            <td>Example 1; Q1, Q2, Q3</td>
+          </tr>
+          <tr>
+            <td>Equations of Straight Lines (Vector, Symmetric, Unsymmetric)</td>
+            <td>Section 1.2</td>
+            <td>Examples 2, 4, 5; Q3, Q6, Q8, Q15</td>
+          </tr>
+          <tr>
+            <td>Equations of Planes (Normal, Intercept, 3-Point, Family)</td>
+            <td>Section 1.3</td>
+            <td>Examples 3, 4, 6; Q4, Q5, Q6, Q10, Q16</td>
+          </tr>
+          <tr>
+            <td>Angle Between Two Lines</td>
+            <td>Section 1.4</td>
+            <td>Q2, Q8</td>
+          </tr>
+          <tr>
+            <td>Angle Between Two Planes</td>
+            <td>Section 1.4</td>
+            <td>Q6, Q16</td>
+          </tr>
+          <tr>
+            <td>Angle Between a Line and a Plane</td>
+            <td>Section 1.4</td>
+            <td>Example 4; Q7, Q14</td>
+          </tr>
+          <tr>
+            <td>Distance of a Point from a Plane, Foot &amp; Image, Bisectors</td>
+            <td>Section 1.5</td>
+            <td>Example 5; Q4, Q5, Q6, Q9, Q10, Q14, Q16</td>
+          </tr>
+          <tr>
+            <td>Skew and Coplanar Lines</td>
+            <td>Section 1.6</td>
+            <td>Example 6; Q11, Q15</td>
+          </tr>
+          <tr>
+            <td>Shortest Distance Between Two Lines (Skew &amp; Parallel)</td>
+            <td>Section 1.6</td>
+            <td>Example 7; Q11, Q12, Q13, Q14</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

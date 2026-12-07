@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System of Particles and Rotational Motion — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      background-color: #FFFFFF;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 8px 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.42rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      margin: 32px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #CBD5E1;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 20px 0 8px 0;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #0D9488;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta-banner {
+      background-color: #EFF6FF;
+      border-left: 4px solid #2563EB;
+      padding: 12px 16px;
+      margin: 14px 0 22px 0;
+      border-radius: 4px;
+    }
+
+    .meta-banner p {
+      margin: 4px 0;
+      font-size: 0.94rem;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+
+    .example-block {
+      background-color: #F0FDFA;
+      border: 1px solid #CCFBF1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      break-inside: avoid;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: block;
+      font-weight: 700;
+      color: #1E3A8A;
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .q-tag {
+      display: inline-block;
+      background-color: #E2E8F0;
+      color: #1E293B;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border-left: 4px solid #D97706;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .answer-box {
+      background-color: #EFF6FF;
+      border-left: 3px solid #2563EB;
+      padding: 8px 12px;
+      margin: 12px 0 8px 0;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-left: 3px solid #0D9488;
+      padding: 10px 14px;
+      margin: 6px 0 0 0;
+      font-size: 0.95rem;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 16px auto;
+      text-align: center;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 10px;
+      break-inside: avoid;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 4px;
+      margin: 8px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+    }
+
+    .pitfall-card {
+      background-color: #FEF2F2;
+      border-left: 4px solid #DC2626;
+      padding: 12px 16px;
+      margin: 12px 0;
+      border-radius: 4px;
+      break-inside: avoid;
+    }
+
+    @media print {
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11.5pt;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .concept-block, .example-block, .question-block, .pitfall-card, .svg-wrap {
+        break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>System of Particles and Rotational Motion</h1>
+    <div class="meta-banner">
+      <p><strong>Exam Standard:</strong> JEE Advanced (Class 11–12 Physics)</p>
+      <p><strong>Scope:</strong> Centre of mass and its motion; Impulse; Elastic and inelastic collisions; Moment of inertia, parallel and perpendicular axes theorems, uniform bodies; Angular momentum and its conservation; Torque; Fixed-axis rigid body dynamics; Rolling without slipping of rings, cylinders, and spheres; Equilibrium of rigid bodies; Collisions of point masses with rigid bodies.</p>
+      <p><strong>Learning Objectives:</strong> By the end of this tutorial, you will be able to track the centre of mass of multi-particle systems, analyse impulsive and non-impulsive interactions, compute moments of inertia using integration and axis theorems, apply \(\vec{\tau}_{ext} = d\vec{L}/dt\) rigorously, solve fixed-axis and rolling-without-slipping dynamics, test static equilibrium, and analyse collisions between point masses and rigid bodies.</p>
+    </div>
+  </header>
+
+  <section id="sec-concepts">
+    <h2>1. Core Concepts and Worked Examples</h2>
+
+    <!-- CONCEPT 1: Centre of Mass -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-com" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Centre of Mass and Its Motion</h3>
+      <p>To extend particle mechanics to an extended body or a collection of interacting particles, we track a single weighted-average position called the <strong>centre of mass (COM)</strong>. For a discrete system of \(n\) particles with masses \(m_1, m_2, \dots, m_n\) at position vectors \(\vec{r}_1, \vec{r}_2, \dots, \vec{r}_n\), the COM position vector is:</p>
+      <div class="formula-box">
+        \[ \vec{r}_{cm} = \frac{\sum_{i=1}^{n} m_i \vec{r}_i}{\sum_{i=1}^{n} m_i} = \frac{1}{M}\sum_{i=1}^{n} m_i \vec{r}_i \]
+      </div>
+      <p>For a continuous mass distribution of total mass \(M = \int dm\), the summation becomes an integral: \(\vec{r}_{cm} = \frac{1}{M}\int \vec{r}\,dm\). When a body has uniform density, its COM coincides with its geometric centroid. Any plane, line, or point of symmetry of a uniform body must contain its COM.</p>
+
+      <h4>Superposition and the Cavity (Negative Mass) Method</h4>
+      <p>Because the COM formula is linear in mass, a body with a cavity can be treated as a complete body of mass \(M_1\) (COM at \(\vec{r}_1\)) superposed with a "negative mass" \(-m_2\) (COM at \(\vec{r}_2\)) representing the removed material:</p>
+      <div class="formula-box">
+        \[ \vec{r}_{cm} = \frac{M_1 \vec{r}_1 - m_2 \vec{r}_2}{M_1 - m_2} \]
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="220" fill="#FFFFFF"/>
+          <!-- Axes -->
+          <line x1="40" y1="110" x2="430" y2="110" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="200" y1="20" x2="200" y2="200" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="415" y="102" font-family="sans-serif" font-size="12" fill="#475569">x</text>
+          <text x="206" y="32" font-family="sans-serif" font-size="12" fill="#475569">y</text>
+          <!-- Large Disc -->
+          <circle cx="200" cy="110" r="80" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <!-- Cavity -->
+          <circle cx="240" cy="110" r="40" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,3"/>
+          <!-- Centres -->
+          <circle cx="200" cy="110" r="3.5" fill="#1E293B"/>
+          <text x="184" y="126" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">O</text>
+          <circle cx="240" cy="110" r="3.5" fill="#DC2626"/>
+          <text x="234" y="126" font-family="sans-serif" font-size="12" fill="#DC2626">C₂</text>
+          <circle cx="186.7" cy="110" r="4" fill="#0D9488"/>
+          <text x="155" y="100" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">COM</text>
+          <!-- Dimension arrows -->
+          <line x1="200" y1="196" x2="280" y2="196" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="235" y="210" font-family="sans-serif" font-size="11" fill="#2563EB">R</text>
+          <line x1="200" y1="60" x2="240" y2="60" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="210" y="54" font-family="sans-serif" font-size="11" fill="#DC2626">R/2</text>
+        </svg>
+        <div class="svg-caption">Figure 1.1: Uniform disc of radius R with a circular cavity of radius R/2 centred at C₂. The COM shifts to the opposite side of O.</div>
+      </div>
+
+      <h4>Standard COM Positions of Uniform Bodies</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Uniform Body</th>
+            <th>Reference Origin</th>
+            <th>COM Position</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Semicircular ring (radius \(R\))</td>
+            <td>Centre of circle</td>
+            <td>\(2R/\pi\) along symmetry axis</td>
+          </tr>
+          <tr>
+            <td>Semicircular disc (radius \(R\))</td>
+            <td>Centre of circle</td>
+            <td>\(4R/(3\pi)\) along symmetry axis</td>
+          </tr>
+          <tr>
+            <td>Hollow hemisphere (radius \(R\))</td>
+            <td>Centre of base</td>
+            <td>\(R/2\) along symmetry axis</td>
+          </tr>
+          <tr>
+            <td>Solid hemisphere (radius \(R\))</td>
+            <td>Centre of base</td>
+            <td>\(3R/8\) along symmetry axis</td>
+          </tr>
+          <tr>
+            <td>Hollow cone (height \(h\))</td>
+            <td>Centre of base</td>
+            <td>\(h/3\) along axis toward apex</td>
+          </tr>
+          <tr>
+            <td>Solid cone (height \(h\))</td>
+            <td>Centre of base</td>
+            <td>\(h/4\) along axis toward apex</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Velocity, Acceleration, and Momentum of COM</h4>
+      <p>Differentiating \(\vec{r}_{cm}\) with respect to time gives the COM velocity \(\vec{v}_{cm}\) and total linear momentum \(\vec{P}\):</p>
+      <div class="formula-box">
+        \[ \vec{P} = \sum m_i \vec{v}_i = M \vec{v}_{cm}, \qquad \vec{F}_{ext} = \sum \vec{F}_{i,ext} = M \vec{a}_{cm} \]
+      </div>
+      <p>Internal forces between particles occur in action-reaction pairs (\(\vec{F}_{ij} + \vec{F}_{ji} = \vec{0}\)) and cancel identically in the sum. Therefore, <strong>internal forces can never change \(\vec{v}_{cm}\) or \(\vec{a}_{cm}\)</strong>. If the net external force along a particular direction (say the \(x\)-axis) is zero, then \(a_{cm,x} = 0\). If the system starts from rest (\(v_{cm,x} = 0\)), the \(x\)-coordinate of the COM remains fixed (\(\Delta x_{cm} = 0 \implies \sum m_i \Delta x_i = 0\)).</p>
+      <div class="note-box">
+        <strong>Centre-of-Mass Frame (C-frame):</strong> In an inertial frame moving with constant velocity \(\vec{v}_{cm}\) (when \(\vec{F}_{ext} = \vec{0}\)), the total momentum of the system is identically zero: \(\sum m_i \vec{v}_{i,cm} = \vec{0}\). For a two-particle system, the total kinetic energy decomposes cleanly as \(K = \frac{1}{2}M v_{cm}^2 + \frac{1}{2}\mu v_{rel}^2\), where \(\mu = \frac{m_1 m_2}{m_1 + m_2}\) is the reduced mass and \(\vec{v}_{rel} = \vec{v}_1 - \vec{v}_2\).
+      </div>
+    </div>
+
+    <!-- WORKED EXAMPLE 1 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-com-wedge" data-tutorial-language="english">
+      <h4>Worked Example 1: Displacement of a Movable Wedge</h4>
+      <p>A smooth wedge of mass \(M = 4\,\mathrm{kg}\) rests on a smooth horizontal floor. Its inclined face has length \(L = 2\,\mathrm{m}\) and makes an angle \(\theta = 30°\) with the horizontal. A small block of mass \(m = 1\,\mathrm{kg}\) is released from rest at the top of the incline. Find the horizontal displacement of the wedge when the block reaches the bottom of the incline.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Consider the block and the wedge together as our system. The external forces acting on the system are gravity (\(Mg\) and \(mg\), both vertical) and the normal reaction from the horizontal floor (vertical). Since there is no friction anywhere, the net external horizontal force is zero: \(F_{ext,x} = 0\).</p>
+      <p>Because the system starts from rest, \(v_{cm,x} = 0\) initially, and therefore \(\Delta x_{cm} = 0\) throughout the motion:</p>
+      \[ m \Delta x_{block} + M \Delta x_{wedge} = 0 \]
+      <p>Let the wedge move to the left by a distance \(x\) (so \(\Delta x_{wedge} = -x\)). Relative to the wedge, the block slides a distance \(L\cos 30°\) to the right. Hence, relative to the ground, the block moves horizontally by \(\Delta x_{block} = L\cos 30° - x\) to the right.</p>
+      <p>Substituting into the COM constraint:</p>
+      \[ m(L\cos 30° - x) + M(-x) = 0 \implies x = \frac{m L \cos 30°}{M + m} \]
+      <p>Inserting the given values:</p>
+      \[ x = \frac{1 \times 2 \times (\sqrt{3}/2)}{4 + 1} = \frac{\sqrt{3}}{5}\,\mathrm{m} \approx 0.346\,\mathrm{m} \text{ (to the left).} \]
+    </div>
+
+    <!-- CONCEPT 2: Impulse and Collisions -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-impulse-collisions" data-tutorial-language="english" data-syllabus-items="2,3">
+      <h3>1.2 Impulse and Collisions (Elastic and Inelastic)</h3>
+      <p>The <strong>linear impulse</strong> \(\vec{J}\) delivered by a force \(\vec{F}(t)\) over a time interval \([t_1, t_2]\) is:</p>
+      <div class="formula-box">
+        \[ \vec{J} = \int_{t_1}^{t_2} \vec{F}(t)\,dt = \Delta \vec{p} = \vec{p}_f - \vec{p}_i \]
+      </div>
+      <p>During a very brief collision (\(\Delta t \to 0\)), forces fall into two categories:</p>
+      <ul>
+        <li><strong>Impulsive forces:</strong> Forces that become arbitrarily large during \(\Delta t \to 0\), producing a finite impulse \(\int F\,dt \neq 0\) (e.g., normal contact force during impact, tension in an inextensible string when jerked taut, hinge reaction during a collision).</li>
+        <li><strong>Non-impulsive forces:</strong> Forces that remain finite (e.g., gravity \(mg\), spring force \(kx\) when the spring cannot compress/stretch instantaneously). As \(\Delta t \to 0\), their impulse \(F\Delta t \to 0\) and can be neglected during the collision instant.</li>
+      </ul>
+
+      <h4>One-Dimensional and Oblique Collisions</h4>
+      <p>When two smooth bodies collide, the impulsive normal force acts strictly along the <strong>line of impact</strong> (the common normal to the contacting surfaces at the point of contact). Along the <strong>common tangent</strong>, there is no impulsive force (for smooth bodies), so the tangential velocity component of each body remains unchanged.</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="190" fill="#FFFFFF"/>
+          <!-- Line of impact -->
+          <line x1="60" y1="95" x2="400" y2="95" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="310" y="86" font-family="sans-serif" font-size="11" fill="#2563EB">Line of impact (normal)</text>
+          <!-- Common tangent -->
+          <line x1="230" y1="20" x2="230" y2="170" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <text x="236" y="34" font-family="sans-serif" font-size="11" fill="#0D9488">Common tangent</text>
+          <!-- Spheres -->
+          <circle cx="195" cy="95" r="35" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <text x="188" y="100" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">m₁</text>
+          <circle cx="265" cy="95" r="35" fill="#F0FDFA" stroke="#1E293B" stroke-width="2"/>
+          <text x="258" y="100" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">m₂</text>
+          <!-- Velocity arrows -->
+          <line x1="110" y1="55" x2="158" y2="79" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="158,79 150,71 147,78" fill="#DC2626"/>
+          <text x="102" y="48" font-family="sans-serif" font-size="12" fill="#DC2626">u₁</text>
+        </svg>
+        <div class="svg-caption">Figure 1.2: Oblique collision of two smooth spheres. Momentum is conserved for the system along both axes, and individually for each sphere along the common tangent.</div>
+      </div>
+
+      <p>Along the line of impact, Newton's experimental law of restitution defines the <strong>coefficient of restitution</strong> \(e\) (\(0 \le e \le 1\)):</p>
+      <div class="formula-box">
+        \[ e = \frac{\text{velocity of separation along normal}}{\text{velocity of approach along normal}} = \frac{v_{2n} - v_{1n}}{u_{1n} - u_{2n}} \]
+      </div>
+      <ul>
+        <li><strong>Elastic collision (\(e = 1\)):</strong> Total kinetic energy is conserved (\(K_f = K_i\)).</li>
+        <li><strong>Inelastic collision (\(0 &lt; e &lt; 1\)):</strong> Some kinetic energy is dissipated into heat, sound, or permanent deformation.</li>
+        <li><strong>Perfectly inelastic collision (\(e = 0\)):</strong> The bodies stick together (or move with a common normal velocity \(v_{1n} = v_{2n}\)) after impact, resulting in the maximum possible loss of kinetic energy consistent with momentum conservation.</li>
+      </ul>
+      <p>For a 1D collision along the line of impact (with \(u_1 > u_2\)), the kinetic energy lost is directly given by the reduced-mass formula:</p>
+      <div class="formula-box">
+        \[ \Delta K_{loss} = \frac{1}{2}\mu (u_1 - u_2)^2 (1 - e^2), \qquad \mu = \frac{m_1 m_2}{m_1 + m_2} \]
+      </div>
+      <p>Notice that at the instant of maximum deformation during any collision, both bodies share a common normal velocity \(v_{cm,n}\), so the instantaneous kinetic energy lost from translational motion equals \(\frac{1}{2}\mu (u_{1n} - u_{2n})^2\).</p>
+    </div>
+
+    <!-- WORKED EXAMPLE 2 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-oblique-collision" data-tutorial-language="english">
+      <h4>Worked Example 2: Oblique Impact on a Smooth Inclined Plane</h4>
+      <p>A small ball is dropped from rest from a height \(h = 5\,\mathrm{m}\) onto a fixed smooth plane inclined at \(\theta = 30°\) to the horizontal. If the coefficient of restitution between the ball and the plane is \(e = 0.5\) and \(g = 10\,\mathrm{m/s^2}\), find the speed of the ball immediately after the bounce and the angle its rebound velocity makes with the normal to the incline.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Just before striking the incline, the ball moves vertically downward with speed:</p>
+      \[ u = \sqrt{2gh} = \sqrt{2 \times 10 \times 5} = 10\,\mathrm{m/s} \]
+      <p>Resolve \(\vec{u}\) along the common tangent (down the incline) and the normal (perpendicular to the incline):</p>
+      \[ u_t = u \sin 30° = 10 \times 0.5 = 5\,\mathrm{m/s}, \qquad u_n = u \cos 30° = 5\sqrt{3}\,\mathrm{m/s} \]
+      <p>Since the plane is smooth, there is no tangential impulse, so \(v_t = u_t = 5\,\mathrm{m/s}\) down the incline. Along the normal, the plane is fixed (\(v_{plane} = 0\)), so the rebound normal speed away from the incline is:</p>
+      \[ v_n = e u_n = 0.5 \times 5\sqrt{3} = 2.5\sqrt{3}\,\mathrm{m/s} \]
+      <p>The speed immediately after impact is:</p>
+      \[ v = \sqrt{v_t^2 + v_n^2} = \sqrt{5^2 + (2.5\sqrt{3})^2} = \sqrt{25 + 18.75} = \sqrt{43.75} = \frac{5\sqrt{7}}{2}\,\mathrm{m/s} \approx 6.61\,\mathrm{m/s} \]
+      <p>If \(\phi\) is the angle the rebound velocity makes with the normal to the incline, then:</p>
+      \[ \tan\phi = \frac{v_t}{v_n} = \frac{5}{2.5\sqrt{3}} = \frac{2}{\sqrt{3}} \implies \phi = \tan^{-1}\!\left(\frac{2}{\sqrt{3}}\right) \]
+    </div>
+
+    <!-- CONCEPT 3: Moment of Inertia -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-moi" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>1.3 Moment of Inertia and Axis Theorems</h3>
+      <p>The <strong>moment of inertia (MOI)</strong> \(I\) of a rigid body about a given axis measures its resistance to angular acceleration about that axis. Unlike mass, \(I\) depends on both the total mass and how that mass is distributed relative to the axis:</p>
+      <div class="formula-box">
+        \[ I = \sum_{i} m_i r_i^2 = \int r^2\,dm, \qquad k = \sqrt{\frac{I}{M}} \]
+      </div>
+      <p>Here \(r_i\) is the perpendicular distance of mass \(m_i\) from the axis of rotation, and \(k\) is the <strong>radius of gyration</strong>.</p>
+
+      <h4>Two Fundamental Theorems</h4>
+      <ol>
+        <li><strong>Parallel Axis Theorem (valid for any 2D or 3D rigid body):</strong> If \(I_{cm}\) is the MOI about an axis passing through the COM, then the MOI about any parallel axis at a perpendicular distance \(d\) from it is:
+          <div class="formula-box">\[ I = I_{cm} + Md^2 \]</div>
+          <em>Crucial condition:</em> One of the two parallel axes <strong>must</strong> pass through the COM. Never write \(I_B = I_A + Md_{AB}^2\) if neither \(A\) nor \(B\) passes through the COM.
+        </li>
+        <li><strong>Perpendicular Axis Theorem (valid ONLY for planar laminae):</strong> For a flat body lying entirely in the \(xy\)-plane, the MOI about the \(z\)-axis (perpendicular to the plane) equals the sum of the MOIs about any two mutually perpendicular axes \(x\) and \(y\) lying in the plane and intersecting at the same point:
+          <div class="formula-box">\[ I_z = I_x + I_y \]</div>
+          <em>Warning:</em> This theorem fails for 3D bodies (spheres, cylinders, cones) because \(x^2 + y^2 \neq r^2\) when \(z \neq 0\).
+        </li>
+      </ol>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="180" fill="#FFFFFF"/>
+          <!-- Left: Parallel axis -->
+          <ellipse cx="115" cy="95" rx="70" ry="42" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <line x1="115" y1="20" x2="115" y2="165" stroke="#2563EB" stroke-width="2"/>
+          <line x1="155" y1="20" x2="155" y2="165" stroke="#0D9488" stroke-width="2"/>
+          <circle cx="115" cy="95" r="3.5" fill="#2563EB"/>
+          <text x="90" y="108" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">CM</text>
+          <line x1="115" y1="45" x2="155" y2="45" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="131" y="40" font-family="sans-serif" font-size="12" fill="#1E293B">d</text>
+          <text x="85" y="176" font-family="sans-serif" font-size="11" fill="#1E293B">I = I_cm + Md²</text>
+          <!-- Right: Perpendicular axis -->
+          <polygon points="280,125 340,65 430,85 380,145" fill="#F0FDFA" stroke="#1E293B" stroke-width="2"/>
+          <line x1="270" y1="105" x2="435" y2="105" stroke="#2563EB" stroke-width="1.5"/>
+          <line x1="350" y1="60" x2="350" y2="150" stroke="#2563EB" stroke-width="1.5"/>
+          <line x1="350" y1="105" x2="350" y2="25" stroke="#DC2626" stroke-width="2"/>
+          <text x="425" y="120" font-family="sans-serif" font-size="11" fill="#2563EB">x</text>
+          <text x="356" y="152" font-family="sans-serif" font-size="11" fill="#2563EB">y</text>
+          <text x="356" y="34" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DC2626">z</text>
+          <text x="305" y="176" font-family="sans-serif" font-size="11" fill="#1E293B">Planar: I_z = I_x + I_y</text>
+        </svg>
+        <div class="svg-caption">Figure 1.3: Parallel axis theorem (left, general 3D/2D body) and perpendicular axis theorem (right, strictly planar lamina).</div>
+      </div>
+
+      <h4>Moments of Inertia of Uniform Bodies</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Uniform Body (Mass \(M\))</th>
+            <th>Axis of Rotation</th>
+            <th>Moment of Inertia \(I\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thin rod (length \(L\))</td>
+            <td>Perpendicular through COM / through one end</td>
+            <td>\(\frac{1}{12}ML^2\) / \(\frac{1}{3}ML^2\)</td>
+          </tr>
+          <tr>
+            <td>Thin circular ring (radius \(R\))</td>
+            <td>Perpendicular through centre / diameter</td>
+            <td>\(MR^2\) / \(\frac{1}{2}MR^2\)</td>
+          </tr>
+          <tr>
+            <td>Uniform disc (radius \(R\))</td>
+            <td>Perpendicular through centre / diameter</td>
+            <td>\(\frac{1}{2}MR^2\) / \(\frac{1}{4}MR^2\)</td>
+          </tr>
+          <tr>
+            <td>Hollow cylinder (radius \(R\))</td>
+            <td>Symmetry (longitudinal) axis</td>
+            <td>\(MR^2\)</td>
+          </tr>
+          <tr>
+            <td>Solid cylinder (radius \(R\), length \(L\))</td>
+            <td>Symmetry axis / perpendicular through COM</td>
+            <td>\(\frac{1}{2}MR^2\) / \(\frac{1}{4}MR^2 + \frac{1}{12}ML^2\)</td>
+          </tr>
+          <tr>
+            <td>Hollow spherical shell (radius \(R\))</td>
+            <td>Any diameter</td>
+            <td>\(\frac{2}{3}MR^2\)</td>
+          </tr>
+          <tr>
+            <td>Solid sphere (radius \(R\))</td>
+            <td>Any diameter</td>
+            <td>\(\frac{2}{5}MR^2\)</td>
+          </tr>
+          <tr>
+            <td>Rectangular plate (sides \(a, b\))</td>
+            <td>Perpendicular through COM</td>
+            <td>\(\frac{1}{12}M(a^2 + b^2)\)</td>
+          </tr>
+          <tr>
+            <td>Solid cone (base radius \(R\))</td>
+            <td>Symmetry axis</td>
+            <td>\(\frac{3}{10}MR^2\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- WORKED EXAMPLE 3 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-moi-cavity" data-tutorial-language="english">
+      <h4>Worked Example 3: Moment of Inertia of a Disc with an Off-Centre Cavity</h4>
+      <p>A uniform circular disc of radius \(R\) has a circular hole of radius \(R/2\) cut out, with the centre of the hole at a distance \(R/2\) from the centre \(O\) of the original disc. If the mass of the remaining portion is \(M_{rem}\), find its moment of inertia about an axis perpendicular to the plane of the disc passing through \(O\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let \(M\) be the mass of the complete disc before cutting. Since the disc is uniform, mass is proportional to area:</p>
+      \[ m_{hole} = M \frac{\pi (R/2)^2}{\pi R^2} = \frac{M}{4}, \qquad M_{rem} = M - \frac{M}{4} = \frac{3M}{4} \implies M = \frac{4}{3}M_{rem} \]
+      <p>The MOI of the complete disc about \(O\) is \(I_{full} = \frac{1}{2}MR^2\). Using the parallel axis theorem, the MOI of the removed disc (mass \(M/4\), radius \(R/2\), centre at distance \(d = R/2\) from \(O\)) about \(O\) is:</p>
+      \[ I_{hole} = \frac{1}{2}\left(\frac{M}{4}\right)\left(\frac{R}{2}\right)^2 + \left(\frac{M}{4}\right)\left(\frac{R}{2}\right)^2 = \frac{1}{32}MR^2 + \frac{1}{16}MR^2 = \frac{3}{32}MR^2 \]
+      <p>Subtracting \(I_{hole}\) from \(I_{full}\):</p>
+      \[ I_{rem} = \frac{1}{2}MR^2 - \frac{3}{32}MR^2 = \frac{13}{32}MR^2 = \frac{13}{32}\left(\frac{4}{3}M_{rem}\right)R^2 = \frac{13}{24}M_{rem}R^2 \]
+    </div>
+
+    <!-- CONCEPT 4: Torque, Angular Momentum, Conservation -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-torque-angmom" data-tutorial-language="english" data-syllabus-items="5,6,7">
+      <h3>1.4 Torque, Angular Momentum, and Conservation of Angular Momentum</h3>
+      <p>The <strong>torque</strong> (moment of force) \(\vec{\tau}_O\) of a force \(\vec{F}\) applied at position \(\vec{r}\) relative to a reference point \(O\) is:</p>
+      <div class="formula-box">
+        \[ \vec{\tau}_O = \vec{r} \times \vec{F}, \qquad |\vec{\tau}_O| = r F \sin\theta = F r_{\perp} \]
+      </div>
+      <p>Here \(r_{\perp}\) is the lever arm (perpendicular distance from \(O\) to the line of action of \(\vec{F}\)). The torque about a fixed axis \(\hat{n}\) passing through \(O\) is the scalar projection \(\tau_n = \vec{\tau}_O \cdot \hat{n}\).</p>
+
+      <h4>Angular Momentum of a Particle and a Rigid Body</h4>
+      <p>For a particle of momentum \(\vec{p} = m\vec{v}\) at \(\vec{r}\) relative to \(O\), the angular momentum is \(\vec{L}_O = \vec{r} \times \vec{p}\). For a general system of particles or a rigid body, König's theorem decomposes \(\vec{L}_O\) into orbital and spin parts:</p>
+      <div class="formula-box">
+        \[ \vec{L}_O = \vec{L}_{cm} + M(\vec{r}_{cm} \times \vec{v}_{cm}) \]
+      </div>
+      <p>When a symmetric rigid body rotates about a fixed axis (or an axis of symmetry through its COM) with angular velocity \(\vec{\omega}\), the axial component is simply \(L_z = I_z \omega\). Note that in planar motion (where \(\vec{v}_{cm}\) lies in the \(xy\)-plane and \(\vec{\omega} = \omega\hat{k}\)), \(\vec{L}_O\) points along the \(z\)-axis: \(L_{O,z} = I_{cm}\omega + M(x_{cm}v_{cm,y} - y_{cm}v_{cm,x})\).</p>
+
+      <h4>Rotational Equation of Motion and Domain of Validity</h4>
+      <p>In an inertial frame, internal torques cancel in pairs provided internal forces are central (act along the line joining the particles). Then:</p>
+      <div class="formula-box">
+        \[ \vec{\tau}_{ext, O} = \frac{d\vec{L}_O}{dt} \]
+      </div>
+      <div class="note-box">
+        <strong>Validity Check (Critical for JEE Advanced):</strong> The relation \(\vec{\tau}_{ext, O} = \frac{d\vec{L}_O}{dt}\) holds without pseudo-torque corrections <strong>only</strong> if: (a) \(O\) is fixed in an inertial frame, OR (b) \(O\) is the COM of the system (even if the COM is accelerating!), OR (c) \(\vec{v}_O\) is parallel to \(\vec{v}_{cm}\). For any other accelerating point \(O\), you must include the pseudo-force \(-M\vec{a}_O\) acting at the COM!
+      </div>
+
+      <h4>Angular Impulse and Conservation of Angular Momentum</h4>
+      <p>Integrating \(\vec{\tau}_{ext,O} = d\vec{L}_O/dt\) over a short interval gives the <strong>angular impulse</strong> \(\vec{J}_{ang, O} = \int \vec{\tau}_{ext,O}\,dt = \Delta \vec{L}_O\). If the net external torque about a point \(O\) (or about a fixed axis \(z\)) is zero, then \(\vec{L}_O\) (or \(L_z\)) remains constant:</p>
+      <div class="formula-box">
+        \[ \tau_{ext, z} = 0 \implies L_{z, i} = L_{z, f} \]
+      </div>
+      <p>Even if internal forces do work and change the system's kinetic energy (such as a skater pulling in their arms or a person walking on a turntable), \(L_z\) is strictly conserved as long as \(\tau_{ext,z} = 0\).</p>
+    </div>
+
+    <!-- WORKED EXAMPLE 4 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-angmom-conservation" data-tutorial-language="english">
+      <h4>Worked Example 4: Central Force Motion on a Smooth Table</h4>
+      <p>A small block of mass \(m = 0.5\,\mathrm{kg}\) moves on a smooth horizontal table in a circle of radius \(r_1 = 0.8\,\mathrm{m}\) with speed \(v_1 = 2\,\mathrm{m/s}\), tied to a light inextensible string passing through a tiny smooth hole \(O\) in the table. The string is slowly pulled downward until the radius reduces to \(r_2 = 0.4\,\mathrm{m}\). Find the new speed \(v_2\), the new tension in the string, and the work done by the pulling agent.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The forces on the block are gravity (vertical), normal reaction (vertical), and string tension \(T\) (radially inward toward \(O\)). Since \(T\) passes directly through \(O\), the torque about the vertical axis through \(O\) is identically zero (\(\tau_O = 0\)). Thus, angular momentum about \(O\) is conserved:</p>
+      \[ m v_1 r_1 = m v_2 r_2 \implies v_2 = v_1 \frac{r_1}{r_2} = 2 \times \frac{0.8}{0.4} = 4\,\mathrm{m/s} \]
+      <p>Because the string is pulled slowly, the radial velocity is negligible, and the tension provides the centripetal force:</p>
+      \[ T_2 = \frac{m v_2^2}{r_2} = \frac{0.5 \times 4^2}{0.4} = 20\,\mathrm{N} \]
+      <p>By the work-energy theorem, the work done by the pulling agent equals the change in kinetic energy of the block:</p>
+      \[ W = \frac{1}{2}m v_2^2 - \frac{1}{2}m v_1^2 = \frac{1}{2}(0.5)(4^2 - 2^2) = 0.25 \times 12 = 3\,\mathrm{J} \]
+    </div>
+
+    <!-- CONCEPT 5: Fixed-Axis Dynamics & Equilibrium -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-fixed-axis-equilibrium" data-tutorial-language="english" data-syllabus-items="8,10">
+      <h3>1.5 Dynamics of Fixed-Axis Rotation and Equilibrium of Rigid Bodies</h3>
+      <p>When a rigid body rotates about a fixed axis \(z\) with moment of inertia \(I_z\), its equation of motion is:</p>
+      <div class="formula-box">
+        \[ \tau_{ext, z} = I_z \alpha, \qquad K_{rot} = \frac{1}{2}I_z \omega^2, \qquad W = \int \tau_z\,d\theta, \qquad P = \tau_z \omega \]
+      </div>
+      <p>In addition to the rotational equation, the COM of the rigid body obeys translational Newton's second law: \(\vec{F}_{ext} + \vec{R}_{hinge} = M\vec{a}_{cm}\). If the COM is at distance \(r_{cm}\) from the fixed axis, its acceleration has two perpendicular components: tangential \(a_t = \alpha r_{cm}\) and radial (centripetal) \(a_n = \omega^2 r_{cm}\) directed toward the hinge. This allows us to solve for the unknown hinge reaction components \(R_t\) and \(R_n\).</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 420 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="180" fill="#FFFFFF"/>
+          <!-- Hinge -->
+          <polygon points="75,65 90,85 60,85" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
+          <circle cx="75" cy="65" r="5" fill="#1E293B"/>
+          <text x="55" y="55" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Hinge O</text>
+          <!-- Rod horizontal -->
+          <rect x="75" y="60" width="260" height="10" rx="3" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <!-- COM -->
+          <circle cx="205" cy="65" r="3.5" fill="#2563EB"/>
+          <text x="195" y="52" font-family="sans-serif" font-size="11" fill="#2563EB">CM</text>
+          <!-- Weight Mg -->
+          <line x1="205" y1="68" x2="205" y2="128" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="205,128 201,118 209,118" fill="#DC2626"/>
+          <text x="212" y="122" font-family="sans-serif" font-size="12" fill="#DC2626">Mg</text>
+          <!-- Hinge reaction -->
+          <line x1="75" y1="60" x2="75" y2="25" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="75,25 71,34 79,34" fill="#0D9488"/>
+          <text x="82" y="34" font-family="sans-serif" font-size="12" fill="#0D9488">R_v</text>
+          <!-- Acceleration a_cm -->
+          <line x1="280" y1="80" x2="280" y2="120" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <polygon points="280,120 276,112 284,112" fill="#2563EB"/>
+          <text x="288" y="106" font-family="sans-serif" font-size="11" fill="#2563EB">α, a_cm</text>
+        </svg>
+        <div class="svg-caption">Figure 1.4: Uniform rod hinged at O, immediately after release from horizontal rest.</div>
+      </div>
+
+      <h4>Equilibrium of Rigid Bodies</h4>
+      <p>A rigid body is in <strong>mechanical equilibrium</strong> when both its linear acceleration and angular acceleration are zero:</p>
+      <div class="formula-box">
+        \[ \sum \vec{F}_{ext} = \vec{0} \qquad \text{and} \qquad \sum \vec{\tau}_{ext, O} = \vec{0} \text{ (about any point } O\text{)} \]
+      </div>
+      <p><em>Problem-solving tip:</em> Choose the torque reference point \(O\) at the intersection of as many unknown forces as possible (e.g., at a rough contact point where both \(N\) and \(f_s\) act). For tipping/toppling problems on a flat surface, as the tipping tendency increases, the normal reaction \(N\) shifts toward the leading edge. At the verge of toppling, \(N\) acts entirely at that edge.</p>
+    </div>
+
+    <!-- WORKED EXAMPLE 5 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-hinged-rod" data-tutorial-language="english">
+      <h4>Worked Example 5: Hinged Uniform Rod Released from Horizontal</h4>
+      <p>A uniform rod of mass \(M\) and length \(L\) is smoothly hinged at one end \(O\) and held horizontally. It is released from rest. Find: (a) the initial angular acceleration \(\alpha\) and the hinge reaction immediately after release; (b) the angular speed \(\omega\) and the hinge reaction when the rod becomes vertical.</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>(a) Immediately after release:</strong> Taking torque about the fixed hinge \(O\), the hinge force has zero lever arm, and gravity \(Mg\) acts at \(L/2\):</p>
+      \[ \tau_O = Mg\frac{L}{2} = I_O \alpha = \left(\frac{1}{3}ML^2\right)\alpha \implies \alpha = \frac{3g}{2L} \]
+      <p>The initial downward acceleration of the COM is \(a_{cm} = \alpha\frac{L}{2} = \frac{3g}{4}\). Since \(\omega = 0\) initially, the radial acceleration is zero, so \(R_h = 0\). Applying Newton's second law vertically downward:</p>
+      \[ Mg - R_v = M a_{cm} = \frac{3}{4}Mg \implies R_v = \frac{Mg}{4} \text{ (upward)} \]
+      <p><strong>(b) When the rod is vertical:</strong> By conservation of mechanical energy, the loss in gravitational potential energy (the COM drops by \(L/2\)) equals the gain in rotational kinetic energy about \(O\):</p>
+      \[ Mg\frac{L}{2} = \frac{1}{2}\left(\frac{1}{3}ML^2\right)\omega^2 \implies \omega = \sqrt{\frac{3g}{L}} \]
+      <p>At the lowest (vertical) position, \(\tau_O = 0 \implies \alpha = 0\), so the horizontal hinge reaction \(R_h = 0\). Vertically, the COM has centripetal acceleration \(\omega^2(L/2)\) directed upward toward \(O\):</p>
+      \[ R_v - Mg = M\omega^2\frac{L}{2} = M\left(\frac{3g}{L}\right)\frac{L}{2} = \frac{3}{2}Mg \implies R_v = \frac{5}{2}Mg \text{ (upward)} \]
+    </div>
+
+    <!-- CONCEPT 6: Rolling Without Slipping -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-rolling" data-tutorial-language="english" data-syllabus-items="9">
+      <h3>1.6 Rolling Without Slipping of Rings, Cylinders, and Spheres</h3>
+      <p>Planar rolling combines translation of the COM with rotation about the COM. The velocity of any point \(P\) on a rigid body of radius \(R\) is \(\vec{v}_P = \vec{v}_{cm} + \vec{\omega} \times \vec{r}_{P/cm}\). For a body rolling on a stationary surface without slipping (<strong>pure rolling</strong>), the instantaneous velocity of the contact point \(C\) must be zero:</p>
+      <div class="formula-box">
+        \[ v_{cm} = \omega R \qquad \text{and} \qquad a_{cm} = \alpha R \]
+      </div>
+      <p>Because \(C\) is instantaneously at rest, the entire body is momentarily undergoing pure rotation about \(C\), which acts as the <strong>Instantaneous Axis of Rotation (IAOR)</strong>. Using the IAOR, the speed of any point at distance \(r\) from \(C\) is \(v = \omega r\) (for example, the topmost point moves at \(2v_{cm}\)), and the total kinetic energy is:</p>
+      <div class="formula-box">
+        \[ K = \frac{1}{2}Mv_{cm}^2 + \frac{1}{2}I_{cm}\omega^2 = \frac{1}{2}M v_{cm}^2 \left(1 + \frac{k^2}{R^2}\right) = \frac{1}{2}I_C \omega^2 \]
+      </div>
+      <p>If the body rolls without slipping on a moving surface (such as a plank moving with velocity \(v_p\) and acceleration \(a_p\) in the same direction), the no-slip constraint becomes \(v_{cm} - \omega R = v_p\) and \(a_{cm} - \alpha R = a_p\).</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 460 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="460" height="210" fill="#FFFFFF"/>
+          <!-- Incline -->
+          <polygon points="50,180 410,180 50,50" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+          <text x="345" y="172" font-family="sans-serif" font-size="12" fill="#1E293B">θ</text>
+          <!-- Cylinder on incline -->
+          <circle cx="215" cy="83" r="32" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="215" cy="83" r="3" fill="#1E293B"/>
+          <!-- Contact point C -->
+          <circle cx="204" cy="113" r="3.5" fill="#DC2626"/>
+          <text x="184" y="127" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DC2626">C (IAOR)</text>
+          <!-- Normal N -->
+          <line x1="204" y1="113" x2="225" y2="55" stroke="#2563EB" stroke-width="2"/>
+          <polygon points="225,55 218,62 226,65" fill="#2563EB"/>
+          <text x="230" y="58" font-family="sans-serif" font-size="12" fill="#2563EB">N</text>
+          <!-- Friction f_s up the incline -->
+          <line x1="204" y1="113" x2="155" y2="95" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="155,95 164,94 161,102" fill="#0D9488"/>
+          <text x="145" y="90" font-family="sans-serif" font-size="12" fill="#0D9488">f_s</text>
+          <!-- Weight Mg -->
+          <line x1="215" y1="83" x2="215" y2="148" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="215,148 211,139 219,139" fill="#DC2626"/>
+          <text x="220" y="146" font-family="sans-serif" font-size="12" fill="#DC2626">Mg</text>
+          <!-- Motion arrow -->
+          <line x1="255" y1="75" x2="305" y2="93" stroke="#1E293B" stroke-width="1.8"/>
+          <polygon points="305,93 296,94 299,86" fill="#1E293B"/>
+          <text x="275" y="75" font-family="sans-serif" font-size="11" fill="#1E293B">v_cm</text>
+        </svg>
+        <div class="svg-caption">Figure 1.5: Rigid body rolling without slipping down an incline of angle θ. Static friction f_s acts up the incline and provides the torque about the COM.</div>
+      </div>
+
+      <h4>Pure Rolling Down an Inclined Plane</h4>
+      <p>For a symmetric body of mass \(M\), radius \(R\), and radius of gyration \(k\) rolling down an incline of angle \(\theta\), let \(\beta = k^2/R^2\). Writing \(Mg\sin\theta - f_s = Ma_{cm}\), \(f_s R = I_{cm}\alpha = Mk^2 (a_{cm}/R)\), and \(N = Mg\cos\theta\):</p>
+      <div class="formula-box">
+        \[ a_{cm} = \frac{g\sin\theta}{1 + \beta}, \qquad f_s = \frac{Mg\sin\theta}{1 + 1/\beta}, \qquad \mu_{s, min} = \frac{\tan\theta}{1 + 1/\beta} \]
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Body</th>
+            <th>\(\beta = k^2/R^2\)</th>
+            <th>Acceleration \(a_{cm}\)</th>
+            <th>Minimum \(\mu_s\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thin ring / Hollow cylinder</td>
+            <td>\(1\)</td>
+            <td>\(\frac{1}{2}g\sin\theta\)</td>
+            <td>\(\frac{1}{2}\tan\theta\)</td>
+          </tr>
+          <tr>
+            <td>Hollow sphere</td>
+            <td>\(2/3\)</td>
+            <td>\(\frac{3}{5}g\sin\theta\)</td>
+            <td>\(\frac{2}{5}\tan\theta\)</td>
+          </tr>
+          <tr>
+            <td>Uniform disc / Solid cylinder</td>
+            <td>\(1/2\)</td>
+            <td>\(\frac{2}{3}g\sin\theta\)</td>
+            <td>\(\frac{1}{3}\tan\theta\)</td>
+          </tr>
+          <tr>
+            <td>Solid sphere</td>
+            <td>\(2/5\)</td>
+            <td>\(\frac{5}{7}g\sin\theta\)</td>
+            <td>\(\frac{2}{7}\tan\theta\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box">
+        <strong>Static Friction in Pure Rolling:</strong> Static friction is self-adjusting (\(f_s \le \mu_s N\)) and does <strong>zero work</strong> in pure rolling on a stationary surface because the point of contact is instantaneously at rest. Its direction is not always backward! When an external horizontal force \(F\) pulls a body at height \(h\) above the COM, \(f_s\) acts forward if \(h &gt; k^2/R\), backward if \(h &lt; k^2/R\), and is zero if \(h = k^2/R\).
+      </div>
+    </div>
+
+    <!-- WORKED EXAMPLE 6 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-rolling-incline" data-tutorial-language="english">
+      <h4>Worked Example 6: Pure Rolling vs Slipping on an Incline</h4>
+      <p>A solid sphere and a hollow cylinder of equal mass \(M = 2\,\mathrm{kg}\) and radius \(R\) are released from rest at the top of an incline of angle \(\theta = 37°\) (\(\tan 37° = 0.75\), \(\sin 37° = 0.6\), \(\cos 37° = 0.8\)). The coefficient of static friction is \(\mu_s = 0.25\) and kinetic friction is \(\mu_k = 0.20\). Take \(g = 10\,\mathrm{m/s^2}\). Determine which body rolls without slipping and find the acceleration of the COM for both bodies.</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, check the minimum \(\mu_s\) required for pure rolling:</p>
+      <ul>
+        <li><strong>Solid sphere (\(\beta = 2/5\)):</strong> \(\mu_{min} = \frac{2}{7}\tan 37° = \frac{2}{7}(0.75) = \frac{1.5}{7} \approx 0.214 &lt; \mu_s = 0.25\). Thus, the solid sphere rolls without slipping! Its COM acceleration is:
+          \[ a_{sphere} = \frac{5}{7}g\sin 37° = \frac{5}{7}(10)(0.6) = \frac{30}{7}\,\mathrm{m/s^2} \approx 4.29\,\mathrm{m/s^2} \]
+        </li>
+        <li><strong>Hollow cylinder (\(\beta = 1\)):</strong> \(\mu_{min} = \frac{1}{2}\tan 37° = 0.375 &gt; \mu_s = 0.25\). Static friction cannot supply the required torque, so the hollow cylinder <strong>slips while rolling</strong>. Kinetic friction \(f_k = \mu_k N = \mu_k Mg\cos 37°\) acts up the incline:
+          \[ a_{cyl} = g\sin 37° - \mu_k g\cos 37° = 10(0.6) - 0.20(10)(0.8) = 6.0 - 1.6 = 4.4\,\mathrm{m/s^2} \]
+        </li>
+      </ul>
+    </div>
+
+    <!-- WORKED EXAMPLE 7 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-rolling-plank" data-tutorial-language="english">
+      <h4>Worked Example 7: Solid Cylinder on a Pulled Plank</h4>
+      <p>A uniform solid cylinder of mass \(m = 2\,\mathrm{kg}\) and radius \(R\) rests on a long plank of mass \(M = 4\,\mathrm{kg}\), which lies on a smooth horizontal floor. The plank is pulled horizontally to the right by a constant force \(F = 18\,\mathrm{N}\). Assuming no slipping between the cylinder and the plank, find the accelerations of the plank and the cylinder, and the friction force between them.</p>
+      <p><strong>Solution:</strong></p>
+      <p>As the plank accelerates to the right with \(a_p\), friction \(f_s\) acts to the right on the cylinder (accelerating its COM to the right at \(a_c\), while rotating it anticlockwise with angular acceleration \(\alpha\)) and to the left on the plank.</p>
+      <p>Equations of motion:</p>
+      <ul>
+        <li>Plank: \(F - f_s = M a_p\)</li>
+        <li>Cylinder translation: \(f_s = m a_c\)</li>
+        <li>Cylinder rotation about COM: \(f_s R = I_{cm}\alpha = \left(\frac{1}{2}mR^2\right)\alpha \implies f_s = \frac{1}{2}m\alpha R\)</li>
+      </ul>
+      <p>Comparing the two cylinder equations gives \(\alpha R = 2 a_c\). The bottom point's tangential acceleration relative to the COM is \(\alpha R\) to the right, so the no-slip condition gives \(a_{bottom,x} = a_c + \alpha R = a_p\).</p>
+      <p>Substituting \(\alpha R = 2 a_c\) gives \(a_p = 3 a_c\). Now substitute \(f_s = m a_c\) into the plank equation:</p>
+      \[ F - m a_c = M (3 a_c) \implies a_c = \frac{F}{3M + m} = \frac{18}{3(4) + 2} = \frac{18}{14} = \frac{9}{7}\,\mathrm{m/s^2} \approx 1.29\,\mathrm{m/s^2} \]
+      <p>Hence \(a_p = 3 a_c = \frac{27}{7}\,\mathrm{m/s^2} \approx 3.86\,\mathrm{m/s^2}\), and the static friction force is \(f_s = m a_c = 2 \times \frac{9}{7} = \frac{18}{7}\,\mathrm{N} \approx 2.57\,\mathrm{N}\).</p>
+    </div>
+
+    <!-- CONCEPT 7: Collision of Point Masses with Rigid Bodies -->
+    <div class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-rigid-collision" data-tutorial-language="english" data-syllabus-items="11">
+      <h3>1.7 Collision of Point Masses with Rigid Bodies</h3>
+      <p>When a point mass collides with a rigid body (either free on a smooth surface or pivoted at a fixed hinge), we analyse the impact using three core principles during the infinitesimal collision time \(\Delta t \to 0\):</p>
+      <ol>
+        <li><strong>Linear Momentum / Impulse:</strong> If the rigid body is <em>free</em> (no hinge), there is no external horizontal impulse, so total linear momentum is conserved. If the rigid body is <em>hinged</em>, an impulsive hinge reaction \(\vec{J}_{hinge}\) generally acts, so linear momentum is <strong>not</strong> conserved.</li>
+        <li><strong>Angular Momentum Conservation:</strong> Choose a reference point \(O\) where all unknown external impulses have zero lever arm:
+          <ul>
+            <li>For a <strong>hinged body</strong>, choose \(O\) at the hinge. The hinge impulse produces zero torque about \(O\), so total angular momentum about \(O\) is conserved!</li>
+            <li>For a <strong>free body</strong>, total angular momentum is conserved about <em>any</em> fixed point in space (commonly chosen at the initial COM of the rigid body or at the impact point).</li>
+          </ul>
+        </li>
+        <li><strong>Restitution at the Point of Impact:</strong> Along the common normal at the impact point \(P\), the coefficient of restitution relates the normal velocity of the particle to the normal velocity of the <em>impact point \(P\) on the rigid body</em>:
+          <div class="formula-box">
+            \[ e = \frac{v_{P, body, n} - v_{particle, n}}{u_{particle, n} - u_{P, body, n}} \qquad \text{where } \vec{v}_{P, body} = \vec{v}_{cm} + \vec{\omega} \times \vec{r}_{P/cm} \]
+          </div>
+          If the collision is perfectly inelastic (\(e = 0\)) and the particle sticks to the body, they share a common velocity at \(P\), and we simply treat the combined object as a single rigid body after impact.
+        </li>
+      </ol>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 420 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="170" fill="#FFFFFF"/>
+          <!-- Table view: top down -->
+          <rect x="210" y="25" width="12" height="120" rx="2" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="216" cy="85" r="3" fill="#2563EB"/>
+          <text x="228" y="88" font-family="sans-serif" font-size="11" fill="#2563EB">CM</text>
+          <!-- Impact point -->
+          <line x1="216" y1="85" x2="216" y2="125" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="228" y="110" font-family="sans-serif" font-size="11" fill="#0D9488">d</text>
+          <!-- Point mass m -->
+          <circle cx="115" cy="125" r="7" fill="#DC2626"/>
+          <text x="108" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">m</text>
+          <line x1="125" y1="125" x2="195" y2="125" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="195,125 186,121 186,129" fill="#DC2626"/>
+          <text x="155" y="118" font-family="sans-serif" font-size="12" fill="#DC2626">u</text>
+          <text x="228" y="142" font-family="sans-serif" font-size="11" fill="#1E293B">Rod (M, L)</text>
+        </svg>
+        <div class="svg-caption">Figure 1.6: Top view of a point mass m striking a free uniform rod (M, L) on a smooth horizontal table at distance d from its COM.</div>
+      </div>
+    </div>
+
+    <!-- WORKED EXAMPLE 8 -->
+    <div class="example-block" data-tutorial-kind="example" data-tutorial-id="example-collision-rod" data-tutorial-language="english">
+      <h4>Worked Example 8: Elastic Collision of a Particle with a Free Rod</h4>
+      <p>A uniform rod of mass \(M = 3m\) and length \(L\) lies at rest on a smooth horizontal table. A point mass \(m\) moving perpendicular to the rod with speed \(u\) strikes it elastically at a distance \(d = L/4\) from its centre. Find the velocity \(v_{cm}\) of the rod's centre, its angular velocity \(\omega\), and the final velocity \(v\) of the point mass immediately after the collision.</p>
+      <p><strong>Solution:</strong></p>
+      <p>There are no external horizontal impulses, so linear momentum along the initial velocity direction and angular momentum about the rod's initial COM are conserved. Let \(v\) be the post-collision velocity of \(m\) in the initial direction:</p>
+      <ol>
+        <li><strong>Linear momentum:</strong> \(m u = m v + M v_{cm} \implies u - v = 3 v_{cm}\)</li>
+        <li><strong>Angular momentum about rod's initial COM:</strong>
+          \[ m u d = m v d + I_{cm}\omega \implies m(u - v)\frac{L}{4} = \left(\frac{1}{12}(3m)L^2\right)\omega = \frac{1}{4}mL^2\omega \]
+          Comparing with \(u - v = 3v_{cm}\) gives:
+          \[ (3v_{cm})\frac{L}{4} = \frac{1}{4}L^2\omega \implies \omega L = 3 v_{cm} \]
+        </li>
+        <li><strong>Elastic collision (\(e = 1\)) at the impact point \(P\):</strong> The velocity of point \(P\) on the rod after impact is \(v_P = v_{cm} + \omega d = v_{cm} + \omega\frac{L}{4}\). Since \(\omega L = 3v_{cm}\), we have \(v_P = v_{cm} + \frac{3}{4}v_{cm} = \frac{7}{4}v_{cm}\). By \(e = 1\):
+          \[ v_P - v = u \implies \frac{7}{4}v_{cm} - v = u \]
+        </li>
+      </ol>
+      <p>Adding \(u - v = 3v_{cm}\) and \(\frac{7}{4}v_{cm} - v = u\)? Subtracting them eliminates \(v\):</p>
+      \[ (u - v) - \left(\frac{7}{4}v_{cm} - v\right) = 3v_{cm} - u \implies 2u = \frac{19}{4}v_{cm} \implies v_{cm} = \frac{8}{19}u \]
+      <p>Then:</p>
+      \[ \omega = \frac{3 v_{cm}}{L} = \frac{24u}{19L}, \qquad v = u - 3v_{cm} = u - \frac{24}{19}u = -\frac{5}{19}u \]
+      <p>The negative sign shows that the point mass \(m\) rebounds backward with speed \(\frac{5}{19}u\).</p>
+    </div>
+
+  </section>
+
+  <!-- SECTION 2: PRACTICE QUESTIONS -->
+  <section id="sec-questions">
+    <h2>2. Practice Questions (JEE Advanced Level)</h2>
+    <p><em>Instructions:</em> Unless stated otherwise, take \(g = 10\,\mathrm{m/s^2}\). For Numerical Value questions, give the exact integer or round to two decimal places. For Multiple-Correct questions, one or more than one option may be correct.</p>
+
+    <!-- Q1 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="q-header">Question 1 <span class="q-tag">Single Correct | Easy</span></span>
+      <p>Two particles of masses \(m_1 = 2\,\mathrm{kg}\) and \(m_2 = 4\,\mathrm{kg}\) are initially at rest at a separation of \(6\,\mathrm{m}\) on a smooth horizontal plane. They attract each other under a mutual internal force. When they have moved toward each other so that their separation becomes \(3\,\mathrm{m}\), how far has the \(4\,\mathrm{kg}\) mass moved from its initial position?</p>
+      <ul class="options-list">
+        <li>(A) \(0.5\,\mathrm{m}\)</li>
+        <li>(B) \(1.0\,\mathrm{m}\)</li>
+        <li>(C) \(1.5\,\mathrm{m}\)</li>
+        <li>(D) \(2.0\,\mathrm{m}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1.0\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since no external horizontal force acts on the two-particle system and both start from rest, the COM remains fixed: \(m_1 \Delta x_1 + m_2 \Delta x_2 = 0\). As their separation decreases by \(\Delta d = 6 - 3 = 3\,\mathrm{m}\), we have \(|\Delta x_1| + |\Delta x_2| = 3\,\mathrm{m}\) and \(2|\Delta x_1| = 4|\Delta x_2|\). Thus \(|\Delta x_1| = 2|\Delta x_2|\), giving \(3|\Delta x_2| = 3\,\mathrm{m} \implies |\Delta x_2| = 1.0\,\mathrm{m}\).
+      </div>
+    </div>
+
+        <!-- Q2 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,2">
+      <span class="q-header">Question 2 <span class="q-tag">Numerical Value | Medium</span></span>
+      <p>A projectile is launched from the origin on level ground with speed \(u = 50\,\mathrm{m/s}\) at an angle of \(53°\) above the horizontal (\(\sin 53° = 4/5\), \(\cos 53° = 3/5\)). At the highest point of its trajectory, an internal explosion splits it into two fragments of mass ratio \(1 : 3\). The lighter fragment falls vertically from rest immediately after the explosion. Find the horizontal distance (in \(\mathrm{m}\)) from the launch point where the heavier fragment lands on the ground.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(280\,\mathrm{m}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Initial velocity components: \(u_x = 50(3/5) = 30\,\mathrm{m/s}\), \(u_y = 50(4/5) = 40\,\mathrm{m/s}\). Time to reach the highest point is \(t_1 = u_y / g = 40/10 = 4\,\mathrm{s}\), at horizontal coordinate \(x_{top} = u_x t_1 = 30 \times 4 = 120\,\mathrm{m}\). At the top, gravity is non-impulsive, so horizontal momentum is conserved during the explosion. Let the masses be \(m\) and \(3m\) (total \(4m\)). Since the lighter fragment has zero velocity just after explosion:
+        \[ (4m)(30) = m(0) + (3m)v_2 \implies v_2 = 40\,\mathrm{m/s} \text{ (horizontal)} \]
+        The heavier fragment takes another \(t_2 = t_1 = 4\,\mathrm{s}\) to hit the ground. Its landing position is \(x_2 = 120 + 40 \times 4 = 280\,\mathrm{m}\).
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="q-header">Question 3 <span class="q-tag">Multiple Correct | Hard</span></span>
+      <p>A smooth sphere \(A\) of mass \(m\) moving with velocity \(u\hat{i}\) collides obliquely with an identical stationary smooth sphere \(B\) of mass \(m\). At the instant of impact, the line joining their centres makes an angle of \(30°\) with the \(x\)-axis. The coefficient of restitution is \(e = 1/2\). Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The speed of sphere \(B\) immediately after the collision is \(\frac{3\sqrt{3}}{8}u\).</li>
+        <li>(B) The impulse delivered to sphere \(B\) has magnitude \(\frac{3\sqrt{3}}{8}mu\).</li>
+        <li>(C) The fraction of initial kinetic energy lost in the collision is \(\frac{9}{32}\).</li>
+        <li>(D) Sphere \(A\) moves perpendicular to the line of impact after the collision.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(\hat{n}\) be along the line of impact (\(30°\) to the \(x\)-axis) and \(\hat{t}\) be perpendicular to it. Before impact, \(u_{An} = u\cos 30° = \frac{\sqrt{3}}{2}u\), \(u_{At} = u\sin 30° = \frac{u}{2}\), and \(u_{Bn} = u_{Bt} = 0\).
+        Along \(\hat{t}\), no impulse acts, so \(v_{At} = \frac{u}{2}\) and \(v_{Bt} = 0\).
+        Along \(\hat{n}\), momentum conservation and restitution give:
+        \[ v_{An} + v_{Bn} = u_{An}, \qquad v_{Bn} - v_{An} = e u_{An} = \frac{1}{2}u_{An} \]
+        Solving gives \(v_{Bn} = \frac{3}{4}u_{An} = \frac{3\sqrt{3}}{8}u\) and \(v_{An} = \frac{1}{4}u_{An} = \frac{\sqrt{3}}{8}u\).
+        Since \(v_{Bt} = 0\), the speed of \(B\) is \(v_{Bn} = \frac{3\sqrt{3}}{8}u\) (so (A) is correct), and the impulse on \(B\) is \(m v_{Bn} = \frac{3\sqrt{3}}{8}mu\) (so (B) is correct). Since \(v_{An} \neq 0\), (D) is false.
+        The kinetic energy loss occurs only along \(\hat{n}\):
+        \[ \Delta K = \frac{1}{2}\left(\frac{m}{2}\right) u_{An}^2 (1 - e^2) = \frac{m}{4}\left(\frac{3}{4}u^2\right)\left(1 - \frac{1}{4}\right) = \frac{9}{64}mu^2 \]
+        Since \(K_i = \frac{1}{2}mu^2\), the fractional loss is \(\frac{\Delta K}{K_i} = \frac{9}{32}\) (so (C) is correct).
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="q-header">Question 4 <span class="q-tag">Single Correct | Medium</span></span>
+      <p>A neutron of mass \(m\) moving with kinetic energy \(K_0\) makes a head-on elastic collision with a stationary nucleus of mass \(M = \eta m\) (\(\eta &gt; 1\)). What fraction of the neutron's initial kinetic energy is transferred to the nucleus?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{4\eta}{(\eta + 1)^2}\)</li>
+        <li>(B) \(\frac{2\eta}{(\eta + 1)^2}\)</li>
+        <li>(C) \(\frac{(\eta - 1)^2}{(\eta + 1)^2}\)</li>
+        <li>(D) \(\frac{4\eta}{(\eta - 1)^2}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{4\eta}{(\eta + 1)^2}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> In a 1D elastic collision (\(e = 1\)) where mass \(m\) moving at \(u\) strikes stationary mass \(M = \eta m\), the final speed of \(M\) is \(v_M = \frac{2m}{m + M}u = \frac{2}{1 + \eta}u\). The kinetic energy transferred to \(M\) is:
+        \[ K_M = \frac{1}{2}M v_M^2 = \frac{1}{2}(\eta m)\left(\frac{4}{(1+\eta)^2}u^2\right) = \frac{4\eta}{(\eta + 1)^2}\left(\frac{1}{2}mu^2\right) = \frac{4\eta}{(\eta + 1)^2}K_0 \]
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="q-header">Question 5 <span class="q-tag">Single Correct | Medium</span></span>
+      <p>From a uniform square plate of side \(2a\), a concentric square of side \(a\) is cut out. If the mass of the remaining frame is \(M_{rem}\), what is its moment of inertia about an axis perpendicular to the plane of the plate and passing through its centre?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{5}{8}M_{rem}a^2\)</li>
+        <li>(B) \(\frac{5}{6}M_{rem}a^2\)</li>
+        <li>(C) \(\frac{2}{3}M_{rem}a^2\)</li>
+        <li>(D) \(\frac{7}{12}M_{rem}a^2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\frac{5}{6}M_{rem}a^2\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(M\) be the mass of the original plate of area \(4a^2\). The removed square has area \(a^2\), so its mass is \(M/4\) and the remaining mass is \(M_{rem} = \frac{3}{4}M \implies M = \frac{4}{3}M_{rem}\). Using \(I = \frac{1}{6}m s^2\) for a square plate of side \(s\) about its perpendicular central axis:
+        \[ I_{rem} = \frac{1}{6}M(2a)^2 - \frac{1}{6}\left(\frac{M}{4}\right)a^2 = \left(\frac{2}{3} - \frac{1}{24}\right)Ma^2 = \frac{15}{24}Ma^2 = \frac{5}{8}\left(\frac{4}{3}M_{rem}\right)a^2 = \frac{5}{6}M_{rem}a^2 \]
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="q-header">Question 6 <span class="q-tag">Multiple Correct | Medium</span></span>
+      <p>Which of the following statements regarding the moment of inertia \(I\) of uniform rigid bodies are correct?</p>
+      <ul class="options-list">
+        <li>(A) The perpendicular axis theorem \(I_z = I_x + I_y\) is valid for a uniform thin circular disc lying in the \(xy\)-plane, but invalid for a uniform solid sphere.</li>
+        <li>(B) For a uniform hollow cylinder of mass \(M\), radius \(R\), and length \(L\), the MOI about a diameter of its circular face is \(\frac{1}{2}MR^2 + \frac{1}{3}ML^2\).</li>
+        <li>(C) The MOI of a uniform triangular lamina of mass \(M\) about its base of length \(b\) and altitude \(h\) is \(\frac{1}{6}Mh^2\).</li>
+        <li>(D) If \(I_1\) and \(I_2\) are the MOIs of a body about two parallel axes at distances \(d_1\) and \(d_2\) from the COM, then \(I_1 - I_2 = M(d_1^2 - d_2^2)\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        (A) True: Perpendicular axis theorem applies strictly to planar laminae, not 3D bodies like spheres.
+        (B) True: Dividing the hollow cylinder into thin rings of mass \(dm\) at distance \(z\) from the face, each ring has MOI \(\frac{1}{2}dm R^2 + dm\,z^2\) about the face diameter; integrating from \(z = 0\) to \(L\) yields \(\frac{1}{2}MR^2 + \frac{1}{3}ML^2\).
+        (C) True: By integration of thin strips parallel to the base at height \(y\), \(I_{base} = \int_0^h y^2 \frac{2M}{bh}\frac{b(h-y)}{h}\,dy = \frac{1}{6}Mh^2\).
+        (D) True: By the parallel axis theorem, \(I_1 = I_{cm} + Md_1^2\) and \(I_2 = I_{cm} + Md_2^2\); subtracting eliminates \(I_{cm}\).
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="5,6">
+      <span class="q-header">Question 7 <span class="q-tag">Numerical Value | Medium</span></span>
+      <p>A particle of mass \(m = 2\,\mathrm{kg}\) moves in the \(xy\)-plane along the straight line \(y = 3x + 4\) (where \(x, y\) are in metres) with a constant speed \(v = 5\,\mathrm{m/s}\). Find the magnitude of its angular momentum (in \(\mathrm{kg\cdot m^2/s}\)) about the origin, rounded to two decimal places.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(12.65\,\mathrm{kg\cdot m^2/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a particle moving along a straight line at constant velocity, \(|\vec{L}_O| = m v r_{\perp}\), where \(r_{\perp}\) is the perpendicular distance from the origin \((0,0)\) to the line \(3x - y + 4 = 0\):
+        \[ r_{\perp} = \frac{|3(0) - 0 + 4|}{\sqrt{3^2 + (-1)^2}} = \frac{4}{\sqrt{10}}\,\mathrm{m} \]
+        Therefore:
+        \[ L_O = 2 \times 5 \times \frac{4}{\sqrt{10}} = 4\sqrt{10} \approx 12.65\,\mathrm{kg\cdot m^2/s} \]
+        (Note that since \(\vec{v}\) is constant, \(\vec{L}_O\) is constant, confirming \(\vec{\tau}_O = d\vec{L}_O/dt = \vec{0}\).)
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="5,7">
+      <span class="q-header">Question 8 <span class="q-tag">Single Correct | Hard</span></span>
+      <p>A uniform circular disc of mass \(M\) and radius \(R\) rotates freely about a fixed frictionless vertical axis through its centre with angular speed \(\omega_0\). A small insect of mass \(m = M/2\) lands gently on the rim of the disc and then walks radially inward along a radius to a distance \(R/2\) from the centre. What is the new angular speed of the disc?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{4}{5}\omega_0\)</li>
+        <li>(B) \(\frac{5}{8}\omega_0\)</li>
+        <li>(C) \(\frac{2}{3}\omega_0\)</li>
+        <li>(D) \(\frac{3}{4}\omega_0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\frac{4}{5}\omega_0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Gravity, normal reaction, and the internal friction between the insect and the disc produce zero net external torque about the vertical rotation axis. Hence angular momentum \(L_z\) is conserved from before the insect lands until it reaches \(r = R/2\):
+        \[ I_{disc}\omega_0 = \left(I_{disc} + m\left(\frac{R}{2}\right)^2\right)\omega_f \]
+        With \(I_{disc} = \frac{1}{2}MR^2\) and \(m = \frac{1}{2}M\):
+        \[ \frac{1}{2}MR^2 \omega_0 = \left(\frac{1}{2}MR^2 + \frac{1}{2}M\frac{R^2}{4}\right)\omega_f = \frac{5}{8}MR^2 \omega_f \implies \omega_f = \frac{4}{5}\omega_0 \]
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="6,8">
+      <span class="q-header">Question 9 <span class="q-tag">Multiple Correct | Hard</span></span>
+      <p>A uniform rod of mass \(M\) and length \(L\) is smoothly hinged at a point \(O\) located at a distance \(L/4\) from one of its ends. The rod is held horizontally and released from rest. Immediately after release, which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The angular acceleration of the rod is \(\frac{12g}{7L}\).</li>
+        <li>(B) The downward acceleration of the centre of mass is \(\frac{3g}{7}\).</li>
+        <li>(C) The vertical force exerted by the hinge on the rod is \(\frac{4}{7}Mg\) upward.</li>
+        <li>(D) The horizontal force exerted by the hinge on the rod is zero.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The distance from the hinge \(O\) to the COM is \(d = \frac{L}{2} - \frac{L}{4} = \frac{L}{4}\). By the parallel axis theorem, the MOI about \(O\) is:
+        \[ I_O = \frac{1}{12}ML^2 + M\left(\frac{L}{4}\right)^2 = \left(\frac{1}{12} + \frac{1}{16}\right)ML^2 = \frac{7}{48}ML^2 \]
+        Torque about \(O\) immediately after release is \(\tau_O = Mg d = \frac{MgL}{4}\). Thus:
+        \[ \alpha = \frac{\tau_O}{I_O} = \frac{MgL/4}{7ML^2/48} = \frac{12g}{7L} \]
+        So (A) is correct. The downward acceleration of the COM is \(a_{cm} = \alpha d = \frac{12g}{7L}\cdot\frac{L}{4} = \frac{3g}{7}\), so (B) is correct.
+        Vertically, \(Mg - R_v = M a_{cm} \implies R_v = Mg - \frac{3}{7}Mg = \frac{4}{7}Mg\) upward (C is correct). Since \(\omega = 0\) initially, \(a_{radial} = 0\), so \(R_h = 0\) (D is correct).
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="8,10">
+      <span class="q-header">Question 10 <span class="q-tag">Numerical Value | Medium</span></span>
+      <p>A uniform ladder of mass \(M = 20\,\mathrm{kg}\) and length \(L\) rests against a smooth vertical wall and a rough horizontal floor. The ladder makes an angle \(\theta\) with the floor such that \(\tan\theta = 2\). Find the minimum coefficient of static friction \(\mu_{min}\) between the ladder and the floor required to prevent slipping.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(0.25\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Force equilibrium gives \(N_{floor} = Mg\) (vertical) and \(f_s = N_{wall}\) (horizontal). Taking torque about the point of contact with the floor eliminates \(N_{floor}\) and \(f_s\):
+        \[ N_{wall} (L\sin\theta) = Mg \left(\frac{L}{2}\cos\theta\right) \implies N_{wall} = \frac{Mg}{2\tan\theta} \]
+        For no slipping, \(f_s \le \mu N_{floor} \implies \frac{Mg}{2\tan\theta} \le \mu Mg \implies \mu_{min} = \frac{1}{2\tan\theta} = \frac{1}{2(2)} = 0.25\).
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="9">
+      <span class="q-header">Question 11 <span class="q-tag">Single Correct | Hard</span></span>
+      <p>A uniform solid cylinder of mass \(M\) and radius \(R\) rests on a rough horizontal surface. A light string is wrapped around a groove of radius \(r = R/2\) coaxial with the cylinder and is pulled horizontally to the right from the <em>bottom</em> of the groove with a constant force \(F\) (so the string lies horizontally at height \(R - r = R/2\) above the ground). If the cylinder rolls without slipping, what is the direction and magnitude of the static friction force acting on the cylinder?</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{F}{3}\) to the left</li>
+        <li>(B) \(\frac{F}{3}\) to the right</li>
+        <li>(C) \(\frac{2F}{3}\) to the left</li>
+        <li>(D) Zero</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D) Zero</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The string pulls horizontally to the right at a distance \(r = R/2\) <em>below</em> the COM. This produces a clockwise torque \(F r\) about the COM, tending to roll the cylinder to the right! Let us assume static friction \(f_s\) acts to the left. Then:
+        \[ F - f_s = M a_{cm}, \qquad F r + f_s R = I_{cm}\alpha = \left(\frac{1}{2}MR^2\right)\left(\frac{a_{cm}}{R}\right) = \frac{1}{2}MR a_{cm} \]
+        Dividing the torque equation by \(R\) and substituting \(r = R/2\):
+        \[ \frac{F}{2} + f_s = \frac{1}{2}M a_{cm} = \frac{1}{2}(F - f_s) \implies \frac{F}{2} + f_s = \frac{F}{2} - \frac{f_s}{2} \implies \frac{3}{2}f_s = 0 \implies f_s = 0 \]
+        (This occurs because the force acts at distance \(r = k^2/R = (R^2/2)/R = R/2\) below the COM, which naturally gives \(a_{cm} = \alpha R\) without needing friction!)
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="9">
+      <span class="q-header">Question 12 <span class="q-tag">Multiple Correct | Hard</span></span>
+      <p>A uniform solid sphere and a uniform thin ring, both of mass \(M\) and radius \(R\), are rolling without slipping with the same COM speed \(v_0\) on a horizontal surface. They simultaneously encounter two identical inclines of angle \(\theta\): Case I is a <em>rough</em> incline (sufficiently rough for pure rolling), and Case II is a <em>completely smooth</em> incline. Let \(h_S\) and \(h_R\) be the maximum vertical heights reached by the sphere and ring respectively. Which of the following statements is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) In Case I (rough incline), \(h_R &gt; h_S\).</li>
+        <li>(B) In Case II (smooth incline), \(h_R = h_S\).</li>
+        <li>(C) In Case I, static friction acts up the incline for both bodies while ascending.</li>
+        <li>(D) In Case II, the angular speed \(\omega\) of both bodies remains \(v_0/R\) at the highest point.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        In Case I (pure rolling), static friction does zero work, so all initial KE (translational + rotational) converts to gravitational PE: \(Mgh = \frac{1}{2}Mv_0^2(1 + \beta)\). Since \(\beta_{ring} = 1 &gt; \beta_{sphere} = 2/5\), \(h_R = \frac{v_0^2}{g} &gt; h_S = \frac{7v_0^2}{10g}\) (A is correct). While ascending, \(v_{cm}\) decreases, so \(\omega\) must also decrease; thus static friction must produce a torque opposing \(\omega\), meaning \(f_s\) acts <em>up</em> the incline (C is correct).
+        In Case II (smooth incline), there is no torque about the COM, so \(\omega = v_0/R\) remains constant throughout the ascent (D is correct). Only translational KE \(\frac{1}{2}Mv_0^2\) converts to PE, giving \(h_R = h_S = \frac{v_0^2}{2g}\) (B is correct).
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="9,10">
+      <span class="q-header">Question 13 <span class="q-tag">Numerical Value | Hard</span></span>
+      <p>A uniform solid cylinder of mass \(M = 10\,\mathrm{kg}\) and radius \(R = 0.5\,\mathrm{m}\) rests on a horizontal floor against a rigid rectangular step of height \(h = 0.1\,\mathrm{m}\). A horizontal force \(F\) is applied to the axle of the cylinder perpendicular to the step. Find the minimum value of \(F\) (in \(\mathrm{N}\)) required to just lift the cylinder off the floor onto the step without slipping.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(75\,\mathrm{N}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At the instant the cylinder just loses contact with the floor, the floor normal reaction \(N_{floor} = 0\). Taking torque about the corner edge of the step (which is the instantaneous pivot):
+        The vertical lever arm of \(F\) (acting at the axle, height \(R\)) above the step (height \(h\)) is \(R - h = 0.5 - 0.1 = 0.4\,\mathrm{m}\).
+        The horizontal lever arm of \(Mg\) from the step edge is:
+        \[ x = \sqrt{R^2 - (R - h)^2} = \sqrt{0.5^2 - 0.4^2} = 0.3\,\mathrm{m} \]
+        For impending rotation about the step edge:
+        \[ F(R - h) = Mg x \implies F = Mg\frac{0.3}{0.4} = (10 \times 10) \times 0.75 = 75\,\mathrm{N} \]
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="11">
+      <span class="q-header">Question 14 <span class="q-tag">Single Correct | Hard</span></span>
+      <p>A uniform rod of mass \(M\) and length \(L\) hangs vertically from a smooth horizontal hinge at its top end \(O\). A point mass \(m\) moving horizontally with speed \(u\) strikes the rod elastically at a distance \(x\) below the hinge \(O\). For what value of \(x\) will the horizontal impulse exerted by the hinge on the rod during the collision be zero?</p>
+      <ul class="options-list">
+        <li>(A) \(L/2\)</li>
+        <li>(B) \(2L/3\)</li>
+        <li>(C) \(3L/4\)</li>
+        <li>(D) \(L/\sqrt{3}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(2L/3\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(J\) be the horizontal impulse delivered by the particle to the rod at distance \(x\) from \(O\), and let \(J_h\) be the horizontal hinge impulse. Immediately after impact, the rod acquires angular velocity \(\omega\), so its COM moves horizontally with \(v_{cm} = \omega\frac{L}{2}\).
+        Linear impulse on the rod: \(J + J_h = M v_{cm} = M\omega\frac{L}{2}\).
+        Angular impulse about \(O\): \(J x = I_O \omega = \left(\frac{1}{3}ML^2\right)\omega\).
+        Setting \(J_h = 0\) gives \(J = M\omega\frac{L}{2}\). Substituting into the angular impulse equation:
+        \[ \left(M\omega\frac{L}{2}\right) x = \frac{1}{3}ML^2\omega \implies x = \frac{2}{3}L \]
+        (This special point \(x = 2L/3\) is known as the <em>centre of percussion</em> of the pivoted rod.)
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="7,11">
+      <span class="q-header">Question 15 <span class="q-tag">Multiple Correct | Hard</span></span>
+      <p>A uniform rod of mass \(M = 2\,\mathrm{kg}\) and length \(L = 1\,\mathrm{m}\) lies at rest on a smooth horizontal table. A point mass \(m = 1\,\mathrm{kg}\) moving horizontally with speed \(u = 6\,\mathrm{m/s}\) perpendicular to the rod strikes one end of the rod and sticks to it. Which of the following statements is/are correct immediately after the collision?</p>
+      <ul class="options-list">
+        <li>(A) The speed of the centre of mass of the combined system is \(2\,\mathrm{m/s}\).</li>
+        <li>(B) The combined system rotates with angular speed \(\omega = 6\,\mathrm{rad/s}\).</li>
+        <li>(C) The angular momentum of the system about the rod's initial centre is \(3\,\mathrm{kg\cdot m^2/s}\).</li>
+        <li>(D) The kinetic energy lost in the collision is \(6\,\mathrm{J}\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        No external horizontal forces act, so linear momentum is conserved: \(m u = (M + m) v_{cm} \implies 1 \times 6 = 3 v_{cm} \implies v_{cm} = 2\,\mathrm{m/s}\) (A is correct).
+        The new COM of the combined system is at distance \(d = \frac{m(L/2)}{M + m} = \frac{1 \times 0.5}{3} = \frac{1}{6}\,\mathrm{m}\) from the rod's centre, and distance \(\frac{1}{2} - \frac{1}{6} = \frac{1}{3}\,\mathrm{m}\) from the stuck mass.
+        About the rod's initial centre, initial angular momentum is \(L_i = m u (L/2) = 1 \times 6 \times 0.5 = 3\,\mathrm{kg\cdot m^2/s}\) (C is correct).
+        The MOI of the combined system about its new COM is:
+        \[ I_{cm, sys} = \frac{1}{12}ML^2 + Md^2 + m\left(\frac{L}{2} - d\right)^2 = \frac{1}{12}(2)(1)^2 + 2\left(\frac{1}{6}\right)^2 + 1\left(\frac{1}{3}\right)^2 = \frac{1}{6} + \frac{1}{18} + \frac{1}{9} = \frac{1}{3}\,\mathrm{kg\cdot m^2} \]
+        By conservation of angular momentum about the system's COM (lever arm of \(m\) to system COM is \(\frac{1}{3}\,\mathrm{m}\)):
+        \[ m u \left(\frac{1}{3}\right) = I_{cm, sys}\omega \implies 1 \times 6 \times \frac{1}{3} = \frac{1}{3}\omega \implies \omega = 6\,\mathrm{rad/s} \]
+        So (B) is correct. Initial KE is \(K_i = \frac{1}{2}(1)(6^2) = 18\,\mathrm{J}\). Final KE is:
+        \[ K_f = \frac{1}{2}(M + m)v_{cm}^2 + \frac{1}{2}I_{cm, sys}\omega^2 = \frac{1}{2}(3)(2^2) + \frac{1}{2}\left(\frac{1}{3}\right)(6^2) = 6 + 6 = 12\,\mathrm{J} \]
+        Thus \(\Delta K_{loss} = 18 - 12 = 6\,\mathrm{J}\) (D is correct).
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="4,9">
+      <span class="q-header">Question 16 <span class="q-tag">Matching-Style | Hard</span></span>
+      <p>Four uniform rigid bodies of equal mass \(M\) and radius \(R\) roll without slipping down an incline of angle \(\theta = 30°\) from rest. Match each body in <strong>List I</strong> with the fraction of its total kinetic energy that is rotational (\(K_{rot} / K_{total}\)) in <strong>List II</strong>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>List I (Body)</th>
+            <th>List II (\(K_{rot} / K_{total}\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) Thin circular ring</td>
+            <td>(1) \(2/7\)</td>
+          </tr>
+          <tr>
+            <td>(Q) Hollow spherical shell</td>
+            <td>(2) \(1/3\)</td>
+          </tr>
+          <tr>
+            <td>(R) Solid cylinder</td>
+            <td>(3) \(2/5\)</td>
+          </tr>
+          <tr>
+            <td>(S) Solid sphere</td>
+            <td>(4) \(1/2\)</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P→4, Q→3, R→2, S→1</li>
+        <li>(B) P→3, Q→4, R→2, S→1</li>
+        <li>(C) P→4, Q→2, R→3, S→1</li>
+        <li>(D) P→1, Q→2, R→3, S→4</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) P→4, Q→3, R→2, S→1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> In pure rolling, \(v_{cm} = \omega R\), so \(K_{trans} = \frac{1}{2}Mv_{cm}^2\) and \(K_{rot} = \frac{1}{2}I_{cm}\omega^2 = \frac{1}{2}\beta Mv_{cm}^2\), where \(\beta = I_{cm}/(MR^2) = k^2/R^2\). Hence:
+        \[ \frac{K_{rot}}{K_{total}} = \frac{\beta}{1 + \beta} \]
+        <ul>
+          <li>(P) Thin ring (\(\beta = 1\)): \(\frac{1}{1+1} = \frac{1}{2} \to (4)\).</li>
+          <li>(Q) Hollow spherical shell (\(\beta = 2/3\)): \(\frac{2/3}{1+2/3} = \frac{2}{5} \to (3)\).</li>
+          <li>(R) Solid cylinder (\(\beta = 1/2\)): \(\frac{1/2}{1+1/2} = \frac{1}{3} \to (2)\).</li>
+          <li>(S) Solid sphere (\(\beta = 2/5\)): \(\frac{2/5}{1+2/5} = \frac{2}{7} \to (1)\).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMMON PITFALLS & REVISION RECAP -->
+  <section id="sec-recap">
+    <h2>3. Common Pitfalls and Concise Revision Recap</h2>
+
+    <div class="pitfall-card">
+      <strong>Pitfall 1: Misapplying the Parallel or Perpendicular Axis Theorem</strong>
+      <p>Never apply \(I_z = I_x + I_y\) to 3D bodies (spheres, cylinders, cones). Similarly, in \(I = I_{cm} + Md^2\), one axis <em>must</em> pass through the COM—you cannot shift directly between two non-COM axes without passing through \(I_{cm}\).</p>
+    </div>
+
+    <div class="pitfall-card">
+      <strong>Pitfall 2: Using \(\vec{\tau}_O = d\vec{L}_O/dt\) About an Arbitrary Accelerating Point</strong>
+      <p>Writing \(\vec{\tau}_O = d\vec{L}_O/dt\) without the moving-origin correction is valid when \(O\) is fixed in an inertial frame, \(O\) is the COM, or \(\vec{v}_O \parallel \vec{v}_{cm}\). For constant-radius rolling on a stationary flat or inclined surface, the instantaneous contact point has zero velocity and its acceleration is radially inward, parallel to \(\vec{r}_{cm/C}\). Thus the corresponding pseudo-torque vanishes and \(\tau_C = I_C \alpha\) applies.</p>
+    </div>
+
+    <div class="pitfall-card">
+      <strong>Pitfall 3: Assuming Friction in Pure Rolling is \(\mu_s N\) or Always Backward</strong>
+      <p>In pure rolling, static friction is a constraint force: it can be forward, backward, or zero, and its magnitude is \(f_s \le \mu_s N\). Only when the body is on the verge of slipping or is actively slipping does friction equal \(\mu N\).</p>
+    </div>
+
+    <div class="pitfall-card">
+      <strong>Pitfall 4: Conserving Linear Momentum During Hinged Collisions</strong>
+      <p>A hinge exerts an impulsive reaction \(\vec{J}_{hinge}\) during an impact unless the strike occurs at the centre of percussion. Always conserve angular momentum about the hinge, not linear momentum.</p>
+    </div>
+
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li><strong>COM Motion:</strong> \(\vec{F}_{ext} = M\vec{a}_{cm}\). Internal forces never alter \(\vec{v}_{cm}\).</li>
+      <li><strong>Collisions:</strong> \(\Delta K_{loss} = \frac{1}{2}\mu(u_{1n} - u_{2n})^2(1 - e^2)\) along the line of impact; tangential momentum of each smooth body is unchanged.</li>
+      <li><strong>Angular Momentum:</strong> \(\vec{L}_O = \vec{L}_{cm} + M(\vec{r}_{cm} \times \vec{v}_{cm})\). If \(\tau_{ext,z} = 0\), \(L_z\) is conserved.</li>
+      <li><strong>Pure Rolling (\(\beta = k^2/R^2\)):</strong> \(v_{cm} = \omega R\), \(K = \frac{1}{2}Mv_{cm}^2(1+\beta)\), \(a_{incline} = \frac{g\sin\theta}{1+\beta}\), \(\mu_{min} = \frac{\tan\theta}{1+1/\beta}\).</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 4: COVERAGE CHECKLIST -->
+  <section id="sec-checklist">
+    <h2>4. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching Section</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Centre of mass and its motion (discrete, continuous, cavity, \(\vec{F}_{ext} = M\vec{a}_{cm}\))</td>
+          <td>Section 1.1 (<code>concept-com</code>), Worked Example 1</td>
+          <td>Q1, Q2</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Impulse (impulsive vs non-impulsive forces, \(\vec{J} = \Delta\vec{p}\))</td>
+          <td>Section 1.2 (<code>concept-impulse-collisions</code>)</td>
+          <td>Q2, Q3</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Elastic collisions (\(e = 1\), KE conserved)</td>
+          <td>Section 1.2 (<code>concept-impulse-collisions</code>), Worked Example 8</td>
+          <td>Q4</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Inelastic collisions (\(0 \le e &lt; 1\), KE loss formula, oblique impact)</td>
+          <td>Section 1.2 (<code>concept-impulse-collisions</code>), Worked Example 2</td>
+          <td>Q3</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Moment of inertia definition and radius of gyration</td>
+          <td>Section 1.3 (<code>concept-moi</code>)</td>
+          <td>Q5, Q6, Q16</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Parallel axis theorem (\(I = I_{cm} + Md^2\))</td>
+          <td>Section 1.3 (<code>concept-moi</code>), Worked Example 3</td>
+          <td>Q6, Q9</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Perpendicular axis theorem (\(I_z = I_x + I_y\) for planar laminae)</td>
+          <td>Section 1.3 (<code>concept-moi</code>)</td>
+          <td>Q6</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Moment of inertia of uniform bodies with simple shapes</td>
+          <td>Section 1.3 (<code>concept-moi</code>), Worked Example 3</td>
+          <td>Q5, Q6, Q16</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Angular momentum of particles and rigid bodies</td>
+          <td>Section 1.4 (<code>concept-torque-angmom</code>)</td>
+          <td>Q7, Q8</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Torque and rotational equation of motion</td>
+          <td>Section 1.4 (<code>concept-torque-angmom</code>)</td>
+          <td>Q7, Q9</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Conservation of angular momentum</td>
+          <td>Section 1.4 (<code>concept-torque-angmom</code>), Worked Example 4</td>
+          <td>Q8, Q15</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Dynamics of rigid bodies with fixed axis of rotation</td>
+          <td>Section 1.5 (<code>concept-fixed-axis-equilibrium</code>), Worked Example 5</td>
+          <td>Q9, Q10</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Rolling without slipping of rings</td>
+          <td>Section 1.6 (<code>concept-rolling</code>)</td>
+          <td>Q12, Q16</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Rolling without slipping of cylinders</td>
+          <td>Section 1.6 (<code>concept-rolling</code>), Worked Examples 6, 7</td>
+          <td>Q11, Q13, Q16</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Rolling without slipping of spheres</td>
+          <td>Section 1.6 (<code>concept-rolling</code>), Worked Example 6</td>
+          <td>Q12, Q16</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Equilibrium of rigid bodies (force and torque balance, tipping)</td>
+          <td>Section 1.5 (<code>concept-fixed-axis-equilibrium</code>)</td>
+          <td>Q10, Q13</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Collision of point masses with rigid bodies (free and hinged)</td>
+          <td>Section 1.7 (<code>concept-rigid-collision</code>), Worked Example 8</td>
+          <td>Q14, Q15</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

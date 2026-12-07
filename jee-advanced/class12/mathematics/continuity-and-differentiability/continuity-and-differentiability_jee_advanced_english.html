@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuity and Differentiability — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      max-width: 900px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 4px 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+      margin: 34px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 20px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #0F172A;
+      margin: 14px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .meta-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .callout-note {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .callout-warn {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .example-header {
+      font-weight: 700;
+      color: #0F766E;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1D4ED8;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .q-options {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 10px 0 12px 0;
+    }
+
+    .q-options li {
+      margin-bottom: 5px;
+    }
+
+    .q-answer {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .q-solution {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 0 0 4px 4px;
+    }
+
+    figure.svg-figure {
+      margin: 18px 0;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    figure.svg-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      html {
+        font-size: 11pt;
+      }
+
+      body {
+        padding: 0;
+        max-width: 100%;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .example-block,
+      .question-block,
+      figure.svg-figure,
+      .formula-box,
+      .callout-note,
+      .callout-warn {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+
+  <header class="doc-header">
+    <div class="exam-badge">JEE Advanced · Differential Calculus</div>
+    <h1>Continuity and Differentiability</h1>
+    <p>A rigorous, exam-oriented tutorial covering limits, continuity, composite functions, the intermediate value property, differentiation rules, standard derivatives, implicit and second-order differentiation, and the mean value theorems.</p>
+  </header>
+
+  <section class="meta-box">
+    <h3>Learning Objectives &amp; Prerequisites</h3>
+    <p>By working through this tutorial, you will be able to:</p>
+    <ul>
+      <li>Evaluate two-sided and one-sided limits, classify discontinuities, and apply the algebra of limits and continuity, including exceptional cancellation cases.</li>
+      <li>Analyze continuity of composite functions and apply the Intermediate Value Theorem (IVT) to prove existence of roots and fixed points.</li>
+      <li>Determine differentiability from first principles using left-hand and right-hand derivatives, and understand when product, quotient, and chain rules apply.</li>
+      <li>Differentiate polynomial, rational, trigonometric, inverse trigonometric (with domain splitting), exponential, and logarithmic functions.</li>
+      <li>Perform implicit differentiation and compute second-order derivatives for explicit, parametric, and inverse functions.</li>
+      <li>Apply Rolle's Theorem and Lagrange's Mean Value Theorem (LMVT) geometrically and analytically to root-counting and inequality problems.</li>
+    </ul>
+    <p><strong>Prerequisites:</strong> Familiarity with real-valued functions, domain and range, standard trigonometric identities, basic inequalities, and elementary algebraic manipulation.</p>
+  </section>
+
+  <h2>1. Limits, Continuity, and Algebra of Continuous Functions</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.1 Limits and Continuity at a Point and on an Interval</h3>
+    <p>Intuitively, a function \(f(x)\) approaches a limit \(L\) as \(x \to a\) if \(f(x)\) can be made arbitrarily close to \(L\) whenever \(x\) is sufficiently close to \(a\) (with \(x \neq a\)). In rigorous terms, the two-sided limit \(\lim_{x \to a} f(x) = L\) exists if and only if both one-sided limits exist, are finite, and are equal:</p>
+    <div class="formula-box">
+      \[
+        \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L \quad (\text{finite}).
+      \]
+    </div>
+    <p>The left-hand limit is \(\lim_{h \to 0^+} f(a - h)\), and the right-hand limit is \(\lim_{h \to 0^+} f(a + h)\). The value \(f(a)\) plays no role in whether \(\lim_{x \to a} f(x)\) exists.</p>
+
+    <p><strong>Continuity at an interior point \(x = a\):</strong> A function \(f\) defined on an open interval containing \(a\) is <em>continuous at \(a\)</em> if and only if:</p>
+    <ol>
+      <li>\(f(a)\) is defined (i.e., \(a\) is in the domain of \(f\)),</li>
+      <li>\(\lim_{x \to a} f(x)\) exists and is finite, and</li>
+      <li>\(\lim_{x \to a} f(x) = f(a)\).</li>
+    </ol>
+    <p><strong>Continuity on an interval:</strong> A function is continuous on an open interval \((a, b)\) if it is continuous at every point in \((a, b)\). It is continuous on a closed interval \([a, b]\) if it is continuous on \((a, b)\), right-continuous at \(a\) (\(\lim_{x \to a^+} f(x) = f(a)\)), and left-continuous at \(b\) (\(\lim_{x \to b^-} f(x) = f(b)\)).</p>
+
+    <h4>Classification of Discontinuities</h4>
+    <ul>
+      <li><strong>Removable discontinuity:</strong> \(\lim_{x \to a} f(x) = L\) exists and is finite, but either \(f(a)\) is undefined or \(f(a) \neq L\). Redefining \(f(a) = L\) removes the discontinuity.</li>
+      <li><strong>Jump discontinuity (first kind):</strong> Both LHL and RHL exist and are finite, but \(\lim_{x \to a^-} f(x) \neq \lim_{x \to a^+} f(x)\). The jump is \(|\text{RHL} - \text{LHL}|\) (here \(\lim_{x \to a^+} f(x) - \lim_{x \to a^-} f(x)\) in signed form).</li>
+      <li><strong>Infinite or oscillatory discontinuity (second kind):</strong> At least one of LHL or RHL fails to exist as a finite number (e.g., diverges to \(\pm\infty\) as in \(1/x\) at \(x = 0\), or oscillates without settling as in \(\sin(1/x)\) at \(x = 0\)).</li>
+    </ul>
+
+    <figure class="svg-figure">
+      <svg viewBox="0 0 720 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Panel 1: Removable -->
+        <rect x="10" y="10" width="220" height="190" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="30" y1="165" x2="215" y2="165" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="50" y1="30" x2="50" y2="180" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 60 135 Q 120 75 195 65" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="125" cy="87" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+        <circle cx="125" cy="130" r="4.5" fill="#DC2626"/>
+        <line x1="125" y1="87" x2="125" y2="165" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="122" y="180" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="120" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Removable</text>
+
+        <!-- Panel 2: Jump -->
+        <rect x="250" y="10" width="220" height="190" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="270" y1="165" x2="455" y2="165" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="290" y1="30" x2="290" y2="180" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 300 140 Q 335 125 365 115" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <path d="M 365 65 Q 400 60 440 50" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="365" cy="115" r="4.5" fill="#2563EB"/>
+        <circle cx="365" cy="65" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+        <line x1="365" y1="65" x2="365" y2="165" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="362" y="180" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="360" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Jump (First Kind)</text>
+
+        <!-- Panel 3: Infinite -->
+        <rect x="490" y="10" width="220" height="190" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="510" y1="165" x2="695" y2="165" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="530" y1="30" x2="530" y2="180" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="605" y1="35" x2="605" y2="165" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <path d="M 540 145 Q 585 135 599 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <path d="M 611 45 Q 625 135 680 145" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <text x="602" y="180" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="600" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Infinite (Second Kind)</text>
+      </svg>
+      <figcaption>Three canonical types of discontinuities at x = a: removable (limit exists, f(a) differs), jump (LHL ≠ RHL), and infinite (vertical asymptote).</figcaption>
+    </figure>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+    <h3>1.2 Limit and Continuity Rules for Sums, Differences, Products, and Quotients</h3>
+    <p>Suppose \(\lim_{x \to a} f(x) = L\) and \(\lim_{x \to a} g(x) = M\), where \(L, M \in \mathbb{R}\) are finite. Then:</p>
+    <ul>
+      <li><strong>Sum &amp; Difference:</strong> \(\lim_{x \to a} [f(x) \pm g(x)] = L \pm M\).</li>
+      <li><strong>Product:</strong> \(\lim_{x \to a} [f(x) \cdot g(x)] = L \cdot M\).</li>
+      <li><strong>Quotient:</strong> \(\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}\), provided \(M \neq 0\).</li>
+    </ul>
+    <p>Consequently, if \(f\) and \(g\) are both continuous at \(a\), then \(f + g\), \(f - g\), \(c \cdot f\) (for any constant \(c\)), and \(f \cdot g\) are continuous at \(a\); and \(f/g\) is continuous at \(a\) provided \(g(a) \neq 0\).</p>
+
+    <div class="callout-warn">
+      <strong>JEE Advanced Caution — When Individual Limits Fail or Functions Are Discontinuous:</strong>
+      <p>The algebra rules give <em>sufficient</em> conditions, not necessary ones! When \(f\) or \(g\) is discontinuous at \(a\):</p>
+      <ul>
+        <li><strong>Continuous + Discontinuous:</strong> Always discontinuous at \(a\). (Proof: if \(f + g\) were continuous, then \(g = (f + g) - f\) would be continuous.)</li>
+        <li><strong>Discontinuous + Discontinuous:</strong> May be continuous! For example, \(f(x) = \lfloor x \rfloor\) and \(g(x) = -\lfloor x \rfloor\) are both discontinuous at integers, yet \(f + g \equiv 0\) is continuous everywhere.</li>
+        <li><strong>Continuous × Discontinuous:</strong> Can be continuous if the continuous factor vanishes at \(a\)! Specifically, if \(f(a) = 0\) and \(g\) is bounded in a neighborhood of \(a\) (even if \(g\) has a jump or oscillatory discontinuity, like \(\operatorname{sgn}(x)\) or \(\sin(1/x)\)), then \(\lim_{x \to a} f(x)g(x) = 0 = f(a)g(a)\), so \(f \cdot g\) is continuous at \(a\).</li>
+        <li><strong>Discontinuous × Discontinuous:</strong> Can also be continuous (e.g., \(f(x) = g(x) = 1\) for \(x \ge 0\) and \(-1\) for \(x &lt; 0\) gives \(f \cdot g \equiv 1\)).</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>2. Continuity of Composite Functions and the Intermediate Value Property</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2.1 Continuity of Composite Functions</h3>
+    <p>Consider the composition \((f \circ g)(x) = f(g(x))\). The fundamental theorem on composite continuity states:</p>
+    <div class="formula-box">
+      If \(g\) is continuous at \(a\) and \(f\) is continuous at \(g(a)\), then \(f \circ g\) is continuous at \(a\).
+    </div>
+    <p><strong>Justification:</strong> As \(x \to a\), continuity of \(g\) ensures \(u = g(x) \to g(a)\). Then continuity of \(f\) at \(g(a)\) ensures \(f(u) \to f(g(a))\). Thus \(\lim_{x \to a} f(g(x)) = f(g(a))\).</p>
+
+    <div class="callout-note">
+      <strong>Exam Insight — Discontinuity in Compositions:</strong>
+      <p>To find all points of discontinuity of \(f(g(x))\), check two candidate sets:</p>
+      <ol>
+        <li>Points \(x\) where the inner function \(g(x)\) is discontinuous (or undefined).</li>
+        <li>Points \(x\) where \(g(x)\) is continuous, but \(u = g(x)\) is a point of discontinuity (or outside the domain) of the outer function \(f(u)\).</li>
+      </ol>
+      <p><em>Warning:</em> A candidate point in (1) or (2) is not automatically a discontinuity of \(f(g(x))\)! For instance, if \(g\) jumps from \(-1\) to \(+1\) at \(x = 0\) and \(f(u) = u^2\), then \(f(g(x)) = 1\) near \(0\) and is continuous at \(0\). Always test the actual limit of \(f(g(x))\) at candidate points, especially with floor \(\lfloor \cdot \rfloor\), fractional part \(\{\cdot\}\), and \(\operatorname{sgn}(\cdot)\).</p>
+    </div>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+    <h3>2.2 The Intermediate Value Property (IVT)</h3>
+    <p><strong>Intermediate Value Theorem:</strong> If \(f : [a, b] \to \mathbb{R}\) is continuous on the closed interval \([a, b]\), and \(k\) is any real number strictly between \(f(a)\) and \(f(b)\) (so either \(f(a) &lt; k &lt; f(b)\) or \(f(b) &lt; k &lt; f(a)\)), then there exists at least one \(c \in (a, b)\) such that \(f(c) = k\).</p>
+
+    <figure class="svg-figure">
+      <svg viewBox="0 0 460 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="185" x2="420" y2="185" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="65" y1="20" x2="65" y2="200" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Dashed guides -->
+        <line x1="65" y1="150" x2="115" y2="150" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="115" y1="150" x2="115" y2="185" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="65" y1="45" x2="365" y2="45" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="365" y1="45" x2="365" y2="185" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- Horizontal line y = k -->
+        <line x1="65" y1="95" x2="400" y2="95" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="6,4"/>
+        <!-- Curve -->
+        <path d="M 115 150 C 170 155, 195 60, 240 95 C 285 130, 315 55, 365 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Points -->
+        <circle cx="115" cy="150" r="4" fill="#2563EB"/>
+        <circle cx="365" cy="45" r="4" fill="#2563EB"/>
+        <circle cx="240" cy="95" r="4.5" fill="#DC2626"/>
+        <line x1="240" y1="95" x2="240" y2="185" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <!-- Labels -->
+        <text x="112" y="202" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="237" y="202" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">c</text>
+        <text x="362" y="202" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+        <text x="28" y="154" font-family="sans-serif" font-size="12" fill="#1E293B">f(a)</text>
+        <text x="45" y="99" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">k</text>
+        <text x="28" y="49" font-family="sans-serif" font-size="12" fill="#1E293B">f(b)</text>
+        <text x="375" y="38" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">y = f(x)</text>
+      </svg>
+      <figcaption>Intermediate Value Property: any horizontal line y = k between f(a) and f(b) intersects a continuous curve on [a, b] at least once.</figcaption>
+    </figure>
+
+    <p><strong>Key Corollaries for Problem Solving:</strong></p>
+    <ul>
+      <li><strong>Bolzano's Theorem (Root Existence):</strong> If \(f\) is continuous on \([a, b]\) and \(f(a) \cdot f(b) &lt; 0\), then \(f(x) = 0\) has at least one root in \((a, b)\).</li>
+      <li><strong>Fixed-Point Property:</strong> If \(f : [a, b] \to [a, b]\) is continuous, then \(f(c) = c\) for at least one \(c \in [a, b]\). (Apply IVT to \(h(x) = f(x) - x\), noting \(h(a) \ge 0\) and \(h(b) \le 0\).)</li>
+      <li><strong>Image of an Interval:</strong> A continuous function maps a closed bounded interval \([a, b]\) onto a closed bounded interval \([m, M]\), where \(m\) and \(M\) are the global minimum and maximum on \([a, b]\).</li>
+    </ul>
+    <p><em>Limitation:</em> IVT guarantees <em>at least one</em> \(c\), not uniqueness. To prove uniqueness, combine IVT with strict monotonicity (e.g., \(f' &gt; 0\) or \(f' &lt; 0\)). Also, continuity on the entire closed interval \([a, b]\) is essential; a single jump discontinuity can cause \(f\) to skip \(k\).</p>
+  </section>
+
+  <h2>3. Differentiability, Derivatives, and Rules of Differentiation</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>3.1 Differentiability at a Point and Connection to Continuity</h3>
+    <p>A function \(f\) defined in an open neighborhood of \(a\) is <strong>differentiable at \(a\)</strong> if the limit of the difference quotient exists and is finite:</p>
+    <div class="formula-box">
+      \[
+        f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}.
+      \]
+    </div>
+    <p>Equivalently, both the Left-Hand Derivative (LHD) and Right-Hand Derivative (RHD) must exist finitely and be equal:</p>
+    \[
+      \text{LHD} = f'_-(a) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}, \qquad \text{RHD} = f'_+(a) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}.
+    \]
+    <p>Geometrically, \(f'(a)\) is the slope of the unique non-vertical tangent line to \(y = f(x)\) at \((a, f(a))\). Differentiability fails at a point if there is a discontinuity, a sharp corner (LHD \(\neq\) RHD, as in \(|x|\) at \(0\)), a vertical tangent (infinite slope, as in \(x^{1/3}\) at \(0\)), or rapid oscillation (as in \(x\sin(1/x)\) at \(0\)).</p>
+
+    <p><strong>Theorem (Differentiability Implies Continuity):</strong> If \(f\) is differentiable at \(a\), then \(f\) is continuous at \(a\).</p>
+    <p><strong>Proof:</strong> For \(x \neq a\), write \(f(x) - f(a) = \frac{f(x) - f(a)}{x - a} \cdot (x - a)\). Taking \(\lim_{x \to a}\) gives \(\lim_{x \to a} [f(x) - f(a)] = f'(a) \cdot 0 = 0\), so \(\lim_{x \to a} f(x) = f(a)\).</p>
+    <p><strong>Converse is False:</strong> Continuity does not imply differentiability. Standard examples: \(f(x) = |x|\) is continuous at \(0\) with LHD \(= -1\) and RHD \(= +1\).</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+    <h3>3.2 Sum, Difference, Product, Quotient, and Chain Rules</h3>
+    <p>If \(u(x)\) and \(v(x)\) are both differentiable at \(x\), then:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Formula</th>
+          <th>Domain / Validity Condition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sum / Difference</td>
+          <td>\((u \pm v)' = u' \pm v'\)</td>
+          <td>Both \(u, v\) differentiable at \(x\)</td>
+        </tr>
+        <tr>
+          <td>Product</td>
+          <td>\((uv)' = u'v + uv'\)</td>
+          <td>Both \(u, v\) differentiable at \(x\)</td>
+        </tr>
+        <tr>
+          <td>Quotient</td>
+          <td>\(\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}\)</td>
+          <td>Both \(u, v\) differentiable at \(x\) and \(v(x) \neq 0\)</td>
+        </tr>
+        <tr>
+          <td>Chain Rule</td>
+          <td>\(\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)\)</td>
+          <td>\(g\) differentiable at \(x\) and \(f\) differentiable at \(g(x)\)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Justification of the Product Rule:</strong></p>
+    \[
+      \frac{u(x+h)v(x+h) - u(x)v(x)}{h} = \frac{u(x+h) - u(x)}{h}v(x+h) + u(x)\frac{v(x+h) - v(x)}{h}.
+    \]
+    <p>As \(h \to 0\), \(v(x+h) \to v(x)\) (since \(v\) is differentiable, hence continuous), yielding \(u'(x)v(x) + u(x)v'(x)\).</p>
+
+    <div class="callout-warn">
+      <strong>Critical JEE Advanced Pitfall — Applying Rules at Non-Differentiable Points:</strong>
+      <p>Never conclude that \(u + v\), \(u \cdot v\), or \(f(g(x))\) is non-differentiable at \(a\) merely because \(u\) or \(v\) fails to be differentiable at \(a\)!</p>
+      <ul>
+        <li>If \(u\) is differentiable at \(a\) and \(v\) is not, then \(u + v\) is definitely not differentiable at \(a\).</li>
+        <li>If both \(u\) and \(v\) are non-differentiable at \(a\), then \(u + v\) or \(u \cdot v\) may still be differentiable at \(a\) (e.g., \(|x| + (-|x|) = 0\); \(|x| \cdot x\) is differentiable at \(0\) with derivative \(0\)).</li>
+        <li>Always use first principles (LHD and RHD) at any point where an individual component fails to be differentiable!</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>4. Standard Derivatives of Elementary Functions</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="4">
+    <h3>4.1 Polynomial, Rational, Trigonometric, and Inverse Trigonometric Functions</h3>
+    <p>From the power rule \(\frac{d}{dx}(x^n) = n x^{n-1}\) (valid for all \(n \in \mathbb{R}\) where \(x^n\) and \(x^{n-1}\) are defined) and the quotient rule, any polynomial \(P(x)\) is differentiable on \(\mathbb{R}\), and any rational function \(P(x)/Q(x)\) is differentiable everywhere except where \(Q(x) = 0\).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Function \(f(x)\)</th>
+          <th>Derivative \(f'(x)\)</th>
+          <th>Domain of Differentiability</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\tan x\)</td><td>\(\sec^2 x\)</td><td>\(x \neq (2n+1)\pi/2,\; n \in \mathbb{Z}\)</td></tr>
+        <tr><td>\(\cot x\)</td><td>\(-\csc^2 x\)</td><td>\(x \neq n\pi,\; n \in \mathbb{Z}\)</td></tr>
+        <tr><td>\(\sec x\)</td><td>\(\sec x \tan x\)</td><td>\(x \neq (2n+1)\pi/2,\; n \in \mathbb{Z}\)</td></tr>
+        <tr><td>\(\csc x\)</td><td>\(-\csc x \cot x\)</td><td>\(x \neq n\pi,\; n \in \mathbb{Z}\)</td></tr>
+        <tr><td>\(\arcsin x\)</td><td>\(\frac{1}{\sqrt{1 - x^2}}\)</td><td>\(x \in (-1, 1)\) (vertical tangents at \(\pm 1\))</td></tr>
+        <tr><td>\(\arccos x\)</td><td>\(-\frac{1}{\sqrt{1 - x^2}}\)</td><td>\(x \in (-1, 1)\)</td></tr>
+        <tr><td>\(\arctan x\)</td><td>\(\frac{1}{1 + x^2}\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\operatorname{arccot} x\)</td><td>\(-\frac{1}{1 + x^2}\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\operatorname{arcsec} x\)</td><td>\(\frac{1}{|x|\sqrt{x^2 - 1}}\)</td><td>\(|x| &gt; 1\)</td></tr>
+        <tr><td>\(\operatorname{arccsc} x\)</td><td>\(-\frac{1}{|x|\sqrt{x^2 - 1}}\)</td><td>\(|x| &gt; 1\)</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Why \(|x|\) appears in \(\frac{d}{dx}(\operatorname{arcsec} x)\):</strong> For \(y = \operatorname{arcsec} x \in [0, \pi] \setminus \{\pi/2\}\), \(\sec y = x\) gives \(\sec y \tan y \frac{dy}{dx} = 1\). When \(x &gt; 1\), \(y \in (0, \pi/2)\) so \(\tan y = +\sqrt{x^2 - 1}\); when \(x &lt; -1\), \(y \in (\pi/2, \pi)\) so \(\tan y = -\sqrt{x^2 - 1}\). In both cases, \(x \tan y = |x|\sqrt{x^2 - 1} &gt; 0\), confirming \(\operatorname{arcsec} x\) is strictly increasing on both \((-\infty, -1)\) and \((1, \infty)\).</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="4">
+    <h3>4.2 Exponential, Logarithmic Functions, and Logarithmic Differentiation</h3>
+    <p>Using \(\lim_{h \to 0} \frac{e^h - 1}{h} = 1\), we obtain the core exponential and logarithmic derivatives:</p>
+    <ul>
+      <li>\(\frac{d}{dx}(e^x) = e^x\) for all \(x \in \mathbb{R}\).</li>
+      <li>\(\frac{d}{dx}(a^x) = a^x \ln a\) for \(a &gt; 0\) and all \(x \in \mathbb{R}\).</li>
+      <li>\(\frac{d}{dx}(\ln x) = \frac{1}{x}\) for \(x &gt; 0\); more generally, \(\frac{d}{dx}(\ln |x|) = \frac{1}{x}\) for all \(x \neq 0\).</li>
+      <li>\(\frac{d}{dx}(\log_a x) = \frac{1}{x \ln a}\) for \(x &gt; 0\) and \(a &gt; 0, a \neq 1\).</li>
+    </ul>
+
+    <p><strong>Logarithmic Differentiation for \(y = [u(x)]^{v(x)}\):</strong> When both base and exponent depend on \(x\), require \(u(x) &gt; 0\), take \(\ln y = v(x) \ln u(x)\), and differentiate:</p>
+    <div class="formula-box">
+      \[
+        \frac{d}{dx}\big([u(x)]^{v(x)}\big) = [u(x)]^{v(x)} \left( v'(x) \ln u(x) + \frac{v(x) u'(x)}{u(x)} \right).
+      \]
+    </div>
+    <p><em>Alternative view:</em> Write \([u(x)]^{v(x)} = e^{v(x)\ln u(x)}\) and apply the chain and product rules directly. Never apply the power rule \(v u^{v-1} u'\) or exponential rule \(u^v \ln u \cdot v'\) alone—the true derivative is the sum of both contributions!</p>
+  </section>
+
+  <h2>5. Implicit Differentiation and Second-Order Derivatives</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="english" data-syllabus-items="5">
+    <h3>5.1 Implicit Differentiation</h3>
+    <p>When a curve is given by an equation \(F(x, y) = 0\) rather than an explicit formula \(y = f(x)\), we can still find \(\frac{dy}{dx}\) near a point \((x_0, y_0)\) where \(y\) is locally a differentiable function of \(x\). Differentiate both sides with respect to \(x\), treating \(y\) as \(y(x)\) and applying the chain rule to every term containing \(y\):</p>
+    \[
+      \frac{d}{dx}[g(y)] = g'(y)\frac{dy}{dx}, \qquad \frac{d}{dx}[x y] = y + x\frac{dy}{dx}.
+    \]
+    <p>Collect all \(\frac{dy}{dx}\) terms on one side and solve. Always check that the denominator multiplying \(\frac{dy}{dx}\) is nonzero at the point \((x_0, y_0)\); if the denominator is zero while the numerator is nonzero, the curve has a vertical tangent at \((x_0, y_0)\).</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c10" data-tutorial-language="english" data-syllabus-items="5">
+    <h3>5.2 Derivatives up to Order Two: Explicit, Parametric, and Inverse</h3>
+    <p>If \(f'(x)\) is itself differentiable at \(x\), its derivative is the <strong>second-order derivative</strong>:</p>
+    \[
+      f''(x) = \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right).
+    \]
+    <p><strong>Parametric Second Derivative:</strong> If \(x = x(t)\) and \(y = y(t)\) are twice differentiable with \(x'(t) \neq 0\), then:</p>
+    <div class="formula-box">
+      \[
+        \frac{dy}{dx} = \frac{y'(t)}{x'(t)}, \qquad \frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{1}{x'(t)} = \frac{x'(t)y''(t) - y'(t)x''(t)}{[x'(t)]^3}.
+      \]
+    </div>
+    <p><em>Warning:</em> \(\frac{d^2y}{dx^2} \neq \frac{y''(t)}{x''(t)}\)! You must divide \(\frac{d}{dt}(dy/dx)\) by \(\frac{dx}{dt}\).</p>
+
+    <p><strong>Second Derivative of an Inverse Function:</strong> If \(y = f(x)\) is invertible and twice differentiable with \(f'(x) \neq 0\), let \(x = g(y) = f^{-1}(y)\). Since \(\frac{dx}{dy} = \frac{1}{f'(x)}\), differentiating with respect to \(y\) via the chain rule \(\frac{d}{dy} = \frac{dx}{dy}\frac{d}{dx}\) gives:</p>
+    <div class="formula-box">
+      \[
+        \frac{d^2x}{dy^2} = \frac{d}{dx}\left(\frac{1}{f'(x)}\right) \cdot \frac{dx}{dy} = -\frac{f''(x)}{[f'(x)]^2} \cdot \frac{1}{f'(x)} = -\frac{f''(x)}{[f'(x)]^3}.
+      \]
+    </div>
+  </section>
+
+  <h2>6. Rolle's Theorem and Lagrange's Mean Value Theorem</h2>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c11" data-tutorial-language="english" data-syllabus-items="6">
+    <h3>6.1 Rolle's Theorem</h3>
+    <p><strong>Statement:</strong> Let \(f : [a, b] \to \mathbb{R}\) satisfy three conditions:</p>
+    <ol>
+      <li>\(f\) is continuous on the closed interval \([a, b]\),</li>
+      <li>\(f\) is differentiable on the open interval \((a, b)\), and</li>
+      <li>\(f(a) = f(b)\).</li>
+    </ol>
+    <p>Then there exists at least one \(c \in (a, b)\) such that \(f'(c) = 0\).</p>
+    <p><strong>Geometric Interpretation:</strong> On a smooth curve joining two points at the same height \(f(a) = f(b)\), there is at least one interior point where the tangent is horizontal (parallel to the \(x\)-axis). Note that \(f\) does <em>not</em> need to be differentiable at the endpoints \(a\) and \(b\).</p>
+    <p><strong>Root-Counting Corollary:</strong> Between any two distinct real roots of a differentiable function \(f\), there lies at least one root of \(f'\). Conversely, if \(f'\) has at most \(k\) roots in an interval, then \(f\) has at most \(k + 1\) roots in that interval.</p>
+  </section>
+
+  <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c12" data-tutorial-language="english" data-syllabus-items="6">
+    <h3>6.2 Lagrange's Mean Value Theorem (LMVT)</h3>
+    <p><strong>Statement:</strong> Let \(f : [a, b] \to \mathbb{R}\) be continuous on \([a, b]\) and differentiable on \((a, b)\). Then there exists at least one \(c \in (a, b)\) such that:</p>
+    <div class="formula-box">
+      \[
+        f'(c) = \frac{f(b) - f(a)}{b - a}.
+      \]
+    </div>
+    <p><strong>Geometric Interpretation:</strong> There is at least one point \((c, f(c))\) with \(c \in (a, b)\) at which the tangent line to \(y = f(x)\) is parallel to the secant chord joining \((a, f(a))\) and \((b, f(b))\).</p>
+    <p><strong>Proof via Rolle's Theorem:</strong> Define the auxiliary function \(\phi(x) = f(x) - \frac{f(b) - f(a)}{b - a}(x - a)\). Then \(\phi\) is continuous on \([a, b]\), differentiable on \((a, b)\), and \(\phi(a) = f(a) = \phi(b)\). By Rolle's theorem, \(\exists c \in (a, b)\) with \(\phi'(c) = 0\), giving \(f'(c) = \frac{f(b) - f(a)}{b - a}\).</p>
+
+    <figure class="svg-figure">
+      <svg viewBox="0 0 680 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Panel: Rolle's Theorem -->
+        <rect x="10" y="10" width="320" height="200" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="35" y1="175" x2="310" y2="175" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="50" y1="30" x2="50" y2="190" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Curve -->
+        <path d="M 80 130 Q 170 40 260 130" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Horizontal chord f(a)=f(b) -->
+        <line x1="80" y1="130" x2="260" y2="130" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <!-- Horizontal tangent at c -->
+        <line x1="120" y1="85" x2="220" y2="85" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="80" cy="130" r="4" fill="#2563EB"/>
+        <circle cx="260" cy="130" r="4" fill="#2563EB"/>
+        <circle cx="170" cy="85" r="4.5" fill="#DC2626"/>
+        <line x1="170" y1="85" x2="170" y2="175" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="76" y="190" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="167" y="190" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">c</text>
+        <text x="257" y="190" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+        <text x="170" y="75" font-family="sans-serif" font-size="11" fill="#0D9488" font-weight="bold" text-anchor="middle">f'(c) = 0</text>
+        <text x="170" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Rolle's Theorem: f(a) = f(b)</text>
+
+        <!-- Right Panel: LMVT -->
+        <rect x="350" y="10" width="320" height="200" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="375" y1="175" x2="650" y2="175" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="390" y1="30" x2="390" y2="190" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Curve -->
+        <path d="M 420 145 Q 510 60 600 75" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Secant line -->
+        <line x1="420" y1="145" x2="600" y2="75" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <!-- Parallel tangent at c -->
+        <line x1="450" y1="103" x2="570" y2="56" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="420" cy="145" r="4" fill="#2563EB"/>
+        <circle cx="600" cy="75" r="4" fill="#2563EB"/>
+        <circle cx="510" cy="80" r="4.5" fill="#DC2626"/>
+        <line x1="510" y1="80" x2="510" y2="175" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="416" y="190" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="507" y="190" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">c</text>
+        <text x="597" y="190" font-family="sans-serif" font-size="12" fill="#1E293B">b</text>
+        <text x="515" y="48" font-family="sans-serif" font-size="11" fill="#0D9488" font-weight="bold" text-anchor="middle">Tangent || Secant</text>
+        <text x="510" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">Lagrange's MVT</text>
+      </svg>
+      <figcaption>Geometric interpretations: Rolle's theorem yields a horizontal tangent when f(a) = f(b); LMVT yields a tangent parallel to the secant chord.</figcaption>
+    </figure>
+
+    <p><strong>Key Consequences of LMVT:</strong></p>
+    <ul>
+      <li><strong>Zero-Derivative Theorem:</strong> If \(f'(x) = 0\) for all \(x \in (a, b)\) (an interval), then \(f\) is constant on \([a, b]\). (Note: the domain must be a single interval; \(f(x) = \operatorname{sgn}(x)\) has \(f'(x) = 0\) on \(\mathbb{R} \setminus \{0\}\) but is not constant.)</li>
+      <li><strong>Bounded Derivative Inequality:</strong> If \(m \le f'(x) \le M\) on \((a, b)\), then \(m(b - a) \le f(b) - f(a) \le M(b - a)\).</li>
+    </ul>
+  </section>
+
+  <h2>7. Worked Examples</h2>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+    <div class="example-header">Example 1: Determining Parameters for Continuity of a Piecewise Function</div>
+    <p><strong>Problem:</strong> Suppose \(f : \mathbb{R} \to \mathbb{R}\) is defined by</p>
+    \[
+      f(x) = \begin{cases}
+        \dfrac{2(a\sin x - \sin 2x)}{x^3}, &amp; x &lt; 0, \\
+        b, &amp; x = 0, \\
+        \dfrac{e^{cx} - 1 - 2x}{x^2}, &amp; x &gt; 0.
+      \end{cases}
+    \]
+    <p>Find the values of the constants \(a, b, c \in \mathbb{R}\) such that \(f\) is continuous at \(x = 0\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>For \(f\) to be continuous at \(x = 0\), we require \(\lim_{x \to 0^-} f(x) = \lim_{x \to 0^+} f(x) = f(0) = b\).</p>
+    <p><em>Left-hand limit:</em> Using \(\sin 2x = 2\sin x \cos x\),</p>
+    \[
+      \lim_{x \to 0^-} \frac{2\sin x (a - 2\cos x)}{x^3} = \lim_{x \to 0^-} \left(\frac{\sin x}{x}\right) \cdot \frac{2(a - 2\cos x)}{x^2}.
+    \]
+    <p>Since \(\lim_{x \to 0^-} \frac{\sin x}{x} = 1\) and \(x^2 \to 0^+\), the second factor can have a finite limit only if the numerator approaches \(0\): \(a - 2\cos 0 = 0 \implies a = 2\). Substituting \(a = 2\):</p>
+    \[
+      \text{LHL} = 1 \cdot \lim_{x \to 0^-} \frac{4(1 - \cos x)}{x^2} = 4 \cdot \lim_{x \to 0^-} \frac{2\sin^2(x/2)}{4(x/2)^2} = 4 \cdot \frac{1}{2} = 2.
+    \]
+    <p><em>Right-hand limit:</em> Write \(\frac{e^{cx} - 1 - 2x}{x^2} = \frac{1}{x}\left(\frac{e^{cx} - 1}{x} - 2\right)\). Since \(\lim_{x \to 0^+} \frac{e^{cx} - 1}{x} = c\), a finite limit requires \(c - 2 = 0 \implies c = 2\). Substituting \(c = 2\) and setting \(u = 2x\) (so \(u \to 0^+\)):</p>
+    \[
+      \text{RHL} = \lim_{x \to 0^+} \frac{e^{2x} - 1 - 2x}{x^2} = 4 \lim_{u \to 0^+} \frac{e^u - 1 - u}{u^2} = 4 \cdot \frac{1}{2} = 2,
+    \]
+    <p>where \(\lim_{u \to 0^+} \frac{e^u - 1 - u}{u^2} = \frac{1}{2}\) follows by L'Hôpital's rule applied to the \(0/0\) form. Finally, \(b = f(0) = 2\). Thus \(a = 2,\; b = 2,\; c = 2\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+    <div class="example-header">Example 2: Continuity of Composite Functions with Greatest Integer</div>
+    <p><strong>Problem:</strong> Let \(f(x) = \sin(\pi x)\) and \(g(x) = \lfloor x \rfloor\) (the greatest integer less than or equal to \(x\)). Determine the sets of discontinuities of \(f(g(x))\) and \(g(f(x))\) on \(\mathbb{R}\).</p>
+    <p><strong>Solution:</strong></p>
+    <p><em>Part 1: \(h_1(x) = f(g(x)) = \sin(\pi \lfloor x \rfloor)\).</em> Although \(g(x) = \lfloor x \rfloor\) is discontinuous at every integer \(n \in \mathbb{Z}\), for every \(x \in \mathbb{R}\), \(\lfloor x \rfloor\) is an integer, so \(\sin(\pi \lfloor x \rfloor) = 0\). Hence \(h_1(x) \equiv 0\) on \(\mathbb{R}\), which is continuous everywhere (empty set of discontinuities).</p>
+    <p><em>Part 2: \(h_2(x) = g(f(x)) = \lfloor \sin(\pi x) \rfloor\).</em> Here \(f\) is continuous everywhere, while \(g(u) = \lfloor u \rfloor\) is discontinuous at every integer \(u \in \mathbb{Z}\). Since \(-1 \le \sin(\pi x) \le 1\), the only integer values attained by \(\sin(\pi x)\) are \(-1, 0, 1\):</p>
+    <ul>
+      <li><strong>Case \(\sin(\pi x) = 0\) (\(x = n \in \mathbb{Z}\)):</strong> If \(n\) is even, \(\sin(\pi x) &gt; 0\) just to the right of \(n\) (so \(h_2 = 0\)) and \(\sin(\pi x) &lt; 0\) just to the left of \(n\) (so \(h_2 = -1\)). If \(n\) is odd, the sides swap, still jumping between \(0\) and \(-1\). Thus \(h_2\) has a jump discontinuity at every \(x \in \mathbb{Z}\).</li>
+      <li><strong>Case \(\sin(\pi x) = 1\) (\(x = 2k + \frac{1}{2},\; k \in \mathbb{Z}\)):</strong> At \(x = 2k + \frac{1}{2}\), \(h_2(x) = \lfloor 1 \rfloor = 1\). For \(x\) close to \(2k + \frac{1}{2}\) with \(x \neq 2k + \frac{1}{2}\), \(0 &lt; \sin(\pi x) &lt; 1\), so \(h_2(x) = 0\). Thus \(\lim = 0 \neq 1\), giving a removable discontinuity at every \(x = 2k + \frac{1}{2}\).</li>
+      <li><strong>Case \(\sin(\pi x) = -1\) (\(x = 2k - \frac{1}{2},\; k \in \mathbb{Z}\)):</strong> At \(x = 2k - \frac{1}{2}\), \(h_2(x) = -1\). For nearby \(x \neq 2k - \frac{1}{2}\), \(-1 &lt; \sin(\pi x) &lt; 0\), so \(h_2(x) = \lfloor \sin(\pi x) \rfloor = -1\) as well! Thus \(h_2\) is <em>continuous</em> at \(x = 2k - \frac{1}{2}\).</li>
+    </ul>
+    <p>Therefore, \(g(f(x))\) is discontinuous precisely on \(\mathbb{Z} \cup \left\{2k + \frac{1}{2} : k \in \mathbb{Z}\right\}\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+    <div class="example-header">Example 3: Proving Root Existence Using the Intermediate Value Property</div>
+    <p><strong>Problem:</strong> Show that the equation \(x^5 - 5x + 1 = 0\) has at least three distinct real roots in \([-2, 2]\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Define \(p(x) = x^5 - 5x + 1\). Because \(p\) is a polynomial, it is continuous on \(\mathbb{R}\), and in particular on every closed subinterval of \([-2, 2]\). Evaluate \(p\) at integer points:</p>
+    \[
+      p(-2) = -32 + 10 + 1 = -21 &lt; 0, \qquad p(-1) = -1 + 5 + 1 = 5 &gt; 0,
+    \]
+    \[
+      p(1) = 1 - 5 + 1 = -3 &lt; 0, \qquad p(2) = 32 - 10 + 1 = 23 &gt; 0.
+    \]
+    <p>Since \(p(-2) p(-1) &lt; 0\), \(p(-1) p(1) &lt; 0\), and \(p(1) p(2) &lt; 0\), Bolzano's theorem (IVT) guarantees at least one root in each of the disjoint open intervals \((-2, -1)\), \((-1, 1)\), and \((1, 2)\). Hence \(p(x) = 0\) has at least three distinct real roots in \([-2, 2]\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+    <div class="example-header">Example 4: Differentiability of a Product of Non-Differentiable Functions</div>
+    <p><strong>Problem:</strong> Let \(f(x) = |x - 2|\) and \(g(x) = \begin{cases} x - 2, &amp; x \ge 2, \\ 2(x - 2), &amp; x &lt; 2. \end{cases}\) Examine the differentiability of \(f\), \(g\), and their product \(h(x) = f(x)g(x)\) at \(x = 2\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>At \(x = 2\), \(f'_-(2) = -1\) and \(f'_+(2) = +1\), so \(f\) is not differentiable at \(2\). Similarly, \(g'_-(2) = 2\) and \(g'_+(2) = 1\), so \(g\) is not differentiable at \(2\).</p>
+    <p>Because neither factor is differentiable at \(2\), we cannot apply the product rule. Instead, write \(h(x)\) explicitly:</p>
+    \[
+      h(x) = \begin{cases}
+        (x - 2)^2, &amp; x \ge 2, \\
+        -2(x - 2)^2, &amp; x &lt; 2.
+      \end{cases}
+    \]
+    <p>Now compute LHD and RHD of \(h\) at \(x = 2\) (noting \(h(2) = 0\)):</p>
+    \[
+      h'_-(2) = \lim_{t \to 0^+} \frac{h(2 - t) - h(2)}{-t} = \lim_{t \to 0^+} \frac{-2t^2}{-t} = 0, \qquad
+      h'_+(2) = \lim_{t \to 0^+} \frac{h(2 + t) - h(2)}{t} = \lim_{t \to 0^+} \frac{t^2}{t} = 0.
+    \]
+    <p>Since \(h'_-(2) = h'_+(2) = 0\), the product \(h\) IS differentiable at \(x = 2\) with \(h'(2) = 0\), even though both \(f\) and \(g\) fail to be differentiable there.</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+    <div class="example-header">Example 5: Differentiating an Inverse Trigonometric Composition via Domain Splitting</div>
+    <p><strong>Problem:</strong> Find \(\frac{dy}{dx}\) for \(y = \arcsin\left(\frac{2x}{1 + x^2}\right)\), and identify all points where \(y\) is not differentiable.</p>
+    <p><strong>Solution:</strong></p>
+    <p>Note that \(\left|\frac{2x}{1 + x^2}\right| \le 1\) for all \(x \in \mathbb{R}\), so \(y\) is defined on \(\mathbb{R}\). Substitute \(x = \tan\theta\) with \(\theta \in (-\pi/2, \pi/2)\), so \(\theta = \arctan x\). Then \(\frac{2x}{1 + x^2} = \sin(2\theta)\), where \(2\theta \in (-\pi, \pi)\). Since the range of \(\arcsin\) is \([-\pi/2, \pi/2]\), we split into three intervals:</p>
+    <ul>
+      <li><strong>Case 1 (\(|x| &lt; 1\)):</strong> \(\theta \in (-\pi/4, \pi/4) \implies 2\theta \in (-\pi/2, \pi/2)\). Thus \(y = 2\theta = 2\arctan x\), and \(\frac{dy}{dx} = \frac{2}{1 + x^2}\).</li>
+      <li><strong>Case 2 (\(x &gt; 1\)):</strong> \(\theta \in (\pi/4, \pi/2) \implies 2\theta \in (\pi/2, \pi)\), so \(\pi - 2\theta \in (0, \pi/2)\) and \(\sin(2\theta) = \sin(\pi - 2\theta)\). Thus \(y = \pi - 2\arctan x\), and \(\frac{dy}{dx} = -\frac{2}{1 + x^2}\).</li>
+      <li><strong>Case 3 (\(x &lt; -1\)):</strong> \(\theta \in (-\pi/2, -\pi/4) \implies 2\theta \in (-\pi, -\pi/2)\), so \(-\pi - 2\theta \in (-\pi/2, 0)\) and \(\sin(2\theta) = \sin(-\pi - 2\theta)\). Thus \(y = -\pi - 2\arctan x\), and \(\frac{dy}{dx} = -\frac{2}{1 + x^2}\).</li>
+    </ul>
+    <p>At \(x = 1\), LHD \(= \frac{2}{1 + 1^2} = 1\) while RHD \(= -\frac{2}{1 + 1^2} = -1\). Similarly at \(x = -1\), LHD \(= -1\) and RHD \(= 1\). Hence \(y\) is continuous everywhere on \(\mathbb{R}\) and differentiable on \(\mathbb{R} \setminus \{-1, 1\}\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+    <div class="example-header">Example 6: Second-Order Derivative of a Parametric Curve</div>
+    <p><strong>Problem:</strong> A curve is given parametrically by \(x = t - \sin t\) and \(y = 1 - \cos t\) for \(t \in (0, 2\pi)\). Compute \(\frac{dy}{dx}\) and \(\frac{d^2y}{dx^2}\) in terms of \(t\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>First compute the \(t\)-derivatives: \(\frac{dx}{dt} = 1 - \cos t = 2\sin^2(t/2)\) (which is nonzero on \((0, 2\pi)\)) and \(\frac{dy}{dt} = \sin t = 2\sin(t/2)\cos(t/2)\). Thus:</p>
+    \[
+      \frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{2\sin(t/2)\cos(t/2)}{2\sin^2(t/2)} = \cot(t/2).
+    \]
+    <p>Now differentiate \(\frac{dy}{dx}\) with respect to \(x\) using the chain rule \(\frac{d}{dx} = \frac{dt}{dx}\frac{d}{dt}\):</p>
+    \[
+      \frac{d^2y}{dx^2} = \frac{d}{dt}\big(\cot(t/2)\big) \cdot \frac{1}{dx/dt} = \left(-\frac{1}{2}\csc^2(t/2)\right) \cdot \frac{1}{2\sin^2(t/2)} = -\frac{1}{4}\csc^4(t/2).
+    \]
+    <p>Equivalently, since \(2\sin^2(t/2) = 1 - \cos t\), this simplifies to \(\frac{d^2y}{dx^2} = -\frac{1}{(1 - \cos t)^2}\).</p>
+  </article>
+
+  <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+    <div class="example-header">Example 7: Applying Rolle's Theorem to Prove Root Existence</div>
+    <p><strong>Problem:</strong> If real constants \(a, b, c\) satisfy \(2a + 3b + 6c = 0\), prove that the quadratic equation \(ax^2 + bx + c = 0\) has at least one root in \((0, 1)\).</p>
+    <p><strong>Solution:</strong></p>
+    <p>Construct an antiderivative of \(ax^2 + bx + c\): define \(F(x) = \frac{a}{3}x^3 + \frac{b}{2}x^2 + cx\) on \([0, 1]\). Because \(F\) is a polynomial, it is continuous on \([0, 1]\) and differentiable on \((0, 1)\). Moreover:</p>
+    \[
+      F(0) = 0, \qquad F(1) = \frac{a}{3} + \frac{b}{2} + c = \frac{2a + 3b + 6c}{6} = 0.
+    \]
+    <p>Since \(F(0) = F(1)\), all hypotheses of Rolle's theorem are satisfied on \([0, 1]\). Therefore, there exists at least one \(k \in (0, 1)\) such that \(F'(k) = 0\), i.e., \(ak^2 + bk + c = 0\).</p>
+  </article>
+
+  <h2>8. Practice Questions</h2>
+  <p>These practice questions are calibrated to JEE Advanced standards. For each question, the response rule is stated explicitly; numerical-value questions expect an exact integer or decimal to two decimal places.</p>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Question 1 · Single-Correct · Syllabus Item 1</div>
+    <p>Let \(f(x) = \frac{\sqrt{1 + kx} - \sqrt{1 - kx}}{x}\) for \(x \neq 0\), and \(f(0) = 6\). If \(f\) is continuous at \(x = 0\), then the value of \(k\) is:</p>
+    <ul class="q-options">
+      <li>(A) \(3\)</li>
+      <li>(B) \(6\)</li>
+      <li>(C) \(12\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Continuity at \(x = 0\) requires \(\lim_{x \to 0} f(x) = f(0) = 6\). Rationalizing the numerator for \(x \neq 0\) near \(0\):
+      \[
+        \lim_{x \to 0} \frac{(1 + kx) - (1 - kx)}{x\left(\sqrt{1 + kx} + \sqrt{1 - kx}\right)} = \lim_{x \to 0} \frac{2k}{\sqrt{1 + kx} + \sqrt{1 - kx}} = \frac{2k}{1 + 1} = k.
+      \]
+      Setting \(k = 6\) matches \(f(0) = 6\).
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <div class="q-meta">Question 2 · Multiple-Correct (One or More Than One Correct) · Syllabus Item 1</div>
+    <p>Let \(f, g : \mathbb{R} \to \mathbb{R}\) be two functions and \(a \in \mathbb{R}\). Which of the following statements is/are ALWAYS true?</p>
+    <ul class="q-options">
+      <li>(A) If \(f + g\) and \(f - g\) are both continuous at \(a\), then \(f\) and \(g\) are both continuous at \(a\).</li>
+      <li>(B) If \(f \cdot g\) and \(f\) are both continuous at \(a\), then \(g\) is continuous at \(a\).</li>
+      <li>(C) If \(f\) is continuous at \(a\) and \(g\) is discontinuous at \(a\), then \(f + g\) is discontinuous at \(a\).</li>
+      <li>(D) If \(f\) and \(g\) are both discontinuous at \(a\), then \(f \cdot g\) is discontinuous at \(a\).</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (A), (C)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <ul>
+        <li><strong>(A) True:</strong> \(f = \frac{1}{2}[(f+g) + (f-g)]\) and \(g = \frac{1}{2}[(f+g) - (f-g)]\). By the sum, difference, and scalar multiple rules, both \(f\) and \(g\) are continuous at \(a\).</li>
+        <li><strong>(B) False:</strong> Take \(f(x) = x\) and \(g(x) = \operatorname{sgn}(x)\) at \(a = 0\). Both \(f(x) = x\) and \(f(x)g(x) = |x|\) are continuous at \(0\), yet \(g\) is discontinuous at \(0\).</li>
+        <li><strong>(C) True:</strong> If \(f + g\) were continuous at \(a\), then \(g = (f + g) - f\) would also be continuous at \(a\), contradicting the given condition.</li>
+        <li><strong>(D) False:</strong> Take \(f(x) = g(x) = 1\) for \(x \ge 0\) and \(-1\) for \(x &lt; 0\). Both are discontinuous at \(a = 0\), yet \(f(x)g(x) \equiv 1\) is continuous everywhere.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-meta">Question 3 · Single-Correct · Syllabus Item 2</div>
+    <p>Let \(f(x) = \frac{1}{x - 1}\) and \(g(x) = \frac{1}{x - 2}\). The set of all real values of \(x\) at which the composite function \(h(x) = f(g(x))\) fails to be continuous (including points where \(h\) is undefined) is:</p>
+    <ul class="q-options">
+      <li>(A) \(\{1, 2\}\)</li>
+      <li>(B) \(\{2, 3\}\)</li>
+      <li>(C) \(\{1, 2, 3\}\)</li>
+      <li>(D) \(\{3\}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> The inner function \(g(x) = \frac{1}{x - 2}\) is undefined at \(x = 2\), so \(h\) is not defined (hence not continuous) at \(x = 2\). The outer function \(f(u) = \frac{1}{u - 1}\) is undefined at \(u = 1\). Setting \(g(x) = 1\) gives \(\frac{1}{x - 2} = 1 \implies x = 3\). For all \(x \in \mathbb{R} \setminus \{2, 3\}\), \(g\) is continuous at \(x\) and \(f\) is continuous at \(g(x) \neq 1\), so \(h\) is continuous. Thus the discontinuity set is \(\{2, 3\}\).
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+    <div class="q-meta">Question 4 · Multiple-Correct (One or More Than One Correct) · Syllabus Item 2</div>
+    <p>Let \(f : [0, 1] \to [0, 1]\) be a continuous function. Which of the following statements is/are ALWAYS true?</p>
+    <ul class="q-options">
+      <li>(A) There exists at least one \(c \in [0, 1]\) such that \(f(c) = c\).</li>
+      <li>(B) There exists at least one \(c \in [0, 1]\) such that \(f(c) = 1 - c\).</li>
+      <li>(C) If \(f(0) = 0\) and \(f(1) = 1\), then \(f(x) = x\) has infinitely many solutions in \([0, 1]\).</li>
+      <li>(D) If \(f(x) + f(1 - x) = 1\) for all \(x \in [0, 1]\), then \(f(1/2) = 1/2\).</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <ul>
+        <li><strong>(A) True:</strong> Define \(h(x) = f(x) - x\), which is continuous on \([0, 1]\). Since \(f(x) \in [0, 1]\), \(h(0) = f(0) \ge 0\) and \(h(1) = f(1) - 1 \le 0\). By IVT, \(h(c) = 0\) for some \(c \in [0, 1]\).</li>
+        <li><strong>(B) True:</strong> Define \(k(x) = f(x) - (1 - x) = f(x) + x - 1\). Then \(k(0) = f(0) - 1 \le 0\) and \(k(1) = f(1) \ge 0\). By IVT, \(k(c) = 0\) for some \(c \in [0, 1]\).</li>
+        <li><strong>(C) False:</strong> \(f(x) = x^2\) satisfies \(f(0) = 0\) and \(f(1) = 1\), but \(x^2 = x\) has only two solutions (\(0\) and \(1\)).</li>
+        <li><strong>(D) True:</strong> Substituting \(x = 1/2\) directly yields \(2f(1/2) = 1 \implies f(1/2) = 1/2\).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="q-meta">Question 5 · Single-Correct · Syllabus Item 3</div>
+    <p>Let \(f(x) = \begin{cases} ax^2 + b, &amp; x \le 1, \\ bx + 2, &amp; x &gt; 1. \end{cases}\) If \(f\) is differentiable at \(x = 1\), then \(a + b\) equals:</p>
+    <ul class="q-options">
+      <li>(A) \(4\)</li>
+      <li>(B) \(5\)</li>
+      <li>(C) \(6\)</li>
+      <li>(D) \(8\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (C)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Differentiability at \(x = 1\) implies continuity at \(x = 1\), so \(\lim_{x \to 1^-} f(x) = \lim_{x \to 1^+} f(x) = f(1)\):
+      \[
+        a + b = b + 2 \implies a = 2.
+      \]
+      Matching LHD and RHD at \(x = 1\): \(\text{LHD} = 2a(1) = 2a = 4\) and \(\text{RHD} = b\), so \(b = 4\). Hence \(a + b = 2 + 4 = 6\).
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="q-meta">Question 6 · Numerical-Value (Integer) · Syllabus Item 3</div>
+    <p>Find the total number of points in \(\mathbb{R}\) where the function \(f(x) = |x^2 - 4| + |x - 2|\sin(\pi x)\) is NOT differentiable.</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: 2</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Away from \(x = \pm 2\), both \(x^2 - 4\) and \(x - 2\) are nonzero, so \(f\) is a combination of smooth functions and is differentiable.
+      <ul>
+        <li>At \(x = -2\): \(|x^2 - 4|\) is not differentiable (corner with slopes \(\pm 4\)), whereas \(|x - 2|\sin(\pi x) = (2 - x)\sin(\pi x)\) is smooth near \(-2\). Thus \(f\) is not differentiable at \(x = -2\).</li>
+        <li>At \(x = 2\): near \(2\) (where \(x + 2 &gt; 0\)), factor \(f(x) = |x - 2|\big[(x + 2) + \sin(\pi x)\big]\). Let \(g(x) = x + 2 + \sin(\pi x)\). Since \(g(2) = 4 \neq 0\), \(\text{LHD} = -g(2) = -4\) and \(\text{RHD} = +g(2) = +4\). Thus \(f\) is not differentiable at \(x = 2\).</li>
+      </ul>
+      Hence there are exactly \(2\) points of non-differentiability (\(x = -2\) and \(x = 2\)).
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+    <div class="q-meta">Question 7 · Multiple-Correct (One or More Than One Correct) · Syllabus Item 3</div>
+    <p>Let \(f(x) = |x|\) and \(g(x) = \begin{cases} x^2\sin(1/x), &amp; x \neq 0, \\ 0, &amp; x = 0. \end{cases}\) Define \(h(x) = f(x)g(x)\). Which of the following statements is/are TRUE?</p>
+    <ul class="q-options">
+      <li>(A) \(g\) is differentiable at \(x = 0\), and \(g'(0) = 0\).</li>
+      <li>(B) \(h\) is differentiable at \(x = 0\), and \(h'(0) = 0\).</li>
+      <li>(C) \(g'(x)\) is continuous at \(x = 0\).</li>
+      <li>(D) \(h'(x)\) is continuous at \(x = 0\).</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <ul>
+        <li><strong>(A) True:</strong> \(g'(0) = \lim_{x \to 0} \frac{x^2\sin(1/x) - 0}{x} = \lim_{x \to 0} x\sin(1/x) = 0\).</li>
+        <li><strong>(B) True:</strong> \(h'(0) = \lim_{x \to 0} \frac{|x| x^2\sin(1/x) - 0}{x} = \lim_{x \to 0} |x|x\sin(1/x) = 0\). Note that \(h\) is differentiable at \(0\) even though \(f(x) = |x|\) is not!</li>
+        <li><strong>(C) False:</strong> For \(x \neq 0\), \(g'(x) = 2x\sin(1/x) - \cos(1/x)\). As \(x \to 0\), \(\cos(1/x)\) oscillates between \(-1\) and \(1\), so \(\lim_{x \to 0} g'(x)\) does not exist.</li>
+        <li><strong>(D) True:</strong> For \(x &gt; 0\), \(h(x) = x^3\sin(1/x) \implies h'(x) = 3x^2\sin(1/x) - x\cos(1/x) \to 0\) as \(x \to 0^+\). For \(x &lt; 0\), \(h(x) = -x^3\sin(1/x) \implies h'(x) = -3x^2\sin(1/x) + x\cos(1/x) \to 0\) as \(x \to 0^-\). Since \(\lim_{x \to 0} h'(x) = 0 = h'(0)\), \(h'\) is continuous at \(0\).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="q-meta">Question 8 · Single-Correct · Syllabus Item 4</div>
+    <p>For \(x \in (0, 1)\), let \(y = \arctan\left(\frac{\sqrt{1 + x^2} - 1}{x}\right)\). Then \(\frac{dy}{dx}\) equals:</p>
+    <ul class="q-options">
+      <li>(A) \(\frac{1}{1 + x^2}\)</li>
+      <li>(B) \(\frac{1}{2(1 + x^2)}\)</li>
+      <li>(C) \(-\frac{1}{2(1 + x^2)}\)</li>
+      <li>(D) \(\frac{2}{1 + x^2}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Put \(x = \tan\theta\) with \(\theta \in (0, \pi/4)\). Then \(\sqrt{1 + x^2} = \sec\theta\), so:
+      \[
+        \frac{\sqrt{1 + x^2} - 1}{x} = \frac{\sec\theta - 1}{\tan\theta} = \frac{1 - \cos\theta}{\sin\theta} = \frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = \tan(\theta/2).
+      \]
+      Since \(\theta/2 \in (0, \pi/8) \subset (-\pi/2, \pi/2)\), \(y = \arctan(\tan(\theta/2)) = \frac{\theta}{2} = \frac{1}{2}\arctan x\). Differentiating gives \(\frac{dy}{dx} = \frac{1}{2(1 + x^2)}\).
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="q-meta">Question 9 · Numerical-Value (Integer) · Syllabus Item 4</div>
+    <p>Let \(y = x^{x^x}\) for \(x &gt; 0\). Find the value of \(\frac{dy}{dx}\) at \(x = 1\).</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: 1</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Taking natural logarithms, \(\ln y = x^x \ln x\). Differentiating both sides with respect to \(x\):
+      \[
+        \frac{1}{y}\frac{dy}{dx} = x^x \cdot \frac{1}{x} + \ln x \cdot \frac{d}{dx}(x^x).
+      \]
+      Since \(\frac{d}{dx}(x^x) = x^x(1 + \ln x)\), at \(x = 1\) we have \(y(1) = 1^{1^1} = 1\) and \(\ln 1 = 0\). Therefore:
+      \[
+        \left.\frac{dy}{dx}\right|_{x = 1} = 1 \cdot \left(1^1 \cdot \frac{1}{1} + 0 \cdot 1\right) = 1.
+      \]
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+    <div class="q-meta">Question 10 · Single-Correct · Syllabus Item 4</div>
+    <p>For \(x \in (-\pi/2, \pi/2)\), let \(f(x) = \ln\left(\frac{1 + \sin x}{1 - \sin x}\right)\). Then \(f'(x)\) is equal to:</p>
+    <ul class="q-options">
+      <li>(A) \(\sec x\)</li>
+      <li>(B) \(2\sec x\)</li>
+      <li>(C) \(2\tan x\)</li>
+      <li>(D) \(\sec x \tan x\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> On \((-\pi/2, \pi/2)\), \(1 + \sin x &gt; 0\) and \(1 - \sin x &gt; 0\), so \(f(x) = \ln(1 + \sin x) - \ln(1 - \sin x)\). Differentiating:
+      \[
+        f'(x) = \frac{\cos x}{1 + \sin x} - \frac{-\cos x}{1 - \sin x} = \cos x \left(\frac{(1 - \sin x) + (1 + \sin x)}{1 - \sin^2 x}\right) = \frac{2\cos x}{\cos^2 x} = 2\sec x.
+      \]
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="5">
+    <div class="q-meta">Question 11 · Single-Correct · Syllabus Item 5</div>
+    <p>A curve is defined implicitly by \(x^3 + y^3 - 3xy = 0\). The slope of the tangent line to this curve at the point \((3/2, 3/2)\) is:</p>
+    <ul class="q-options">
+      <li>(A) \(1\)</li>
+      <li>(B) \(-1\)</li>
+      <li>(C) \(0\)</li>
+      <li>(D) \(-3/2\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (B)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Differentiate implicitly with respect to \(x\):
+      \[
+        3x^2 + 3y^2 \frac{dy}{dx} - 3\left(y + x\frac{dy}{dx}\right) = 0 \implies (y^2 - x)\frac{dy}{dx} = y - x^2.
+      \]
+      At \((x, y) = (3/2, 3/2)\), \(y^2 - x = \frac{9}{4} - \frac{3}{2} = \frac{3}{4} \neq 0\) and \(y - x^2 = \frac{3}{2} - \frac{9}{4} = -\frac{3}{4}\). Hence \(\frac{dy}{dx} = \frac{-3/4}{3/4} = -1\).
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="5">
+    <div class="q-meta">Question 12 · Numerical-Value (Decimal to 2 places) · Syllabus Item 5</div>
+    <p>Let \(f(x) = \frac{1}{3}x^3 + x + \frac{2}{3}\) for \(x \in \mathbb{R}\), and let \(g = f^{-1}\) be its inverse function. Find the value of \(g''(2)\).</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: -0.25</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(f'(x) = x^2 + 1 &gt; 0\) for all \(x \in \mathbb{R}\), \(f\) is strictly increasing and invertible on \(\mathbb{R}\). Note that \(f(1) = \frac{1}{3} + 1 + \frac{2}{3} = 2\), so \(g(2) = 1\).
+      <p>Using the second-derivative formula for inverse functions, \(g''(f(x)) = -\frac{f''(x)}{[f'(x)]^3}\). Here \(f'(1) = 1^2 + 1 = 2\) and \(f''(x) = 2x \implies f''(1) = 2\). Therefore:</p>
+      \[
+        g''(2) = -\frac{f''(1)}{[f'(1)]^3} = -\frac{2}{2^3} = -\frac{1}{4} = -0.25.
+      \]
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+    <div class="q-meta">Question 13 · Multiple-Correct (One or More Than One Correct) · Syllabus Item 5</div>
+    <p>Let \(y = e^{a\arcsin x}\) for \(x \in (-1, 1)\), where \(a \in \mathbb{R}\). Which of the following identities hold(s) for all \(x \in (-1, 1)\)?</p>
+    <ul class="q-options">
+      <li>(A) \((1 - x^2)(y')^2 = a^2 y^2\)</li>
+      <li>(B) \((1 - x^2)y'' - xy' - a^2 y = 0\)</li>
+      <li>(C) \((1 - x^2)y'' + xy' - a^2 y = 0\)</li>
+      <li>(D) \(y''(0) = a^2\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Differentiating \(y = e^{a\arcsin x}\) gives \(y' = \frac{a y}{\sqrt{1 - x^2}}\). Squaring and clearing the denominator gives \((1 - x^2)(y')^2 = a^2 y^2\), so (A) is true.
+      <p>Differentiating (A) with respect to \(x\):</p>
+      \[
+        -2x(y')^2 + 2(1 - x^2)y' y'' = 2a^2 y y'.
+      \]
+      For \(a \neq 0\), \(y' \neq 0\) on \((-1, 1)\), so dividing by \(2y'\) gives \((1 - x^2)y'' - xy' - a^2 y = 0\). For \(a = 0\), \(y \equiv 1\) satisfies this equation trivially as well. Thus (B) is true and (C) is false. Finally, evaluating (B) at \(x = 0\) with \(y(0) = 1\) gives \(y''(0) = a^2\), so (D) is true.
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="6">
+    <div class="q-meta">Question 14 · Single-Correct · Syllabus Item 6</div>
+    <p>For \(f(x) = x(x - 1)(x - 2)\) on \([0, 2]\), Rolle's theorem guarantees at least one \(c \in (0, 2)\) such that \(f'(c) = 0\). Which of the following is a valid value of \(c\)?</p>
+    <ul class="q-options">
+      <li>(A) \(1 + \frac{1}{\sqrt{3}}\)</li>
+      <li>(B) \(1 + \frac{1}{\sqrt{2}}\)</li>
+      <li>(C) \(\frac{1}{2}\)</li>
+      <li>(D) \(\frac{3}{2}\)</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (A)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> Expand \(f(x) = x^3 - 3x^2 + 2x\), so \(f'(x) = 3x^2 - 6x + 2\). Setting \(f'(c) = 0\) gives:
+      \[
+        c = \frac{6 \pm \sqrt{36 - 24}}{6} = 1 \pm \frac{1}{\sqrt{3}}.
+      \]
+      Both \(1 - \frac{1}{\sqrt{3}}\) and \(1 + \frac{1}{\sqrt{3}}\) lie in \((0, 2)\), matching option (A).
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="6">
+    <div class="q-meta">Question 15 · Multiple-Correct (One or More Than One Correct) · Syllabus Item 6</div>
+    <p>Let \(f : [0, 1] \to \mathbb{R}\) be continuous on \([0, 1]\) and differentiable on \((0, 1)\), with \(f(0) = 0\) and \(f(1) = 1\). Which of the following statements is/are ALWAYS true?</p>
+    <ul class="q-options">
+      <li>(A) There exists \(c \in (0, 1)\) such that \(f'(c) = 1\).</li>
+      <li>(B) There exists \(c \in (0, 1)\) such that \(f'(c) = 2c\).</li>
+      <li>(C) There exists \(c \in (0, 1)\) such that \(f(c) + c f'(c) = 1\).</li>
+      <li>(D) There exists \(c \in (0, 1)\) such that \(f'(c) = 0\).</li>
+    </ul>
+    <div class="q-answer" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <ul>
+        <li><strong>(A) True:</strong> By LMVT on \([0, 1]\), \(\exists c \in (0, 1)\) such that \(f'(c) = \frac{f(1) - f(0)}{1 - 0} = 1\).</li>
+        <li><strong>(B) True:</strong> Define \(h(x) = f(x) - x^2\). Then \(h(0) = 0\) and \(h(1) = 0\). By Rolle's theorem, \(\exists c \in (0, 1)\) with \(h'(c) = 0 \implies f'(c) = 2c\).</li>
+        <li><strong>(C) True:</strong> Define \(g(x) = x f(x)\). Then \(g(0) = 0\) and \(g(1) = 1\). By LMVT on \([0, 1]\), \(\exists c \in (0, 1)\) such that \(g'(c) = \frac{g(1) - g(0)}{1 - 0} = 1 \implies f(c) + c f'(c) = 1\).</li>
+        <li><strong>(D) False:</strong> \(f(x) = x\) satisfies all conditions, yet \(f'(x) = 1 \neq 0\) everywhere.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="6">
+    <div class="q-meta">Question 16 · Numerical-Value (Integer) · Syllabus Item 6</div>
+    <p>Let \(f : [1, 5] \to \mathbb{R}\) be continuous on \([1, 5]\) and differentiable on \((1, 5)\). Suppose \(f(1) = 3\) and \(2 \le f'(x) \le 4\) for all \(x \in (1, 5)\). Find the difference between the maximum possible value and the minimum possible value of \(f(5)\).</p>
+    <div class="q-answer" data-tutorial-part="answer">Answer: 8</div>
+    <div class="q-solution" data-tutorial-part="solution">
+      <strong>Solution:</strong> By Lagrange's Mean Value Theorem on \([1, 5]\), there exists \(c \in (1, 5)\) such that
+      \[
+        \frac{f(5) - f(1)}{5 - 1} = f'(c) \implies f(5) = 3 + 4 f'(c).
+      \]
+      Since \(2 \le f'(c) \le 4\), we obtain \(3 + 4(2) \le f(5) \le 3 + 4(4)\), i.e., \(11 \le f(5) \le 19\). Both bounds are attainable (by \(f(x) = 2x + 1\) and \(f(x) = 4x - 1\)). Hence the difference is \(19 - 11 = 8\).
+    </div>
+  </div>
+
+  <h2>9. Common Pitfalls and Revision Recap</h2>
+  <div class="meta-box">
+    <h3>Common Pitfalls to Avoid in JEE Advanced</h3>
+    <ul>
+      <li><strong>Blindly applying differentiation rules at corners:</strong> Always use LHD and RHD from first principles at points where modulus, greatest integer, or piecewise definitions change.</li>
+      <li><strong>Ignoring domain restrictions in inverse trig simplifications:</strong> \(\arcsin(\sin x) = x\) holds only for \(x \in [-\pi/2, \pi/2]\); outside this interval, split the domain carefully before differentiating.</li>
+      <li><strong>Parametric second derivative error:</strong> \(\frac{d^2y}{dx^2} \neq \frac{y''(t)}{x''(t)}\); you must multiply \(\frac{d}{dt}(dy/dx)\) by \(\frac{1}{x'(t)}\).</li>
+      <li><strong>Missing endpoint continuity in Rolle's / LMVT:</strong> Continuity on the <em>closed</em> interval \([a, b]\) and differentiability on the <em>open</em> interval \((a, b)\) are both mandatory. A single jump at \(a\) or \(b\) invalidates the theorem.</li>
+      <li><strong>Zero derivative on a disconnected domain:</strong> \(f'(x) = 0\) implies \(f\) is constant only on a single connected interval, not across jumps or excluded points.</li>
+    </ul>
+  </div>
+
+  <h2>10. Syllabus Coverage Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Syllabus Concept</th>
+        <th>Teaching Section</th>
+        <th>Worked Examples &amp; Practice Questions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1a</td>
+        <td>Limits and continuity (one-sided, two-sided, discontinuities)</td>
+        <td>Section 1.1</td>
+        <td>Example 1; Questions 1, 2</td>
+      </tr>
+      <tr>
+        <td>1b</td>
+        <td>Limit and continuity rules for sums, differences, products, quotients</td>
+        <td>Section 1.2</td>
+        <td>Example 1; Questions 1, 2</td>
+      </tr>
+      <tr>
+        <td>2a</td>
+        <td>Continuity of composite functions</td>
+        <td>Section 2.1</td>
+        <td>Example 2; Question 3</td>
+      </tr>
+      <tr>
+        <td>2b</td>
+        <td>Intermediate value property (IVT)</td>
+        <td>Section 2.2</td>
+        <td>Example 3; Question 4</td>
+      </tr>
+      <tr>
+        <td>3a</td>
+        <td>Derivatives and differentiability (LHD, RHD, continuity link)</td>
+        <td>Section 3.1</td>
+        <td>Example 4; Questions 5, 6, 7</td>
+      </tr>
+      <tr>
+        <td>3b</td>
+        <td>Sum, difference, product, quotient, and chain rules</td>
+        <td>Section 3.2</td>
+        <td>Example 4; Questions 5, 6, 7</td>
+      </tr>
+      <tr>
+        <td>4a</td>
+        <td>Derivatives of polynomial and rational functions</td>
+        <td>Section 4.1</td>
+        <td>Questions 10, 12</td>
+      </tr>
+      <tr>
+        <td>4b</td>
+        <td>Derivatives of trigonometric and inverse trigonometric functions</td>
+        <td>Section 4.1</td>
+        <td>Example 5; Questions 8, 10</td>
+      </tr>
+      <tr>
+        <td>4c</td>
+        <td>Derivatives of exponential and logarithmic functions</td>
+        <td>Section 4.2</td>
+        <td>Questions 9, 10, 13</td>
+      </tr>
+      <tr>
+        <td>5a</td>
+        <td>Implicit differentiation</td>
+        <td>Section 5.1</td>
+        <td>Question 11</td>
+      </tr>
+      <tr>
+        <td>5b</td>
+        <td>Derivatives up to order two (explicit, parametric, inverse)</td>
+        <td>Section 5.2</td>
+        <td>Example 6; Questions 12, 13</td>
+      </tr>
+      <tr>
+        <td>6a</td>
+        <td>Rolle's theorem and geometric interpretation</td>
+        <td>Section 6.1</td>
+        <td>Example 7; Questions 14, 15</td>
+      </tr>
+      <tr>
+        <td>6b</td>
+        <td>Lagrange's mean value theorem and geometric interpretation</td>
+        <td>Section 6.2</td>
+        <td>Questions 15, 16</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

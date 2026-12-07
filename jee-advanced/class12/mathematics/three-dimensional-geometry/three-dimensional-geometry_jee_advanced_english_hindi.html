@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Dimensional Geometry — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Mangal", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: #0F172A;
+      margin: 0 0 8px 0;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #1E3A8A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 32px 0 14px 0;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #0F766E;
+      margin: 18px 0 10px 0;
+      line-height: 1.35;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #1E293B;
+      margin: 14px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .lang-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .lang-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+    }
+
+    .card {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .card-en {
+      border-top: 4px solid #2563EB;
+    }
+
+    .card-hi {
+      border-top: 4px solid #0D9488;
+      background-color: #FCFFFE;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border-left: 4px solid #2563EB;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .card-hi .formula-box {
+      border-left-color: #0D9488;
+    }
+
+    .note-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 4px;
+    }
+
+    .diagram-box {
+      margin: 16px auto;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    .card-hi th {
+      background-color: #F0FDFA;
+      color: #115E59;
+    }
+
+    .question-meta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0 14px 0;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-block {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-block {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      html, body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .page-wrapper {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .card, .formula-box, .note-box, .diagram-box, .answer-block, .solution-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="page-wrapper">
+    <header class="doc-header">
+      <h1>Three-Dimensional Analytical Geometry<br>त्रिविमीय विश्लेषणात्मक ज्यामिति</h1>
+      <p><strong>Exam Standard:</strong> JEE Advanced &nbsp;|&nbsp; <strong>Languages:</strong> English &amp; Hindi (Interleaved)</p>
+    </header>
+
+    <!-- SECTION 1: OVERVIEW & LEARNING OBJECTIVES -->
+    <section>
+      <h2>1. Exam Context, Prerequisites, and Learning Objectives<br>1. परीक्षा संदर्भ, पूर्व-आवश्यकताएँ और अधिगम उद्देश्य</h2>
+
+      <div class="card card-en">
+        <span class="lang-badge lang-en">English</span>
+        <p>Three-Dimensional (3D) Analytical Geometry extends planar coordinate geometry into space using vectors, determinants, and Cartesian coordinates. In JEE Advanced, problems frequently combine geometric visualization (projections, symmetry, loci, and intersections) with algebraic tools (dot products, cross products, scalar triple products, and family of planes).</p>
+        <h4>Prerequisites (Assumed Background)</h4>
+        <ul>
+          <li>Vector algebra in \(\mathbb{R}^3\): position vectors, dot product \(\vec{a}\cdot\vec{b}\), cross product \(\vec{a}\times\vec{b}\), and scalar triple product \([\vec{a}\;\vec{b}\;\vec{c}]\).</li>
+          <li>Evaluation of \(2\times 2\) and \(3\times 3\) determinants and solving systems of linear equations.</li>
+        </ul>
+        <h4>Learning Objectives</h4>
+        <ul>
+          <li>Compute distances, section points, direction cosines (DCs), and direction ratios (DRs) in 3D space.</li>
+          <li>Formulate and convert between vector and Cartesian equations of straight lines and planes, including families of planes.</li>
+          <li>Determine angles between lines, between planes, and between a line and a plane, and identify acute/obtuse angle bisector planes.</li>
+          <li>Find perpendicular distances from points to planes, feet of perpendiculars, mirror images, and test lines for intersection, parallelism, or skewness.</li>
+          <li>Compute the shortest distance between two skew or parallel lines and determine the equation and endpoints of the common perpendicular.</li>
+        </ul>
+      </div>
+
+      <div class="card card-hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <p>त्रिविमीय (3D) विश्लेषणात्मक ज्यामिति सदिशों, सारणिकों और कार्तीय निर्देशांकों के उपयोग से समतल निर्देशांक ज्यामिति को अंतरिक्ष (स्पेस) में विस्तारित करती है। JEE Advanced में प्रश्नों में प्रायः ज्यामितीय कल्पना (प्रक्षेप, सममिति, बिंदुपथ और प्रतिच्छेदन) को बीजीय साधनों (अदिश गुणनफल, सदिश गुणनफल, अदिश त्रिक गुणनफल और समतलों के निकाय) के साथ जोड़ा जाता है।</p>
+        <h4>पूर्व-आवश्यकताएँ (अपेक्षित पृष्ठभूमि)</h4>
+        <ul>
+          <li>\(\mathbb{R}^3\) में सदिश बीजगणित: स्थिति सदिश, अदिश गुणनफल \(\vec{a}\cdot\vec{b}\), सदिश गुणनफल \(\vec{a}\times\vec{b}\), तथा अदिश त्रिक गुणनफल \([\vec{a}\;\vec{b}\;\vec{c}]\)।</li>
+          <li>\(2\times 2\) और \(3\times 3\) सारणिकों का मूल्यांकन तथा रैखिक समीकरण निकायों को हल करना।</li>
+        </ul>
+        <h4>अधिगम उद्देश्य</h4>        <ul>
+          <li>त्रिविमीय अंतरिक्ष में दूरी, विभाजन बिंदु, दिक्-कोसाइन (DCs) और दिक्-अनुपात (DRs) की गणना करना।</li>
+          <li>सरल रेखाओं और समतलों के सदिश तथा कार्तीय समीकरण बनाना एवं उनका रूपांतरण करना, जिसमें समतलों का निकाय भी शामिल है।</li>
+          <li>रेखाओं के बीच, समतलों के बीच, तथा रेखा और समतल के बीच का कोण ज्ञात करना, और न्यून/अधिक कोण समद्विभाजक समतलों की पहचान करना।</li>
+          <li>बिंदुओं से समतलों की लंबवत दूरी, लंबपाद, दर्पण प्रतिबिंब ज्ञात करना, तथा रेखाओं के प्रतिच्छेदी, समांतर या विषमतलीय होने की जाँच करना।</li>
+          <li>दो विषमतलीय या समांतर रेखाओं के बीच की न्यूनतम दूरी ज्ञात करना तथा उभयनिष्ठ लंब का समीकरण एवं अंत्य बिंदु निकालना।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CONCEPTS -->
+    <section>
+      <h2>2. Core Concepts and Theoretical Foundations<br>2. मुख्य अवधारणाएँ और सैद्धांतिक आधार</h2>
+
+      <!-- CONCEPT 1 (English) -->
+      <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge lang-en">English</span>
+        <h3>2.1 Distance Formula and Section Formula in 3D Space</h3>
+        <p>In a right-handed Cartesian coordinate system with origin \(O(0,0,0)\) and mutually perpendicular axes \(X, Y, Z\), any point \(P\) is uniquely represented by an ordered triple \((x, y, z)\).</p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="260" fill="#F8FAFC" rx="6"/>
+            <!-- Axes -->
+            <line x1="150" y1="160" x2="150" y2="25" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="150,20 146,30 154,30" fill="#1E293B"/>
+            <text x="158" y="32" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Z</text>
+
+            <line x1="150" y1="160" x2="360" y2="160" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="366,160 356,156 356,164" fill="#1E293B"/>
+            <text x="372" y="164" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Y</text>
+
+            <line x1="150" y1="160" x2="65" y2="230" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="60,234 71,231 66,224" fill="#1E293B"/>
+            <text x="45" y="242" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">X</text>
+
+            <!-- Cuboid projections for P(x,y,z) -->
+            <line x1="150" y1="160" x2="110" y2="193" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="110" y1="193" x2="260" y2="193" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="150" y1="160" x2="300" y2="160" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="300" y1="160" x2="260" y2="193" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="260" y1="193" x2="260" y2="83" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+            <!-- Vector OP -->
+            <line x1="150" y1="160" x2="260" y2="83" stroke="#2563EB" stroke-width="2.5"/>
+            <circle cx="150" cy="160" r="3.5" fill="#1E293B"/>
+            <text x="134" y="156" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+
+            <circle cx="260" cy="83" r="4.5" fill="#2563EB"/>
+            <text x="268" y="80" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">P(x, y, z)</text>
+            <circle cx="260" cy="193" r="3" fill="#0D9488"/>
+            <text x="266" y="206" font-family="sans-serif" font-size="12" fill="#0D9488">M(x, y, 0)</text>
+            <text x="200" y="114" font-family="sans-serif" font-size="12" fill="#2563EB">r</text>
+          </svg>
+          <p class="diagram-caption">Figure 1: Position of point P(x, y, z) and its projection M(x, y, 0) onto the XY-plane.</p>
+        </div>
+
+        <p>Applying the Pythagorean theorem first in \(\triangle OAM\) (in the \(xy\)-plane, giving \(OM^2 = x^2 + y^2\)) and then in right \(\triangle OMP\) (\(OP^2 = OM^2 + MP^2\)) yields the distance from the origin: \(OP = \sqrt{x^2 + y^2 + z^2}\).</p>
+        <div class="formula-box">
+          <p><strong>Distance between \(P(x_1, y_1, z_1)\) and \(Q(x_2, y_2, z_2)\):</strong></p>
+          \[PQ = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}\]
+          <p><strong>Section Formula:</strong> The point \(R\) dividing the segment joining \(P(x_1, y_1, z_1)\) and \(Q(x_2, y_2, z_2)\) in the ratio \(m : n\) internally (\(m+n \neq 0\)) has coordinates:</p>
+          \[R = \left(\frac{mx_2 + nx_1}{m+n},\; \frac{my_2 + ny_1}{m+n},\; \frac{mz_2 + nz_1}{m+n}\right)\]
+          <p>For external division in the ratio \(m : n\) (\(m \neq n\)), replace \(n\) by \(-n\).</p>
+        </div>
+        <p><strong>Special Cases &amp; Insights:</strong></p>
+        <ul>
+          <li>The distance of \(P(x, y, z)\) from the \(x\)-axis is \(\sqrt{y^2 + z^2}\) (obtained by dropping a perpendicular to \((x, 0, 0)\)). Similarly, distances from the \(y\)- and \(z\)-axes are \(\sqrt{x^2 + z^2}\) and \(\sqrt{x^2 + y^2}\).</li>
+          <li>The ratio in which a coordinate plane (say \(z = 0\)) divides segment \(PQ\) is \(-z_1 : z_2\). If \(-z_1/z_2 &gt; 0\), the division is internal; if negative, external.</li>
+        </ul>
+      </article>
+
+      <!-- CONCEPT 1 (Hindi) -->
+      <article class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>2.1 त्रिविमीय अंतरिक्ष में दूरी सूत्र और विभाजन सूत्र</h3>
+        <p>मूल बिंदु \(O(0,0,0)\) और परस्पर लंबवत अक्षों \(X, Y, Z\) वाले दक्षिणावर्ती कार्तीय निर्देशांक तंत्र में, किसी भी बिंदु \(P\) को एक क्रमित त्रिक \((x, y, z)\) द्वारा अद्वितीय रूप से निरूपित किया जाता है।</p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="260" fill="#F8FAFC" rx="6"/>
+            <line x1="150" y1="160" x2="150" y2="25" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="150,20 146,30 154,30" fill="#1E293B"/>
+            <text x="158" y="32" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Z</text>
+
+            <line x1="150" y1="160" x2="360" y2="160" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="366,160 356,156 356,164" fill="#1E293B"/>
+            <text x="372" y="164" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Y</text>
+
+            <line x1="150" y1="160" x2="65" y2="230" stroke="#1E293B" stroke-width="2"/>
+            <polygon points="60,234 71,231 66,224" fill="#1E293B"/>
+            <text x="45" y="242" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">X</text>
+
+            <line x1="150" y1="160" x2="110" y2="193" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="110" y1="193" x2="260" y2="193" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="150" y1="160" x2="300" y2="160" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="300" y1="160" x2="260" y2="193" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="260" y1="193" x2="260" y2="83" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+            <line x1="150" y1="160" x2="260" y2="83" stroke="#2563EB" stroke-width="2.5"/>
+            <circle cx="150" cy="160" r="3.5" fill="#1E293B"/>
+            <text x="134" y="156" font-family="sans-serif" font-size="12" fill="#1E293B">O</text>
+
+            <circle cx="260" cy="83" r="4.5" fill="#2563EB"/>
+            <text x="268" y="80" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">P(x, y, z)</text>
+            <circle cx="260" cy="193" r="3" fill="#0D9488"/>
+            <text x="266" y="206" font-family="sans-serif" font-size="12" fill="#0D9488">M(x, y, 0)</text>
+            <text x="200" y="114" font-family="sans-serif" font-size="12" fill="#2563EB">r</text>
+          </svg>
+          <p class="diagram-caption">चित्र 1: बिंदु P(x, y, z) की स्थिति और XY-समतल पर उसका प्रक्षेप M(x, y, 0)।</p>
+        </div>
+
+        <p>पहले \(xy\)-समतल में \(\triangle OAM\) पर पाइथागोरस प्रमेय लगाने पर \(OM^2 = x^2 + y^2\) प्राप्त होता है, और फिर समकोण त्रिभुज \(\triangle OMP\) में \(OP^2 = OM^2 + MP^2\) लगाने पर मूल बिंदु से दूरी \(OP = \sqrt{x^2 + y^2 + z^2}\) प्राप्त होती है।</p>
+        <div class="formula-box">
+          <p><strong>बिंदुओं \(P(x_1, y_1, z_1)\) और \(Q(x_2, y_2, z_2)\) के बीच की दूरी:</strong></p>
+          \[PQ = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}\]
+          <p><strong>विभाजन सूत्र:</strong> \(P(x_1, y_1, z_1)\) और \(Q(x_2, y_2, z_2)\) को मिलाने वाले रेखाखंड को \(m : n\) के अनुपात में आंतरिक रूप से (\(m+n \neq 0\)) विभाजित करने वाले बिंदु \(R\) के निर्देशांक:</p>
+          \[R = \left(\frac{mx_2 + nx_1}{m+n},\; \frac{my_2 + ny_1}{m+n},\; \frac{mz_2 + nz_1}{m+n}\right)\]
+          <p>\(m : n\) के अनुपात में बाह्य विभाजन (\(m \neq n\)) के लिए \(n\) के स्थान पर \(-n\) रखें।</p>
+        </div>
+        <p><strong>विशेष स्थितियाँ एवं अंतर्दृष्टि:</strong></p>
+        <ul>
+          <li>\(P(x, y, z)\) की \(x\)-अक्ष से दूरी \(\sqrt{y^2 + z^2}\) होती है (जो \((x, 0, 0)\) पर लंब डालकर प्राप्त होती है)। इसी प्रकार, \(y\)-अक्ष और \(z\)-अक्ष से दूरियाँ क्रमशः \(\sqrt{x^2 + z^2}\) और \(\sqrt{x^2 + y^2}\) होती हैं।</li>
+          <li>कोई निर्देशांक समतल (जैसे \(z = 0\)) रेखाखंड \(PQ\) को \(-z_1 : z_2\) के अनुपात में विभाजित करता है। यदि \(-z_1/z_2 &gt; 0\) हो, तो विभाजन आंतरिक होता है; यदि ऋणात्मक हो, तो बाह्य।</li>
+        </ul>
+      </article>
+
+      <!-- CONCEPT 2 (English) -->
+      <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge lang-en">English</span>
+        <h3>2.2 Direction Cosines (DCs) and Direction Ratios (DRs)</h3>
+        <p>Consider a directed line \(L\) making angles \(\alpha, \beta, \gamma\) with the positive \(x\)-, \(y\)-, and \(z\)-axes, respectively. The cosines of these angles are called the <strong>direction cosines</strong> of the directed line:</p>
+        \[l = \cos\alpha, \quad m = \cos\beta, \quad n = \cos\gamma\]
+        <p>If the orientation of the line is reversed, the angles become \(\pi - \alpha, \pi - \beta, \pi - \gamma\), so the DCs change sign to \((-l, -m, -n)\). Thus, an undirected line has two sets of DCs: \(\pm(l, m, n)\).</p>
+        <div class="formula-box">
+          <p><strong>Fundamental Identity:</strong> If \(\hat{u} = l\hat{i} + m\hat{j} + n\hat{k}\) is a unit vector along \(L\), then \(|\hat{u}| = 1\), so:</p>
+          \[l^2 + m^2 + n^2 = 1 \quad \Longleftrightarrow \quad \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1 \quad \Longleftrightarrow \quad \sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2\]
+          <p><strong>Direction Ratios (DRs):</strong> Any three real numbers \(a, b, c\) (not all zero) proportional to \(l, m, n\) are called direction ratios of the line. That is, \(a = kl, b = km, c = kn\) for some \(k \neq 0\). Recovering DCs from DRs:</p>
+          \[l = \pm\frac{a}{\sqrt{a^2 + b^2 + c^2}}, \quad m = \pm\frac{b}{\sqrt{a^2 + b^2 + c^2}}, \quad n = \pm\frac{c}{\sqrt{a^2 + b^2 + c^2}}\]
+        </div>
+        <p><strong>DRs from Two Points &amp; Projections:</strong></p>
+        <ul>
+          <li>For a line passing through \(P(x_1, y_1, z_1)\) and \(Q(x_2, y_2, z_2)\), one set of DRs is \((x_2 - x_1,\; y_2 - y_1,\; z_2 - z_1)\).</li>
+          <li>The algebraic projection of segment \(PQ\) on a directed line with DCs \((l, m, n)\) is \(l(x_2 - x_1) + m(y_2 - y_1) + n(z_2 - z_1) = \overrightarrow{PQ}\cdot\hat{u}\). The length of projection is \(|\overrightarrow{PQ}\cdot\hat{u}|\).</li>
+        </ul>
+        <div class="note-box">
+          <strong>Common Misconception:</strong> Direction cosines of a line are unique up to a global sign \(\pm\), whereas direction ratios are <em>not</em> unique—infinitely many triples \((ka, kb, kc)\) represent the same line. Also, \(l + m + n\) is not constant, and \(\alpha, \beta, \gamma\) cannot be chosen independently; they must satisfy \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1\).
+        </div>
+      </article>
+
+      <!-- CONCEPT 2 (Hindi) -->
+      <article class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>2.2 दिक्-कोसाइन (DCs) और दिक्-अनुपात (DRs)</h3>
+        <p>मान लीजिए एक दिष्ट रेखा \(L\) धनात्मक \(x\)-, \(y\)-, और \(z\)-अक्षों के साथ क्रमशः \(\alpha, \beta, \gamma\) कोण बनाती है। इन कोणों की कोज्याओं (कोसाइन) को उस दिष्ट रेखा के <strong>दिक्-कोसाइन</strong> कहा जाता है:</p>
+        \[l = \cos\alpha, \quad m = \cos\beta, \quad n = \cos\gamma\]
+        <p>यदि रेखा की दिशा उलट दी जाए, तो कोण \(\pi - \alpha, \pi - \beta, \pi - \gamma\) हो जाते हैं, जिससे दिक्-कोसाइन के चिह्न बदलकर \((-l, -m, -n)\) हो जाते हैं। अतः एक अदिष्ट रेखा के दिक्-कोसाइनों के दो समुच्चय \(\pm(l, m, n)\) होते हैं।</p>
+        <div class="formula-box">
+          <p><strong>मूलभूत सर्वसमिका:</strong> यदि \(L\) के अनुदिश इकाई सदिश \(\hat{u} = l\hat{i} + m\hat{j} + n\hat{k}\) है, तो \(|\hat{u}| = 1\), इसलिए:</p>
+          \[l^2 + m^2 + n^2 = 1 \quad \Longleftrightarrow \quad \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1 \quad \Longleftrightarrow \quad \sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2\]
+          <p><strong>दिक्-अनुपात (DRs):</strong> कोई भी तीन वास्तविक संख्याएँ \(a, b, c\) (जो सभी शून्य न हों) जो \(l, m, n\) के समानुपाती हों, रेखा के दिक्-अनुपात कहलाती हैं; अर्थात् किसी \(k \neq 0\) के लिए \(a = kl, b = km, c = kn\)। DRs से DCs प्राप्त करना:</p>
+          \[l = \pm\frac{a}{\sqrt{a^2 + b^2 + c^2}}, \quad m = \pm\frac{b}{\sqrt{a^2 + b^2 + c^2}}, \quad n = \pm\frac{c}{\sqrt{a^2 + b^2 + c^2}}\]
+        </div>
+        <p><strong>दो बिंदुओं से DRs और प्रक्षेप:</strong></p>
+        <ul>
+          <li>\(P(x_1, y_1, z_1)\) और \(Q(x_2, y_2, z_2)\) से गुजरने वाली रेखा के DRs का एक समुच्चय \((x_2 - x_1,\; y_2 - y_1,\; z_2 - z_1)\) होता है।</li>
+          <li>दिक्-कोसाइन \((l, m, n)\) वाली दिष्ट रेखा पर रेखाखंड \(PQ\) का बीजीय प्रक्षेप \(l(x_2 - x_1) + m(y_2 - y_1) + n(z_2 - z_1) = \overrightarrow{PQ}\cdot\hat{u}\) होता है। प्रक्षेप की लंबाई \(|\overrightarrow{PQ}\cdot\hat{u}|\) होती है।</li>
+        </ul>
+        <div class="note-box">
+          <strong>सामान्य भ्रांति:</strong> किसी रेखा के दिक्-कोसाइन समग्र चिह्न \(\pm\) को छोड़कर अद्वितीय होते हैं, जबकि दिक्-अनुपात अद्वितीय <em>नहीं</em> होते—अनंत त्रिक \((ka, kb, kc)\) एक ही रेखा को निरूपित करते हैं। साथ ही, \(l + m + n\) अचर नहीं होता, और \(\alpha, \beta, \gamma\) को स्वतंत्र रूप से नहीं चुना जा सकता; उन्हें \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1\) को संतुष्ट करना आवश्यक है।
+        </div>
+      </article>
+
+      <!-- CONCEPT 3 (English) -->
+      <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge lang-en">English</span>
+        <h3>2.3 Equations of a Straight Line in 3D</h3>
+        <p>A straight line in space is uniquely determined either by one point and a direction vector, or by two distinct points.</p>
+        <div class="formula-box">
+          <p><strong>1. Point-Direction Form:</strong> Passing through \(A(\vec{a})\) with coordinates \((x_1, y_1, z_1)\) and parallel to \(\vec{b} = a\hat{i} + b\hat{j} + c\hat{k}\):</p>
+          <ul>
+            <li><strong>Vector form:</strong> \(\vec{r} = \vec{a} + \lambda\vec{b}\), where \(\lambda \in \mathbb{R}\).</li>
+            <li><strong>Cartesian (symmetric) form:</strong> \(\dfrac{x - x_1}{a} = \dfrac{y - y_1}{b} = \dfrac{z - z_1}{c} = \lambda\) (valid when \(a, b, c \neq 0\)).</li>
+            <li><strong>General point on the line:</strong> \((x_1 + a\lambda,\; y_1 + b\lambda,\; z_1 + c\lambda)\).</li>
+          </ul>
+          <p><strong>2. Two-Point Form:</strong> Passing through \(A(\vec{a}) \equiv (x_1, y_1, z_1)\) and \(B(\vec{b}) \equiv (x_2, y_2, z_2)\):</p>
+          \[\vec{r} = \vec{a} + \lambda(\vec{b} - \vec{a}) \quad \text{and} \quad \frac{x - x_1}{x_2 - x_1} = \frac{y - y_1}{y_2 - y_1} = \frac{z - z_1}{z_2 - z_1}\]
+        </div>
+        <p><strong>Zero Direction Ratios &amp; Non-Standard Forms:</strong></p>
+        <ul>
+          <li>If one direction ratio is zero—for instance, \(a = 0\) while \(b, c \neq 0\)—we still write \(\frac{x - x_1}{0} = \frac{y - y_1}{b} = \frac{z - z_1}{c}\) as a shorthand for the pair of equations \(x = x_1\) and \(\frac{y - y_1}{b} = \frac{z - z_1}{c}\). It means the line lies in the plane \(x = x_1\) (perpendicular to the \(x\)-axis).</li>
+          <li>Always convert non-standard equations like \(2x - 3 = 4y + 1 = 6 - 3z\) into standard symmetric form by dividing by the coefficients of \(x, y, z\) so that each numerator has coefficient \(+1\):
+          \[\frac{x - 3/2}{1/2} = \frac{y + 1/4}{1/4} = \frac{z - 2}{-1/3} \implies \frac{x - 3/2}{6} = \frac{y + 1/4}{3} = \frac{z - 2}{-4}\]
+          Here, the direction ratios are \((6, 3, -4)\), not \((2, 4, -3)\).</li>
+        </ul>
+      </article>
+
+      <!-- CONCEPT 3 (Hindi) -->
+      <article class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>2.3 त्रिविमीय अंतरिक्ष में सरल रेखा के समीकरण</h3>
+        <p>अंतरिक्ष में एक सरल रेखा या तो एक बिंदु और एक दिशा सदिश द्वारा, या दो भिन्न बिंदुओं द्वारा अद्वितीय रूप से निर्धारित होती है।</p>
+        <div class="formula-box">
+          <p><strong>1. बिंदु-दिशा रूप:</strong> बिंदु \(A(\vec{a}) \equiv (x_1, y_1, z_1)\) से गुजरने वाली और सदिश \(\vec{b} = a\hat{i} + b\hat{j} + c\hat{k}\) के समांतर रेखा:</p>
+          <ul>
+            <li><strong>सदिश रूप:</strong> \(\vec{r} = \vec{a} + \lambda\vec{b}\), जहाँ \(\lambda \in \mathbb{R}\)।</li>
+            <li><strong>कार्तीय (सममित) रूप:</strong> \(\dfrac{x - x_1}{a} = \dfrac{y - y_1}{b} = \dfrac{z - z_1}{c} = \lambda\) (जब \(a, b, c \neq 0\))।</li>
+            <li><strong>रेखा पर व्यापक बिंदु:</strong> \((x_1 + a\lambda,\; y_1 + b\lambda,\; z_1 + c\lambda)\)।</li>
+          </ul>
+          <p><strong>2. दो-बिंदु रूप:</strong> \(A(\vec{a}) \equiv (x_1, y_1, z_1)\) और \(B(\vec{b}) \equiv (x_2, y_2, z_2)\) से गुजरने वाली रेखा:</p>
+          \[\vec{r} = \vec{a} + \lambda(\vec{b} - \vec{a}), \qquad \frac{x - x_1}{x_2 - x_1} = \frac{y - y_1}{y_2 - y_1} = \frac{z - z_1}{z_2 - z_1}\]
+        </div>
+        <p><strong>शून्य दिक्-अनुपात और अमानक रूप:</strong></p>
+        <ul>
+          <li>यदि एक दिक्-अनुपात शून्य हो—उदाहरण के लिए \(a = 0\) जबकि \(b, c \neq 0\)—तो हम \(\frac{x - x_1}{0} = \frac{y - y_1}{b} = \frac{z - z_1}{c}\) को समीकरण युग्म \(x = x_1\) तथा \(\frac{y - y_1}{b} = \frac{z - z_1}{c}\) के संक्षिप्त रूप में लिखते हैं। इसका अर्थ है कि रेखा समतल \(x = x_1\) में स्थित है (\(x\)-अक्ष के लंबवत)।</li>
+          <li>\(2x - 3 = 4y + 1 = 6 - 3z\) जैसे अमानक समीकरणों को सदैव \(x, y, z\) के गुणांकों से भाग देकर मानक सममित रूप में बदलें ताकि प्रत्येक अंश में गुणांक \(+1\) रहे:
+          \[\frac{x - 3/2}{1/2} = \frac{y + 1/4}{1/4} = \frac{z - 2}{-1/3} \implies \frac{x - 3/2}{6} = \frac{y + 1/4}{3} = \frac{z - 2}{-4}\]
+          यहाँ दिक्-अनुपात \((6, 3, -4)\) हैं, न कि \((2, 4, -3)\)।</li>
+        </ul>
+      </article>
+
+      <!-- CONCEPT 4 (English) -->
+      <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge lang-en">English</span>
+        <h3>2.4 Equations of a Plane in 3D and Family of Planes</h3>
+        <p>A plane is the locus of a point \(P(\vec{r})\) such that the vector from a fixed point on the plane to \(P\) is perpendicular to a fixed normal direction \(\vec{n}\). Every first-degree linear equation in \(x, y, z\) represents a plane.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Form</th>
+              <th>Vector Equation</th>
+              <th>Cartesian Equation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Normal Form</strong> (unit normal \(\hat{n}\), perpendicular distance \(d \ge 0\) from origin)</td>
+              <td>\(\vec{r}\cdot\hat{n} = d\)</td>
+              <td>\(lx + my + nz = d\)</td>
+            </tr>
+            <tr>
+              <td><strong>Point-Normal Form</strong> (passes through \(\vec{a} \equiv (x_1, y_1, z_1)\), normal \(\vec{n} = a\hat{i}+b\hat{j}+c\hat{k}\))</td>
+              <td>\((\vec{r} - \vec{a})\cdot\vec{n} = 0\)</td>
+              <td>\(a(x-x_1) + b(y-y_1) + c(z-z_1) = 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>General Form</strong> (\((a,b,c) \neq (0,0,0)\) are DRs of normal)</td>
+              <td>\(\vec{r}\cdot\vec{n} + D = 0\)</td>
+              <td>\(ax + by + cz + d = 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Intercept Form</strong> (non-zero intercepts \(\alpha, \beta, \gamma\) on \(X, Y, Z\) axes)</td>
+              <td>—</td>
+              <td>\(\dfrac{x}{\alpha} + \dfrac{y}{\beta} + \dfrac{z}{\gamma} = 1\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="formula-box">
+          <p><strong>Plane Passing Through Three Non-Collinear Points</strong> \(A(\vec{a}), B(\vec{b}), C(\vec{c})\):</p>
+          \[(\vec{r} - \vec{a})\cdot\big((\vec{b}-\vec{a})\times(\vec{c}-\vec{a})\big) = 0 \quad \Longleftrightarrow \quad \begin{vmatrix} x-x_1 & y-y_1 & z-z_1 \\ x_2-x_1 & y_2-y_1 & z_2-z_1 \\ x_3-x_1 & y_3-y_1 & z_3-z_1 \end{vmatrix} = 0\]
+          <p><strong>Family of Planes:</strong> Any plane passing through the line of intersection of two non-parallel planes \(P_1: a_1 x + b_1 y + c_1 z + d_1 = 0\) and \(P_2: a_2 x + b_2 y + c_2 z + d_2 = 0\) has the equation:</p>
+          \[P_1 + \lambda P_2 = 0 \quad (\lambda \in \mathbb{R})\]
+          <p><strong>Unsymmetrical Form of a Line:</strong> A line can also be specified as the intersection of two non-parallel planes \(P_1 = 0\) and \(P_2 = 0\). Its direction vector is \(\vec{n}_1 \times \vec{n}_2\).</p>
+        </div>
+        <p><strong>Condition for a Plane to Contain a Line:</strong> A plane \(ax+by+cz+d=0\) contains the line \(\frac{x-x_1}{l} = \frac{y-y_1}{m} = \frac{z-z_1}{n}\) if and only if both conditions hold: (i) \(ax_1 + by_1 + cz_1 + d = 0\) (the base point lies on the plane), and (ii) \(al + bm + cn = 0\) (the normal is perpendicular to the line).</p>
+      </article>
+
+      <!-- CONCEPT 4 (Hindi) -->
+      <article class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>2.4 त्रिविमीय समतल के समीकरण और समतलों का निकाय</h3>
+        <p>समतल एक ऐसे बिंदु \(P(\vec{r})\) का बिंदुपथ है जिससे समतल पर स्थित किसी नियत बिंदु से \(P\) तक का सदिश एक नियत अभिलंब दिशा \(\vec{n}\) के लंबवत होता है। \(x, y, z\) में प्रत्येक प्रथम-घात का रैखिक समीकरण एक समतल को निरूपित करता है।</p>
+        <table>
+          <thead>
+            <tr>
+              <th>रूप</th>
+              <th>सदिश समीकरण</th>
+              <th>कार्तीय समीकरण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>अभिलंब रूप</strong> (इकाई अभिलंब \(\hat{n}\), मूल बिंदु से लंबवत दूरी \(d \ge 0\))</td>
+              <td>\(\vec{r}\cdot\hat{n} = d\)</td>
+              <td>\(lx + my + nz = d\)</td>
+            </tr>
+            <tr>
+              <td><strong>बिंदु-अभिलंब रूप</strong> (\(\vec{a} \equiv (x_1, y_1, z_1)\) से गुजरने वाला, अभिलंब \(\vec{n} = a\hat{i}+b\hat{j}+c\hat{k}\))</td>
+              <td>\((\vec{r} - \vec{a})\cdot\vec{n} = 0\)</td>
+              <td>\(a(x-x_1) + b(y-y_1) + c(z-z_1) = 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>व्यापक रूप</strong> (\((a,b,c) \neq (0,0,0)\) अभिलंब के DRs हैं)</td>
+              <td>\(\vec{r}\cdot\vec{n} + D = 0\)</td>
+              <td>\(ax + by + cz + d = 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>अंतःखंड रूप</strong> (\(X, Y, Z\) अक्षों पर अशून्य अंतःखंड \(\alpha, \beta, \gamma\))</td>
+              <td>—</td>
+              <td>\(\dfrac{x}{\alpha} + \dfrac{y}{\beta} + \dfrac{z}{\gamma} = 1\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="formula-box">
+          <p><strong>तीन असंरेख बिंदुओं</strong> \(A(\vec{a}), B(\vec{b}), C(\vec{c})\) <strong>से गुजरने वाला समतल:</strong></p>
+          \[(\vec{r} - \vec{a})\cdot\big((\vec{b}-\vec{a})\times(\vec{c}-\vec{a})\big) = 0 \quad \Longleftrightarrow \quad \begin{vmatrix} x-x_1 & y-y_1 & z-z_1 \\ x_2-x_1 & y_2-y_1 & z_2-z_1 \\ x_3-x_1 & y_3-y_1 & z_3-z_1 \end{vmatrix} = 0\]
+          <p><strong>समतलों का निकाय:</strong> दो असमांतर समतलों \(P_1: a_1 x + b_1 y + c_1 z + d_1 = 0\) और \(P_2: a_2 x + b_2 y + c_2 z + d_2 = 0\) की प्रतिच्छेदन रेखा से गुजरने वाले किसी भी समतल का समीकरण:</p>
+          \[P_1 + \lambda P_2 = 0 \quad (\lambda \in \mathbb{R})\]
+          <p><strong>रेखा का असममित रूप:</strong> किसी रेखा को दो असमांतर समतलों \(P_1 = 0\) और \(P_2 = 0\) के प्रतिच्छेदन के रूप में भी व्यक्त किया जा सकता है। इसका दिशा सदिश \(\vec{n}_1 \times \vec{n}_2\) होता है।</p>
+        </div>
+        <p><strong>समतल द्वारा रेखा को अंतर्विष्ट करने की शर्त:</strong> समतल \(ax+by+cz+d=0\) रेखा \(\frac{x-x_1}{l} = \frac{y-y_1}{m} = \frac{z-z_1}{n}\) को अंतर्विष्ट करता है यदि और केवल यदि दोनों शर्तें पूरी हों: (i) \(ax_1 + by_1 + cz_1 + d = 0\) (आधार बिंदु समतल पर स्थित हो), और (ii) \(al + bm + cn = 0\) (अभिलंब रेखा के लंबवत हो)।</p>
+      </article>
+
+      <!-- CONCEPT 5 (English) -->
+      <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="lang-badge lang-en">English</span>
+        <h3>2.5 Angles Between Lines, Planes, and a Line and a Plane</h3>
+        <p>In 3D geometry, the angle between two geometric objects is conventionally taken as the acute angle \(\theta \in [0, \pi/2]\), unless directed vectors are specified.</p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="230" fill="#F8FAFC" rx="6"/>
+            <!-- Plane parallelogram -->
+            <polygon points="40,175 290,175 370,120 120,120" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+            <text x="305" y="166" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0369A1">Plane</text>
+            <!-- Normal vector n -->
+            <line x1="190" y1="148" x2="190" y2="35" stroke="#0D9488" stroke-width="2.2"/>
+            <polygon points="190,28 186,39 194,39" fill="#0D9488"/>
+            <text x="198" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">n</text>
+            <!-- Right angle mark -->
+            <polyline points="190,136 202,136 202,148" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+            <!-- Line L with direction b -->
+            <line x1="125" y1="195" x2="310" y2="55" stroke="#2563EB" stroke-width="2.4"/>
+            <polygon points="315,51 304,54 309,61" fill="#2563EB"/>
+            <text x="316" y="58" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">b</text>
+            <!-- Projection on plane -->
+            <line x1="190" y1="148" x2="310" y2="148" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <line x1="310" y1="55" x2="310" y2="148" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,3"/>
+            <!-- Angles -->
+            <path d="M 190,108 A 40,40 0 0,1 222,124" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="202" y="96" font-family="sans-serif" font-size="12" fill="#1E293B">90° − θ</text>
+            <path d="M 235,148 A 45,45 0 0,0 225,121" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+            <text x="242" y="140" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">θ</text>
+          </svg>
+          <p class="diagram-caption">Figure 2: Angle θ between a line (direction b) and a plane (normal n) is complementary to the angle between b and n.</p>
+        </div>
+
+        <div class="formula-box">
+          <p><strong>1. Angle \(\theta\) Between Two Lines</strong> (direction vectors \(\vec{b}_1, \vec{b}_2\) or DRs \((a_1, b_1, c_1), (a_2, b_2, c_2)\)):</p>
+          \[\cos\theta = \frac{|\vec{b}_1 \cdot \vec{b}_2|}{|\vec{b}_1||\vec{b}_2|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2+b_1^2+c_1^2}\sqrt{a_2^2+b_2^2+c_2^2}}\]
+          <p>Perpendicular: \(a_1 a_2 + b_1 b_2 + c_1 c_2 = 0\). Parallel: \(\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}\).</p>
+
+          <p><strong>2. Angle \(\theta\) Between Two Planes</strong> (normals \(\vec{n}_1, \vec{n}_2\)):</p>
+          \[\cos\theta = \frac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1||\vec{n}_2|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2+b_1^2+c_1^2}\sqrt{a_2^2+b_2^2+c_2^2}}\]
+          <p>Perpendicular: \(\vec{n}_1 \cdot \vec{n}_2 = 0\). Parallel: \(\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}\).</p>
+
+          <p><strong>3. Angle \(\theta\) Between a Line (\(\vec{b}\)) and a Plane (\(\vec{n}\)):</strong></p>
+          \[\sin\theta = \cos\left(\frac{\pi}{2} - \theta\right) = \frac{|\vec{b} \cdot \vec{n}|}{|\vec{b}||\vec{n}|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2+b_1^2+c_1^2}\sqrt{a_2^2+b_2^2+c_2^2}}\]
+          <p>Line parallel to plane: \(\vec{b}\cdot\vec{n} = 0\). Line perpendicular to plane: \(\vec{b} \parallel \vec{n}\).</p>
+        </div>
+
+        <p><strong>Angle Bisector Planes:</strong> The locus of points equidistant from two intersecting planes \(P_1: a_1 x + b_1 y + c_1 z + d_1 = 0\) and \(P_2: a_2 x + b_2 y + c_2 z + d_2 = 0\) consists of two perpendicular planes:</p>
+        \[\frac{a_1 x + b_1 y + c_1 z + d_1}{\sqrt{a_1^2 + b_1^2 + c_1^2}} = \pm \frac{a_2 x + b_2 y + c_2 z + d_2}{\sqrt{a_2^2 + b_2^2 + c_2^2}}\]
+        <p><strong>Identifying Acute vs. Obtuse Bisector:</strong> First rewrite both plane equations so that \(d_1 \ge 0\) and \(d_2 \ge 0\). Then compute \(S = a_1 a_2 + b_1 b_2 + c_1 c_2\):</p>
+        <ul>
+          <li>If \(S &gt; 0\): the origin lies in the <em>obtuse</em> angle; the `\(+\)` sign gives the obtuse-angle bisector and the `\(-\)` sign gives the <strong>acute-angle bisector</strong>.</li>
+          <li>If \(S &lt; 0\): the origin lies in the <em>acute</em> angle; the `\(+\)` sign gives the <strong>acute-angle bisector</strong> and the `\(-\)` sign gives the obtuse-angle bisector.</li>
+        </ul>
+      </article>
+
+      <!-- CONCEPT 5 (Hindi) -->
+      <article class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>2.5 रेखाओं, समतलों, तथा रेखा और समतल के बीच के कोण</h3>
+        <p>त्रिविमीय ज्यामिति में, जब तक दिष्ट सदिश निर्दिष्ट न हों, दो ज्यामितीय आकृतियों के बीच का कोण परंपरागत रूप से न्यून कोण \(\theta \in [0, \pi/2]\) लिया जाता है।</p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="230" fill="#F8FAFC" rx="6"/>
+            <polygon points="40,175 290,175 370,120 120,120" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+            <text x="305" y="166" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0369A1">समतल</text>
+            <line x1="190" y1="148" x2="190" y2="35" stroke="#0D9488" stroke-width="2.2"/>
+            <polygon points="190,28 186,39 194,39" fill="#0D9488"/>
+            <text x="198" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">n</text>
+            <polyline points="190,136 202,136 202,148" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+            <line x1="125" y1="195" x2="310" y2="55" stroke="#2563EB" stroke-width="2.4"/>
+            <polygon points="315,51 304,54 309,61" fill="#2563EB"/>
+            <text x="316" y="58" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">b</text>
+            <line x1="190" y1="148" x2="310" y2="148" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <line x1="310" y1="55" x2="310" y2="148" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,3"/>
+            <path d="M 190,108 A 40,40 0 0,1 222,124" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="202" y="96" font-family="sans-serif" font-size="12" fill="#1E293B">90° − θ</text>
+            <path d="M 235,148 A 45,45 0 0,0 225,121" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+            <text x="242" y="140" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">θ</text>
+          </svg>
+          <p class="diagram-caption">चित्र 2: रेखा (दिशा b) और समतल (अभिलंब n) के बीच का कोण θ, b और n के बीच के कोण का पूरक होता है।</p>
+        </div>
+
+        <div class="formula-box">
+          <p><strong>1. दो रेखाओं के बीच का कोण \(\theta\)</strong> (दिशा सदिश \(\vec{b}_1, \vec{b}_2\) या DRs \((a_1, b_1, c_1), (a_2, b_2, c_2)\)):</p>
+          \[\cos\theta = \frac{|\vec{b}_1 \cdot \vec{b}_2|}{|\vec{b}_1||\vec{b}_2|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2+b_1^2+c_1^2}\sqrt{a_2^2+b_2^2+c_2^2}}\]
+          <p>लंबवत: \(a_1 a_2 + b_1 b_2 + c_1 c_2 = 0\)। समांतर: \(\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}\)।</p>
+
+          <p><strong>2. दो समतलों के बीच का कोण \(\theta\)</strong> (अभिलंब \(\vec{n}_1, \vec{n}_2\)):</p>
+          \[\cos\theta = \frac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1||\vec{n}_2|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2+b_1^2+c_1^2}\sqrt{a_2^2+b_2^2+c_2^2}}\]
+          <p>लंबवत: \(\vec{n}_1 \cdot \vec{n}_2 = 0\)। समांतर: \(\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}\)।</p>
+
+          <p><strong>3. रेखा (\(\vec{b}\)) और समतल (\(\vec{n}\)) के बीच का कोण \(\theta\):</strong></p>
+          \[\sin\theta = \cos\left(\frac{\pi}{2} - \theta\right) = \frac{|\vec{b} \cdot \vec{n}|}{|\vec{b}||\vec{n}|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2+b_1^2+c_1^2}\sqrt{a_2^2+b_2^2+c_2^2}}\]
+          <p>रेखा समतल के समांतर: \(\vec{b}\cdot\vec{n} = 0\)। रेखा समतल के लंबवत: \(\vec{b} \parallel \vec{n}\)।</p>
+        </div>
+
+        <p><strong>कोण समद्विभाजक समतल:</strong> दो प्रतिच्छेदी समतलों \(P_1: a_1 x + b_1 y + c_1 z + d_1 = 0\) और \(P_2: a_2 x + b_2 y + c_2 z + d_2 = 0\) से समदूरस्थ बिंदुओं का बिंदुपथ दो परस्पर लंबवत समतलों से बनता है:</p>
+        \[\frac{a_1 x + b_1 y + c_1 z + d_1}{\sqrt{a_1^2 + b_1^2 + c_1^2}} = \pm \frac{a_2 x + b_2 y + c_2 z + d_2}{\sqrt{a_2^2 + b_2^2 + c_2^2}}\]
+        <p><strong>न्यून बनाम अधिक कोण समद्विभाजक की पहचान:</strong> पहले दोनों समतल समीकरणों को इस प्रकार लिखें कि \(d_1 \ge 0\) और \(d_2 \ge 0\) हों। फिर \(S = a_1 a_2 + b_1 b_2 + c_1 c_2\) की गणना करें:</p>
+        <ul>
+          <li>यदि \(S &gt; 0\): मूल बिंदु <em>अधिक</em> कोण में स्थित है; `\(+\)` चिह्न अधिक-कोण समद्विभाजक देता है और `\(-\)` चिह्न <strong>न्यून-कोण समद्विभाजक</strong> देता है।</li>
+          <li>यदि \(S &lt; 0\): मूल बिंदु <em>न्यून</em> कोण में स्थित है; `\(+\)` चिह्न <strong>न्यून-कोण समद्विभाजक</strong> देता है और `\(-\)` चिह्न अधिक-कोण समद्विभाजक देता है।</li>
+        </ul>
+      </article>
+
+      <!-- CONCEPT 6 (English) -->
+      <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-badge lang-en">English</span>
+        <h3>2.6 Distance of a Point from a Plane; Skew and Coplanar Lines</h3>
+        <div class="formula-box">
+          <p><strong>Perpendicular Distance from \(P(x_1, y_1, z_1)\) to Plane \(ax + by + cz + d = 0\):</strong></p>
+          \[D = \frac{|ax_1 + by_1 + cz_1 + d|}{\sqrt{a^2 + b^2 + c^2}} = \frac{|(\vec{r}_1 - \vec{a})\cdot\vec{n}|}{|\vec{n}|}\]
+          <p><strong>Distance Between Two Parallel Planes</strong> \(ax + by + cz + d_1 = 0\) and \(ax + by + cz + d_2 = 0\) (coefficients of \(x, y, z\) matched):</p>
+          \[D_{\parallel} = \frac{|d_1 - d_2|}{\sqrt{a^2 + b^2 + c^2}}\]
+          <p><strong>Foot of Perpendicular \(Q(x, y, z)\) and Image \(P'(x', y', z')\) of \(P(x_1, y_1, z_1)\) in \(ax + by + cz + d = 0\):</strong></p>
+          \[\frac{x - x_1}{a} = \frac{y - y_1}{b} = \frac{z - z_1}{c} = -\frac{ax_1 + by_1 + cz_1 + d}{a^2 + b^2 + c^2}\]
+          \[\frac{x' - x_1}{a} = \frac{y' - y_1}{b} = \frac{z' - z_1}{c} = -2\frac{ax_1 + by_1 + cz_1 + d}{a^2 + b^2 + c^2}\]
+        </div>
+        <p><strong>Relative Position of Two Points:</strong> Two points \(P(x_1, y_1, z_1)\) and \(Q(x_2, y_2, z_2)\) lie on the same side of the plane \(L(x,y,z) = ax+by+cz+d = 0\) if \(L(P)\) and \(L(Q)\) have the same sign, and on opposite sides if they have opposite signs.</p>
+
+        <h4>Skew vs. Coplanar Lines</h4>
+        <p>Two lines \(L_1: \vec{r} = \vec{a}_1 + \lambda \vec{b}_1\) and \(L_2: \vec{r} = \vec{a}_2 + \mu \vec{b}_2\) in 3D space fall into one of three categories:</p>
+        <ol>
+          <li><strong>Coplanar &amp; Parallel:</strong> \(\vec{b}_1 \times \vec{b}_2 = \vec{0}\) (either distinct parallel lines or coincident).</li>
+          <li><strong>Coplanar &amp; Intersecting:</strong> \(\vec{b}_1 \times \vec{b}_2 \neq \vec{0}\) and \([\vec{a}_2 - \vec{a}_1\;\; \vec{b}_1\;\; \vec{b}_2] = 0\).</li>
+          <li><strong>Skew Lines (Non-coplanar):</strong> Neither parallel nor intersecting, which occurs if and only if \([\vec{a}_2 - \vec{a}_1\;\; \vec{b}_1\;\; \vec{b}_2] \neq 0\).</li>
+        </ol>
+        <p>In Cartesian form, for \(\frac{x-x_1}{a_1}=\frac{y-y_1}{b_1}=\frac{z-z_1}{c_1}\) and \(\frac{x-x_2}{a_2}=\frac{y-y_2}{b_2}=\frac{z-z_2}{c_2}\), the coplanarity condition is:</p>
+        \[\begin{vmatrix} x_2 - x_1 & y_2 - y_1 & z_2 - z_1 \\ a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \end{vmatrix} = 0\]
+        <p>When this determinant is zero and the lines are non-parallel, the equation of the plane containing both lines is obtained by replacing the first row with \((x - x_1,\; y - y_1,\; z - z_1)\).</p>
+      </article>
+
+      <!-- CONCEPT 6 (Hindi) -->
+      <article class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>2.6 बिंदु से समतल की दूरी; विषमतलीय और समतलीय रेखाएँ</h3>
+        <div class="formula-box">
+          <p><strong>\(P(x_1, y_1, z_1)\) से समतल \(ax + by + cz + d = 0\) की लंबवत दूरी:</strong></p>
+          \[D = \frac{|ax_1 + by_1 + cz_1 + d|}{\sqrt{a^2 + b^2 + c^2}} = \frac{|(\vec{r}_1 - \vec{a})\cdot\vec{n}|}{|\vec{n}|}\]
+          <p><strong>दो समांतर समतलों</strong> \(ax + by + cz + d_1 = 0\) <strong>और</strong> \(ax + by + cz + d_2 = 0\) <strong>के बीच की दूरी</strong> (जब \(x, y, z\) के गुणांक समान हों):</p>
+          \[D_{\parallel} = \frac{|d_1 - d_2|}{\sqrt{a^2 + b^2 + c^2}}\]
+          <p><strong>समतल \(ax + by + cz + d = 0\) में \(P(x_1, y_1, z_1)\) का लंबपाद \(Q(x, y, z)\) और प्रतिबिंब \(P'(x', y', z')\):</strong></p>
+          \[\frac{x - x_1}{a} = \frac{y - y_1}{b} = \frac{z - z_1}{c} = -\frac{ax_1 + by_1 + cz_1 + d}{a^2 + b^2 + c^2}\]
+          \[\frac{x' - x_1}{a} = \frac{y' - y_1}{b} = \frac{z' - z_1}{c} = -2\frac{ax_1 + by_1 + cz_1 + d}{a^2 + b^2 + c^2}\]
+        </div>
+        <p><strong>दो बिंदुओं की सापेक्ष स्थिति:</strong> दो बिंदु \(P(x_1, y_1, z_1)\) और \(Q(x_2, y_2, z_2)\) समतल \(L(x,y,z) = ax+by+cz+d = 0\) के एक ही ओर स्थित होते हैं यदि \(L(P)\) और \(L(Q)\) के चिह्न समान हों, और विपरीत ओर स्थित होते हैं यदि उनके चिह्न विपरीत हों।</p>
+
+        <h4>विषमतलीय बनाम समतलीय रेखाएँ</h4>
+        <p>त्रिविमीय अंतरिक्ष में दो रेखाएँ \(L_1: \vec{r} = \vec{a}_1 + \lambda \vec{b}_1\) और \(L_2: \vec{r} = \vec{a}_2 + \mu \vec{b}_2\) निम्नलिखित तीन श्रेणियों में से एक में आती हैं:</p>
+        <ol>
+          <li><strong>समतलीय और समांतर:</strong> \(\vec{b}_1 \times \vec{b}_2 = \vec{0}\) (या तो भिन्न समांतर रेखाएँ या संपाती)।</li>
+          <li><strong>समतलीय और प्रतिच्छेदी:</strong> \(\vec{b}_1 \times \vec{b}_2 \neq \vec{0}\) और \([\vec{a}_2 - \vec{a}_1\;\; \vec{b}_1\;\; \vec{b}_2] = 0\)।</li>
+          <li><strong>विषमतलीय रेखाएँ (असमतलीय):</strong> न तो समांतर और न ही प्रतिच्छेदी, जो तब और केवल तब होता है जब \([\vec{a}_2 - \vec{a}_1\;\; \vec{b}_1\;\; \vec{b}_2] \neq 0\)।</li>
+        </ol>
+        <p>कार्तीय रूप में, \(\frac{x-x_1}{a_1}=\frac{y-y_1}{b_1}=\frac{z-z_1}{c_1}\) और \(\frac{x-x_2}{a_2}=\frac{y-y_2}{b_2}=\frac{z-z_2}{c_2}\) के लिए समतलीयता की शर्त है:</p>
+        \[\begin{vmatrix} x_2 - x_1 & y_2 - y_1 & z_2 - z_1 \\ a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \end{vmatrix} = 0\]
+        <p>जब यह सारणिक शून्य हो और रेखाएँ असमांतर हों, तो दोनों रेखाओं को अंतर्विष्ट करने वाले समतल का समीकरण पहली पंक्ति को \((x - x_1,\; y - y_1,\; z - z_1)\) से प्रतिस्थापित करके प्राप्त किया जाता है।</p>
+      </article>
+
+      <!-- CONCEPT 7 (English) -->
+      <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="5">
+        <span class="lang-badge lang-en">English</span>
+        <h3>2.7 Shortest Distance Between Two Lines</h3>
+        <p>For two skew lines \(L_1: \vec{r} = \vec{a}_1 + \lambda\vec{b}_1\) and \(L_2: \vec{r} = \vec{a}_2 + \mu\vec{b}_2\), there exists a unique line segment \(PQ\) (with \(P \in L_1\) and \(Q \in L_2\)) that is perpendicular to both \(L_1\) and \(L_2\). Its direction is parallel to \(\vec{n} = \vec{b}_1 \times \vec{b}_2\).</p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="210" fill="#F8FAFC" rx="6"/>
+            <!-- Plane containing L2 and parallel to L1 -->
+            <polygon points="45,175 305,175 380,130 120,130" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+            <!-- Line L2 in plane -->
+            <line x1="80" y1="162" x2="345" y2="144" stroke="#0D9488" stroke-width="2.4"/>
+            <text x="352" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">L₂</text>
+            <!-- Line L1 above plane -->
+            <line x1="75" y1="45" x2="335" y2="80" stroke="#2563EB" stroke-width="2.4"/>
+            <text x="342" y="84" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">L₁</text>
+            <!-- Common perpendicular PQ -->
+            <line x1="205" y1="63" x2="205" y2="153" stroke="#DC2626" stroke-width="2.4"/>
+            <circle cx="205" cy="63" r="4" fill="#DC2626"/>
+            <circle cx="205" cy="153" r="4" fill="#DC2626"/>
+            <text x="213" y="58" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">P</text>
+            <text x="213" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">Q</text>
+            <text x="213" y="110" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">SD (⊥ to both)</text>
+            <!-- Right angle markers -->
+            <polyline points="205,74 216,75 216,64" fill="none" stroke="#DC2626" stroke-width="1.3"/>
+            <polyline points="205,142 216,141 216,152" fill="none" stroke="#DC2626" stroke-width="1.3"/>
+          </svg>
+          <p class="diagram-caption">Figure 3: Skew lines L₁ and L₂ with common perpendicular segment PQ representing the shortest distance.</p>
+        </div>
+
+        <p><strong>Derivation:</strong> Since \(\overrightarrow{PQ}\) is perpendicular to both \(\vec{b}_1\) and \(\vec{b}_2\), its length equals the absolute projection of \(\overrightarrow{A_1 A_2} = \vec{a}_2 - \vec{a}_1\) onto \(\vec{b}_1 \times \vec{b}_2\).</p>
+        <div class="formula-box">
+          <p><strong>1. Skew (or Non-Parallel) Lines (\(\vec{b}_1 \times \vec{b}_2 \neq \vec{0}\)):</strong></p>
+          \[d = \frac{|(\vec{a}_2 - \vec{a}_1) \cdot (\vec{b}_1 \times \vec{b}_2)|}{|\vec{b}_1 \times \vec{b}_2|}\]
+          <p>In Cartesian form, \(d = \dfrac{|\Delta|}{\sqrt{(b_1 c_2 - b_2 c_1)^2 + (c_1 a_2 - c_2 a_1)^2 + (a_1 b_2 - a_2 b_1)^2}}\), where \(\Delta = \begin{vmatrix} x_2 - x_1 & y_2 - y_1 & z_2 - z_1 \\ a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \end{vmatrix}\).</p>
+          <p><strong>2. Parallel Lines (\(\vec{b}_1 = \vec{b}_2 = \vec{b}\)):</strong> Here \(\vec{b}_1 \times \vec{b}_2 = \vec{0}\), so the skew-line formula is indeterminate (\(0/0\)). Instead, use:</p>
+          \[d = \frac{|(\vec{a}_2 - \vec{a}_1) \times \vec{b}|}{|\vec{b}|}\]
+        </div>
+        <p><strong>Finding the Line of Shortest Distance:</strong> Take general points \(P(\lambda)\) on \(L_1\) and \(Q(\mu)\) on \(L_2\). Impose the two orthogonality conditions \(\overrightarrow{PQ} \cdot \vec{b}_1 = 0\) and \(\overrightarrow{PQ} \cdot \vec{b}_2 = 0\). Solving these two linear equations yields unique values of \(\lambda\) and \(\mu\), giving \(P, Q\), the distance \(|PQ|\), and the line \(PQ\).</p>
+      </article>
+
+      <!-- CONCEPT 7 (Hindi) -->
+      <article class="card card-hi" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>2.7 दो रेखाओं के बीच की न्यूनतम दूरी</h3>
+        <p>दो विषमतलीय रेखाओं \(L_1: \vec{r} = \vec{a}_1 + \lambda\vec{b}_1\) और \(L_2: \vec{r} = \vec{a}_2 + \mu\vec{b}_2\) के लिए एक अद्वितीय रेखाखंड \(PQ\) (जहाँ \(P \in L_1\) और \(Q \in L_2\)) अस्तित्व में होता है जो \(L_1\) और \(L_2\) दोनों के लंबवत होता है। इसकी दिशा \(\vec{n} = \vec{b}_1 \times \vec{b}_2\) के समांतर होती है।</p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="210" fill="#F8FAFC" rx="6"/>
+            <polygon points="45,175 305,175 380,130 120,130" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+            <line x1="80" y1="162" x2="345" y2="144" stroke="#0D9488" stroke-width="2.4"/>
+            <text x="352" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">L₂</text>
+            <line x1="75" y1="45" x2="335" y2="80" stroke="#2563EB" stroke-width="2.4"/>
+            <text x="342" y="84" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">L₁</text>
+            <line x1="205" y1="63" x2="205" y2="153" stroke="#DC2626" stroke-width="2.4"/>
+            <circle cx="205" cy="63" r="4" fill="#DC2626"/>
+            <circle cx="205" cy="153" r="4" fill="#DC2626"/>
+            <text x="213" y="58" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">P</text>
+            <text x="213" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">Q</text>
+            <text x="213" y="110" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">न्यूनतम दूरी</text>
+            <polyline points="205,74 216,75 216,64" fill="none" stroke="#DC2626" stroke-width="1.3"/>
+            <polyline points="205,142 216,141 216,152" fill="none" stroke="#DC2626" stroke-width="1.3"/>
+          </svg>
+          <p class="diagram-caption">चित्र 3: विषमतलीय रेखाएँ L₁ और L₂ तथा न्यूनतम दूरी को निरूपित करने वाला उभयनिष्ठ लंब रेखाखंड PQ।</p>
+        </div>
+
+        <p><strong>व्युत्पत्ति:</strong> चूँकि \(\overrightarrow{PQ}\), \(\vec{b}_1\) और \(\vec{b}_2\) दोनों के लंबवत है, इसकी लंबाई \(\vec{b}_1 \times \vec{b}_2\) पर \(\overrightarrow{A_1 A_2} = \vec{a}_2 - \vec{a}_1\) के निरपेक्ष प्रक्षेप के बराबर होती है।</p>
+        <div class="formula-box">
+          <p><strong>1. विषमतलीय (या असमांतर) रेखाएँ (\(\vec{b}_1 \times \vec{b}_2 \neq \vec{0}\)):</strong></p>
+          \[d = \frac{|(\vec{a}_2 - \vec{a}_1) \cdot (\vec{b}_1 \times \vec{b}_2)|}{|\vec{b}_1 \times \vec{b}_2|}\]
+          <p>कार्तीय रूप में, \(d = \dfrac{|\Delta|}{\sqrt{(b_1 c_2 - b_2 c_1)^2 + (c_1 a_2 - c_2 a_1)^2 + (a_1 b_2 - a_2 b_1)^2}}\), जहाँ \(\Delta = \begin{vmatrix} x_2 - x_1 & y_2 - y_1 & z_2 - z_1 \\ a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \end{vmatrix}\) है।</p>
+          <p><strong>2. समांतर रेखाएँ (\(\vec{b}_1 = \vec{b}_2 = \vec{b}\)):</strong> यहाँ \(\vec{b}_1 \times \vec{b}_2 = \vec{0}\) होता है, इसलिए विषमतलीय रेखा का सूत्र अनिर्धार्य (\(0/0\)) हो जाता है। इसके स्थान पर उपयोग करें:</p>
+          \[d = \frac{|(\vec{a}_2 - \vec{a}_1) \times \vec{b}|}{|\vec{b}|}\]
+        </div>
+        <p><strong>न्यूनतम दूरी की रेखा ज्ञात करना:</strong> \(L_1\) पर व्यापक बिंदु \(P(\lambda)\) और \(L_2\) पर \(Q(\mu)\) लें। दो लंबकोणीयता शर्तें \(\overrightarrow{PQ} \cdot \vec{b}_1 = 0\) और \(\overrightarrow{PQ} \cdot \vec{b}_2 = 0\) लागू करें। इन दो रैखिक समीकरणों को हल करने से \(\lambda\) और \(\mu\) के अद्वितीय मान मिलते हैं, जिससे \(P, Q\), दूरी \(|PQ|\), और रेखा \(PQ\) प्राप्त होती है।</p>
+      </article>
+    </section>
+
+    <!-- SECTION 3: WORKED EXAMPLES -->
+    <section>
+      <h2>3. Worked Examples<br>3. हल किए गए उदाहरण</h2>
+
+      <!-- EXAMPLE 1 -->
+      <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+        <span class="lang-badge lang-en">English</span>
+        <h3>Example 1: Determining Direction Cosines and Projection Length</h3>
+        <p><strong>Problem:</strong> A directed line \(L\) makes equal angles with the positive \(x\)- and \(y\)-axes, and its direction cosines \((l, m, n)\) satisfy \(2l + 2m - n = 0\) with \(n &gt; 0\). Find \((l, m, n)\) and the length of the projection of the segment joining \(A(1, -2, 3)\) and \(B(4, 2, -1)\) onto \(L\).</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>Since \(L\) makes equal angles with the positive \(x\)- and \(y\)-axes, \(l = m\).</li>
+          <li>Substituting \(m = l\) into \(2l + 2m - n = 0\) gives \(4l - n = 0 \implies n = 4l\).</li>
+          <li>Using \(l^2 + m^2 + n^2 = 1\):
+          \[l^2 + l^2 + (4l)^2 = 1 \implies 18l^2 = 1 \implies l = \pm \frac{1}{3\sqrt{2}}\]</li>
+          <li>Since \(n &gt; 0\) and \(n = 4l\), we must take \(l &gt; 0\). Thus:
+          \[(l, m, n) = \left(\frac{1}{3\sqrt{2}},\; \frac{1}{3\sqrt{2}},\; \frac{4}{3\sqrt{2}}\right)\]</li>
+          <li>For segment \(AB\), \(\overrightarrow{AB} = (4 - 1)\hat{i} + (2 - (-2))\hat{j} + (-1 - 3)\hat{k} = 3\hat{i} + 4\hat{j} - 4\hat{k}\).</li>
+          <li>The length of the projection of \(AB\) onto \(L\) is:
+          \[|\overrightarrow{AB} \cdot \hat{u}| = \left|3\left(\frac{1}{3\sqrt{2}}\right) + 4\left(\frac{1}{3\sqrt{2}}\right) - 4\left(\frac{4}{3\sqrt{2}}\right)\right| = \frac{|3 + 4 - 16|}{3\sqrt{2}} = \frac{9}{3\sqrt{2}} = \frac{3}{\sqrt{2}}\] units.
+          </li>
+        </ol>
+      </article>
+
+
+      <article class="card card-hi" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>उदाहरण 1: दिक्-कोसाइन और प्रक्षेप की लंबाई ज्ञात करना</h3>
+        <p><strong>प्रश्न:</strong> एक दिष्ट रेखा \(L\) धनात्मक \(x\)- और \(y\)-अक्षों के साथ समान कोण बनाती है, तथा इसके दिक्-कोसाइन \((l, m, n)\) संबंध \(2l + 2m - n = 0\) (जहाँ \(n &gt; 0\)) को संतुष्ट करते हैं। \((l, m, n)\) ज्ञात कीजिए तथा \(A(1, -2, 3)\) और \(B(4, 2, -1)\) को मिलाने वाले रेखाखंड का \(L\) पर प्रक्षेप की लंबाई ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <ol>
+          <li>चूँकि \(L\) धनात्मक \(x\)- और \(y\)-अक्षों से समान कोण बनाती है, इसलिए \(l = m\)।</li>
+          <li>\(2l + 2m - n = 0\) में \(m = l\) रखने पर \(4l - n = 0 \implies n = 4l\) प्राप्त होता है।</li>
+          <li>\(l^2 + m^2 + n^2 = 1\) का उपयोग करने पर:
+          \[l^2 + l^2 + (4l)^2 = 1 \implies 18l^2 = 1 \implies l = \pm \frac{1}{3\sqrt{2}}\]</li>
+          <li>चूँकि \(n &gt; 0\) और \(n = 4l\), हमें \(l &gt; 0\) लेना होगा। अतः:
+          \[(l, m, n) = \left(\frac{1}{3\sqrt{2}},\; \frac{1}{3\sqrt{2}},\; \frac{4}{3\sqrt{2}}\right)\]</li>
+          <li>रेखाखंड \(AB\) के लिए, \(\overrightarrow{AB} = (4 - 1)\hat{i} + (2 - (-2))\hat{j} + (-1 - 3)\hat{k} = 3\hat{i} + 4\hat{j} - 4\hat{k}\)।</li>
+          <li>\(L\) पर \(AB\) के प्रक्षेप की लंबाई:
+          \[|\overrightarrow{AB} \cdot \hat{u}| = \left|3\left(\frac{1}{3\sqrt{2}}\right) + 4\left(\frac{1}{3\sqrt{2}}\right) - 4\left(\frac{4}{3\sqrt{2}}\right)\right| = \frac{|3 + 4 - 16|}{3\sqrt{2}} = \frac{9}{3\sqrt{2}} = \frac{3}{\sqrt{2}}\] इकाई।</li>
+        </ol>
+      </article>
+
+      <!-- EXAMPLE 2 -->
+      <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+        <span class="lang-badge lang-en">English</span>
+        <h3>Example 2: Plane Containing a Line and Passing Through a Given Point</h3>
+        <p><strong>Problem:</strong> Find the Cartesian equation of the plane containing the line \(\dfrac{x-1}{2} = \dfrac{y+1}{-1} = \dfrac{z-2}{3}\) and passing through the point \(P(3, 0, -1)\).</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>The given line passes through \(A(1, -1, 2)\) and has direction vector \(\vec{b} = 2\hat{i} - \hat{j} + 3\hat{k}\).</li>
+          <li>Since \(P(3, 0, -1)\) and \(A(1, -1, 2)\) both lie in the required plane, the vector \(\overrightarrow{AP} = (3-1)\hat{i} + (0-(-1))\hat{j} + (-1-2)\hat{k} = 2\hat{i} + \hat{j} - 3\hat{k}\) also lies in the plane.</li>
+          <li>The normal \(\vec{n}\) to the plane is perpendicular to both \(\vec{b}\) and \(\overrightarrow{AP}\):
+          \[\vec{n} = \vec{b} \times \overrightarrow{AP} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & -1 & 3 \\ 2 & 1 & -3 \end{vmatrix} = (3 - 3)\hat{i} - (-6 - 6)\hat{j} + (2 - (-2))\hat{k} = 12\hat{j} + 4\hat{k}\]</li>
+          <li>Taking a simpler parallel normal \(\vec{n}' = (0, 3, 1)\) and using point \(P(3, 0, -1)\):
+          \[0(x - 3) + 3(y - 0) + 1(z + 1) = 0 \implies 3y + z + 1 = 0\]</li>
+          <li><em>Verification:</em> At \(A(1, -1, 2)\), \(3(-1) + 2 + 1 = 0\); also \(\vec{b}\cdot\vec{n}' = 2(0) + (-1)(3) + 3(1) = 0\). Both conditions hold.</li>
+        </ol>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>उदाहरण 2: एक रेखा को अंतर्विष्ट करने वाले और दिए गए बिंदु से गुजरने वाले समतल का समीकरण</h3>
+        <p><strong>प्रश्न:</strong> रेखा \(\dfrac{x-1}{2} = \dfrac{y+1}{-1} = \dfrac{z-2}{3}\) को अंतर्विष्ट करने वाले तथा बिंदु \(P(3, 0, -1)\) से गुजरने वाले समतल का कार्तीय समीकरण ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <ol>
+          <li>दी गई रेखा \(A(1, -1, 2)\) से गुजरती है और इसका दिशा सदिश \(\vec{b} = 2\hat{i} - \hat{j} + 3\hat{k}\) है।</li>
+          <li>चूँकि \(P(3, 0, -1)\) और \(A(1, -1, 2)\) दोनों अभीष्ट समतल में स्थित हैं, इसलिए सदिश \(\overrightarrow{AP} = (3-1)\hat{i} + (0-(-1))\hat{j} + (-1-2)\hat{k} = 2\hat{i} + \hat{j} - 3\hat{k}\) भी समतल में स्थित है।</li>
+          <li>समतल का अभिलंब \(\vec{n}\) दोनों सदिशों \(\vec{b}\) और \(\overrightarrow{AP}\) के लंबवत है:
+          \[\vec{n} = \vec{b} \times \overrightarrow{AP} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & -1 & 3 \\ 2 & 1 & -3 \end{vmatrix} = (3 - 3)\hat{i} - (-6 - 6)\hat{j} + (2 - (-2))\hat{k} = 12\hat{j} + 4\hat{k}\]</li>
+          <li>सरल समांतर अभिलंब \(\vec{n}' = (0, 3, 1)\) और बिंदु \(P(3, 0, -1)\) का उपयोग करने पर:
+          \[0(x - 3) + 3(y - 0) + 1(z + 1) = 0 \implies 3y + z + 1 = 0\]</li>
+          <li><em>सत्यापन:</em> \(A(1, -1, 2)\) पर, \(3(-1) + 2 + 1 = 0\); तथा \(\vec{b}\cdot\vec{n}' = 2(0) + (-1)(3) + 3(1) = 0\)। दोनों शर्तें संतुष्ट हैं।</li>
+        </ol>
+      </article>
+
+      <!-- EXAMPLE 3 -->
+      <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+        <span class="lang-badge lang-en">English</span>
+        <h3>Example 3: Line-Plane Angle and Acute-Angle Bisector Plane</h3>
+        <p><strong>Problem:</strong> (a) Find the acute angle \(\theta\) between the line \(\dfrac{x}{1} = \dfrac{y-1}{2} = \dfrac{z+2}{2}\) and the plane \(2x - y + 2z = 5\). (b) Find the equation of the plane bisecting the acute angle between \(x + 2y + 2z = 3\) and \(2x - 3y + 6z = 1\).</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li><strong>Part (a):</strong> The line has direction \(\vec{b} = (1, 2, 2)\) and the plane has normal \(\vec{n} = (2, -1, 2)\). Thus:
+          \[\sin\theta = \frac{|\vec{b}\cdot\vec{n}|}{|\vec{b}||\vec{n}|} = \frac{|1(2) + 2(-1) + 2(2)|}{\sqrt{1+4+4}\sqrt{4+1+4}} = \frac{4}{3 \times 3} = \frac{4}{9} \implies \theta = \arcsin\left(\frac{4}{9}\right)\]</li>
+          <li><strong>Part (b):</strong> Rewrite both planes with positive constant terms (\(d_1, d_2 &gt; 0\)):
+          \[-x - 2y - 2z + 3 = 0 \quad (d_1 = 3 &gt; 0), \qquad -2x + 3y - 6z + 1 = 0 \quad (d_2 = 1 &gt; 0)\]</li>
+          <li>Compute \(S = a_1 a_2 + b_1 b_2 + c_1 c_2 = (-1)(-2) + (-2)(3) + (-2)(-6) = 2 - 6 + 12 = 8 &gt; 0\).</li>
+          <li>Since \(S &gt; 0\), the `\(-\)` sign gives the acute-angle bisector:
+          \[\frac{-x - 2y - 2z + 3}{\sqrt{1+4+4}} = -\frac{-2x + 3y - 6z + 1}{\sqrt{4+9+36}}\]
+          \[7(-x - 2y - 2z + 3) = 3(2x - 3y + 6z - 1) \implies 13x + 5y + 32z - 24 = 0\]</li>
+        </ol>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>उदाहरण 3: रेखा-समतल कोण और न्यून-कोण समद्विभाजक समतल</h3>
+        <p><strong>प्रश्न:</strong> (a) रेखा \(\dfrac{x}{1} = \dfrac{y-1}{2} = \dfrac{z+2}{2}\) और समतल \(2x - y + 2z = 5\) के बीच का न्यून कोण \(\theta\) ज्ञात कीजिए। (b) समतलों \(x + 2y + 2z = 3\) और \(2x - 3y + 6z = 1\) के बीच के न्यून कोण को समद्विभाजित करने वाले समतल का समीकरण ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <ol>
+          <li><strong>भाग (a):</strong> रेखा का दिशा सदिश \(\vec{b} = (1, 2, 2)\) और समतल का अभिलंब \(\vec{n} = (2, -1, 2)\) है। अतः:
+          \[\sin\theta = \frac{|\vec{b}\cdot\vec{n}|}{|\vec{b}||\vec{n}|} = \frac{|1(2) + 2(-1) + 2(2)|}{\sqrt{1+4+4}\sqrt{4+1+4}} = \frac{4}{3 \times 3} = \frac{4}{9} \implies \theta = \arcsin\left(\frac{4}{9}\right)\]</li>
+          <li><strong>भाग (b):</strong> दोनों समतलों को धनात्मक अचर पदों (\(d_1, d_2 &gt; 0\)) के साथ लिखें:
+          \[-x - 2y - 2z + 3 = 0 \quad (d_1 = 3 &gt; 0), \qquad -2x + 3y - 6z + 1 = 0 \quad (d_2 = 1 &gt; 0)\]</li>
+          <li>\(S = a_1 a_2 + b_1 b_2 + c_1 c_2 = (-1)(-2) + (-2)(3) + (-2)(-6) = 2 - 6 + 12 = 8 &gt; 0\) की गणना करें।</li>
+          <li>चूँकि \(S &gt; 0\) है, इसलिए `\(-\)` चिह्न न्यून-कोण समद्विभाजक देता है:
+          \[\frac{-x - 2y - 2z + 3}{\sqrt{1+4+4}} = -\frac{-2x + 3y - 6z + 1}{\sqrt{4+9+36}}\]
+          \[7(-x - 2y - 2z + 3) = 3(2x - 3y + 6z - 1) \implies 13x + 5y + 32z - 24 = 0\]</li>
+        </ol>
+      </article>
+
+      <!-- EXAMPLE 4 -->
+      <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+        <span class="lang-badge lang-en">English</span>
+        <h3>Example 4: Foot of Perpendicular and Mirror Image in a Plane</h3>
+        <p><strong>Problem:</strong> Find the foot of the perpendicular \(Q\) and the mirror image \(P'\) of the point \(P(1, 3, 4)\) in the plane \(2x - y + z + 3 = 0\). Also compute the distance \(PP'\).</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>Using the foot-of-perpendicular formula for \(P(1, 3, 4)\) and plane \(2x - y + z + 3 = 0\):
+          \[\frac{x - 1}{2} = \frac{y - 3}{-1} = \frac{z - 4}{1} = -\frac{2(1) - 3 + 4 + 3}{2^2 + (-1)^2 + 1^2} = -\frac{6}{6} = -1\]</li>
+          <li>Hence \(Q = (1 + 2(-1),\; 3 + (-1)(-1),\; 4 + 1(-1)) = (-1, 4, 3)\).</li>
+          <li>Since \(Q\) is the midpoint of \(PP'\), we have \(P' = 2Q - P\):
+          \[P' = (2(-1) - 1,\; 2(4) - 3,\; 2(3) - 4) = (-3, 5, 2)\]</li>
+          <li>The distance \(PP'\) is twice the perpendicular distance from \(P\) to the plane:
+          \[PP' = 2 \cdot \frac{|2(1) - 3 + 4 + 3|}{\sqrt{6}} = 2\sqrt{6}\]
+          (units).</li>
+        </ol>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>उदाहरण 4: समतल में लंबपाद और दर्पण प्रतिबिंब ज्ञात करना</h3>
+        <p><strong>प्रश्न:</strong> समतल \(2x - y + z + 3 = 0\) में बिंदु \(P(1, 3, 4)\) का लंबपाद \(Q\) और दर्पण प्रतिबिंब \(P'\) ज्ञात कीजिए। दूरी \(PP'\) की भी गणना कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <ol>
+          <li>\(P(1, 3, 4)\) और समतल \(2x - y + z + 3 = 0\) के लिए लंबपाद सूत्र का उपयोग करने पर:
+          \[\frac{x - 1}{2} = \frac{y - 3}{-1} = \frac{z - 4}{1} = -\frac{2(1) - 3 + 4 + 3}{2^2 + (-1)^2 + 1^2} = -\frac{6}{6} = -1\]</li>
+          <li>अतः \(Q = (1 + 2(-1),\; 3 + (-1)(-1),\; 4 + 1(-1)) = (-1, 4, 3)\)।</li>
+          <li>चूँकि \(Q\), \(PP'\) का मध्यबिंदु है, इसलिए \(P' = 2Q - P\):
+          \[P' = (2(-1) - 1,\; 2(4) - 3,\; 2(3) - 4) = (-3, 5, 2)\]</li>
+          <li>दूरी \(PP'\), \(P\) से समतल की लंबवत दूरी की दोगुनी है:
+          \[PP' = 2 \cdot \frac{|2(1) - 3 + 4 + 3|}{\sqrt{6}} = 2\sqrt{6}\]
+          इकाई।</li>
+        </ol>
+      </article>
+
+      <!-- EXAMPLE 5 -->
+      <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+        <span class="lang-badge lang-en">English</span>
+        <h3>Example 5: Testing Coplanarity of Two Lines and Finding Their Plane</h3>
+        <p><strong>Problem:</strong> Show that the lines \(L_1: \dfrac{x-1}{2} = \dfrac{y-2}{3} = \dfrac{z-3}{4}\) and \(L_2: \dfrac{x-2}{3} = \dfrac{y-3}{4} = \dfrac{z-4}{5}\) are coplanar. Find their point of intersection and the equation of the plane containing them.</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>Here \(A_1(1, 2, 3)\), \(\vec{b}_1 = (2, 3, 4)\), \(A_2(2, 3, 4)\), \(\vec{b}_2 = (3, 4, 5)\), so \(\overrightarrow{A_1 A_2} = (1, 1, 1)\).</li>
+          <li>Evaluate the coplanarity determinant:
+          \[\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 2 & 3 & 4 \\ 3 & 4 & 5 \end{vmatrix} = 1(15 - 16) - 1(10 - 12) + 1(8 - 9) = -1 + 2 - 1 = 0\]
+          Since \(\Delta = 0\) and \(\vec{b}_1 \nparallel \vec{b}_2\), the lines are coplanar and intersecting.</li>
+          <li>Equating general points \((1+2t, 2+3t, 3+4t) = (2+3s, 3+4s, 4+5s)\):
+          \[2t - 3s = 1, \quad 3t - 4s = 1 \implies t = -1,\; s = -1\]
+          Check the \(z\)-coordinate: \(3 + 4(-1) = -1\) and \(4 + 5(-1) = -1\). Thus, the intersection point is \((-1, -1, -1)\).</li>
+          <li>The normal to the plane is \(\vec{n} = \vec{b}_1 \times \vec{b}_2 = (15-16)\hat{i} - (10-12)\hat{j} + (8-9)\hat{k} = (-1, 2, -1)\).</li>
+          <li>Using \(A_1(1, 2, 3)\) and normal \((1, -2, 1)\):
+          \[1(x - 1) - 2(y - 2) + 1(z - 3) = 0 \implies x - 2y + z = 0\]</li>
+        </ol>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>उदाहरण 5: दो रेखाओं की समतलीयता की जाँच और उन्हें अंतर्विष्ट करने वाला समतल</h3>
+        <p><strong>प्रश्न:</strong> दर्शाइए कि रेखाएँ \(L_1: \dfrac{x-1}{2} = \dfrac{y-2}{3} = \dfrac{z-3}{4}\) और \(L_2: \dfrac{x-2}{3} = \dfrac{y-3}{4} = \dfrac{z-4}{5}\) समतलीय हैं। उनका प्रतिच्छेदन बिंदु तथा उन्हें अंतर्विष्ट करने वाले समतल का समीकरण ज्ञात कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <ol>
+          <li>यहाँ \(A_1(1, 2, 3)\), \(\vec{b}_1 = (2, 3, 4)\), \(A_2(2, 3, 4)\), \(\vec{b}_2 = (3, 4, 5)\) हैं, अतः \(\overrightarrow{A_1 A_2} = (1, 1, 1)\)।</li>
+          <li>समतलीयता सारणिक का मान ज्ञात करें:
+          \[\Delta = \begin{vmatrix} 1 & 1 & 1 \\ 2 & 3 & 4 \\ 3 & 4 & 5 \end{vmatrix} = 1(15 - 16) - 1(10 - 12) + 1(8 - 9) = -1 + 2 - 1 = 0\]
+          चूँकि \(\Delta = 0\) और \(\vec{b}_1 \nparallel \vec{b}_2\), रेखाएँ समतलीय और प्रतिच्छेदी हैं।</li>
+          <li>व्यापक बिंदुओं \((1+2t, 2+3t, 3+4t) = (2+3s, 3+4s, 4+5s)\) को बराबर रखने पर:
+          \[2t - 3s = 1, \quad 3t - 4s = 1 \implies t = -1,\; s = -1\]
+          \(z\)-निर्देशांक की जाँच करें: \(3 + 4(-1) = -1\) और \(4 + 5(-1) = -1\)। अतः प्रतिच्छेदन बिंदु \((-1, -1, -1)\) है।</li>
+          <li>समतल का अभिलंब \(\vec{n} = \vec{b}_1 \times \vec{b}_2 = (15-16)\hat{i} - (10-12)\hat{j} + (8-9)\hat{k} = (-1, 2, -1)\) है।</li>
+          <li>\(A_1(1, 2, 3)\) और अभिलंब \((1, -2, 1)\) का उपयोग करने पर:
+          \[1(x - 1) - 2(y - 2) + 1(z - 3) = 0 \implies x - 2y + z = 0\]</li>
+        </ol>
+      </article>
+
+      <!-- EXAMPLE 6 -->
+      <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+        <span class="lang-badge lang-en">English</span>
+        <h3>Example 6: Shortest Distance Between Skew Lines and Endpoints of Common Perpendicular</h3>
+        <p><strong>Problem:</strong> Find the shortest distance between \(L_1: \dfrac{x-3}{1} = \dfrac{y-5}{-2} = \dfrac{z-7}{1}\) and \(L_2: \dfrac{x+1}{7} = \dfrac{y+1}{-6} = \dfrac{z+1}{1}\), and determine the endpoints \(P \in L_1\) and \(Q \in L_2\) of the shortest distance segment.</p>
+        <p><strong>Solution:</strong></p>
+        <ol>
+          <li>Here \(A_1(3, 5, 7)\), \(\vec{b}_1 = (1, -2, 1)\) and \(A_2(-1, -1, -1)\), \(\vec{b}_2 = (7, -6, 1)\). Thus \(\vec{a}_2 - \vec{a}_1 = (-4, -6, -8)\).</li>
+          <li>Compute \(\vec{b}_1 \times \vec{b}_2\):
+          \[\vec{b}_1 \times \vec{b}_2 = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & -2 & 1 \\ 7 & -6 & 1 \end{vmatrix} = (-2 + 6)\hat{i} - (1 - 7)\hat{j} + (-6 + 14)\hat{k} = (4, 6, 8)\]
+          Its magnitude is \(|\vec{b}_1 \times \vec{b}_2| = \sqrt{16 + 36 + 64} = \sqrt{116} = 2\sqrt{29}\).</li>
+          <li>The shortest distance is:
+          \[d = \frac{|(-4)(4) + (-6)(6) + (-8)(8)|}{2\sqrt{29}} = \frac{|-16 - 36 - 64|}{2\sqrt{29}} = \frac{116}{2\sqrt{29}} = 2\sqrt{29}\]</li>
+          <li>For the endpoints, note that \(\overrightarrow{A_1 A_2} = (-4, -6, -8) = -(\vec{b}_1 \times \vec{b}_2)\) is already perpendicular to both \(\vec{b}_1\) and \(\vec{b}_2\). Checking directly:
+          \[(-4)(1) + (-6)(-2) + (-8)(1) = 0, \qquad (-4)(7) + (-6)(-6) + (-8)(1) = 0\]
+          Therefore, \(P = (3, 5, 7)\) and \(Q = (-1, -1, -1)\) are the exact endpoints of the common perpendicular.</li>
+        </ol>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi" lang="hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>उदाहरण 6: विषमतलीय रेखाओं के बीच न्यूनतम दूरी और उभयनिष्ठ लंब के अंत्य बिंदु</h3>
+        <p><strong>प्रश्न:</strong> रेखाओं \(L_1: \dfrac{x-3}{1} = \dfrac{y-5}{-2} = \dfrac{z-7}{1}\) और \(L_2: \dfrac{x+1}{7} = \dfrac{y+1}{-6} = \dfrac{z+1}{1}\) के बीच की न्यूनतम दूरी ज्ञात कीजिए, तथा न्यूनतम दूरी रेखाखंड के अंत्य बिंदु \(P \in L_1\) और \(Q \in L_2\) निर्धारित कीजिए।</p>
+        <p><strong>हल:</strong></p>
+        <ol>
+          <li>यहाँ \(A_1(3, 5, 7)\), \(\vec{b}_1 = (1, -2, 1)\) और \(A_2(-1, -1, -1)\), \(\vec{b}_2 = (7, -6, 1)\) हैं। अतः \(\vec{a}_2 - \vec{a}_1 = (-4, -6, -8)\)।</li>
+          <li>\(\vec{b}_1 \times \vec{b}_2\) की गणना करें:
+          \[\vec{b}_1 \times \vec{b}_2 = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & -2 & 1 \\ 7 & -6 & 1 \end{vmatrix} = (-2 + 6)\hat{i} - (1 - 7)\hat{j} + (-6 + 14)\hat{k} = (4, 6, 8)\]
+          इसका परिमाण \(|\vec{b}_1 \times \vec{b}_2| = \sqrt{16 + 36 + 64} = \sqrt{116} = 2\sqrt{29}\) है।</li>
+          <li>न्यूनतम दूरी:
+          \[d = \frac{|(-4)(4) + (-6)(6) + (-8)(8)|}{2\sqrt{29}} = \frac{|-16 - 36 - 64|}{2\sqrt{29}} = \frac{116}{2\sqrt{29}} = 2\sqrt{29}\]</li>
+          <li>अंत्य बिंदुओं के लिए, ध्यान दें कि \(\overrightarrow{A_1 A_2} = (-4, -6, -8) = -(\vec{b}_1 \times \vec{b}_2)\) पहले से ही \(\vec{b}_1\) और \(\vec{b}_2\) दोनों के लंबवत है। प्रत्यक्ष जाँच:
+          \[(-4)(1) + (-6)(-2) + (-8)(1) = 0, \qquad (-4)(7) + (-6)(-6) + (-8)(1) = 0\]
+          अतः \(P = (3, 5, 7)\) और \(Q = (-1, -1, -1)\) ही उभयनिष्ठ लंब के वास्तविक अंत्य बिंदु हैं।</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- SECTION 4: PRACTICE QUESTIONS -->
+    <section>
+      <h2>4. Practice Questions (JEE Advanced Standard)<br>4. अभ्यास प्रश्न (JEE Advanced स्तर)</h2>
+      <p><strong>Response Rules:</strong> <em>Single-Correct (SCQ):</em> Choose the single best option (A–D). <em>Multiple-Correct (MSQ):</em> One or more than one option (A–D) may be correct. <em>Numerical Value (NVQ):</em> Give the exact integer or decimal value rounded to two decimal places where specified.</p>
+      <p><strong>उत्तर नियम:</strong> <em>एकल-सही (SCQ):</em> एक सर्वोत्तम विकल्प (A–D) चुनें। <em>बहु-सही (MSQ):</em> एक या एक से अधिक विकल्प (A–D) सही हो सकते हैं। <em>संख्यात्मक मान (NVQ):</em> जहाँ निर्दिष्ट हो, सटीक पूर्णांक या दशमलव के दो स्थानों तक मान दें।</p>
+
+      <!-- Q1 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 1 | Type: Single-Correct (SCQ) | Difficulty: Medium</div>
+        <p>A line in 3D space makes angles \(\alpha, \beta, \gamma, \delta\) with the four main diagonals of a cube. What is the value of \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma + \cos^2\delta\)?</p>
+        <ul class="options-list">
+          <li>(A) \(1\)</li>
+          <li>(B) \(\dfrac{4}{3}\)</li>
+          <li>(C) \(\dfrac{8}{3}\)</li>
+          <li>(D) \(2\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (B) \(\dfrac{4}{3}\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Place the cube in the first octant with vertices \((0,0,0)\) to \((a,a,a)\). The four main diagonals have direction cosines \(\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\), \(\left(-\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\), \(\left(\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\), and \(\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}\right)\). Let the line have DCs \((l, m, n)\) with \(l^2 + m^2 + n^2 = 1\). Then:
+          \[\cos^2\alpha + \cos^2\beta + \cos^2\gamma + \cos^2\delta = \frac{(l+m+n)^2 + (-l+m+n)^2 + (l-m+n)^2 + (l+m-n)^2}{3}\]
+          Expanding and cancelling cross terms yields \(\dfrac{4(l^2 + m^2 + n^2)}{3} = \dfrac{4}{3}\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 1 | प्रकार: एकल-सही (SCQ) | कठिनाई: मध्यम</div>
+        <p>त्रिविमीय अंतरिक्ष में एक रेखा एक घन के चार मुख्य विकर्णों के साथ \(\alpha, \beta, \gamma, \delta\) कोण बनाती है। \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma + \cos^2\delta\) का मान क्या है?</p>
+        <ul class="options-list">
+          <li>(A) \(1\)</li>
+          <li>(B) \(\dfrac{4}{3}\)</li>
+          <li>(C) \(\dfrac{8}{3}\)</li>
+          <li>(D) \(2\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (B) \(\dfrac{4}{3}\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> घन को प्रथम अष्टांश में \((0,0,0)\) से \((a,a,a)\) शीर्षों के साथ रखें। चार मुख्य विकर्णों के दिक्-कोसाइन \(\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\), \(\left(-\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\), \(\left(\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right)\), और \(\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}\right)\) हैं। मान लें रेखा के DCs \((l, m, n)\) हैं जहाँ \(l^2 + m^2 + n^2 = 1\)। तब:
+          \[\cos^2\alpha + \cos^2\beta + \cos^2\gamma + \cos^2\delta = \frac{(l+m+n)^2 + (-l+m+n)^2 + (l-m+n)^2 + (l+m-n)^2}{3}\]
+          विस्तार करने और क्रॉस पदों को निरस्त करने पर \(\dfrac{4(l^2 + m^2 + n^2)}{3} = \dfrac{4}{3}\) प्राप्त होता है।
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 2 | Type: Numerical Value (NVQ) | Difficulty: Easy</div>
+        <p>A ray \(OP\) starting from the origin \(O\) makes an angle of \(60^\circ\) with the positive \(x\)-axis, \(45^\circ\) with the positive \(y\)-axis, and an obtuse angle \(\gamma\) with the positive \(z\)-axis. If \(|OP| = 12\), find the \(z\)-coordinate of \(P\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: \(-6\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> The direction cosines satisfy \(\cos^2 60^\circ + \cos^2 45^\circ + \cos^2\gamma = 1\):
+          \[\left(\frac{1}{2}\right)^2 + \left(\frac{1}{\sqrt{2}}\right)^2 + \cos^2\gamma = 1 \implies \frac{1}{4} + \frac{1}{2} + \cos^2\gamma = 1 \implies \cos^2\gamma = \frac{1}{4}\]
+          Since \(\gamma\) is obtuse, \(\cos\gamma = -\frac{1}{2}\). Thus, the \(z\)-coordinate of \(P\) is \(|OP|\cos\gamma = 12\left(-\frac{1}{2}\right) = -6\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 2 | प्रकार: संख्यात्मक मान (NVQ) | कठिनाई: सरल</div>
+        <p>मूल बिंदु \(O\) से प्रारंभ होने वाली एक किरण \(OP\) धनात्मक \(x\)-अक्ष से \(60^\circ\), धनात्मक \(y\)-अक्ष से \(45^\circ\), और धनात्मक \(z\)-अक्ष से एक अधिक कोण \(\gamma\) बनाती है। यदि \(|OP| = 12\) है, तो \(P\) का \(z\)-निर्देशांक ज्ञात कीजिए।</p>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: \(-6\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> दिक्-कोसाइन \(\cos^2 60^\circ + \cos^2 45^\circ + \cos^2\gamma = 1\) को संतुष्ट करते हैं:
+          \[\left(\frac{1}{2}\right)^2 + \left(\frac{1}{\sqrt{2}}\right)^2 + \cos^2\gamma = 1 \implies \frac{1}{4} + \frac{1}{2} + \cos^2\gamma = 1 \implies \cos^2\gamma = \frac{1}{4}\]
+          चूँकि \(\gamma\) अधिक कोण है, \(\cos\gamma = -\frac{1}{2}\)। अतः \(P\) का \(z\)-निर्देशांक \(|OP|\cos\gamma = 12\left(-\frac{1}{2}\right) = -6\) है।
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1,2">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 3 | Type: Multiple-Correct (MSQ) | Difficulty: Medium</div>
+        <p>Consider the points \(A(2, -1, 3)\), \(B(4, 3, 1)\), and \(C(1, 1, 5)\). Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) The direction cosines of line \(AB\) are \(\pm\left(\dfrac{1}{3},\; \dfrac{2}{3},\; -\dfrac{2}{3}\right)\).</li>
+          <li>(B) The length of segment \(AB\) is \(2\sqrt{6}\).</li>
+          <li>(C) The \(xy\)-plane divides segment \(AB\) externally in the ratio \(3 : 1\).</li>
+          <li>(D) The foot of the perpendicular from \(C\) onto line \(AB\) is \((3, 1, 2)\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (B), (C)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong>
+          <ul>
+            <li><strong>(A) &amp; (B):</strong> \(\overrightarrow{AB} = (2, 4, -2)\), so \(|AB| = \sqrt{24} = 2\sqrt{6}\). The direction cosines are \(\pm\left(\frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}, -\frac{1}{\sqrt{6}}\right)\). Thus (A) is false and (B) is true.</li>
+            <li><strong>(C):</strong> The \(xy\)-plane (\(z = 0\)) divides \(AB\) in the ratio \(-z_A : z_B = -3 : 1\), which is \(3 : 1\) externally. Thus (C) is true.</li>
+            <li><strong>(D):</strong> \(\overrightarrow{AC} = (-1, 2, 2)\). The parameter for the foot of the perpendicular from \(C\) onto \(AB\) is \(t = \frac{\overrightarrow{AC}\cdot\overrightarrow{AB}}{|\overrightarrow{AB}|^2} = \frac{-2+8-4}{24} = \frac{1}{12}\), giving \(\left(\frac{13}{6}, -\frac{2}{3}, \frac{17}{6}\right) \neq (3, 1, 2)\). Thus (D) is false.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 3 | प्रकार: बहु-सही (MSQ) | कठिनाई: मध्यम</div>
+        <p>बिंदुओं \(A(2, -1, 3)\), \(B(4, 3, 1)\), और \(C(1, 1, 5)\) पर विचार कीजिए। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+        <ul class="options-list">
+          <li>(A) रेखा \(AB\) के दिक्-कोसाइन \(\pm\left(\dfrac{1}{3},\; \dfrac{2}{3},\; -\dfrac{2}{3}\right)\) हैं।</li>
+          <li>(B) रेखाखंड \(AB\) की लंबाई \(2\sqrt{6}\) है।</li>
+          <li>(C) \(xy\)-समतल रेखाखंड \(AB\) को \(3 : 1\) के अनुपात में बाह्य रूप से विभाजित करता है।</li>
+          <li>(D) \(C\) से रेखा \(AB\) पर डाले गए लंब का पाद \((3, 1, 2)\) है।</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (B), (C)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong>
+          <ul>
+            <li><strong>(A) और (B):</strong> \(\overrightarrow{AB} = (2, 4, -2)\), अतः \(|AB| = \sqrt{4 + 16 + 4} = \sqrt{24} = 2\sqrt{6}\)। \((2, 4, -2)\) को \(2\sqrt{6}\) से भाग देने पर \(\pm\left(\frac{1}{\sqrt{6}},\; \frac{2}{\sqrt{6}},\; -\frac{1}{\sqrt{6}}\right)\) प्राप्त होता है। अतः (B) सत्य है, जबकि (A) असत्य है।</li>
+            <li><strong>(C):</strong> \(xy\)-समतल (\(z = 0\)) रेखाखंड \(AB\) को \(-z_A : z_B = -3 : 1\) अर्थात् \(3 : 1\) के अनुपात में बाह्य रूप से विभाजित करता है। अतः (C) सत्य है।</li>
+            <li><strong>(D):</strong> \(\overrightarrow{AC} = (-1, 2, 2)\) है। \(C\) से \(AB\) पर लंबपाद के लिए प्राचल \(t = \frac{\overrightarrow{AC}\cdot\overrightarrow{AB}}{|\overrightarrow{AB}|^2} = \frac{-2+8-4}{24} = \frac{1}{12}\) है, जिससे \(\left(\frac{13}{6}, -\frac{2}{3}, \frac{17}{6}\right) \neq (3, 1, 2)\) मिलता है। अतः (D) असत्य है।</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 4 | Type: Single-Correct (SCQ) | Difficulty: Medium</div>
+        <p>A variable plane passes through a fixed point \((a, b, c)\) (where \(a, b, c \neq 0\)) and meets the coordinate axes at \(A, B,\) and \(C\). What is the locus of the centroid of the tetrahedron \(OABC\), where \(O\) is the origin?</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 1\)</li>
+          <li>(B) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 3\)</li>
+          <li>(C) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 4\)</li>
+          <li>(D) \(\dfrac{x}{a} + \dfrac{y}{b} + \dfrac{z}{c} = 4\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (C) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 4\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Let the variable plane be \(\frac{x}{\alpha} + \frac{y}{\beta} + \frac{z}{\gamma} = 1\), meeting the axes at \(A(\alpha, 0, 0)\), \(B(0, \beta, 0)\), and \(C(0, 0, \gamma)\). Since it passes through \((a, b, c)\), we have \(\frac{a}{\alpha} + \frac{b}{\beta} + \frac{c}{\gamma} = 1\). The centroid \((x, y, z)\) of tetrahedron \(OABC\) is:
+          \[x = \frac{0 + \alpha + 0 + 0}{4} = \frac{\alpha}{4}, \quad y = \frac{\beta}{4}, \quad z = \frac{\gamma}{4}\]
+          Substituting \(\alpha = 4x, \beta = 4y, \gamma = 4z\) gives \(\dfrac{a}{4x} + \dfrac{b}{4y} + \dfrac{c}{4z} = 1 \implies \dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 4\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 4 | प्रकार: एकल-सही (SCQ) | कठिनाई: मध्यम</div>
+        <p>एक चर समतल एक नियत बिंदु \((a, b, c)\) (जहाँ \(a, b, c \neq 0\)) से गुजरता है और निर्देशांक अक्षों को \(A, B,\) और \(C\) पर मिलता है। चतुष्फलक \(OABC\) के केंद्रक का बिंदुपथ क्या है, जहाँ \(O\) मूल बिंदु है?</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 1\)</li>
+          <li>(B) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 3\)</li>
+          <li>(C) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 4\)</li>
+          <li>(D) \(\dfrac{x}{a} + \dfrac{y}{b} + \dfrac{z}{c} = 4\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (C) \(\dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 4\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> मान लें चर समतल \(\frac{x}{\alpha} + \frac{y}{\beta} + \frac{z}{\gamma} = 1\) है, जो अक्षों को \(A(\alpha, 0, 0)\), \(B(0, \beta, 0)\), और \(C(0, 0, \gamma)\) पर मिलता है। चूँकि यह \((a, b, c)\) से गुजरता है, इसलिए \(\frac{a}{\alpha} + \frac{b}{\beta} + \frac{c}{\gamma} = 1\)। चतुष्फलक \(OABC\) का केंद्रक \((x, y, z)\) है:
+          \[x = \frac{0 + \alpha + 0 + 0}{4} = \frac{\alpha}{4}, \quad y = \frac{\beta}{4}, \quad z = \frac{\gamma}{4}\]
+          \(\alpha = 4x, \beta = 4y, \gamma = 4z\) रखने पर \(\dfrac{a}{4x} + \dfrac{b}{4y} + \dfrac{c}{4z} = 1 \implies \dfrac{a}{x} + \dfrac{b}{y} + \dfrac{c}{z} = 4\) प्राप्त होता है।
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2,4">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 5 | Type: Numerical Value (NVQ) | Difficulty: Medium</div>
+        <p>A plane passes through the point \((1, -2, 1)\) and is perpendicular to both planes \(2x - 2y + z = 0\) and \(x - y + 2z = 4\). Find the square of the perpendicular distance of this plane from the point \((1, 2, 2)\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: \(8\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> The normal \(\vec{n}\) to the required plane is perpendicular to \((2, -2, 1)\) and \((1, -1, 2)\):
+          \[\vec{n} = (2, -2, 1) \times (1, -1, 2) = (-4 + 1)\hat{i} - (4 - 1)\hat{j} + (-2 + 2)\hat{k} = (-3, -3, 0)\]
+          Taking \(\vec{n}' = (1, 1, 0)\) and point \((1, -2, 1)\), the plane is \(1(x - 1) + 1(y + 2) = 0 \implies x + y + 1 = 0\). The perpendicular distance from \((1, 2, 2)\) is \(d = \frac{|1 + 2 + 1|}{\sqrt{1^2 + 1^2}} = \frac{4}{\sqrt{2}} = 2\sqrt{2}\). Therefore, \(d^2 = 8\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,4">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 5 | प्रकार: संख्यात्मक मान (NVQ) | कठिनाई: मध्यम</div>
+        <p>एक समतल बिंदु \((1, -2, 1)\) से गुजरता है और दोनों समतलों \(2x - 2y + z = 0\) तथा \(x - y + 2z = 4\) के लंबवत है। बिंदु \((1, 2, 2)\) से इस समतल की लंबवत दूरी का वर्ग ज्ञात कीजिए।</p>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: \(8\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> अभीष्ट समतल का अभिलंब \(\vec{n}\), सदिशों \((2, -2, 1)\) और \((1, -1, 2)\) दोनों के लंबवत है:
+          \[\vec{n} = (2, -2, 1) \times (1, -1, 2) = (-4 + 1)\hat{i} - (4 - 1)\hat{j} + (-2 + 2)\hat{k} = (-3, -3, 0)\]
+          \(\vec{n}' = (1, 1, 0)\) और बिंदु \((1, -2, 1)\) लेने पर समतल \(1(x - 1) + 1(y + 2) = 0 \implies x + y + 1 = 0\) है। \((1, 2, 2)\) से लंबवत दूरी \(d = \frac{|1 + 2 + 1|}{\sqrt{1^2 + 1^2}} = \frac{4}{\sqrt{2}} = 2\sqrt{2}\) है। अतः \(d^2 = 8\)।
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2,3">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 6 | Type: Single-Correct (SCQ) | Difficulty: Hard</div>
+        <p>A straight line \(L\) lies in the plane \(x + y + z = 3\), passes through the point \((1, 1, 1)\), and is perpendicular to the line \(\dfrac{x-1}{1} = \dfrac{y-2}{2} = \dfrac{z-3}{3}\). At which point does \(L\) intersect the \(xy\)-plane?</p>
+        <ul class="options-list">
+          <li>(A) \((0, 3, 0)\)</li>
+          <li>(B) \((3, 0, 0)\)</li>
+          <li>(C) \((2, 1, 0)\)</li>
+          <li>(D) \((1, 2, 0)\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A) \((0, 3, 0)\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since \(L\) lies in the plane \(x + y + z = 3\), its direction vector \(\vec{b}\) is perpendicular to the plane's normal \(\vec{n} = (1, 1, 1)\). Since \(L\) is also perpendicular to \((1, 2, 3)\), we have:
+          \[\vec{b} = (1, 1, 1) \times (1, 2, 3) = (3 - 2)\hat{i} - (3 - 1)\hat{j} + (2 - 1)\hat{k} = (1, -2, 1)\]
+          Thus, \(L\) is \((1 + t,\; 1 - 2t,\; 1 + t)\). It meets the \(xy\)-plane (\(z = 0\)) when \(1 + t = 0 \implies t = -1\), giving the point \((0, 3, 0)\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 6 | प्रकार: एकल-सही (SCQ) | कठिनाई: कठिन</div>
+        <p>एक सरल रेखा \(L\) समतल \(x + y + z = 3\) में स्थित है, बिंदु \((1, 1, 1)\) से गुजरती है, और रेखा \(\dfrac{x-1}{1} = \dfrac{y-2}{2} = \dfrac{z-3}{3}\) के लंबवत है। \(L\), \(xy\)-समतल को किस बिंदु पर प्रतिच्छेद करती है?</p>
+        <ul class="options-list">
+          <li>(A) \((0, 3, 0)\)</li>
+          <li>(B) \((3, 0, 0)\)</li>
+          <li>(C) \((2, 1, 0)\)</li>
+          <li>(D) \((1, 2, 0)\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \((0, 3, 0)\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> चूँकि \(L\) समतल \(x + y + z = 3\) में स्थित है, इसका दिशा सदिश \(\vec{b}\) समतल के अभिलंब \(\vec{n} = (1, 1, 1)\) के लंबवत है। चूँकि \(L\), \((1, 2, 3)\) के भी लंबवत है, इसलिए:
+          \[\vec{b} = (1, 1, 1) \times (1, 2, 3) = (3 - 2)\hat{i} - (3 - 1)\hat{j} + (2 - 1)\hat{k} = (1, -2, 1)\]
+          अतः \(L\) पर व्यापक बिंदु \((1 + t,\; 1 - 2t,\; 1 + t)\) है। यह \(xy\)-समतल (\(z = 0\)) से तब मिलती है जब \(1 + t = 0 \implies t = -1\), जिससे बिंदु \((0, 3, 0)\) प्राप्त होता है।
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,3">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 7 | Type: Single-Correct (SCQ) | Difficulty: Medium</div>
+        <p>The plane \(x - y + z = 0\) is rotated about its line of intersection with the plane \(x + y - z = 2\) through an angle of \(90^\circ\). What is the equation of the plane in its new position?</p>
+        <ul class="options-list">
+          <li>(A) \(2x + y - z - 3 = 0\)</li>
+          <li>(B) \(2x - y + z - 3 = 0\)</li>
+          <li>(C) \(x + 2y - z - 3 = 0\)</li>
+          <li>(D) \(2x + y + z - 3 = 0\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(2x + y - z - 3 = 0\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Any plane passing through the line of intersection of the two planes belongs to the family:
+          \[(x - y + z) + \lambda(x + y - z - 2) = 0 \implies (1+\lambda)x + (\lambda-1)y + (1-\lambda)z - 2\lambda = 0\]
+          Since the new plane is perpendicular to \(x - y + z = 0\), the dot product of their normals is zero:
+          \[(1+\lambda)(1) + (\lambda-1)(-1) + (1-\lambda)(1) = 0 \implies 1 + \lambda - \lambda + 1 + 1 - \lambda = 0 \implies \lambda = 3\]
+          Substituting \(\lambda = 3\) gives \(4x + 2y - 2z - 6 = 0 \implies 2x + y - z - 3 = 0\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 7 | प्रकार: एकल-सही (SCQ) | कठिनाई: मध्यम</div>
+        <p>समतल \(x - y + z = 0\) को समतल \(x + y - z = 2\) के साथ इसकी प्रतिच्छेदन रेखा के परितः \(90^\circ\) के कोण से घुमाया जाता है। नई स्थिति में समतल का समीकरण क्या है?</p>
+        <ul class="options-list">
+          <li>(A) \(2x + y - z - 3 = 0\)</li>
+          <li>(B) \(2x - y + z - 3 = 0\)</li>
+          <li>(C) \(x + 2y - z - 3 = 0\)</li>
+          <li>(D) \(2x + y + z - 3 = 0\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(2x + y - z - 3 = 0\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> दोनों समतलों की प्रतिच्छेदन रेखा से गुजरने वाला कोई भी समतल निम्नलिखित निकाय से संबंधित है:
+          \[(x - y + z) + \lambda(x + y - z - 2) = 0 \implies (1+\lambda)x + (\lambda-1)y + (1-\lambda)z - 2\lambda = 0\]
+          चूँकि नया समतल \(x - y + z = 0\) के लंबवत है, उनके अभिलंबों का अदिश गुणनफल शून्य होगा:
+          \[(1+\lambda)(1) + (\lambda-1)(-1) + (1-\lambda)(1) = 0 \implies 1 + \lambda - \lambda + 1 + 1 - \lambda = 0 \implies \lambda = 3\]
+          \(\lambda = 3\) रखने पर \(4x + 2y - 2z - 6 = 0 \implies 2x + y - z - 3 = 0\) प्राप्त होता है।
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 8 | Type: Multiple-Correct (MSQ) | Difficulty: Hard</div>
+        <p>Consider the two planes \(P_1: 2x - y + 2z = 3\) and \(P_2: 3x + 2y - 6z = 5\). Which of the following statements is/are true?</p>
+        <ul class="options-list">
+          <li>(A) The acute angle \(\theta\) between \(P_1\) and \(P_2\) satisfies \(\cos\theta = \dfrac{8}{21}\).</li>
+          <li>(B) The origin \((0,0,0)\) lies in the acute-angle region between \(P_1\) and \(P_2\).</li>
+          <li>(C) The equation of the plane bisecting the acute angle between \(P_1\) and \(P_2\) is \(5x - 13y + 32z - 6 = 0\).</li>
+          <li>(D) The equation of the plane bisecting the obtuse angle between \(P_1\) and \(P_2\) is \(23x - y - 4z - 36 = 0\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong>
+          <ul>
+            <li><strong>(A):</strong> \(\cos\theta = \frac{|2(3) + (-1)(2) + 2(-6)|}{\sqrt{4+1+4}\sqrt{9+4+36}} = \frac{|-8|}{3 \times 7} = \frac{8}{21}\). True.</li>
+            <li><strong>(B) &amp; (C):</strong> Rewrite with positive constants: \(-2x + y - 2z + 3 = 0\) and \(-3x - 2y + 6z + 5 = 0\). Here \(S = (-2)(-3) + (1)(-2) + (-2)(6) = 6 - 2 - 12 = -8 &lt; 0\), so the origin lies in the <em>acute</em> angle, and the `\(+\)` sign gives the acute-angle bisector:
+            \[\frac{-2x + y - 2z + 3}{3} = \frac{-3x - 2y + 6z + 5}{7} \implies -14x + 7y - 14z + 21 = -9x - 6y + 18z + 15 \implies 5x - 13y + 32z - 6 = 0\]
+            Thus (B) and (C) are true.</li>
+            <li><strong>(D):</strong> Taking the `\(-\)` sign gives \(-14x + 7y - 14z + 21 = 9x + 6y - 18z - 15 \implies 23x - y - 4z - 36 = 0\). True.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 8 | प्रकार: बहु-सही (MSQ) | कठिनाई: कठिन</div>
+        <p>दो समतलों \(P_1: 2x - y + 2z = 3\) और \(P_2: 3x + 2y - 6z = 5\) पर विचार कीजिए। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(P_1\) और \(P_2\) के बीच का न्यून कोण \(\theta\), \(\cos\theta = \dfrac{8}{21}\) को संतुष्ट करता है।</li>
+          <li>(B) मूल बिंदु \((0,0,0)\), \(P_1\) और \(P_2\) के बीच के न्यून-कोण क्षेत्र में स्थित है।</li>
+          <li>(C) \(P_1\) और \(P_2\) के बीच के न्यून कोण को समद्विभाजित करने वाले समतल का समीकरण \(5x - 13y + 32z - 6 = 0\) है।</li>
+          <li>(D) \(P_1\) और \(P_2\) के बीच के अधिक कोण को समद्विभाजित करने वाले समतल का समीकरण \(23x - y - 4z - 36 = 0\) है।</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (C), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong>
+          <ul>
+            <li><strong>(A):</strong> \(\cos\theta = \frac{|2(3) + (-1)(2) + 2(-6)|}{\sqrt{4+1+4}\sqrt{9+4+36}} = \frac{|-8|}{3 \times 7} = \frac{8}{21}\)। सत्य।</li>
+            <li><strong>(B) और (C):</strong> धनात्मक अचरों के साथ लिखने पर: \(-2x + y - 2z + 3 = 0\) और \(-3x - 2y + 6z + 5 = 0\)। यहाँ \(S = (-2)(-3) + (1)(-2) + (-2)(6) = 6 - 2 - 12 = -8 &lt; 0\), अतः मूल बिंदु <em>न्यून</em> कोण में स्थित है, और `\(+\)` चिह्न न्यून-कोण समद्विभाजक देता है:
+            \[\frac{-2x + y - 2z + 3}{3} = \frac{-3x - 2y + 6z + 5}{7} \implies 5x - 13y + 32z - 6 = 0\]
+            अतः (B) और (C) सत्य हैं।</li>
+            <li><strong>(D):</strong> `\(-\)` चिह्न लेने पर \(-14x + 7y - 14z + 21 = 9x + 6y - 18z - 15 \implies 23x - y - 4z - 36 = 0\) प्राप्त होता है। सत्य।</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1,2,3">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 9 | Type: Numerical Value (NVQ) | Difficulty: Medium</div>
+        <p>A line passes through \(A(2, -1, 3)\) and is equally inclined to the three positive coordinate axes. If it intersects the plane \(2x + y - z = 8\) at \(B\), find the value of \(AB^2\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: \(48\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Since the line is equally inclined to the positive axes, its direction ratios are \((1, 1, 1)\). Its equation is \((2 + t,\; -1 + t,\; 3 + t)\). Substituting into the plane \(2x + y - z = 8\):
+          \[2(2 + t) + (-1 + t) - (3 + t) = 8 \implies 2t = 8 \implies t = 4\]
+          Thus \(B = (6, 3, 7)\), and \(AB^2 = (6 - 2)^2 + (3 - (-1))^2 + (7 - 3)^2 = 16 + 16 + 16 = 48\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,3">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 9 | प्रकार: संख्यात्मक मान (NVQ) | कठिनाई: मध्यम</div>
+        <p>एक रेखा \(A(2, -1, 3)\) से गुजरती है और तीनों धनात्मक निर्देशांक अक्षों से समान रूप से झुकी हुई है। यदि यह समतल \(2x + y - z = 8\) को \(B\) पर प्रतिच्छेद करती है, तो \(AB^2\) का मान ज्ञात कीजिए।</p>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: \(48\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> चूँकि रेखा धनात्मक अक्षों से समान रूप से झुकी है, इसके दिक्-अनुपात \((1, 1, 1)\) हैं। इसका समीकरण \((2 + t,\; -1 + t,\; 3 + t)\) है। समतल \(2x + y - z = 8\) में रखने पर:
+          \[2(2 + t) + (-1 + t) - (3 + t) = 8 \implies 2t = 8 \implies t = 4\]
+          अतः \(B = (6, 3, 7)\), और \(AB^2 = (6 - 2)^2 + (3 - (-1))^2 + (7 - 3)^2 = 16 + 16 + 16 = 48\)।
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 10 | Type: Single-Correct (SCQ) | Difficulty: Easy</div>
+        <p>What is the perpendicular distance between the parallel planes \(2x - 3y + 6z + 1 = 0\) and \(4x - 6y + 12z - 5 = 0\)?</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{1}{2}\)</li>
+          <li>(B) \(\dfrac{3}{7}\)</li>
+          <li>(C) \(\dfrac{7}{2}\)</li>
+          <li>(D) \(\dfrac{6}{7}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\dfrac{1}{2}\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Match the coefficients of \(x, y, z\) by dividing the second equation by \(2\): \(2x - 3y + 6z - \frac{5}{2} = 0\). Now the distance is:
+          \[d = \frac{|1 - (-5/2)|}{\sqrt{2^2 + (-3)^2 + 6^2}} = \frac{7/2}{\sqrt{4 + 9 + 36}} = \frac{7/2}{7} = \frac{1}{2}\]
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 10 | प्रकार: एकल-सही (SCQ) | कठिनाई: सरल</div>
+        <p>समांतर समतलों \(2x - 3y + 6z + 1 = 0\) और \(4x - 6y + 12z - 5 = 0\) के बीच की लंबवत दूरी क्या है?</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{1}{2}\)</li>
+          <li>(B) \(\dfrac{3}{7}\)</li>
+          <li>(C) \(\dfrac{7}{2}\)</li>
+          <li>(D) \(\dfrac{6}{7}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(\dfrac{1}{2}\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> दूसरे समीकरण को \(2\) से भाग देकर \(x, y, z\) के गुणांकों को समान करें: \(2x - 3y + 6z - \frac{5}{2} = 0\)। अब दूरी:
+          \[d = \frac{|1 - (-5/2)|}{\sqrt{2^2 + (-3)^2 + 6^2}} = \frac{7/2}{\sqrt{4 + 9 + 36}} = \frac{7/2}{7} = \frac{1}{2}\]
+        </div>
+      </article>
+
+      <!-- Q11 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 11 | Type: Multiple-Correct (MSQ) | Difficulty: Hard</div>
+        <p>Let \(Q\) be the foot of the perpendicular from \(A(2, 1, 2)\) onto the plane \(P: x - y + z = 6\), and let \(A'\) be the mirror image of \(A\) in \(P\). Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) The coordinates of \(Q\) are \((3, 0, 3)\).</li>
+          <li>(B) The coordinates of \(A'\) are \((4, -1, 4)\).</li>
+          <li>(C) Point \(A\) and the origin \((0,0,0)\) lie on the same side of plane \(P\).</li>
+          <li>(D) The distance between \(A\) and \(A'\) is \(2\sqrt{3}\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong>
+          <ul>
+            <li><strong>(A) &amp; (B):</strong> Using \(\frac{x-2}{1} = \frac{y-1}{-1} = \frac{z-2}{1} = -\frac{2 - 1 + 2 - 6}{1+1+1} = 1\), we get \(Q = (3, 0, 3)\). Then \(A' = 2Q - A = (4, -1, 4)\). Both (A) and (B) are true.</li>
+            <li><strong>(C):</strong> Let \(L(x,y,z) = x - y + z - 6\). Then \(L(2,1,2) = -3 &lt; 0\) and \(L(0,0,0) = -6 &lt; 0\). Since both have the same sign, \(A\) and the origin lie on the same side of \(P\). True.</li>
+            <li><strong>(D):</strong> \(AA' = \sqrt{(4-2)^2 + (-1-1)^2 + (4-2)^2} = \sqrt{4 + 4 + 4} = 2\sqrt{3}\). True.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 11 | प्रकार: बहु-सही (MSQ) | कठिनाई: कठिन</div>
+        <p>मान लीजिए \(Q\), बिंदु \(A(2, 1, 2)\) से समतल \(P: x - y + z = 6\) पर डाले गए लंब का पाद है, और \(A'\), समतल \(P\) में \(A\) का दर्पण प्रतिबिंब है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(Q\) के निर्देशांक \((3, 0, 3)\) हैं।</li>
+          <li>(B) \(A'\) के निर्देशांक \((4, -1, 4)\) हैं।</li>
+          <li>(C) बिंदु \(A\) और मूल बिंदु \((0,0,0)\) समतल \(P\) के एक ही ओर स्थित हैं।</li>
+          <li>(D) \(A\) और \(A'\) के बीच की दूरी \(2\sqrt{3}\) है।</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (C), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong>
+          <ul>
+            <li><strong>(A) और (B):</strong> \(\frac{x-2}{1} = \frac{y-1}{-1} = \frac{z-2}{1} = -\frac{2 - 1 + 2 - 6}{1+1+1} = 1\) से \(Q = (3, 0, 3)\) प्राप्त होता है। तब \(A' = 2Q - A = (4, -1, 4)\) है। (A) और (B) दोनों सत्य हैं।</li>
+            <li><strong>(C):</strong> मान लें \(L(x,y,z) = x - y + z - 6\)। तब \(L(2,1,2) = -3 &lt; 0\) और \(L(0,0,0) = -6 &lt; 0\)। चूँकि दोनों के चिह्न समान हैं, \(A\) और मूल बिंदु \(P\) के एक ही ओर स्थित हैं। सत्य।</li>
+            <li><strong>(D):</strong> \(AA' = \sqrt{(4-2)^2 + (-1-1)^2 + (4-2)^2} = \sqrt{4 + 4 + 4} = 2\sqrt{3}\)। सत्य।</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q12 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 12 | Type: Numerical Value (NVQ) | Difficulty: Hard</div>
+        <p>If the lines \(\dfrac{x-2}{1} = \dfrac{y-3}{1} = \dfrac{z-4}{-k}\) and \(\dfrac{x-1}{k} = \dfrac{y-4}{2} = \dfrac{z-5}{1}\) are coplanar, find the sum of all possible real values of \(k\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: \(-3\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Here \(\vec{a}_2 - \vec{a}_1 = (1 - 2,\; 4 - 3,\; 5 - 4) = (-1, 1, 1)\), \(\vec{b}_1 = (1, 1, -k)\), and \(\vec{b}_2 = (k, 2, 1)\). For coplanarity:
+          \[\begin{vmatrix} -1 & 1 & 1 \\ 1 & 1 & -k \\ k & 2 & 1 \end{vmatrix} = 0\]
+          Expanding along the first row:
+          \[-1(1 + 2k) - 1(1 + k^2) + 1(2 - k) = 0 \implies -k^2 - 3k = 0 \implies k(k + 3) = 0\]
+          Thus \(k = 0\) or \(k = -3\), so the sum of all possible real values of \(k\) is \(0 + (-3) = -3\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 12 | प्रकार: संख्यात्मक मान (NVQ) | कठिनाई: कठिन</div>
+        <p>यदि रेखाएँ \(\dfrac{x-2}{1} = \dfrac{y-3}{1} = \dfrac{z-4}{-k}\) और \(\dfrac{x-1}{k} = \dfrac{y-4}{2} = \dfrac{z-5}{1}\) समतलीय हैं, तो \(k\) के सभी संभावित वास्तविक मानों का योग ज्ञात कीजिए।</p>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: \(-3\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> यहाँ \(\vec{a}_2 - \vec{a}_1 = (1 - 2,\; 4 - 3,\; 5 - 4) = (-1, 1, 1)\), \(\vec{b}_1 = (1, 1, -k)\), और \(\vec{b}_2 = (k, 2, 1)\) हैं। समतलीयता के लिए:
+          \[\begin{vmatrix} -1 & 1 & 1 \\ 1 & 1 & -k \\ k & 2 & 1 \end{vmatrix} = 0\]
+          पहली पंक्ति के अनुदिश प्रसार करने पर:
+          \[-1(1 + 2k) - 1(1 + k^2) + 1(2 - k) = 0 \implies -k^2 - 3k = 0 \implies k(k + 3) = 0\]
+          अतः \(k = 0\) या \(k = -3\), इसलिए \(k\) के सभी संभावित वास्तविक मानों का योग \(0 + (-3) = -3\) है।
+        </div>
+      </article>
+
+      <!-- Q13 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 13 | Type: Single-Correct (SCQ) | Difficulty: Medium</div>
+        <p>What is the shortest distance between the parallel lines \(\vec{r} = (\hat{i} + 2\hat{j} + 3\hat{k}) + \lambda(2\hat{i} + \hat{j} - 2\hat{k})\) and \(\vec{r} = (3\hat{i} + 3\hat{j} + 2\hat{k}) + \mu(2\hat{i} + \hat{j} - 2\hat{k})\)?</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{\sqrt{5}}{3}\)</li>
+          <li>(B) \(\dfrac{\sqrt{6}}{3}\)</li>
+          <li>(C) \(\dfrac{5}{3}\)</li>
+          <li>(D) \(\sqrt{5}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\dfrac{\sqrt{5}}{3}\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Here \(\vec{a}_2 - \vec{a}_1 = (3-1, 3-2, 2-3) = (2, 1, -1)\) and \(\vec{b} = (2, 1, -2)\) with \(|\vec{b}| = \sqrt{4+1+4} = 3\). Computing the cross product:
+          \[(\vec{a}_2 - \vec{a}_1) \times \vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & 1 & -1 \\ 2 & 1 & -2 \end{vmatrix} = (-2 + 1)\hat{i} - (-4 + 2)\hat{j} + (2 - 2)\hat{k} = (-1, 2, 0)\]
+          Thus, \(d = \dfrac{|(-1, 2, 0)|}{3} = \dfrac{\sqrt{1 + 4}}{3} = \dfrac{\sqrt{5}}{3}\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 13 | प्रकार: एकल-सही (SCQ) | कठिनाई: मध्यम</div>
+        <p>समांतर रेखाओं \(\vec{r} = (\hat{i} + 2\hat{j} + 3\hat{k}) + \lambda(2\hat{i} + \hat{j} - 2\hat{k})\) और \(\vec{r} = (3\hat{i} + 3\hat{j} + 2\hat{k}) + \mu(2\hat{i} + \hat{j} - 2\hat{k})\) के बीच की न्यूनतम दूरी क्या है?</p>
+        <ul class="options-list">
+          <li>(A) \(\dfrac{\sqrt{5}}{3}\)</li>
+          <li>(B) \(\dfrac{\sqrt{6}}{3}\)</li>
+          <li>(C) \(\dfrac{5}{3}\)</li>
+          <li>(D) \(\sqrt{5}\)</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(\dfrac{\sqrt{5}}{3}\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> यहाँ \(\vec{a}_2 - \vec{a}_1 = (3-1, 3-2, 2-3) = (2, 1, -1)\) और \(\vec{b} = (2, 1, -2)\) है, जहाँ \(|\vec{b}| = \sqrt{4+1+4} = 3\)। सदिश गुणनफल:
+          \[(\vec{a}_2 - \vec{a}_1) \times \vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & 1 & -1 \\ 2 & 1 & -2 \end{vmatrix} = (-2 + 1)\hat{i} - (-4 + 2)\hat{j} + (2 - 2)\hat{k} = (-1, 2, 0)\]
+          अतः \(d = \dfrac{|(-1, 2, 0)|}{3} = \dfrac{\sqrt{1 + 4}}{3} = \dfrac{\sqrt{5}}{3}\)।
+        </div>
+      </article>
+
+      <!-- Q14 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="5">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 14 | Type: Numerical Value (NVQ) | Difficulty: Hard</div>
+        <p>Let \(d\) be the shortest distance between the skew lines \(\dfrac{x-1}{2} = \dfrac{y+1}{3} = \dfrac{z}{1}\) and \(\dfrac{x+1}{3} = \dfrac{y-2}{1} = \dfrac{z-2}{-1}\). Find the value of \(10d^2\).</p>
+        <div class="answer-block" data-tutorial-part="answer">Answer: \(9\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong> Here \(\vec{a}_1 = (1, -1, 0)\), \(\vec{b}_1 = (2, 3, 1)\), \(\vec{a}_2 = (-1, 2, 2)\), and \(\vec{b}_2 = (3, 1, -1)\). So \(\vec{a}_2 - \vec{a}_1 = (-2, 3, 2)\), and:
+          \[\vec{b}_1 \times \vec{b}_2 = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & 3 & 1 \\ 3 & 1 & -1 \end{vmatrix} = (-3 - 1)\hat{i} - (-2 - 3)\hat{j} + (2 - 9)\hat{k} = (-4, 5, -7)\]
+          Thus \(|\vec{b}_1 \times \vec{b}_2|^2 = 16 + 25 + 49 = 90\), and \(|(\vec{a}_2 - \vec{a}_1)\cdot(\vec{b}_1 \times \vec{b}_2)| = |(-2)(-4) + 3(5) + 2(-7)| = |8 + 15 - 14| = 9\). Hence \(d^2 = \frac{9^2}{90} = \frac{81}{90} = \frac{9}{10}\), so \(10d^2 = 9\).
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 14 | प्रकार: संख्यात्मक मान (NVQ) | कठिनाई: कठिन</div>
+        <p>मान लीजिए \(d\) विषमतलीय रेखाओं \(\dfrac{x-1}{2} = \dfrac{y+1}{3} = \dfrac{z}{1}\) और \(\dfrac{x+1}{3} = \dfrac{y-2}{1} = \dfrac{z-2}{-1}\) के बीच की न्यूनतम दूरी है। \(10d^2\) का मान ज्ञात कीजिए।</p>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: \(9\)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong> यहाँ \(\vec{a}_1 = (1, -1, 0)\), \(\vec{b}_1 = (2, 3, 1)\), \(\vec{a}_2 = (-1, 2, 2)\), और \(\vec{b}_2 = (3, 1, -1)\) हैं। अतः \(\vec{a}_2 - \vec{a}_1 = (-2, 3, 2)\), और:
+          \[\vec{b}_1 \times \vec{b}_2 = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & 3 & 1 \\ 3 & 1 & -1 \end{vmatrix} = (-3 - 1)\hat{i} - (-2 - 3)\hat{j} + (2 - 9)\hat{k} = (-4, 5, -7)\]
+          इस प्रकार \(|\vec{b}_1 \times \vec{b}_2|^2 = 16 + 25 + 49 = 90\), और \(|(\vec{a}_2 - \vec{a}_1)\cdot(\vec{b}_1 \times \vec{b}_2)| = |(-2)(-4) + 3(5) + 2(-7)| = |8 + 15 - 14| = 9\)। अतः \(d^2 = \frac{9^2}{90} = \frac{81}{90} = \frac{9}{10}\), जिससे \(10d^2 = 9\) प्राप्त होता है।
+        </div>
+      </article>
+
+      <!-- Q15 -->
+      <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="2,3,4,5">
+        <span class="lang-badge lang-en">English</span>
+        <div class="question-meta">Question 15 | Type: Multiple-Correct (MSQ) | Difficulty: Hard</div>
+        <p>Consider two lines \(L_1: \dfrac{x-1}{1} = \dfrac{y}{1} = \dfrac{z-2}{0}\) and \(L_2: \dfrac{x}{0} = \dfrac{y-1}{1} = \dfrac{z}{1}\). Which of the following statements is/are correct?</p>
+        <ul class="options-list">
+          <li>(A) \(L_1\) and \(L_2\) are skew lines.</li>
+          <li>(B) The acute angle between \(L_1\) and \(L_2\) is \(60^\circ\).</li>
+          <li>(C) The shortest distance between \(L_1\) and \(L_2\) is \(\dfrac{4}{\sqrt{3}}\).</li>
+          <li>(D) The plane containing \(L_1\) and parallel to \(L_2\) has equation \(x - y + z - 3 = 0\).</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>Solution:</strong>
+          <ul>
+            <li>Here \(\vec{a}_1 = (1, 0, 2)\), \(\vec{b}_1 = (1, 1, 0)\), \(\vec{a}_2 = (0, 1, 0)\), \(\vec{b}_2 = (0, 1, 1)\).</li>
+            <li><strong>(A) &amp; (C):</strong> \(\vec{a}_2 - \vec{a}_1 = (-1, 1, -2)\) and \(\vec{b}_1 \times \vec{b}_2 = (1, -1, 1)\) with \(|\vec{b}_1 \times \vec{b}_2| = \sqrt{3}\). Then \((\vec{a}_2 - \vec{a}_1)\cdot(\vec{b}_1 \times \vec{b}_2) = -1 - 1 - 2 = -4 \neq 0\), so \(L_1, L_2\) are skew and \(d = \frac{|-4|}{\sqrt{3}} = \frac{4}{\sqrt{3}}\). Both (A) and (C) are true.</li>
+            <li><strong>(B):</strong> \(\cos\theta = \frac{|\vec{b}_1 \cdot \vec{b}_2|}{|\vec{b}_1||\vec{b}_2|} = \frac{|0 + 1 + 0|}{\sqrt{2}\sqrt{2}} = \frac{1}{2} \implies \theta = 60^\circ\). True.</li>
+            <li><strong>(D):</strong> The plane containing \(L_1\) and parallel to \(L_2\) has normal \(\vec{n} = \vec{b}_1 \times \vec{b}_2 = (1, -1, 1)\) and passes through \((1, 0, 2)\): \(1(x - 1) - 1(y - 0) + 1(z - 2) = 0 \implies x - y + z - 3 = 0\). True.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3,4,5">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <div class="question-meta">प्रश्न 15 | प्रकार: बहु-सही (MSQ) | कठिनाई: कठिन</div>
+        <p>दो रेखाओं \(L_1: \dfrac{x-1}{1} = \dfrac{y}{1} = \dfrac{z-2}{0}\) और \(L_2: \dfrac{x}{0} = \dfrac{y-1}{1} = \dfrac{z}{1}\) पर विचार कीजिए। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+        <ul class="options-list">
+          <li>(A) \(L_1\) और \(L_2\) विषमतलीय रेखाएँ हैं।</li>
+          <li>(B) \(L_1\) और \(L_2\) के बीच का न्यून कोण \(60^\circ\) है।</li>
+          <li>(C) \(L_1\) और \(L_2\) के बीच की न्यूनतम दूरी \(\dfrac{4}{\sqrt{3}}\) है।</li>
+          <li>(D) \(L_1\) को अंतर्विष्ट करने वाले और \(L_2\) के समांतर समतल का समीकरण \(x - y + z - 3 = 0\) है।</li>
+        </ul>
+        <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (C), (D)</div>
+        <div class="solution-block" data-tutorial-part="solution">
+          <strong>हल:</strong>
+          <ul>
+            <li>यहाँ \(\vec{a}_1 = (1, 0, 2)\), \(\vec{b}_1 = (1, 1, 0)\), \(\vec{a}_2 = (0, 1, 0)\), \(\vec{b}_2 = (0, 1, 1)\) हैं।</li>
+            <li><strong>(A) और (C):</strong> \(\vec{a}_2 - \vec{a}_1 = (-1, 1, -2)\) और \(\vec{b}_1 \times \vec{b}_2 = (1, -1, 1)\), जहाँ \(|\vec{b}_1 \times \vec{b}_2| = \sqrt{3}\)। तब \((\vec{a}_2 - \vec{a}_1)\cdot(\vec{b}_1 \times \vec{b}_2) = -1 - 1 - 2 = -4 \neq 0\), अतः \(L_1, L_2\) विषमतलीय हैं और \(d = \frac{|-4|}{\sqrt{3}} = \frac{4}{\sqrt{3}}\) है। (A) और (C) दोनों सत्य हैं।</li>
+            <li><strong>(B):</strong> \(\cos\theta = \frac{|\vec{b}_1 \cdot \vec{b}_2|}{|\vec{b}_1||\vec{b}_2|} = \frac{|0 + 1 + 0|}{\sqrt{2}\sqrt{2}} = \frac{1}{2} \implies \theta = 60^\circ\)। सत्य।</li>
+            <li><strong>(D):</strong> \(L_1\) को अंतर्विष्ट करने वाले और \(L_2\) के समांतर समतल का अभिलंब \(\vec{n} = \vec{b}_1 \times \vec{b}_2 = (1, -1, 1)\) है और यह \((1, 0, 2)\) से गुजरता है: \(1(x - 1) - 1(y - 0) + 1(z - 2) = 0 \implies x - y + z - 3 = 0\)। सत्य।</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 5: COMMON PITFALLS & REVISION RECAP -->
+    <section>
+      <h2>5. Common Pitfalls and Concise Revision Recap<br>5. सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति सारांश</h2>
+
+      <div class="card card-en">
+        <span class="lang-badge lang-en">English</span>
+        <h3>Common Pitfalls to Avoid</h3>
+        <ul>
+          <li><strong>Confusing \(\sin\theta\) and \(\cos\theta\) for angles:</strong> Line–line and plane–plane angles use \(\cos\theta\), whereas the line–plane angle uses \(\sin\theta\).</li>
+          <li><strong>Unnormalized symmetric line equations:</strong> Never read DRs directly from \(\frac{2x-1}{3} = \frac{4-y}{2}\); always rewrite with \(+1\) coefficients on \(x, y, z\).</li>
+          <li><strong>Mismatched coefficients in parallel planes:</strong> Before applying \(\frac{|d_1 - d_2|}{\sqrt{a^2+b^2+c^2}}\), ensure \((a, b, c)\) are identical in both plane equations.</li>
+          <li><strong>Applying the skew-line formula to parallel lines:</strong> If \(\vec{b}_1 \times \vec{b}_2 = \vec{0}\), switch immediately to \(\frac{|(\vec{a}_2 - \vec{a}_1)\times \vec{b}|}{|\vec{b}|}\).</li>
+        </ul>
+        <h3>Concise Revision Recap</h3>
+        <ul>
+          <li>\(l^2 + m^2 + n^2 = 1\); projection of \(\overrightarrow{PQ}\) on \(\hat{u}\) is \(|\overrightarrow{PQ}\cdot\hat{u}|\).</li>
+          <li>Line: \(\vec{r} = \vec{a} + \lambda\vec{b}\); Plane: \((\vec{r}-\vec{a})\cdot\vec{n} = 0\); Family of planes: \(P_1 + \lambda P_2 = 0\).</li>
+          <li>Distance from \((x_1, y_1, z_1)\) to \(ax+by+cz+d=0\): \(\frac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}\).</li>
+          <li>Coplanarity of lines: \([\vec{a}_2 - \vec{a}_1\;\; \vec{b}_1\;\; \vec{b}_2] = 0\).</li>
+          <li>Shortest distance (skew): \(\frac{|(\vec{a}_2 - \vec{a}_1)\cdot(\vec{b}_1 \times \vec{b}_2)|}{|\vec{b}_1 \times \vec{b}_2|}\).</li>
+        </ul>
+      </div>
+
+      <div class="card card-hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+        <ul>
+          <li><strong>कोणों के लिए \(\sin\theta\) और \(\cos\theta\) में भ्रम:</strong> रेखा–रेखा और समतल–समतल के कोणों में \(\cos\theta\) का उपयोग होता है, जबकि रेखा–समतल कोण में \(\sin\theta\) का उपयोग होता है।</li>
+          <li><strong>अमानकीकृत सममित रेखा समीकरण:</strong> \(\frac{2x-1}{3} = \frac{4-y}{2}\) से सीधे DRs न पढ़ें; सदैव \(x, y, z\) के गुणांक \(+1\) बनाकर पुनः लिखें।</li>
+          <li><strong>समांतर समतलों में असमान गुणांक:</strong> \(\frac{|d_1 - d_2|}{\sqrt{a^2+b^2+c^2}}\) लगाने से पहले सुनिश्चित करें कि दोनों समतल समीकरणों में \((a, b, c)\) समान हों।</li>
+          <li><strong>समांतर रेखाओं पर विषमतलीय सूत्र का प्रयोग:</strong> यदि \(\vec{b}_1 \times \vec{b}_2 = \vec{0}\) हो, तो तुरंत \(\frac{|(\vec{a}_2 - \vec{a}_1)\times \vec{b}|}{|\vec{b}|}\) का उपयोग करें।</li>
+        </ul>
+        <h3>संक्षिप्त पुनरावृत्ति सारांश</h3>
+        <ul>
+          <li>\(l^2 + m^2 + n^2 = 1\); \(\hat{u}\) पर \(\overrightarrow{PQ}\) का प्रक्षेप \(|\overrightarrow{PQ}\cdot\hat{u}|\) है।</li>
+          <li>रेखा: \(\vec{r} = \vec{a} + \lambda\vec{b}\); समतल: \((\vec{r}-\vec{a})\cdot\vec{n} = 0\); समतलों का निकाय: \(P_1 + \lambda P_2 = 0\)।</li>
+          <li>\((x_1, y_1, z_1)\) से \(ax+by+cz+d=0\) की दूरी: \(\frac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}\)।</li>
+          <li>रेखाओं की समतलीयता: \([\vec{a}_2 - \vec{a}_1\;\; \vec{b}_1\;\; \vec{b}_2] = 0\)।</li>
+          <li>न्यूनतम दूरी (विषमतलीय): \(\frac{|(\vec{a}_2 - \vec{a}_1)\cdot(\vec{b}_1 \times \vec{b}_2)|}{|\vec{b}_1 \times \vec{b}_2|}\)।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 6: COVERAGE CHECKLIST -->
+    <section>
+      <h2>6. Syllabus Coverage Checklist<br>6. पाठ्यक्रम कवरेज जाँच-सूची</h2>
+
+      <div class="card card-en">
+        <span class="lang-badge lang-en">English</span>
+        <table>
+          <thead>
+            <tr>
+              <th>Syllabus Item &amp; Individual Concept</th>
+              <th>Teaching Section</th>
+              <th>Worked Examples &amp; Practice Questions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1a. Distance &amp; Section Formula in 3D</td>
+              <td>Section 2.1 (c1)</td>
+              <td>Q3, Q9</td>
+            </tr>
+            <tr>
+              <td>1b. Direction Cosines &amp; Direction Ratios</td>
+              <td>Section 2.2 (c2)</td>
+              <td>Example 1; Q1, Q2, Q3, Q9</td>
+            </tr>
+            <tr>
+              <td>2a. Equations of Straight Lines</td>
+              <td>Section 2.3 (c3)</td>
+              <td>Example 2, 5; Q3, Q6, Q9, Q15</td>
+            </tr>
+            <tr>
+              <td>2b. Equations of Planes &amp; Family of Planes</td>
+              <td>Section 2.4 (c4)</td>
+              <td>Example 2, 5; Q4, Q5, Q6, Q7, Q15</td>
+            </tr>
+            <tr>
+              <td>3a. Angle Between Two Lines</td>
+              <td>Section 2.5 (c5)</td>
+              <td>Q6, Q15</td>
+            </tr>
+            <tr>
+              <td>3b. Angle Between Two Planes &amp; Bisector Planes</td>
+              <td>Section 2.5 (c5)</td>
+              <td>Example 3(b); Q7, Q8</td>
+            </tr>
+            <tr>
+              <td>3c. Angle Between a Line and a Plane</td>
+              <td>Section 2.5 (c5)</td>
+              <td>Example 3(a); Q9</td>
+            </tr>
+            <tr>
+              <td>4a. Distance of a Point from a Plane, Foot &amp; Image</td>
+              <td>Section 2.6 (c6)</td>
+              <td>Example 4; Q5, Q10, Q11</td>
+            </tr>
+            <tr>
+              <td>4b. Skew and Coplanar Lines</td>
+              <td>Section 2.6 (c6)</td>
+              <td>Example 5; Q12, Q15</td>
+            </tr>
+            <tr>
+              <td>5. Shortest Distance Between Two Lines (Skew &amp; Parallel)</td>
+              <td>Section 2.7 (c7)</td>
+              <td>Example 6; Q13, Q14, Q15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card-hi">
+        <span class="lang-badge lang-hi">Hindi (हिन्दी)</span>
+        <table>
+          <thead>
+            <tr>
+              <th>पाठ्यक्रम मद और व्यक्तिगत अवधारणा</th>
+              <th>शिक्षण अनुभाग</th>
+              <th>हल किए गए उदाहरण और अभ्यास प्रश्न</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1a. त्रिविमीय अंतरिक्ष में दूरी एवं विभाजन सूत्र</td>
+              <td>अनुभाग 2.1 (c1)</td>
+              <td>प्रश्न 3, प्रश्न 9</td>
+            </tr>
+            <tr>
+              <td>1b. दिक्-कोसाइन एवं दिक्-अनुपात</td>
+              <td>अनुभाग 2.2 (c2)</td>
+              <td>उदाहरण 1; प्रश्न 1, प्रश्न 2, प्रश्न 3, प्रश्न 9</td>
+            </tr>
+            <tr>
+              <td>2a. सरल रेखाओं के समीकरण</td>
+              <td>अनुभाग 2.3 (c3)</td>
+              <td>उदाहरण 2, 5; प्रश्न 3, प्रश्न 6, प्रश्न 9, प्रश्न 15</td>
+            </tr>
+            <tr>
+              <td>2b. समतलों के समीकरण एवं समतलों का निकाय</td>
+              <td>अनुभाग 2.4 (c4)</td>
+              <td>उदाहरण 2, 5; प्रश्न 4, प्रश्न 5, प्रश्न 6, प्रश्न 7, प्रश्न 15</td>
+            </tr>
+            <tr>
+              <td>3a. दो रेखाओं के बीच का कोण</td>
+              <td>अनुभाग 2.5 (c5)</td>
+              <td>प्रश्न 6, प्रश्न 15</td>
+            </tr>
+            <tr>
+              <td>3b. दो समतलों के बीच का कोण एवं समद्विभाजक समतल</td>
+              <td>अनुभाग 2.5 (c5)</td>
+              <td>उदाहरण 3(b); प्रश्न 7, प्रश्न 8</td>
+            </tr>
+            <tr>
+              <td>3c. रेखा और समतल के बीच का कोण</td>
+              <td>अनुभाग 2.5 (c5)</td>
+              <td>उदाहरण 3(a); प्रश्न 9</td>
+            </tr>
+            <tr>
+              <td>4a. बिंदु से समतल की दूरी, लंबपाद एवं प्रतिबिंब</td>
+              <td>अनुभाग 2.6 (c6)</td>
+              <td>उदाहरण 4; प्रश्न 5, प्रश्न 10, प्रश्न 11</td>
+            </tr>
+            <tr>
+              <td>4b. विषमतलीय एवं समतलीय रेखाएँ</td>
+              <td>अनुभाग 2.6 (c6)</td>
+              <td>उदाहरण 5; प्रश्न 12, प्रश्न 15</td>
+            </tr>
+            <tr>
+              <td>5. दो रेखाओं के बीच की न्यूनतम दूरी (विषमतलीय एवं समांतर)</td>
+              <td>अनुभाग 2.7 (c7)</td>
+              <td>उदाहरण 6; प्रश्न 13, प्रश्न 14, प्रश्न 15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

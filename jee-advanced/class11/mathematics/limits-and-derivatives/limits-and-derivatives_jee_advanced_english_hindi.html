@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limits and Derivatives (JEE Advanced) — Bilingual Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', 'Kohinoor Devanagari', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      color: #0F172A;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 10px;
+      margin: 0 0 18px 0;
+      break-after: avoid;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      margin: 32px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #CBD5E1;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #0D9488;
+      margin: 14px 0 6px 0;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+    }
+
+    .badge-hi {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+    }
+
+    .meta-box, .concept-card, .example-card, .question-card, .recap-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .concept-card {
+      border-left: 5px solid #2563EB;
+    }
+
+    .example-card {
+      border-left: 5px solid #0D9488;
+    }
+
+    .question-card {
+      border-left: 5px solid #475569;
+    }
+
+    .card-hi {
+      background-color: #F0FDFA;
+    }
+
+    .formula-box {
+      background-color: #FFFFFF;
+      border: 1px solid #94A3B8;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .warning-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #DC2626;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .svg-box {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+      max-width: 100%;
+      break-inside: avoid;
+    }
+
+    .svg-box svg {
+      max-width: 640px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      background-color: #FFFFFF;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 6px;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-block {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 5px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .solution-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
+
+    .q-meta {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+
+      main {
+        max-width: 100%;
+      }
+
+      .meta-box, .concept-card, .example-card, .question-card, .recap-card {
+        background-color: #FFFFFF;
+        border-color: #64748B;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+
+      .card-hi {
+        background-color: #FFFFFF;
+      }
+
+      .question-card, .example-card, .svg-box, .formula-box, .warning-box {
+        break-inside: avoid;
+      }
+
+      h1, h2, h3, h4 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <!-- ==================== SECTION 1: TITLE & OVERVIEW ==================== -->
+  <section class="meta-box" lang="en">
+    <span class="lang-badge badge-en">English</span>
+    <h1>Limits and Derivatives — JEE Advanced Tutorial</h1>
+    <p><strong>Exam Context &amp; Scope:</strong> In JEE Advanced, the rigorous study of limits at real numbers and L'Hospital's rule forms the bedrock of Differential Calculus. Questions frequently test subtle neighborhood behavior, one-sided limits involving modulus or greatest integer functions, indeterminate forms, series expansions, Squeeze Theorem arguments, and the exact conditions under which L'Hospital's rule succeeds or fails. Following the chapter scope, this tutorial focuses on: <strong>(1) Limits of functions at real numbers</strong> and <strong>(2) L'Hospital's rule for evaluating limits</strong>. Standard derivatives are summarized briefly only as prerequisites for L'Hospital's rule.</p>
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Understand the deleted neighborhood and formal \(\varepsilon\text{--}\delta\) meaning of \(\lim_{x \to a} f(x) = L\), along with left-hand and right-hand limits.</li>
+      <li>Evaluate algebraic, trigonometric, exponential, logarithmic, and \(1^\infty\) limits using standard results, Squeeze Theorem, and Maclaurin expansions.</li>
+      <li>Apply L'Hospital's rule accurately to \(0/0\) and \(\infty/\infty\) forms (and reducible forms), while recognizing its hypotheses and failure modes.</li>
+      <li>Avoid classic traps such as blind composite-limit substitution and invalid repeated differentiation.</li>
+    </ul>
+    <h4>Brief Prerequisites</h4>
+    <p>Factorisation, rationalisation of surds, basic trigonometric identities, properties of \(|x|\) and \(\lfloor x \rfloor\) (greatest integer function), and derivatives of elementary functions (for L'Hospital's rule).</p>
+  </section>
+
+  <section class="meta-box card-hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी</span>
+    <h2>सीमाएँ और अवकलज (Limits and Derivatives) — JEE Advanced ट्यूटोरियल</h2>
+    <p><strong>परीक्षा संदर्भ एवं पाठ्यक्रम सीमा:</strong> JEE Advanced में वास्तविक संख्याओं पर फलनों की सीमाओं और L'Hospital नियम का गहन अध्ययन अवकलन गणित (Differential Calculus) की नींव है। परीक्षा में प्रायः सामीप्य (neighborhood) व्यवहार, मापांक या महत्तम पूर्णांक फलन वाली एकपक्षीय सीमाओं, अनिर्धार्य रूपों (indeterminate forms), श्रेणी प्रसार, सैंडविच प्रमेय (Squeeze Theorem), तथा L'Hospital नियम के लागू होने और विफल होने की सटीक शर्तों पर प्रश्न पूछे जाते हैं। निर्धारित पाठ्यक्रम के अनुसार यह ट्यूटोरियल मुख्यतः दो विषयों पर केंद्रित है: <strong>(1) वास्तविक संख्याओं पर फलनों की सीमाएँ</strong> और <strong>(2) सीमाओं के मूल्यांकन हेतु L'Hospital का नियम</strong>। मानक अवकलजों को केवल L'Hospital नियम की पूर्व-आवश्यकता के रूप में संक्षेप में दिया गया है।</p>
+    <h4>अधिगम उद्देश्य</h4>
+    <ul>
+      <li>निष्कासित सामीप्य (deleted neighborhood) तथा \(\lim_{x \to a} f(x) = L\) की औपचारिक \(\varepsilon\text{--}\delta\) परिभाषा, वाम-पक्षीय (LHL) एवं दक्षिण-पक्षीय (RHL) सीमाओं को समझना।</li>
+      <li>मानक परिणामों, सैंडविच प्रमेय और मैक्लॉरिन प्रसार की सहायता से बीजीय, त्रिकोणमितीय, चरघातांकी, लघुगणकीय और \(1^\infty\) रूप की सीमाओं का मान ज्ञात करना।</li>
+      <li>\(0/0\) तथा \(\infty/\infty\) रूपों (और इनमें परिवर्तनीय रूपों) पर L'Hospital नियम का सही प्रयोग करना तथा इसकी शर्तों व विफलता की स्थितियों को पहचानना।</li>
+      <li>संयुक्त फलन सीमा प्रतिस्थापन और अमान्य क्रमिक अवकलन जैसी सामान्य त्रुटियों से बचना।</li>
+    </ul>
+    <h4>संक्षिप्त पूर्व-आवश्यकताएँ</h4>
+    <p>गुणनखंडन, करणियों का परिमेयीकरण, मूलभूत त्रिकोणमितीय सर्वसमिकाएँ, \(|x|\) एवं \(\lfloor x \rfloor\) (महत्तम पूर्णांक फलन) के गुणधर्म, तथा प्रारंभिक फलनों के अवकलज (L'Hospital नियम हेतु)।</p>
+  </section>
+
+  <!-- ==================== SECTION 2: SYLLABUS ITEM 1 CONCEPTS ==================== -->
+  <h2>Section 1: Limits of Functions at Real Numbers / अनुभाग 1: वास्तविक संख्याओं पर फलनों की सीमाएँ</h2>
+
+  <!-- CONCEPT c1 EN -->
+  <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Concept 1.1</span>
+    <h3>Neighborhood, Formal Definition, and One-Sided Limits (LHL &amp; RHL)</h3>
+    <p>When we write \(\lim_{x \to a} f(x) = L\), we examine the behavior of \(f(x)\) for values of \(x\) arbitrarily close to \(a\), <strong>excluding \(x = a\) itself</strong>. The set \((a - \delta, a + \delta) \setminus \{a\}\) for \(\delta &gt; 0\) is called a <em>deleted \(\delta\)-neighborhood</em> of \(a\). Thus, \(f(a)\) need not even be defined for the limit at \(a\) to exist.</p>
+
+    <div class="formula-box">
+      <p><strong>Formal (\(\varepsilon\text{--}\delta\)) Definition:</strong> \(\lim_{x \to a} f(x) = L\) means that for every \(\varepsilon &gt; 0\), there exists \(\delta &gt; 0\) such that whenever \(0 &lt; |x - a| &lt; \delta\), we have \(|f(x) - L| &lt; \varepsilon\).</p>
+    </div>
+
+    <p><strong>One-Sided Limits:</strong></p>
+    <ul>
+      <li><strong>Left-Hand Limit (LHL):</strong> \(\lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h) = L_1\), where \(x\) approaches \(a\) strictly from values \(x &lt; a\).</li>
+      <li><strong>Right-Hand Limit (RHL):</strong> \(\lim_{x \to a^+} f(x) = \lim_{h \to 0^+} f(a + h) = L_2\), where \(x\) approaches \(a\) strictly from values \(x &gt; a\).</li>
+    </ul>
+
+    <div class="formula-box">
+      <p><strong>Existence Criterion:</strong> \(\lim_{x \to a} f(x) = L\) exists finitely if and only if both LHL and RHL exist finitely and are equal:
+      \[ \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L \]</p>
+    </div>
+
+    <p><strong>When Must You Split into LHL and RHL?</strong> Always evaluate LHL and RHL separately whenever \(f(x)\) changes its algebraic rule around \(a\), such as:</p>
+    <ul>
+      <li>Piecewise-defined functions with a boundary at \(x = a\).</li>
+      <li>Modulus functions \(|g(x)|\) where \(g(a) = 0\), or signum \(\operatorname{sgn}\) / \(g(x)/|g(x)|\).</li>
+      <li>Greatest integer \(\lfloor g(x) \rfloor\) and fractional part \(\{g(x)\} = g(x) - \lfloor g(x) \rfloor\) when \(g(a) \in \mathbb{Z}\).</li>
+      <li>Exponential terms like \(e^{1/(x-a)}\) or \(a^{1/(x-a)}\) where \(1/(x-a) \to -\infty\) as \(x \to a^-\) and \(+\infty\) as \(x \to a^+\).</li>
+    </ul>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Panel: Limit Exists (Removable Discontinuity) -->
+        <rect x="10" y="10" width="295" height="200" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="157" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">Limit Exists: LHL = RHL = L</text>
+        <!-- Axes -->
+        <line x1="35" y1="175" x2="285" y2="175" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="60" y1="190" x2="60" y2="45" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Curve -->
+        <path d="M 70 155 Q 115 110 160 100 T 265 65" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Dashed guides -->
+        <line x1="160" y1="100" x2="160" y2="175" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="60" y1="100" x2="160" y2="100" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <!-- Open hole at (160,100) and filled dot at (160,65) -->
+        <circle cx="160" cy="100" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="160" cy="65" r="4.5" fill="#DC2626"/>
+        <text x="160" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="48" y="104" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1E293B">L</text>
+        <text x="172" y="68" font-family="sans-serif" font-size="11" fill="#DC2626">f(a) ≠ L</text>
+        <text x="157" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0D9488">Both sides approach L</text>
+
+        <!-- Right Panel: Limit Does Not Exist (Jump) -->
+        <rect x="335" y="10" width="295" height="200" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="482" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">Limit DNE: LHL ≠ RHL</text>
+        <!-- Axes -->
+        <line x1="360" y1="175" x2="610" y2="175" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="385" y1="190" x2="385" y2="45" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Left branch -->
+        <path d="M 395 155 Q 440 135 485 125" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Right branch -->
+        <path d="M 485 80 Q 535 75 590 55" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+        <!-- Guides -->
+        <line x1="485" y1="80" x2="485" y2="175" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="385" y1="125" x2="485" y2="125" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="385" y1="80" x2="485" y2="80" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <!-- Endpoints -->
+        <circle cx="485" cy="125" r="4.5" fill="#2563EB"/>
+        <circle cx="485" cy="80" r="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+        <text x="485" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="378" y="129" text-anchor="end" font-family="sans-serif" font-size="11" fill="#2563EB">LHL</text>
+        <text x="378" y="84" text-anchor="end" font-family="sans-serif" font-size="11" fill="#0D9488">RHL</text>
+        <text x="538" y="112" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#DC2626">Jump gap</text>
+      </svg>
+      <p class="svg-caption">Figure 1.1: Left — Limit exists even though \(f(a) \neq L\). Right — Jump discontinuity where \(\text{LHL} \neq \text{RHL}\), so the limit does not exist (DNE).</p>
+    </div>
+  </article>
+
+  <!-- CONCEPT c1 HI -->
+  <article class="concept-card card-hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 1.1</span>
+    <h3>सामीप्य, औपचारिक परिभाषा और एकपक्षीय सीमाएँ (LHL एवं RHL)</h3>
+    <p>जब हम \(\lim_{x \to a} f(x) = L\) लिखते हैं, तो हम \(a\) के अत्यंत निकट \(x\) के मानों के लिए \(f(x)\) के व्यवहार का अध्ययन करते हैं, <strong>जिसमें स्वयं \(x = a\) शामिल नहीं होता</strong>। किसी \(\delta &gt; 0\) के लिए समुच्चय \((a - \delta, a + \delta) \setminus \{a\}\) को \(a\) का <em>निष्कासित \(\delta\)-सामीप्य</em> (deleted \(\delta\)-neighborhood) कहते हैं। अतः \(a\) पर सीमा के अस्तित्व के लिए \(f(a)\) का परिभाषित होना आवश्यक नहीं है।</p>
+
+    <div class="formula-box">
+      <p><strong>औपचारिक (\(\varepsilon\text{--}\delta\)) परिभाषा:</strong> \(\lim_{x \to a} f(x) = L\) का अर्थ है कि प्रत्येक \(\varepsilon &gt; 0\) के लिए एक ऐसा \(\delta &gt; 0\) विद्यमान है कि जब भी \(0 &lt; |x - a| &lt; \delta\) हो, तब \(|f(x) - L| &lt; \varepsilon\) होता है।</p>
+    </div>
+
+    <p><strong>एकपक्षीय सीमाएँ (One-Sided Limits):</strong></p>
+    <ul>
+      <li><strong>वाम-पक्षीय सीमा (LHL):</strong> \(\lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h) = L_1\), जहाँ \(x\) केवल \(x &lt; a\) मानों से \(a\) की ओर अग्रसर होता है।</li>
+      <li><strong>दक्षिण-पक्षीय सीमा (RHL):</strong> \(\lim_{x \to a^+} f(x) = \lim_{h \to 0^+} f(a + h) = L_2\), जहाँ \(x\) केवल \(x &gt; a\) मानों से \(a\) की ओर अग्रसर होता है।</li>
+    </ul>
+
+    <div class="formula-box">
+      <p><strong>अस्तित्व की कसौटी:</strong> \(\lim_{x \to a} f(x) = L\) का परिमित अस्तित्व तभी होता है जब LHL और RHL दोनों का परिमित अस्तित्व हो और वे बराबर हों:
+      \[ \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L \]</p>
+    </div>
+
+    <p><strong>LHL और RHL में कब विभाजित करें?</strong> जब भी \(a\) के दोनों ओर \(f(x)\) का बीजीय नियम बदलता हो, तब LHL और RHL अलग-अलग निकालें, जैसे:</p>
+    <ul>
+      <li>\(x = a\) पर सीमा-बिंदु वाले खंडशः परिभाषित (piecewise) फलन।</li>
+      <li>मापांक फलन \(|g(x)|\) जहाँ \(g(a) = 0\), या चिह्न फलन \(g(x)/|g(x)|\)।</li>
+      <li>महत्तम पूर्णांक फलन \(\lfloor g(x) \rfloor\) और भिन्नात्मक भाग \(\{g(x)\} = g(x) - \lfloor g(x) \rfloor\) जब \(g(a) \in \mathbb{Z}\) हो।</li>
+      <li>\(e^{1/(x-a)}\) या \(a^{1/(x-a)}\) जैसे चरघातांकी पद जहाँ \(x \to a^-\) पर \(1/(x-a) \to -\infty\) और \(x \to a^+\) पर \(+\infty\) होता है।</li>
+    </ul>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Panel -->
+        <rect x="10" y="10" width="295" height="200" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="157" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">सीमा विद्यमान: LHL = RHL = L</text>
+        <line x1="35" y1="175" x2="285" y2="175" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="60" y1="190" x2="60" y2="45" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 70 155 Q 115 110 160 100 T 265 65" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="160" y1="100" x2="160" y2="175" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="60" y1="100" x2="160" y2="100" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <circle cx="160" cy="100" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="160" cy="65" r="4.5" fill="#DC2626"/>
+        <text x="160" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="48" y="104" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1E293B">L</text>
+        <text x="172" y="68" font-family="sans-serif" font-size="11" fill="#DC2626">f(a) ≠ L</text>
+        <text x="157" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0D9488">दोनों ओर से मान L की ओर</text>
+
+        <!-- Right Panel -->
+        <rect x="335" y="10" width="295" height="200" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="482" y="30" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0F172A">सीमा विद्यमान नहीं: LHL ≠ RHL</text>
+        <line x1="360" y1="175" x2="610" y2="175" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="385" y1="190" x2="385" y2="45" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 395 155 Q 440 135 485 125" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <path d="M 485 80 Q 535 75 590 55" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+        <line x1="485" y1="80" x2="485" y2="175" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="385" y1="125" x2="485" y2="125" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="385" y1="80" x2="485" y2="80" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <circle cx="485" cy="125" r="4.5" fill="#2563EB"/>
+        <circle cx="485" cy="80" r="5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+        <text x="485" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="378" y="129" text-anchor="end" font-family="sans-serif" font-size="11" fill="#2563EB">LHL</text>
+        <text x="378" y="84" text-anchor="end" font-family="sans-serif" font-size="11" fill="#0D9488">RHL</text>
+        <text x="538" y="112" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#DC2626">अंतराल (Jump)</text>
+      </svg>
+      <p class="svg-caption">चित्र 1.1: बाएँ — सीमा का अस्तित्व है यद्यपि \(f(a) \neq L\)। दाएँ — प्लुति असांतत्य जहाँ LHL ≠ RHL, अतः सीमा का अस्तित्व नहीं है।</p>
+    </div>
+  </article>
+
+  <!-- CONCEPT c2 EN -->
+  <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Concept 1.2</span>
+    <h3>Algebra of Limits, Indeterminate Forms, and the Squeeze Theorem</h3>
+    <p>Suppose \(\lim_{x \to a} f(x) = L\) and \(\lim_{x \to a} g(x) = M\) both exist <strong>finitely</strong>. Then:</p>
+    <ul>
+      <li>\(\lim_{x \to a} [f(x) \pm g(x)] = L \pm M\)</li>
+      <li>\(\lim_{x \to a} [c \, f(x)] = cL\) for any constant \(c \in \mathbb{R}\)</li>
+      <li>\(\lim_{x \to a} [f(x) \cdot g(x)] = L \cdot M\)</li>
+      <li>\(\lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{L}{M}\), provided \(M \neq 0\).</li>
+    </ul>
+
+    <div class="warning-box">
+      <p><strong>Crucial JEE Advanced Caution (Composite Limits):</strong> Does \(\lim_{x \to a} f(g(x)) = f(\lim_{x \to a} g(x))\) always hold? <strong>No!</strong> This holds only if \(f\) is continuous at \(b = \lim_{x \to a} g(x)\), OR if \(g(x) \neq b\) in a deleted neighborhood of \(a\) and \(\lim_{y \to b} f(y)\) exists. If \(g(x)\) hits \(b\) infinitely often near \(a\) while \(f\) is discontinuous at \(b\), then \(\lim_{x \to a} f(g(x))\) may fail to exist!</p>
+    </div>
+
+    <p><strong>The Seven Indeterminate Forms:</strong> When direct substitution yields one of the seven forms below, the limit cannot be determined without further algebraic or analytic simplification:</p>
+    <p>\[ \frac{0}{0}, \quad \frac{\infty}{\infty}, \quad 0 \times \infty, \quad \infty - \infty, \quad 1^\infty, \quad 0^0, \quad \infty^0 \]</p>
+    <p>Contrast these with <strong>determinate</strong> forms: \(0/\infty = 0\), \(\infty/0\) (diverges to \(\pm \infty\)), \(0^\infty = 0\), \(\infty^\infty = \infty\), and \(c/\infty = 0\) for finite \(c\). Note that \(1^\infty\) is indeterminate only when the base <em>approaches</em> \(1\) (not when the base is the exact constant \(1\), since \(1^{g(x)} \equiv 1\)).</p>
+
+    <div class="formula-box">
+      <p><strong>Squeeze (Sandwich) Theorem:</strong> If \(g(x) \le f(x) \le h(x)\) holds for all \(x\) in a deleted neighborhood of \(a\), and
+      \[ \lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L, \]
+      then \(\lim_{x \to a} f(x)\) exists and equals \(L\).</p>
+    </div>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 560 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="170" x2="520" y2="170" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="70" y1="185" x2="70" y2="20" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Upper bound h(x) -->
+        <path d="M 90 40 Q 200 85 280 95 T 490 45" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <!-- Lower bound g(x) -->
+        <path d="M 90 155 Q 200 105 280 95 T 490 145" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <!-- Oscillating f(x) squeezed between -->
+        <path d="M 90 110 C 120 65, 145 135, 175 85 C 200 120, 225 78, 250 102 C 265 92, 273 97, 280 95 C 287 93, 295 98, 310 88 C 335 112, 360 72, 390 115 C 420 75, 455 125, 490 95" fill="none" stroke="#DC2626" stroke-width="2"/>
+        <!-- Guides -->
+        <line x1="280" y1="95" x2="280" y2="170" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="70" y1="95" x2="280" y2="95" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <circle cx="280" cy="95" r="4.5" fill="#0F172A"/>
+        <text x="280" y="186" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="58" y="99" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1E293B">L</text>
+        <text x="495" y="45" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">h(x)</text>
+        <text x="495" y="99" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">f(x)</text>
+        <text x="495" y="148" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">g(x)</text>
+      </svg>
+      <p class="svg-caption">Figure 1.2: Squeeze Theorem — Since \(g(x) \le f(x) \le h(x)\) near \(a\) and both bounds converge to \(L\), \(f(x)\) is forced to converge to \(L\).</p>
+    </div>
+  </article>
+
+  <!-- CONCEPT c2 HI -->
+  <article class="concept-card card-hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 1.2</span>
+    <h3>सीमाओं का बीजगणित, अनिर्धार्य रूप और सैंडविच प्रमेय (Squeeze Theorem)</h3>
+    <p>मान लीजिए \(\lim_{x \to a} f(x) = L\) तथा \(\lim_{x \to a} g(x) = M\) दोनों का <strong>परिमित</strong> अस्तित्व है। तब:</p>
+    <ul>
+      <li>\(\lim_{x \to a} [f(x) \pm g(x)] = L \pm M\)</li>
+      <li>किसी भी अचर \(c \in \mathbb{R}\) के लिए \(\lim_{x \to a} [c \, f(x)] = cL\)</li>
+      <li>\(\lim_{x \to a} [f(x) \cdot g(x)] = L \cdot M\)</li>
+      <li>\(\lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{L}{M}\), बशर्ते \(M \neq 0\) हो।</li>
+    </ul>
+
+    <div class="warning-box">
+      <p><strong>महत्वपूर्ण JEE Advanced सावधानी (संयुक्त फलन सीमा):</strong> क्या \(\lim_{x \to a} f(g(x)) = f(\lim_{x \to a} g(x))\) सदैव सत्य होता है? <strong>नहीं!</strong> यह तभी सत्य होता है जब \(f\), बिंदु \(b = \lim_{x \to a} g(x)\) पर संतत (continuous) हो, अथवा \(a\) के निष्कासित सामीप्य में \(g(x) \neq b\) हो और \(\lim_{y \to b} f(y)\) विद्यमान हो। यदि \(a\) के निकट \(g(x)\) अनंत बार \(b\) के बराबर होता है और \(f\) बिंदु \(b\) पर असंतत है, तो \(\lim_{x \to a} f(g(x))\) का अस्तित्व समाप्त हो सकता है।</p>
+    </div>
+
+    <p><strong>सात अनिर्धार्य रूप (Indeterminate Forms):</strong> जब प्रत्यक्ष प्रतिस्थापन से नीचे दिए गए सात रूपों में से कोई प्राप्त हो, तो बिना बीजीय या विश्लेषणात्मक सरलीकरण के सीमा ज्ञात नहीं की जा सकती:</p>
+    <p>\[ \frac{0}{0}, \quad \frac{\infty}{\infty}, \quad 0 \times \infty, \quad \infty - \infty, \quad 1^\infty, \quad 0^0, \quad \infty^0 \]</p>
+    <p>इन्हें <strong>निर्धार्य</strong> (determinate) रूपों से अलग समझें: \(0/\infty = 0\), \(\infty/0\) (\(\pm \infty\) की ओर अपसरित), \(0^\infty = 0\), \(\infty^\infty = \infty\), तथा परिमित \(c\) के लिए \(c/\infty = 0\)। ध्यान दें कि \(1^\infty\) तभी अनिर्धार्य होता है जब आधार \(1\) की ओर <em>अग्रसर</em> हो (यदि आधार ठीक अचर \(1\) है, तो \(1^{g(x)} \equiv 1\) होता है)।</p>
+
+    <div class="formula-box">
+      <p><strong>सैंडविच (निष्पीडन) प्रमेय:</strong> यदि \(a\) के किसी निष्कासित सामीप्य में सभी \(x\) के लिए \(g(x) \le f(x) \le h(x)\) हो, तथा
+      \[ \lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L, \]
+      तो \(\lim_{x \to a} f(x)\) का अस्तित्व होता है और इसका मान \(L\) होता है।</p>
+    </div>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 560 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="170" x2="520" y2="170" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="70" y1="185" x2="70" y2="20" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 90 40 Q 200 85 280 95 T 490 45" fill="none" stroke="#2563EB" stroke-width="2.2"/>
+        <path d="M 90 155 Q 200 105 280 95 T 490 145" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+        <path d="M 90 110 C 120 65, 145 135, 175 85 C 200 120, 225 78, 250 102 C 265 92, 273 97, 280 95 C 287 93, 295 98, 310 88 C 335 112, 360 72, 390 115 C 420 75, 455 125, 490 95" fill="none" stroke="#DC2626" stroke-width="2"/>
+        <line x1="280" y1="95" x2="280" y2="170" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <line x1="70" y1="95" x2="280" y2="95" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+        <circle cx="280" cy="95" r="4.5" fill="#0F172A"/>
+        <text x="280" y="186" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1E293B">a</text>
+        <text x="58" y="99" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1E293B">L</text>
+        <text x="495" y="45" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">h(x)</text>
+        <text x="495" y="99" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">f(x)</text>
+        <text x="495" y="148" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">g(x)</text>
+      </svg>
+      <p class="svg-caption">चित्र 1.2: सैंडविच प्रमेय — चूँकि \(a\) के निकट \(g(x) \le f(x) \le h(x)\) है और दोनों सीमाएँ \(L\) पर अभिसरित होती हैं, अतः \(f(x)\) भी \(L\) पर अभिसरित होता है।</p>
+    </div>
+  </article>
+
+  <!-- CONCEPT c3 EN -->
+  <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Concept 1.3</span>
+    <h3>Standard Limits, Exponential \(1^\infty\) Forms, and Series Expansions</h3>
+    <p>Below is the core toolkit of standard limits (angles in radians, \(a &gt; 0\) for exponentials):</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Standard Limit</th>
+          <th>Conditions / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Algebraic</td>
+          <td>\(\lim_{x \to a} \dfrac{x^n - a^n}{x - a} = n a^{n-1}\)</td>
+          <td>Valid for all \(n \in \mathbb{R}\) (\(a &gt; 0\) if \(n \notin \mathbb{Z}\)).</td>
+        </tr>
+        <tr>
+          <td>Trigonometric</td>
+          <td>\(\lim_{x \to 0} \dfrac{\sin x}{x} = 1, \quad \lim_{x \to 0} \dfrac{\tan x}{x} = 1\)</td>
+          <td>\(x\) must be in radians. Also \(\lim_{x \to 0} \dfrac{\arcsin x}{x} = 1\), \(\lim_{x \to 0} \dfrac{\arctan x}{x} = 1\).</td>
+        </tr>
+        <tr>
+          <td>Cosine</td>
+          <td>\(\lim_{x \to 0} \dfrac{1 - \cos x}{x^2} = \dfrac{1}{2}\)</td>
+          <td>Follows from \(1 - \cos x = 2\sin^2(x/2)\).</td>
+        </tr>
+        <tr>
+          <td>Exponential</td>
+          <td>\(\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1, \quad \lim_{x \to 0} \dfrac{a^x - 1}{x} = \ln a\)</td>
+          <td>\(a &gt; 0\).</td>
+        </tr>
+        <tr>
+          <td>Logarithmic</td>
+          <td>\(\lim_{x \to 0} \dfrac{\ln(1 + x)}{x} = 1, \quad \lim_{x \to 0} (1 + x)^{1/x} = e\)</td>
+          <td>Also \(\lim_{x \to \pm\infty} \left(1 + \dfrac{1}{x}\right)^x = e\).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <p><strong>Evaluating \(1^\infty\), \(0^0\), and \(\infty^0\) Forms:</strong> Let \(y = [f(x)]^{g(x)}\) with \(f(x) &gt; 0\) near \(a\). Taking logarithms gives \(\ln y = g(x) \ln f(x)\).</p>
+      <p>Specifically, for the <strong>\(1^\infty\) form</strong> where \(\lim_{x \to a} f(x) = 1\) and \(\lim_{x \to a} g(x) = \pm\infty\):
+      \[ \lim_{x \to a} [f(x)]^{g(x)} = \exp\!\left( \lim_{x \to a} g(x)\,[f(x) - 1] \right) \]
+      <em>Justification:</em> Write \(\ln y = g(x)(f(x) - 1) \cdot \dfrac{\ln(1 + [f(x) - 1])}{f(x) - 1}\). Since \(f(x) - 1 \to 0\), the second factor tends to \(1\).</p>
+    </div>
+
+    <p><strong>Maclaurin Series Expansions (for \(x \to 0\)):</strong> In JEE Advanced, replacing functions by their first few Taylor terms near \(0\) often solves \(0/0\) limits in seconds without repeated differentiation:</p>
+    <ul>
+      <li>\(\sin x = x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots\) &nbsp;&nbsp;|&nbsp;&nbsp; \(\cos x = 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots\)</li>
+      <li>\(\tan x = x + \dfrac{x^3}{3} + \dfrac{2x^5}{15} + \cdots\) &nbsp;&nbsp;|&nbsp;&nbsp; \(e^x = 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots\)</li>
+      <li>\(\ln(1 + x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \cdots\) &nbsp;&nbsp;|&nbsp;&nbsp; \((1 + x)^n = 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \cdots\)</li>
+    </ul>
+  </article>
+
+  <!-- CONCEPT c3 HI -->
+  <article class="concept-card card-hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 1.3</span>
+    <h3>मानक सीमाएँ, चरघातांकी \(1^\infty\) रूप और श्रेणी प्रसार</h3>
+    <p>नीचे मानक सीमाओं का प्रमुख संग्रह दिया गया है (कोण रेडियन में तथा चरघातांकी के लिए \(a &gt; 0\)):</p>
+    <table>
+      <thead>
+        <tr>
+          <th>वर्ग</th>
+          <th>मानक सीमा</th>
+          <th>शर्तें / टिप्पणियाँ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>बीजीय</td>
+          <td>\(\lim_{x \to a} \dfrac{x^n - a^n}{x - a} = n a^{n-1}\)</td>
+          <td>सभी \(n \in \mathbb{R}\) के लिए मान्य (यदि \(n \notin \mathbb{Z}\), तो \(a &gt; 0\))।</td>
+        </tr>
+        <tr>
+          <td>त्रिकोणमितीय</td>
+          <td>\(\lim_{x \to 0} \dfrac{\sin x}{x} = 1, \quad \lim_{x \to 0} \dfrac{\tan x}{x} = 1\)</td>
+          <td>\(x\) रेडियन में होना चाहिए। साथ ही \(\lim_{x \to 0} \dfrac{\arcsin x}{x} = 1\), \(\lim_{x \to 0} \dfrac{\arctan x}{x} = 1\)।</td>
+        </tr>
+        <tr>
+          <td>कोज्या (Cosine)</td>
+          <td>\(\lim_{x \to 0} \dfrac{1 - \cos x}{x^2} = \dfrac{1}{2}\)</td>
+          <td>\(1 - \cos x = 2\sin^2(x/2)\) से प्राप्त।</td>
+        </tr>
+        <tr>
+          <td>चरघातांकी</td>
+          <td>\(\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1, \quad \lim_{x \to 0} \dfrac{a^x - 1}{x} = \ln a\)</td>
+          <td>\(a &gt; 0\)।</td>
+        </tr>
+        <tr>
+          <td>लघुगणकीय</td>
+          <td>\(\lim_{x \to 0} \dfrac{\ln(1 + x)}{x} = 1, \quad \lim_{x \to 0} (1 + x)^{1/x} = e\)</td>
+          <td>साथ ही \(\lim_{x \to \pm\infty} \left(1 + \dfrac{1}{x}\right)^x = e\)।</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <p><strong>\(1^\infty\), \(0^0\), तथा \(\infty^0\) रूपों का मूल्यांकन:</strong> मान लें \(y = [f(x)]^{g(x)}\) जहाँ \(a\) के निकट \(f(x) &gt; 0\) है। लघुगणक लेने पर \(\ln y = g(x) \ln f(x)\) प्राप्त होता है।</p>
+      <p>विशेष रूप से, <strong>\(1^\infty\) रूप</strong> के लिए जब \(\lim_{x \to a} f(x) = 1\) तथा \(\lim_{x \to a} g(x) = \pm\infty\) हो:
+      \[ \lim_{x \to a} [f(x)]^{g(x)} = \exp\!\left( \lim_{x \to a} g(x)\,[f(x) - 1] \right) \]
+      <em>उपपत्ति:</em> \(\ln y = g(x)(f(x) - 1) \cdot \dfrac{\ln(1 + [f(x) - 1])}{f(x) - 1}\) लिखें। चूँकि \(f(x) - 1 \to 0\), दूसरा गुणनखंड \(1\) की ओर अग्रसर होता है।</p>
+    </div>
+
+    <p><strong>मैक्लॉरिन श्रेणी प्रसार (\(x \to 0\) के लिए):</strong> JEE Advanced में \(0\) के निकट फलनों को उनके प्रारंभिक टेलर पदों से प्रतिस्थापित करने पर \(0/0\) सीमाएँ बिना बार-बार अवकलन किए शीघ्र हल हो जाती हैं:</p>
+    <ul>
+      <li>\(\sin x = x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots\) &nbsp;&nbsp;|&nbsp;&nbsp; \(\cos x = 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots\)</li>
+      <li>\(\tan x = x + \dfrac{x^3}{3} + \dfrac{2x^5}{15} + \cdots\) &nbsp;&nbsp;|&nbsp;&nbsp; \(e^x = 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots\)</li>
+      <li>\(\ln(1 + x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \cdots\) &nbsp;&nbsp;|&nbsp;&nbsp; \((1 + x)^n = 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \cdots\)</li>
+    </ul>
+  </article>
+
+  <!-- ==================== SECTION 3: SYLLABUS ITEM 2 CONCEPTS ==================== -->
+  <h2>Section 2: L'Hospital's Rule for Evaluating Limits / अनुभाग 2: सीमाओं के मूल्यांकन हेतु L'Hospital का नियम</h2>
+
+  <!-- CONCEPT c4 EN -->
+  <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <span class="lang-badge badge-en">English — Concept 2.1</span>
+    <h3>Statement, Geometric Justification, and Application of L'Hospital's Rule</h3>
+    <div class="formula-box">
+      <p><strong>Theorem (L'Hospital's Rule):</strong> Let \(f\) and \(g\) be differentiable on a deleted neighborhood \((a - \delta, a + \delta) \setminus \{a\}\) with \(g'(x) \neq 0\) on this deleted neighborhood. Suppose that either:</p>
+      <ul>
+        <li>\(\lim_{x \to a} f(x) = 0\) and \(\lim_{x \to a} g(x) = 0\) (\(0/0\) form), <strong>OR</strong></li>
+        <li>\(\lim_{x \to a} f(x) = \pm\infty\) and \(\lim_{x \to a} g(x) = \pm\infty\) (\(\infty/\infty\) form).</li>
+      </ul>
+      <p>If \(\lim_{x \to a} \dfrac{f'(x)}{g'(x)} = L\) (where \(L\) is a finite real number or \(\pm\infty\)), then:
+      \[ \lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)} = L \]</p>
+    </div>
+
+    <p><strong>Why It Works (Cauchy's Mean Value Theorem for \(0/0\)):</strong> Assume \(f\) and \(g\) are continuous at \(a\) with \(f(a) = g(a) = 0\). For any \(x \neq a\) in \((a - \delta, a + \delta)\), Cauchy's MVT guarantees a point \(c\) strictly between \(a\) and \(x\) such that:
+    \[ \frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f'(c)}{g'(c)} \]
+    As \(x \to a\), the intermediate point \(c\) is squeezed toward \(a\), so \(f'(c)/g'(c) \to L\).</p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 560 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="45" y1="170" x2="515" y2="170" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="75" y1="185" x2="75" y2="20" stroke="#64748B" stroke-width="1.5"/>
+        <!-- Parametric curve (g(t), f(t)) starting at origin (a gives (0,0)) -->
+        <path d="M 75 170 Q 190 155 430 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Secant line from (0,0) to (g(x), f(x)) -->
+        <line x1="75" y1="170" x2="430" y2="45" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <!-- Tangent line parallel to secant at c -->
+        <line x1="160" y1="162" x2="360" y2="91" stroke="#DC2626" stroke-width="2"/>
+        <circle cx="75" cy="170" r="4" fill="#0F172A"/>
+        <circle cx="430" cy="45" r="4.5" fill="#0D9488"/>
+        <circle cx="262" cy="126" r="4.5" fill="#DC2626"/>
+        <text x="85" y="186" font-family="sans-serif" font-size="11" fill="#1E293B">(g(a), f(a)) = (0, 0)</text>
+        <text x="435" y="42" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">(g(x), f(x))</text>
+        <text x="268" y="142" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DC2626">Slope = f'(c)/g'(c)</text>
+        <text x="200" y="95" font-family="sans-serif" font-size="11" fill="#0D9488">Secant slope = f(x)/g(x)</text>
+      </svg>
+      <p class="svg-caption">Figure 2.1: Geometric meaning of Cauchy's MVT — the secant slope \(f(x)/g(x)\) equals the tangent slope \(f'(c)/g'(c)\) at some \(c\) between \(a\) and \(x\).</p>
+    </div>
+
+    <p><strong>Extensions &amp; Repeated Application:</strong></p>
+    <ul>
+      <li>The rule also holds for one-sided limits (\(x \to a^+\), \(x \to a^-\)) and limits at infinity (\(x \to \pm\infty\)).</li>
+      <li><strong>Repeated Application:</strong> If \(f'(x)/g'(x)\) is still of the form \(0/0\) or \(\infty/\infty\), you may differentiate numerator and denominator again, provided the hypotheses remain satisfied at each step.</li>
+      <li><strong>Other Indeterminate Forms:</strong> Convert \(0 \times \infty\) to \(\frac{0}{1/\infty}\) or \(\frac{\infty}{1/0}\); combine \(\infty - \infty\) into a single fraction; take \(\ln\) for \(0^0\), \(\infty^0\), or \(1^\infty\) forms to get \(0 \times \infty\), then rewrite as a quotient.</li>
+    </ul>
+  </article>
+
+  <!-- CONCEPT c4 HI -->
+  <article class="concept-card card-hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 2.1</span>
+    <h3>L'Hospital नियम का कथन, ज्यामितीय औचित्य और अनुप्रयोग</h3>
+    <div class="formula-box">
+      <p><strong>प्रमेय (L'Hospital का नियम):</strong> मान लें \(f\) और \(g\) किसी निष्कासित सामीप्य \((a - \delta, a + \delta) \setminus \{a\}\) पर अवकलनीय हैं तथा इस सामीप्य में \(g'(x) \neq 0\) है। मान लें कि या तो:</p>
+      <ul>
+        <li>\(\lim_{x \to a} f(x) = 0\) तथा \(\lim_{x \to a} g(x) = 0\) (\(0/0\) रूप), <strong>अथवा</strong></li>
+        <li>\(\lim_{x \to a} f(x) = \pm\infty\) तथा \(\lim_{x \to a} g(x) = \pm\infty\) (\(\infty/\infty\) रूप) है।</li>
+      </ul>
+      <p>यदि \(\lim_{x \to a} \dfrac{f'(x)}{g'(x)} = L\) (जहाँ \(L\) एक परिमित वास्तविक संख्या या \(\pm\infty\) है), तो:
+      \[ \lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)} = L \]</p>
+    </div>
+
+    <p><strong>यह क्यों कार्य करता है (\(0/0\) के लिए कॉशी माध्यमान प्रमेय):</strong> मान लें \(f\) और \(g\) बिंदु \(a\) पर संतत हैं जहाँ \(f(a) = g(a) = 0\)। \((a - \delta, a + \delta)\) में किसी भी \(x \neq a\) के लिए कॉशी माध्यमान प्रमेय (Cauchy's MVT) से \(a\) और \(x\) के ठीक बीच एक बिंदु \(c\) ऐसा होता है कि:
+    \[ \frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f'(c)}{g'(c)} \]
+    जैसे-जैसे \(x \to a\), मध्य बिंदु \(c\) भी \(a\) की ओर अग्रसर होता है, अतः \(f'(c)/g'(c) \to L\)।</p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 560 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="45" y1="170" x2="515" y2="170" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="75" y1="185" x2="75" y2="20" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M 75 170 Q 190 155 430 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="75" y1="170" x2="430" y2="45" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="160" y1="162" x2="360" y2="91" stroke="#DC2626" stroke-width="2"/>
+        <circle cx="75" cy="170" r="4" fill="#0F172A"/>
+        <circle cx="430" cy="45" r="4.5" fill="#0D9488"/>
+        <circle cx="262" cy="126" r="4.5" fill="#DC2626"/>
+        <text x="85" y="186" font-family="sans-serif" font-size="11" fill="#1E293B">(g(a), f(a)) = (0, 0)</text>
+        <text x="435" y="42" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">(g(x), f(x))</text>
+        <text x="268" y="142" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DC2626">स्पर्शरेखा ढाल = f'(c)/g'(c)</text>
+        <text x="190" y="95" font-family="sans-serif" font-size="11" fill="#0D9488">छेदक ढाल = f(x)/g(x)</text>
+      </svg>
+      <p class="svg-caption">चित्र 2.1: कॉशी माध्यमान प्रमेय का ज्यामितीय अर्थ — छेदक रेखा का ढाल \(f(x)/g(x)\), \(a\) और \(x\) के बीच किसी \(c\) पर स्पर्शरेखा के ढाल \(f'(c)/g'(c)\) के बराबर होता है।</p>
+    </div>
+
+    <p><strong>विस्तार एवं क्रमिक अनुप्रयोग:</strong></p>
+    <ul>
+      <li>यह नियम एकपक्षीय सीमाओं (\(x \to a^+\), \(x \to a^-\)) तथा अनंत पर सीमाओं (\(x \to \pm\infty\)) के लिए भी मान्य है।</li>
+      <li><strong>क्रमिक अनुप्रयोग:</strong> यदि \(f'(x)/g'(x)\) पुनः \(0/0\) या \(\infty/\infty\) रूप में हो, तो शर्तें संतुष्ट होने पर अंश और हर का पुनः अवकलन किया जा सकता है।</li>
+      <li><strong>अन्य अनिर्धार्य रूप:</strong> \(0 \times \infty\) को \(\frac{0}{1/\infty}\) या \(\frac{\infty}{1/0}\) में बदलें; \(\infty - \infty\) को एक भिन्न में संयोजित करें; \(0^0\), \(\infty^0\), या \(1^\infty\) के लिए \(\ln\) लेकर \(0 \times \infty\) बनाएँ और फिर भिन्न रूप में लिखें।</li>
+    </ul>
+  </article>
+
+  <!-- CONCEPT c5 EN -->
+  <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <span class="lang-badge badge-en">English — Concept 2.2</span>
+    <h3>Prerequisite Derivatives, Failure Modes, and When Not to Use L'Hospital's Rule</h3>
+    <p><strong>Brief Prerequisite Reminder (Standard Derivatives):</strong> \(\frac{d}{dx}(x^n) = nx^{n-1}\), \(\frac{d}{dx}(\sin x) = \cos x\), \(\frac{d}{dx}(\cos x) = -\sin x\), \(\frac{d}{dx}(\tan x) = \sec^2 x\), \(\frac{d}{dx}(e^x) = e^x\), \(\frac{d}{dx}(a^x) = a^x \ln a\), \(\frac{d}{dx}(\ln x) = \frac{1}{x}\), \(\frac{d}{dx}(\arcsin x) = \frac{1}{\sqrt{1-x^2}}\), \(\frac{d}{dx}(\arctan x) = \frac{1}{1+x^2}\), along with the product, quotient, and chain rules.</p>
+
+    <div class="warning-box">
+      <p><strong>Four Critical Failure Modes of L'Hospital's Rule:</strong></p>
+      <ol>
+        <li><strong>Non-indeterminate form:</strong> Never differentiate if the limit is not \(0/0\) or \(\infty/\infty\). Example: \(\lim_{x \to 1} \frac{x^2 - 1}{x + 1} = \frac{0}{2} = 0\). Differentiating gives \(\frac{2(1)}{1} = 2\), which is wrong!</li>
+        <li><strong>Converse is false (\(\lim f'(x)/g'(x)\) does not exist):</strong> If \(\lim f'(x)/g'(x)\) oscillates or fails to exist, L'Hospital's rule is <em>inconclusive</em> — the original limit may still exist! Example: \(\lim_{x \to 0} \frac{x^2 \sin(1/x)}{x} = 0\), yet \(\frac{f'(x)}{g'(x)} = 2x\sin(1/x) - \cos(1/x)\) has no limit as \(x \to 0\).</li>
+        <li><strong>Infinite loops:</strong> For \(\lim_{x \to \infty} \frac{\sqrt{x^2 + 1}}{x}\), differentiating repeatedly swaps \(x/\sqrt{x^2+1}\) and \(\sqrt{x^2+1}/x\) forever. Divide by \(x\) instead.</li>
+        <li><strong>Non-differentiable functions:</strong> Functions containing \(|x|\) or \(\lfloor x \rfloor\) cannot be differentiated across the corner/jump; split into LHL and RHL first.</li>
+      </ol>
+    </div>
+
+    <p><strong>Strategic Choice:</strong> Use L'Hospital's rule when one or two differentiations cleanly simplify the expression (e.g., mixed \(\ln x\), \(e^x\), and polynomials). Prefer <strong>Maclaurin expansions</strong> or <strong>standard limits</strong> whenever high-order derivatives (\(x^4, x^5\) in denominator) or products of trig functions are involved.</p>
+  </article>
+
+  <!-- CONCEPT c5 HI -->
+  <article class="concept-card card-hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — अवधारणा 2.2</span>
+    <h3>आवश्यक अवकलज, विफलता की स्थितियाँ और L'Hospital नियम का प्रयोग कब न करें</h3>
+    <p><strong>संक्षिप्त पूर्व-आवश्यकता (मानक अवकलज):</strong> \(\frac{d}{dx}(x^n) = nx^{n-1}\), \(\frac{d}{dx}(\sin x) = \cos x\), \(\frac{d}{dx}(\cos x) = -\sin x\), \(\frac{d}{dx}(\tan x) = \sec^2 x\), \(\frac{d}{dx}(e^x) = e^x\), \(\frac{d}{dx}(a^x) = a^x \ln a\), \(\frac{d}{dx}(\ln x) = \frac{1}{x}\), \(\frac{d}{dx}(\arcsin x) = \frac{1}{\sqrt{1-x^2}}\), \(\frac{d}{dx}(\arctan x) = \frac{1}{1+x^2}\), साथ ही गुणन, भागफल एवं शृंखला नियम।</p>
+
+    <div class="warning-box">
+      <p><strong>L'Hospital नियम की चार प्रमुख विफलता स्थितियाँ:</strong></p>
+      <ol>
+        <li><strong>अनिर्धार्य रूप न होना:</strong> यदि सीमा \(0/0\) या \(\infty/\infty\) नहीं है, तो कभी अवकलन न करें। उदाहरण: \(\lim_{x \to 1} \frac{x^2 - 1}{x + 1} = \frac{0}{2} = 0\)। अवकलन करने पर \(\frac{2(1)}{1} = 2\) मिलता है, जो गलत है!</li>
+        <li><strong>विलोम असत्य है (\(\lim f'(x)/g'(x)\) का अस्तित्व न होना):</strong> यदि \(\lim f'(x)/g'(x)\) दोलन करे या विद्यमान न हो, तो L'Hospital नियम <em>अनिर्णायक</em> होता है — मूल सीमा का अस्तित्व फिर भी हो सकता है! उदाहरण: \(\lim_{x \to 0} \frac{x^2 \sin(1/x)}{x} = 0\), जबकि \(\frac{f'(x)}{g'(x)} = 2x\sin(1/x) - \cos(1/x)\) की \(x \to 0\) पर कोई सीमा नहीं है।</li>
+        <li><strong>अनंत चक्र (Infinite loops):</strong> \(\lim_{x \to \infty} \frac{\sqrt{x^2 + 1}}{x}\) में बार-बार अवकलन करने से \(x/\sqrt{x^2+1}\) और \(\sqrt{x^2+1}/x\) अनंत तक बदलते रहते हैं। इसके स्थान पर \(x\) से भाग दें।</li>
+        <li><strong>अवकलनीय न होने वाले फलन:</strong> \(|x|\) या \(\lfloor x \rfloor\) वाले फलनों का कोने/प्लुति पर अवकलन नहीं हो सकता; पहले LHL और RHL में विभाजित करें।</li>
+      </ol>
+    </div>
+
+    <p><strong>रणनीतिक चयन:</strong> L'Hospital नियम का उपयोग तब करें जब एक या दो अवकलन से व्यंजक सरल हो जाए (जैसे \(\ln x\), \(e^x\) और बहुपदों के मिश्रण में)। जब हर में उच्च घात (\(x^4, x^5\)) या त्रिकोणमितीय गुणनफल हों, तब <strong>मैक्लॉरिन प्रसार</strong> या <strong>मानक सीमाओं</strong> को प्राथमिकता दें।</p>
+  </article>
+
+  <!-- ==================== SECTION 4: WORKED EXAMPLES ==================== -->
+  <h2>Section 3: Worked Examples / अनुभाग 3: हल किए गए उदाहरण</h2>
+
+  <!-- EXAMPLE e1 EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 1</span>
+    <h3>One-Sided Limits with Modulus and Greatest Integer Functions</h3>
+    <p><strong>Problem:</strong> Examine the existence of \(\lim_{x \to 2} f(x)\), where \(f(x) = \dfrac{|x - 2|}{x - 2} + \lfloor x \rfloor\) for \(x \neq 2\).</p>
+    <p><strong>Solution:</strong> Since both \(|x - 2|\) and \(\lfloor x \rfloor\) change behavior at \(x = 2\), we compute LHL and RHL separately.</p>
+    <ul>
+      <li><strong>LHL (\(x \to 2^-\)):</strong> For \(x \in (1, 2)\), we have \(x - 2 &lt; 0 \implies |x - 2| = -(x - 2)\) and \(\lfloor x \rfloor = 1\).
+      \[ \lim_{x \to 2^-} f(x) = \lim_{x \to 2^-} \left( \frac{-(x - 2)}{x - 2} + 1 \right) = -1 + 1 = 0 \]</li>
+      <li><strong>RHL (\(x \to 2^+\)):</strong> For \(x \in (2, 3)\), we have \(x - 2 &gt; 0 \implies |x - 2| = x - 2\) and \(\lfloor x \rfloor = 2\).
+      \[ \lim_{x \to 2^+} f(x) = \lim_{x \to 2^+} \left( \frac{x - 2}{x - 2} + 2 \right) = 1 + 2 = 3 \]</li>
+    </ul>
+    <p>Since \(\text{LHL} = 0 \neq 3 = \text{RHL}\), \(\lim_{x \to 2} f(x)\) <strong>does not exist</strong>.</p>
+  </article>
+
+  <!-- EXAMPLE e1 HI -->
+  <article class="example-card card-hi" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 1</span>
+    <h3>मापांक और महत्तम पूर्णांक फलनों के साथ एकपक्षीय सीमाएँ</h3>
+    <p><strong>प्रश्न:</strong> \(\lim_{x \to 2} f(x)\) के अस्तित्व का परीक्षण कीजिए, जहाँ \(x \neq 2\) के लिए \(f(x) = \dfrac{|x - 2|}{x - 2} + \lfloor x \rfloor\) है।</p>
+    <p><strong>हल:</strong> चूँकि \(|x - 2|\) और \(\lfloor x \rfloor\) दोनों का व्यवहार \(x = 2\) पर बदलता है, इसलिए हम LHL और RHL अलग-अलग ज्ञात करते हैं।</p>
+    <ul>
+      <li><strong>LHL (\(x \to 2^-\)):</strong> \(x \in (1, 2)\) के लिए \(x - 2 &lt; 0 \implies |x - 2| = -(x - 2)\) और \(\lfloor x \rfloor = 1\)।
+      \[ \lim_{x \to 2^-} f(x) = \lim_{x \to 2^-} \left( \frac{-(x - 2)}{x - 2} + 1 \right) = -1 + 1 = 0 \]</li>
+      <li><strong>RHL (\(x \to 2^+\)):</strong> \(x \in (2, 3)\) के लिए \(x - 2 &gt; 0 \implies |x - 2| = x - 2\) और \(\lfloor x \rfloor = 2\)।
+      \[ \lim_{x \to 2^+} f(x) = \lim_{x \to 2^+} \left( \frac{x - 2}{x - 2} + 2 \right) = 1 + 2 = 3 \]</li>
+    </ul>
+    <p>चूँकि \(\text{LHL} = 0 \neq 3 = \text{RHL}\), अतः \(\lim_{x \to 2} f(x)\) का <strong>अस्तित्व नहीं है</strong>।</p>
+  </article>
+
+  <!-- EXAMPLE e2 EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 2</span>
+    <h3>Rationalisation Combined with Standard Trigonometric Limits</h3>
+    <p><strong>Problem:</strong> Evaluate \(L = \lim_{x \to 0} \dfrac{\sqrt{1 + \tan x} - \sqrt{1 + \sin x}}{x^3}\).</p>
+    <p><strong>Solution:</strong> Direct substitution gives \(0/0\). Rationalise the numerator by multiplying numerator and denominator by \(\sqrt{1 + \tan x} + \sqrt{1 + \sin x}\):</p>
+    \[ L = \lim_{x \to 0} \frac{(1 + \tan x) - (1 + \sin x)}{x^3 \left(\sqrt{1 + \tan x} + \sqrt{1 + \sin x}\right)} = \lim_{x \to 0} \frac{\tan x - \sin x}{x^3} \cdot \frac{1}{\sqrt{1 + \tan x} + \sqrt{1 + \sin x}} \]
+    <p>As \(x \to 0\), the second factor approaches \(\frac{1}{1 + 1} = \frac{1}{2}\). For the first factor, write \(\tan x - \sin x = \tan x (1 - \cos x)\):</p>
+    \[ \lim_{x \to 0} \frac{\tan x (1 - \cos x)}{x^3} = \left(\lim_{x \to 0} \frac{\tan x}{x}\right) \left(\lim_{x \to 0} \frac{1 - \cos x}{x^2}\right) = 1 \cdot \frac{1}{2} = \frac{1}{2} \]
+    <p>Therefore, \(L = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}\).</p>
+  </article>
+
+  <!-- EXAMPLE e2 HI -->
+  <article class="example-card card-hi" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 2</span>
+    <h3>मानक त्रिकोणमितीय सीमाओं के साथ परिमेयीकरण</h3>
+    <p><strong>प्रश्न:</strong> \(L = \lim_{x \to 0} \dfrac{\sqrt{1 + \tan x} - \sqrt{1 + \sin x}}{x^3}\) का मान ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> प्रत्यक्ष प्रतिस्थापन से \(0/0\) रूप मिलता है। अंश और हर को \(\sqrt{1 + \tan x} + \sqrt{1 + \sin x}\) से गुणा करके परिमेयीकरण करें:</p>
+    \[ L = \lim_{x \to 0} \frac{(1 + \tan x) - (1 + \sin x)}{x^3 \left(\sqrt{1 + \tan x} + \sqrt{1 + \sin x}\right)} = \lim_{x \to 0} \frac{\tan x - \sin x}{x^3} \cdot \frac{1}{\sqrt{1 + \tan x} + \sqrt{1 + \sin x}} \]
+    <p>\(x \to 0\) पर दूसरा गुणनखंड \(\frac{1}{1 + 1} = \frac{1}{2}\) की ओर अग्रसर होता है। पहले गुणनखंड के लिए \(\tan x - \sin x = \tan x (1 - \cos x)\) लिखें:</p>
+    \[ \lim_{x \to 0} \frac{\tan x (1 - \cos x)}{x^3} = \left(\lim_{x \to 0} \frac{\tan x}{x}\right) \left(\lim_{x \to 0} \frac{1 - \cos x}{x^2}\right) = 1 \cdot \frac{1}{2} = \frac{1}{2} \]
+    <p>अतः, \(L = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}\)।</p>
+  </article>
+
+  <!-- EXAMPLE e3 EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 3</span>
+    <h3>Evaluating a Discontinuous Limit Using the Squeeze Theorem</h3>
+    <p><strong>Problem:</strong> Evaluate \(\lim_{x \to 0} x^2 \left\lfloor \dfrac{1}{x} \right\rfloor\).</p>
+    <p><strong>Solution:</strong> Recall the fundamental inequality for the greatest integer function: for every real number \(t\), \(t - 1 &lt; \lfloor t \rfloor \le t\). Setting \(t = 1/x\) (for \(x \neq 0\)):</p>
+    \[ \frac{1}{x} - 1 &lt; \left\lfloor \frac{1}{x} \right\rfloor \le \frac{1}{x} \]
+    <p>Since \(x^2 &gt; 0\) for all \(x \neq 0\) (both \(x &gt; 0\) and \(x &lt; 0\)), multiplying through by \(x^2\) preserves the inequalities:</p>
+    \[ x - x^2 &lt; x^2 \left\lfloor \frac{1}{x} \right\rfloor \le x \]
+    <p>Now \(\lim_{x \to 0} (x - x^2) = 0\) and \(\lim_{x \to 0} x = 0\). By the Squeeze Theorem, \(\lim_{x \to 0} x^2 \left\lfloor \dfrac{1}{x} \right\rfloor = 0\).</p>
+  </article>
+
+  <!-- EXAMPLE e3 HI -->
+  <article class="example-card card-hi" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 3</span>
+    <h3>सैंडविच प्रमेय द्वारा असंतत फलन की सीमा का मूल्यांकन</h3>
+    <p><strong>प्रश्न:</strong> \(\lim_{x \to 0} x^2 \left\lfloor \dfrac{1}{x} \right\rfloor\) का मान ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> महत्तम पूर्णांक फलन की मूलभूत असमिका से, प्रत्येक वास्तविक संख्या \(t\) के लिए \(t - 1 &lt; \lfloor t \rfloor \le t\) होता है। \(x \neq 0\) के लिए \(t = 1/x\) रखने पर:</p>
+    \[ \frac{1}{x} - 1 &lt; \left\lfloor \frac{1}{x} \right\rfloor \le \frac{1}{x} \]
+    <p>चूँकि सभी \(x \neq 0\) के लिए \(x^2 &gt; 0\) (दोनों \(x &gt; 0\) व \(x &lt; 0\) हेतु), इसलिए \(x^2\) से गुणा करने पर असमिका की दिशा अपरिवर्तित रहती है:</p>
+    \[ x - x^2 &lt; x^2 \left\lfloor \frac{1}{x} \right\rfloor \le x \]
+    <p>अब \(\lim_{x \to 0} (x - x^2) = 0\) तथा \(\lim_{x \to 0} x = 0\)। अतः सैंडविच प्रमेय से \(\lim_{x \to 0} x^2 \left\lfloor \dfrac{1}{x} \right\rfloor = 0\)।</p>
+  </article>
+
+  <!-- EXAMPLE e4 EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 4</span>
+    <h3>Evaluating an Exponential \(1^\infty\) Indeterminate Form</h3>
+    <p><strong>Problem:</strong> Evaluate \(L = \lim_{x \to 0} \left( \dfrac{2^x + 3^x}{2} \right)^{1/x}\).</p>
+    <p><strong>Solution:</strong> As \(x \to 0\), the base \(\frac{2^x + 3^x}{2} \to \frac{1+1}{2} = 1\) and the exponent \(1/x \to \pm\infty\), so this is a \(1^\infty\) form. Using \(\lim_{x \to 0} [f(x)]^{g(x)} = \exp\!\left(\lim_{x \to 0} g(x)[f(x) - 1]\right)\):</p>
+    \[ \ln L = \lim_{x \to 0} \frac{1}{x} \left( \frac{2^x + 3^x}{2} - 1 \right) = \lim_{x \to 0} \frac{(2^x - 1) + (3^x - 1)}{2x} \]
+    \[ \ln L = \frac{1}{2} \left( \lim_{x \to 0} \frac{2^x - 1}{x} + \lim_{x \to 0} \frac{3^x - 1}{x} \right) = \frac{1}{2}(\ln 2 + \ln 3) = \ln\sqrt{6} \]
+    <p>Hence, \(L = e^{\ln\sqrt{6}} = \sqrt{6}\).</p>
+  </article>
+
+  <!-- EXAMPLE e4 HI -->
+  <article class="example-card card-hi" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 4</span>
+    <h3>चरघातांकी \(1^\infty\) अनिर्धार्य रूप का मूल्यांकन</h3>
+    <p><strong>प्रश्न:</strong> \(L = \lim_{x \to 0} \left( \dfrac{2^x + 3^x}{2} \right)^{1/x}\) का मान ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> \(x \to 0\) पर आधार \(\frac{2^x + 3^x}{2} \to \frac{1+1}{2} = 1\) और घातांक \(1/x \to \pm\infty\) है, अतः यह \(1^\infty\) रूप है। सूत्र \(\lim_{x \to 0} [f(x)]^{g(x)} = \exp\!\left(\lim_{x \to 0} g(x)[f(x) - 1]\right)\) के प्रयोग से:</p>
+    \[ \ln L = \lim_{x \to 0} \frac{1}{x} \left( \frac{2^x + 3^x}{2} - 1 \right) = \lim_{x \to 0} \frac{(2^x - 1) + (3^x - 1)}{2x} \]
+    \[ \ln L = \frac{1}{2} \left( \lim_{x \to 0} \frac{2^x - 1}{x} + \lim_{x \to 0} \frac{3^x - 1}{x} \right) = \frac{1}{2}(\ln 2 + \ln 3) = \ln\sqrt{6} \]
+    <p>अतः, \(L = e^{\ln\sqrt{6}} = \sqrt{6}\)।</p>
+  </article>
+
+  <!-- EXAMPLE e5 EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 5</span>
+    <h3>Repeated Application of L'Hospital's Rule</h3>
+    <p><strong>Problem:</strong> Evaluate \(L = \lim_{x \to 0} \dfrac{e^x - e^{-x} - 2\sin x}{x - \sin x}\).</p>
+    <p><strong>Solution:</strong> At \(x = 0\), both numerator and denominator equal \(0\) (\(0/0\) form), and both functions are smooth everywhere with nonzero derivative of denominator near \(0\). Applying L'Hospital's rule repeatedly:</p>
+    <ul>
+      <li><strong>Step 1:</strong> \(\lim_{x \to 0} \dfrac{e^x + e^{-x} - 2\cos x}{1 - \cos x}\) &nbsp;(still \(0/0\) at \(x = 0\), since \(1 + 1 - 2 = 0\)).</li>
+      <li><strong>Step 2:</strong> \(\lim_{x \to 0} \dfrac{e^x - e^{-x} + 2\sin x}{\sin x}\) &nbsp;(still \(0/0\) at \(x = 0\)).</li>
+      <li><strong>Step 3:</strong> \(\lim_{x \to 0} \dfrac{e^x + e^{-x} + 2\cos x}{\cos x} = \dfrac{1 + 1 + 2}{1} = 4\).</li>
+    </ul>
+    <p><em>Alternative check (Maclaurin series):</em> \(e^x - e^{-x} = 2\left(x + \frac{x^3}{6} + \cdots\right)\) and \(2\sin x = 2\left(x - \frac{x^3}{6} + \cdots\right)\), so numerator \(\sim \frac{2}{3}x^3\) and denominator \(\sim \frac{1}{6}x^3\), giving ratio \(4\).</p>
+  </article>
+
+  <!-- EXAMPLE e5 HI -->
+  <article class="example-card card-hi" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 5</span>
+    <h3>L'Hospital नियम का क्रमिक अनुप्रयोग</h3>
+    <p><strong>प्रश्न:</strong> \(L = \lim_{x \to 0} \dfrac{e^x - e^{-x} - 2\sin x}{x - \sin x}\) का मान ज्ञात कीजिए।</p>
+    <p><strong>हल:</strong> \(x = 0\) पर अंश और हर दोनों \(0\) हैं (\(0/0\) रूप), तथा दोनों फलन सर्वत्र अवकलनीय हैं व \(0\) के निकट हर का अवकलज शून्येतर है। L'Hospital नियम को बार-बार लागू करने पर:</p>
+    <ul>
+      <li><strong>चरण 1:</strong> \(\lim_{x \to 0} \dfrac{e^x + e^{-x} - 2\cos x}{1 - \cos x}\) &nbsp;(\(x = 0\) पर अभी भी \(0/0\) रूप है, क्योंकि \(1 + 1 - 2 = 0\))।</li>
+      <li><strong>चरण 2:</strong> \(\lim_{x \to 0} \dfrac{e^x - e^{-x} + 2\sin x}{\sin x}\) &nbsp;(\(x = 0\) पर अभी भी \(0/0\) रूप है)।</li>
+      <li><strong>चरण 3:</strong> \(\lim_{x \to 0} \dfrac{e^x + e^{-x} + 2\cos x}{\cos x} = \dfrac{1 + 1 + 2}{1} = 4\)।</li>
+    </ul>
+    <p><em>वैकल्पिक जाँच (मैक्लॉरिन श्रेणी):</em> \(e^x - e^{-x} = 2\left(x + \frac{x^3}{6} + \cdots\right)\) तथा \(2\sin x = 2\left(x - \frac{x^3}{6} + \cdots\right)\), अतः अंश \(\sim \frac{2}{3}x^3\) और हर \(\sim \frac{1}{6}x^3\), जिससे अनुपात \(4\) प्राप्त होता है।</p>
+  </article>
+
+  <!-- EXAMPLE e6 EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 6</span>
+    <h3>Determining Unknown Parameters via L'Hospital's Rule</h3>
+    <p><strong>Problem:</strong> Find the real constants \(a\) and \(b\) such that \(\lim_{x \to 0} \dfrac{x(1 + a\cos x) - b\sin x}{x^3} = 1\).</p>
+    <p><strong>Solution:</strong> At \(x = 0\), the expression is \(0/0\). Applying L'Hospital's rule once:</p>
+    \[ \lim_{x \to 0} \frac{1 + a\cos x - ax\sin x - b\cos x}{3x^2} \]
+    <p>Since the denominator tends to \(0\) and the limit is finite (\(1\)), the numerator must also tend to \(0\) as \(x \to 0\):
+    \[ 1 + a - b = 0 \implies b = a + 1 \]</p>
+    <p>Now apply L'Hospital's rule a second time (since we have \(0/0\)):</p>
+    \[ \lim_{x \to 0} \frac{-a\sin x - a\sin x - ax\cos x + b\sin x}{6x} = \lim_{x \to 0} \frac{(b - 2a)\sin x - ax\cos x}{6x} \]
+    <p>This is again \(0/0\). Applying L'Hospital's rule a third time:</p>
+    \[ \lim_{x \to 0} \frac{(b - 2a)\cos x - a\cos x + ax\sin x}{6} = \frac{b - 3a}{6} \]
+    <p>Setting this equal to \(1\) gives \(b - 3a = 6\). Substituting \(b = a + 1\) yields \((a + 1) - 3a = 6 \implies -2a = 5 \implies a = -\dfrac{5}{2}\), and hence \(b = -\dfrac{3}{2}\).</p>
+  </article>
+
+  <!-- EXAMPLE e6 HI -->
+  <article class="example-card card-hi" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 6</span>
+    <h3>L'Hospital नियम द्वारा अज्ञात प्राचलों का निर्धारण</h3>
+    <p><strong>प्रश्न:</strong> वास्तविक अचर \(a\) और \(b\) ज्ञात कीजिए यदि \(\lim_{x \to 0} \dfrac{x(1 + a\cos x) - b\sin x}{x^3} = 1\) हो।</p>
+    <p><strong>हल:</strong> \(x = 0\) पर यह \(0/0\) रूप है। एक बार L'Hospital नियम लगाने पर:</p>
+    \[ \lim_{x \to 0} \frac{1 + a\cos x - ax\sin x - b\cos x}{3x^2} \]
+    <p>चूँकि हर \(0\) की ओर अग्रसर है और सीमा परिमित (\(1\)) है, इसलिए \(x \to 0\) पर अंश भी \(0\) की ओर अग्रसर होना चाहिए:
+    \[ 1 + a - b = 0 \implies b = a + 1 \]</p>
+    <p>अब दूसरी बार L'Hospital नियम लगाने पर (क्योंकि \(0/0\) रूप है):</p>
+    \[ \lim_{x \to 0} \frac{-a\sin x - a\sin x - ax\cos x + b\sin x}{6x} = \lim_{x \to 0} \frac{(b - 2a)\sin x - ax\cos x}{6x} \]
+    <p>यह पुनः \(0/0\) रूप है। तीसरी बार L'Hospital नियम लगाने पर:</p>
+    \[ \lim_{x \to 0} \frac{(b - 2a)\cos x - a\cos x + ax\sin x}{6} = \frac{b - 3a}{6} \]
+    <p>इसे \(1\) के बराबर रखने पर \(b - 3a = 6\) प्राप्त होता है। \(b = a + 1\) रखने पर \((a + 1) - 3a = 6 \implies -2a = 5 \implies a = -\dfrac{5}{2}\), तथा \(b = -\dfrac{3}{2}\)।</p>
+  </article>
+
+  <!-- EXAMPLE e7 EN -->
+  <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english" lang="en">
+    <span class="lang-badge badge-en">English — Worked Example 7</span>
+    <h3>When L'Hospital's Rule Fails — Resolving via Squeeze Theorem</h3>
+    <p><strong>Problem:</strong> Evaluate \(L = \lim_{x \to 0} \dfrac{x^2 \sin(1/x)}{\tan x}\), and explain why L'Hospital's rule cannot be used here.</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>Why L'Hospital's Rule Fails:</strong> Although this is a \(0/0\) form (since \(|x^2\sin(1/x)| \le x^2 \to 0\) and \(\tan x \to 0\)), differentiating gives:
+    \[ \frac{f'(x)}{g'(x)} = \frac{2x\sin(1/x) - \cos(1/x)}{\sec^2 x} \]
+    As \(x \to 0\), \(2x\sin(1/x) \to 0\) and \(\sec^2 x \to 1\), but \(\cos(1/x)\) oscillates indefinitely between \(-1\) and \(1\). Thus \(\lim_{x \to 0} f'(x)/g'(x)\) does not exist, so L'Hospital's rule yields no conclusion.</p>
+    <p><strong>Correct Evaluation:</strong> Rewrite the expression as:
+    \[ \frac{x^2 \sin(1/x)}{\tan x} = \left(\frac{x}{\tan x}\right) \cdot \left(x\sin\frac{1}{x}\right) \]
+    Here \(\lim_{x \to 0} \frac{x}{\tan x} = 1\). Also, since \(-|x| \le x\sin(1/x) \le |x|\) for all \(x \neq 0\) and \(\lim_{x \to 0} (\pm |x|) = 0\), the Squeeze Theorem gives \(\lim_{x \to 0} x\sin(1/x) = 0\). Therefore, \(L = 1 \cdot 0 = 0\).</p>
+  </article>
+
+  <!-- EXAMPLE e7 HI -->
+  <article class="example-card card-hi" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="hindi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — हल किया गया उदाहरण 7</span>
+    <h3>जब L'Hospital नियम विफल हो — सैंडविच प्रमेय से समाधान</h3>
+    <p><strong>प्रश्न:</strong> \(L = \lim_{x \to 0} \dfrac{x^2 \sin(1/x)}{\tan x}\) का मान ज्ञात कीजिए तथा स्पष्ट कीजिए कि यहाँ L'Hospital नियम का उपयोग क्यों नहीं किया जा सकता।</p>
+    <p><strong>हल:</strong></p>
+    <p><strong>L'Hospital नियम क्यों विफल होता है:</strong> यद्यपि यह \(0/0\) रूप है (क्योंकि \(|x^2\sin(1/x)| \le x^2 \to 0\) तथा \(\tan x \to 0\)), अवकलन करने पर प्राप्त होता है:
+    \[ \frac{f'(x)}{g'(x)} = \frac{2x\sin(1/x) - \cos(1/x)}{\sec^2 x} \]
+    \(x \to 0\) पर \(2x\sin(1/x) \to 0\) और \(\sec^2 x \to 1\), परंतु \(\cos(1/x)\) अनंत रूप से \(-1\) और \(1\) के बीच दोलन करता है। अतः \(\lim_{x \to 0} f'(x)/g'(x)\) का अस्तित्व नहीं है, जिससे L'Hospital नियम अनिर्णायक रहता है।</p>
+    <p><strong>सही मूल्यांकन:</strong> व्यंजक को इस प्रकार लिखें:
+    \[ \frac{x^2 \sin(1/x)}{\tan x} = \left(\frac{x}{\tan x}\right) \cdot \left(x\sin\frac{1}{x}\right) \]
+    यहाँ \(\lim_{x \to 0} \frac{x}{\tan x} = 1\) है। साथ ही, सभी \(x \neq 0\) के लिए \(-|x| \le x\sin(1/x) \le |x|\) तथा \(\lim_{x \to 0} (\pm |x|) = 0\), अतः सैंडविच प्रमेय से \(\lim_{x \to 0} x\sin(1/x) = 0\)। इसलिए, \(L = 1 \cdot 0 = 0\)।</p>
+  </article>
+
+  <!-- ==================== SECTION 5: PRACTICE QUESTIONS ==================== -->
+  <h2>Section 4: Practice Questions (JEE Advanced Level) / अनुभाग 4: अभ्यास प्रश्न (JEE Advanced स्तर)</h2>
+
+  <div class="meta-box" lang="en">
+    <span class="lang-badge badge-en">English — Response Rules</span>
+    <ul>
+      <li><strong>Questions 1–8 (Single-Correct MCQ):</strong> Exactly one option among (A), (B), (C), (D) is correct.</li>
+      <li><strong>Questions 9–12 (Multiple-Correct MCQ):</strong> One or more than one option among (A), (B), (C), (D) is/are correct.</li>
+      <li><strong>Questions 13–16 (Numerical Value):</strong> Enter the exact real number (integer or decimal rounded to two decimal places where non-integer).</li>
+    </ul>
+  </div>
+
+  <div class="meta-box card-hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — उत्तर निर्देश</span>
+    <ul>
+      <li><strong>प्रश्न 1–8 (एकल-सही बहुविकल्पीय):</strong> विकल्प (A), (B), (C), (D) में से केवल एक विकल्प सही है।</li>
+      <li><strong>प्रश्न 9–12 (एक या अधिक सही बहुविकल्पीय):</strong> विकल्प (A), (B), (C), (D) में से एक या एक से अधिक विकल्प सही हो सकते हैं।</li>
+      <li><strong>प्रश्न 13–16 (संख्यात्मक मान):</strong> सटीक वास्तविक संख्या लिखें (यदि पूर्णांक न हो तो दशमलव के दो स्थानों तक)।</li>
+    </ul>
+  </div>
+
+  <!-- Q1 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 1</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Easy</div>
+    <p>Let \(f(x) = \dfrac{x^2 - 4}{|x - 2|} + \lfloor x \rfloor\) for \(x \neq 2\). What is the value of \(\lim_{x \to 2^-} f(x) - \lim_{x \to 2^+} f(x)\)?</p>
+    <ul class="options-list">
+      <li>(A) \(-9\)</li>
+      <li>(B) \(-7\)</li>
+      <li>(C) \(9\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(-9\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> For \(x \to 2^-\), \(|x - 2| = -(x - 2)\) and \(\lfloor x \rfloor = 1\), so
+      \[ \lim_{x \to 2^-} f(x) = \lim_{x \to 2^-} \left( \frac{(x-2)(x+2)}{-(x-2)} + 1 \right) = -4 + 1 = -3. \]
+      For \(x \to 2^+\), \(|x - 2| = x - 2\) and \(\lfloor x \rfloor = 2\), so
+      \[ \lim_{x \to 2^+} f(x) = \lim_{x \to 2^+} \left( \frac{(x-2)(x+2)}{x-2} + 2 \right) = 4 + 2 = 6. \]
+      Hence \(\text{LHL} - \text{RHL} = -3 - 6 = -9\).
+    </div>
+  </article>
+
+  <!-- Q1 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 1</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: सरल</div>
+    <p>मान लें \(x \neq 2\) के लिए \(f(x) = \dfrac{x^2 - 4}{|x - 2|} + \lfloor x \rfloor\) है। \(\lim_{x \to 2^-} f(x) - \lim_{x \to 2^+} f(x)\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(-9\)</li>
+      <li>(B) \(-7\)</li>
+      <li>(C) \(9\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(-9\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x \to 2^-\) के लिए \(|x - 2| = -(x - 2)\) तथा \(\lfloor x \rfloor = 1\), अतः
+      \[ \lim_{x \to 2^-} f(x) = \lim_{x \to 2^-} \left( \frac{(x-2)(x+2)}{-(x-2)} + 1 \right) = -4 + 1 = -3। \]
+      \(x \to 2^+\) के लिए \(|x - 2| = x - 2\) तथा \(\lfloor x \rfloor = 2\), अतः
+      \[ \lim_{x \to 2^+} f(x) = \lim_{x \to 2^+} \left( \frac{(x-2)(x+2)}{x-2} + 2 \right) = 4 + 2 = 6। \]
+      इसलिए \(\text{LHL} - \text{RHL} = -3 - 6 = -9\)।
+    </div>
+  </article>
+
+  <!-- Q2 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 2</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Easy</div>
+    <p>Evaluate \(\lim_{x \to 0} \dfrac{1 - \cos(2x)}{x \tan(3x)}\).</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{2}{3}\)</li>
+      <li>(B) \(\dfrac{3}{2}\)</li>
+      <li>(C) \(\dfrac{1}{3}\)</li>
+      <li>(D) \(\dfrac{4}{3}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\dfrac{2}{3}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using \(1 - \cos(2x) = 2\sin^2 x\):
+      \[ \lim_{x \to 0} \frac{2\sin^2 x}{x \tan(3x)} = \frac{2}{3} \lim_{x \to 0} \left(\frac{\sin x}{x}\right)^2 \left(\frac{3x}{\tan(3x)}\right) = \frac{2}{3} \cdot 1^2 \cdot 1 = \frac{2}{3}. \]
+    </div>
+  </article>
+
+  <!-- Q2 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 2</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: सरल</div>
+    <p>\(\lim_{x \to 0} \dfrac{1 - \cos(2x)}{x \tan(3x)}\) का मान ज्ञात कीजिए।</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{2}{3}\)</li>
+      <li>(B) \(\dfrac{3}{2}\)</li>
+      <li>(C) \(\dfrac{1}{3}\)</li>
+      <li>(D) \(\dfrac{4}{3}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(\dfrac{2}{3}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> \(1 - \cos(2x) = 2\sin^2 x\) का उपयोग करने पर:
+      \[ \lim_{x \to 0} \frac{2\sin^2 x}{x \tan(3x)} = \frac{2}{3} \lim_{x \to 0} \left(\frac{\sin x}{x}\right)^2 \left(\frac{3x}{\tan(3x)}\right) = \frac{2}{3} \cdot 1^2 \cdot 1 = \frac{2}{3}। \]
+    </div>
+  </article>
+
+  <!-- Q3 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <span class="lang-badge badge-en">English — Question 3</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Easy</div>
+    <p>Evaluate \(\lim_{x \to 1} \dfrac{\ln x - x + 1}{x^2 - 2x + 1}\).</p>
+    <ul class="options-list">
+      <li>(A) \(-\dfrac{1}{2}\)</li>
+      <li>(B) \(\dfrac{1}{2}\)</li>
+      <li>(C) \(-1\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(-\dfrac{1}{2}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> At \(x = 1\), the limit is of the \(0/0\) form. Applying L'Hospital's rule:
+      \[ \lim_{x \to 1} \frac{\frac{1}{x} - 1}{2x - 2} = \lim_{x \to 1} \frac{1 - x}{2x(x - 1)} = \lim_{x \to 1} \left(-\frac{1}{2x}\right) = -\frac{1}{2}. \]
+    </div>
+  </article>
+
+  <!-- Q3 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 3</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: सरल</div>
+    <p>\(\lim_{x \to 1} \dfrac{\ln x - x + 1}{x^2 - 2x + 1}\) का मान ज्ञात कीजिए।</p>
+    <ul class="options-list">
+      <li>(A) \(-\dfrac{1}{2}\)</li>
+      <li>(B) \(\dfrac{1}{2}\)</li>
+      <li>(C) \(-1\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(-\dfrac{1}{2}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x = 1\) पर यह \(0/0\) रूप है। L'Hospital नियम लगाने पर:
+      \[ \lim_{x \to 1} \frac{\frac{1}{x} - 1}{2x - 2} = \lim_{x \to 1} \frac{1 - x}{2x(x - 1)} = \lim_{x \to 1} \left(-\frac{1}{2x}\right) = -\frac{1}{2}। \]
+    </div>
+  </article>
+
+  <!-- Q4 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 4</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>What is the value of \(\lim_{x \to 0} \dfrac{\sqrt{1 + x + x^2} - \sqrt{1 - x + x^2}}{\sin x}\)?</p>
+    <ul class="options-list">
+      <li>(A) \(1\)</li>
+      <li>(B) \(2\)</li>
+      <li>(C) \(\dfrac{1}{2}\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(1\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Rationalise the numerator:
+      \[ \lim_{x \to 0} \frac{(1 + x + x^2) - (1 - x + x^2)}{\sin x \left(\sqrt{1 + x + x^2} + \sqrt{1 - x + x^2}\right)} = \lim_{x \to 0} \left(\frac{x}{\sin x}\right) \cdot \frac{2}{\sqrt{1 + x + x^2} + \sqrt{1 - x + x^2}} = 1 \cdot \frac{2}{1 + 1} = 1. \]
+    </div>
+  </article>
+
+  <!-- Q4 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 4</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: मध्यम</div>
+    <p>\(\lim_{x \to 0} \dfrac{\sqrt{1 + x + x^2} - \sqrt{1 - x + x^2}}{\sin x}\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(1\)</li>
+      <li>(B) \(2\)</li>
+      <li>(C) \(\dfrac{1}{2}\)</li>
+      <li>(D) \(0\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(1\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> अंश का परिमेयीकरण करने पर:
+      \[ \lim_{x \to 0} \frac{(1 + x + x^2) - (1 - x + x^2)}{\sin x \left(\sqrt{1 + x + x^2} + \sqrt{1 - x + x^2}\right)} = \lim_{x \to 0} \left(\frac{x}{\sin x}\right) \cdot \frac{2}{\sqrt{1 + x + x^2} + \sqrt{1 - x + x^2}} = 1 \cdot \frac{2}{1 + 1} = 1। \]
+    </div>
+  </article>
+
+  <!-- Q5 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 5</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>Evaluate \(\lim_{x \to 0} \left(\cos x + \sin(x^2)\right)^{1/x^2}\).</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{e}\)</li>
+      <li>(B) \(e\)</li>
+      <li>(C) \(e^{-1/2}\)</li>
+      <li>(D) \(e^{3/2}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\sqrt{e}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> As \(x \to 0\), the base approaches \(1\) and the exponent approaches \(+\infty\), giving a \(1^\infty\) form. Using the \(1^\infty\) formula:
+      \[ \lim_{x \to 0} \left(\cos x + \sin(x^2)\right)^{1/x^2} = \exp\!\left( \lim_{x \to 0} \frac{\cos x - 1 + \sin(x^2)}{x^2} \right). \]
+      Now \(\lim_{x \to 0} \frac{\cos x - 1}{x^2} = -\frac{1}{2}\) and \(\lim_{x \to 0} \frac{\sin(x^2)}{x^2} = 1\). Thus the exponent limit is \(-\frac{1}{2} + 1 = \frac{1}{2}\), so the limit is \(e^{1/2} = \sqrt{e}\).
+    </div>
+  </article>
+
+  <!-- Q5 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 5</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: मध्यम</div>
+    <p>\(\lim_{x \to 0} \left(\cos x + \sin(x^2)\right)^{1/x^2}\) का मान ज्ञात कीजिए।</p>
+    <ul class="options-list">
+      <li>(A) \(\sqrt{e}\)</li>
+      <li>(B) \(e\)</li>
+      <li>(C) \(e^{-1/2}\)</li>
+      <li>(D) \(e^{3/2}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(\sqrt{e}\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x \to 0\) पर आधार \(1\) की ओर तथा घातांक \(+\infty\) की ओर अग्रसर है, अतः यह \(1^\infty\) रूप है। \(1^\infty\) सूत्र से:
+      \[ \lim_{x \to 0} \left(\cos x + \sin(x^2)\right)^{1/x^2} = \exp\!\left( \lim_{x \to 0} \frac{\cos x - 1 + \sin(x^2)}{x^2} \right)। \]
+      यहाँ \(\lim_{x \to 0} \frac{\cos x - 1}{x^2} = -\frac{1}{2}\) तथा \(\lim_{x \to 0} \frac{\sin(x^2)}{x^2} = 1\)। अतः घातांक की सीमा \(-\frac{1}{2} + 1 = \frac{1}{2}\) है, जिससे सीमा \(e^{1/2} = \sqrt{e}\) प्राप्त होती है।
+    </div>
+  </article>
+
+  <!-- Q6 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <span class="lang-badge badge-en">English — Question 6</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>Evaluate \(\lim_{x \to 0^+} x \ln(\tan x)\).</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(-1\)</li>
+      <li>(C) \(1\)</li>
+      <li>(D) Does not exist</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(0\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> This is a \(0 \times (-\infty)\) form. Rewrite it as \(\lim_{x \to 0^+} \dfrac{\ln(\tan x)}{1/x}\), which is of the \(-\infty/\infty\) form. Applying L'Hospital's rule:
+      \[ \lim_{x \to 0^+} \frac{\sec^2 x / \tan x}{-1/x^2} = \lim_{x \to 0^+} \left(-\frac{x^2}{\sin x \cos x}\right) = -\lim_{x \to 0^+} \left(\frac{x}{\sin x}\right) \left(\frac{x}{\cos x}\right) = -1 \cdot 0 = 0. \]
+    </div>
+  </article>
+
+  <!-- Q6 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 6</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: मध्यम</div>
+    <p>\(\lim_{x \to 0^+} x \ln(\tan x)\) का मान ज्ञात कीजिए।</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(-1\)</li>
+      <li>(C) \(1\)</li>
+      <li>(D) अस्तित्व नहीं है</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(0\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> यह \(0 \times (-\infty)\) रूप है। इसे \(\lim_{x \to 0^+} \dfrac{\ln(\tan x)}{1/x}\) के रूप में लिखें, जो \(-\infty/\infty\) रूप है। L'Hospital नियम लगाने पर:
+      \[ \lim_{x \to 0^+} \frac{\sec^2 x / \tan x}{-1/x^2} = \lim_{x \to 0^+} \left(-\frac{x^2}{\sin x \cos x}\right) = -\lim_{x \to 0^+} \left(\frac{x}{\sin x}\right) \left(\frac{x}{\cos x}\right) = -1 \cdot 0 = 0। \]
+    </div>
+  </article>
+
+  <!-- Q7 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1,2" lang="en">
+    <span class="lang-badge badge-en">English — Question 7</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Medium</div>
+    <p>If \(\lim_{x \to 0} \dfrac{\sin(2x) + px + qx^3}{x^3} = 0\), then the ordered pair \((p, q)\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(\left(-2, \dfrac{4}{3}\right)\)</li>
+      <li>(B) \(\left(2, -\dfrac{4}{3}\right)\)</li>
+      <li>(C) \(\left(-2, -\dfrac{4}{3}\right)\)</li>
+      <li>(D) \(\left(-2, \dfrac{2}{3}\right)\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A) \(\left(-2, \dfrac{4}{3}\right)\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using L'Hospital's rule once on the \(0/0\) form gives \(\lim_{x \to 0} \dfrac{2\cos(2x) + p + 3qx^2}{3x^2} = 0\). For a finite limit, the numerator at \(x = 0\) must vanish: \(2 + p = 0 \implies p = -2\). Differentiating twice more (after checking \(0/0\) at each step):
+      \[ \lim_{x \to 0} \frac{-4\sin(2x) + 6qx}{6x} = \lim_{x \to 0} \frac{-8\cos(2x) + 6q}{6} = \frac{-8 + 6q}{6} = 0 \implies q = \frac{4}{3}. \]
+    </div>
+  </article>
+
+  <!-- Q7 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 7</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: मध्यम</div>
+    <p>यदि \(\lim_{x \to 0} \dfrac{\sin(2x) + px + qx^3}{x^3} = 0\) है, तो क्रमित युग्म \((p, q)\) है:</p>
+    <ul class="options-list">
+      <li>(A) \(\left(-2, \dfrac{4}{3}\right)\)</li>
+      <li>(B) \(\left(2, -\dfrac{4}{3}\right)\)</li>
+      <li>(C) \(\left(-2, -\dfrac{4}{3}\right)\)</li>
+      <li>(D) \(\left(-2, \dfrac{2}{3}\right)\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A) \(\left(-2, \dfrac{4}{3}\right)\)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> \(0/0\) रूप पर एक बार L'Hospital नियम लगाने पर \(\lim_{x \to 0} \dfrac{2\cos(2x) + p + 3qx^2}{3x^2} = 0\) मिलता है। परिमित सीमा के लिए \(x = 0\) पर अंश शून्य होना चाहिए: \(2 + p = 0 \implies p = -2\)। प्रत्येक चरण में \(0/0\) की जाँच करते हुए दो बार और अवकलन करने पर:
+      \[ \lim_{x \to 0} \frac{-4\sin(2x) + 6qx}{6x} = \lim_{x \to 0} \frac{-8\cos(2x) + 6q}{6} = \frac{-8 + 6q}{6} = 0 \implies q = \frac{4}{3}। \]
+    </div>
+  </article>
+
+  <!-- Q8 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 8</span>
+    <div class="q-meta">Type: Single-Correct MCQ | Difficulty: Hard</div>
+    <p>Define \(f(y) = 1\) for \(y = 0\), and \(f(y) = 0\) for \(y \neq 0\). Let \(g(x) = x \sin(1/x)\) for \(x \neq 0\). What is \(\lim_{x \to 0} f(g(x))\)?</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(\dfrac{1}{2}\)</li>
+      <li>(D) Does not exist</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (D) Does not exist</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Note that \(\lim_{x \to 0} g(x) = 0\) and \(\lim_{y \to 0} f(y) = 0\), yet \(f\) is discontinuous at \(y = 0\). In every deleted neighborhood \((-\delta, \delta) \setminus \{0\}\), there exist points \(x_n = \frac{1}{n\pi}\) (for large integers \(n\)) where \(g(x_n) = 0\), giving \(f(g(x_n)) = f(0) = 1\). There also exist points \(t_n = \frac{2}{(2n+1)\pi}\) where \(g(t_n) \neq 0\), giving \(f(g(t_n)) = 0\). Because \(f(g(x))\) takes both values \(0\) and \(1\) arbitrarily close to \(0\), \(\lim_{x \to 0} f(g(x))\) does not exist.
+    </div>
+  </article>
+
+  <!-- Q8 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 8</span>
+    <div class="q-meta">प्रकार: एकल-सही बहुविकल्पीय | स्तर: कठिन</div>
+    <p>यदि \(y = 0\) के लिए \(f(y) = 1\) तथा \(y \neq 0\) के लिए \(f(y) = 0\) हो, और \(x \neq 0\) के लिए \(g(x) = x \sin(1/x)\) हो, तो \(\lim_{x \to 0} f(g(x))\) का मान क्या है?</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(\dfrac{1}{2}\)</li>
+      <li>(D) अस्तित्व नहीं है</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (D) अस्तित्व नहीं है</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> ध्यान दें कि \(\lim_{x \to 0} g(x) = 0\) और \(\lim_{y \to 0} f(y) = 0\), परंतु \(f\) बिंदु \(y = 0\) पर असंतत है। प्रत्येक निष्कासित सामीप्य \((-\delta, \delta) \setminus \{0\}\) में ऐसे बिंदु \(x_n = \frac{1}{n\pi}\) (बड़े पूर्णांक \(n\) के लिए) विद्यमान हैं जहाँ \(g(x_n) = 0\), जिससे \(f(g(x_n)) = f(0) = 1\) मिलता है। वहीं ऐसे बिंदु \(t_n = \frac{2}{(2n+1)\pi}\) भी हैं जहाँ \(g(t_n) \neq 0\), जिससे \(f(g(t_n)) = 0\) मिलता है। चूँकि \(0\) के अत्यंत निकट \(f(g(x))\) दोनों मान \(0\) और \(1\) ग्रहण करता है, अतः \(\lim_{x \to 0} f(g(x))\) का अस्तित्व नहीं है।
+    </div>
+  </article>
+
+  <!-- Q9 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1,2" lang="en">
+    <span class="lang-badge badge-en">English — Question 9</span>
+    <div class="q-meta">Type: Multiple-Correct MCQ | Difficulty: Medium</div>
+    <p>Let \(L = \lim_{x \to 0} \dfrac{(1 + x)^{1/x} - e}{x}\). Which of the following statements is/are correct?</p>
+    <ul class="options-list">
+      <li>(A) \(L = -\dfrac{e}{2}\)</li>
+      <li>(B) \(\lim_{x \to 0} \dfrac{(1 + x)^{1/x} - e + \frac{e}{2}x}{x^2} = \dfrac{11e}{24}\)</li>
+      <li>(C) \(\lim_{x \to 0} (1 + 2x)^{1/x} = e^2\)</li>
+      <li>(D) L'Hospital's rule cannot be applied to evaluate \(L\) because \((1+x)^{1/x}\) is not differentiable in any deleted neighborhood of \(0\).</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> For \(|x| &lt; 1\), \(x \neq 0\):
+      \[ (1 + x)^{1/x} = \exp\!\left(\frac{\ln(1+x)}{x}\right) = \exp\!\left(1 - \frac{x}{2} + \frac{x^2}{3} - \cdots\right) = e \cdot \exp\!\left(-\frac{x}{2} + \frac{x^2}{3} - \cdots\right). \]
+      Expanding \(e^u = 1 + u + \frac{u^2}{2!} + \cdots\) with \(u = -\frac{x}{2} + \frac{x^2}{3} - \cdots\):
+      \[ (1 + x)^{1/x} = e \left[ 1 - \frac{x}{2} + \left(\frac{1}{3} + \frac{1}{8}\right)x^2 + \cdots \right] = e - \frac{e}{2}x + \frac{11e}{24}x^2 + \cdots \]
+      Thus \(L = -\frac{e}{2}\) (so (A) is true) and the limit in (B) is \(\frac{11e}{24}\) (so (B) is true). For (C), \(\lim_{x \to 0} (1+2x)^{1/x} = \exp(\lim_{x \to 0} 2x/x) = e^2\), so (C) is true. Finally, \((1+x)^{1/x} = e^{\ln(1+x)/x}\) is smooth on \((-1, \infty) \setminus \{0\}\), so (D) is false.
+    </div>
+  </article>
+
+  <!-- Q9 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 9</span>
+    <div class="q-meta">प्रकार: एक या अधिक सही बहुविकल्पीय | स्तर: मध्यम</div>
+    <p>मान लें \(L = \lim_{x \to 0} \dfrac{(1 + x)^{1/x} - e}{x}\) है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(L = -\dfrac{e}{2}\)</li>
+      <li>(B) \(\lim_{x \to 0} \dfrac{(1 + x)^{1/x} - e + \frac{e}{2}x}{x^2} = \dfrac{11e}{24}\)</li>
+      <li>(C) \(\lim_{x \to 0} (1 + 2x)^{1/x} = e^2\)</li>
+      <li>(D) \(L\) के मूल्यांकन हेतु L'Hospital नियम का उपयोग नहीं किया जा सकता क्योंकि \((1+x)^{1/x}\) बिंदु \(0\) के किसी भी निष्कासित सामीप्य में अवकलनीय नहीं है।</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> \(|x| &lt; 1\), \(x \neq 0\) के लिए:
+      \[ (1 + x)^{1/x} = \exp\!\left(\frac{\ln(1+x)}{x}\right) = \exp\!\left(1 - \frac{x}{2} + \frac{x^2}{3} - \cdots\right) = e \cdot \exp\!\left(-\frac{x}{2} + \frac{x^2}{3} - \cdots\right)। \]
+      \(u = -\frac{x}{2} + \frac{x^2}{3} - \cdots\) रखकर \(e^u = 1 + u + \frac{u^2}{2!} + \cdots\) का प्रसार करने पर:
+      \[ (1 + x)^{1/x} = e \left[ 1 - \frac{x}{2} + \left(\frac{1}{3} + \frac{1}{8}\right)x^2 + \cdots \right] = e - \frac{e}{2}x + \frac{11e}{24}x^2 + \cdots \]
+      अतः \(L = -\frac{e}{2}\) ((A) सत्य है) तथा (B) की सीमा \(\frac{11e}{24}\) है ((B) सत्य है)। (C) के लिए, \(\lim_{x \to 0} (1+2x)^{1/x} = \exp(\lim_{x \to 0} 2x/x) = e^2\), अतः (C) सत्य है। अंततः, \((1+x)^{1/x}\) अंतराल \((-1, \infty) \setminus \{0\}\) पर अवकलनीय है, इसलिए (D) असत्य है।
+    </div>
+  </article>
+
+  <!-- Q10 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <span class="lang-badge badge-en">English — Question 10</span>
+    <div class="q-meta">Type: Multiple-Correct MCQ | Difficulty: Medium</div>
+    <p>In which of the following limits does L'Hospital's rule directly succeed (i.e., the hypotheses hold and \(\lim f'(x)/g'(x)\) exists and equals the original limit)?</p>
+    <ul class="options-list">
+      <li>(A) \(\lim_{x \to 0} \dfrac{x - \sin x}{x^3}\)</li>
+      <li>(B) \(\lim_{x \to 0} \dfrac{x^2 \sin(1/x)}{x}\)</li>
+      <li>(C) \(\lim_{x \to 1} \dfrac{x^3 - 1}{x^2 + 1}\)</li>
+      <li>(D) \(\lim_{x \to 0^+} \dfrac{\ln x}{1/x}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A), (D)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <br>(A) \(0/0\) form; three applications of L'Hospital's rule give \(\lim_{x \to 0} \frac{\sin x}{6x} \to \lim_{x \to 0} \frac{\cos x}{6} = \frac{1}{6}\). Valid.
+      <br>(B) \(f'(x)/g'(x) = 2x\sin(1/x) - \cos(1/x)\), which has no limit as \(x \to 0\), so L'Hospital's rule fails.
+      <br>(C) Not indeterminate: denominator approaches \(2 \neq 0\), so the limit is \(0\), whereas differentiating gives \(3/2\) (invalid).
+      <br>(D) \(-\infty/\infty\) form; L'Hospital's rule gives \(\lim_{x \to 0^+} \frac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0\). Valid.
+    </div>
+  </article>
+
+  <!-- Q10 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 10</span>
+    <div class="q-meta">प्रकार: एक या अधिक सही बहुविकल्पीय | स्तर: मध्यम</div>
+    <p>निम्नलिखित में से किन सीमाओं में L'Hospital का नियम सीधे सफल होता है (अर्थात् शर्तें संतुष्ट होती हैं तथा \(\lim f'(x)/g'(x)\) का अस्तित्व होकर वह मूल सीमा के बराबर होता है)?</p>
+    <ul class="options-list">
+      <li>(A) \(\lim_{x \to 0} \dfrac{x - \sin x}{x^3}\)</li>
+      <li>(B) \(\lim_{x \to 0} \dfrac{x^2 \sin(1/x)}{x}\)</li>
+      <li>(C) \(\lim_{x \to 1} \dfrac{x^3 - 1}{x^2 + 1}\)</li>
+      <li>(D) \(\lim_{x \to 0^+} \dfrac{\ln x}{1/x}\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (D)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      <br>(A) \(0/0\) रूप; तीन बार L'Hospital नियम लगाने पर \(\lim_{x \to 0} \frac{\sin x}{6x} \to \lim_{x \to 0} \frac{\cos x}{6} = \frac{1}{6}\) प्राप्त होता है। मान्य।
+      <br>(B) \(f'(x)/g'(x) = 2x\sin(1/x) - \cos(1/x)\), जिसकी \(x \to 0\) पर कोई सीमा नहीं है, अतः नियम विफल होता है।
+      <br>(C) अनिर्धार्य रूप नहीं है: हर \(2 \neq 0\) की ओर जाता है, अतः सीमा \(0\) है, जबकि अवकलन से \(3/2\) मिलता है (अमान्य)।
+      <br>(D) \(-\infty/\infty\) रूप; L'Hospital नियम से \(\lim_{x \to 0^+} \frac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0\)। मान्य।
+    </div>
+  </article>
+
+  <!-- Q11 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 11</span>
+    <div class="q-meta">Type: Multiple-Correct MCQ | Difficulty: Hard</div>
+    <p>For a fixed positive integer \(n\), define \(g(x) = x \sum_{k=1}^{n} \left\lfloor \dfrac{k}{x} \right\rfloor\) for \(x \neq 0\). Which of the following statements is/are true?</p>
+    <ul class="options-list">
+      <li>(A) \(\lim_{x \to 0^+} g(x) = \dfrac{n(n+1)}{2}\)</li>
+      <li>(B) \(\lim_{x \to 0^-} g(x) = \dfrac{n(n+1)}{2}\)</li>
+      <li>(C) \(\lim_{x \to 0} g(x)\) does not exist because \(\lfloor k/x \rfloor\) has infinitely many jumps near \(0\).</li>
+      <li>(D) For \(n = 10\), \(\lim_{x \to 0} g(x) = 55\).</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> For each \(k \in \{1, 2, \dots, n\}\), \(\frac{k}{x} - 1 &lt; \left\lfloor \frac{k}{x} \right\rfloor \le \frac{k}{x}\).
+      <br>If \(x &gt; 0\), multiplying by \(x\) gives \(k - x &lt; x \left\lfloor \frac{k}{x} \right\rfloor \le k\). Summing over \(k = 1, \dots, n\):
+      \[ \frac{n(n+1)}{2} - nx &lt; g(x) \le \frac{n(n+1)}{2}. \]
+      As \(x \to 0^+\), by the Squeeze Theorem, \(\lim_{x \to 0^+} g(x) = \frac{n(n+1)}{2}\).
+      <br>If \(x &lt; 0\), multiplying by \(x\) reverses the inequalities:
+      \[ k \le x \left\lfloor \frac{k}{x} \right\rfloor &lt; k - x \implies \frac{n(n+1)}{2} \le g(x) &lt; \frac{n(n+1)}{2} - nx. \]
+      As \(x \to 0^-\), \(-nx \to 0\), so by the Squeeze Theorem, \(\lim_{x \to 0^-} g(x) = \frac{n(n+1)}{2}\).
+      <br>Thus \(\text{LHL} = \text{RHL} = \frac{n(n+1)}{2}\), so (A) and (B) are true and (C) is false. For \(n = 10\), \(\frac{10 \times 11}{2} = 55\), so (D) is true.
+    </div>
+  </article>
+
+  <!-- Q11 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 11</span>
+    <div class="q-meta">प्रकार: एक या अधिक सही बहुविकल्पीय | स्तर: कठिन</div>
+    <p>एक निश्चित धनात्मक पूर्णांक \(n\) के लिए, \(x \neq 0\) पर \(g(x) = x \sum_{k=1}^{n} \left\lfloor \dfrac{k}{x} \right\rfloor\) परिभाषित है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(\lim_{x \to 0^+} g(x) = \dfrac{n(n+1)}{2}\)</li>
+      <li>(B) \(\lim_{x \to 0^-} g(x) = \dfrac{n(n+1)}{2}\)</li>
+      <li>(C) \(\lim_{x \to 0} g(x)\) का अस्तित्व नहीं है क्योंकि \(0\) के निकट \(\lfloor k/x \rfloor\) में अनंत प्लुतियाँ (jumps) हैं।</li>
+      <li>(D) \(n = 10\) के लिए, \(\lim_{x \to 0} g(x) = 55\)।</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> प्रत्येक \(k \in \{1, 2, \dots, n\}\) के लिए \(\frac{k}{x} - 1 &lt; \left\lfloor \frac{k}{x} \right\rfloor \le \frac{k}{x}\)।
+      <br>यदि \(x &gt; 0\), तो \(x\) से गुणा करने पर \(k - x &lt; x \left\lfloor \frac{k}{x} \right\rfloor \le k\)। \(k = 1, \dots, n\) तक योग करने पर:
+      \[ \frac{n(n+1)}{2} - nx &lt; g(x) \le \frac{n(n+1)}{2}। \]
+      \(x \to 0^+\) पर सैंडविच प्रमेय से \(\lim_{x \to 0^+} g(x) = \frac{n(n+1)}{2}\)।
+      <br>यदि \(x &lt; 0\), तो \(x\) से गुणा करने पर असमिका पलट जाती है:
+      \[ k \le x \left\lfloor \frac{k}{x} \right\rfloor &lt; k - x \implies \frac{n(n+1)}{2} \le g(x) &lt; \frac{n(n+1)}{2} - nx। \]
+      \(x \to 0^-\) पर \(-nx \to 0\), अतः सैंडविच प्रमेय से \(\lim_{x \to 0^-} g(x) = \frac{n(n+1)}{2}\)।
+      <br>इस प्रकार \(\text{LHL} = \text{RHL} = \frac{n(n+1)}{2}\), इसलिए (A) व (B) सत्य हैं और (C) असत्य है। \(n = 10\) के लिए \(\frac{10 \times 11}{2} = 55\), अतः (D) सत्य है।
+    </div>
+  </article>
+
+  <!-- Q12 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="1,2" lang="en">
+    <span class="lang-badge badge-en">English — Question 12</span>
+    <div class="q-meta">Type: Multiple-Correct MCQ | Difficulty: Hard</div>
+    <p>Consider the limits \(L_1 = \lim_{x \to 0^+} x^{\sin x}\), \(L_2 = \lim_{x \to 0^+} (\sin x)^x\), \(L_3 = \lim_{x \to \infty} x^{1/x}\), and \(L_4 = \lim_{x \to 0^+} \left(e^{-1/x}\right)^x\). Which of the following is/are true?</p>
+    <ul class="options-list">
+      <li>(A) \(L_1 = 1\)</li>
+      <li>(B) \(L_2 = 1\)</li>
+      <li>(C) \(L_3 = 1\)</li>
+      <li>(D) \(L_4 = 1\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      <br>For \(L_1\) (\(0^0\) form): \(\ln L_1 = \lim_{x \to 0^+} \frac{\ln x}{\csc x} = \lim_{x \to 0^+} \frac{1/x}{-\csc x \cot x} = \lim_{x \to 0^+} \frac{-\sin^2 x}{x \cos x} = 0 \implies L_1 = 1\).
+      <br>For \(L_2\) (\(0^0\) form): \(\ln L_2 = \lim_{x \to 0^+} \frac{\ln(\sin x)}{1/x} = \lim_{x \to 0^+} \frac{\cot x}{-1/x^2} = \lim_{x \to 0^+} \frac{-x^2}{\tan x} = 0 \implies L_2 = 1\).
+      <br>For \(L_3\) (\(\infty^0\) form): \(\ln L_3 = \lim_{x \to \infty} \frac{\ln x}{x} = \lim_{x \to \infty} \frac{1/x}{1} = 0 \implies L_3 = 1\).
+      <br>For \(L_4\) (\(0^0\) form): \(\left(e^{-1/x}\right)^x = e^{-1} = \frac{1}{e} \neq 1\). Thus (A), (B), (C) are true.
+    </div>
+  </article>
+
+  <!-- Q12 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 12</span>
+    <div class="q-meta">प्रकार: एक या अधिक सही बहुविकल्पीय | स्तर: कठिन</div>
+    <p>सीमाओं \(L_1 = \lim_{x \to 0^+} x^{\sin x}\), \(L_2 = \lim_{x \to 0^+} (\sin x)^x\), \(L_3 = \lim_{x \to \infty} x^{1/x}\), तथा \(L_4 = \lim_{x \to 0^+} \left(e^{-1/x}\right)^x\) पर विचार कीजिए। निम्नलिखित में से कौन-सा/से सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(L_1 = 1\)</li>
+      <li>(B) \(L_2 = 1\)</li>
+      <li>(C) \(L_3 = 1\)</li>
+      <li>(D) \(L_4 = 1\)</li>
+    </ul>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      <br>\(L_1\) (\(0^0\) रूप) के लिए: \(\ln L_1 = \lim_{x \to 0^+} \frac{\ln x}{\csc x} = \lim_{x \to 0^+} \frac{1/x}{-\csc x \cot x} = \lim_{x \to 0^+} \frac{-\sin^2 x}{x \cos x} = 0 \implies L_1 = 1\)।
+      <br>\(L_2\) (\(0^0\) रूप) के लिए: \(\ln L_2 = \lim_{x \to 0^+} \frac{\ln(\sin x)}{1/x} = \lim_{x \to 0^+} \frac{\cot x}{-1/x^2} = \lim_{x \to 0^+} \frac{-x^2}{\tan x} = 0 \implies L_2 = 1\)।
+      <br>\(L_3\) (\(\infty^0\) रूप) के लिए: \(\ln L_3 = \lim_{x \to \infty} \frac{\ln x}{x} = \lim_{x \to \infty} \frac{1/x}{1} = 0 \implies L_3 = 1\)।
+      <br>\(L_4\) (\(0^0\) रूप) के लिए: \(\left(e^{-1/x}\right)^x = e^{-1} = \frac{1}{e} \neq 1\)। अतः (A), (B), (C) सत्य हैं।
+    </div>
+  </article>
+
+  <!-- Q13 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 13</span>
+    <div class="q-meta">Type: Numerical Value | Difficulty: Medium</div>
+    <p>Evaluate \(L = \lim_{x \to 0} \dfrac{(1 + x)^{1/2} - (1 - x)^{1/2}}{(1 + x)^{1/3} - (1 - x)^{1/3}}\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 1.5 (or 1.50)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using binomial expansion for small \(x\), \((1 + x)^n - (1 - x)^n = 2nx + O(x^3)\). Thus:
+      \[ L = \lim_{x \to 0} \frac{2(1/2)x + O(x^3)}{2(1/3)x + O(x^3)} = \frac{1}{2/3} = \frac{3}{2} = 1.5. \]
+    </div>
+  </article>
+
+  <!-- Q13 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 13</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान | स्तर: मध्यम</div>
+    <p>\(L = \lim_{x \to 0} \dfrac{(1 + x)^{1/2} - (1 - x)^{1/2}}{(1 + x)^{1/3} - (1 - x)^{1/3}}\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: 1.5 (या 1.50)</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> छोटे \(x\) के लिए द्विपद प्रसार से \((1 + x)^n - (1 - x)^n = 2nx + O(x^3)\) होता है। अतः:
+      \[ L = \lim_{x \to 0} \frac{2(1/2)x + O(x^3)}{2(1/3)x + O(x^3)} = \frac{1}{2/3} = \frac{3}{2} = 1.5। \]
+    </div>
+  </article>
+
+  <!-- Q14 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2" lang="en">
+    <span class="lang-badge badge-en">English — Question 14</span>
+    <div class="q-meta">Type: Numerical Value | Difficulty: Medium</div>
+    <p>Find the exact integer value of \(24 \cdot \lim_{x \to 0} \dfrac{e^{x^2} - \cos x - \frac{3}{2}x^2}{x^4}\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 11</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Applying L'Hospital's rule four times (checking \(0/0\) at each step):
+      <br>1st: \(\lim_{x \to 0} \dfrac{2xe^{x^2} + \sin x - 3x}{4x^3}\)
+      <br>2nd: \(\lim_{x \to 0} \dfrac{2e^{x^2} + 4x^2 e^{x^2} + \cos x - 3}{12x^2}\)
+      <br>3rd: \(\lim_{x \to 0} \dfrac{12xe^{x^2} + 8x^3 e^{x^2} - \sin x}{24x}\)
+      <br>4th: \(\lim_{x \to 0} \dfrac{12e^{x^2} + 48x^2 e^{x^2} + 16x^4 e^{x^2} - \cos x}{24} = \dfrac{12 - 1}{24} = \dfrac{11}{24}\).
+      <br>Multiplying by \(24\) gives \(11\).
+    </div>
+  </article>
+
+  <!-- Q14 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 14</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान | स्तर: मध्यम</div>
+    <p>\(24 \cdot \lim_{x \to 0} \dfrac{e^{x^2} - \cos x - \frac{3}{2}x^2}{x^4}\) का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: 11</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> प्रत्येक चरण में \(0/0\) रूप की जाँच करते हुए चार बार L'Hospital नियम लगाने पर:
+      <br>प्रथम: \(\lim_{x \to 0} \dfrac{2xe^{x^2} + \sin x - 3x}{4x^3}\)
+      <br>द्वितीय: \(\lim_{x \to 0} \dfrac{2e^{x^2} + 4x^2 e^{x^2} + \cos x - 3}{12x^2}\)
+      <br>तृतीय: \(\lim_{x \to 0} \dfrac{12xe^{x^2} + 8x^3 e^{x^2} - \sin x}{24x}\)
+      <br>चतुर्थ: \(\lim_{x \to 0} \dfrac{12e^{x^2} + 48x^2 e^{x^2} + 16x^4 e^{x^2} - \cos x}{24} = \dfrac{12 - 1}{24} = \dfrac{11}{24}\)।
+      <br>\(24\) से गुणा करने पर \(11\) प्राप्त होता है।
+    </div>
+  </article>
+
+  <!-- Q15 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1" lang="en">
+    <span class="lang-badge badge-en">English — Question 15</span>
+    <div class="q-meta">Type: Numerical Value | Difficulty: Hard</div>
+    <p>If \(L = \lim_{x \to 0} \dfrac{\tan x - \sin x}{x\,(1 - \cos(2x))}\), find the value of \(4L\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 1</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Write \(\tan x - \sin x = \frac{\sin x(1 - \cos x)}{\cos x}\) and \(1 - \cos(2x) = 2\sin^2 x\):
+      \[ L = \lim_{x \to 0} \frac{\sin x (1 - \cos x)}{2 x \cos x \sin^2 x} = \lim_{x \to 0} \left(\frac{1 - \cos x}{x^2}\right) \left(\frac{x}{\sin x}\right) \frac{1}{2\cos x} = \frac{1}{2} \cdot 1 \cdot \frac{1}{2} = \frac{1}{4}. \]
+      Hence \(4L = 1\).
+    </div>
+  </article>
+
+  <!-- Q15 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="1" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 15</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान | स्तर: कठिन</div>
+    <p>यदि \(L = \lim_{x \to 0} \dfrac{\tan x - \sin x}{x\,(1 - \cos(2x))}\) हो, तो \(4L\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: 1</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\tan x - \sin x = \frac{\sin x(1 - \cos x)}{\cos x}\) तथा \(1 - \cos(2x) = 2\sin^2 x\) लिखने पर:
+      \[ L = \lim_{x \to 0} \frac{\sin x (1 - \cos x)}{2 x \cos x \sin^2 x} = \lim_{x \to 0} \left(\frac{1 - \cos x}{x^2}\right) \left(\frac{x}{\sin x}\right) \frac{1}{2\cos x} = \frac{1}{2} \cdot 1 \cdot \frac{1}{2} = \frac{1}{4}। \]
+      अतः \(4L = 1\)।
+    </div>
+  </article>
+
+  <!-- Q16 EN -->
+  <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2" lang="en">
+    <span class="lang-badge badge-en">English — Question 16</span>
+    <div class="q-meta">Type: Numerical Value | Difficulty: Hard</div>
+    <p>Suppose \(\lim_{x \to 0} \dfrac{\sin(3x) + a\sin(2x) + b\sin x}{x^5} = L\) exists and is finite, where \(a, b \in \mathbb{R}\). Find the value of \(|a| + |b| + L\).</p>
+    <div class="answer-block" data-tutorial-part="answer">Answer: 10</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>Solution:</strong> Using the Maclaurin expansion \(\sin(kx) = kx - \frac{k^3 x^3}{6} + \frac{k^5 x^5}{120} - \cdots\):
+      \[ \sin(3x) + a\sin(2x) + b\sin x = (3 + 2a + b)x - \frac{27 + 8a + b}{6}x^3 + \frac{243 + 32a + b}{120}x^5 + \cdots \]
+      For the limit as \(x \to 0\) (with denominator \(x^5\)) to be finite, the coefficients of \(x\) and \(x^3\) must vanish:
+      \[ 3 + 2a + b = 0 \quad \text{and} \quad 27 + 8a + b = 0. \]
+      Subtracting the first from the second gives \(24 + 6a = 0 \implies a = -4\), and thus \(b = -3 - 2(-4) = 5\). Then:
+      \[ L = \frac{243 + 32(-4) + 5}{120} = \frac{243 - 128 + 5}{120} = \frac{120}{120} = 1. \]
+      Therefore, \(|a| + |b| + L = 4 + 5 + 1 = 10\).
+    </div>
+  </article>
+
+  <!-- Q16 HI -->
+  <article class="question-card card-hi" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="hindi" data-syllabus-items="1,2" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — प्रश्न 16</span>
+    <div class="q-meta">प्रकार: संख्यात्मक मान | स्तर: कठिन</div>
+    <p>मान लें \(\lim_{x \to 0} \dfrac{\sin(3x) + a\sin(2x) + b\sin x}{x^5} = L\) का परिमित अस्तित्व है, जहाँ \(a, b \in \mathbb{R}\) हैं। \(|a| + |b| + L\) का मान ज्ञात कीजिए।</p>
+    <div class="answer-block" data-tutorial-part="answer">उत्तर: 10</div>
+    <div class="solution-block" data-tutorial-part="solution">
+      <strong>हल:</strong> मैक्लॉरिन प्रसार \(\sin(kx) = kx - \frac{k^3 x^3}{6} + \frac{k^5 x^5}{120} - \cdots\) का प्रयोग करने पर:
+      \[ \sin(3x) + a\sin(2x) + b\sin x = (3 + 2a + b)x - \frac{27 + 8a + b}{6}x^3 + \frac{243 + 32a + b}{120}x^5 + \cdots \]
+      हर \(x^5\) के साथ \(x \to 0\) पर परिमित सीमा के लिए \(x\) और \(x^3\) के गुणांक शून्य होने चाहिए:
+      \(3 + 2a + b = 0\) तथा \(27 + 8a + b = 0\)।
+      दूसरे समीकरण में से पहला घटाने पर \(24 + 6a = 0 \implies a = -4\), जिससे \(b = -3 - 2(-4) = 5\) प्राप्त होता है। तब:
+      \[ L = \frac{243 + 32(-4) + 5}{120} = \frac{243 - 128 + 5}{120} = \frac{120}{120} = 1। \]
+      अतः, \(|a| + |b| + L = 4 + 5 + 1 = 10\)।
+    </div>
+  </article>
+
+  <!-- ==================== SECTION 6: COMMON PITFALLS & REVISION RECAP ==================== -->
+  <h2>Section 5: Common Pitfalls &amp; Revision Recap / अनुभाग 5: सामान्य त्रुटियाँ एवं पुनरावृत्ति सारांश</h2>
+
+  <section class="recap-card" lang="en">
+    <span class="lang-badge badge-en">English — Pitfalls &amp; Recap</span>
+    <h3>Common Pitfalls to Avoid</h3>
+    <ul>
+      <li><strong>Blindly substituting limits into composite functions:</strong> Never write \(\lim_{x \to a} f(g(x)) = f(\lim_{x \to a} g(x))\) if \(f\) is discontinuous at \(\lim g(x)\) and \(g(x)\) can equal \(\lim g(x)\) near \(a\) (see Question 8).</li>
+      <li><strong>Assuming \(1^\infty = 1\):</strong> If the base <em>approaches</em> \(1\) while the exponent tends to \(\pm\infty\), use \(\exp(\lim g(x)[f(x)-1])\). Only an <em>exact constant</em> base \(1\) gives \(1\).</li>
+      <li><strong>Applying L'Hospital's rule to non-indeterminate forms:</strong> Always check \(0/0\) or \(\infty/\infty\) <em>before every single differentiation</em>.</li>
+      <li><strong>Ignoring one-sided behavior:</strong> Modulus \(|x - a|\), greatest integer \(\lfloor x \rfloor\), and \(e^{1/(x-a)}\) almost always require separate LHL and RHL checks.</li>
+      <li><strong>Concluding a limit DNE when L'Hospital fails:</strong> If \(\lim f'(x)/g'(x)\) oscillates or does not exist, switch to Squeeze Theorem, algebraic manipulation, or series expansions.</li>
+    </ul>
+    <h3>Concise Revision Recap</h3>
+    <ul>
+      <li>\(\lim_{x \to a} f(x) = L \iff \text{LHL} = \text{RHL} = L\) (finite).</li>
+      <li>Squeeze Theorem: \(g(x) \le f(x) \le h(x)\) near \(a\) and \(\lim g = \lim h = L \implies \lim f = L\).</li>
+      <li>Standard \(1^\infty\) rule: \(\lim_{x \to a} [f(x)]^{g(x)} = \exp(\lim_{x \to a} g(x)[f(x) - 1])\).</li>
+      <li>L'Hospital's rule: For \(0/0\) or \(\infty/\infty\) with \(g'(x) \neq 0\) on deleted neighborhood, \(\lim f/g = \lim f'/g'\) whenever the right-hand limit exists.</li>
+    </ul>
+  </section>
+
+  <section class="recap-card card-hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — सामान्य त्रुटियाँ एवं सारांश</span>
+    <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+    <ul>
+      <li><strong>संयुक्त फलनों में आँख बंद करके सीमा रखना:</strong> यदि \(f\) बिंदु \(\lim g(x)\) पर असंतत है और \(a\) के निकट \(g(x)\) का मान \(\lim g(x)\) के बराबर हो सकता है, तो \(\lim_{x \to a} f(g(x)) = f(\lim_{x \to a} g(x))\) कभी न लिखें (देखें प्रश्न 8)।</li>
+      <li><strong>\(1^\infty = 1\) मान लेना:</strong> जब आधार \(1\) की ओर <em>अग्रसर</em> हो और घातांक \(\pm\infty\) की ओर जाए, तो \(\exp(\lim g(x)[f(x)-1])\) का उपयोग करें। केवल <em>ठीक अचर</em> आधार \(1\) होने पर ही मान \(1\) होता है।</li>
+      <li><strong>अनिर्धार्य रूप के बिना L'Hospital नियम लगाना:</strong> <em>प्रत्येक अवकलन से पहले</em> \(0/0\) या \(\infty/\infty\) रूप की जाँच अवश्य करें।</li>
+      <li><strong>एकपक्षीय व्यवहार की अनदेखी:</strong> मापांक \(|x - a|\), महत्तम पूर्णांक \(\lfloor x \rfloor\), तथा \(e^{1/(x-a)}\) के लिए प्रायः LHL और RHL की अलग-अलग जाँच आवश्यक होती है।</li>
+      <li><strong>L'Hospital विफल होने पर सीमा का अस्तित्व न मानना:</strong> यदि \(\lim f'(x)/g'(x)\) दोलन करे या विद्यमान न हो, तो सैंडविच प्रमेय, बीजीय रूपांतरण या श्रेणी प्रसार का उपयोग करें।</li>
+    </ul>
+    <h3>संक्षिप्त पुनरावृत्ति सारांश</h3>
+    <ul>
+      <li>\(\lim_{x \to a} f(x) = L \iff \text{LHL} = \text{RHL} = L\) (परिमित)।</li>
+      <li>सैंडविच प्रमेय: \(a\) के निकट \(g(x) \le f(x) \le h(x)\) तथा \(\lim g = \lim h = L \implies \lim f = L\)।</li>
+      <li>मानक \(1^\infty\) नियम: \(\lim_{x \to a} [f(x)]^{g(x)} = \exp(\lim_{x \to a} g(x)[f(x) - 1])\)।</li>
+      <li>L'Hospital नियम: निष्कासित सामीप्य में \(g'(x) \neq 0\) के साथ \(0/0\) या \(\infty/\infty\) रूप हेतु, जब भी \(\lim f'/g'\) विद्यमान हो, \(\lim f/g = \lim f'/g'\) होता है।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 7: COVERAGE CHECKLIST ==================== -->
+  <h2>Section 6: Syllabus Coverage Checklist / अनुभाग 6: पाठ्यक्रम समावेशन जाँच-सूची</h2>
+
+  <section class="meta-box" lang="en">
+    <span class="lang-badge badge-en">English — Coverage Checklist</span>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Sub-Concept</th>
+          <th>Teaching &amp; Example Sections</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. Neighborhood, \(\varepsilon\text{--}\delta\) definition, LHL &amp; RHL, existence</td>
+          <td>Concept 1.1; Worked Example 1</td>
+          <td>Q1, Q11</td>
+        </tr>
+        <tr>
+          <td>1b. Algebra of limits, composite limits, indeterminate forms, Squeeze Theorem</td>
+          <td>Concept 1.2; Worked Examples 3, 7</td>
+          <td>Q8, Q11</td>
+        </tr>
+        <tr>
+          <td>1c. Standard algebraic, trig, exp/log limits, \(1^\infty\) form, Maclaurin series</td>
+          <td>Concept 1.3; Worked Examples 2, 4</td>
+          <td>Q2, Q4, Q5, Q7, Q9, Q13, Q15, Q16</td>
+        </tr>
+        <tr>
+          <td>2a. L'Hospital's rule statement, Cauchy's MVT intuition, repeated &amp; reducible forms</td>
+          <td>Concept 2.1; Worked Examples 5, 6</td>
+          <td>Q3, Q6, Q7, Q9, Q12, Q14, Q16</td>
+        </tr>
+        <tr>
+          <td>2b. Conditions, non-indeterminate trap, converse failure, strategic alternatives</td>
+          <td>Concept 2.2; Worked Example 7</td>
+          <td>Q10, Q12</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="meta-box card-hi" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी — पाठ्यक्रम समावेशन जाँच-सूची</span>
+    <table>
+      <thead>
+        <tr>
+          <th>पाठ्यक्रम विषय एवं उप-अवधारणा</th>
+          <th>शिक्षण एवं उदाहरण अनुभाग</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1a. सामीप्य, \(\varepsilon\text{--}\delta\) परिभाषा, LHL एवं RHL, अस्तित्व</td>
+          <td>अवधारणा 1.1; हल किया गया उदाहरण 1</td>
+          <td>प्रश्न 1, प्रश्न 11</td>
+        </tr>
+        <tr>
+          <td>1b. सीमाओं का बीजगणित, संयुक्त सीमा, अनिर्धार्य रूप, सैंडविच प्रमेय</td>
+          <td>अवधारणा 1.2; हल किए गए उदाहरण 3, 7</td>
+          <td>प्रश्न 8, प्रश्न 11</td>
+        </tr>
+        <tr>
+          <td>1c. मानक बीजीय, त्रिकोणमितीय, चरघातांकी/लघुगणकीय सीमाएँ, \(1^\infty\) रूप, मैक्लॉरिन श्रेणी</td>
+          <td>अवधारणा 1.3; हल किए गए उदाहरण 2, 4</td>
+          <td>प्रश्न 2, 4, 5, 7, 9, 13, 15, 16</td>
+        </tr>
+        <tr>
+          <td>2a. L'Hospital नियम का कथन, कॉशी MVT औचित्य, क्रमिक एवं परिवर्तनीय रूप</td>
+          <td>अवधारणा 2.1; हल किए गए उदाहरण 5, 6</td>
+          <td>प्रश्न 3, 6, 7, 9, 12, 14, 16</td>
+        </tr>
+        <tr>
+          <td>2b. शर्तें, अनिर्धार्य-रहित त्रुटि, विलोम विफलता, रणनीतिक विकल्प</td>
+          <td>अवधारणा 2.2; हल किया गया उदाहरण 7</td>
+          <td>प्रश्न 10, प्रश्न 12</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Principles and Processes of Isolation of Elements — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --amber: #B45309;
+      --bg-soft: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #CBD5E1;
+      --accent-en: #EFF6FF;
+      --accent-hi: #F0FDFA;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--primary);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+      margin: 28px 0 14px;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 18px 0 8px;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: var(--teal);
+      margin: 14px 0 6px;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    ul, ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge-en {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .badge-hi {
+      background: #CCFBF1;
+      color: #115E59;
+    }
+
+    .meta-box, .concept-block, .example-card, .question-card, .pitfall-box, .checklist-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      max-width: 100%;
+    }
+
+    .lang-en-block {
+      border-left: 4px solid var(--primary);
+      background: #FFFFFF;
+    }
+
+    .lang-hi-block {
+      border-left: 4px solid var(--teal);
+      background: var(--bg-soft);
+    }
+
+    .formula-box {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background: #FFFBEB;
+      border-left: 4px solid #D97706;
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .svg-wrap {
+      margin: 14px 0;
+      padding: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.93rem;
+      table-layout: auto;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #F1F5F9;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+    }
+
+    .answer-block {
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0 8px;
+      font-weight: 600;
+    }
+
+    .solution-block {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        background: #FFFFFF;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .example-card, .question-card, .svg-wrap, .note-box, .formula-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      table, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <h1>General Principles and Processes of Isolation of Elements</h1>
+    <p><strong>तत्वों के निष्कर्षण के सामान्य सिद्धांत एवं प्रक्रम</strong></p>
+    <p><strong>Exam Standard:</strong> JEE Advanced &nbsp;|&nbsp; <strong>Languages:</strong> English &amp; Hindi (Interleaved)</p>
+  </header>
+
+  <!-- SECTION 1: EXAM CONTEXT & LEARNING OBJECTIVES -->
+  <section>
+    <h2>1. Exam Context, Learning Objectives, and Overview</h2>
+    <div class="meta-box lang-en-block">
+      <span class="lang-badge badge-en">English</span>
+      <p>Metallurgy connects chemical thermodynamics, electrochemistry, acid-base chemistry, and coordination chemistry to real industrial processes. In JEE Advanced, questions frequently test the <strong>thermodynamic reasoning behind Ellingham diagrams</strong>, the <strong>chemical role of reagents</strong> (depressants, fluxes, leaching agents), <strong>furnace reactions at specific temperature zones</strong>, and <strong>selection of refining methods</strong>.</p>
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Distinguish minerals from ores and select appropriate physical or chemical concentration methods for specific ores.</li>
+        <li>Interpret Ellingham diagrams to predict feasibility of oxide reduction, coupling of reactions, and temperature thresholds.</li>
+        <li>Explain the extraction chemistry of iron, copper, zinc, aluminium, silver, and gold with balanced equations and operating conditions.</li>
+        <li>Select and justify refining techniques (distillation, liquation, poling, electrolytic, zone, vapour-phase, and chromatography) based on physical and chemical differences between the metal and its impurities.</li>
+      </ul>
+    </div>
+
+    <h2>1. परीक्षा संदर्भ, अधिगम उद्देश्य एवं अवलोकन</h2>
+    <div class="meta-box lang-hi-block">
+      <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+      <p>धातुकर्म (Metallurgy) रासायनिक ऊष्मागतिकी, वैद्युतरसायन, अम्ल-क्षार रसायन और उपसहसंयोजन रसायन को वास्तविक औद्योगिक प्रक्रमों से जोड़ता है। JEE Advanced में प्रश्न प्रायः <strong>एलिंगम आरेखों के पीछे के ऊष्मागतिकीय तर्क</strong>, <strong>अभिकर्मकों की रासायनिक भूमिका</strong> (अवनमक, गालक, निक्षालन अभिकर्मक), <strong>विशिष्ट ताप क्षेत्रों में भट्टी अभिक्रियाओं</strong>, तथा <strong>परिष्करण विधियों के चयन</strong> की जाँच करते हैं।</p>
+      <h3>अधिगम उद्देश्य</h3>
+      <ul>
+        <li>खनिजों और अयस्कों में अंतर स्पष्ट करना तथा विशिष्ट अयस्कों के लिए उपयुक्त भौतिक या रासायनिक सांद्रण विधियों का चयन करना।</li>
+        <li>ऑक्साइड अपचयन की संभाव्यता, अभिक्रियाओं के युग्मन और ताप सीमाओं की भविष्यवाणी करने के लिए एलिंगम आरेखों की व्याख्या करना।</li>
+        <li>संतुलित समीकरणों और प्रचालन परिस्थितियों के साथ लोहा, ताँबा, जस्ता, ऐलुमिनियम, चाँदी और सोने के निष्कर्षण रसायन को समझाना।</li>
+        <li>धातु और उसकी अशुद्धियों के बीच भौतिक तथा रासायनिक अंतरों के आधार पर परिष्करण तकनीकों (आसवन, द्रवीकरण, दंड-विलोडन, वैद्युत-अपघटनी, मंडल परिष्करण, वाष्प प्रावस्था और वर्णलेखिकी) का चयन एवं औचित्य सिद्ध करना।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CORE CONCEPTS -->
+  <section>
+    <h2>2. Core Concepts and Principles</h2>
+
+    <!-- CONCEPT 1 (EN) -->
+    <div class="concept-block lang-en-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge badge-en">English &bull; Concept 1 (Item 1)</span>
+      <h3>2.1 Metal Ores, Gangue, and Physical Concentration Methods</h3>
+      <p>A <strong>mineral</strong> is a naturally occurring chemical substance in the Earth's crust obtained by mining. An <strong>ore</strong> is a mineral from which a metal can be extracted profitably and conveniently. Earthy or siliceous impurities associated with an ore are called <strong>gangue</strong> (or matrix).</p>
+      <table>
+        <thead>
+          <tr><th>Metal</th><th>Principal Ores</th><th>Chemical Formula</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Aluminium</td><td>Bauxite, Kaolinite (a clay)</td><td>\(\mathrm{AlO_x(OH)_{3-2x}}\) (\(0 &lt; x &lt; 1\)), \(\mathrm{Al_2(OH)_4Si_2O_5}\)</td></tr>
+          <tr><td>Iron</td><td>Haematite, Magnetite, Siderite, Iron pyrites</td><td>\(\mathrm{Fe_2O_3}\), \(\mathrm{Fe_3O_4}\), \(\mathrm{FeCO_3}\), \(\mathrm{FeS_2}\)</td></tr>
+          <tr><td>Copper</td><td>Copper pyrites, Malachite, Cuprite, Copper glance</td><td>\(\mathrm{CuFeS_2}\), \(\mathrm{CuCO_3 \cdot Cu(OH)_2}\), \(\mathrm{Cu_2O}\), \(\mathrm{Cu_2S}\)</td></tr>
+          <tr><td>Zinc</td><td>Zinc blende (Sphalerite), Calamine, Zincite</td><td>\(\mathrm{ZnS}\), \(\mathrm{ZnCO_3}\), \(\mathrm{ZnO}\)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Note on Iron Pyrites:</strong> Although \(\mathrm{FeS_2}\) is abundant, it is not preferred for iron extraction because roasting it releases large amounts of \(\mathrm{SO_2}\) and leaves sulphur impurities that make iron brittle.</p>
+
+      <h4>Concentration (Ore Dressing / Beneficiation)</h4>
+      <ol>
+        <li><strong>Hydraulic Washing (Gravity Separation):</strong> Based on the difference in specific gravities of the ore and gangue particles. An upward stream of running water washes away lighter gangue (e.g., \(\mathrm{SiO_2}\)) while heavier oxide or carbonate ores (e.g., cassiterite \(\mathrm{SnO_2}\), haematite) settle down.</li>
+        <li><strong>Magnetic Separation:</strong> Used when either the ore or the gangue is attracted by a magnetic field. For example, chromite (\(\mathrm{FeO \cdot Cr_2O_3}\)) or magnetite (\(\mathrm{Fe_3O_4}\)) is magnetic, whereas siliceous gangue is non-magnetic. Similarly, non-magnetic cassiterite (\(\mathrm{SnO_2}\)) is separated from magnetic wolframite (\(\mathrm{FeWO_4 + MnWO_4}\)) impurities.</li>
+        <li><strong>Froth Floatation Method:</strong> Used exclusively for <strong>sulphide ores</strong>. It relies on differential wetting: sulphide particles are preferentially wetted by oil (hydrophobic), while gangue is wetted by water (hydrophilic).
+          <ul>
+            <li><strong>Collectors:</strong> Pine oil, fatty acids, or potassium/sodium ethyl xanthate (\(\mathrm{C_2H_5OCS_2^- K^+}\)) attach to the mineral surface via their polar group and present a non-polar hydrocarbon tail outward, enhancing hydrophobicity.</li>
+            <li><strong>Froth Stabilisers:</strong> Cresols and aniline stabilise the froth so mineral-laden bubbles do not burst prematurely.</li>
+            <li><strong>Depressants:</strong> Used to selectively prevent one sulphide from floating when two sulphides occur together. For a \(\mathrm{PbS + ZnS}\) ore, \(\mathrm{NaCN}\) acts as a depressant for \(\mathrm{ZnS}\) by forming a soluble, hydrophilic surface complex \(\mathrm{Na_2[Zn(CN)_4]}\), allowing \(\mathrm{PbS}\) to float into the froth.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="280" fill="#F8FAFC"/>
+          <!-- Tank -->
+          <rect x="140" y="65" width="320" height="175" fill="#EFF6FF" stroke="#1E293B" stroke-width="2.5"/>
+          <!-- Froth layer -->
+          <rect x="142" y="67" width="316" height="42" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+          <!-- Froth bubbles -->
+          <circle cx="175" cy="88" r="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="205" cy="84" r="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="240" cy="90" r="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="360" cy="86" r="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="395" cy="89" r="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="430" cy="85" r="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <!-- Agitator shaft & Air tube -->
+          <rect x="292" y="25" width="16" height="175" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="255" y1="200" x2="345" y2="200" stroke="#1E293B" stroke-width="4"/>
+          <line x1="255" y1="194" x2="255" y2="206" stroke="#1E293B" stroke-width="3"/>
+          <line x1="345" y1="194" x2="345" y2="206" stroke="#1E293B" stroke-width="3"/>
+          <!-- Air arrow -->
+          <line x1="300" y1="12" x2="300" y2="42" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="295,38 305,38 300,48" fill="#2563EB"/>
+          <!-- Rising bubbles in pulp -->
+          <circle cx="240" cy="175" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="265" cy="145" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="335" cy="160" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="355" cy="135" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <!-- Gangue at bottom -->
+          <circle cx="170" cy="228" r="5" fill="#64748B"/>
+          <circle cx="195" cy="231" r="6" fill="#64748B"/>
+          <circle cx="225" cy="227" r="5" fill="#64748B"/>
+          <circle cx="385" cy="230" r="6" fill="#64748B"/>
+          <circle cx="420" cy="228" r="5" fill="#64748B"/>
+          <!-- Labels -->
+          <text x="315" y="22" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">Compressed Air</text>
+          <text x="20" y="90" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Mineral Froth</text>
+          <line x1="108" y1="86" x2="140" y2="86" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="475" y="90" font-family="sans-serif" font-size="12" fill="#1E293B">Ore + Collector</text>
+          <line x1="460" y1="86" x2="472" y2="86" stroke="#1E293B" stroke-width="1.2"/>
+          <text x="475" y="155" font-family="sans-serif" font-size="12" fill="#1E293B">Pulp (Ore + Water)</text>
+          <line x1="460" y1="151" x2="472" y2="151" stroke="#1E293B" stroke-width="1.2"/>
+          <text x="475" y="225" font-family="sans-serif" font-size="12" fill="#475569">Settled Gangue</text>
+          <line x1="440" y1="225" x2="472" y2="221" stroke="#475569" stroke-width="1.2"/>
+          <text x="20" y="203" font-family="sans-serif" font-size="12" fill="#1E293B">Rotating Agitator</text>
+          <line x1="125" y1="200" x2="250" y2="200" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="3,3"/>
+        </svg>
+        <div class="svg-caption">Figure 1: Schematic of the froth floatation cell for concentrating sulphide ores.</div>
+      </div>
+    </div>
+
+    <!-- CONCEPT 1 (HI) -->
+    <div class="concept-block lang-hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-badge badge-hi">हिन्दी &bull; अवधारणा 1 (बिंदु 1)</span>
+      <h3>2.1 धातु अयस्क, आधात्री (गैंग) और भौतिक सांद्रण विधियाँ</h3>
+      <p>भूपर्पटी में खनन द्वारा प्राप्त प्राकृतिक रासायनिक पदार्थ को <strong>खनिज (Mineral)</strong> कहते हैं। वह खनिज जिससे धातु का निष्कर्षण आर्थिक रूप से लाभकारी और सुविधाजनक होता है, <strong>अयस्क (Ore)</strong> कहलाता है। अयस्क के साथ मिली हुई मृदा या सिलिकामय अशुद्धियों को <strong>आधात्री या गैंग (Gangue)</strong> कहते हैं।</p>
+      <table>
+        <thead>
+          <tr><th>धातु</th><th>प्रमुख अयस्क</th><th>रासायनिक सूत्र</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ऐलुमिनियम</td><td>बॉक्साइट, केओलिनाइट (एक मृत्तिका)</td><td>\(\mathrm{AlO_x(OH)_{3-2x}}\) (\(0 &lt; x &lt; 1\)), \(\mathrm{Al_2(OH)_4Si_2O_5}\)</td></tr>
+          <tr><td>लोहा</td><td>हेमाटाइट, मैग्नेटाइट, सिडेराइट, आयरन पाइराइट्स</td><td>\(\mathrm{Fe_2O_3}\), \(\mathrm{Fe_3O_4}\), \(\mathrm{FeCO_3}\), \(\mathrm{FeS_2}\)</td></tr>
+          <tr><td>ताँबा</td><td>कॉपर पाइराइट्स, मैलेकाइट, क्यूप्राइट, कॉपर ग्लांस</td><td>\(\mathrm{CuFeS_2}\), \(\mathrm{CuCO_3 \cdot Cu(OH)_2}\), \(\mathrm{Cu_2O}\), \(\mathrm{Cu_2S}\)</td></tr>
+          <tr><td>जस्ता</td><td>जिंक ब्लेंड (स्फैलेराइट), कैलामाइन, जिंकाइट</td><td>\(\mathrm{ZnS}\), \(\mathrm{ZnCO_3}\), \(\mathrm{ZnO}\)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>आयरन पाइराइट्स पर टिप्पणी:</strong> यद्यपि \(\mathrm{FeS_2}\) प्रचुर मात्रा में उपलब्ध है, फिर भी लोहे के निष्कर्षण के लिए इसे प्राथमिकता नहीं दी जाती क्योंकि इसके भर्जन से भारी मात्रा में \(\mathrm{SO_2}\) निकलती है और सल्फर की अशुद्धि लोहे को भंगुर बना देती है।</p>
+
+      <h4>सांद्रण (अयस्क प्रसाधन)</h4>
+      <ol>
+        <li><strong>द्रवचालित धावन (गुरुत्वीय पृथक्करण):</strong> यह अयस्क और आधात्री कणों के विशिष्ट घनत्वों में अंतर पर आधारित है। बहते जल की ऊर्ध्वमुखी धारा हल्की आधात्री (जैसे \(\mathrm{SiO_2}\)) को बहा ले जाती है, जबकि भारी ऑक्साइड या कार्बोनेट अयस्क (जैसे कैसिटेराइट \(\mathrm{SnO_2}\), हेमाटाइट) नीचे बैठ जाते हैं।</li>
+        <li><strong>चुंबकीय पृथक्करण:</strong> इसका उपयोग तब किया जाता है जब अयस्क या आधात्री में से कोई एक चुंबकीय क्षेत्र से आकर्षित होता हो। उदाहरण के लिए, क्रोमाइट (\(\mathrm{FeO \cdot Cr_2O_3}\)) या मैग्नेटाइट (\(\mathrm{Fe_3O_4}\)) चुंबकीय होते हैं, जबकि सिलिकामय आधात्री अचुंबकीय होती है। इसी प्रकार अचुंबकीय कैसिटेराइट (\(\mathrm{SnO_2}\)) को चुंबकीय वोल्फ्रामाइट (\(\mathrm{FeWO_4 + MnWO_4}\)) अशुद्धि से अलग किया जाता है।</li>
+        <li><strong>फेन प्लवन विधि (Froth Floatation):</strong> इसका उपयोग विशेष रूप से <strong>सल्फाइड अयस्कों</strong> के लिए होता है। यह विभेदक आर्द्रण (differential wetting) पर आधारित है: सल्फाइड कण तेल द्वारा भीगते हैं (जल-विरागी), जबकि आधात्री जल द्वारा भीगती है (जल-रागी)।
+          <ul>
+            <li><strong>संग्राहक (Collectors):</strong> चीड़ का तेल, वसा अम्ल या पोटैशियम/सोडियम एथिल ज़ैन्थेट (\(\mathrm{C_2H_5OCS_2^- K^+}\)) अपने ध्रुवीय समूह से खनिज सतह से जुड़कर अध्रुवीय हाइड्रोकार्बन सिरे को बाहर रखते हैं, जिससे जल-विरागता बढ़ती है।</li>
+            <li><strong>फेन स्थायीकारक:</strong> क्रिसॉल और ऐनिलीन फेन को स्थायी करते हैं ताकि खनिज-युक्त बुलबुले समय से पहले न फूटें।</li>
+            <li><strong>अवनमक (Depressants):</strong> जब दो सल्फाइड एक साथ उपस्थित हों, तो एक को तैरने से रोकने के लिए इनका उपयोग होता है। \(\mathrm{PbS + ZnS}\) अयस्क में \(\mathrm{NaCN}\) अवनमक के रूप में \(\mathrm{ZnS}\) के साथ एक विलेय जल-रागी संकुल \(\mathrm{Na_2[Zn(CN)_4]}\) बनाता है, जिससे केवल \(\mathrm{PbS}\) फेन के साथ ऊपर आता है।</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="280" fill="#F8FAFC"/>
+          <rect x="140" y="65" width="320" height="175" fill="#EFF6FF" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="142" y="67" width="316" height="42" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="175" cy="88" r="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="205" cy="84" r="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="240" cy="90" r="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="360" cy="86" r="11" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="395" cy="89" r="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <circle cx="430" cy="85" r="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+          <rect x="292" y="25" width="16" height="175" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="255" y1="200" x2="345" y2="200" stroke="#1E293B" stroke-width="4"/>
+          <line x1="255" y1="194" x2="255" y2="206" stroke="#1E293B" stroke-width="3"/>
+          <line x1="345" y1="194" x2="345" y2="206" stroke="#1E293B" stroke-width="3"/>
+          <line x1="300" y1="12" x2="300" y2="42" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="295,38 305,38 300,48" fill="#2563EB"/>
+          <circle cx="240" cy="175" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="265" cy="145" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="335" cy="160" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="355" cy="135" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="170" cy="228" r="5" fill="#64748B"/>
+          <circle cx="195" cy="231" r="6" fill="#64748B"/>
+          <circle cx="225" cy="227" r="5" fill="#64748B"/>
+          <circle cx="385" cy="230" r="6" fill="#64748B"/>
+          <circle cx="420" cy="228" r="5" fill="#64748B"/>
+          <text x="315" y="22" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">संपीडित वायु</text>
+          <text x="22" y="90" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">खनिज फेन</text>
+          <line x1="100" y1="86" x2="140" y2="86" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="475" y="90" font-family="sans-serif" font-size="12" fill="#1E293B">अयस्क + संग्राहक</text>
+          <line x1="460" y1="86" x2="472" y2="86" stroke="#1E293B" stroke-width="1.2"/>
+          <text x="475" y="155" font-family="sans-serif" font-size="12" fill="#1E293B">लुगदी (अयस्क + जल)</text>
+          <line x1="460" y1="151" x2="472" y2="151" stroke="#1E293B" stroke-width="1.2"/>
+          <text x="475" y="225" font-family="sans-serif" font-size="12" fill="#475569">बैठी हुई आधात्री</text>
+          <line x1="440" y1="225" x2="472" y2="221" stroke="#475569" stroke-width="1.2"/>
+          <text x="20" y="203" font-family="sans-serif" font-size="12" fill="#1E293B">घूर्णन विलोडक</text>
+          <line x1="115" y1="200" x2="250" y2="200" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="3,3"/>
+        </svg>
+        <div class="svg-caption">चित्र 1: सल्फाइड अयस्कों के सांद्रण हेतु फेन प्लवन सेल का आरेख।</div>
+      </div>
+    </div>
+
+    <!-- CONCEPT 2 (EN) -->
+    <div class="concept-block lang-en-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge badge-en">English &bull; Concept 2 (Item 1)</span>
+      <h3>2.2 Chemical Concentration: Leaching of Bauxite (Bayer's Process)</h3>
+      <p><strong>Leaching</strong> is a chemical concentration method used when the ore is soluble in a suitable reagent while the gangue remains insoluble (or vice versa). For bauxite containing \(\mathrm{SiO_2}\), iron oxides (\(\mathrm{Fe_2O_3}\)), and titanium oxide (\(\mathrm{TiO_2}\)) as impurities:</p>
+      <ol>
+        <li><strong>Digestion:</strong> Powdered bauxite is digested with concentrated \(\mathrm{NaOH}\) solution at \(473\text{--}523\,\mathrm{K}\) and \(35\text{--}36\,\mathrm{bar}\) pressure. Amphoteric \(\mathrm{Al_2O_3}\) dissolves as sodium aluminate, and acidic \(\mathrm{SiO_2}\) dissolves as sodium silicate, whereas basic \(\mathrm{Fe_2O_3}\) and \(\mathrm{TiO_2}\) remain insoluble as <em>red mud</em> and are filtered off:
+          \[ \mathrm{Al_2O_3(s) + 2NaOH(aq) + 3H_2O(l) \rightarrow 2Na[Al(OH)_4](aq)} \]
+        </li>
+        <li><strong>Neutralisation and Seeding:</strong> The filtrate is neutralised by passing \(\mathrm{CO_2}\) gas and seeded with freshly prepared \(\mathrm{Al(OH)_3}\) (or hydrated \(\mathrm{Al_2O_3}\)) to precipitate hydrated alumina, leaving sodium silicate in solution:
+          \[ \mathrm{2Na[Al(OH)_4](aq) + CO_2(g) \rightarrow Al_2O_3 \cdot xH_2O(s)\downarrow + 2NaHCO_3(aq)} \]
+        </li>
+        <li><strong>Calcination:</strong> The precipitate is filtered, washed, dried, and heated at \(\sim 1470\,\mathrm{K}\) to obtain pure anhydrous alumina:
+          \[ \mathrm{Al_2O_3 \cdot xH_2O(s) \xrightarrow{1470\,\mathrm{K}} Al_2O_3(s) + xH_2O(g)} \]
+        </li>
+      </ol>
+      <div class="note-box"><strong>Alternative (Serpeck's Process) for White Bauxite:</strong> When \(\mathrm{SiO_2}\) content is high, Bayer's process loses \(\mathrm{NaOH}\) as insoluble sodium aluminium silicate. Instead, bauxite is heated with coke and \(\mathrm{N_2}\) at \(2073\,\mathrm{K}\): \(\mathrm{Al_2O_3 + 3C + N_2 \rightarrow 2AlN + 3CO}\), while \(\mathrm{SiO_2 + 2C \rightarrow Si\uparrow + 2CO}\). Hydrolysis of \(\mathrm{AlN}\) yields \(\mathrm{Al(OH)_3}\) and \(\mathrm{NH_3}\).</div>
+    </div>
+
+    <!-- CONCEPT 2 (HI) -->
+    <div class="concept-block lang-hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="lang-badge badge-hi">हिन्दी &bull; अवधारणा 2 (बिंदु 1)</span>
+      <h3>2.2 रासायनिक सांद्रण: बॉक्साइट का निक्षालन (बेयर प्रक्रम)</h3>
+      <p><strong>निक्षालन (Leaching)</strong> एक रासायनिक सांद्रण विधि है जिसका उपयोग तब किया जाता है जब अयस्क किसी उपयुक्त अभिकर्मक में विलेय हो और आधात्री अविलेय रहे। \(\mathrm{SiO_2}\), आयरन ऑक्साइड (\(\mathrm{Fe_2O_3}\)) और टाइटेनियम ऑक्साइड (\(\mathrm{TiO_2}\)) अशुद्धियों वाले बॉक्साइट के लिए:</p>
+      <ol>
+        <li><strong>पाचन (Digestion):</strong> चूर्णित बॉक्साइट को \(473\text{--}523\,\mathrm{K}\) ताप तथा \(35\text{--}36\,\mathrm{bar}\) दाब पर सांद्र \(\mathrm{NaOH}\) विलयन के साथ गरम किया जाता है। उभयधर्मी \(\mathrm{Al_2O_3}\) सोडियम ऐलुमिनेट के रूप में और अम्लीय \(\mathrm{SiO_2}\) सोडियम सिलिकेट के रूप में घुल जाते हैं, जबकि क्षारीय \(\mathrm{Fe_2O_3}\) तथा \(\mathrm{TiO_2}\) <em>लाल पंक (red mud)</em> के रूप में अविलेय रहकर छान लिए जाते हैं:
+          \[ \mathrm{Al_2O_3(s) + 2NaOH(aq) + 3H_2O(l) \rightarrow 2Na[Al(OH)_4](aq)} \]
+        </li>
+        <li><strong>उदासीनीकरण एवं बीजारोपण:</strong> छनित में \(\mathrm{CO_2}\) गैस प्रवाहित कर उसे उदासीन किया जाता है और ताजा बने \(\mathrm{Al(OH)_3}\) के कण डालकर जलयोजित ऐलुमिना का अवक्षेपण किया जाता है, जबकि सोडियम सिलिकेट विलयन में ही रहता है:
+          \[ \mathrm{2Na[Al(OH)_4](aq) + CO_2(g) \rightarrow Al_2O_3 \cdot xH_2O(s)\downarrow + 2NaHCO_3(aq)} \]
+        </li>
+        <li><strong>निस्तापन:</strong> अवक्षेप को छानकर, धोकर, सुखाकर \(\sim 1470\,\mathrm{K}\) पर गरम करने से शुद्ध निर्जल ऐलुमिना प्राप्त होता है:
+          \[ \mathrm{Al_2O_3 \cdot xH_2O(s) \xrightarrow{1470\,\mathrm{K}} Al_2O_3(s) + xH_2O(g)} \]
+        </li>
+      </ol>
+      <div class="note-box"><strong>श्वेत बॉक्साइट के लिए सर्पेक प्रक्रम:</strong> जब \(\mathrm{SiO_2}\) अधिक हो, तो बेयर प्रक्रम में \(\mathrm{NaOH}\) की हानि होती है। अतः बॉक्साइट को कोक और \(\mathrm{N_2}\) के साथ \(2073\,\mathrm{K}\) पर गरम करते हैं: \(\mathrm{Al_2O_3 + 3C + N_2 \rightarrow 2AlN + 3CO}\), तथा \(\mathrm{SiO_2 + 2C \rightarrow Si\uparrow + 2CO}\)। \(\mathrm{AlN}\) के जल-अपघटन से \(\mathrm{Al(OH)_3}\) और \(\mathrm{NH_3}\) मिलते हैं।</div>
+    </div>
+
+    <!-- CONCEPT 3 (EN) -->
+    <div class="concept-block lang-en-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge badge-en">English &bull; Concept 3 (Item 2)</span>
+      <h3>2.3 Conversion to Oxide and Thermodynamic Principles (Ellingham Diagram)</h3>
+      <p>Concentrated ores are converted into oxides before reduction because metal oxides are generally easier to reduce with carbon or \(\mathrm{CO}\) than sulphides or carbonates (thermodynamically, \(\mathrm{CS_2}\) has a much less negative \(\Delta G_f^\circ\) than \(\mathrm{CO_2}\)).</p>
+      <ul>
+        <li><strong>Calcination:</strong> Heating carbonate or hydrated oxide ores <em>below their melting point in the absence (or limited supply) of air</em> to drive off volatile matter (\(\mathrm{H_2O}\), \(\mathrm{CO_2}\)):
+          \[ \mathrm{Fe_2O_3 \cdot xH_2O(s) \xrightarrow{\Delta} Fe_2O_3(s) + xH_2O(g)} \qquad \mathrm{ZnCO_3(s) \xrightarrow{\Delta} ZnO(s) + CO_2(g)} \]
+        </li>
+        <li><strong>Roasting:</strong> Heating sulphide ores <em>below their melting point in a regular supply of excess air</em> to convert them to oxides and remove volatile impurities (\(\mathrm{S}\), \(\mathrm{As}\), \(\mathrm{Sb}\) as oxides):
+          \[ \mathrm{2ZnS(s) + 3O_2(g) \xrightarrow{\Delta} 2ZnO(s) + 2SO_2(g)} \qquad \mathrm{2Cu_2S(s) + 3O_2(g) \xrightarrow{\Delta} 2Cu_2O(s) + 2SO_2(g)} \]
+        </li>
+      </ul>
+
+      <h4>Thermodynamic Principles: The Ellingham Diagram</h4>
+      <p>An Ellingham diagram plots the standard Gibbs energy of formation \(\Delta G^\circ\) of metal oxides (per mole of \(\mathrm{O_2}\) consumed) against temperature \(T\). Using \(\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ\):</p>
+      <ul>
+        <li><strong>Positive Slope for Most Metals:</strong> In \(\mathrm{2xM(s/l) + O_2(g) \rightarrow 2M_xO(s)}\), gaseous \(\mathrm{O_2}\) is consumed, so \(\Delta S^\circ &lt; 0\). Thus, the slope \((- \Delta S^\circ)\) is <strong>positive</strong>: \(\Delta G^\circ\) becomes less negative as \(T\) increases.</li>
+        <li><strong>Slope Breaks at Phase Transitions:</strong> When a metal melts or boils, its entropy increases sharply, making \(\Delta S^\circ\) even more negative and increasing the upward slope (e.g., \(\mathrm{Mg}\) boiling at \(1363\,\mathrm{K}\), \(\mathrm{Zn}\) boiling at \(1180\,\mathrm{K}\)).</li>
+        <li><strong>Carbon and \(\mathrm{CO}\) Lines:</strong>
+          <ul>
+            <li>\(\mathrm{C(s) + O_2(g) \rightarrow CO_2(g)}\): \(\Delta n_g = 0 \implies \Delta S^\circ \approx 0\) (nearly horizontal line).</li>
+            <li>\(\mathrm{2C(s) + O_2(g) \rightarrow 2CO(g)}\): \(\Delta n_g = +1 \implies \Delta S^\circ &gt; 0\) (<strong>negative slope</strong>; \(\mathrm{CO}\) becomes more stable at higher \(T\)).</li>
+            <li>\(\mathrm{2CO(g) + O_2(g) \rightarrow 2CO_2(g)}\): \(\Delta n_g = -1 \implies \Delta S^\circ &lt; 0\) (<strong>positive slope</strong>).</li>
+            <li>These three carbon lines intersect around \(983\,\mathrm{K}\) (\(710\,^\circ\mathrm{C}\)). Below \(983\,\mathrm{K}\), \(\mathrm{CO}\) is a stronger reducing agent (lower \(\mathrm{CO \to CO_2}\) line); above \(983\,\mathrm{K}\), \(\mathrm{C}\) oxidising to \(\mathrm{CO}\) is the stronger reducing agent.</li>
+          </ul>
+        </li>
+        <li><strong>Criterion for Reduction:</strong> Any metal (or \(\mathrm{C/CO}\)) whose oxidation line lies <em>below</em> another metal's oxidation line at a given \(T\) can reduce the upper oxide, because coupling yields \(\Delta G_{\text{net}}^\circ &lt; 0\).</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 330" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="330" fill="#F8FAFC"/>
+          <!-- Axes -->
+          <line x1="75" y1="25" x2="75" y2="285" stroke="#1E293B" stroke-width="2"/>
+          <line x1="75" y1="285" x2="585" y2="285" stroke="#1E293B" stroke-width="2"/>
+          <!-- Zero line -->
+          <line x1="75" y1="45" x2="585" y2="45" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="48" y="49" font-family="sans-serif" font-size="11" fill="#475569">0</text>
+          <text x="15" y="160" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" transform="rotate(-90 22,160)">ΔG° (kJ / mol O₂)</text>
+          <text x="285" y="315" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Temperature T (K)</text>
+          <!-- Ticks -->
+          <text x="70" y="300" font-family="sans-serif" font-size="11" fill="#475569">300</text>
+          <text x="240" y="300" font-family="sans-serif" font-size="11" fill="#475569">983</text>
+          <line x1="250" y1="285" x2="250" y2="128" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <text x="360" y="300" font-family="sans-serif" font-size="11" fill="#475569">1400</text>
+          <text x="515" y="300" font-family="sans-serif" font-size="11" fill="#475569">2000</text>
+
+          <!-- Al -> Al2O3 (very low, positive slope) -->
+          <polyline points="75,260 560,185" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <text x="425" y="216" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">4/3 Al + O₂ → 2/3 Al₂O₃</text>
+
+          <!-- Zn -> ZnO (bend at 1180 K) -->
+          <polyline points="75,180 310,145 520,65" fill="none" stroke="#D97706" stroke-width="2.2"/>
+          <circle cx="310" cy="145" r="3.5" fill="#D97706"/>
+          <text x="315" y="138" font-family="sans-serif" font-size="10" fill="#B45309">b.p. Zn (1180 K)</text>
+          <text x="420" y="88" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B45309">2Zn + O₂ → 2ZnO</text>
+
+          <!-- Fe -> FeO -->
+          <polyline points="75,148 560,108" fill="none" stroke="#475569" stroke-width="2"/>
+          <text x="435" y="128" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">2Fe + O₂ → 2FeO</text>
+
+          <!-- C -> CO2 (nearly horizontal) -->
+          <polyline points="75,128 560,130" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6,3"/>
+          <text x="85" y="121" font-family="sans-serif" font-size="11" fill="#2563EB">C + O₂ → CO₂</text>
+
+          <!-- 2C + O2 -> 2CO (negative slope) -->
+          <polyline points="75,100 250,129 560,178" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="430" y="172" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">2C + O₂ → 2CO</text>
+
+          <!-- 2CO + O2 -> 2CO2 (positive slope) -->
+          <polyline points="75,156 250,129 560,78" fill="none" stroke="#DC2626" stroke-width="2"/>
+          <text x="105" y="168" font-family="sans-serif" font-size="11" fill="#DC2626">2CO + O₂ → 2CO₂</text>
+
+          <!-- Intersection dot at 983 K -->
+          <circle cx="250" cy="129" r="4.5" fill="#1E293B"/>
+          <text x="200" y="114" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1E293B">983 K</text>
+        </svg>
+        <div class="svg-caption">Figure 2: Schematic Ellingham diagram showing carbon/CO lines and metal oxide lines (not to exact scale).</div>
+      </div>
+    </div>
+
+    <!-- CONCEPT 3 (HI) -->
+    <div class="concept-block lang-hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="lang-badge badge-hi">हिन्दी &bull; अवधारणा 3 (बिंदु 2)</span>
+      <h3>2.3 ऑक्साइड में परिवर्तन एवं ऊष्मागतिकीय सिद्धांत (एलिंगम आरेख)</h3>
+      <p>अपचयन से पहले सांद्रित अयस्कों को ऑक्साइड में परिवर्तित किया जाता है क्योंकि धातु ऑक्साइडों का कार्बन या \(\mathrm{CO}\) द्वारा अपचयन सल्फाइडों या कार्बोनेटों की तुलना में ऊष्मागतिकीय रूप से अधिक सुगम होता है (\(\mathrm{CS_2}\) का \(\Delta G_f^\circ\), \(\mathrm{CO_2}\) की तुलना में बहुत कम ऋणात्मक होता है)।</p>
+      <ul>
+        <li><strong>निस्तापन (Calcination):</strong> कार्बोनेट या जलयोजित ऑक्साइड अयस्कों को <em>उनके गलनांक से नीचे वायु की अनुपस्थिति (या सीमित आपूर्ति) में</em> गरम करना ताकि वाष्पशील पदार्थ (\(\mathrm{H_2O}\), \(\mathrm{CO_2}\)) बाहर निकल जाएँ:
+          \[ \mathrm{Fe_2O_3 \cdot xH_2O(s) \xrightarrow{\Delta} Fe_2O_3(s) + xH_2O(g)} \qquad \mathrm{ZnCO_3(s) \xrightarrow{\Delta} ZnO(s) + CO_2(g)} \]
+        </li>
+        <li><strong>भर्जन (Roasting):</strong> सल्फाइड अयस्कों को <em>उनके गलनांक से नीचे वायु की नियमित व अधिक आपूर्ति में</em> गरम करना ताकि वे ऑक्साइड में बदल जाएँ और वाष्पशील अशुद्धियाँ (\(\mathrm{S}\), \(\mathrm{As}\), \(\mathrm{Sb}\) ऑक्साइड के रूप में) निकल जाएँ:
+          \[ \mathrm{2ZnS(s) + 3O_2(g) \xrightarrow{\Delta} 2ZnO(s) + 2SO_2(g)} \qquad \mathrm{2Cu_2S(s) + 3O_2(g) \xrightarrow{\Delta} 2Cu_2O(s) + 2SO_2(g)} \]
+        </li>
+      </ul>
+
+      <h4>ऊष्मागतिकीय सिद्धांत: एलिंगम आरेख (Ellingham Diagram)</h4>
+      <p>एलिंगम आरेख में धातु ऑक्साइडों के निर्माण की मानक गिब्स ऊर्जा \(\Delta G^\circ\) (प्रति मोल \(\mathrm{O_2}\) प्रयुक्त) को ताप \(T\) के विरुद्ध आरेखित किया जाता है। \(\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ\) से:</p>
+      <ul>
+        <li><strong>अधिकांश धातुओं के लिए धनात्मक ढाल:</strong> \(\mathrm{2xM(s/l) + O_2(g) \rightarrow 2M_xO(s)}\) में गैसीय \(\mathrm{O_2}\) प्रयुक्त होती है, अतः \(\Delta S^\circ &lt; 0\)। इसलिए ढाल \((- \Delta S^\circ)\) <strong>धनात्मक</strong> होता है: \(T\) बढ़ने पर \(\Delta G^\circ\) कम ऋणात्मक होता जाता है।</li>
+        <li><strong>प्रावस्था परिवर्तन पर ढाल में मोड़:</strong> जब कोई धातु पिघलती या उबलती है, तो उसकी एन्ट्रॉपी तेजी से बढ़ती है, जिससे \(\Delta S^\circ\) अधिक ऋणात्मक होकर ऊपर की ओर ढाल बढ़ जाता है (जैसे \(\mathrm{Mg}\) का क्वथनांक \(1363\,\mathrm{K}\), \(\mathrm{Zn}\) का क्वथनांक \(1180\,\mathrm{K}\))।</li>
+        <li><strong>कार्बन और \(\mathrm{CO}\) रेखाएँ:</strong>
+          <ul>
+            <li>\(\mathrm{C(s) + O_2(g) \rightarrow CO_2(g)}\): \(\Delta n_g = 0 \implies \Delta S^\circ \approx 0\) (लगभग क्षैतिज रेखा)।</li>
+            <li>\(\mathrm{2C(s) + O_2(g) \rightarrow 2CO(g)}\): \(\Delta n_g = +1 \implies \Delta S^\circ &gt; 0\) (<strong>ऋणात्मक ढाल</strong>; उच्च \(T\) पर \(\mathrm{CO}\) अधिक स्थायी होता है)।</li>
+            <li>\(\mathrm{2CO(g) + O_2(g) \rightarrow 2CO_2(g)}\): \(\Delta n_g = -1 \implies \Delta S^\circ &lt; 0\) (<strong>धनात्मक ढाल</strong>)।</li>
+            <li>ये तीनों कार्बन रेखाएँ लगभग \(983\,\mathrm{K}\) (\(710\,^\circ\mathrm{C}\)) पर प्रतिच्छेद करती हैं। \(983\,\mathrm{K}\) से नीचे \(\mathrm{CO}\) प्रबल अपचायक है, जबकि \(983\,\mathrm{K}\) से ऊपर \(\mathrm{C}\) (जो \(\mathrm{CO}\) में ऑक्सीकृत होता है) प्रबल अपचायक है।</li>
+          </ul>
+        </li>
+        <li><strong>अपचयन की कसौटी:</strong> किसी दिए गए \(T\) पर जिस धातु (या \(\mathrm{C/CO}\)) की ऑक्सीकरण रेखा दूसरी धातु की रेखा के <em>नीचे</em> होती है, वह ऊपर वाले ऑक्साइड को अपचयित कर सकती है क्योंकि युग्मन से \(\Delta G_{\text{net}}^\circ &lt; 0\) प्राप्त होता है।</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 330" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="330" fill="#F8FAFC"/>
+          <line x1="75" y1="25" x2="75" y2="285" stroke="#1E293B" stroke-width="2"/>
+          <line x1="75" y1="285" x2="585" y2="285" stroke="#1E293B" stroke-width="2"/>
+          <line x1="75" y1="45" x2="585" y2="45" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="48" y="49" font-family="sans-serif" font-size="11" fill="#475569">0</text>
+          <text x="15" y="160" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" transform="rotate(-90 22,160)">ΔG° (kJ / mol O₂)</text>
+          <text x="285" y="315" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">ताप T (K)</text>
+          <text x="70" y="300" font-family="sans-serif" font-size="11" fill="#475569">300</text>
+          <text x="240" y="300" font-family="sans-serif" font-size="11" fill="#475569">983</text>
+          <line x1="250" y1="285" x2="250" y2="128" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <text x="360" y="300" font-family="sans-serif" font-size="11" fill="#475569">1400</text>
+          <text x="515" y="300" font-family="sans-serif" font-size="11" fill="#475569">2000</text>
+          <polyline points="75,260 560,185" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+          <text x="425" y="216" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0D9488">4/3 Al + O₂ → 2/3 Al₂O₃</text>
+          <polyline points="75,180 310,145 520,65" fill="none" stroke="#D97706" stroke-width="2.2"/>
+          <circle cx="310" cy="145" r="3.5" fill="#D97706"/>
+          <text x="315" y="138" font-family="sans-serif" font-size="10" fill="#B45309">क्वथनांक Zn (1180 K)</text>
+          <text x="420" y="88" font-family="sans-serif" font-size="11" font-weight="bold" fill="#B45309">2Zn + O₂ → 2ZnO</text>
+          <polyline points="75,148 560,108" fill="none" stroke="#475569" stroke-width="2"/>
+          <text x="435" y="128" font-family="sans-serif" font-size="11" font-weight="bold" fill="#475569">2Fe + O₂ → 2FeO</text>
+          <polyline points="75,128 560,130" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="6,3"/>
+          <text x="85" y="121" font-family="sans-serif" font-size="11" fill="#2563EB">C + O₂ → CO₂</text>
+          <polyline points="75,100 250,129 560,178" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="430" y="172" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2563EB">2C + O₂ → 2CO</text>
+          <polyline points="75,156 250,129 560,78" fill="none" stroke="#DC2626" stroke-width="2"/>
+          <text x="105" y="168" font-family="sans-serif" font-size="11" fill="#DC2626">2CO + O₂ → 2CO₂</text>
+          <circle cx="250" cy="129" r="4.5" fill="#1E293B"/>
+          <text x="200" y="114" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1E293B">983 K</text>
+        </svg>
+        <div class="svg-caption">चित्र 2: कार्बन/CO रेखाओं और धातु ऑक्साइड रेखाओं को दर्शाने वाला एलिंगम आरेख (स्केल के अनुसार नहीं)।</div>
+      </div>
+    </div>
+
+    <!-- CONCEPT 4 (EN) -->
+    <div class="concept-block lang-en-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge badge-en">English &bull; Concept 4 (Item 2)</span>
+      <h3>2.4 Pyrometallurgical Extraction of Iron, Copper, and Zinc</h3>
+
+      <h4>A. Extraction of Iron (Blast Furnace)</h4>
+      <p>Calcined/roasted iron ore (\(\mathrm{Fe_2O_3}\)), limestone (\(\mathrm{CaCO_3}\)), and coke (\(\mathrm{C}\)) are fed from the top of a blast furnace while preheated air is blown from the bottom (tuyeres):</p>
+      <ul>
+        <li><strong>Upper Zone (\(500\text{--}800\,\mathrm{K}\)):</strong> \(\mathrm{CO}\) is the chief reducing agent (since \(\mathrm{CO \to CO_2}\) lies below \(\mathrm{Fe \to FeO}\) below \(983\,\mathrm{K}\)):
+          \[ \mathrm{3Fe_2O_3 + CO \rightarrow 2Fe_3O_4 + CO_2} \qquad \mathrm{Fe_3O_4 + 4CO \rightarrow 3Fe + 4CO_2} \qquad \mathrm{Fe_2O_3 + CO \rightarrow 2FeO + CO_2} \]
+        </li>
+        <li><strong>Middle &amp; Lower Zones (\(900\text{--}1500\,\mathrm{K}\)):</strong> Limestone decomposes to basic flux \(\mathrm{CaO}\), which removes acidic \(\mathrm{SiO_2}\) gangue as molten calcium silicate slag. Coke also reduces \(\mathrm{CO_2}\) to \(\mathrm{CO}\) (Boudouard equilibrium) and reduces \(\mathrm{FeO}\) directly:
+          \[ \mathrm{CaCO_3 \xrightarrow{\Delta} CaO + CO_2} \qquad \mathrm{CaO + SiO_2 \rightarrow CaSiO_3\text{ (slag)}} \qquad \mathrm{FeO + C \rightarrow Fe + CO} \]
+        </li>
+        <li><strong>Forms of Iron:</strong> <em>Pig iron</em> (~4% C + S, P, Si, Mn) from the blast furnace is hard and brittle. Melting pig iron with scrap iron and coke gives <em>cast iron</em> (~3% C). Oxidising impurities in a reverberatory furnace lined with haematite gives <em>wrought iron</em> (purest commercial iron, &lt;0.2% C).</li>
+      </ul>
+
+      <h4>B. Extraction of Copper (From Copper Pyrites, \(\mathrm{CuFeS_2}\))</h4>
+      <ol>
+        <li><strong>Roasting &amp; Smelting:</strong> Concentrated \(\mathrm{CuFeS_2}\) is roasted in a reverberatory furnace to give a mixture of \(\mathrm{Cu_2S}\) and \(\mathrm{FeS}\) (along with partial oxidation to \(\mathrm{Cu_2O}\) and \(\mathrm{FeO}\)):
+          \[ \mathrm{2CuFeS_2 + O_2 \rightarrow Cu_2S + 2FeS + SO_2} \]
+          It is then smelted with \(\mathrm{SiO_2}\) (acidic flux). \(\mathrm{FeO}\) forms fusible \(\mathrm{FeSiO_3}\) slag, while any \(\mathrm{Cu_2O}\) reacts back with \(\mathrm{FeS}\) (\(\mathrm{Cu_2O + FeS \rightarrow Cu_2S + FeO}\)), leaving molten <strong>copper matte</strong> (\(\mathrm{Cu_2S + FeS}\)).</li>
+        <li><strong>Bessemerisation (Auto-reduction):</strong> Air and \(\mathrm{SiO_2}\) are blown through molten matte in a Bessemer converter. Remaining \(\mathrm{FeS}\) is oxidised and slagged off as \(\mathrm{FeSiO_3}\). Then \(\mathrm{Cu_2S}\) undergoes partial oxidation followed by <strong>self-reduction</strong>:
+          \[ \mathrm{2Cu_2S + 3O_2 \rightarrow 2Cu_2O + 2SO_2} \qquad \mathrm{2Cu_2O + Cu_2S \rightarrow 6Cu(l) + SO_2(g)\uparrow} \]
+          Solidification of molten copper traps escaping \(\mathrm{SO_2}\) gas, giving <strong>blister copper</strong> (~98–99% pure).</li>
+      </ol>
+
+      <h4>C. Extraction of Zinc</h4>
+      <p>Zinc blende (\(\mathrm{ZnS}\)) is roasted to \(\mathrm{ZnO}\) at \(1200\,\mathrm{K}\). On the Ellingham diagram, the \(\mathrm{C \to CO}\) line crosses below the \(\mathrm{Zn \to ZnO}\) line only above \(\sim 1270\,\mathrm{K}\) (and \(\mathrm{Zn}\) boils at \(1180\,\mathrm{K}\)). Thus, \(\mathrm{ZnO}\) is reduced with coke in fireclay retorts at \(1673\,\mathrm{K}\):</p>
+      \[ \mathrm{ZnO(s) + C(s) \xrightarrow{1673\,\mathrm{K}} Zn(g) + CO(g)} \]
+      <p>Zinc vapours are rapidly chilled to obtain solid <strong>spelter</strong> (preventing re-oxidation by \(\mathrm{CO_2}\) or \(\mathrm{O_2}\)). Note that \(\mathrm{CO}\) cannot reduce \(\mathrm{ZnO}\) effectively because the \(\mathrm{CO \to CO_2}\) line lies above the \(\mathrm{Zn \to ZnO}\) line at metallurgical temperatures.</p>
+    </div>
+
+    <!-- CONCEPT 4 (HI) -->
+    <div class="concept-block lang-hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="lang-badge badge-hi">हिन्दी &bull; अवधारणा 4 (बिंदु 2)</span>
+      <h3>2.4 लोहा, ताँबा और जस्ता का उत्ताप-धातुकर्म (Pyrometallurgical) निष्कर्षण</h3>
+
+      <h4>A. लोहे का निष्कर्षण (वात्या भट्टी)</h4>
+      <p>निस्तापित/भर्जित लौह अयस्क (\(\mathrm{Fe_2O_3}\)), चूना पत्थर (\(\mathrm{CaCO_3}\)) और कोक (\(\mathrm{C}\)) को वात्या भट्टी में ऊपर से डाला जाता है तथा नीचे ट्यूयरों से पूर्व-तापित वायु प्रवाहित की जाती है:</p>
+      <ul>
+        <li><strong>ऊपरी क्षेत्र (\(500\text{--}800\,\mathrm{K}\)):</strong> \(\mathrm{CO}\) मुख्य अपचायक है (क्योंकि \(983\,\mathrm{K}\) से नीचे \(\mathrm{CO \to CO_2}\) रेखा \(\mathrm{Fe \to FeO}\) से नीचे होती है):
+          \[ \mathrm{3Fe_2O_3 + CO \rightarrow 2Fe_3O_4 + CO_2} \qquad \mathrm{Fe_3O_4 + 4CO \rightarrow 3Fe + 4CO_2} \qquad \mathrm{Fe_2O_3 + CO \rightarrow 2FeO + CO_2} \]
+        </li>
+        <li><strong>मध्य एवं निचले क्षेत्र (\(900\text{--}1500\,\mathrm{K}\)):</strong> चूना पत्थर विघटित होकर क्षारीय गालक \(\mathrm{CaO}\) देता है, जो अम्लीय \(\mathrm{SiO_2}\) आधात्री को गलित कैल्शियम सिलिकेट धातुमल के रूप में हटाता है। कोक \(\mathrm{FeO}\) का प्रत्यक्ष अपचयन भी करता है:
+          \[ \mathrm{CaCO_3 \xrightarrow{\Delta} CaO + CO_2} \qquad \mathrm{CaO + SiO_2 \rightarrow CaSiO_3} \qquad \mathrm{FeO + C \rightarrow Fe + CO} \]
+        </li>
+        <li><strong>लोहे के रूप:</strong> वात्या भट्टी से प्राप्त <em>कच्चा लोहा (Pig iron)</em> (~4% C + S, P, Si, Mn) कठोर व भंगुर होता है। इसे रद्दी लोहे व कोक के साथ गलाने पर <em>ढलवाँ लोहा (Cast iron)</em> (~3% C) बनता है। हेमाटाइट की परत वाली परावर्तनी भट्टी में अशुद्धियों के ऑक्सीकरण से <em>पिटवाँ लोहा (Wrought iron)</em> (शुद्धतम व्यावसायिक लोहा, &lt;0.2% C) प्राप्त होता है।</li>
+      </ul>
+
+      <h4>B. ताँबे का निष्कर्षण (कॉपर पाइराइट्स, \(\mathrm{CuFeS_2}\) से)</h4>
+      <ol>
+        <li><strong>भर्जन एवं प्रगलन:</strong> सांद्रित \(\mathrm{CuFeS_2}\) को परावर्तनी भट्टी में भर्जित करने पर \(\mathrm{Cu_2S}\) और \(\mathrm{FeS}\) का मिश्रण मिलता है:
+          \[ \mathrm{2CuFeS_2 + O_2 \rightarrow Cu_2S + 2FeS + SO_2} \]
+          इसे \(\mathrm{SiO_2}\) (अम्लीय गालक) के साथ प्रगलित किया जाता है। \(\mathrm{FeO}\) गलनीय \(\mathrm{FeSiO_3}\) धातुमल बनाता है, जबकि \(\mathrm{Cu_2O}\) पुनः \(\mathrm{FeS}\) से अभिक्रिया कर लेता है (\(\mathrm{Cu_2O + FeS \rightarrow Cu_2S + FeO}\)), जिससे गलित <strong>कॉपर मैट</strong> (\(\mathrm{Cu_2S + FeS}\)) शेष रहता है।</li>
+        <li><strong>बेसेमरीकरण (स्वतः अपचयन):</strong> बेसेमर परिवर्तित्र में गलित मैट से वायु और \(\mathrm{SiO_2}\) प्रवाहित की जाती है। शेष \(\mathrm{FeS}\) ऑक्सीकृत होकर \(\mathrm{FeSiO_3}\) धातुमल बन जाता है। फिर \(\mathrm{Cu_2S}\) का आंशिक ऑक्सीकरण और <strong>स्वतः अपचयन</strong> होता है:
+          \[ \mathrm{2Cu_2S + 3O_2 \rightarrow 2Cu_2O + 2SO_2} \qquad \mathrm{2Cu_2O + Cu_2S \rightarrow 6Cu(l) + SO_2(g)\uparrow} \]
+          गलित ताँबे के जमते समय बाहर निकलती \(\mathrm{SO_2}\) गैस के कारण फफोलेदार सतह बनती है, जिसे <strong>फफोलेदार ताँबा (Blister copper)</strong> (~98–99% शुद्ध) कहते हैं।</li>
+      </ol>
+
+      <h4>C. जस्ते का निष्कर्षण</h4>
+      <p>जिंक ब्लेंड (\(\mathrm{ZnS}\)) को \(1200\,\mathrm{K}\) पर \(\mathrm{ZnO}\) में भर्जित किया जाता है। एलिंगम आरेख पर \(\mathrm{C \to CO}\) रेखा लगभग \(1270\,\mathrm{K}\) से ऊपर ही \(\mathrm{Zn \to ZnO}\) रेखा के नीचे आती है (तथा \(\mathrm{Zn}\) \(1180\,\mathrm{K}\) पर उबलता है)। अतः अग्निसह मिट्टी के रिटॉर्ट में \(1673\,\mathrm{K}\) पर कोक से अपचयन किया जाता है:</p>
+      \[ \mathrm{ZnO(s) + C(s) \xrightarrow{1673\,\mathrm{K}} Zn(g) + CO(g)} \]
+      <p>जस्ता वाष्प को शीघ्रता से ठंडा कर ठोस <strong>स्पेल्टर</strong> प्राप्त किया जाता है। \(\mathrm{CO}\) द्वारा \(\mathrm{ZnO}\) का अपचयन प्रभावी नहीं होता क्योंकि \(\mathrm{CO \to CO_2}\) रेखा \(\mathrm{Zn \to ZnO}\) रेखा से ऊपर स्थित होती है।</p>
+    </div>
+
+    <!-- CONCEPT 5 (EN) -->
+    <div class="concept-block lang-en-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge badge-en">English &bull; Concept 5 (Item 2)</span>
+      <h3>2.5 Electrochemical Principles and Extraction of Aluminium (Hall-Héroult Process)</h3>
+      <p>For highly electropositive metals like \(\mathrm{Al}\) or \(\mathrm{Mg}\), carbon reduction requires temperatures above \(2200\,\mathrm{K}\), which is economically and technically impractical (and forms carbides like \(\mathrm{Al_4C_3}\)). Instead, <strong>electrolytic reduction</strong> of molten salts/oxides is used, governed by:</p>
+      <div class="formula-box">
+        \[ \Delta G^\circ = -nFE^\circ \]
+        <p>where \(n\) is the number of moles of electrons transferred, \(F = 96500\,\mathrm{C\,mol^{-1}}\), and \(E^\circ\) is the standard cell EMF. If \(\Delta G^\circ &gt; 0\), an external EMF exceeding \(|E^\circ|\) must be applied.</p>
+      </div>
+      <p><strong>Hall-Héroult Process:</strong> Pure anhydrous \(\mathrm{Al_2O_3}\) melts at \(\sim 2323\,\mathrm{K}\) and is a poor electrical conductor. Mixing it with <strong>cryolite</strong> (\(\mathrm{Na_3AlF_6}\)) and <strong>fluorspar</strong> (\(\mathrm{CaF_2}\)) lowers the melting point to \(\sim 1140\,\mathrm{K}\) and markedly increases electrical conductivity.</p>
+      <ul>
+        <li><strong>Cathode (Steel vessel lined with carbon):</strong> \(\mathrm{Al^{3+}(melt) + 3e^- \rightarrow Al(l)}\)</li>
+        <li><strong>Anode (Graphite rods):</strong> \(\mathrm{C(s) + O^{2-}(melt) \rightarrow CO(g) + 2e^-}\) and \(\mathrm{C(s) + 2O^{2-}(melt) \rightarrow CO_2(g) + 4e^-}\)</li>
+        <li><strong>Overall Cell Reaction:</strong> \(\mathrm{2Al_2O_3 + 3C \rightarrow 4Al(l) + 3CO_2(g)}\)</li>
+      </ul>
+      <p>Because oxygen reacts with the carbon anodes to form \(\mathrm{CO}\) and \(\mathrm{CO_2}\) (releasing free energy), the required decomposition voltage drops from \(\sim 2.2\,\mathrm{V}\) to \(\sim 1.2\,\mathrm{V}\), and the graphite anodes are steadily consumed (~0.5 kg carbon per kg Al produced) and must be replaced periodically.</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="270" fill="#F8FAFC"/>
+          <!-- Steel outer shell -->
+          <rect x="130" y="70" width="360" height="165" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+          <!-- Carbon lining (Cathode) -->
+          <rect x="145" y="70" width="330" height="148" fill="#1E293B"/>
+          <!-- Electrolyte cavity -->
+          <rect x="165" y="80" width="290" height="105" fill="#DBEAFE"/>
+          <!-- Molten Al layer at bottom -->
+          <rect x="165" y="185" width="290" height="33" fill="#94A3B8" stroke="#1E293B" stroke-width="1"/>
+          <!-- Tapping pipe -->
+          <rect x="455" y="193" width="60" height="14" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Graphite anodes -->
+          <rect x="210" y="30" width="32" height="110" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+          <rect x="294" y="30" width="32" height="110" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+          <rect x="378" y="30" width="32" height="110" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+          <!-- Busbar -->
+          <line x1="190" y1="30" x2="430" y2="30" stroke="#B45309" stroke-width="4"/>
+          <!-- Labels -->
+          <text x="440" y="34" font-family="sans-serif" font-size="12" font-weight="bold" fill="#B45309">Graphite Anodes (+)</text>
+          <text x="15" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Carbon Lining</text>
+          <text x="15" y="146" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">(Cathode -)</text>
+          <line x1="108" y1="135" x2="152" y2="135" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="200" y="162" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">Molten Al₂O₃ + Na₃AlF₆ + CaF₂</text>
+          <text x="255" y="206" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">Molten Al(l)</text>
+          <text x="520" y="204" font-family="sans-serif" font-size="12" fill="#1E293B">Al Outlet</text>
+          <text x="260" y="255" font-family="sans-serif" font-size="12" fill="#475569">Steel Tank</text>
+        </svg>
+        <div class="svg-caption">Figure 3: Hall-Héroult electrolytic cell for aluminium extraction.</div>
+      </div>
+    </div>
+
+    <!-- CONCEPT 5 (HI) -->
+    <div class="concept-block lang-hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="lang-badge badge-hi">हिन्दी &bull; अवधारणा 5 (बिंदु 2)</span>
+      <h3>2.5 वैद्युतरसायन के सिद्धांत और ऐलुमिनियम का निष्कर्षण (हॉल-हेरॉल्ट प्रक्रम)</h3>
+      <p>\(\mathrm{Al}\) या \(\mathrm{Mg}\) जैसी प्रबल धनविद्युती धातुओं के लिए कार्बन अपचयन हेतु \(2200\,\mathrm{K}\) से अधिक ताप आवश्यक होता है, जो अव्यावहारिक है (तथा \(\mathrm{Al_4C_3}\) जैसे कार्बाइड बनाता है)। अतः गलित लवणों/ऑक्साइडों का <strong>वैद्युत-अपघटनी अपचयन</strong> किया जाता है, जो निम्न समीकरण द्वारा नियंत्रित होता है:</p>
+      <div class="formula-box">
+        \[ \Delta G^\circ = -nFE^\circ \]
+        <p>जहाँ \(n\) स्थानांतरित इलेक्ट्रॉनों के मोलों की संख्या, \(F = 96500\,\mathrm{C\,mol^{-1}}\), तथा \(E^\circ\) मानक सेल विभव है। यदि \(\Delta G^\circ &gt; 0\) हो, तो \(|E^\circ|\) से अधिक बाह्य विभव लगाना पड़ता है।</p>
+      </div>
+      <p><strong>हॉल-हेरॉल्ट प्रक्रम:</strong> शुद्ध निर्जल \(\mathrm{Al_2O_3}\) \(\sim 2323\,\mathrm{K}\) पर पिघलता है और विद्युत का कुचालक होता है। इसमें <strong>क्रायोलाइट</strong> (\(\mathrm{Na_3AlF_6}\)) और <strong>फ्लुओरस्पार</strong> (\(\mathrm{CaF_2}\)) मिलाने से गलनांक घटकर \(\sim 1140\,\mathrm{K}\) हो जाता है और विद्युत चालकता बहुत बढ़ जाती है।</p>
+      <ul>
+        <li><strong>कैथोड (कार्बन परत वाला स्टील पात्र):</strong> \(\mathrm{Al^{3+}}\) (गलित) \(+ \mathrm{3e^- \rightarrow Al(l)}\) — ध्यान दें: इस अभिक्रिया में प्रावस्था को सामान्यतः \(\mathrm{Al^{3+}(melt) + 3e^- \rightarrow Al(l)}\) लिखा जाता है।</li>
+        <li><strong>ऐनोड (ग्रेफाइट छड़ें):</strong> \(\mathrm{C(s) + O^{2-} \rightarrow CO(g) + 2e^-}\) तथा \(\mathrm{C(s) + 2O^{2-} \rightarrow CO_2(g) + 4e^-}\)</li>
+        <li><strong>संपूर्ण सेल अभिक्रिया:</strong> \(\mathrm{2Al_2O_3 + 3C \rightarrow 4Al(l) + 3CO_2(g)}\)</li>
+      </ul>
+      <p>क्योंकि ऑक्सीजन कार्बन ऐनोड से क्रिया कर \(\mathrm{CO}\) व \(\mathrm{CO_2}\) बनाती है, आवश्यक अपघटन वोल्टता \(\sim 2.2\,\mathrm{V}\) से घटकर \(\sim 1.2\,\mathrm{V}\) रह जाती है, और ग्रेफाइट ऐनोड धीरे-धीरे क्षय होते रहते हैं जिन्हें समय-समय पर बदलना पड़ता है।</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="270" fill="#F8FAFC"/>
+          <rect x="130" y="70" width="360" height="165" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+          <rect x="145" y="70" width="330" height="148" fill="#1E293B"/>
+          <rect x="165" y="80" width="290" height="105" fill="#DBEAFE"/>
+          <rect x="165" y="185" width="290" height="33" fill="#94A3B8" stroke="#1E293B" stroke-width="1"/>
+          <rect x="455" y="193" width="60" height="14" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"/>
+          <rect x="210" y="30" width="32" height="110" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+          <rect x="294" y="30" width="32" height="110" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+          <rect x="378" y="30" width="32" height="110" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+          <line x1="190" y1="30" x2="430" y2="30" stroke="#B45309" stroke-width="4"/>
+          <text x="440" y="34" font-family="sans-serif" font-size="12" font-weight="bold" fill="#B45309">ग्रेफाइट ऐनोड (+)</text>
+          <text x="15" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">कार्बन परत</text>
+          <text x="15" y="146" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">(कैथोड -)</text>
+          <line x1="108" y1="135" x2="152" y2="135" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="200" y="162" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">गलित Al₂O₃ + Na₃AlF₆ + CaF₂</text>
+          <text x="255" y="206" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0F172A">गलित Al(l)</text>
+          <text x="520" y="204" font-family="sans-serif" font-size="12" fill="#1E293B">Al निकास</text>
+          <text x="260" y="255" font-family="sans-serif" font-size="12" fill="#475569">स्टील पात्र</text>
+        </svg>
+        <div class="svg-caption">चित्र 3: ऐलुमिनियम निष्कर्षण हेतु हॉल-हेरॉल्ट वैद्युत-अपघटनी सेल।</div>
+      </div>
+    </div>
+
+    <!-- CONCEPT 6 (EN) -->
+    <div class="concept-block lang-en-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge badge-en">English &bull; Concept 6 (Item 3)</span>
+      <h3>2.6 Hydrometallurgy: MacArthur-Forrest Cyanide Process (Silver and Gold)</h3>
+      <p>Noble metals like gold (\(\mathrm{Au}\)) and silver (\(\mathrm{Ag}\)) occur natively or as sulphides (e.g., argentite, \(\mathrm{Ag_2S}\)) in very low concentrations. They are extracted by <strong>hydrometallurgy</strong> (leaching followed by displacement with a more electropositive metal):</p>
+      <ol>
+        <li><strong>Leaching with Dilute \(\mathrm{NaCN}\) / \(\mathrm{KCN}\) in Presence of Air (\(\mathrm{O_2}\)):</strong>
+          <p>For native gold or silver, \(\mathrm{O_2}\) oxidises the metal to the \(+1\) state, which forms a highly stable linear dicyanido complex:</p>
+          \[ \mathrm{4M(s) + 8CN^-(aq) + 2H_2O(l) + O_2(g) \rightarrow 4[M(CN)_2]^-(aq) + 4OH^-(aq)} \quad (\mathrm{M = Au, Ag}) \]
+          <p>For silver sulphide (\(\mathrm{Ag_2S}\)), the initial dissolution is reversible:</p>
+          \[ \mathrm{Ag_2S(s) + 4CN^-(aq) \rightleftharpoons 2[Ag(CN)_2]^-(aq) + S^{2-}(aq)} \]
+          <p>Passing air (\(\mathrm{O_2}\)) oxidises \(\mathrm{S^{2-}}\) to \(\mathrm{SO_4^{2-}}\) (and thiosulphate), driving the equilibrium forward by Le Chatelier's principle and preventing re-precipitation of \(\mathrm{Ag_2S}\).</p>
+        </li>
+        <li><strong>Precipitation (Displacement by Zinc):</strong> The clear filtrate is treated with zinc dust, which is more electropositive and has a lower reduction potential than \(\mathrm{Au}\) or \(\mathrm{Ag}\):
+          \[ \mathrm{2[M(CN)_2]^-(aq) + Zn(s) \rightarrow [Zn(CN)_4]^{2-}(aq) + 2M(s)\downarrow} \]
+        </li>
+      </ol>
+    </div>
+
+    <!-- CONCEPT 6 (HI) -->
+    <div class="concept-block lang-hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <span class="lang-badge badge-hi">हिन्दी &bull; अवधारणा 6 (बिंदु 3)</span>
+      <h3>2.6 जल-धातुकर्म: मैकआर्थर-फॉरेस्ट सायनाइड प्रक्रम (चाँदी और सोना)</h3>
+      <p>सोना (\(\mathrm{Au}\)) और चाँदी (\(\mathrm{Ag}\)) जैसी उत्कृष्ट धातुएँ प्रकृति में मुक्त अवस्था में या अत्यंत कम सांद्रता वाले सल्फाइड (जैसे अर्जेंटाइट, \(\mathrm{Ag_2S}\)) के रूप में मिलती हैं। इनका निष्कर्षण <strong>जल-धातुकर्म (Hydrometallurgy)</strong> द्वारा किया जाता है:</p>
+      <ol>
+        <li><strong>वायु (\(\mathrm{O_2}\)) की उपस्थिति में तनु \(\mathrm{NaCN}\) / \(\mathrm{KCN}\) से निक्षालन:</strong>
+          <p>मुक्त सोने या चाँदी के लिए \(\mathrm{O_2}\) धातु को \(+1\) अवस्था में ऑक्सीकृत करती है, जो एक अत्यंत स्थायी रेखीय डाइसायनैडो संकुल बनाता है:</p>
+          \[ \mathrm{4M(s) + 8CN^-(aq) + 2H_2O(l) + O_2(g) \rightarrow 4[M(CN)_2]^-(aq) + 4OH^-(aq)} \quad (\mathrm{M = Au, Ag}) \]
+          <p>सिल्वर सल्फाइड (\(\mathrm{Ag_2S}\)) के लिए प्रारंभिक विलेयन उत्क्रमणीय होता है:</p>
+          \[ \mathrm{Ag_2S(s) + 4CN^-(aq) \rightleftharpoons 2[Ag(CN)_2]^-(aq) + S^{2-}(aq)} \]
+          <p>वायु (\(\mathrm{O_2}\)) प्रवाहित करने पर \(\mathrm{S^{2-}}\) का ऑक्सीकरण \(\mathrm{SO_4^{2-}}\) में हो जाता है, जिससे ला-शातेलिए सिद्धांत के अनुसार साम्य अग्र दिशा में विस्थापित होता है और \(\mathrm{Ag_2S}\) का पुनः अवक्षेपण रुक जाता है।</p>
+        </li>
+        <li><strong>अवक्षेपण (जिंक द्वारा विस्थापन):</strong> छने हुए विलयन की अभिक्रिया जिंक चूर्ण से कराई जाती है, जो \(\mathrm{Au}\) या \(\mathrm{Ag}\) से अधिक धनविद्युती है:
+          \[ \mathrm{2[M(CN)_2]^-(aq) + Zn(s) \rightarrow [Zn(CN)_4]^{2-}(aq) + 2M(s)\downarrow} \]
+        </li>
+      </ol>
+    </div>
+
+    <!-- CONCEPT 7 (EN) -->
+    <div class="concept-block lang-en-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge badge-en">English &bull; Concept 7 (Item 4)</span>
+      <h3>2.7 Refining of Crude Metals</h3>
+      <p>Crude metal obtained after reduction contains unreacted oxide, non-metals, other metals, and slag. Refining removes these impurities based on specific property differences:</p>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Underlying Principle</th><th>Examples</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Distillation</strong></td><td>Low boiling point of metal compared to non-volatile impurities.</td><td>\(\mathrm{Zn, Cd, Hg}\)</td></tr>
+          <tr><td><strong>Liquation</strong></td><td>Low melting point of metal; molten metal flows down a sloping hearth leaving higher-melting impurities behind.</td><td>\(\mathrm{Sn, Pb, Bi}\)</td></tr>
+          <tr><td><strong>Poling</strong></td><td>Molten crude metal is stirred with green wood logs; hydrocarbons (\(\mathrm{CH_4}\) etc.) reduce metal oxide impurities back to metal.</td><td>\(\mathrm{Cu}\) (containing \(\mathrm{Cu_2O}\)), \(\mathrm{Sn}\) (containing \(\mathrm{SnO_2}\))</td></tr>
+          <tr><td><strong>Electrolytic Refining</strong></td><td>Impure metal as anode, pure metal strip as cathode, aqueous salt of metal as electrolyte. More active impurities stay in solution; less active noble impurities settle as <em>anode mud</em>.</td><td>\(\mathrm{Cu, Ag, Au, Zn}\) (Anode mud of Cu: \(\mathrm{Sb, Se, Te, Ag, Au, Pt}\))</td></tr>
+          <tr><td><strong>Zone Refining</strong></td><td>Impurities are more soluble in the melt than in the solid state of the metal. A moving circular heater passes along a rod, sweeping impurities to one end.</td><td>Semiconductors: \(\mathrm{Ge, Si, B, Ga, In}\)</td></tr>
+          <tr><td><strong>Vapour-Phase Refining (Mond Process)</strong></td><td>Metal forms a volatile compound with a reagent, which decomposes at higher \(T\) to give pure metal.</td><td>\(\mathrm{Ni + 4CO \xrightarrow{330\text{--}350\,\mathrm{K}} [Ni(CO)_4] \xrightarrow{450\text{--}470\,\mathrm{K}} Ni + 4CO}\)</td></tr>
+          <tr><td><strong>Vapour-Phase Refining (van Arkel-de Boer)</strong></td><td>Removes oxygen and nitrogen impurities by forming volatile metal iodide, decomposed on a hot tungsten filament.</td><td>\(\mathrm{Zr + 2I_2 \xrightarrow{870\,\mathrm{K}} ZrI_4 \xrightarrow{2075\,\mathrm{K}} Zr + 2I_2}\) (also \(\mathrm{Ti}\))</td></tr>
+          <tr><td><strong>Chromatography</strong></td><td>Differential adsorption of components on a stationary phase (e.g., \(\mathrm{Al_2O_3}\)) eluted by a mobile phase.</td><td>Rare/trace elements with very similar properties</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONCEPT 7 (HI) -->
+    <div class="concept-block lang-hi-block" data-tutorial-kind="concept" data-tutorial-id="concept-7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="lang-badge badge-hi">हिन्दी &bull; अवधारणा 7 (बिंदु 4)</span>
+      <h3>2.7 अशुद्ध (कच्ची) धातुओं का परिष्करण</h3>
+      <p>अपचयन के बाद प्राप्त कच्ची धातु में अनपचयित ऑक्साइड, अधातु, अन्य धातुएँ और धातुमल उपस्थित होते हैं। गुणों के अंतर के आधार पर निम्नलिखित परिष्करण विधियाँ प्रयुक्त होती हैं:</p>
+      <table>
+        <thead>
+          <tr><th>विधि</th><th>मूल सिद्धांत</th><th>उदाहरण</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>आसवन (Distillation)</strong></td><td>अवाष्पशील अशुद्धियों की तुलना में धातु का कम क्वथनांक।</td><td>\(\mathrm{Zn, Cd, Hg}\)</td></tr>
+          <tr><td><strong>द्रवीकरण (Liquation)</strong></td><td>धातु का कम गलनांक; ढलान वाली भट्टी में गलित धातु बहकर अलग हो जाती है और उच्च गलनांक वाली अशुद्धियाँ पीछे रह जाती हैं।</td><td>\(\mathrm{Sn, Pb, Bi}\)</td></tr>
+          <tr><td><strong>दंड-विलोडन (Poling)</strong></td><td>गलित धातु को हरी लकड़ी के लट्ठों से हिलाया जाता है; हाइड्रोकार्बन (\(\mathrm{CH_4}\) आदि) धातु ऑक्साइड अशुद्धियों को पुनः धातु में अपचयित कर देते हैं।</td><td>\(\mathrm{Cu}\) (\(\mathrm{Cu_2O}\) युक्त), \(\mathrm{Sn}\) (\(\mathrm{SnO_2}\) युक्त)</td></tr>
+          <tr><td><strong>वैद्युत-अपघटनी परिष्करण</strong></td><td>अशुद्ध धातु ऐनोड, शुद्ध धातु कैथोड, तथाधातु का जलीय लवण विद्युत-अपघट्य होता है। अधिक सक्रिय अशुद्धियाँ विलयन में रहती हैं; कम सक्रिय उत्कृष्ट अशुद्धियाँ <em>ऐनोड पंक</em> के रूप में बैठ जाती हैं।</td><td>\(\mathrm{Cu, Ag, Au, Zn}\) (Cu का ऐनोड पंक: \(\mathrm{Sb, Se, Te, Ag, Au, Pt}\))</td></tr>
+          <tr><td><strong>मंडल परिष्करण (Zone Refining)</strong></td><td>अशुद्धियाँ ठोस अवस्था की तुलना में गलित अवस्था में अधिक विलेय होती हैं। गतिशील वृत्ताकार हीटर छड़ के एक सिरे पर अशुद्धियों को ले जाता है।</td><td>अर्धचालक: \(\mathrm{Ge, Si, B, Ga, In}\)</td></tr>
+          <tr><td><strong>वाष्प प्रावस्था परिष्करण (मॉन्ड प्रक्रम)</strong></td><td>धातु अभिकर्मक के साथ वाष्पशील यौगिक बनाती है, जो उच्च ताप पर विघटित होकर शुद्ध धातु देता है।</td><td>\(\mathrm{Ni + 4CO \xrightarrow{330\text{--}350\,\mathrm{K}} [Ni(CO)_4] \xrightarrow{450\text{--}470\,\mathrm{K}} Ni + 4CO}\)</td></tr>
+          <tr><td><strong>वाष्प प्रावस्था परिष्करण (वैन आर्केल-डे बोअर)</strong></td><td>वाष्पशील धातु आयोडाइड बनाकर ऑक्सीजन और नाइट्रोजन अशुद्धियों को हटाया जाता है, जिसे तप्त टंगस्टन तंतु पर विघटित करते हैं।</td><td>\(\mathrm{Zr + 2I_2 \xrightarrow{870\,\mathrm{K}} ZrI_4 \xrightarrow{2075\,\mathrm{K}} Zr + 2I_2}\) (\(\mathrm{Ti}\) भी)</td></tr>
+          <tr><td><strong>वर्णलेखिकी (Chromatography)</strong></td><td>स्थिर प्रावस्था (जैसे \(\mathrm{Al_2O_3}\)) पर घटकों का विभेदक अधिशोषण और गतिशील प्रावस्था द्वारा निक्षालन।</td><td>अत्यंत समान गुणों वाले दुर्लभ/अल्पमात्र तत्व</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WORKED EXAMPLES -->
+  <section>
+    <h2>3. Worked Examples</h2>
+
+    <!-- EXAMPLE 1 (EN) -->
+    <div class="example-card lang-en-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English &bull; Worked Example 1</span>
+      <h3>Example 1: Thermodynamic Feasibility of Oxide Reduction Using Ellingham Data</h3>
+      <p><strong>Problem:</strong> At \(1000\,\mathrm{K}\), the standard Gibbs energies of formation (assumed values for illustration) are \(\Delta G_f^\circ(\mathrm{FeO}) = -200\,\mathrm{kJ\,mol^{-1}}\) and \(\Delta G_f^\circ(\mathrm{CO}) = -200\,\mathrm{kJ\,mol^{-1}}\), while \(\Delta G_f^\circ(\mathrm{CO_2}) = -395\,\mathrm{kJ\,mol^{-1}}\). Determine whether (a) \(\mathrm{C}\) reducing \(\mathrm{FeO}\) to \(\mathrm{Fe}\) and \(\mathrm{CO}\), and (b) \(\mathrm{CO}\) reducing \(\mathrm{FeO}\) to \(\mathrm{Fe}\) and \(\mathrm{CO_2}\) are spontaneous at \(1000\,\mathrm{K}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Case (a): \(\mathrm{FeO(s) + C(s) \rightarrow Fe(s) + CO(g)}\)</strong><br>
+          \(\Delta G^\circ = \Delta G_f^\circ(\mathrm{CO}) - \Delta G_f^\circ(\mathrm{FeO}) = (-200) - (-200) = 0\,\mathrm{kJ\,mol^{-1}}\).<br>
+          This corresponds to the crossover temperature where carbon reduction to \(\mathrm{CO}\) is at equilibrium; above \(1000\,\mathrm{K}\), \(\Delta G^\circ\) becomes negative and spontaneous.</li>
+        <li><strong>Case (b): \(\mathrm{FeO(s) + CO(g) \rightarrow Fe(s) + CO_2(g)}\)</strong><br>
+          \(\Delta G^\circ = \Delta G_f^\circ(\mathrm{CO_2}) - [\Delta G_f^\circ(\mathrm{FeO}) + \Delta G_f^\circ(\mathrm{CO})] = -395 - (-200 - 200) = +5\,\mathrm{kJ\,mol^{-1}}\).<br>
+          Since \(\Delta G^\circ &gt; 0\), \(\mathrm{CO}\) reduction of \(\mathrm{FeO}\) is non-spontaneous at \(1000\,\mathrm{K}\) (it is spontaneous below \(983\,\mathrm{K}\)).</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 1 (HI) -->
+    <div class="example-card lang-hi-block" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी &bull; उदाहरण 1</span>
+      <h3>उदाहरण 1: एलिंगम आँकड़ों से ऑक्साइड अपचयन की ऊष्मागतिकीय संभाव्यता</h3>
+      <p><strong>प्रश्न:</strong> \(1000\,\mathrm{K}\) पर (उदाहरण के लिए मानित मान) निर्माण की मानक गिब्स ऊर्जाएँ \(\Delta G_f^\circ(\mathrm{FeO}) = -200\,\mathrm{kJ\,mol^{-1}}\), \(\Delta G_f^\circ(\mathrm{CO}) = -200\,\mathrm{kJ\,mol^{-1}}\), तथा \(\Delta G_f^\circ(\mathrm{CO_2}) = -395\,\mathrm{kJ\,mol^{-1}}\) हैं। निर्धारित कीजिए कि \(1000\,\mathrm{K}\) पर (a) \(\mathrm{C}\) द्वारा \(\mathrm{FeO}\) का \(\mathrm{Fe}\) व \(\mathrm{CO}\) में अपचयन, और (b) \(\mathrm{CO}\) द्वारा \(\mathrm{FeO}\) का \(\mathrm{Fe}\) व \(\mathrm{CO_2}\) में अपचयन स्वतःप्रवर्तित हैं या नहीं।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>स्थिति (a): \(\mathrm{FeO(s) + C(s) \rightarrow Fe(s) + CO(g)}\)</strong><br>
+          \(\Delta G^\circ = \Delta G_f^\circ(\mathrm{CO}) - \Delta G_f^\circ(\mathrm{FeO}) = (-200) - (-200) = 0\,\mathrm{kJ\,mol^{-1}}\)।<br>
+          यह उस संक्रमण ताप के अनुरूप है जहाँ कार्बन द्वारा \(\mathrm{CO}\) में अपचयन साम्य पर है; \(1000\,\mathrm{K}\) से ऊपर \(\Delta G^\circ\) ऋणात्मक और स्वतःप्रवर्तित हो जाता है।</li>
+        <li><strong>स्थिति (b): \(\mathrm{FeO(s) + CO(g) \rightarrow Fe(s) + CO_2(g)}\)</strong><br>
+          \(\Delta G^\circ = \Delta G_f^\circ(\mathrm{CO_2}) - [\Delta G_f^\circ(\mathrm{FeO}) + \Delta G_f^\circ(\mathrm{CO})] = -395 - (-200 - 200) = +5\,\mathrm{kJ\,mol^{-1}}\)।<br>
+          चूँकि \(\Delta G^\circ &gt; 0\) है, अतः \(1000\,\mathrm{K}\) पर \(\mathrm{CO}\) द्वारा \(\mathrm{FeO}\) का अपचयन अस्वतःप्रवर्तित है (यह \(983\,\mathrm{K}\) से नीचे स्वतःप्रवर्तित होता है)।</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 2 (EN) -->
+    <div class="example-card lang-en-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English &bull; Worked Example 2</span>
+      <h3>Example 2: Selective Froth Floatation of a Mixed Sulphide Ore</h3>
+      <p><strong>Problem:</strong> A crushed ore contains galena (\(\mathrm{PbS}\)), sphalerite (\(\mathrm{ZnS}\)), and silica (\(\mathrm{SiO_2}\)). Outline a two-stage froth floatation strategy to isolate \(\mathrm{PbS}\) first and then \(\mathrm{ZnS}\), naming the role of each chemical added.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Stage 1 (Floating \(\mathrm{PbS}\)):</strong> Add water, pine oil / potassium ethyl xanthate (collector), cresol (froth stabiliser), and \(\mathrm{NaCN}\) (depressant). \(\mathrm{NaCN}\) reacts selectively with \(\mathrm{ZnS}\) surface ions to form soluble \(\mathrm{Na_2[Zn(CN)_4]}\), rendering \(\mathrm{ZnS}\) hydrophilic. \(\mathrm{SiO_2}\) is naturally hydrophilic and sinks. Compressed air carries only hydrophobic \(\mathrm{PbS}\) into the froth.</li>
+        <li><strong>Stage 2 (Floating \(\mathrm{ZnS}\)):</strong> To the remaining pulp containing depressed \(\mathrm{ZnS}\) and \(\mathrm{SiO_2}\), add \(\mathrm{CuSO_4}\) (activator). \(\mathrm{Cu^{2+}}\) displaces \(\mathrm{Zn^{2+}}\) at the \(\mathrm{ZnS}\) surface to form a thin \(\mathrm{CuS}\) film, which binds xanthate collector strongly. Aeration now floats \(\mathrm{ZnS}\) while \(\mathrm{SiO_2}\) remains at the bottom.</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 2 (HI) -->
+    <div class="example-card lang-hi-block" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी &bull; उदाहरण 2</span>
+      <h3>उदाहरण 2: मिश्रित सल्फाइड अयस्क का चयनात्मक फेन प्लवन</h3>
+      <p><strong>प्रश्न:</strong> एक पिसे हुए अयस्क में गैलेना (\(\mathrm{PbS}\)), स्फैलेराइट (\(\mathrm{ZnS}\)) और सिलिका (\(\mathrm{SiO_2}\)) हैं। पहले \(\mathrm{PbS}\) और फिर \(\mathrm{ZnS}\) को पृथक करने के लिए दो-चरणीय फेन प्लवन रणनीति की रूपरेखा लिखिए तथा प्रत्येक रसायन की भूमिका बताइए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>चरण 1 (\(\mathrm{PbS}\) का प्लवन):</strong> जल, चीड़ का तेल / पोटैशियम एथिल ज़ैन्थेट (संग्राहक), क्रिसॉल (फेन स्थायीकारक), और \(\mathrm{NaCN}\) (अवनमक) मिलाएँ। \(\mathrm{NaCN}\) चयनात्मक रूप से \(\mathrm{ZnS}\) सतह से क्रिया कर विलेय \(\mathrm{Na_2[Zn(CN)_4]}\) बनाता है, जिससे \(\mathrm{ZnS}\) जल-रागी हो जाता है। \(\mathrm{SiO_2}\) प्राकृतिक रूप से जल-रागी होकर नीचे बैठ जाता है। संपीडित वायु केवल जल-विरागी \(\mathrm{PbS}\) को फेन में ऊपर ले जाती है।</li>
+        <li><strong>चरण 2 (\(\mathrm{ZnS}\) का प्लवन):</strong> शेष लुगदी (जिसमें अवनमित \(\mathrm{ZnS}\) और \(\mathrm{SiO_2}\) हैं) में \(\mathrm{CuSO_4}\) (सक्रियक) मिलाएँ। \(\mathrm{Cu^{2+}}\) सतह पर \(\mathrm{CuS}\) की पतली परत बनाता है, जो ज़ैन्थेट संग्राहक से जुड़ती है। अब वायु प्रवाहित करने पर \(\mathrm{ZnS}\) तैरकर ऊपर आ जाता है और \(\mathrm{SiO_2}\) नीचे रह जाता है।</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 3 (EN) -->
+    <div class="example-card lang-en-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English &bull; Worked Example 3</span>
+      <h3>Example 3: Stoichiometry of Aluminium Extraction in the Hall-Héroult Cell</h3>
+      <p><strong>Problem:</strong> In a Hall-Héroult cell, assume the anode reaction produces pure \(\mathrm{CO_2(g)}\) according to \(\mathrm{2Al_2O_3 + 3C \rightarrow 4Al + 3CO_2}\). If \(540\,\mathrm{kg}\) of aluminium is produced at 100% current efficiency, calculate: (a) the mass of graphite anode consumed, and (b) the total charge passed in Faradays. (Molar masses: \(\mathrm{Al} = 27\,\mathrm{g\,mol^{-1}}\), \(\mathrm{C} = 12\,\mathrm{g\,mol^{-1}}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Moles of Al produced:</strong>
+          \[ n_{\mathrm{Al}} = \frac{540 \times 10^3\,\mathrm{g}}{27\,\mathrm{g\,mol^{-1}}} = 20000\,\mathrm{mol} \]</li>
+        <li><strong>Mass of graphite consumed:</strong> From stoichiometry, \(4\,\mathrm{mol\,Al}\) requires \(3\,\mathrm{mol\,C}\).
+          \[ n_{\mathrm{C}} = \frac{3}{4} \times 20000 = 15000\,\mathrm{mol} \implies m_{\mathrm{C}} = 15000 \times 12\,\mathrm{g} = 180\,\mathrm{kg} \]</li>
+        <li><strong>Total charge passed:</strong> Since \(\mathrm{Al^{3+} + 3e^- \rightarrow Al}\), \(1\,\mathrm{mol\,Al}\) requires \(3\,\mathrm{F}\).
+          \[ Q = 3 \times 20000\,\mathrm{F} = 60000\,\mathrm{F} \]</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 3 (HI) -->
+    <div class="example-card lang-hi-block" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी &bull; उदाहरण 3</span>
+      <h3>उदाहरण 3: हॉल-हेरॉल्ट सेल में ऐलुमिनियम निष्कर्षण की रससमीकरणमिति</h3>
+      <p><strong>प्रश्न:</strong> हॉल-हेरॉल्ट सेल में मान लें कि ऐनोड अभिक्रिया \(\mathrm{2Al_2O_3 + 3C \rightarrow 4Al + 3CO_2}\) के अनुसार केवल \(\mathrm{CO_2(g)}\) बनाती है। यदि 100% धारा दक्षता पर \(540\,\mathrm{kg}\) ऐलुमिनियम बनता है, तो ज्ञात कीजिए: (a) प्रयुक्त ग्रेफाइट ऐनोड का द्रव्यमान, तथा (b) फैराडे में प्रवाहित कुल आवेश। (मोलर द्रव्यमान: \(\mathrm{Al} = 27\,\mathrm{g\,mol^{-1}}\), \(\mathrm{C} = 12\,\mathrm{g\,mol^{-1}}\))।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>उत्पादित Al के मोल:</strong>
+          \[ n_{\mathrm{Al}} = \frac{540 \times 10^3\,\mathrm{g}}{27\,\mathrm{g\,mol^{-1}}} = 20000\,\mathrm{mol} \]</li>
+        <li><strong>प्रयुक्त ग्रेफाइट का द्रव्यमान:</strong> समीकरण से \(4\,\mathrm{mol\,Al}\) के लिए \(3\,\mathrm{mol\,C}\) लगता है।
+          \[ n_{\mathrm{C}} = \frac{3}{4} \times 20000 = 15000\,\mathrm{mol} \implies m_{\mathrm{C}} = 15000 \times 12\,\mathrm{g} = 180\,\mathrm{kg} \]</li>
+        <li><strong>प्रवाहित कुल आवेश:</strong> चूँकि \(\mathrm{Al^{3+} + 3e^- \rightarrow Al}\), अतः \(1\,\mathrm{mol\,Al}\) के लिए \(3\,\mathrm{F}\) आवश्यक है।
+          \[ Q = 3 \times 20000\,\mathrm{F} = 60000\,\mathrm{F} \]</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 4 (EN) -->
+    <div class="example-card lang-en-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English &bull; Worked Example 4</span>
+      <h3>Example 4: Slag Chemistry and Flux Selection in Copper and Iron Metallurgy</h3>
+      <p><strong>Problem:</strong> Explain why limestone (\(\mathrm{CaCO_3}\)) is used as a flux in the iron blast furnace, whereas silica (\(\mathrm{SiO_2}\)) is used as a flux in the Bessemer converter for copper.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Flux selection follows the acid-base principle: <em>acidic gangue requires a basic flux, and basic gangue/impurity requires an acidic flux</em>.</p>
+      <ul>
+        <li>In iron ore, the principal gangue is acidic silica (\(\mathrm{SiO_2}\)). \(\mathrm{CaCO_3}\) decomposes at high temperature to basic \(\mathrm{CaO}\), which reacts with \(\mathrm{SiO_2}\) to form fusible slag \(\mathrm{CaSiO_3}\): \(\mathrm{CaO + SiO_2 \rightarrow CaSiO_3}\).</li>
+        <li>In copper matte (\(\mathrm{Cu_2S + FeS}\)), \(\mathrm{FeS}\) oxidises to basic \(\mathrm{FeO}\). Acidic \(\mathrm{SiO_2}\) is added to combine with \(\mathrm{FeO}\) and remove it as molten ferrous silicate slag: \(\mathrm{FeO + SiO_2 \rightarrow FeSiO_3}\).</li>
+      </ul>
+    </div>
+
+    <!-- EXAMPLE 4 (HI) -->
+    <div class="example-card lang-hi-block" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी &bull; उदाहरण 4</span>
+      <h3>उदाहरण 4: ताँबा और लोहा धातुकर्म में धातुमल रसायन और गालक का चयन</h3>
+      <p><strong>प्रश्न:</strong> समझाइए कि लोहे की वात्या भट्टी में चूना पत्थर (\(\mathrm{CaCO_3}\)) को गालक के रूप में क्यों प्रयुक्त किया जाता है, जबकि ताँबे के बेसेमर परिवर्तित्र में सिलिका (\(\mathrm{SiO_2}\)) को गालक के रूप में क्यों प्रयुक्त किया जाता है।</p>
+      <p><strong>हल:</strong></p>
+      <p>गालक का चयन अम्ल-क्षार सिद्धांत पर आधारित है: <em>अम्लीय आधात्री के लिए क्षारीय गालक, और क्षारीय अशुद्धि के लिए अम्लीय गालक आवश्यक होता है</em>।</p>
+      <ul>
+        <li>लौह अयस्क में मुख्य आधात्री अम्लीय सिलिका (\(\mathrm{SiO_2}\)) होती है। \(\mathrm{CaCO_3}\) उच्च ताप पर विघटित होकर क्षारीय \(\mathrm{CaO}\) देता है, जो \(\mathrm{SiO_2}\) से क्रिया कर गलनीय धातुमल \(\mathrm{CaSiO_3}\) बनाता है: \(\mathrm{CaO + SiO_2 \rightarrow CaSiO_3}\)।</li>
+        <li>कॉपर मैट (\(\mathrm{Cu_2S + FeS}\)) में \(\mathrm{FeS}\) ऑक्सीकृत होकर क्षारीय \(\mathrm{FeO}\) बनाता है। इसे गलित फेरस सिलिकेट धातुमल के रूप में हटाने के लिए अम्लीय \(\mathrm{SiO_2}\) मिलाया जाता है: \(\mathrm{FeO + SiO_2 \rightarrow FeSiO_3}\)।</li>
+      </ul>
+    </div>
+
+    <!-- EXAMPLE 5 (EN) -->
+    <div class="example-card lang-en-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English &bull; Worked Example 5</span>
+      <h3>Example 5: Cyanide Leaching and Zinc Precipitation of Silver</h3>
+      <p><strong>Problem:</strong> Suppose \(24.8\,\mathrm{g}\) of pure \(\mathrm{Ag_2S}\) (\(M = 248\,\mathrm{g\,mol^{-1}}\)) is completely leached with excess \(\mathrm{NaCN}\) in the presence of air, and the resulting solution is treated with excess \(\mathrm{Zn}\) dust. Calculate the minimum mass of \(\mathrm{Zn}\) (\(M = 65.4\,\mathrm{g\,mol^{-1}}\)) consumed in the precipitation step.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Moles of \(\mathrm{Ag_2S}\) and \(\mathrm{Ag^+}\):</strong>
+          \[ n_{\mathrm{Ag_2S}} = \frac{24.8}{248} = 0.10\,\mathrm{mol} \implies n_{\mathrm{[Ag(CN)_2]^-}} = 2 \times 0.10 = 0.20\,\mathrm{mol} \]</li>
+        <li><strong>Precipitation stoichiometry:</strong>
+          \[ \mathrm{2[Ag(CN)_2]^-(aq) + Zn(s) \rightarrow [Zn(CN)_4]^{2-}(aq) + 2Ag(s)\downarrow} \]
+          \(2\,\mathrm{mol}\) of \([\mathrm{Ag(CN)_2}]^-\) requires \(1\,\mathrm{mol}\) of \(\mathrm{Zn}\).
+          \[ n_{\mathrm{Zn}} = \frac{0.20}{2} = 0.10\,\mathrm{mol} \implies m_{\mathrm{Zn}} = 0.10 \times 65.4\,\mathrm{g} = 6.54\,\mathrm{g} \]</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 5 (HI) -->
+    <div class="example-card lang-hi-block" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी &bull; उदाहरण 5</span>
+      <h3>उदाहरण 5: चाँदी का सायनाइड निक्षालन एवं जिंक द्वारा अवक्षेपण</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(24.8\,\mathrm{g}\) शुद्ध \(\mathrm{Ag_2S}\) (\(M = 248\,\mathrm{g\,mol^{-1}}\)) को वायु की उपस्थिति में आधिक्य \(\mathrm{NaCN}\) से पूर्णतः निक्षालित किया जाता है, और प्राप्त विलयन की अभिक्रिया आधिक्य \(\mathrm{Zn}\) चूर्ण से कराई जाती है। अवक्षेपण चरण में प्रयुक्त \(\mathrm{Zn}\) (\(M = 65.4\,\mathrm{g\,mol^{-1}}\)) का न्यूनतम द्रव्यमान ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <ol>
+        <li><strong>\(\mathrm{Ag_2S}\) और \(\mathrm{Ag^+}\) के मोल:</strong>
+          \[ n_{\mathrm{Ag_2S}} = \frac{24.8}{248} = 0.10\,\mathrm{mol} \implies n_{\mathrm{[Ag(CN)_2]^-}} = 2 \times 0.10 = 0.20\,\mathrm{mol} \]</li>
+        <li><strong>अवक्षेपण रससमीकरणमिति:</strong>
+          \[ \mathrm{2[Ag(CN)_2]^-(aq) + Zn(s) \rightarrow [Zn(CN)_4]^{2-}(aq) + 2Ag(s)\downarrow} \]
+          \(2\,\mathrm{mol}\) \([\mathrm{Ag(CN)_2}]^-\) के लिए \(1\,\mathrm{mol}\) \(\mathrm{Zn}\) आवश्यक है।
+          \[ n_{\mathrm{Zn}} = \frac{0.20}{2} = 0.10\,\mathrm{mol} \implies m_{\mathrm{Zn}} = 0.10 \times 65.4\,\mathrm{g} = 6.54\,\mathrm{g} \]</li>
+      </ol>
+    </div>
+
+    <!-- EXAMPLE 6 (EN) -->
+    <div class="example-card lang-en-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English &bull; Worked Example 6</span>
+      <h3>Example 6: Choosing Refining Methods for Specific Impurity Profiles</h3>
+      <p><strong>Problem:</strong> Match the best refining method and explain why for: (a) crude \(\mathrm{Ni}\) containing \(\mathrm{Fe}\) and \(\mathrm{Cu}\), (b) \(\mathrm{Ge}\) for semiconductor wafers, and (c) crude \(\mathrm{Zr}\) containing dissolved \(\mathrm{O_2}\) and \(\mathrm{N_2}\).</p>
+      <p><strong>Solution:</strong></p>
+      <ul>
+        <li><strong>(a) Crude \(\mathrm{Ni}\):</strong> <em>Mond process (Vapour-phase refining)</em>. \(\mathrm{Ni}\) selectively reacts with \(\mathrm{CO}\) at \(330\text{--}350\,\mathrm{K}\) to form volatile \(\mathrm{[Ni(CO)_4]}\), leaving \(\mathrm{Fe}\) and \(\mathrm{Cu}\) behind; heating the vapour to \(450\text{--}470\,\mathrm{K}\) deposits pure \(\mathrm{Ni}\).</li>
+        <li><strong>(b) Semiconductor \(\mathrm{Ge}\):</strong> <em>Zone refining</em>. Ultra-high purity is needed, and trace impurities are more soluble in molten \(\mathrm{Ge}\) than in solid \(\mathrm{Ge}\), allowing directional sweeping to one end.</li>
+        <li><strong>(c) Crude \(\mathrm{Zr}\):</strong> <em>van Arkel-de Boer method</em>. \(\mathrm{Zr}\) reacts with \(\mathrm{I_2}\) at \(870\,\mathrm{K}\) to form volatile \(\mathrm{ZrI_4}\), leaving oxide and nitride impurities behind; \(\mathrm{ZrI_4}\) decomposes on a tungsten filament at \(2075\,\mathrm{K}\) to yield ultra-pure \(\mathrm{Zr}\).</li>
+      </ul>
+    </div>
+
+    <!-- EXAMPLE 6 (HI) -->
+    <div class="example-card lang-hi-block" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="hindi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी &bull; उदाहरण 6</span>
+      <h3>उदाहरण 6: विशिष्ट अशुद्धि रूपरेखा के लिए परिष्करण विधियों का चयन</h3>
+      <p><strong>प्रश्न:</strong> निम्नलिखित के लिए सर्वोत्तम परिष्करण विधि चुनिए और कारण बताइए: (a) \(\mathrm{Fe}\) और \(\mathrm{Cu}\) युक्त अशुद्ध \(\mathrm{Ni}\), (b) अर्धचालक वेफर्स के लिए \(\mathrm{Ge}\), तथा (c) घुली हुई \(\mathrm{O_2}\) और \(\mathrm{N_2}\) युक्त अशुद्ध \(\mathrm{Zr}\)।</p>
+      <p><strong>हल:</strong></p>
+      <ul>
+        <li><strong>(a) अशुद्ध \(\mathrm{Ni}\):</strong> <em>मॉन्ड प्रक्रम (वाष्प प्रावस्था परिष्करण)</em>। \(\mathrm{Ni}\) \(330\text{--}350\,\mathrm{K}\) पर \(\mathrm{CO}\) से चयनात्मक अभिक्रिया कर वाष्पशील \(\mathrm{[Ni(CO)_4]}\) बनाता है जबकि \(\mathrm{Fe}\) व \(\mathrm{Cu}\) शेष रहते हैं; \(450\text{--}470\,\mathrm{K}\) पर वाष्प के विघटन से शुद्ध \(\mathrm{Ni}\) मिलता है।</li>
+        <li><strong>(b) अर्धचालक \(\mathrm{Ge}\):</strong> <em>मंडल परिष्करण</em>। अति-उच्च शुद्धता आवश्यक है, और अल्पमात्र अशुद्धियाँ ठोस \(\mathrm{Ge}\) की तुलना में गलित \(\mathrm{Ge}\) में अधिक विलेय होती हैं, जिससे उन्हें एक सिरे पर एकत्रित किया जा सकता है।</li>
+        <li><strong>(c) अशुद्ध \(\mathrm{Zr}\):</strong> <em>वैन आर्केल-डे बोअर विधि</em>। \(\mathrm{Zr}\) \(870\,\mathrm{K}\) पर \(\mathrm{I_2}\) से क्रिया कर वाष्पशील \(\mathrm{ZrI_4}\) बनाता है, जिससे ऑक्साइड और नाइट्राइड अशुद्धियाँ पीछे रह जाती हैं; \(2075\,\mathrm{K}\) पर टंगस्टन तंतु पर \(\mathrm{ZrI_4}\) विघटित होकर शुद्ध \(\mathrm{Zr}\) देता है।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PRACTICE QUESTIONS -->
+  <section>
+    <h2>4. Practice Questions (JEE Advanced Level)</h2>
+    <p><em>Note: These are original practice questions aligned to JEE Advanced standards. Response rules are stated with each question.</em></p>
+
+    <h2>4. अभ्यास प्रश्न (JEE Advanced स्तर)</h2>
+    <p><em>टिप्पणी: ये JEE Advanced मानक के अनुरूप अभ्यास प्रश्न हैं। प्रत्येक प्रश्न के साथ उत्तर का प्रारूप दिया गया है।</em></p>
+
+    <!-- Q1 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 1 &bull; Single Correct &bull; Item 1</div>
+      <p>Which of the following pairs of ore and its chemical composition is <strong>incorrectly</strong> matched?</p>
+      <ul class="options-list">
+        <li>(A) Malachite : \(\mathrm{CuCO_3 \cdot Cu(OH)_2}\)</li>
+        <li>(B) Calamine : \(\mathrm{ZnCO_3}\)</li>
+        <li>(C) Siderite : \(\mathrm{Fe_3O_4}\)</li>
+        <li>(D) Kaolinite : \(\mathrm{Al_2(OH)_4Si_2O_5}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Siderite is iron(II) carbonate, \(\mathrm{FeCO_3}\), whereas \(\mathrm{Fe_3O_4}\) is magnetite. Malachite, calamine, and kaolinite are correctly matched.</div>
+    </div>
+
+    <!-- Q1 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 1 &bull; एकल सही विकल्प &bull; बिंदु 1</div>
+      <p>निम्नलिखित में से अयस्क और उसके रासायनिक संघटन का कौन-सा युग्म <strong>गलत</strong> सुमेलित है?</p>
+      <ul class="options-list">
+        <li>(A) मैलेकाइट : \(\mathrm{CuCO_3 \cdot Cu(OH)_2}\)</li>
+        <li>(B) कैलामाइन : \(\mathrm{ZnCO_3}\)</li>
+        <li>(C) सिडेराइट : \(\mathrm{Fe_3O_4}\)</li>
+        <li>(D) केओलिनाइट : \(\mathrm{Al_2(OH)_4Si_2O_5}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> सिडेराइट आयरन(II) कार्बोनेट, \(\mathrm{FeCO_3}\) होता है, जबकि \(\mathrm{Fe_3O_4}\) मैग्नेटाइट है। मैलेकाइट, कैलामाइन और केओलिनाइट सही सुमेलित हैं।</div>
+    </div>
+
+    <!-- Q2 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 2 &bull; Multiple Correct (One or More) &bull; Item 1</div>
+      <p>In the concentration of ores by froth floatation, which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) Collectors such as xanthates enhance the non-wettability of mineral particles by water.</li>
+        <li>(B) Aniline and cresols act as froth stabilisers.</li>
+        <li>(C) For an ore containing \(\mathrm{ZnS}\) and \(\mathrm{PbS}\), \(\mathrm{NaCN}\) acts as a depressant by selectively forming a water-soluble complex with \(\mathrm{PbS}\).</li>
+        <li>(D) It is primarily used for concentrating sulphide ores.</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Collectors (pine oil, xanthates) make mineral particles hydrophobic (A is correct). Cresols and aniline stabilise the froth (B is correct). \(\mathrm{NaCN}\) selectively forms \(\mathrm{Na_2[Zn(CN)_4]}\) with \(\mathrm{ZnS}\) (not \(\mathrm{PbS}\)), preventing \(\mathrm{ZnS}\) from floating; thus (C) is false. Froth floatation is standard for sulphide ores (D is correct).</div>
+    </div>
+
+    <!-- Q2 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 2 &bull; बहु-सही विकल्प (एक या अधिक) &bull; बिंदु 1</div>
+      <p>फेन प्लवन विधि द्वारा अयस्कों के सांद्रण के संदर्भ में निम्नलिखित में से कौन-से कथन सही हैं?</p>
+      <ul class="options-list">
+        <li>(A) ज़ैन्थेट जैसे संग्राहक खनिज कणों की जल द्वारा अनार्द्रता (जल-विरागता) को बढ़ाते हैं।</li>
+        <li>(B) ऐनिलीन और क्रिसॉल फेन स्थायीकारक के रूप में कार्य करते हैं।</li>
+        <li>(C) \(\mathrm{ZnS}\) और \(\mathrm{PbS}\) युक्त अयस्क के लिए \(\mathrm{NaCN}\) चयनात्मक रूप से \(\mathrm{PbS}\) के साथ जल-विलेय संकुल बनाकर अवनमक का कार्य करता है।</li>
+        <li>(D) इसका उपयोग मुख्यतः सल्फाइड अयस्कों के सांद्रण के लिए किया जाता है।</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> संग्राहक खनिज कणों को जल-विरागी बनाते हैं (A सही)। क्रिसॉल और ऐनिलीन फेन को स्थायी करते हैं (B सही)। \(\mathrm{NaCN}\) चयनात्मक रूप से \(\mathrm{ZnS}\) के साथ \(\mathrm{Na_2[Zn(CN)_4]}\) बनाता है (न कि \(\mathrm{PbS}\) के साथ), अतः (C) गलत है। यह विधि मुख्यतः सल्फाइड अयस्कों के लिए है (D सही)।</div>
+    </div>
+
+    <!-- Q3 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 3 &bull; Single Correct &bull; Item 1</div>
+      <p>In Bayer's process for the purification of red bauxite containing \(\mathrm{Fe_2O_3}\), \(\mathrm{TiO_2}\), and \(\mathrm{SiO_2}\) impurities, why is \(\mathrm{CO_2}\) gas bubbled through the alkaline sodium aluminate filtrate?</p>
+      <ul class="options-list">
+        <li>(A) To oxidise \(\mathrm{Fe^{2+}}\) impurities to insoluble \(\mathrm{Fe_2O_3}\)</li>
+        <li>(B) To lower the pH and precipitate hydrated alumina while keeping sodium silicate in solution</li>
+        <li>(C) To convert \(\mathrm{TiO_2}\) into soluble titanium carbonate</li>
+        <li>(D) To reduce \(\mathrm{Al^{3+}}\) to metallic aluminium</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> \(\mathrm{Fe_2O_3}\) and \(\mathrm{TiO_2}\) are already removed as insoluble red mud during filtration. Passing \(\mathrm{CO_2}\) neutralises excess \(\mathrm{NaOH}\) and lowers the pH, precipitating \(\mathrm{Al_2O_3 \cdot xH_2O}\) while soluble sodium silicate remains in the filtrate.</div>
+    </div>
+
+    <!-- Q3 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 3 &bull; एकल सही विकल्प &bull; बिंदु 1</div>
+      <p>\(\mathrm{Fe_2O_3}\), \(\mathrm{TiO_2}\) और \(\mathrm{SiO_2}\) अशुद्धियों वाले लाल बॉक्साइट के शोधन हेतु बेयर प्रक्रम में क्षारीय सोडियम ऐलुमिनेट छनित में \(\mathrm{CO_2}\) गैस क्यों प्रवाहित की जाती है?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{Fe^{2+}}\) अशुद्धियों को अविलेय \(\mathrm{Fe_2O_3}\) में ऑक्सीकृत करने के लिए</li>
+        <li>(B) pH कम करके जलयोजित ऐलुमिना को अवक्षेपित करने तथा सोडियम सिलिकेट को विलयन में रखने के लिए</li>
+        <li>(C) \(\mathrm{TiO_2}\) को विलेय टाइटेनियम कार्बोनेट में बदलने के लिए</li>
+        <li>(D) \(\mathrm{Al^{3+}}\) को धात्विक ऐलुमिनियम में अपचयित करने के लिए</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{Fe_2O_3}\) और \(\mathrm{TiO_2}\) छानने पर लाल पंक के रूप में पहले ही अलग हो जाते हैं। \(\mathrm{CO_2}\) प्रवाहित करने से pH कम होता है और \(\mathrm{Al_2O_3 \cdot xH_2O}\) अवक्षेपित हो जाता है जबकि सोडियम सिलिकेट विलयन में रहता है।</div>
+    </div>
+
+    <!-- Q4 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 4 &bull; Single Correct &bull; Item 1</div>
+      <p>Cassiterite (\(\mathrm{SnO_2}\)) ore often contains wolframite (\(\mathrm{FeWO_4 + MnWO_4}\)) and light siliceous gangue. Which sequence of concentration methods is most appropriate to obtain pure \(\mathrm{SnO_2}\)?</p>
+      <ul class="options-list">
+        <li>(A) Froth floatation followed by cyanide leaching</li>
+        <li>(B) Hydraulic washing followed by magnetic separation</li>
+        <li>(C) Magnetic separation followed by froth floatation</li>
+        <li>(D) Bayer's leaching followed by hydraulic washing</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Hydraulic washing removes lighter siliceous gangue from heavy \(\mathrm{SnO_2}\) and wolframite. Then magnetic separation separates magnetic wolframite from non-magnetic \(\mathrm{SnO_2}\).</div>
+    </div>
+
+    <!-- Q4 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <div class="q-meta">प्रश्न 4 &bull; एकल सही विकल्प &bull; बिंदु 1</div>
+      <p>कैसिटेराइट (\(\mathrm{SnO_2}\)) अयस्क में प्रायः वोल्फ्रामाइट (\(\mathrm{FeWO_4 + MnWO_4}\)) और हल्की सिलिकामय आधात्री होती है। शुद्ध \(\mathrm{SnO_2}\) प्राप्त करने के लिए सांद्रण विधियों का कौन-सा क्रम सर्वाधिक उपयुक्त है?</p>
+      <ul class="options-list">
+        <li>(A) फेन प्लवन के बाद सायनाइड निक्षालन</li>
+        <li>(B) द्रवचालित धावन के बाद चुंबकीय पृथक्करण</li>
+        <li>(C) चुंबकीय पृथक्करण के बाद फेन प्लवन</li>
+        <li>(D) बेयर निक्षालन के बाद द्रवचालित धावन</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> द्रवचालित धावन भारी \(\mathrm{SnO_2}\) और वोल्फ्रामाइट से हल्की सिलिकामय आधात्री को अलग करता है। इसके बाद चुंबकीय पृथक्करण द्वारा चुंबकीय वोल्फ्रामाइट को अचुंबकीय \(\mathrm{SnO_2}\) से अलग किया जाता है।</div>
+    </div>
+
+    <!-- Q5 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 5 &bull; Multiple Correct (One or More) &bull; Item 2</div>
+      <p>With reference to an Ellingham diagram for metal oxides, which of the following statements are true?</p>
+      <ul class="options-list">
+        <li>(A) The slope of the \(\mathrm{2C(s) + O_2(g) \rightarrow 2CO(g)}\) line is negative because \(\Delta S^\circ &gt; 0\).</li>
+        <li>(B) At the boiling point of a metal, the slope of its oxide formation line shows a sudden upward bend.</li>
+        <li>(C) Below \(983\,\mathrm{K}\), \(\mathrm{CO}\) is a thermodynamically better reducing agent than solid carbon.</li>
+        <li>(D) A metal oxide line lying higher on the diagram can reduce an oxide whose line lies lower at the same temperature.</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> In \(\mathrm{2C(s) + O_2(g) \rightarrow 2CO(g)}\), \(\Delta n_g = +1 \implies \Delta S^\circ &gt; 0\), so slope \(-\Delta S^\circ &lt; 0\) (A is true). Boiling increases the metal's entropy, making \(\Delta S^\circ\) of oxidation more negative and steepening the upward slope (B is true). Below \(983\,\mathrm{K}\), \(\mathrm{2CO + O_2 \rightarrow 2CO_2}\) lies below \(\mathrm{2C + O_2 \rightarrow 2CO}\), so \(\mathrm{CO}\) is stronger (C is true). Only a lower-lying line can reduce an upper-lying oxide, so (D) is false.</div>
+    </div>
+
+    <!-- Q5 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 5 &bull; बहु-सही विकल्प (एक या अधिक) &bull; बिंदु 2</div>
+      <p>धातु ऑक्साइडों के एलिंगम आरेख के संदर्भ में निम्नलिखित में से कौन-से कथन सत्य हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{2C(s) + O_2(g) \rightarrow 2CO(g)}\) रेखा का ढाल ऋणात्मक होता है क्योंकि \(\Delta S^\circ &gt; 0\) है।</li>
+        <li>(B) किसी धातु के क्वथनांक पर उसके ऑक्साइड निर्माण की रेखा में अचानक ऊपर की ओर मोड़ आता है।</li>
+        <li>(C) \(983\,\mathrm{K}\) से नीचे \(\mathrm{CO}\), ठोस कार्बन की तुलना में ऊष्मागतिकीय रूप से बेहतर अपचायक है।</li>
+        <li>(D) आरेख में ऊपर स्थित धातु ऑक्साइड रेखा समान ताप पर नीचे स्थित ऑक्साइड को अपचयित कर सकती है।</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{2C(s) + O_2(g) \rightarrow 2CO(g)}\) में \(\Delta n_g = +1 \implies \Delta S^\circ &gt; 0\), अतः ढाल \(-\Delta S^\circ &lt; 0\) (A सत्य)। क्वथन पर धातु की एन्ट्रॉपी बढ़ने से ऑक्सीकरण का \(\Delta S^\circ\) अधिक ऋणात्मक होता है और ढाल बढ़ता है (B सत्य)। \(983\,\mathrm{K}\) से नीचे \(\mathrm{CO \to CO_2}\) रेखा नीचे होने से \(\mathrm{CO}\) प्रबल अपचायक है (C सत्य)। केवल नीचे वाली रेखा ऊपर वाले ऑक्साइड को अपचयित करती है, अतः (D) असत्य है।</div>
+    </div>
+
+    <!-- Q6 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 6 &bull; Single Correct &bull; Item 2</div>
+      <p>In the extraction of iron using a blast furnace, which reaction occurs primarily in the higher-temperature zone (\(900\text{--}1500\,\mathrm{K}\)) rather than the upper reduction zone (\(500\text{--}800\,\mathrm{K}\))?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{3Fe_2O_3 + CO \rightarrow 2Fe_3O_4 + CO_2}\)</li>
+        <li>(B) \(\mathrm{Fe_3O_4 + 4CO \rightarrow 3Fe + 4CO_2}\)</li>
+        <li>(C) \(\mathrm{FeO + C \rightarrow Fe + CO}\)</li>
+        <li>(D) \(\mathrm{Fe_2O_3 + CO \rightarrow 2FeO + CO_2}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Below \(983\,\mathrm{K}\) (\(500\text{--}800\,\mathrm{K}\) zone), \(\mathrm{CO}\) reduces iron oxides (A, B, D). Above \(983\,\mathrm{K}\) (\(900\text{--}1500\,\mathrm{K}\) zone), coke (\(\mathrm{C}\)) directly reduces \(\mathrm{FeO}\) to \(\mathrm{Fe}\) and \(\mathrm{CO}\) (C).</div>
+    </div>
+
+    <!-- Q6 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 6 &bull; एकल सही विकल्प &bull; बिंदु 2</div>
+      <p>वात्या भट्टी द्वारा लोहे के निष्कर्षण में निम्नलिखित में से कौन-सी अभिक्रिया ऊपरी अपचयन क्षेत्र (\(500\text{--}800\,\mathrm{K}\)) के बजाय मुख्यतः उच्च ताप क्षेत्र (\(900\text{--}1500\,\mathrm{K}\)) में होती है?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{3Fe_2O_3 + CO \rightarrow 2Fe_3O_4 + CO_2}\)</li>
+        <li>(B) \(\mathrm{Fe_3O_4 + 4CO \rightarrow 3Fe + 4CO_2}\)</li>
+        <li>(C) \(\mathrm{FeO + C \rightarrow Fe + CO}\)</li>
+        <li>(D) \(\mathrm{Fe_2O_3 + CO \rightarrow 2FeO + CO_2}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> \(983\,\mathrm{K}\) से नीचे (\(500\text{--}800\,\mathrm{K}\)) \(\mathrm{CO}\) आयरन ऑक्साइडों का अपचयन करता है (A, B, D)। \(983\,\mathrm{K}\) से ऊपर (\(900\text{--}1500\,\mathrm{K}\)) कोक (\(\mathrm{C}\)) प्रत्यक्ष रूप से \(\mathrm{FeO}\) को \(\mathrm{Fe}\) और \(\mathrm{CO}\) में अपचयित करता है (C)।</div>
+    </div>
+
+    <!-- Q7 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 7 &bull; Single Correct &bull; Item 2</div>
+      <p>During the extraction of copper from copper pyrites (\(\mathrm{CuFeS_2}\)), blister copper is formed in the Bessemer converter. The blistered appearance is caused by the evolution of:</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{CO_2}\) during reduction of \(\mathrm{Cu_2O}\) by coke</li>
+        <li>(B) \(\mathrm{SO_2}\) during self-reduction of \(\mathrm{Cu_2O}\) by \(\mathrm{Cu_2S}\)</li>
+        <li>(C) \(\mathrm{H_2S}\) during hydrolysis of \(\mathrm{FeS}\)</li>
+        <li>(D) \(\mathrm{O_2}\) during decomposition of \(\mathrm{FeSiO_3}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> In the Bessemer converter, \(\mathrm{2Cu_2O + Cu_2S \rightarrow 6Cu(l) + SO_2(g)\uparrow}\). As molten copper cools and solidifies, escaping \(\mathrm{SO_2}\) gas creates blisters on the surface.</div>
+    </div>
+
+    <!-- Q7 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 7 &bull; एकल सही विकल्प &bull; बिंदु 2</div>
+      <p>कॉपर पाइराइट्स (\(\mathrm{CuFeS_2}\)) से ताँबे के निष्कर्षण में बेसेमर परिवर्तित्र में फफोलेदार ताँबा बनता है। इसकी फफोलेदार सतह किस गैस के निकलने के कारण बनती है?</p>
+      <ul class="options-list">
+        <li>(A) कोक द्वारा \(\mathrm{Cu_2O}\) के अपचयन के दौरान \(\mathrm{CO_2}\)</li>
+        <li>(B) \(\mathrm{Cu_2S}\) द्वारा \(\mathrm{Cu_2O}\) के स्वतः अपचयन के दौरान \(\mathrm{SO_2}\)</li>
+        <li>(C) \(\mathrm{FeS}\) के जल-अपघटन के दौरान \(\mathrm{H_2S}\)</li>
+        <li>(D) \(\mathrm{FeSiO_3}\) के विघटन के दौरान \(\mathrm{O_2}\)</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> बेसेमर परिवर्तित्र में \(\mathrm{2Cu_2O + Cu_2S \rightarrow 6Cu(l) + SO_2(g)\uparrow}\) अभिक्रिया होती है। गलित ताँबे के ठोस होते समय बाहर निकलती \(\mathrm{SO_2}\) गैस सतह पर फफोले बनाती है।</div>
+    </div>
+
+    <!-- Q8 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 8 &bull; Single Correct &bull; Item 2</div>
+      <p>Why is \(\mathrm{ZnO}\) reduced industrially using coke at \(1673\,\mathrm{K}\) rather than using \(\mathrm{CO}\) gas?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{CO}\) reacts with \(\mathrm{Zn}\) to form volatile \(\mathrm{Zn(CO)_4}\).</li>
+        <li>(B) On the Ellingham diagram, the \(\mathrm{2CO + O_2 \rightarrow 2CO_2}\) line lies above the \(\mathrm{2Zn + O_2 \rightarrow 2ZnO}\) line, making \(\mathrm{CO}\) reduction thermodynamically unfavourable.</li>
+        <li>(C) \(\mathrm{ZnO}\) is insoluble in \(\mathrm{CO}\) at all temperatures.</li>
+        <li>(D) Coke converts \(\mathrm{ZnO}\) into \(\mathrm{ZnCO_3}\), which then decomposes to \(\mathrm{Zn}\).</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> On the Ellingham diagram, the \(\mathrm{CO \to CO_2}\) line lies above the \(\mathrm{Zn \to ZnO}\) line, so \(\mathrm{CO}\) cannot reduce \(\mathrm{ZnO}\) (\(\Delta G^\circ &gt; 0\)). Above \(\sim 1270\,\mathrm{K}\), the \(\mathrm{C \to CO}\) line drops below the \(\mathrm{Zn \to ZnO}\) line, making carbon reduction at \(1673\,\mathrm{K}\) spontaneous.</div>
+    </div>
+
+    <!-- Q8 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 8 &bull; एकल सही विकल्प &bull; बिंदु 2</div>
+      <p>औद्योगिक रूप से \(\mathrm{ZnO}\) का अपचयन \(\mathrm{CO}\) गैस के बजाय \(1673\,\mathrm{K}\) पर कोक द्वारा क्यों किया जाता है?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{CO}\), \(\mathrm{Zn}\) से क्रिया कर वाष्पशील \(\mathrm{Zn(CO)_4}\) बनाता है।</li>
+        <li>(B) एलिंगम आरेख पर \(\mathrm{2CO + O_2 \rightarrow 2CO_2}\) रेखा \(\mathrm{2Zn + O_2 \rightarrow 2ZnO}\) रेखा से ऊपर स्थित है, जिससे \(\mathrm{CO}\) अपचयन ऊष्मागतिकीय रूप से प्रतिकूल होता है।</li>
+        <li>(C) \(\mathrm{ZnO}\) सभी तापों पर \(\mathrm{CO}\) में अविलेय है।</li>
+        <li>(D) कोक \(\mathrm{ZnO}\) को \(\mathrm{ZnCO_3}\) में बदलता है, जो विघटित होकर \(\mathrm{Zn}\) देता है।</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> एलिंगम आरेख पर \(\mathrm{CO \to CO_2}\) रेखा \(\mathrm{Zn \to ZnO}\) रेखा से ऊपर होती है, अतः \(\mathrm{CO}\) से अपचयन संभव नहीं है। लगभग \(1270\,\mathrm{K}\) से ऊपर \(\mathrm{C \to CO}\) रेखा \(\mathrm{Zn \to ZnO}\) रेखा से नीचे आ जाती है, जिससे \(1673\,\mathrm{K}\) पर कोक अपचयन स्वतःप्रवर्तित होता है।</div>
+    </div>
+
+    <!-- Q9 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 9 &bull; Multiple Correct (One or More) &bull; Item 2</div>
+      <p>In the Hall-Héroult process for extracting aluminium, what are the roles of adding cryolite (\(\mathrm{Na_3AlF_6}\)) and fluorspar (\(\mathrm{CaF_2}\)) to pure \(\mathrm{Al_2O_3}\)?</p>
+      <ul class="options-list">
+        <li>(A) They lower the melting point of the mixture from \(\sim 2323\,\mathrm{K}\) to \(\sim 1140\,\mathrm{K}\).</li>
+        <li>(B) They increase the electrical conductivity of the molten electrolyte.</li>
+        <li>(C) They act as reducing agents to convert \(\mathrm{Al^{3+}}\) to \(\mathrm{Al}\) without electricity.</li>
+        <li>(D) They prevent the oxidation of molten aluminium by reacting with \(\mathrm{CO_2}\).</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Pure \(\mathrm{Al_2O_3}\) has a very high melting point (\(\sim 2323\,\mathrm{K}\)) and poor conductivity. \(\mathrm{Na_3AlF_6}\) and \(\mathrm{CaF_2}\) lower the fusion temperature to \(\sim 1140\,\mathrm{K}\) (A) and provide mobile ions that increase conductivity (B). They do not reduce \(\mathrm{Al^{3+}}\) chemically (C) or react with \(\mathrm{CO_2}\) (D).</div>
+    </div>
+
+    <!-- Q9 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 9 &bull; बहु-सही विकल्प (एक या अधिक) &bull; बिंदु 2</div>
+      <p>ऐलुमिनियम के निष्कर्षण हेतु हॉल-हेरॉल्ट प्रक्रम में शुद्ध \(\mathrm{Al_2O_3}\) में क्रायोलाइट (\(\mathrm{Na_3AlF_6}\)) और फ्लुओरस्पार (\(\mathrm{CaF_2}\)) मिलाने की क्या भूमिका है?</p>
+      <ul class="options-list">
+        <li>(A) वे मिश्रण के गलनांक को \(\sim 2323\,\mathrm{K}\) से घटाकर \(\sim 1140\,\mathrm{K}\) कर देते हैं।</li>
+        <li>(B) वे गलित विद्युत-अपघट्य की विद्युत चालकता बढ़ाते हैं।</li>
+        <li>(C) वे बिना विद्युत के \(\mathrm{Al^{3+}}\) को \(\mathrm{Al}\) में अपचयित करने वाले अपचायक हैं।</li>
+        <li>(D) वे \(\mathrm{CO_2}\) से क्रिया कर गलित ऐलुमिनियम का ऑक्सीकरण रोकते हैं।</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> शुद्ध \(\mathrm{Al_2O_3}\) का गलनांक बहुत अधिक (\(\sim 2323\,\mathrm{K}\)) और चालकता कम होती है। \(\mathrm{Na_3AlF_6}\) व \(\mathrm{CaF_2}\) गलनांक को \(\sim 1140\,\mathrm{K}\) तक कम करते हैं (A) और चालकता बढ़ाते हैं (B)।</div>
+    </div>
+
+    <!-- Q10 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 10 &bull; Numerical Value (Integer) &bull; Item 2</div>
+      <p>At \(1200\,\mathrm{K}\), the standard Gibbs energy change for the decomposition of a metal oxide \(\mathrm{2M_2O(s) \rightarrow 4M(l) + O_2(g)}\) is \(\Delta G^\circ = +386\,\mathrm{kJ\,mol^{-1}}\). Calculate the minimum theoretical decomposition voltage (in Volts, rounded to the nearest integer) required for the electrolytic reduction of \(\mathrm{M_2O}\). Use \(F = 96500\,\mathrm{C\,mol^{-1}}\).</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 1</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> For \(\mathrm{2M_2O \rightarrow 4M + O_2}\), \(4\,\mathrm{mol}\) of electrons are transferred (\(n = 4\)). Using \(\Delta G^\circ = -nFE^\circ\):
+        \[ E^\circ = \frac{-\Delta G^\circ}{nF} = \frac{-386 \times 10^3\,\mathrm{J\,mol^{-1}}}{4 \times 96500\,\mathrm{C\,mol^{-1}}} = \frac{-386000}{386000} = -1.0\,\mathrm{V} \]
+        Hence, the minimum theoretical applied voltage is \(|E^\circ| = 1\,\mathrm{V}\).</div>
+    </div>
+
+    <!-- Q10 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <div class="q-meta">प्रश्न 10 &bull; आंकिक मान (पूर्णांक) &bull; बिंदु 2</div>
+      <p>\(1200\,\mathrm{K}\) पर किसी धातु ऑक्साइड के विघटन \(\mathrm{2M_2O(s) \rightarrow 4M(l) + O_2(g)}\) के लिए मानक गिब्स ऊर्जा परिवर्तन \(\Delta G^\circ = +386\,\mathrm{kJ\,mol^{-1}}\) है। \(\mathrm{M_2O}\) के वैद्युत-अपघटनी अपचयन के लिए आवश्यक न्यूनतम सैद्धांतिक अपघटन वोल्टता (वोल्ट में, निकटतम पूर्णांक तक) ज्ञात कीजिए। \(F = 96500\,\mathrm{C\,mol^{-1}}\) लें।</p>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: 1</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{2M_2O \rightarrow 4M + O_2}\) के लिए \(n = 4\,\mathrm{mol}\) इलेक्ट्रॉन स्थानांतरित होते हैं। \(\Delta G^\circ = -nFE^\circ\) से:
+        \[ E^\circ = \frac{-\Delta G^\circ}{nF} = \frac{-386 \times 10^3\,\mathrm{J\,mol^{-1}}}{4 \times 96500\,\mathrm{C\,mol^{-1}}} = -1.0\,\mathrm{V} \]
+        अतः आवश्यक न्यूनतम सैद्धांतिक वोल्टता \(|E^\circ| = 1\,\mathrm{V}\) है।</div>
+    </div>
+
+    <!-- Q11 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 11 &bull; Single Correct &bull; Item 3</div>
+      <p>In the MacArthur-Forrest cyanide process for extracting silver from argentite (\(\mathrm{Ag_2S}\)), why is air continuously passed through the \(\mathrm{NaCN}\) leaching tank?</p>
+      <ul class="options-list">
+        <li>(A) To oxidise \(\mathrm{Ag^+}\) to \(\mathrm{Ag^{2+}}\)</li>
+        <li>(B) To oxidise \(\mathrm{S^{2-}}\) to \(\mathrm{SO_4^{2-}}\) and shift the reversible leaching equilibrium forward</li>
+        <li>(C) To decompose excess \(\mathrm{NaCN}\) into \(\mathrm{Na_2CO_3}\)</li>
+        <li>(D) To precipitate \(\mathrm{Zn(OH)_2}\) before adding zinc dust</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> The leaching reaction \(\mathrm{Ag_2S + 4CN^- \rightleftharpoons 2[Ag(CN)_2]^- + S^{2-}}\) is reversible. Air (\(\mathrm{O_2}\)) oxidises \(\mathrm{S^{2-}}\) to \(\mathrm{SO_4^{2-}}\), driving the equilibrium forward and preventing \(\mathrm{Ag_2S}\) re-precipitation.</div>
+    </div>
+
+    <!-- Q11 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <div class="q-meta">प्रश्न 11 &bull; एकल सही विकल्प &bull; बिंदु 3</div>
+      <p>अर्जेंटाइट (\(\mathrm{Ag_2S}\)) से चाँदी के निष्कर्षण हेतु मैकआर्थर-फॉरेस्ट सायनाइड प्रक्रम में \(\mathrm{NaCN}\) निक्षालन टैंक में लगातार वायु क्यों प्रवाहित की जाती है?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{Ag^+}\) को \(\mathrm{Ag^{2+}}\) में ऑक्सीकृत करने के लिए</li>
+        <li>(B) \(\mathrm{S^{2-}}\) को \(\mathrm{SO_4^{2-}}\) में ऑक्सीकृत कर उत्क्रमणीय निक्षालन साम्य को अग्र दिशा में विस्थापित करने के लिए</li>
+        <li>(C) आधिक्य \(\mathrm{NaCN}\) को \(\mathrm{Na_2CO_3}\) में विघटित करने के लिए</li>
+        <li>(D) जिंक चूर्ण मिलाने से पहले \(\mathrm{Zn(OH)_2}\) अवक्षेपित करने के लिए</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{Ag_2S + 4CN^- \rightleftharpoons 2[Ag(CN)_2]^- + S^{2-}}\) एक उत्क्रमणीय अभिक्रिया है। वायु (\(\mathrm{O_2}\)) \(\mathrm{S^{2-}}\) को \(\mathrm{SO_4^{2-}}\) में ऑक्सीकृत कर साम्य को अग्र दिशा में ले जाती है और \(\mathrm{Ag_2S}\) का पुनः अवक्षेपण रोकती है।</div>
+    </div>
+
+    <!-- Q12 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 12 &bull; Single Correct &bull; Item 3</div>
+      <p>In the extraction of gold by the cyanide process, the coordination geometry and oxidation state of gold in the soluble complex formed during leaching, and the complex formed after zinc addition, are respectively:</p>
+      <ul class="options-list">
+        <li>(A) Linear (\(+1\)) and Tetrahedral (\(+2\))</li>
+        <li>(B) Square planar (\(+3\)) and Octahedral (\(+2\))</li>
+        <li>(C) Linear (\(+1\)) and Square planar (\(+2\))</li>
+        <li>(D) Tetrahedral (\(+1\)) and Linear (\(+2\))</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Leaching forms \([\mathrm{Au(CN)_2}]^-\), where \(\mathrm{Au}\) is in the \(+1\) state (\(d^{10}\), \(sp\) hybridised, linear). Zinc displaces gold to form \([\mathrm{Zn(CN)_4}]^{2-}\), where \(\mathrm{Zn}\) is in the \(+2\) state (\(d^{10}\), \(sp^3\) hybridised, tetrahedral).</div>
+    </div>
+
+    <!-- Q12 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <div class="q-meta">प्रश्न 12 &bull; एकल सही विकल्प &bull; बिंदु 3</div>
+      <p>सायनाइड प्रक्रम द्वारा सोने के निष्कर्षण में, निक्षालन के दौरान बने विलेय संकुल में सोने की उपसहसंयोजन ज्यामिति व ऑक्सीकरण अवस्था, तथा जिंक मिलाने के बाद बने संकुल की ज्यामिति व ऑक्सीकरण अवस्था क्रमशः हैं:</p>
+      <ul class="options-list">
+        <li>(A) रेखीय (\(+1\)) और चतुष्फलकीय (\(+2\))</li>
+        <li>(B) वर्ग समतलीय (\(+3\)) और अष्टफलकीय (\(+2\))</li>
+        <li>(C) रेखीय (\(+1\)) और वर्ग समतलीय (\(+2\))</li>
+        <li>(D) चतुष्फलकीय (\(+1\)) और रेखीय (\(+2\))</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> निक्षालन में \([\mathrm{Au(CN)_2}]^-\) बनता है जिसमें \(\mathrm{Au}\) \(+1\) अवस्था में है (\(sp\) संकरण, रेखीय)। जिंक मिलाने पर \([\mathrm{Zn(CN)_4}]^{2-}\) बनता है जिसमें \(\mathrm{Zn}\) \(+2\) अवस्था में है (\(sp^3\) संकरण, चतुष्फलकीय)।</div>
+    </div>
+
+    <!-- Q13 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 13 &bull; Matching / Single Correct &bull; Item 4</div>
+      <p>Match each metal in List-I with its most suitable refining method in List-II:</p>
+      <table>
+        <thead><tr><th>List-I (Metal)</th><th>List-II (Refining Method)</th></tr></thead>
+        <tbody>
+          <tr><td>(P) \(\mathrm{Ni}\)</td><td>1. Zone refining</td></tr>
+          <tr><td>(Q) \(\mathrm{Sn}\)</td><td>2. Mond process</td></tr>
+          <tr><td>(R) \(\mathrm{Si}\)</td><td>3. van Arkel-de Boer method</td></tr>
+          <tr><td>(S) \(\mathrm{Ti}\)</td><td>4. Liquation</td></tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P-2, Q-4, R-1, S-3</li>
+        <li>(B) P-3, Q-4, R-1, S-2</li>
+        <li>(C) P-2, Q-1, R-4, S-3</li>
+        <li>(D) P-4, Q-2, R-3, S-1</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> \(\mathrm{Ni}\) is refined by Mond process via \(\mathrm{[Ni(CO)_4]}\) (P-2); low-melting \(\mathrm{Sn}\) by liquation (Q-4); semiconductor \(\mathrm{Si}\) by zone refining (R-1); and \(\mathrm{Ti}\) by van Arkel-de Boer method via \(\mathrm{TiI_4}\) (S-3).</div>
+    </div>
+
+    <!-- Q13 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <div class="q-meta">प्रश्न 13 &bull; सुमेलन / एकल सही विकल्प &bull; बिंदु 4</div>
+      <p>सूची-I में दी गई प्रत्येक धातु को सूची-II की सर्वाधिक उपयुक्त परिष्करण विधि से सुमेलित कीजिए:</p>
+      <table>
+        <thead><tr><th>सूची-I (धातु)</th><th>सूची-II (परिष्करण विधि)</th></tr></thead>
+        <tbody>
+          <tr><td>(P) \(\mathrm{Ni}\)</td><td>1. मंडल परिष्करण</td></tr>
+          <tr><td>(Q) \(\mathrm{Sn}\)</td><td>2. मॉन्ड प्रक्रम</td></tr>
+          <tr><td>(R) \(\mathrm{Si}\)</td><td>3. वैन आर्केल-डे बोअर विधि</td></tr>
+          <tr><td>(S) \(\mathrm{Ti}\)</td><td>4. द्रवीकरण</td></tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P-2, Q-4, R-1, S-3</li>
+        <li>(B) P-3, Q-4, R-1, S-2</li>
+        <li>(C) P-2, Q-1, R-4, S-3</li>
+        <li>(D) P-4, Q-2, R-3, S-1</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{Ni}\) का परिष्करण मॉन्ड प्रक्रम (P-2), कम गलनांक वाले \(\mathrm{Sn}\) का द्रवीकरण (Q-4), अर्धचालक \(\mathrm{Si}\) का मंडल परिष्करण (R-1), तथा \(\mathrm{Ti}\) का वैन आर्केल-डे बोअर विधि (S-3) से होता है।</div>
+    </div>
+
+    <!-- Q14 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 14 &bull; Multiple Correct (One or More) &bull; Item 4</div>
+      <p>During the electrolytic refining of blister copper using an acidified \(\mathrm{CuSO_4}\) electrolyte, which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) Pure copper is deposited at the cathode.</li>
+        <li>(B) More electropositive impurities like \(\mathrm{Fe}\) and \(\mathrm{Zn}\) dissolve into the electrolyte as ions and do not deposit at the cathode at normal operating voltage.</li>
+        <li>(C) Less electropositive impurities such as \(\mathrm{Ag}\), \(\mathrm{Au}\), and \(\mathrm{Pt}\) collect below the anode as anode mud.</li>
+        <li>(D) The mass lost by the impure anode equals the mass gained by the pure cathode.</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Pure \(\mathrm{Cu}\) deposits at the cathode (A is true). Active impurities (\(\mathrm{Fe, Zn}\)) oxidise at the anode and remain in solution as \(\mathrm{Fe^{2+}, Zn^{2+}}\) because their reduction potentials are much lower than \(\mathrm{Cu^{2+}/Cu}\) (B is true). Noble metals (\(\mathrm{Ag, Au, Pt}\)) do not oxidise and fall as anode mud (C is true). Because \(\mathrm{Fe, Zn}\) also dissolve and noble metals drop off, the anode loses more mass than the cathode gains, so (D) is false.</div>
+    </div>
+
+    <!-- Q14 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <div class="q-meta">प्रश्न 14 &bull; बहु-सही विकल्प (एक या अधिक) &bull; बिंदु 4</div>
+      <p>अम्लीकृत \(\mathrm{CuSO_4}\) विद्युत-अपघट्य का उपयोग करते हुए फफोलेदार ताँबे के वैद्युत-अपघटनी परिष्करण के दौरान निम्नलिखित में से कौन-से कथन सही हैं?</p>
+      <ul class="options-list">
+        <li>(A) कैथोड पर शुद्ध ताँबा निक्षेपित होता है।</li>
+        <li>(B) \(\mathrm{Fe}\) और \(\mathrm{Zn}\) जैसी अधिक धनविद्युती अशुद्धियाँ आयनों के रूप में विद्युत-अपघट्य में घुल जाती हैं और सामान्य वोल्टता पर कैथोड पर निक्षेपित नहीं होतीं।</li>
+        <li>(C) \(\mathrm{Ag}\), \(\mathrm{Au}\) और \(\mathrm{Pt}\) जैसी कम धनविद्युती अशुद्धियाँ ऐनोड के नीचे ऐनोड पंक के रूप में एकत्रित हो जाती हैं।</li>
+        <li>(D) अशुद्ध ऐनोड द्वारा खोया गया द्रव्यमान शुद्ध कैथोड द्वारा प्राप्त द्रव्यमान के बराबर होता है।</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> कैथोड पर शुद्ध \(\mathrm{Cu}\) जमा होता है (A सत्य)। अधिक सक्रिय अशुद्धियाँ (\(\mathrm{Fe, Zn}\)) विलयन में चली जाती हैं (B सत्य)। उत्कृष्ट धातुएँ (\(\mathrm{Ag, Au, Pt}\)) ऐनोड पंक बनाती हैं (C सत्य)। चूँकि \(\mathrm{Fe, Zn}\) भी घुलते हैं और उत्कृष्ट धातुएँ नीचे गिरती हैं, ऐनोड के द्रव्यमान में कमी कैथोड पर वृद्धि से अधिक होती है, अतः (D) असत्य है।</div>
+    </div>
+
+    <!-- Q15 (EN) -->
+    <div class="question-card lang-en-block" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="english" data-syllabus-items="2,4">
+      <div class="q-meta">Question 15 &bull; Single Correct &bull; Items 2, 4</div>
+      <p>Which of the following metals is extracted by self-reduction of its partially roasted sulphide ore, and can be refined by poling to remove dissolved oxide impurity?</p>
+      <ul class="options-list">
+        <li>(A) Aluminium</li>
+        <li>(B) Zinc</li>
+        <li>(C) Copper</li>
+        <li>(D) Iron</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>Solution:</strong> Copper undergoes self-reduction (\(\mathrm{2Cu_2O + Cu_2S \rightarrow 6Cu + SO_2}\)) in the Bessemer converter, and blister copper containing \(\mathrm{Cu_2O}\) impurity can be refined by poling with green wood logs (hydrocarbon gases reduce \(\mathrm{Cu_2O}\) back to \(\mathrm{Cu}\)).</div>
+    </div>
+
+    <!-- Q15 (HI) -->
+    <div class="question-card lang-hi-block" data-tutorial-kind="question" data-tutorial-id="q-15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,4">
+      <div class="q-meta">प्रश्न 15 &bull; एकल सही विकल्प &bull; बिंदु 2, 4</div>
+      <p>निम्नलिखित में से किस धातु का निष्कर्षण उसके आंशिक रूप से भर्जित सल्फाइड अयस्क के स्वतः अपचयन द्वारा किया जाता है, और घुली हुई ऑक्साइड अशुद्धि को हटाने के लिए जिसका परिष्करण दंड-विलोडन (poling) द्वारा किया जा सकता है?</p>
+      <ul class="options-list">
+        <li>(A) ऐलुमिनियम</li>
+        <li>(B) जस्ता</li>
+        <li>(C) ताँबा</li>
+        <li>(D) लोहा</li>
+      </ul>
+      <div class="answer-block" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-block" data-tutorial-part="solution"><strong>हल:</strong> बेसेमर परिवर्तित्र में ताँबे का स्वतः अपचयन (\(\mathrm{2Cu_2O + Cu_2S \rightarrow 6Cu + SO_2}\)) होता है, तथा \(\mathrm{Cu_2O}\) अशुद्धि युक्त फफोलेदार ताँबे का परिष्करण हरी लकड़ी के लट्ठों से दंड-विलोडन द्वारा किया जा सकता है।</div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: COMMON PITFALLS & REVISION RECAP -->
+  <section>
+    <h2>5. Common Pitfalls and Concise Revision Recap</h2>
+    <div class="pitfall-box lang-en-block">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Confusing Calcination and Roasting:</strong> Calcination is for carbonates/hydrated oxides in <em>limited/absent air</em>; roasting is for sulphides in <em>excess air</em>.</li>
+        <li><strong>Misreading the Ellingham Carbon Lines:</strong> Above \(983\,\mathrm{K}\), \(\mathrm{C \to CO}\) is the active reducing line (negative slope), not \(\mathrm{CO \to CO_2}\).</li>
+        <li><strong>Wrong Depressant Target:</strong> In \(\mathrm{PbS + ZnS}\), \(\mathrm{NaCN}\) depresses \(\mathrm{ZnS}\) (forming \(\mathrm{[Zn(CN)_4]^{2-}}\)), letting \(\mathrm{PbS}\) float.</li>
+        <li><strong>Copper Matte Composition:</strong> Copper matte is \(\mathrm{Cu_2S + FeS}\) (not \(\mathrm{Cu_2O + FeO}\)).</li>
+      </ul>
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Concentration:</strong> Gravity (oxides/carbonates), Magnetic (chromite, magnetite, wolframite from cassiterite), Froth floatation (sulphides), Leaching (bauxite via Bayer's, \(\mathrm{Ag/Au}\) via \(\mathrm{NaCN}\)).</li>
+        <li><strong>Extraction:</strong> \(\mathrm{Fe}\) (blast furnace, \(\mathrm{CO}\) below \(983\,\mathrm{K}\), \(\mathrm{C}\) above), \(\mathrm{Cu}\) (smelting + Bessemer self-reduction), \(\mathrm{Zn}\) (coke at \(1673\,\mathrm{K}\)), \(\mathrm{Al}\) (Hall-Héroult with \(\mathrm{Na_3AlF_6 + CaF_2}\)).</li>
+        <li><strong>Refining:</strong> Distillation (\(\mathrm{Zn, Cd, Hg}\)), Liquation (\(\mathrm{Sn, Pb, Bi}\)), Poling (\(\mathrm{Cu, Sn}\)), Electrolytic (\(\mathrm{Cu, Ag, Au, Zn}\)), Zone (\(\mathrm{Ge, Si}\)), Mond (\(\mathrm{Ni}\)), van Arkel (\(\mathrm{Zr, Ti}\)).</li>
+      </ul>
+    </div>
+
+    <h2>5. सामान्य त्रुटियाँ एवं संक्षिप्त पुनरावृत्ति</h2>
+    <div class="pitfall-box lang-hi-block">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>निस्तापन और भर्जन में भ्रम:</strong> निस्तापन कार्बोनेट/जलयोजित ऑक्साइड के लिए <em>सीमित/अनुपस्थित वायु</em> में होता है; भर्जन सल्फाइडों के लिए <em>आधिक्य वायु</em> में होता है।</li>
+        <li><strong>एलिंगम कार्बन रेखाओं की गलत व्याख्या:</strong> \(983\,\mathrm{K}\) से ऊपर \(\mathrm{C \to CO}\) (ऋणात्मक ढाल) सक्रिय अपचायक रेखा है, न कि \(\mathrm{CO \to CO_2}\)।</li>
+        <li><strong>अवनमक का गलत लक्ष्य:</strong> \(\mathrm{PbS + ZnS}\) में \(\mathrm{NaCN}\), \(\mathrm{ZnS}\) को अवनमित करता है (\(\mathrm{[Zn(CN)_4]^{2-}}\) बनाकर), जिससे \(\mathrm{PbS}\) तैरता है।</li>
+        <li><strong>कॉपर मैट का संघटन:</strong> कॉपर मैट \(\mathrm{Cu_2S + FeS}\) होता है (न कि \(\mathrm{Cu_2O + FeO}\))।</li>
+      </ul>
+      <h3>संक्षिप्त पुनरावृत्ति</h3>
+      <ul>
+        <li><strong>सांद्रण:</strong> गुरुत्वीय (ऑक्साइड/कार्बोनेट), चुंबकीय (क्रोमाइट, मैग्नेटाइट, कैसिटेराइट से वोल्फ्रामाइट), फेन प्लवन (सल्फाइड), निक्षालन (बेयर प्रक्रम से बॉक्साइट, \(\mathrm{NaCN}\) से \(\mathrm{Ag/Au}\))।</li>
+        <li><strong>निष्कर्षण:</strong> \(\mathrm{Fe}\) (वात्या भट्टी), \(\mathrm{Cu}\) (प्रगलन + बेसेमर स्वतः अपचयन), \(\mathrm{Zn}\) (\(1673\,\mathrm{K}\) पर कोक), \(\mathrm{Al}\) (\(\mathrm{Na_3AlF_6 + CaF_2}\) के साथ हॉल-हेरॉल्ट)।</li>
+        <li><strong>परिष्करण:</strong> आसवन (\(\mathrm{Zn, Cd, Hg}\)), द्रवीकरण (\(\mathrm{Sn, Pb, Bi}\)), दंड-विलोडन (\(\mathrm{Cu, Sn}\)), वैद्युत-अपघटनी (\(\mathrm{Cu, Ag, Au, Zn}\)), मंडल (\(\mathrm{Ge, Si}\)), मॉन्ड (\(\mathrm{Ni}\)), वैन आर्केल (\(\mathrm{Zr, Ti}\))।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 6: COVERAGE CHECKLIST -->
+  <section>
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <div class="checklist-box lang-en-block">
+      <span class="lang-badge badge-en">English</span>
+      <table>
+        <thead>
+          <tr><th>Syllabus Item &amp; Sub-Concept</th><th>Teaching Section</th><th>Worked Examples</th><th>Practice Questions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1a. Metal ores and gangue</td><td>Section 2.1 (Concept 1)</td><td>Example 2</td><td>Q1</td></tr>
+          <tr><td>1b. Physical concentration (hydraulic, magnetic, froth floatation)</td><td>Section 2.1 (Concept 1)</td><td>Example 2</td><td>Q2, Q4</td></tr>
+          <tr><td>1c. Chemical concentration (Bayer's leaching of bauxite)</td><td>Section 2.2 (Concept 2)</td><td>&mdash;</td><td>Q3</td></tr>
+          <tr><td>2a. Calcination, roasting &amp; Ellingham diagrams</td><td>Section 2.3 (Concept 3)</td><td>Example 1</td><td>Q5</td></tr>
+          <tr><td>2b. Pyrometallurgy of iron</td><td>Section 2.4 (Concept 4)</td><td>Example 1, Example 4</td><td>Q6</td></tr>
+          <tr><td>2c. Pyrometallurgy of copper</td><td>Section 2.4 (Concept 4)</td><td>Example 4</td><td>Q7, Q15</td></tr>
+          <tr><td>2d. Pyrometallurgy of zinc</td><td>Section 2.4 (Concept 4)</td><td>&mdash;</td><td>Q8</td></tr>
+          <tr><td>2e. Electrochemical principles &amp; Hall-Héroult process (aluminium)</td><td>Section 2.5 (Concept 5)</td><td>Example 3</td><td>Q9, Q10</td></tr>
+          <tr><td>3. Cyanide process (silver and gold)</td><td>Section 2.6 (Concept 6)</td><td>Example 5</td><td>Q11, Q12</td></tr>
+          <tr><td>4. Refining (distillation, liquation, poling, electrolytic, zone, vapour-phase, chromatography)</td><td>Section 2.7 (Concept 7)</td><td>Example 6</td><td>Q13, Q14, Q15</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>6. पाठ्यक्रम आच्छादन जाँच-सूची</h2>
+    <div class="checklist-box lang-hi-block">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <table>
+        <thead>
+          <tr><th>पाठ्यक्रम बिंदु एवं उप-अवधारणा</th><th>शिक्षण अनुभाग</th><th>उदाहरण</th><th>अभ्यास प्रश्न</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1a. धातु अयस्क और आधात्री</td><td>अनुभाग 2.1 (अवधारणा 1)</td><td>उदाहरण 2</td><td>प्रश्न 1</td></tr>
+          <tr><td>1b. भौतिक सांद्रण (द्रवचालित, चुंबकीय, फेन प्लवन)</td><td>अनुभाग 2.1 (अवधारणा 1)</td><td>उदाहरण 2</td><td>प्रश्न 2, प्रश्न 4</td></tr>
+          <tr><td>1c. रासायनिक सांद्रण (बॉक्साइट का बेयर निक्षालन)</td><td>अनुभाग 2.2 (अवधारणा 2)</td><td>&mdash;</td><td>प्रश्न 3</td></tr>
+          <tr><td>2a. निस्तापन, भर्जन और एलिंगम आरेख</td><td>अनुभाग 2.3 (अवधारणा 3)</td><td>उदाहरण 1</td><td>प्रश्न 5</td></tr>
+          <tr><td>2b. लोहे का उत्ताप-धातुकर्म</td><td>अनुभाग 2.4 (अवधारणा 4)</td><td>उदाहरण 1, उदाहरण 4</td><td>प्रश्न 6</td></tr>
+          <tr><td>2c. ताँबे का उत्ताप-धातुकर्म</td><td>अनुभाग 2.4 (अवधारणा 4)</td><td>उदाहरण 4</td><td>प्रश्न 7, प्रश्न 15</td></tr>
+          <tr><td>2d. जस्ते का उत्ताप-धातुकर्म</td><td>अनुभाग 2.4 (अवधारणा 4)</td><td>&mdash;</td><td>प्रश्न 8</td></tr>
+          <tr><td>2e. वैद्युतरसायन सिद्धांत और हॉल-हेरॉल्ट प्रक्रम (ऐलुमिनियम)</td><td>अनुभाग 2.5 (अवधारणा 5)</td><td>उदाहरण 3</td><td>प्रश्न 9, प्रश्न 10</td></tr>
+          <tr><td>3. सायनाइड प्रक्रम (चाँदी और सोना)</td><td>अनुभाग 2.6 (अवधारणा 6)</td><td>उदाहरण 5</td><td>प्रश्न 11, प्रश्न 12</td></tr>
+          <tr><td>4. परिष्करण (आसवन, द्रवीकरण, दंड-विलोडन, वैद्युत-अपघटनी, मंडल, वाष्प प्रावस्था, वर्णलेखिकी)</td><td>अनुभाग 2.7 (अवधारणा 7)</td><td>उदाहरण 6</td><td>प्रश्न 13, प्रश्न 14, प्रश्न 15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

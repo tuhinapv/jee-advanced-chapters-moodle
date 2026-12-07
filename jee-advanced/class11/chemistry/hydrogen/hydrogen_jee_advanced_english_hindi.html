@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrogen — JEE Advanced Tutorial (English &amp; Hindi)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: false
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF;
+    color: #1E293B;
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Segoe UI', 'Mangal', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+    width: 100%;
+    max-width: 100%;
+  }
+  .container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 20px 48px 20px;
+  }
+  header.hero {
+    border-bottom: 3px solid #2563EB;
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+  }
+  .badge-row {
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 4px;
+  }
+  .badge-teal {
+    background-color: #F0FDFA;
+    color: #0F766E;
+    border-color: #99F6E4;
+  }
+  h1 {
+    font-size: 1.95rem;
+    color: #0F172A;
+    margin: 6px 0 8px 0;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: 1.42rem;
+    color: #0F172A;
+    border-left: 4px solid #2563EB;
+    padding-left: 12px;
+    margin: 34px 0 14px 0;
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: 1.15rem;
+    color: #1E3A8A;
+    margin: 20px 0 10px 0;
+    line-height: 1.35;
+  }
+  h4 {
+    font-size: 1.02rem;
+    color: #0F766E;
+    margin: 14px 0 6px 0;
+  }
+  p {
+    margin: 0 0 12px 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  ul, ol {
+    margin: 6px 0 14px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 6px;
+    overflow-wrap: break-word;
+  }
+  .lang-block-en {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #2563EB;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .lang-block-hi {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-top: 3px solid #0D9488;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 26px;
+  }
+  .lang-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .lang-tag-en {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+  }
+  .lang-tag-hi {
+    background-color: #CCFBF1;
+    color: #115E59;
+  }
+  .formula-box {
+    background-color: #F1F5F9;
+    border-left: 4px solid #0D9488;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .note-box {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 4px;
+  }
+  .example-card {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #2563EB;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .lang-block-hi.example-card {
+    background-color: #F8FAFC;
+    border-left-color: #0D9488;
+  }
+  .question-card {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .lang-block-hi.question-card {
+    background-color: #F8FAFC;
+  }
+  .q-meta {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+  }
+  .answer-box {
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 10px 0 8px 0;
+    font-weight: 600;
+    color: #065F46;
+  }
+  .solution-box {
+    background-color: #F8FAFC;
+    border-top: 1px dashed #94A3B8;
+    padding-top: 10px;
+    margin-top: 8px;
+  }
+  .svg-box {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 14px 0;
+    text-align: center;
+    max-width: 100%;
+  }
+  .svg-caption {
+    font-size: 0.86rem;
+    color: #475569;
+    margin-top: 6px;
+  }
+  table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.92rem;
+    table-layout: auto;
+  }
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  th {
+    background-color: #EFF6FF;
+    color: #1E3A8A;
+    font-weight: 600;
+  }
+  .lang-block-hi th {
+    background-color: #F0FDFA;
+    color: #115E59;
+  }
+  mjx-container {
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  @media print {
+    body {
+      font-size: 11pt;
+      line-height: 1.5;
+      background: #FFFFFF;
+      color: #000000;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    h2, h3 {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .example-card, .question-card, .svg-box, .formula-box, .note-box {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    table {
+      page-break-inside: auto;
+    }
+    tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <div class="badge-row">
+    <span class="badge">JEE Advanced Standard</span>
+    <span class="badge badge-teal">Bilingual: English &amp; हिन्दी</span>
+  </div>
+  <h1>Hydrogen / हाइड्रोजन</h1>
+  <p>A rigorous, exam-oriented tutorial covering periodic position, isotopes, dihydrogen, hydrides, water, heavy water, hydrogen peroxide, and the hydrogen economy.</p>
+  <p>आवर्त सारणी में स्थान, समस्थानिक, डाइहाइड्रोजन, हाइड्राइड, जल, भारी जल, हाइड्रोजन परॉक्साइड तथा हाइड्रोजन अर्थव्यवस्था पर आधारित एक गहन, परीक्षा-उन्मुख ट्यूटोरियल।</p>
+</header>
+
+<!-- LEARNING OBJECTIVES -->
+<h2>Learning Objectives &amp; Exam Context / अधिगम उद्देश्य एवं परीक्षा संदर्भ</h2>
+
+<div class="lang-block-en">
+  <span class="lang-tag lang-tag-en">English</span>
+  <p>Hydrogen is the lightest and simplest element, yet its chemistry bridges s-block electropositive behaviour, p-block covalency, d/f-block interstitial phases, redox equilibria, and non-stoichiometric thermodynamics. At the JEE Advanced level, questions frequently integrate hydrogen chemistry with chemical bonding, thermodynamics, electrochemistry, and volumetric redox analysis.</p>
+  <ul>
+    <li>Justify hydrogen's dual resemblance to Group 1 and Group 17 elements and explain why free \(\mathrm{H}^+\) does not exist in condensed phases.</li>
+    <li>Analyze isotope effects (Protium, Deuterium, Tritium), nuclear spin isomers (ortho- and para-\(\mathrm{H_2}\)), and industrial/laboratory preparation of \(\mathrm{H_2}\).</li>
+    <li>Classify ionic, covalent (electron-deficient, electron-precise, electron-rich), and interstitial hydrides and predict their structures and reactivity.</li>
+    <li>Evaluate the structure of ice, water hardness calculations (ppm of \(\mathrm{CaCO_3}\)), softening methods, and the physical/chemical distinctions between \(\mathrm{H_2O}\) and \(\mathrm{D_2O}\).</li>
+    <li>Master the open-book geometry of \(\mathrm{H_2O_2}\), volume strength stoichiometry, and dual oxidizing/reducing behaviour in acidic and alkaline media.</li>
+    <li>Assess hydrogen as a clean fuel, comparing mass vs. volumetric energy density and fuel-cell thermodynamic efficiency.</li>
+  </ul>
+</div>
+
+<div class="lang-block-hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <p>हाइड्रोजन सबसे हल्का और सरलतम तत्व है, फिर भी इसका रसायन विज्ञान s-ब्लॉक के विद्युत-धनात्मक व्यवहार, p-ब्लॉक के सहसंयोजक बंधन, d/f-ब्लॉक की अंतराकाशी प्रावस्थाओं, रेडॉक्स साम्य और अरससमीकरणमितीय ऊष्मागतिकी को जोड़ता है। JEE Advanced स्तर पर, प्रश्न प्रायः हाइड्रोजन रसायन को रासायनिक आबंधन, ऊष्मागतिकी, वैद्युत रसायन और आयतनमितीय रेडॉक्स विश्लेषण से एकीकृत करते हैं।</p>
+  <ul>
+    <li>वर्ग 1 और वर्ग 17 के तत्वों के साथ हाइड्रोजन की दोहरी समानता का तर्कसंगत विश्लेषण करना और यह समझाना कि संघनित प्रावस्थाओं में मुक्त \(\mathrm{H}^+\) क्यों नहीं पाया जाता।</li>
+    <li>समस्थानिक प्रभावों (प्रोटियम, ड्यूटीरियम, ट्राइटियम), नाभिकीय चक्रण समावयवों (ऑर्थो- और पैरा-\(\mathrm{H_2}\)), तथा \(\mathrm{H_2}\) के औद्योगिक व प्रयोगशाला निर्माण का विश्लेषण करना।</li>
+    <li>आयनिक, सहसंयोजक (इलेक्ट्रॉन-न्यून, इलेक्ट्रॉन-परिपूर्ण, इलेक्ट्रॉन-समृद्ध) और अंतराकाशी हाइड्राइडों का वर्गीकरण करना तथा उनकी संरचना और अभिक्रियाशीलता का अनुमान लगाना।</li>
+    <li>बर्फ की संरचना, जल की कठोरता की गणना (\(\mathrm{CaCO_3}\) के ppm में), मृदुकरण विधियों, तथा \(\mathrm{H_2O}\) और \(\mathrm{D_2O}\) के भौतिक व रासायनिक अंतरों का मूल्यांकन करना।</li>
+    <li>\(\mathrm{H_2O_2}\) की खुली-पुस्तक जैसी ज्यामिति, आयतन शक्ति रससमीकरणमिति, तथा अम्लीय व क्षारीय माध्यम में दोहरे ऑक्सीकारक/अपचायक व्यवहार में दक्षता प्राप्त करना।</li>
+    <li>स्वच्छ ईंधन के रूप में हाइड्रोजन का आकलन करना, द्रव्यमान बनाम आयतनिक ऊर्जा घनत्व और ईंधन सेल की ऊष्मागतिक दक्षता की तुलना करना।</li>
+  </ul>
+</div>
+
+<!-- SECTION 1: CONCEPT 1 -->
+<h2>1. Position in the Periodic Table, Occurrence &amp; Isotopes / आवर्त सारणी में स्थान, उपलब्धता एवं समस्थानिक</h2>
+
+<section class="lang-block-en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-en">English</span>
+  <h3>1.1 Dual Position in the Periodic Table</h3>
+  <p>Hydrogen has the ground-state electronic configuration \(1s^1\). Because it has one valence electron in an \(s\)-orbital and requires one electron to achieve the helium noble-gas configuration (\(1s^2\)), it exhibits properties resembling both alkali metals (Group 1) and halogens (Group 17), while remaining unique in several fundamental respects.</p>
+  <ul>
+    <li><strong>Resemblance to Alkali Metals (Group 1):</strong> Like alkali metals (\(ns^1\)), hydrogen loses one electron to form a unipositive ion (\(\mathrm{H}^+\)), forms oxides (\(\mathrm{H_2O}\)), halides (\(\mathrm{HX}\)), and sulphides (\(\mathrm{H_2S}\)), and acts as a strong reducing agent at elevated temperatures.</li>
+    <li><strong>Resemblance to Halogens (Group 17):</strong> Like halogens (\(ns^2np^5\)), hydrogen is one electron short of a noble-gas configuration, gains an electron to form a uninegative hydride ion (\(\mathrm{H}^-\)) with electropositive metals, exists as a diatomic molecule (\(\mathrm{H_2}\)), and forms covalent compounds with non-metals (\(\mathrm{CH_4}\), \(\mathrm{SiH_4}\)).</li>
+    <li><strong>Unique Behaviour (Why it is placed separately):</strong>
+      <ul>
+        <li><em>Very High Ionization Enthalpy:</em> \(\Delta_i H\) of \(\mathrm{H}\) is \(1312\,\mathrm{kJ\,mol^{-1}}\), comparable to halogens (\(\mathrm{F}\): \(1680\,\mathrm{kJ\,mol^{-1}}\)) and far higher than alkali metals (\(\mathrm{Li}\): \(520\,\mathrm{kJ\,mol^{-1}}\)). Thus, \(\mathrm{H}\) does not readily form \(\mathrm{H}^+\) by simple electron loss.</li>
+        <li><em>Tiny Size of \(\mathrm{H}^+\):</em> Removing the single electron leaves a bare proton of radius \(\approx 1.5 \times 10^{-3}\,\mathrm{pm}\), compared to normal atomic/ionic radii of \(50\text{–}200\,\mathrm{pm}\). Its extraordinarily high charge density causes it to immediately coordinate with lone-pair donors; hence free \(\mathrm{H}^+\) never exists in condensed phases—in water it forms hydronium (\(\mathrm{H_3O^+}\)) and higher hydrated species such as \(\mathrm{H_9O_4^+}\).</li>
+        <li><em>Electron Gain Enthalpy:</em> \(\Delta_{eg}H\) of \(\mathrm{H}\) is \(-72.8\,\mathrm{kJ\,mol^{-1}}\), much less negative than halogens (e.g., \(\mathrm{Cl}\): \(-349\,\mathrm{kJ\,mol^{-1}}\)).</li>
+        <li><em>Neutral Oxide:</em> Unlike acidic halogen oxides (\(\mathrm{Cl_2O_7}\)) or basic alkali oxides (\(\mathrm{Na_2O}\)), \(\mathrm{H_2O}\) is neutral and amphoteric.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>1.2 Occurrence</h3>
+  <p>Dihydrogen is the most abundant element in the universe (about \(70\%\) of total mass), constituting the primary fuel of stars via nuclear fusion. On Earth, because \(\mathrm{H_2}\) has low molar mass and high root-mean-square speed exceeding Earth's escape velocity at the upper atmosphere, free \(\mathrm{H_2}\) is rare in the atmosphere (\(&lt;1\,\mathrm{ppm}\)). In combined form, hydrogen makes up \(15.4\%\) of Earth's crust and oceans by atom count (about \(0.14\%\) by mass), occurring in water, hydrocarbons, carbohydrates, proteins, and minerals.</p>
+
+  <h3>1.3 Isotopes of Hydrogen &amp; The Kinetic Isotope Effect</h3>
+  <p>Hydrogen has three naturally occurring isotopes differing in neutron count:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Protium (\(\mathrm{^1_1H}\))</th>
+        <th>Deuterium (\(\mathrm{^2_1H}\) or \(\mathrm{D}\))</th>
+        <th>Tritium (\(\mathrm{^3_1H}\) or \(\mathrm{T}\))</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Neutrons</td>
+        <td>\(0\)</td>
+        <td>\(1\)</td>
+        <td>\(2\)</td>
+      </tr>
+      <tr>
+        <td>Relative Abundance (%)</td>
+        <td>\(99.985\)</td>
+        <td>\(0.0156\)</td>
+        <td>\(\approx 10^{-15}\)</td>
+      </tr>
+      <tr>
+        <td>Atomic Mass (\(\mathrm{u}\))</td>
+        <td>\(1.0078\)</td>
+        <td>\(2.0141\)</td>
+        <td>\(3.0160\)</td>
+      </tr>
+      <tr>
+        <td>Stability</td>
+        <td>Stable</td>
+        <td>Stable</td>
+        <td>Radioactive (\(\beta^-\) emitter, \(t_{1/2} \approx 12.33\,\mathrm{years}\))</td>
+      </tr>
+      <tr>
+        <td>\(\mathrm{X_2}\) Bond Dissoc. Enthalpy (\(\mathrm{kJ\,mol^{-1}}\), \(298\,\mathrm{K}\))</td>
+        <td>\(435.88\)</td>
+        <td>\(443.35\)</td>
+        <td>\(446.9\) (approx.)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Nuclear Decay of Tritium:</strong> \(\mathrm{^3_1H \to {}^3_2He + {}^{\,0}_{-1}e + \bar{\nu}_e}\).</p>
+  <p><strong>Why Isotopes Differ in Reaction Rates (Kinetic Isotope Effect):</strong> Because the mass ratio \(\mathrm{D}/\mathrm{H} = 2\) is the largest among all stable element isotope pairs, vibrational zero-point energy (\(E_0 = \frac{1}{2}h\nu\), where \(\nu \propto 1/\sqrt{\mu}\)) is significantly lower for \(\mathrm{D-X}\) bonds than for \(\mathrm{H-X}\) bonds. Consequently, \(\mathrm{D_2}\) has a higher bond dissociation enthalpy and a higher activation energy for bond cleavage, so \(\mathrm{H_2}\) reacts faster than \(\mathrm{D_2}\) when \(\mathrm{H-H}\) or \(\mathrm{C-H}\) bond breaking occurs in the rate-determining step.</p>
+</section>
+
+<section class="lang-block-hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <h3>1.1 आवर्त सारणी में दोहरा स्थान</h3>
+  <p>हाइड्रोजन का मूल-अवस्था इलेक्ट्रॉनिक विन्यास \(1s^1\) है। चूँकि इसके \(s\)-कक्षक में एक संयोजी इलेक्ट्रॉन है और हीलियम जैसा उत्कृष्ट-गैस विन्यास (\(1s^2\)) प्राप्त करने के लिए इसे एक इलेक्ट्रॉन की आवश्यकता होती है, अतः यह क्षार धातुओं (वर्ग 1) और हैलोजनों (वर्ग 17) दोनों से समानता दर्शाता है, परंतु कई मौलिक गुणों में अद्वितीय भी है।</p>
+  <ul>
+    <li><strong>क्षार धातुओं (वर्ग 1) से समानता:</strong> क्षार धातुओं (\(ns^1\)) के समान, हाइड्रोजन एक इलेक्ट्रॉन त्यागकर एकधनात्मक आयन (\(\mathrm{H}^+\)) बनाता है, ऑक्साइड (\(\mathrm{H_2O}\)), हैलाइड (\(\mathrm{HX}\)) तथा सल्फाइड (\(\mathrm{H_2S}\)) बनाता है, और उच्च ताप पर प्रबल अपचायक की भाँति कार्य करता है।</li>
+    <li><strong>हैलोजनों (वर्ग 17) से समानता:</strong> हैलोजनों (\(ns^2np^5\)) के समान, हाइड्रोजन उत्कृष्ट-गैस विन्यास से एक इलेक्ट्रॉन कम है, विद्युत-धनात्मक धातुओं के साथ इलेक्ट्रॉन ग्रहण कर एकऋणात्मक हाइड्राइड आयन (\(\mathrm{H}^-\)) बनाता है, द्विपरमाणुक अणु (\(\mathrm{H_2}\)) के रूप में रहता है, और अधातुओं के साथ सहसंयोजक यौगिक (\(\mathrm{CH_4}\), \(\mathrm{SiH_4}\)) बनाता है।</li>
+    <li><strong>अद्वितीय व्यवहार (पृथक रखे जाने का कारण):</strong>
+      <ul>
+        <li><em>अत्यधिक आयनन एन्थैल्पी:</em> \(\mathrm{H}\) की \(\Delta_i H\) का मान \(1312\,\mathrm{kJ\,mol^{-1}}\) है, जो हैलोजनों (\(\mathrm{F}\): \(1680\,\mathrm{kJ\,mol^{-1}}\)) के तुलनीय तथा क्षार धातुओं (\(\mathrm{Li}\): \(520\,\mathrm{kJ\,mol^{-1}}\)) से बहुत अधिक है। इसलिए \(\mathrm{H}\) सरलता से इलेक्ट्रॉन त्यागकर \(\mathrm{H}^+\) नहीं बनाता।</li>
+        <li><em>\(\mathrm{H}^+\) का अत्यंत सूक्ष्म आकार:</em> एकमात्र इलेक्ट्रॉन निकलने पर \(\approx 1.5 \times 10^{-3}\,\mathrm{pm}\) त्रिज्या का नग्न प्रोटॉन बचता है, जबकि सामान्य परमाण्विक/आयनिक त्रिज्याएँ \(50\text{–}200\,\mathrm{pm}\) होती हैं। इसके अत्यधिक आवेश घनत्व के कारण यह तुरंत एकाकी युग्म दाताओं से उपसहसंयोजित हो जाता है; अतः संघनित प्रावस्थाओं में मुक्त \(\mathrm{H}^+\) कभी नहीं मिलता—जल में यह हाइड्रोनियम (\(\mathrm{H_3O^+}\)) तथा \(\mathrm{H_9O_4^+}\) जैसी उच्च जलयोजित स्पीशीज़ बनाता है।</li>
+        <li><em>इलेक्ट्रॉन लब्धि एन्थैल्पी:</em> \(\mathrm{H}\) की \(\Delta_{eg}H\) का मान \(-72.8\,\mathrm{kJ\,mol^{-1}}\) है, जो हैलोजनों (जैसे \(\mathrm{Cl}\): \(-349\,\mathrm{kJ\,mol^{-1}}\)) की तुलना में बहुत कम ऋणात्मक है।</li>
+        <li><em>उदासीन ऑक्साइड:</em> अम्लीय हैलोजन ऑक्साइडों (\(\mathrm{Cl_2O_7}\)) या क्षारीय क्षार ऑक्साइडों (\(\mathrm{Na_2O}\)) के विपरीत, \(\mathrm{H_2O}\) उदासीन एवं उभयधर्मी है।</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>1.2 उपलब्धता</h3>
+  <p>डाइहाइड्रोजन ब्रह्मांड में सर्वाधिक प्रचुर तत्व है (कुल द्रव्यमान का लगभग \(70\%\)), जो नाभिकीय संलयन द्वारा तारों का मुख्य ईंधन है। पृथ्वी पर, \(\mathrm{H_2}\) का मोलर द्रव्यमान कम होने तथा ऊपरी वायुमंडल में इसकी वर्ग-माध्य-मूल चाल पृथ्वी के पलायन वेग से अधिक होने के कारण मुक्त \(\mathrm{H_2}\) वायुमंडल में अत्यंत दुर्लभ (\(&lt;1\,\mathrm{ppm}\)) है। संयुक्त रूप में, परमाणु संख्या के अनुसार पृथ्वी की भूपर्पटी और महासागरों का \(15.4\%\) भाग (द्रव्यमान से लगभग \(0.14\%\)) हाइड्रोजन है, जो जल, हाइड्रोकार्बन, कार्बोहाइड्रेट, प्रोटीन और खनिजों में पाया जाता है।</p>
+
+  <h3>1.3 हाइड्रोजन के समस्थानिक एवं गतिक समस्थानिक प्रभाव</h3>
+  <p>हाइड्रोजन के तीन प्राकृतिक समस्थानिक हैं जिनमें न्यूट्रॉनों की संख्या भिन्न होती है:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>गुणधर्म</th>
+        <th>प्रोटियम (\(\mathrm{^1_1H}\))</th>
+        <th>ड्यूटीरियम (\(\mathrm{^2_1H}\) या \(\mathrm{D}\))</th>
+        <th>ट्राइटियम (\(\mathrm{^3_1H}\) या \(\mathrm{T}\))</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>न्यूट्रॉन संख्या</td>
+        <td>\(0\)</td>
+        <td>\(1\)</td>
+        <td>\(2\)</td>
+      </tr>
+      <tr>
+        <td>सापेक्ष प्रचुरता (%)</td>
+        <td>\(99.985\)</td>
+        <td>\(0.0156\)</td>
+        <td>\(\approx 10^{-15}\)</td>
+      </tr>
+      <tr>
+        <td>परमाण्विक द्रव्यमान (\(\mathrm{u}\))</td>
+        <td>\(1.0078\)</td>
+        <td>\(2.0141\)</td>
+        <td>\(3.0160\)</td>
+      </tr>
+      <tr>
+        <td>स्थायित्व</td>
+        <td>स्थायी</td>
+        <td>स्थायी</td>
+        <td>रेडियोधर्मी (\(\beta^-\) उत्सर्जक, \(t_{1/2} \approx 12.33\) वर्ष)</td>
+      </tr>
+      <tr>
+        <td>\(\mathrm{X_2}\) बंध वियोजन एन्थैल्पी (\(\mathrm{kJ\,mol^{-1}}\), \(298\,\mathrm{K}\))</td>
+        <td>\(435.88\)</td>
+        <td>\(443.35\)</td>
+        <td>\(446.9\) (लगभग)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>ट्राइटियम का नाभिकीय क्षय:</strong> \(\mathrm{^3_1H \to {}^3_2He + {}^{\,0}_{-1}e + \bar{\nu}_e}\)।</p>
+  <p><strong>अभिक्रिया वेग में समस्थानिक अंतर (गतिक समस्थानिक प्रभाव):</strong> सभी स्थायी तत्वों के समस्थानिक युग्मों में \(\mathrm{D}/\mathrm{H} = 2\) द्रव्यमान अनुपात सर्वाधिक है। इस कारण \(\mathrm{D-X}\) बंध की कंपन शून्य-बिंदु ऊर्जा (\(E_0 = \frac{1}{2}h\nu\), जहाँ \(\nu \propto 1/\sqrt{\mu}\)) \(\mathrm{H-X}\) बंध से काफी कम होती है। फलस्वरूप \(\mathrm{D_2}\) की बंध वियोजन एन्थैल्पी और बंध विदलन हेतु सक्रियण ऊर्जा अधिक होती है, अतः वेग-निर्धारक पद में \(\mathrm{H-H}\) या \(\mathrm{C-H}\) बंध टूटने पर \(\mathrm{H_2}\), \(\mathrm{D_2}\) की अपेक्षा तीव्र अभिक्रिया करता है।</p>
+</section>
+
+<!-- SECTION 2: CONCEPT 2 -->
+<h2>2. Dihydrogen (\(\mathrm{H_2}\)): Preparation, Properties, Spin Isomers &amp; Uses / डाइहाइड्रोजन (\(\mathrm{H_2}\)): निर्माण, गुणधर्म, चक्रण समावयव एवं उपयोग</h2>
+
+<section class="lang-block-en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-en">English</span>
+  <h3>2.1 Preparation of Dihydrogen</h3>
+  <ul>
+    <li><strong>Laboratory Methods:</strong>
+      <ul>
+        <li>Reaction of granulated zinc with dilute \(\mathrm{HCl}\): \(\mathrm{Zn(s) + 2H^+(aq) \to Zn^{2+}(aq) + H_2(g)}\). (Concentrated \(\mathrm{H_2SO_4}\) or \(\mathrm{HNO_3}\) is avoided because they act as oxidizing agents, yielding \(\mathrm{SO_2}\) or nitrogen oxides instead of pure \(\mathrm{H_2}\).)</li>
+        <li>Reaction of amphoteric metals (\(\mathrm{Zn}, \mathrm{Al}, \mathrm{Sn}\)) with aqueous alkali: \(\mathrm{Zn(s) + 2NaOH(aq) \to Na_2ZnO_2(aq) + H_2(g)}\); \(\mathrm{2Al(s) + 2NaOH(aq) + 2H_2O(l) \to 2NaAlO_2(aq) + 3H_2(g)}\).</li>
+      </ul>
+    </li>
+    <li><strong>Commercial / Industrial Methods:</strong>
+      <ul>
+        <li><em>Electrolysis of acidified/alkaline water</em> using Pt electrodes yields high-purity \(\mathrm{H_2}\): \(\mathrm{2H_2O(l) \xrightarrow{electrolysis} 2H_2(g) + O_2(g)}\). Electrolysis of warm aqueous \(\mathrm{Ba(OH)_2}\) between Ni electrodes gives ultrapure \(\mathrm{H_2}\) (\(&gt;99.95\%\)).</li>
+        <li><em>Brine electrolysis</em> (chlor-alkali process) yields \(\mathrm{H_2}\) as a by-product: \(\mathrm{2NaCl(aq) + 2H_2O(l) \to 2NaOH(aq) + Cl_2(g) + H_2(g)}\).</li>
+        <li><em>Steam Reforming of Hydrocarbons &amp; Water-Gas Shift Reaction (Bosch Process):</em> Hydrocarbons or coke react with steam at \(1270\,\mathrm{K}\) over a \(\mathrm{Ni}\) catalyst to produce synthesis gas (syngas, \(\mathrm{CO + H_2}\)):
+          \[\mathrm{CH_4(g) + H_2O(g) \xrightarrow{Ni,\;1270\,K} CO(g) + 3H_2(g)}\]
+          To maximize \(\mathrm{H_2}\) yield, \(\mathrm{CO}\) is oxidized by steam at \(673\,\mathrm{K}\) over an iron chromate catalyst (<strong>water-gas shift reaction</strong>):
+          \[\mathrm{CO(g) + H_2O(g) \xrightarrow{FeCrO_4,\;673\,K} CO_2(g) + H_2(g)}\]
+          \(\mathrm{CO_2}\) is then scrubbed out using water under pressure or aqueous \(\mathrm{K_2CO_3}\)/sodium arsenite.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.2 Physical Properties &amp; Ortho/Para-Hydrogen</h3>
+  <p>Dihydrogen is a colourless, odourless, tasteless, combustible gas, practically insoluble in water, and the lightest known gas (m.p. \(13.96\,\mathrm{K}\), b.p. \(20.39\,\mathrm{K}\)).</p>
+  <p><strong>Ortho- and Para-Hydrogen (Nuclear Spin Isomers):</strong> Because each proton has nuclear spin \(I = 1/2\), the \(\mathrm{H_2}\) molecule exists in two spin-isomeric forms:</p>
+  <ul>
+    <li><strong>Ortho-hydrogen:</strong> Parallel nuclear spins (total nuclear spin \(I = 1\), triplet state, degeneracy \(3\)).</li>
+    <li><strong>Para-hydrogen:</strong> Antiparallel nuclear spins (total nuclear spin \(I = 0\), singlet state, degeneracy \(1\)).</li>
+  </ul>
+  <p>At \(0\,\mathrm{K}\), equilibrium hydrogen is \(100\%\) para-hydrogen (lower rotational ground-state energy, \(J=0\)). At room temperature (\(298\,\mathrm{K}\)) and above, statistical degeneracy dominates, giving an equilibrium mixture of \(75\%\) ortho- and \(25\%\) para-hydrogen. Ortho- and para-\(\mathrm{H_2}\) have identical chemical properties but slightly different thermal conductivities, specific heats, and boiling points.</p>
+
+  <h3>2.3 Chemical Properties &amp; Uses</h3>
+  <p>Due to its very high \(\mathrm{H-H}\) bond dissociation enthalpy (\(435.88\,\mathrm{kJ\,mol^{-1}}\)), \(\mathrm{H_2}\) is kinetically inert at room temperature and requires high temperature, UV light, or catalysts (\(\mathrm{Pt}, \mathrm{Pd}, \mathrm{Ni}\)) to react:</p>
+  <ul>
+    <li><strong>With Halogens:</strong> \(\mathrm{H_2(g) + X_2(g) \to 2HX(g)}\). Reactivity decreases sharply: \(\mathrm{F_2}\) (reacts explosively even in dark) \(&gt; \mathrm{Cl_2}\) (photochemical) \(&gt; \mathrm{Br_2}\) (heating) \(&gt; \mathrm{I_2}\) (catalyst + heating, reversible).</li>
+    <li><strong>With Dioxygen &amp; Dinitrogen:</strong> \(\mathrm{2H_2 + O_2 \xrightarrow{\Delta\text{ or }spark} 2H_2O}\) (\(\Delta H^\circ = -285.8\,\mathrm{kJ\,mol^{-1}}\) per mol \(\mathrm{H_2O(l)}\)); \(\mathrm{N_2 + 3H_2 \rightleftharpoons 2NH_3}\) (Haber process: \(673\,\mathrm{K}\), \(200\,\mathrm{atm}\), \(\mathrm{Fe}\) catalyst with \(\mathrm{K_2O}/\mathrm{Al_2O_3}\) promoter).</li>
+    <li><strong>With Metals &amp; Metal Oxides:</strong> Forms saline hydrides with Group 1/2 metals; reduces oxides of less electropositive metals (\(\mathrm{CuO}, \mathrm{Fe_3O_4}\)) to metals, but cannot reduce \(\mathrm{Al_2O_3}\) or alkali/alkaline-earth oxides.</li>
+    <li><strong>With Organic Compounds:</strong> Catalytic hydrogenation of vegetable oils to solid fats (vanaspati ghee) over \(\mathrm{Ni}\); hydroformylation of alkenes to aldehydes (\(\mathrm{RCH=CH_2 + CO + H_2 \to RCH_2CH_2CHO}\)).</li>
+    <li><strong>Uses:</strong> Synthesis of \(\mathrm{NH_3}\), \(\mathrm{CH_3OH}\) (\(\mathrm{CO + 2H_2 \xrightarrow{Co} CH_3OH}\)), \(\mathrm{HCl}\), oxy-hydrogen torch (\(\sim 4000\,\mathrm{K}\)) for cutting/welding, and liquid \(\mathrm{H_2}\) as rocket fuel.</li>
+  </ul>
+</section>
+
+<section class="lang-block-hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <h3>2.1 डाइहाइड्रोजन का निर्माण</h3>
+  <ul>
+    <li><strong>प्रयोगशाला विधियाँ:</strong>
+      <ul>
+        <li>दानेदार जिंक की तनु \(\mathrm{HCl}\) से अभिक्रिया: \(\mathrm{Zn(s) + 2H^+(aq) \to Zn^{2+}(aq) + H_2(g)}\)। (सांद्र \(\mathrm{H_2SO_4}\) या \(\mathrm{HNO_3}\) का उपयोग नहीं किया जाता क्योंकि वे ऑक्सीकारक होने के कारण शुद्ध \(\mathrm{H_2}\) के स्थान पर \(\mathrm{SO_2}\) या नाइट्रोजन ऑक्साइड बनाते हैं।)</li>
+        <li>उभयधर्मी धातुओं (\(\mathrm{Zn}, \mathrm{Al}, \mathrm{Sn}\)) की जलीय क्षार से अभिक्रिया: \(\mathrm{Zn(s) + 2NaOH(aq) \to Na_2ZnO_2(aq) + H_2(g)}\); \(\mathrm{2Al(s) + 2NaOH(aq) + 2H_2O(l) \to 2NaAlO_2(aq) + 3H_2(g)}\)।</li>
+      </ul>
+    </li>
+    <li><strong>व्यापारिक / औद्योगिक विधियाँ:</strong>
+      <ul>
+        <li><em>अम्लीय/क्षारीय जल का वैद्युत अपघटन</em> Pt इलेक्ट्रोडों के उपयोग से उच्च शुद्धता की \(\mathrm{H_2}\) देता है: \(\mathrm{2H_2O(l) \xrightarrow{electrolysis} 2H_2(g) + O_2(g)}\)। Ni इलेक्ट्रोडों के बीच गर्म जलीय \(\mathrm{Ba(OH)_2}\) के वैद्युत अपघटन से अतिशुद्ध \(\mathrm{H_2}\) (\(&gt;99.95\%\)) प्राप्त होती है।</li>
+        <li><em>ब्राइन का वैद्युत अपघटन</em> (क्लोर-क्षार प्रक्रम) सह-उत्पाद के रूप में \(\mathrm{H_2}\) देता है: \(\mathrm{2NaCl(aq) + 2H_2O(l) \to 2NaOH(aq) + Cl_2(g) + H_2(g)}\)।</li>
+        <li><em>हाइड्रोकार्बनों का भाप पुनःसंस्करण एवं भाप-अंगार गैस सृति अभिक्रिया (बॉश प्रक्रम):</em> हाइड्रोकार्बन या कोक \(1270\,\mathrm{K}\) पर \(\mathrm{Ni}\) उत्प्रेरक की उपस्थिति में भाप से अभिक्रिया कर संश्लेषण गैस (सिनगैस, \(\mathrm{CO + H_2}\)) बनाते हैं:
+          \[\mathrm{CH_4(g) + H_2O(g) \xrightarrow{Ni,\;1270\,K} CO(g) + 3H_2(g)}\]
+          \(\mathrm{H_2}\) की लब्धि बढ़ाने के लिए, \(\mathrm{CO}\) को \(673\,\mathrm{K}\) पर आयरन क्रोमेट उत्प्रेरक की उपस्थिति में भाप से ऑक्सीकृत किया जाता है (<strong>भाप-अंगार गैस सृति अभिक्रिया</strong>):
+          \[\mathrm{CO(g) + H_2O(g) \xrightarrow{FeCrO_4,\;673\,K} CO_2(g) + H_2(g)}\]
+          इसके पश्चात् दाब के अंतर्गत जल या जलीय \(\mathrm{K_2CO_3}\)/सोडियम आर्सेनाइट द्वारा \(\mathrm{CO_2}\) को अवशोषित कर पृथक कर लिया जाता है।</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.2 भौतिक गुणधर्म एवं ऑर्थो/पैरा-हाइड्रोजन</h3>
+  <p>डाइहाइड्रोजन एक रंगहीन, गंधहीन, स्वादहीन, ज्वलनशील गैस है, जो जल में लगभग अविलेय है तथा सबसे हल्की ज्ञात गैस है (गलनांक \(13.96\,\mathrm{K}\), क्वथनांक \(20.39\,\mathrm{K}\))।</p>
+  <p><strong>ऑर्थो- और पैरा-हाइड्रोजन (नाभिकीय चक्रण समावयव):</strong> प्रत्येक प्रोटॉन का नाभिकीय चक्रण \(I = 1/2\) होने के कारण, \(\mathrm{H_2}\) अणु दो चक्रण-समावयवी रूपों में पाया जाता है:</p>
+  <ul>
+    <li><strong>ऑर्थो-हाइड्रोजन:</strong> समांतर नाभिकीय चक्रण (कुल नाभिकीय चक्रण \(I = 1\), त्रिक अवस्था, अपभ्रष्टता \(3\))।</li>
+    <li><strong>पैरा-हाइड्रोजन:</strong> प्रतिसमांतर नाभिकीय चक्रण (कुल नाभिकीय चक्रण \(I = 0\), एकक अवस्था, अपभ्रष्टता \(1\))।</li>
+  </ul>
+  <p>\(0\,\mathrm{K}\) पर, साम्यावस्था में हाइड्रोजन \(100\%\) पैरा-हाइड्रोजन होता है (निम्नतर घूर्णी मूल-अवस्था ऊर्जा, \(J=0\))। कमरे के ताप (\(298\,\mathrm{K}\)) तथा उससे ऊपर सांख्यिकीय अपभ्रष्टता प्रभावी हो जाती है, जिससे \(75\%\) ऑर्थो- तथा \(25\%\) पैरा-हाइड्रोजन का साम्य मिश्रण प्राप्त होता है। ऑर्थो- और पैरा-\(\mathrm{H_2}\) के रासायनिक गुणधर्म समान होते हैं, किंतु ऊष्मीय चालकता, विशिष्ट ऊष्मा और क्वथनांक में थोड़ा अंतर होता है।</p>
+
+  <h3>2.3 रासायनिक गुणधर्म एवं उपयोग</h3>
+  <p>अत्यधिक \(\mathrm{H-H}\) बंध वियोजन एन्थैल्पी (\(435.88\,\mathrm{kJ\,mol^{-1}}\)) के कारण \(\mathrm{H_2}\) कमरे के ताप पर गतिक रूप से निष्क्रिय होता है और अभिक्रिया हेतु उच्च ताप, पराबैंगनी प्रकाश या उत्प्रेरकों (\(\mathrm{Pt}, \mathrm{Pd}, \mathrm{Ni}\)) की आवश्यकता होती है:</p>
+  <ul>
+    <li><strong>हैलोजनों के साथ:</strong> \(\mathrm{H_2(g) + X_2(g) \to 2HX(g)}\)। अभिक्रियाशीलता क्रम: \(\mathrm{F_2}\) (अंधेरे में भी विस्फोटक अभिक्रिया) \(&gt; \mathrm{Cl_2}\) (प्रकाश-रासायनिक) \(&gt; \mathrm{Br_2}\) (तापन) \(&gt; \mathrm{I_2}\) (उत्प्रेरक + तापन, उत्क्रमणीय)।</li>
+    <li><strong>डाइऑक्सीजन एवं डाइनाइट्रोजन के साथ:</strong> \(\mathrm{2H_2 + O_2 \xrightarrow{\Delta} 2H_2O}\) (प्रति मोल \(\mathrm{H_2O(l)}\) हेतु \(\Delta H^\circ = -285.8\,\mathrm{kJ\,mol^{-1}}\)); \(\mathrm{N_2 + 3H_2 \rightleftharpoons 2NH_3}\) (हैबर प्रक्रम: \(673\,\mathrm{K}\), \(200\,\mathrm{atm}\), \(\mathrm{K_2O}/\mathrm{Al_2O_3}\) वर्धक युक्त \(\mathrm{Fe}\) उत्प्रेरक)।</li>
+    <li><strong>धातुओं एवं धातु ऑक्साइडों के साथ:</strong> वर्ग 1/2 की धातुओं से लवणमय हाइड्राइड बनाता है; कम विद्युत-धनात्मक धातुओं के ऑक्साइडों (\(\mathrm{CuO}, \mathrm{Fe_3O_4}\)) को धातुओं में अपचयित करता है, परंतु \(\mathrm{Al_2O_3}\) या क्षार/क्षारीय मृदा धातु ऑक्साइडों को अपचयित नहीं कर सकता।</li>
+    <li><strong>कार्बनिक यौगिकों के साथ:</strong> \(\mathrm{Ni}\) उत्प्रेरक पर वनस्पति तेलों का उत्प्रेरकी हाइड्रोजनीकरण (वनस्पति घी); ऐल्कीनों का ऐल्डिहाइडों में हाइड्रोफॉर्मिलीकरण (\(\mathrm{RCH=CH_2 + CO + H_2 \to RCH_2CH_2CHO}\))।</li>
+    <li><strong>उपयोग:</strong> \(\mathrm{NH_3}\), \(\mathrm{CH_3OH}\) (\(\mathrm{CO + 2H_2 \xrightarrow{Co} CH_3OH}\)), \(\mathrm{HCl}\) का संश्लेषण, धातु काटने/वेल्डिंग हेतु ऑक्सी-हाइड्रोजन टॉर्च (\(\sim 4000\,\mathrm{K}\)), तथा रॉकेट ईंधन के रूप में द्रव \(\mathrm{H_2}\)।</li>
+  </ul>
+</section>
+
+<!-- WORKED EXAMPLE 1 -->
+<article class="lang-block-en example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+  <span class="lang-tag lang-tag-en">English — Worked Example</span>
+  <h3>Worked Example 1: Stoichiometry of Dihydrogen Preparation and Kinetic Isotope Effect</h3>
+  <p><strong>Problem:</strong> A mixture contains \(5.4\,\mathrm{g}\) of aluminium (\(\mathrm{Al} = 27\,\mathrm{g\,mol^{-1}}\)) and \(6.5\,\mathrm{g}\) of zinc (\(\mathrm{Zn} = 65\,\mathrm{g\,mol^{-1}}\)). The \(\mathrm{Al}\) is treated completely with excess aqueous \(\mathrm{NaOH}\), while the \(\mathrm{Zn}\) is treated completely with excess dilute \(\mathrm{HCl}\). Assuming ideal gas behaviour at STP (\(0\,^\circ\mathrm{C}\), \(1\,\mathrm{atm}\), molar volume \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)), calculate the total volume of \(\mathrm{H_2}\) gas evolved. Also explain why replacing \(\mathrm{HCl}\) with \(\mathrm{DCl}\) in \(\mathrm{D_2O}\) slows the zinc dissolution rate.</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li>Moles of \(\mathrm{Al} = \dfrac{5.4\,\mathrm{g}}{27\,\mathrm{g\,mol^{-1}}} = 0.20\,\mathrm{mol}\). From \(\mathrm{2Al + 2NaOH + 2H_2O \to 2NaAlO_2 + 3H_2}\):
+      \[n_{\mathrm{H_2},\,1} = \frac{3}{2} \times 0.20\,\mathrm{mol} = 0.30\,\mathrm{mol}\]
+    </li>
+    <li>Moles of \(\mathrm{Zn} = \dfrac{6.5\,\mathrm{g}}{65\,\mathrm{g\,mol^{-1}}} = 0.10\,\mathrm{mol}\). From \(\mathrm{Zn + 2HCl \to ZnCl_2 + H_2}\):
+      \[n_{\mathrm{H_2},\,2} = 1 \times 0.10\,\mathrm{mol} = 0.10\,\mathrm{mol}\]
+    </li>
+    <li>Total moles of \(\mathrm{H_2} = 0.30 + 0.10 = 0.40\,\mathrm{mol}\). Total volume at STP:
+      \[V = 0.40\,\mathrm{mol} \times 22.4\,\mathrm{L\,mol^{-1}} = 8.96\,\mathrm{L}\]
+    </li>
+    <li><strong>Isotope Effect:</strong> In \(\mathrm{DCl}/\mathrm{D_2O}\), \(\mathrm{O-D}\) and \(\mathrm{D-D}\) bonds have lower zero-point vibrational energy than \(\mathrm{O-H}\) and \(\mathrm{H-H}\) bonds because \(\mathrm{D}\) is twice as heavy as \(\mathrm{H}\). Consequently, breaking the \(\mathrm{O-D}\) bond in the rate-determining step requires a higher activation energy, reducing the reaction rate.</li>
+  </ol>
+</article>
+
+<article class="lang-block-hi example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi" lang="hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण</span>
+  <h3>हल किया गया उदाहरण 1: डाइहाइड्रोजन निर्माण की रससमीकरणमिति एवं गतिक समस्थानिक प्रभाव</h3>
+  <p><strong>प्रश्न:</strong> एक मिश्रण में \(5.4\,\mathrm{g}\) ऐलुमिनियम (\(\mathrm{Al} = 27\,\mathrm{g\,mol^{-1}}\)) तथा \(6.5\,\mathrm{g}\) जिंक (\(\mathrm{Zn} = 65\,\mathrm{g\,mol^{-1}}\)) है। \(\mathrm{Al}\) की पूर्ण अभिक्रिया आधिक्य जलीय \(\mathrm{NaOH}\) से कराई जाती है, जबकि \(\mathrm{Zn}\) की पूर्ण अभिक्रिया आधिक्य तनु \(\mathrm{HCl}\) से कराई जाती है। STP (\(0\,^\circ\mathrm{C}\), \(1\,\mathrm{atm}\), मोलर आयतन \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) पर आदर्श गैस व्यवहार मानते हुए, मुक्त हुई \(\mathrm{H_2}\) गैस का कुल आयतन ज्ञात कीजिए। यह भी समझाइए कि \(\mathrm{HCl}\) के स्थान पर \(\mathrm{D_2O}\) में \(\mathrm{DCl}\) लेने पर जिंक के घुलने की दर कम क्यों हो जाती है।</p>
+  <p><strong>हल:</strong></p>
+  <ol>
+    <li>\(\mathrm{Al}\) के मोल \(= \dfrac{5.4\,\mathrm{g}}{27\,\mathrm{g\,mol^{-1}}} = 0.20\,\mathrm{mol}\)। समीकरण \(\mathrm{2Al + 2NaOH + 2H_2O \to 2NaAlO_2 + 3H_2}\) से:
+      \[n_{\mathrm{H_2},\,1} = \frac{3}{2} \times 0.20\,\mathrm{mol} = 0.30\,\mathrm{mol}\]
+    </li>
+    <li>\(\mathrm{Zn}\) के मोल \(= \dfrac{6.5\,\mathrm{g}}{65\,\mathrm{g\,mol^{-1}}} = 0.10\,\mathrm{mol}\)। समीकरण \(\mathrm{Zn + 2HCl \to ZnCl_2 + H_2}\) से:
+      \[n_{\mathrm{H_2},\,2} = 1 \times 0.10\,\mathrm{mol} = 0.10\,\mathrm{mol}\]
+    </li>
+    <li>\(\mathrm{H_2}\) के कुल मोल \(= 0.30 + 0.10 = 0.40\,\mathrm{mol}\)। STP पर कुल आयतन:
+      \[V = 0.40\,\mathrm{mol} \times 22.4\,\mathrm{L\,mol^{-1}} = 8.96\,\mathrm{L}\]
+    </li>
+    <li><strong>समस्थानिक प्रभाव:</strong> \(\mathrm{DCl}/\mathrm{D_2O}\) में, \(\mathrm{D}\) का द्रव्यमान \(\mathrm{H}\) से दोगुना होने के कारण \(\mathrm{O-D}\) और \(\mathrm{D-D}\) बंधों की शून्य-बिंदु कंपन ऊर्जा \(\mathrm{O-H}\) और \(\mathrm{H-H}\) बंधों से कम होती है। फलस्वरूप वेग-निर्धारक पद में \(\mathrm{O-D}\) बंध तोड़ने के लिए अधिक सक्रियण ऊर्जा की आवश्यकता होती है, जिससे अभिक्रिया वेग घट जाता है।</li>
+  </ol>
+</article>
+
+<!-- SECTION 3: CONCEPT 3 -->
+<h2>3. Hydrides: Ionic, Covalent &amp; Interstitial / हाइड्राइड: आयनिक, सहसंयोजक एवं अंतराकाशी</h2>
+
+<section class="lang-block-en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+  <span class="lang-tag lang-tag-en">English</span>
+  <p>Binary compounds of hydrogen with other elements (excluding noble gases) are called <strong>hydrides</strong> (\(\mathrm{EH}_x\)). Based on bonding and electronic structure, they fall into three classes:</p>
+
+  <h3>3.1 Ionic (Saline) Hydrides</h3>
+  <ul>
+    <li><strong>Composition:</strong> Formed by most \(s\)-block elements (Group 1 and Group 2, except \(\mathrm{Be}\) and \(\mathrm{Mg}\) which form polymeric covalent hydrides).</li>
+    <li><strong>Properties:</strong> Crystalline, non-volatile, non-conducting solids in the solid state, but conduct electricity in the molten state, liberating \(\mathrm{H_2}\) at the <strong>anode</strong> (\(\mathrm{2H^-(melt) \to H_2(g) + 2e^-}\))—confirming the presence of \(\mathrm{H}^-\).</li>
+    <li><strong>Reactivity:</strong> Vigorous/violent reaction with water and protic solvents to liberate \(\mathrm{H_2}\): \(\mathrm{NaH(s) + H_2O(l) \to NaOH(aq) + H_2(g)}\). Lithium hydride (\(\mathrm{LiH}\)) is unreactive toward \(\mathrm{O_2}\) and \(\mathrm{Cl_2}\) at moderate temperatures and is used to synthesize complex hydrides such as \(\mathrm{LiAlH_4}\) (\(\mathrm{4LiH + AlCl_3 \to LiAlH_4 + 3LiCl}\)) and \(\mathrm{NaBH_4}\).</li>
+    <li><strong>Thermal Stability:</strong> Decreases down the group as lattice enthalpy decreases with increasing cation size: \(\mathrm{LiH &gt; NaH &gt; KH &gt; RbH &gt; CsH}\).</li>
+  </ul>
+
+  <h3>3.2 Covalent (Molecular) Hydrides</h3>
+  <p>Formed mainly by \(p\)-block elements (plus \(\mathrm{BeH_2}, \mathrm{MgH_2}\)), further subdivided by electron count around the central atom:</p>
+  <ul>
+    <li><strong>Electron-Deficient Hydrides (Group 13, plus polymeric \(\mathrm{BeH_2}, \mathrm{MgH_2}\)):</strong> Have fewer than \(8\) valence electrons around the central atom in the monomer; they oligomerize or polymerize via <strong>3-centre 2-electron (3c–2e) banana bonds</strong> (e.g., diborane \(\mathrm{B_2H_6}\), polymeric \((\mathrm{BeH_2})_n\), \((\mathrm{AlH_3})_n\)) and act as Lewis acids.</li>
+    <li><strong>Electron-Precise Hydrides (Group 14):</strong> Exact octet around the central atom (\(\mathrm{CH_4}, \mathrm{SiH_4}, \mathrm{GeH_4}\)), tetrahedral geometry (\(sp^3\)), neither Lewis acids nor Lewis bases (except \(\mathrm{SiH_4}\) can expand octet with strong nucleophiles).</li>
+    <li><strong>Electron-Rich Hydrides (Groups 15, 16, 17):</strong> Possess \(1, 2,\) or \(3\) lone pairs (\(\mathrm{NH_3}, \mathrm{H_2O}, \mathrm{HF}\)) and act as Lewis bases. Intermolecular hydrogen bonding gives \(\mathrm{NH_3}, \mathrm{H_2O},\) and \(\mathrm{HF}\) anomalously high boiling points compared to heavier congeners.</li>
+  </ul>
+
+  <h3>3.3 Metallic (Interstitial / Non-Stoichiometric) Hydrides</h3>
+  <ul>
+    <li><strong>Composition &amp; Hydride Gap:</strong> Formed by many \(d\)-block and \(f\)-block elements (e.g., \(\mathrm{LaH_{2.87}}, \mathrm{YbH_{2.55}}, \mathrm{TiH_{1.5\text{–}1.8}}, \mathrm{ZrH_{1.3\text{–}1.75}}\)). Metals of Groups 7, 8, and 9 do not form hydrides; in Group 6, only \(\mathrm{Cr}\) forms \(\mathrm{CrH}\). This region is known as the <strong>hydride gap</strong>.</li>
+    <li><strong>Properties:</strong> Historically termed "interstitial" because \(\mathrm{H}\) atoms occupy tetrahedral/octahedral voids of the metal lattice, causing lattice expansion and lower density than the parent metal. They retain metallic lustre and electrical conductivity (often slightly lower than the parent metal) and exhibit non-stoichiometric compositions. Metals like \(\mathrm{Pd}\) and \(\mathrm{Pt}\) absorb huge volumes of \(\mathrm{H_2}\) reversibly, making them useful for hydrogen storage and catalytic hydrogenation.</li>
+  </ul>
+</section>
+
+<section class="lang-block-hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <p>उत्कृष्ट गैसों को छोड़कर अन्य तत्वों के साथ हाइड्रोजन के द्विअंगी यौगिकों को <strong>हाइड्राइड</strong> (\(\mathrm{EH}_x\)) कहते हैं। आबंधन और इलेक्ट्रॉनिक संरचना के आधार पर ये तीन वर्गों में विभाजित हैं:</p>
+
+  <h3>3.1 आयनिक (लवणमय) हाइड्राइड</h3>
+  <ul>
+    <li><strong>संघटन:</strong> अधिकांश \(s\)-ब्लॉक तत्वों द्वारा निर्मित (\(\mathrm{Be}\) और \(\mathrm{Mg}\) को छोड़कर, जो बहुलक सहसंयोजक हाइड्राइड बनाते हैं)।</li>
+    <li><strong>गुणधर्म:</strong> क्रिस्टलीय, अवाष्पशील तथा ठोस अवस्था में विद्युत के कुचालक, किंतु गलित अवस्था में विद्युत का चालन करते हैं और <strong>ऐनोड</strong> पर \(\mathrm{H_2}\) मुक्त करते हैं (\(\mathrm{2H^-(melt) \to H_2(g) + 2e^-}\)), जो \(\mathrm{H}^-\) की उपस्थिति की पुष्टि करता है।</li>
+    <li><strong>अभिक्रियाशीलता:</strong> जल और प्रोटिक विलायकों से तीव्र अभिक्रिया कर \(\mathrm{H_2}\) मुक्त करते हैं: \(\mathrm{NaH(s) + H_2O(l) \to NaOH(aq) + H_2(g)}\)। लिथियम हाइड्राइड (\(\mathrm{LiH}\)) सामान्य ताप पर \(\mathrm{O_2}\) व \(\mathrm{Cl_2}\) से अभिक्रिया नहीं करता तथा \(\mathrm{LiAlH_4}\) (\(\mathrm{4LiH + AlCl_3 \to LiAlH_4 + 3LiCl}\)) और \(\mathrm{NaBH_4}\) जैसे जटिल हाइड्राइडों के संश्लेषण में प्रयुक्त होता है।</li>
+    <li><strong>तापीय स्थायित्व:</strong> धनायन का आकार बढ़ने पर जालक एन्थैल्पी घटने से वर्ग में नीचे जाने पर घटता है: \(\mathrm{LiH &gt; NaH &gt; KH &gt; RbH &gt; CsH}\)।</li>
+  </ul>
+
+  <h3>3.2 सहसंयोजक (आण्विक) हाइड्राइड</h3>
+  <p>मुख्यतः \(p\)-ब्लॉक तत्वों (तथा \(\mathrm{BeH_2}, \mathrm{MgH_2}\)) द्वारा निर्मित, जिन्हें केंद्रीय परमाणु के चारों ओर इलेक्ट्रॉनों की संख्या के आधार पर तीन उपवर्गों में बाँटा जाता है:</p>
+  <ul>
+    <li><strong>इलेक्ट्रॉन-न्यून हाइड्राइड (वर्ग 13, तथा बहुलक \(\mathrm{BeH_2}, \mathrm{MgH_2}\)):</strong> एकलक में केंद्रीय परमाणु के चारों ओर \(8\) से कम संयोजी इलेक्ट्रॉन होते हैं; ये <strong>3-केंद्र 2-इलेक्ट्रॉन (3c–2e) सेतु बंधों</strong> द्वारा द्विलक या बहुलक बनाते हैं (जैसे डाइबोरेन \(\mathrm{B_2H_6}\), बहुलक \((\mathrm{BeH_2})_n\), \((\mathrm{AlH_3})_n\)) और लूइस अम्ल की भाँति व्यवहार करते हैं।</li>
+    <li><strong>इलेक्ट्रॉन-परिपूर्ण हाइड्राइड (वर्ग 14):</strong> केंद्रीय परमाणु का अष्टक पूर्ण होता है (\(\mathrm{CH_4}, \mathrm{SiH_4}, \mathrm{GeH_4}\)), चतुष्फलकीय ज्यामिति (\(sp^3\)), ये न लूइस अम्ल हैं न लूइस क्षार (अपवाद: \(\mathrm{SiH_4}\) प्रबल नाभिकस्नेही से अष्टक विस्तार कर सकता है)।</li>
+    <li><strong>इलेक्ट्रॉन-समृद्ध हाइड्राइड (वर्ग 15, 16, 17):</strong> इनमें \(1, 2,\) या \(3\) एकाकी इलेक्ट्रॉन युग्म होते हैं (\(\mathrm{NH_3}, \mathrm{H_2O}, \mathrm{HF}\)) और ये लूइस क्षार की भाँति कार्य करते हैं। अंतरा-आण्विक हाइड्रोजन आबंधन के कारण \(\mathrm{NH_3}, \mathrm{H_2O},\) और \(\mathrm{HF}\) के क्वथनांक अपने भारी समजातों की तुलना में असामान्य रूप से उच्च होते हैं।</li>
+  </ul>
+
+  <h3>3.3 धात्विक (अंतराकाशी / अरससमीकरणमितीय) हाइड्राइड</h3>
+  <ul>
+    <li><strong>संघटन एवं हाइड्राइड अंतराल:</strong> अनेक \(d\)-ब्लॉक और \(f\)-ब्लॉक तत्वों द्वारा निर्मित (जैसे \(\mathrm{LaH_{2.87}}, \mathrm{YbH_{2.55}}, \mathrm{TiH_{1.5\text{–}1.8}}, \mathrm{ZrH_{1.3\text{–}1.75}}\))। वर्ग 7, 8 और 9 की धातुएँ हाइड्राइड नहीं बनातीं; वर्ग 6 में केवल \(\mathrm{Cr}\) ही \(\mathrm{CrH}\) बनाता है। इस क्षेत्र को <strong>हाइड्राइड अंतराल (hydride gap)</strong> कहते हैं।</li>
+    <li><strong>गुणधर्म:</strong> इन्हें ऐतिहासिक रूप से "अंतराकाशी" कहा जाता है क्योंकि \(\mathrm{H}\) परमाणु धातु जालक की चतुष्फलकीय/अष्टफलकीय रिक्तियों में प्रवेश कर जाते हैं, जिससे जालक का प्रसार होता है और घनत्व मूल धातु से कम हो जाता है। इनमें धात्विक चमक तथा विद्युत चालकता बनी रहती है (मूल धातु से कुछ कम) और इनका संघटन अरससमीकरणमितीय होता है। \(\mathrm{Pd}\) व \(\mathrm{Pt}\) जैसी धातुएँ उत्क्रमणीय रूप से विशाल आयतन में \(\mathrm{H_2}\) अवशोषित करती हैं, अतः हाइड्रोजन भंडारण और उत्प्रेरकी हाइड्रोजनीकरण में उपयोगी हैं।</li>
+  </ul>
+</section>
+
+<!-- WORKED EXAMPLE 2 -->
+<article class="lang-block-en example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+  <span class="lang-tag lang-tag-en">English — Worked Example</span>
+  <h3>Worked Example 2: Comparing Hydride Classes via Hydrolysis and Structure</h3>
+  <p><strong>Problem:</strong> Three solid hydrides—\(A\) (\(\mathrm{CaH_2}\)), \(B\) (\(\mathrm{B_2H_6}\) at low temperature, gas at \(298\,\mathrm{K}\)), and \(C\) (\(\mathrm{TiH_{1.6}}\))—are examined. (a) Identify the bonding class of each. (b) Calculate the moles of \(\mathrm{H_2}\) gas liberated when \(1\,\mathrm{mol}\) of \(\mathrm{CaH_2}\) and \(0.5\,\mathrm{mol}\) of \(\mathrm{B_2H_6}\) are each separately treated with excess water. (c) State why \(\mathrm{TiH_{1.6}}\) has a lower density than pure titanium metal.</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li><strong>Classification:</strong> \(\mathrm{CaH_2}\) is an ionic (saline) hydride; \(\mathrm{B_2H_6}\) is an electron-deficient covalent hydride containing two 3c–2e \(\mathrm{B-H-B}\) bridges; \(\mathrm{TiH_{1.6}}\) is a metallic (interstitial, non-stoichiometric) hydride.</li>
+    <li><strong>Hydrolysis Stoichiometry:</strong>
+      <ul>
+        <li>\(\mathrm{CaH_2(s) + 2H_2O(l) \to Ca(OH)_2(aq) + 2H_2(g)}\). Thus, \(1\,\mathrm{mol}\) of \(\mathrm{CaH_2}\) liberates \(2\,\mathrm{mol}\) of \(\mathrm{H_2}\).</li>
+        <li>\(\mathrm{B_2H_6(g) + 6H_2O(l) \to 2H_3BO_3(aq) + 6H_2(g)}\). Thus, \(0.5\,\mathrm{mol}\) of \(\mathrm{B_2H_6}\) liberates \(0.5 \times 6 = 3\,\mathrm{mol}\) of \(\mathrm{H_2}\).</li>
+      </ul>
+    </li>
+    <li><strong>Density of \(\mathrm{TiH_{1.6}}\):</strong> Incorporation of \(\mathrm{H}\) atoms into the interstitial voids of the \(\mathrm{Ti}\) lattice expands the unit-cell volume disproportionately more than the tiny mass added by hydrogen (\(1.6\,\mathrm{g}\) per mol \(\mathrm{Ti}\)), lowering the overall mass-to-volume ratio (density).</li>
+  </ol>
+</article>
+
+<article class="lang-block-hi example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi" lang="hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण</span>
+  <h3>हल किया गया उदाहरण 2: जल-अपघटन एवं संरचना द्वारा हाइड्राइड वर्गों की तुलना</h3>
+  <p><strong>प्रश्न:</strong> तीन हाइड्राइडों—\(A\) (\(\mathrm{CaH_2}\)), \(B\) (\(\mathrm{B_2H_6}\), निम्न ताप पर ठोस, \(298\,\mathrm{K}\) पर गैस), तथा \(C\) (\(\mathrm{TiH_{1.6}}\))—का अध्ययन किया जाता है। (a) प्रत्येक के आबंधन वर्ग की पहचान कीजिए। (b) \(1\,\mathrm{mol}\) \(\mathrm{CaH_2}\) और \(0.5\,\mathrm{mol}\) \(\mathrm{B_2H_6}\) को अलग-अलग आधिक्य जल से अभिकृत करने पर मुक्त \(\mathrm{H_2}\) गैस के मोलों की गणना कीजिए। (c) बताइए कि \(\mathrm{TiH_{1.6}}\) का घनत्व शुद्ध टाइटेनियम धातु से कम क्यों होता है।</p>
+  <p><strong>हल:</strong></p>
+  <ol>
+    <li><strong>वर्गीकरण:</strong> \(\mathrm{CaH_2}\) एक आयनिक (लवणमय) हाइड्राइड है; \(\mathrm{B_2H_6}\) एक इलेक्ट्रॉन-न्यून सहसंयोजक हाइड्राइड है जिसमें दो 3c–2e \(\mathrm{B-H-B}\) सेतु बंध होते हैं; \(\mathrm{TiH_{1.6}}\) एक धात्विक (अंतराकाशी, अरससमीकरणमितीय) हाइड्राइड है।</li>
+    <li><strong>जल-अपघटन रससमीकरणमिति:</strong>
+      <ul>
+        <li>\(\mathrm{CaH_2(s) + 2H_2O(l) \to Ca(OH)_2(aq) + 2H_2(g)}\)। अतः \(1\,\mathrm{mol}\) \(\mathrm{CaH_2}\) से \(2\,\mathrm{mol}\) \(\mathrm{H_2}\) मुक्त होती है।</li>
+        <li>\(\mathrm{B_2H_6(g) + 6H_2O(l) \to 2H_3BO_3(aq) + 6H_2(g)}\)। अतः \(0.5\,\mathrm{mol}\) \(\mathrm{B_2H_6}\) से \(0.5 \times 6 = 3\,\mathrm{mol}\) \(\mathrm{H_2}\) मुक्त होती है।</li>
+      </ul>
+    </li>
+    <li><strong>\(\mathrm{TiH_{1.6}}\) का घनत्व:</strong> \(\mathrm{Ti}\) जालक की अंतराकाशी रिक्तियों में \(\mathrm{H}\) परमाणुओं के प्रवेश से एकक कोष्ठिका के आयतन में वृद्धि, हाइड्रोजन द्वारा जोड़े गए सूक्ष्म द्रव्यमान (\(1.6\,\mathrm{g}\) प्रति मोल \(\mathrm{Ti}\)) की तुलना में अधिक होती है, जिससे समग्र द्रव्यमान-आयतन अनुपात (घनत्व) घट जाता है।</li>
+  </ol>
+</article>
+
+<!-- SECTION 4: CONCEPT 4 -->
+<h2>4. Physical &amp; Chemical Properties of Water and Heavy Water / जल एवं भारी जल के भौतिक व रासायनिक गुणधर्म</h2>
+
+<section class="lang-block-en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-en">English</span>
+  <h3>4.1 Structure of Water and Ice</h3>
+  <p>In the gas phase, \(\mathrm{H_2O}\) is a bent molecule with \(sp^3\) hybridized oxygen, an \(\mathrm{H-O-H}\) bond angle of \(104.5^\circ\), and an \(\mathrm{O-H}\) bond length of \(95.7\,\mathrm{pm}\). Because of strong intermolecular hydrogen bonding, water has anomalously high freezing point (\(273.15\,\mathrm{K}\)), boiling point (\(373.15\,\mathrm{K}\)), enthalpy of vaporization, and specific heat capacity.</p>
+  <p><strong>Structure of Ice:</strong> At atmospheric pressure, ice crystallizes in a hexagonal form where each oxygen atom is tetrahedrally surrounded by four other oxygen atoms at a distance of \(276\,\mathrm{pm}\)—two via covalent \(\mathrm{O-H}\) bonds and two via hydrogen bonds. This creates an open, cage-like lattice with large empty spaces. Consequently, ice has a lower density (\(0.917\,\mathrm{g\,cm^{-3}}\) at \(0\,^\circ\mathrm{C}\)) than liquid water (\(1.000\,\mathrm{g\,cm^{-3}}\) at \(4\,^\circ\mathrm{C}\)), so ice floats on water. Upon melting, some H-bonds break and molecules pack more closely, causing density to increase until \(4\,^\circ\mathrm{C}\) (\(277\,\mathrm{K}\)), above which thermal expansion dominates.</p>
+
+  <div class="svg-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="100%" height="auto" role="img" aria-label="Tetrahedral hydrogen bonding in ice">
+      <rect x="0" y="0" width="520" height="220" fill="#F8FAFC" rx="6"/>
+      <!-- Central O -->
+      <circle cx="260" cy="110" r="18" fill="#2563EB"/>
+      <text x="260" y="115" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">O</text>
+      <!-- Covalent H1 (top-left) -->
+      <line x1="246" y1="98" x2="210" y2="68" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="202" cy="61" r="10" fill="#0D9488"/>
+      <text x="202" y="65" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <!-- H-bond to O1 -->
+      <line x1="194" y1="54" x2="152" y2="26" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="140" cy="20" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="140" y="25" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <!-- Covalent H2 (top-right) -->
+      <line x1="274" y1="98" x2="310" y2="68" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="318" cy="61" r="10" fill="#0D9488"/>
+      <text x="318" y="65" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <!-- H-bond to O2 -->
+      <line x1="326" y1="54" x2="368" y2="26" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="380" cy="20" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="380" y="25" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <!-- H-bond from bottom-left H to Central O -->
+      <line x1="246" y1="122" x2="208" y2="152" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="198" cy="160" r="10" fill="#0D9488"/>
+      <text x="198" y="164" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <line x1="189" y1="167" x2="152" y2="192" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="140" cy="198" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="140" y="203" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <!-- H-bond from bottom-right H to Central O -->
+      <line x1="274" y1="122" x2="312" y2="152" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="322" cy="160" r="10" fill="#0D9488"/>
+      <text x="322" y="164" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <line x1="331" y1="167" x2="368" y2="192" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="380" cy="198" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="380" y="203" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <!-- Legend -->
+      <line x1="20" y1="95" x2="50" y2="95" stroke="#1E293B" stroke-width="3"/>
+      <text x="56" y="99" fill="#1E293B" font-family="sans-serif" font-size="11">Covalent O–H</text>
+      <line x1="20" y1="118" x2="50" y2="118" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <text x="56" y="122" fill="#1E293B" font-family="sans-serif" font-size="11">H-bond (O···H)</text>
+      <text x="410" y="114" fill="#1E293B" font-family="sans-serif" font-size="11">O···O = 276 pm</text>
+    </svg>
+    <div class="svg-caption">Tetrahedral 4-coordination of each water molecule in hexagonal ice, creating an open cage structure.</div>
+  </div>
+
+  <h3>4.2 Chemical Properties of Water</h3>
+  <ul>
+    <li><strong>Amphoteric Nature:</strong> Acts as a Brønsted acid with \(\mathrm{NH_3}\) (\(\mathrm{H_2O + NH_3 \rightleftharpoons OH^- + NH_4^+}\)) and as a Brønsted base with \(\mathrm{H_2S}\) (\(\mathrm{H_2O + H_2S \rightleftharpoons H_3O^+ + HS^-}\)), and undergoes autoprotolysis: \(\mathrm{2H_2O \rightleftharpoons H_3O^+ + OH^-}\) (\(K_w = 1.0 \times 10^{-14}\) at \(298\,\mathrm{K}\)).</li>
+    <li><strong>Redox Reactions:</strong> Reduced to \(\mathrm{H_2}\) by highly electropositive metals (\(\mathrm{2Na + 2H_2O \to 2NaOH + H_2}\)); oxidized to \(\mathrm{O_2}\) by \(\mathrm{F_2}\) (\(\mathrm{2F_2 + 2H_2O \to 4H^+ + 4F^- + O_2}\)) and during photosynthesis.</li>
+    <li><strong>Hydrolysis &amp; Hydration:</strong> High dielectric constant (\(\varepsilon_r \approx 78.4\) at \(298\,\mathrm{K}\)) makes it an excellent ionizing solvent. Hydrolyzes covalent halides and nitrides (\(\mathrm{P_4O_{10} + 6H_2O \to 4H_3PO_4}\); \(\mathrm{SiCl_4 + 2H_2O \to SiO_2 + 4HCl}\); \(\mathrm{Li_3N + 3H_2O \to 3LiOH + NH_3}\)) and forms coordinated, interstitial, and H-bonded hydrates (e.g., in \(\mathrm{CuSO_4\cdot 5H_2O}\), four \(\mathrm{H_2O}\) are coordinated to \(\mathrm{Cu^{2+}}\) and the fifth is H-bonded).</li>
+  </ul>
+
+  <h3>4.3 Hard and Soft Water</h3>
+  <p>Water containing dissolved \(\mathrm{Ca^{2+}}\) and \(\mathrm{Mg^{2+}}\) salts is <strong>hard water</strong>; it forms insoluble scum with soap (\(\mathrm{2C_{17}H_{35}COONa + Ca^{2+} \to (C_{17}H_{35}COO)_2Ca\downarrow + 2Na^+}\)).</p>
+  <ul>
+    <li><strong>Temporary Hardness:</strong> Due to bicarbonates \(\mathrm{Ca(HCO_3)_2}\) and \(\mathrm{Mg(HCO_3)_2}\). Removed by:
+      <ul>
+        <li><em>Boiling:</em> \(\mathrm{Ca(HCO_3)_2 \xrightarrow{\Delta} CaCO_3\downarrow + H_2O + CO_2\uparrow}\); \(\mathrm{Mg(HCO_3)_2 \xrightarrow{\Delta} Mg(OH)_2\downarrow + 2CO_2\uparrow}\) (note \(\mathrm{Mg(OH)_2}\) precipitates because its \(K_{sp}\) is lower than \(\mathrm{MgCO_3}\)).</li>
+        <li><em>Clark's Method</em> (calculated amount of slaked lime \(\mathrm{Ca(OH)_2}\)): \(\mathrm{Ca(HCO_3)_2 + Ca(OH)_2 \to 2CaCO_3\downarrow + 2H_2O}\); \(\mathrm{Mg(HCO_3)_2 + 2Ca(OH)_2 \to 2CaCO_3\downarrow + Mg(OH)_2\downarrow + 2H_2O}\).</li>
+      </ul>
+    </li>
+    <li><strong>Permanent Hardness:</strong> Due to chlorides and sulphates (\(\mathrm{CaCl_2, MgCl_2, CaSO_4, MgSO_4}\)). Removed by:
+      <ul>
+        <li><em>Washing Soda (\(\mathrm{Na_2CO_3}\)):</em> Precipitates \(\mathrm{CaCO_3}\) and \(\mathrm{MgCO_3}\) (or basic magnesium carbonate).</li>
+        <li><em>Calgon's Method:</em> Sodium hexametaphosphate, \(\mathrm{Na_6P_6O_{18}}\) (written \(\mathrm{Na_2[Na_4(PO_3)_6]}\)), sequesters \(\mathrm{Ca^{2+}}/\mathrm{Mg^{2+}}\) into soluble anionic complexes \([\mathrm{Na_2Ca(PO_3)_6}]^{2-}\).</li>
+        <li><em>Ion-Exchange (Zeolite/Permutit, \(\mathrm{NaAlSiO_4}\)) &amp; Synthetic Resins:</em> Cation-exchange resins (\(\mathrm{R-SO_3H}\)) replace \(\mathrm{Ca^{2+}}/\mathrm{Mg^{2+}}\) with \(\mathrm{H^+}\), and anion-exchange resins (\(\mathrm{R-NH_3^+OH^-}\)) replace \(\mathrm{Cl^-}/\mathrm{SO_4^{2-}}\) with \(\mathrm{OH^-}\), yielding deionized water.</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="formula-box">
+    <strong>Degree of Hardness (in ppm of \(\mathrm{CaCO_3}\)):</strong>
+    \[\text{Hardness (ppm)} = \frac{\text{Mass of }\mathrm{CaCO_3}\text{ equivalent}}{\text{Mass of water sample}} \times 10^6 \quad\left(\text{where } 1\,\mathrm{mol\,Ca^{2+}/Mg^{2+}} \equiv 1\,\mathrm{mol\,CaCO_3} = 100\,\mathrm{g}\right)\]
+    <em>Note:</em> In pure symbolic form, if \(n\) moles of \(\mathrm{Ca^{2+}+Mg^{2+}}\) are present in \(W\,\mathrm{g}\) of water, then \(\mathrm{Hardness} = \dfrac{100\,n}{W}\times 10^6\,\mathrm{ppm}\).
+  </div>
+
+  <h3>4.4 Heavy Water (\(\mathrm{D_2O}\))</h3>
+  <p>Prepared by exhaustive electrolysis of water (since \(\mathrm{H_2}\) evolves faster at the cathode than \(\mathrm{D_2}\), \(\mathrm{D_2O}\) concentrates in the residual liquor) or as a by-product in fertilizer industries. Compared to \(\mathrm{H_2O}\), \(\mathrm{D_2O}\) has a higher m.p. (\(3.82\,^\circ\mathrm{C}\)), higher b.p. (\(101.42\,^\circ\mathrm{C}\)), higher density (\(1.106\,\mathrm{g\,cm^{-3}}\) at \(298\,\mathrm{K}\)), lower \(K_w\) (\(1.95 \times 10^{-15}\) at \(298\,\mathrm{K}\)), and slightly lower dielectric constant. It undergoes analogous reactions to \(\mathrm{H_2O}\) but at slower rates, producing deuterated compounds: \(\mathrm{CaC_2 + 2D_2O \to C_2D_2 + Ca(OD)_2}\), \(\mathrm{SO_3 + D_2O \to D_2SO_4}\), \(\mathrm{Al_4C_3 + 12D_2O \to 3CD_4 + 4Al(OD)_3}\). Its chief use is as a <strong>neutron moderator</strong> in nuclear reactors and in isotopic exchange studies.</p>
+</section>
+
+<section class="lang-block-hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <h3>4.1 जल एवं बर्फ की संरचना</h3>
+  <p>गैस प्रावस्था में, \(\mathrm{H_2O}\) एक कोणीय (bent) अणु है जिसमें ऑक्सीजन \(sp^3\) संकरित है, \(\mathrm{H-O-H}\) बंध कोण \(104.5^\circ\) तथा \(\mathrm{O-H}\) बंध लंबाई \(95.7\,\mathrm{pm}\) है। प्रबल अंतरा-आण्विक हाइड्रोजन आबंधन के कारण जल का हिमांक (\(273.15\,\mathrm{K}\)), क्वथनांक (\(373.15\,\mathrm{K}\)), वाष्पन एन्थैल्पी और विशिष्ट ऊष्मा धारिता असामान्य रूप से उच्च होते हैं।</p>
+  <p><strong>बर्फ की संरचना:</strong> वायुमंडलीय दाब पर, बर्फ षट्कोणीय रूप में क्रिस्टलित होती है जहाँ प्रत्येक ऑक्सीजन परमाणु \(276\,\mathrm{pm}\) की दूरी पर चार अन्य ऑक्सीजन परमाणुओं द्वारा चतुष्फलकीय रूप से घिरा रहता है—दो सहसंयोजक \(\mathrm{O-H}\) बंधों द्वारा और दो हाइड्रोजन बंधों द्वारा। इससे बड़े रिक्त स्थानों वाला एक खुला, पिंजरे जैसा जालक बनता है। परिणामस्वरूप बर्फ का घनत्व (\(0\,^\circ\mathrm{C}\) पर \(0.917\,\mathrm{g\,cm^{-3}}\)) द्रव जल (\(4\,^\circ\mathrm{C}\) पर \(1.000\,\mathrm{g\,cm^{-3}}\)) से कम होता है, इसलिए बर्फ जल पर तैरती है। पिघलने पर कुछ H-बंध टूटते हैं और अणु अधिक निकट आते हैं, जिससे \(4\,^\circ\mathrm{C}\) (\(277\,\mathrm{K}\)) तक घनत्व बढ़ता है; इसके ऊपर ऊष्मीय प्रसार प्रभावी हो जाता है।</p>
+
+  <div class="svg-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="100%" height="auto" role="img" aria-label="बर्फ में चतुष्फलकीय हाइड्रोजन आबंधन">
+      <rect x="0" y="0" width="520" height="220" fill="#F8FAFC" rx="6"/>
+      <circle cx="260" cy="110" r="18" fill="#2563EB"/>
+      <text x="260" y="115" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">O</text>
+      <line x1="246" y1="98" x2="210" y2="68" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="202" cy="61" r="10" fill="#0D9488"/>
+      <text x="202" y="65" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <line x1="194" y1="54" x2="152" y2="26" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="140" cy="20" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="140" y="25" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <line x1="274" y1="98" x2="310" y2="68" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="318" cy="61" r="10" fill="#0D9488"/>
+      <text x="318" y="65" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <line x1="326" y1="54" x2="368" y2="26" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="380" cy="20" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="380" y="25" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <line x1="246" y1="122" x2="208" y2="152" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="198" cy="160" r="10" fill="#0D9488"/>
+      <text x="198" y="164" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <line x1="189" y1="167" x2="152" y2="192" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="140" cy="198" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="140" y="203" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <line x1="274" y1="122" x2="312" y2="152" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <circle cx="322" cy="160" r="10" fill="#0D9488"/>
+      <text x="322" y="164" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">H</text>
+      <line x1="331" y1="167" x2="368" y2="192" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="380" cy="198" r="14" fill="#2563EB" opacity="0.8"/>
+      <text x="380" y="203" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">O</text>
+      <line x1="16" y1="95" x2="46" y2="95" stroke="#1E293B" stroke-width="3"/>
+      <text x="52" y="99" fill="#1E293B" font-family="sans-serif" font-size="11">सहसंयोजक O–H</text>
+      <line x1="16" y1="118" x2="46" y2="118" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <text x="52" y="122" fill="#1E293B" font-family="sans-serif" font-size="11">H-बंध (O···H)</text>
+      <text x="410" y="114" fill="#1E293B" font-family="sans-serif" font-size="11">O···O = 276 pm</text>
+    </svg>
+    <div class="svg-caption">षट्कोणीय बर्फ में प्रत्येक जल अणु का चतुष्फलकीय 4-उपसहसंयोजन, जो एक खुली पिंजरे जैसी संरचना बनाता है।</div>
+  </div>
+
+  <h3>4.2 जल के रासायनिक गुणधर्म</h3>
+  <ul>
+    <li><strong>उभयधर्मी प्रकृति:</strong> \(\mathrm{NH_3}\) के साथ ब्रॉन्स्टेड अम्ल (\(\mathrm{H_2O + NH_3 \rightleftharpoons OH^- + NH_4^+}\)) तथा \(\mathrm{H_2S}\) के साथ ब्रॉन्स्टेड क्षार (\(\mathrm{H_2O + H_2S \rightleftharpoons H_3O^+ + HS^-}\)) की भाँति कार्य करता है, और स्वतःप्रोटोनन दर्शाता है: \(\mathrm{2H_2O \rightleftharpoons H_3O^+ + OH^-}\) (\(298\,\mathrm{K}\) पर \(K_w = 1.0 \times 10^{-14}\))।</li>
+    <li><strong>रेडॉक्स अभिक्रियाएँ:</strong> अत्यधिक विद्युत-धनात्मक धातुओं द्वारा \(\mathrm{H_2}\) में अपचयित होता है (\(\mathrm{2Na + 2H_2O \to 2NaOH + H_2}\)); \(\mathrm{F_2}\) द्वारा (\(\mathrm{2F_2 + 2H_2O \to 4H^+ + 4F^- + O_2}\)) तथा प्रकाश-संश्लेषण में \(\mathrm{O_2}\) में ऑक्सीकृत होता है।</li>
+    <li><strong>जल-अपघटन एवं जलयोजन:</strong> उच्च परावैद्युतांक (\(298\,\mathrm{K}\) पर \(\varepsilon_r \approx 78.4\)) इसे एक उत्कृष्ट आयननकारी विलायक बनाता है। यह सहसंयोजक हैलाइडों और नाइट्राइडों का जल-अपघटन करता है (\(\mathrm{P_4O_{10} + 6H_2O \to 4H_3PO_4}\); \(\mathrm{SiCl_4 + 2H_2O \to SiO_2 + 4HCl}\); \(\mathrm{Li_3N + 3H_2O \to 3LiOH + NH_3}\)) तथा उपसहसंयोजित, अंतराकाशी व H-बंधित हाइड्रेट बनाता है (जैसे \(\mathrm{CuSO_4\cdot 5H_2O}\) में चार \(\mathrm{H_2O}\) अणु \(\mathrm{Cu^{2+}}\) से उपसहसंयोजित और पाँचवाँ H-बंधित होता है)।</li>
+  </ul>
+
+  <h3>4.3 कठोर एवं मृदु जल</h3>
+  <p>घुले हुए \(\mathrm{Ca^{2+}}\) और \(\mathrm{Mg^{2+}}\) लवणों युक्त जल <strong>कठोर जल</strong> कहलाता है; यह साबुन के साथ अविलेय अवक्षेप (स्कम) बनाता है (\(\mathrm{2C_{17}H_{35}COONa + Ca^{2+} \to (C_{17}H_{35}COO)_2Ca\downarrow + 2Na^+}\))।</p>
+  <ul>
+    <li><strong>अस्थायी कठोरता:</strong> बाइकार्बोनेटों \(\mathrm{Ca(HCO_3)_2}\) और \(\mathrm{Mg(HCO_3)_2}\) के कारण होती है। निवारण विधियाँ:
+      <ul>
+        <li><em>उबालना:</em> \(\mathrm{Ca(HCO_3)_2 \xrightarrow{\Delta} CaCO_3\downarrow + H_2O + CO_2\uparrow}\); \(\mathrm{Mg(HCO_3)_2 \xrightarrow{\Delta} Mg(OH)_2\downarrow + 2CO_2\uparrow}\) (ध्यान दें कि \(\mathrm{Mg(OH)_2}\) का \(K_{sp}\), \(\mathrm{MgCO_3}\) से कम होने के कारण \(\mathrm{Mg(OH)_2}\) अवक्षेपित होता है)।</li>
+        <li><em>क्लार्क विधि</em> (बुझे चूने \(\mathrm{Ca(OH)_2}\) की परिकलित मात्रा): \(\mathrm{Ca(HCO_3)_2 + Ca(OH)_2 \to 2CaCO_3\downarrow + 2H_2O}\); \(\mathrm{Mg(HCO_3)_2 + 2Ca(OH)_2 \to 2CaCO_3\downarrow + Mg(OH)_2\downarrow + 2H_2O}\)।</li>
+      </ul>
+    </li>
+    <li><strong>स्थायी कठोरता:</strong> क्लोराइडों और सल्फेटों (\(\mathrm{CaCl_2, MgCl_2, CaSO_4, MgSO_4}\)) के कारण होती है। निवारण विधियाँ:
+      <ul>
+        <li><em>धावन सोडा (\(\mathrm{Na_2CO_3}\)):</em> \(\mathrm{CaCO_3}\) और \(\mathrm{MgCO_3}\) (या क्षारकीय मैग्नीशियम कार्बोनेट) अवक्षेपित करता है।</li>
+        <li><em>कैल्गॉन विधि:</em> सोडियम हेक्सामेटाफॉस्फेट, \(\mathrm{Na_6P_6O_{18}}\) (जिसे \(\mathrm{Na_2[Na_4(PO_3)_6]}\) लिखते हैं), \(\mathrm{Ca^{2+}}/\mathrm{Mg^{2+}}\) को विलेय ऋणायनिक संकुल \([\mathrm{Na_2Ca(PO_3)_6}]^{2-}\) में आबद्ध कर लेता है।</li>
+        <li><em>आयन-विनिमय (ज़ियोलाइट/परम्यूटिट, \(\mathrm{NaAlSiO_4}\)) एवं संश्लेषित रेज़िन:</em> धनायन-विनिमय रेज़िन (\(\mathrm{R-SO_3H}\)) \(\mathrm{Ca^{2+}}/\mathrm{Mg^{2+}}\) को \(\mathrm{H^+}\) से, तथा ऋणायन-विनिमय रेज़िन (\(\mathrm{R-NH_3^+OH^-}\)) \(\mathrm{Cl^-}/\mathrm{SO_4^{2-}}\) को \(\mathrm{OH^-}\) से प्रतिस्थापित कर विआयनित जल देते हैं।</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="formula-box">
+    <strong>कठोरता की कोटि (\(\mathrm{CaCO_3}\) के ppm में):</strong> यदि \(W\,\mathrm{g}\) जल में \(\mathrm{Ca^{2+}+Mg^{2+}}\) के \(n\) मोल उपस्थित हों (जहाँ \(1\,\mathrm{mol\,Ca^{2+}/Mg^{2+}} \equiv 1\,\mathrm{mol\,CaCO_3} = 100\,\mathrm{g}\)), तो:
+    \[\mathrm{Hardness} = \frac{100\,n}{W}\times 10^6\,\mathrm{ppm}\]
+  </div>
+
+  <h3>4.4 भारी जल (\(\mathrm{D_2O}\))</h3>
+  <p>यह जल के पूर्ण वैद्युत अपघटन द्वारा (क्योंकि कैथोड पर \(\mathrm{H_2}\), \(\mathrm{D_2}\) से तीव्र मुक्त होती है, अतः अवशिष्ट द्रव में \(\mathrm{D_2O}\) सांद्रित हो जाता है) या उर्वरक उद्योगों में सह-उत्पाद के रूप में प्राप्त होता है। \(\mathrm{H_2O}\) की तुलना में, \(\mathrm{D_2O}\) का गलनांक (\(3.82\,^\circ\mathrm{C}\)), क्वथनांक (\(101.42\,^\circ\mathrm{C}\)) और घनत्व (\(298\,\mathrm{K}\) पर \(1.106\,\mathrm{g\,cm^{-3}}\)) अधिक होता है, जबकि \(K_w\) (\(298\,\mathrm{K}\) पर \(1.95 \times 10^{-15}\)) तथा परावैद्युतांक थोड़ा कम होता है। यह \(\mathrm{H_2O}\) के समान ही पर धीमी गति से अभिक्रिया कर ड्यूटीरीकृत यौगिक बनाता है: \(\mathrm{CaC_2 + 2D_2O \to C_2D_2 + Ca(OD)_2}\), \(\mathrm{SO_3 + D_2O \to D_2SO_4}\), \(\mathrm{Al_4C_3 + 12D_2O \to 3CD_4 + 4Al(OD)_3}\)। इसका प्रमुख उपयोग नाभिकीय रिएक्टरों में <strong>न्यूट्रॉन मंदक (moderator)</strong> के रूप में तथा समस्थानिक विनिमय अध्ययनों में होता है।</p>
+</section>
+
+<!-- WORKED EXAMPLE 3 & 4 -->
+<article class="lang-block-en example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+  <span class="lang-tag lang-tag-en">English — Worked Example</span>
+  <h3>Worked Example 3: Water Hardness in ppm and Clark's Softening</h3>
+  <p><strong>Problem:</strong> A \(1\,\mathrm{L}\) sample of hard water (\(d = 1.0\,\mathrm{g\,mL^{-1}}\)) contains \(16.2\,\mathrm{mg}\) of \(\mathrm{Ca(HCO_3)_2}\) (\(M = 162\)), \(14.6\,\mathrm{mg}\) of \(\mathrm{Mg(HCO_3)_2}\) (\(M = 146\)), and \(24.0\,\mathrm{mg}\) of \(\mathrm{MgSO_4}\) (\(M = 120\)). (a) Calculate the temporary, permanent, and total hardness in ppm of \(\mathrm{CaCO_3}\). (b) Calculate the mass of \(\mathrm{Ca(OH)_2}\) (\(M = 74\)) required to remove temporary hardness from \(1000\,\mathrm{L}\) of this water.</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li>Moles in \(1\,\mathrm{L}\) (\(1000\,\mathrm{g}\)):
+      \(n(\mathrm{Ca(HCO_3)_2}) = \frac{16.2\times 10^{-3}}{162} = 1.0\times 10^{-4}\,\mathrm{mol}\);
+      \(n(\mathrm{Mg(HCO_3)_2}) = \frac{14.6\times 10^{-3}}{146} = 1.0\times 10^{-4}\,\mathrm{mol}\);
+      \(n(\mathrm{MgSO_4}) = \frac{24.0\times 10^{-3}}{120} = 2.0\times 10^{-4}\,\mathrm{mol}\).
+    </li>
+    <li>Temporary hardness \(= 100 \times (1.0+1.0)\times 10^{-4} \times \frac{10^6}{1000} = 20\,\mathrm{ppm}\). Permanent hardness \(= 100 \times 2.0\times 10^{-4} \times \frac{10^6}{1000} = 20\,\mathrm{ppm}\). Total hardness \(= 40\,\mathrm{ppm}\).</li>
+    <li>For \(1000\,\mathrm{L}\), \(n(\mathrm{Ca(HCO_3)_2}) = 0.10\,\mathrm{mol}\) (needs \(0.10\,\mathrm{mol}\,\mathrm{Ca(OH)_2}\)) and \(n(\mathrm{Mg(HCO_3)_2}) = 0.10\,\mathrm{mol}\) (needs \(2 \times 0.10 = 0.20\,\mathrm{mol}\,\mathrm{Ca(OH)_2}\) to precipitate \(\mathrm{Mg(OH)_2}\)). Total \(\mathrm{Ca(OH)_2} = 0.30\,\mathrm{mol} \times 74\,\mathrm{g\,mol^{-1}} = 22.2\,\mathrm{g}\).</li>
+  </ol>
+</article>
+
+<article class="lang-block-hi example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi" lang="hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण</span>
+  <h3>हल किया गया उदाहरण 3: ppm में जल की कठोरता एवं क्लार्क मृदुकरण</h3>
+  <p><strong>प्रश्न:</strong> कठोर जल के \(1\,\mathrm{L}\) नमूने (\(d = 1.0\,\mathrm{g\,mL^{-1}}\)) में \(16.2\,\mathrm{mg}\) \(\mathrm{Ca(HCO_3)_2}\) (\(M = 162\)), \(14.6\,\mathrm{mg}\) \(\mathrm{Mg(HCO_3)_2}\) (\(M = 146\)), तथा \(24.0\,\mathrm{mg}\) \(\mathrm{MgSO_4}\) (\(M = 120\)) घुले हैं। (a) \(\mathrm{CaCO_3}\) के ppm में अस्थायी, स्थायी तथा कुल कठोरता की गणना कीजिए। (b) इस जल के \(1000\,\mathrm{L}\) से अस्थायी कठोरता दूर करने के लिए आवश्यक \(\mathrm{Ca(OH)_2}\) (\(M = 74\)) का द्रव्यमान ज्ञात कीजिए।</p>
+  <p><strong>हल:</strong></p>
+  <ol>
+    <li>\(1\,\mathrm{L}\) (\(1000\,\mathrm{g}\)) में मोल:
+      \(n(\mathrm{Ca(HCO_3)_2}) = \frac{16.2\times 10^{-3}}{162} = 1.0\times 10^{-4}\,\mathrm{mol}\);
+      \(n(\mathrm{Mg(HCO_3)_2}) = \frac{14.6\times 10^{-3}}{146} = 1.0\times 10^{-4}\,\mathrm{mol}\);
+      \(n(\mathrm{MgSO_4}) = \frac{24.0\times 10^{-3}}{120} = 2.0\times 10^{-4}\,\mathrm{mol}\)।
+    </li>
+    <li>अस्थायी कठोरता \(= 100 \times (1.0+1.0)\times 10^{-4} \times \frac{10^6}{1000} = 20\,\mathrm{ppm}\)। स्थायी कठोरता \(= 100 \times 2.0\times 10^{-4} \times \frac{10^6}{1000} = 20\,\mathrm{ppm}\)। कुल कठोरता \(= 40\,\mathrm{ppm}\)।</li>
+    <li>\(1000\,\mathrm{L}\) हेतु, \(n(\mathrm{Ca(HCO_3)_2}) = 0.10\,\mathrm{mol}\) (आवश्यक \(\mathrm{Ca(OH)_2} = 0.10\,\mathrm{mol}\)) तथा \(n(\mathrm{Mg(HCO_3)_2}) = 0.10\,\mathrm{mol}\) (\(\mathrm{Mg(OH)_2}\) अवक्षेपित करने हेतु \(2 \times 0.10 = 0.20\,\mathrm{mol}\,\mathrm{Ca(OH)_2}\) आवश्यक)। कुल \(\mathrm{Ca(OH)_2} = 0.30\,\mathrm{mol} \times 74\,\mathrm{g\,mol^{-1}} = 22.2\,\mathrm{g}\)।</li>
+  </ol>
+</article>
+
+<article class="lang-block-en example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+  <span class="lang-tag lang-tag-en">English — Worked Example</span>
+  <h3>Worked Example 4: Reactions of Heavy Water (\(\mathrm{D_2O}\)) and Isotopic Exchange</h3>
+  <p><strong>Problem:</strong> Write balanced chemical equations for the reaction of \(\mathrm{D_2O}\) with (a) \(\mathrm{Al_4C_3}\), (b) \(\mathrm{Ca_3P_2}\), and (c) \(\mathrm{P_4O_{10}}\). Also predict the product when \(\mathrm{NH_4Cl}\) is dissolved in excess \(\mathrm{D_2O}\).</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li>(a) \(\mathrm{Al_4C_3(s) + 12D_2O(l) \to 4Al(OD)_3(s) + 3CD_4(g)}\) (deuteromethane).</li>
+    <li>(b) \(\mathrm{Ca_3P_2(s) + 6D_2O(l) \to 3Ca(OD)_2(aq) + 2PD_3(g)}\) (deuterophosphine).</li>
+    <li>(c) \(\mathrm{P_4O_{10}(s) + 6D_2O(l) \to 4D_3PO_4(aq)}\) (deuterophosphoric acid).</li>
+    <li>(d) Labile \(\mathrm{N-H}\) protons undergo rapid H/D exchange with excess \(\mathrm{D_2O}\) via \(\mathrm{NH_4^+ + 4D_2O \rightleftharpoons ND_4^+ + 4HDO}\), yielding \(\mathrm{ND_4Cl}\) upon evaporation.</li>
+  </ol>
+</article>
+
+<article class="lang-block-hi example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi" lang="hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण</span>
+  <h3>हल किया गया उदाहरण 4: भारी जल (\(\mathrm{D_2O}\)) की अभिक्रियाएँ एवं समस्थानिक विनिमय</h3>
+  <p><strong>प्रश्न:</strong> \(\mathrm{D_2O}\) की (a) \(\mathrm{Al_4C_3}\), (b) \(\mathrm{Ca_3P_2}\), तथा (c) \(\mathrm{P_4O_{10}}\) के साथ संतुलित रासायनिक समीकरण लिखिए। जब \(\mathrm{NH_4Cl}\) को आधिक्य \(\mathrm{D_2O}\) में घोला जाता है, तो प्राप्त उत्पाद की भी प्रागुक्ति कीजिए।</p>
+  <p><strong>हल:</strong></p>
+  <ol>
+    <li>(a) \(\mathrm{Al_4C_3(s) + 12D_2O(l) \to 4Al(OD)_3(s) + 3CD_4(g)}\) (ड्यूटीरोमेथेन)।</li>
+    <li>(b) \(\mathrm{Ca_3P_2(s) + 6D_2O(l) \to 3Ca(OD)_2(aq) + 2PD_3(g)}\) (ड्यूटीरोफॉस्फीन)।</li>
+    <li>(c) \(\mathrm{P_4O_{10}(s) + 6D_2O(l) \to 4D_3PO_4(aq)}\) (ड्यूटीरोफॉस्फोरिक अम्ल)।</li>
+    <li>(d) अस्थिर \(\mathrm{N-H}\) प्रोटॉन आधिक्य \(\mathrm{D_2O}\) के साथ तीव्र H/D विनिमय करते हैं: \(\mathrm{NH_4^+ + 4D_2O \rightleftharpoons ND_4^+ + 4HDO}\), जिससे वाष्पन पर \(\mathrm{ND_4Cl}\) प्राप्त होता है।</li>
+  </ol>
+</article>
+
+<!-- SECTION 5: CONCEPT 5 -->
+<h2>5. Hydrogen Peroxide (\(\mathrm{H_2O_2}\)): Preparation, Structure, Strength &amp; Reactions / हाइड्रोजन परॉक्साइड (\(\mathrm{H_2O_2}\)): निर्माण, संरचना, शक्ति एवं अभिक्रियाएँ</h2>
+
+<section class="lang-block-en" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-en">English</span>
+  <h3>5.1 Preparation of \(\mathrm{H_2O_2}\)</h3>
+  <ul>
+    <li><strong>From Barium Peroxide:</strong> Acidifying \(\mathrm{BaO_2\cdot 8H_2O}\) with cold dilute \(\mathrm{H_2SO_4}\) (or \(\mathrm{H_3PO_4}\), which avoids catalytic decomposition by trace heavy-metal ions): \(\mathrm{BaO_2\cdot 8H_2O(s) + H_2SO_4(aq) \to BaSO_4(s)\downarrow + H_2O_2(aq) + 8H_2O(l)}\).</li>
+    <li><strong>Merck's Process:</strong> Adding \(\mathrm{Na_2O_2}\) gradually to ice-cold \(20\%\,\mathrm{H_2SO_4}\): \(\mathrm{Na_2O_2 + H_2SO_4 \to Na_2SO_4 + H_2O_2}\).</li>
+    <li><strong>Electrolytic Oxidation of Acidified Sulphate (Lab/Industrial):</strong> Electrolysis of \(50\%\,\mathrm{H_2SO_4}\) at high current density gives peroxydisulphuric acid (\(\mathrm{H_2S_2O_8}\)) at the anode, which is vacuum-distilled with water to yield \(\mathrm{H_2O_2}\):
+      \[\mathrm{2HSO_4^-(aq) \xrightarrow{electrolysis} HO_3S-O-O-SO_3H(aq) + 2e^-}\]
+      \[\mathrm{H_2S_2O_8(aq) + 2H_2O(l) \to 2H_2SO_4(aq) + H_2O_2(aq)}\]
+      (Replacing \(\mathrm{H_2SO_4}\) with \(\mathrm{D_2O}\) hydrolysis gives \(\mathrm{D_2O_2}\).)</li>
+    <li><strong>Industrial Auto-oxidation of 2-Ethylanthraquinol:</strong> Air oxidizes 2-ethylanthraquinol to 2-ethylanthraquinone and \(\mathrm{H_2O_2}\) (\(\sim 1\%\) aqueous extract, concentrated by distillation under reduced pressure; \(\mathrm{H_2}\) over \(\mathrm{Pd}\) regenerates the quinol).</li>
+  </ul>
+
+  <h3>5.2 Non-Planar "Open-Book" Structure</h3>
+  <p>Hydrogen peroxide has a non-planar structure to minimize lone-pair–lone-pair repulsion between the two oxygen atoms. Its dimensions differ noticeably between the gas phase and the crystalline solid phase due to intermolecular H-bonding in the solid:</p>
+  <ul>
+    <li><strong>Gas Phase:</strong> Dihedral angle \(= 111.5^\circ\), \(\mathrm{O-O} = 147.5\,\mathrm{pm}\), \(\mathrm{O-H} = 95.0\,\mathrm{pm}\), \(\mathrm{H-O-O} = 94.8^\circ\).</li>
+    <li><strong>Solid Phase (\(110\,\mathrm{K}\)):</strong> Dihedral angle \(= 90.2^\circ\), \(\mathrm{O-O} = 145.8\,\mathrm{pm}\), \(\mathrm{O-H} = 98.8\,\mathrm{pm}\), \(\mathrm{H-O-O} = 101.9^\circ\).</li>
+  </ul>
+
+  <div class="svg-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="100%" height="auto" role="img" aria-label="Open-book structure of H2O2 in gas phase">
+      <rect x="0" y="0" width="500" height="200" fill="#F8FAFC" rx="6"/>
+      <!-- Left plane -->
+      <polygon points="180,55 85,35 85,155 180,145" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" opacity="0.65"/>
+      <!-- Right plane -->
+      <polygon points="180,55 290,75 290,175 180,145" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8" opacity="0.65"/>
+      <!-- O-O spine -->
+      <line x1="180" y1="68" x2="180" y2="132" stroke="#1E293B" stroke-width="3.5"/>
+      <circle cx="180" cy="68" r="11" fill="#2563EB"/>
+      <text x="180" y="72" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">O</text>
+      <circle cx="180" cy="132" r="11" fill="#2563EB"/>
+      <text x="180" y="136" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">O</text>
+      <!-- H1 on left plane -->
+      <line x1="170" y1="64" x2="118" y2="52" stroke="#1E293B" stroke-width="2.5"/>
+      <circle cx="110" cy="50" r="9" fill="#0D9488"/>
+      <text x="110" y="54" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">H</text>
+      <!-- H2 on right plane -->
+      <line x1="190" y1="136" x2="252" y2="152" stroke="#1E293B" stroke-width="2.5"/>
+      <circle cx="260" cy="154" r="9" fill="#0D9488"/>
+      <text x="260" y="158" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">H</text>
+      <!-- Labels -->
+      <text x="320" y="55" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">Gas Phase Parameters:</text>
+      <text x="320" y="78" fill="#1E293B" font-family="sans-serif" font-size="11.5">Dihedral angle = 111.5°</text>
+      <text x="320" y="98" fill="#1E293B" font-family="sans-serif" font-size="11.5">O–O bond = 147.5 pm</text>
+      <text x="320" y="118" fill="#1E293B" font-family="sans-serif" font-size="11.5">O–H bond = 95.0 pm</text>
+      <text x="320" y="138" fill="#1E293B" font-family="sans-serif" font-size="11.5">H–O–O angle = 94.8°</text>
+    </svg>
+    <div class="svg-caption">Non-planar open-book geometry of \(\mathrm{H_2O_2}\) in the gas phase.</div>
+  </div>
+
+  <h3>5.3 Volume Strength &amp; Concentration Relationships</h3>
+  <p>A "\(V\)-volume" \(\mathrm{H_2O_2}\) solution means that \(1\,\mathrm{L}\) of the solution liberates \(V\,\mathrm{L}\) of \(\mathrm{O_2}\) gas at STP (\(0\,^\circ\mathrm{C}, 1\,\mathrm{atm}, V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) upon complete decomposition: \(\mathrm{2H_2O_2(aq) \to 2H_2O(l) + O_2(g)}\). Since \(2\,\mathrm{mol}\,\mathrm{H_2O_2}\) yields \(1\,\mathrm{mol}\,\mathrm{O_2}\) (\(22.4\,\mathrm{L}\)):</p>
+  <div class="formula-box">
+    \[M = \frac{V}{11.2}, \qquad N = 2M = \frac{V}{5.6}, \qquad \mathrm{Strength\;(\%\,w/v)} = \frac{34\,M}{10} = \frac{34\,V}{112}\]
+    <em>Assumption:</em> Standard molar volume of \(\mathrm{O_2}\) at STP is \(22.4\,\mathrm{L\,mol^{-1}}\), and the \(n\)-factor of \(\mathrm{H_2O_2}\) in redox reactions (to \(\mathrm{H_2O}\) or \(\mathrm{O_2}\)) is \(2\).
+  </div>
+
+  <h3>5.4 Chemical Reactions, Storage &amp; Uses</h3>
+  <ul>
+    <li><strong>Disproportionation &amp; Storage:</strong> \(\mathrm{2H_2O_2(l) \to 2H_2O(l) + O_2(g)}\) (\(\Delta H^\circ = -196\,\mathrm{kJ}\)), catalyzed by light, heat, metal traces, and rough glass surfaces. Stored in wax-lined glass or plastic bottles in the dark with stabilizers such as urea.</li>
+    <li><strong>Oxidizing Action:</strong>
+      <ul>
+        <li><em>Acidic medium:</em> \(\mathrm{2Fe^{2+} + H_2O_2 + 2H^+ \to 2Fe^{3+} + 2H_2O}\); \(\mathrm{PbS(s) + 4H_2O_2(aq) \to PbSO_4(s) + 4H_2O(l)}\) (restoring darkened lead paintings).</li>
+        <li><em>Basic medium:</em> \(\mathrm{Mn^{2+} + H_2O_2 + 2OH^- \to MnO_2\downarrow + 2H_2O}\); \(\mathrm{2Cr(OH)_3 + 3H_2O_2 + 4OH^- \to 2CrO_4^{2-} + 8H_2O}\).</li>
+      </ul>
+    </li>
+    <li><strong>Reducing Action:</strong>
+      <ul>
+        <li><em>Acidic medium:</em> \(\mathrm{2MnO_4^- + 6H^+ + 5H_2O_2 \to 2Mn^{2+} + 8H_2O + 5O_2}\); \(\mathrm{HOCl + H_2O_2 \to H_3O^+ + Cl^- + O_2}\).</li>
+        <li><em>Basic medium:</em> \(\mathrm{I_2 + H_2O_2 + 2OH^- \to 2I^- + 2H_2O + O_2}\); \(\mathrm{2[Fe(CN)_6]^{3-} + H_2O_2 + 2OH^- \to 2[Fe(CN)_6]^{4-} + 2H_2O + O_2}\).</li>
+      </ul>
+    </li>
+    <li><strong>Uses:</strong> Antiseptic (perhydrol), gentle bleaching agent for silk/wool/paper pulp, green oxidant in synthesis, and rocket propellant.</li>
+  </ul>
+</section>
+
+<section class="lang-block-hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <h3>5.1 \(\mathrm{H_2O_2}\) का निर्माण</h3>
+  <ul>
+    <li><strong>बेरियम परॉक्साइड से:</strong> \(\mathrm{BaO_2\cdot 8H_2O}\) को ठंडे तनु \(\mathrm{H_2SO_4}\) (या \(\mathrm{H_3PO_4}\), जो सूक्ष्म भारी-धातु आयनों द्वारा उत्प्रेरित अपघटन को रोकता है) से अम्लीकृत करने पर: \(\mathrm{BaO_2\cdot 8H_2O(s) + H_2SO_4(aq) \to BaSO_4(s)\downarrow + H_2O_2(aq) + 8H_2O(l)}\)।</li>
+    <li><strong>मर्क का प्रक्रम:</strong> बर्फ-ठंडे \(20\%\,\mathrm{H_2SO_4}\) में धीरे-धीरे \(\mathrm{Na_2O_2}\) मिलाने पर: \(\mathrm{Na_2O_2 + H_2SO_4 \to Na_2SO_4 + H_2O_2}\)।</li>
+    <li><strong>अम्लीकृत सल्फेट का वैद्युत ऑक्सीकरण:</strong> उच्च धारा घनत्व पर \(50\%\,\mathrm{H_2SO_4}\) के वैद्युत अपघटन से ऐनोड पर परॉक्सोडाइसल्फ्यूरिक अम्ल (\(\mathrm{H_2S_2O_8}\)) बनता है, जिसका जल के साथ निर्वात आसवन करने पर \(\mathrm{H_2O_2}\) प्राप्त होता है:
+      \[\mathrm{2HSO_4^-(aq) \xrightarrow{electrolysis} HO_3S-O-O-SO_3H(aq) + 2e^-}\]
+      \[\mathrm{H_2S_2O_8(aq) + 2H_2O(l) \to 2H_2SO_4(aq) + H_2O_2(aq)}\]
+      (\(\mathrm{H_2O}\) के स्थान पर \(\mathrm{D_2O}\) से जल-अपघटन करने पर \(\mathrm{D_2O_2}\) प्राप्त होता है।)</li>
+    <li><strong>2-एथिलऐन्थ्राक्विनॉल का औद्योगिक स्वतःऑक्सीकरण:</strong> वायु द्वारा 2-एथिलऐन्थ्राक्विनॉल का 2-एथिलऐन्थ्राक्विनोन तथा \(\mathrm{H_2O_2}\) में ऑक्सीकरण होता है (\(\sim 1\%\) जलीय निष्कर्ष, जिसे कम दाब पर आसवन से सांद्रित किया जाता है; \(\mathrm{Pd}\) पर \(\mathrm{H_2}\) से क्विनॉल पुनः प्राप्त होता है)।</li>
+  </ul>
+
+  <h3>5.2 असमतलीय "खुली-पुस्तक" संरचना</h3>
+  <p>दोनों ऑक्सीजन परमाणुओं के बीच एकाकी-युग्म–एकाकी-युग्म प्रतिकर्षण को न्यूनतम रखने हेतु हाइड्रोजन परॉक्साइड की संरचना असमतलीय होती है। ठोस प्रावस्था में अंतरा-आण्विक H-आबंधन के कारण इसकी विमाएँ गैस व ठोस प्रावस्था में भिन्न होती हैं:</p>
+  <ul>
+    <li><strong>गैस प्रावस्था:</strong> द्वितल कोण \(= 111.5^\circ\), \(\mathrm{O-O} = 147.5\,\mathrm{pm}\), \(\mathrm{O-H} = 95.0\,\mathrm{pm}\), \(\mathrm{H-O-O} = 94.8^\circ\)।</li>
+    <li><strong>ठोस प्रावस्था (\(110\,\mathrm{K}\)):</strong> द्वितल कोण \(= 90.2^\circ\), \(\mathrm{O-O} = 145.8\,\mathrm{pm}\), \(\mathrm{O-H} = 98.8\,\mathrm{pm}\), \(\mathrm{H-O-O} = 101.9^\circ\)।</li>
+  </ul>
+
+  <div class="svg-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="100%" height="auto" role="img" aria-label="गैस प्रावस्था में H2O2 की खुली-पुस्तक संरचना">
+      <rect x="0" y="0" width="500" height="200" fill="#F8FAFC" rx="6"/>
+      <polygon points="180,55 85,35 85,155 180,145" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" opacity="0.65"/>
+      <polygon points="180,55 290,75 290,175 180,145" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8" opacity="0.65"/>
+      <line x1="180" y1="68" x2="180" y2="132" stroke="#1E293B" stroke-width="3.5"/>
+      <circle cx="180" cy="68" r="11" fill="#2563EB"/>
+      <text x="180" y="72" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">O</text>
+      <circle cx="180" cy="132" r="11" fill="#2563EB"/>
+      <text x="180" y="136" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">O</text>
+      <line x1="170" y1="64" x2="118" y2="52" stroke="#1E293B" stroke-width="2.5"/>
+      <circle cx="110" cy="50" r="9" fill="#0D9488"/>
+      <text x="110" y="54" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">H</text>
+      <line x1="190" y1="136" x2="252" y2="152" stroke="#1E293B" stroke-width="2.5"/>
+      <circle cx="260" cy="154" r="9" fill="#0D9488"/>
+      <text x="260" y="158" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">H</text>
+      <text x="315" y="55" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">गैस प्रावस्था के मान:</text>
+      <text x="315" y="78" fill="#1E293B" font-family="sans-serif" font-size="11.5">द्वितल कोण = 111.5°</text>
+      <text x="315" y="98" fill="#1E293B" font-family="sans-serif" font-size="11.5">O–O बंध = 147.5 pm</text>
+      <text x="315" y="118" fill="#1E293B" font-family="sans-serif" font-size="11.5">O–H बंध = 95.0 pm</text>
+      <text x="315" y="138" fill="#1E293B" font-family="sans-serif" font-size="11.5">H–O–O कोण = 94.8°</text>
+    </svg>
+    <div class="svg-caption">गैस प्रावस्था में \(\mathrm{H_2O_2}\) की असमतलीय खुली-पुस्तक जैसी ज्यामिति।</div>
+  </div>
+
+  <h3>5.3 आयतन शक्ति एवं सांद्रता संबंध</h3>
+  <p>"\(V\)-आयतन" \(\mathrm{H_2O_2}\) विलयन का अर्थ है कि इसका \(1\,\mathrm{L}\) विलयन पूर्ण अपघटन (\(\mathrm{2H_2O_2(aq) \to 2H_2O(l) + O_2(g)}\)) पर STP (\(0\,^\circ\mathrm{C}, 1\,\mathrm{atm}, V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) पर \(V\,\mathrm{L}\) \(\mathrm{O_2}\) गैस मुक्त करता है। चूँकि \(2\,\mathrm{mol}\,\mathrm{H_2O_2}\) से \(1\,\mathrm{mol}\,\mathrm{O_2}\) (\(22.4\,\mathrm{L}\)) प्राप्त होती है:</p>
+  <div class="formula-box">
+    \[M = \frac{V}{11.2}, \qquad N = 2M = \frac{V}{5.6}, \qquad (\%\,\mathrm{w/v}) = \frac{34\,M}{10} = \frac{34\,V}{112}\]
+    <em>मान्यता:</em> STP पर \(\mathrm{O_2}\) का मानक मोलर आयतन \(22.4\,\mathrm{L\,mol^{-1}}\) है, तथा रेडॉक्स अभिक्रियाओं (\(\mathrm{H_2O}\) या \(\mathrm{O_2}\) में) में \(\mathrm{H_2O_2}\) का \(n\)-गुणक \(2\) है।
+  </div>
+
+  <h3>5.4 रासायनिक अभिक्रियाएँ, भंडारण एवं उपयोग</h3>
+  <ul>
+    <li><strong>असमानुपातन एवं भंडारण:</strong> \(\mathrm{2H_2O_2(l) \to 2H_2O(l) + O_2(g)}\) (\(\Delta H^\circ = -196\,\mathrm{kJ}\)), जो प्रकाश, ऊष्मा, धातु के सूक्ष्म कणों और खुरदरे काँच से उत्प्रेरित होता है। इसे मोम-लेपित काँच या प्लास्टिक की बोतलों में अंधेरे में यूरिया जैसे स्थायीकारकों के साथ संग्रहित किया जाता है।</li>
+    <li><strong>ऑक्सीकारक व्यवहार:</strong>
+      <ul>
+        <li><em>अम्लीय माध्यम:</em> \(\mathrm{2Fe^{2+} + H_2O_2 + 2H^+ \to 2Fe^{3+} + 2H_2O}\); \(\mathrm{PbS(s) + 4H_2O_2(aq) \to PbSO_4(s) + 4H_2O(l)}\) (काली पड़ी लेड पेंटिंग को चमकाना)।</li>
+        <li><em>क्षारीय माध्यम:</em> \(\mathrm{Mn^{2+} + H_2O_2 + 2OH^- \to MnO_2\downarrow + 2H_2O}\); \(\mathrm{2Cr(OH)_3 + 3H_2O_2 + 4OH^- \to 2CrO_4^{2-} + 8H_2O}\)।</li>
+      </ul>
+    </li>
+    <li><strong>अपचायक व्यवहार:</strong>
+      <ul>
+        <li><em>अम्लीय माध्यम:</em> \(\mathrm{2MnO_4^- + 6H^+ + 5H_2O_2 \to 2Mn^{2+} + 8H_2O + 5O_2}\); \(\mathrm{HOCl + H_2O_2 \to H_3O^+ + Cl^- + O_2}\)।</li>
+        <li><em>क्षारीय माध्यम:</em> \(\mathrm{I_2 + H_2O_2 + 2OH^- \to 2I^- + 2H_2O + O_2}\); \(\mathrm{2[Fe(CN)_6]^{3-} + H_2O_2 + 2OH^- \to 2[Fe(CN)_6]^{4-} + 2H_2O + O_2}\)।</li>
+      </ul>
+    </li>
+    <li><strong>उपयोग:</strong> पूतिरोधी (परहाइड्रॉल), रेशम/ऊन/कागज की लुगदी हेतु मृदु विरंजक, संश्लेषण में हरित ऑक्सीकारक, तथा रॉकेट प्रणोदक।</li>
+  </ul>
+</section>
+
+<!-- WORKED EXAMPLE 5 -->
+<article class="lang-block-en example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+  <span class="lang-tag lang-tag-en">English — Worked Example</span>
+  <h3>Worked Example 5: Volume Strength and Redox Titration of \(\mathrm{H_2O_2}\)</h3>
+  <p><strong>Problem:</strong> A \(20.0\,\mathrm{mL}\) sample of an aqueous \(\mathrm{H_2O_2}\) solution requires exactly \(20.0\,\mathrm{mL}\) of \(0.10\,\mathrm{M}\) \(\mathrm{KMnO_4}\) in acidic medium for complete reaction. Assuming STP (\(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)), determine (a) the molarity, (b) the volume strength, and (c) the \(\%\,(\mathrm{w/v})\) strength of the \(\mathrm{H_2O_2}\) solution.</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li>Balanced equation: \(\mathrm{2MnO_4^- + 5H_2O_2 + 6H^+ \to 2Mn^{2+} + 5O_2 + 8H_2O}\).</li>
+    <li>Moles of \(\mathrm{KMnO_4} = 0.0200\,\mathrm{L} \times 0.10\,\mathrm{mol\,L^{-1}} = 2.0 \times 10^{-3}\,\mathrm{mol}\).</li>
+    <li>By stoichiometry, \(n(\mathrm{H_2O_2}) = \frac{5}{2} \times 2.0 \times 10^{-3}\,\mathrm{mol} = 5.0 \times 10^{-3}\,\mathrm{mol}\) in \(20.0\,\mathrm{mL}\) (\(0.0200\,\mathrm{L}\)).</li>
+    <li>Molarity \(M = \dfrac{5.0 \times 10^{-3}\,\mathrm{mol}}{0.0200\,\mathrm{L}} = 0.25\,\mathrm{M}\).</li>
+    <li>Volume strength \(V = 11.2 \times M = 11.2 \times 0.25 = 2.8\,\mathrm{V}\).</li>
+    <li>Strength in \(\mathrm{g\,L^{-1}} = 0.25\,\mathrm{mol\,L^{-1}} \times 34\,\mathrm{g\,mol^{-1}} = 8.5\,\mathrm{g\,L^{-1}}\), which equals \(0.85\,\mathrm{g}\) per \(100\,\mathrm{mL}\), i.e., \(0.85\%\,(\mathrm{w/v})\).</li>
+  </ol>
+</article>
+
+<article class="lang-block-hi example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi" lang="hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण</span>
+  <h3>हल किया गया उदाहरण 5: \(\mathrm{H_2O_2}\) की आयतन शक्ति एवं रेडॉक्स अनुमापन</h3>
+  <p><strong>प्रश्न:</strong> जलीय \(\mathrm{H_2O_2}\) विलयन के \(20.0\,\mathrm{mL}\) नमूने की अम्लीय माध्यम में पूर्ण अभिक्रिया के लिए \(0.10\,\mathrm{M}\) \(\mathrm{KMnO_4}\) के ठीक \(20.0\,\mathrm{mL}\) की आवश्यकता होती है। STP (\(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) मानते हुए, \(\mathrm{H_2O_2}\) विलयन की (a) मोलरता, (b) आयतन शक्ति, तथा (c) \(\%\,(\mathrm{w/v})\) शक्ति ज्ञात कीजिए।</p>
+  <p><strong>हल:</strong></p>
+  <ol>
+    <li>संतुलित समीकरण: \(\mathrm{2MnO_4^- + 5H_2O_2 + 6H^+ \to 2Mn^{2+} + 5O_2 + 8H_2O}\)।</li>
+    <li>\(\mathrm{KMnO_4}\) के मोल \(= 0.0200\,\mathrm{L} \times 0.10\,\mathrm{mol\,L^{-1}} = 2.0 \times 10^{-3}\,\mathrm{mol}\)।</li>
+    <li>रससमीकरणमिति से, \(20.0\,\mathrm{mL}\) (\(0.0200\,\mathrm{L}\)) में \(n(\mathrm{H_2O_2}) = \frac{5}{2} \times 2.0 \times 10^{-3}\,\mathrm{mol} = 5.0 \times 10^{-3}\,\mathrm{mol}\)।</li>
+    <li>मोलरता \(M = \dfrac{5.0 \times 10^{-3}\,\mathrm{mol}}{0.0200\,\mathrm{L}} = 0.25\,\mathrm{M}\)।</li>
+    <li>आयतन शक्ति \(V = 11.2 \times M = 11.2 \times 0.25 = 2.8\,\mathrm{V}\)।</li>
+    <li>\(\mathrm{g\,L^{-1}}\) में शक्ति \(= 0.25\,\mathrm{mol\,L^{-1}} \times 34\,\mathrm{g\,mol^{-1}} = 8.5\,\mathrm{g\,L^{-1}}\), जो प्रति \(100\,\mathrm{mL}\) में \(0.85\,\mathrm{g}\) अर्थात् \(0.85\%\,(\mathrm{w/v})\) है।</li>
+  </ol>
+</article>
+
+<!-- SECTION 6: CONCEPT 6 -->
+<h2>6. Hydrogen as a Fuel (Hydrogen Economy) / ईंधन के रूप में हाइड्रोजन (हाइड्रोजन अर्थव्यवस्था)</h2>
+
+<section class="lang-block-en" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="5">
+  <span class="lang-tag lang-tag-en">English</span>
+  <p>The <strong>hydrogen economy</strong> envisions using dihydrogen as a clean energy carrier for transport and power generation.</p>
+  <ul>
+    <li><strong>Energy Density Advantage &amp; Limitation:</strong> On a <em>mass basis</em>, \(\mathrm{H_2}\) has the highest chemical calorific value (\(\approx 143\,\mathrm{kJ\,g^{-1}}\) higher heating value, nearly \(3\times\) that of petrol \(\sim 47\,\mathrm{kJ\,g^{-1}}\)). However, on a <em>volume basis</em> at \(1\,\mathrm{atm}\) and \(298\,\mathrm{K}\), gaseous \(\mathrm{H_2}\) has very low energy density, requiring high-pressure compression (\(350\text{–}700\,\mathrm{bar}\)), cryogenic liquefaction (\(20\,\mathrm{K}\)), or metal-hydride storage.</li>
+    <li><strong>Zero-Emission Combustion &amp; Fuel Cells:</strong> Burning \(\mathrm{H_2}\) produces only \(\mathrm{H_2O}\) (though high-temperature air combustion can form trace \(\mathrm{NO}_x\)). In an <strong>alkaline \(\mathrm{H_2}-\mathrm{O_2}\) fuel cell</strong>:
+      <ul>
+        <li>Anode (oxidation): \(\mathrm{2H_2(g) + 4OH^-(aq) \to 4H_2O(l) + 4e^-}\)</li>
+        <li>Cathode (reduction): \(\mathrm{O_2(g) + 2H_2O(l) + 4e^- \to 4OH^-(aq)}\)</li>
+        <li>Overall: \(\mathrm{2H_2(g) + O_2(g) \to 2H_2O(l)}\) (\(E^\circ_{\text{cell}} \approx 1.23\,\mathrm{V}\)).</li>
+      </ul>
+      Unlike heat engines limited by the Carnot cycle, fuel cells convert chemical free energy directly into electrical work with theoretical thermodynamic efficiency \(\eta = \Delta G^\circ / \Delta H^\circ \approx 83\%\) at \(298\,\mathrm{K}\).</li>
+  </ul>
+
+  <div class="svg-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 190" width="100%" height="auto" role="img" aria-label="Alkaline Hydrogen-Oxygen Fuel Cell Schematic">
+      <rect x="0" y="0" width="500" height="190" fill="#F8FAFC" rx="6"/>
+      <!-- Electrolyte chamber -->
+      <rect x="195" y="45" width="110" height="110" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="250" y="96" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="11" font-weight="bold">Aq. KOH</text>
+      <text x="250" y="114" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="11">OH⁻ →</text>
+      <!-- Anode & Cathode -->
+      <rect x="175" y="45" width="20" height="110" fill="#1E293B"/>
+      <rect x="305" y="45" width="20" height="110" fill="#0D9488"/>
+      <text x="185" y="172" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11" font-weight="bold">Anode (−)</text>
+      <text x="315" y="172" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="11" font-weight="bold">Cathode (+)</text>
+      <!-- External circuit -->
+      <polyline points="185,45 185,20 315,20 315,45" fill="none" stroke="#1E293B" stroke-width="2"/>
+      <rect x="230" y="10" width="40" height="20" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" rx="3"/>
+      <text x="250" y="24" text-anchor="middle" fill="#92400E" font-family="sans-serif" font-size="10" font-weight="bold">Load</text>
+      <text x="210" y="15" fill="#2563EB" font-family="sans-serif" font-size="10" font-weight="bold">e⁻ →</text>
+      <!-- Gas inlets -->
+      <text x="95" y="95" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">H₂ (g) →</text>
+      <text x="95" y="118" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="10.5">← H₂O (out)</text>
+      <text x="405" y="95" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="12" font-weight="bold">← O₂ (g)</text>
+    </svg>
+    <div class="svg-caption">Schematic of an alkaline \(\mathrm{H_2}-\mathrm{O_2}\) fuel cell showing \(\mathrm{OH^-}\) transport and external electron flow.</div>
+  </div>
+</section>
+
+<section class="lang-block-hi" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <p><strong>हाइड्रोजन अर्थव्यवस्था</strong> परिवहन और विद्युत उत्पादन के लिए डाइहाइड्रोजन को एक स्वच्छ ऊर्जा वाहक के रूप में उपयोग करने की अवधारणा है।</p>
+  <ul>
+    <li><strong>ऊर्जा घनत्व लाभ एवं सीमा:</strong> <em>द्रव्यमान के आधार पर</em>, \(\mathrm{H_2}\) का रासायनिक ऊष्मीय मान सर्वाधिक है (\(\approx 143\,\mathrm{kJ\,g^{-1}}\), पेट्रोल \(\sim 47\,\mathrm{kJ\,g^{-1}}\) का लगभग \(3\) गुना)। किंतु \(1\,\mathrm{atm}\) व \(298\,\mathrm{K}\) पर <em>आयतन के आधार पर</em> गैसीय \(\mathrm{H_2}\) का ऊर्जा घनत्व बहुत कम होता है, जिसके लिए उच्च दाब संपीड़न (\(350\text{–}700\,\mathrm{bar}\)), क्रायोजेनिक द्रवण (\(20\,\mathrm{K}\)) या धातु-हाइड्राइड भंडारण आवश्यक होता है।</li>
+    <li><strong>शून्य-उत्सर्जन दहन एवं ईंधन सेल:</strong> \(\mathrm{H_2}\) के दहन से केवल \(\mathrm{H_2O}\) बनता है (यद्यपि वायु में उच्च-ताप दहन से सूक्ष्म \(\mathrm{NO}_x\) बन सकता है)। एक <strong>क्षारीय \(\mathrm{H_2}-\mathrm{O_2}\) ईंधन सेल</strong> में:
+      <ul>
+        <li>ऐनोड (ऑक्सीकरण): \(\mathrm{2H_2(g) + 4OH^-(aq) \to 4H_2O(l) + 4e^-}\)</li>
+        <li>कैथोड (अपचयन): \(\mathrm{O_2(g) + 2H_2O(l) + 4e^- \to 4OH^-(aq)}\)</li>
+        <li>समग्र अभिक्रिया: \(\mathrm{2H_2(g) + O_2(g) \to 2H_2O(l)}\) (\(E^\circ_{\text{cell}} \approx 1.23\,\mathrm{V}\))।</li>
+      </ul>
+      कार्नो चक्र से सीमित ऊष्मा इंजनों के विपरीत, ईंधन सेल रासायनिक मुक्त ऊर्जा को सीधे विद्युत कार्य में बदलते हैं, जिसकी सैद्धांतिक ऊष्मागतिक दक्षता \(298\,\mathrm{K}\) पर \(\eta = \Delta G^\circ / \Delta H^\circ \approx 83\%\) होती है।</li>
+  </ul>
+
+  <div class="svg-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 190" width="100%" height="auto" role="img" aria-label="क्षारीय हाइड्रोजन-ऑक्सीजन ईंधन सेल का आरेख">
+      <rect x="0" y="0" width="500" height="190" fill="#F8FAFC" rx="6"/>
+      <rect x="195" y="45" width="110" height="110" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="250" y="96" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="11" font-weight="bold">जलीय KOH</text>
+      <text x="250" y="114" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="11">OH⁻ →</text>
+      <rect x="175" y="45" width="20" height="110" fill="#1E293B"/>
+      <rect x="305" y="45" width="20" height="110" fill="#0D9488"/>
+      <text x="185" y="172" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="11" font-weight="bold">ऐनोड (−)</text>
+      <text x="315" y="172" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="11" font-weight="bold">कैथोड (+)</text>
+      <polyline points="185,45 185,20 315,20 315,45" fill="none" stroke="#1E293B" stroke-width="2"/>
+      <rect x="230" y="10" width="40" height="20" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" rx="3"/>
+      <text x="250" y="24" text-anchor="middle" fill="#92400E" font-family="sans-serif" font-size="10" font-weight="bold">लोड</text>
+      <text x="210" y="15" fill="#2563EB" font-family="sans-serif" font-size="10" font-weight="bold">e⁻ →</text>
+      <text x="95" y="95" text-anchor="middle" fill="#1E293B" font-family="sans-serif" font-size="12" font-weight="bold">H₂ (g) →</text>
+      <text x="95" y="118" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="10.5">← H₂O (निर्गम)</text>
+      <text x="405" y="95" text-anchor="middle" fill="#0F766E" font-family="sans-serif" font-size="12" font-weight="bold">← O₂ (g)</text>
+    </svg>
+    <div class="svg-caption">क्षारीय \(\mathrm{H_2}-\mathrm{O_2}\) ईंधन सेल का आरेख जिसमें \(\mathrm{OH^-}\) अभिगमन और बाह्य इलेक्ट्रॉन प्रवाह दर्शाया गया है।</div>
+  </div>
+</section>
+
+<!-- WORKED EXAMPLE 6 -->
+<article class="lang-block-en example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+  <span class="lang-tag lang-tag-en">English — Worked Example</span>
+  <h3>Worked Example 6: Thermodynamic Efficiency and EMF of an \(\mathrm{H_2}-\mathrm{O_2}\) Fuel Cell</h3>
+  <p><strong>Problem:</strong> For the fuel-cell reaction \(\mathrm{H_2(g) + \frac{1}{2}O_2(g) \to H_2O(l)}\) at \(298\,\mathrm{K}\), \(\Delta H^\circ = -285.8\,\mathrm{kJ\,mol^{-1}}\) and \(\Delta G^\circ = -237.2\,\mathrm{kJ\,mol^{-1}}\). Calculate (a) the standard cell EMF (\(E^\circ\)) using \(F = 96485\,\mathrm{C\,mol^{-1}}\), and (b) the theoretical thermodynamic efficiency (\(\eta\)).</p>
+  <p><strong>Solution:</strong></p>
+  <ol>
+    <li>Here \(n = 2\,\mathrm{mol}\,e^-\) per mol \(\mathrm{H_2}\) oxidized. Using \(\Delta G^\circ = -nFE^\circ\):
+      \[E^\circ = \frac{-\Delta G^\circ}{nF} = \frac{237200\,\mathrm{J\,mol^{-1}}}{2 \times 96485\,\mathrm{C\,mol^{-1}}} \approx 1.229\,\mathrm{V} \approx 1.23\,\mathrm{V}\]
+    </li>
+    <li>Theoretical thermodynamic efficiency:
+      \[\eta = \frac{\Delta G^\circ}{\Delta H^\circ} \times 100\% = \frac{-237.2}{-285.8} \times 100\% \approx 83.0\%\]
+    </li>
+  </ol>
+</article>
+
+<article class="lang-block-hi example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi" lang="hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी — हल किया गया उदाहरण</span>
+  <h3>हल किया गया उदाहरण 6: \(\mathrm{H_2}-\mathrm{O_2}\) ईंधन सेल की ऊष्मागतिक दक्षता एवं EMF</h3>
+  <p><strong>प्रश्न:</strong> \(298\,\mathrm{K}\) पर ईंधन-सेल अभिक्रिया \(\mathrm{H_2(g) + \frac{1}{2}O_2(g) \to H_2O(l)}\) के लिए \(\Delta H^\circ = -285.8\,\mathrm{kJ\,mol^{-1}}\) तथा \(\Delta G^\circ = -237.2\,\mathrm{kJ\,mol^{-1}}\) है। \(F = 96485\,\mathrm{C\,mol^{-1}}\) का उपयोग करते हुए (a) मानक सेल EMF (\(E^\circ\)), तथा (b) सैद्धांतिक ऊष्मागतिक दक्षता (\(\eta\)) ज्ञात कीजिए।</p>
+  <p><strong>हल:</strong></p>
+  <ol>
+    <li>यहाँ ऑक्सीकृत प्रति मोल \(\mathrm{H_2}\) के लिए \(n = 2\,\mathrm{mol}\,e^-\) है। \(\Delta G^\circ = -nFE^\circ\) से:
+      \[E^\circ = \frac{-\Delta G^\circ}{nF} = \frac{237200\,\mathrm{J\,mol^{-1}}}{2 \times 96485\,\mathrm{C\,mol^{-1}}} \approx 1.229\,\mathrm{V} \approx 1.23\,\mathrm{V}\]
+    </li>
+    <li>सैद्धांतिक ऊष्मागतिक दक्षता:
+      \[\eta = \frac{\Delta G^\circ}{\Delta H^\circ} \times 100\% = \frac{-237.2}{-285.8} \times 100\% \approx 83.0\%\]
+    </li>
+  </ol>
+</article>
+
+<!-- PRACTICE QUESTIONS -->
+<h2>7. Practice Questions (JEE Advanced Level) / अभ्यास प्रश्न (JEE Advanced स्तर)</h2>
+
+<!-- Q1 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-en">English — Question 1</span>
+  <div class="q-meta">Type: Single Correct | Response Rule: Choose the single best option.</div>
+  <p><strong>Q1.</strong> Which of the following statements accurately explains why a free \(\mathrm{H}^+\) ion does not exist independently in condensed phases?</p>
+  <ol type="A">
+    <li>Its ionization enthalpy is lower than that of lithium.</li>
+    <li>Its radius (\(\approx 1.5 \times 10^{-3}\,\mathrm{pm}\)) is extremely small, giving it an extraordinarily high charge density that forces coordination with lone-pair donors.</li>
+    <li>It spontaneously gains two electrons from water to form \(\mathrm{H}^-\).</li>
+    <li>Its electron gain enthalpy is more negative than that of fluorine.</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Removing the single electron from \(\mathrm{H}\) leaves a bare proton of radius \(\approx 1.5 \times 10^{-3}\,\mathrm{pm}\) (orders of magnitude smaller than typical ions). Its intense electric field causes immediate coordination with solvent lone pairs (e.g., forming \(\mathrm{H_3O^+}\) in water).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 1</span>
+  <div class="q-meta">प्रकार: एकल सही विकल्प | उत्तर नियम: एक सर्वोत्तम विकल्प चुनें।</div>
+  <p><strong>प्र1.</strong> निम्नलिखित में से कौन-सा कथन यह सही रूप से स्पष्ट करता है कि संघनित प्रावस्थाओं में मुक्त \(\mathrm{H}^+\) आयन स्वतंत्र रूप से क्यों नहीं पाया जाता?</p>
+  <ol type="A">
+    <li>इसकी आयनन एन्थैल्पी लिथियम से कम होती है।</li>
+    <li>इसकी त्रिज्या (\(\approx 1.5 \times 10^{-3}\,\mathrm{pm}\)) अत्यंत सूक्ष्म होती है, जिससे इसका आवेश घनत्व असाधारण रूप से उच्च हो जाता है और यह एकाकी युग्म दाताओं से उपसहसंयोजित हो जाता है।</li>
+    <li>यह जल से स्वतः दो इलेक्ट्रॉन ग्रहण कर \(\mathrm{H}^-\) बना लेता है।</li>
+    <li>इसकी इलेक्ट्रॉन लब्धि एन्थैल्पी फ्लुओरीन से अधिक ऋणात्मक होती है।</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{H}\) से एकमात्र इलेक्ट्रॉन निकलने पर \(\approx 1.5 \times 10^{-3}\,\mathrm{pm}\) त्रिज्या का नग्न प्रोटॉन बचता है (सामान्य आयनों से कई कोटि छोटा)। इसका प्रबल विद्युत क्षेत्र विलायक के एकाकी युग्मों से तत्काल उपसहसंयोजन करा देता है (जैसे जल में \(\mathrm{H_3O^+}\) का निर्माण)।</div>
+</article>
+
+<!-- Q2 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-en">English — Question 2</span>
+  <div class="q-meta">Type: Multiple Correct | Response Rule: One or more options may be correct.</div>
+  <p><strong>Q2.</strong> Which of the following statements regarding the isotopes of hydrogen (\(\mathrm{H}, \mathrm{D}, \mathrm{T}\)) are correct?</p>
+  <ol type="A">
+    <li>Tritium decays by \(\beta^-\) emission to form \(\mathrm{^3_2He}\).</li>
+    <li>The bond dissociation enthalpy of \(\mathrm{D_2}\) at \(298\,\mathrm{K}\) is greater than that of \(\mathrm{H_2}\).</li>
+    <li>\(\mathrm{D_2}\) reacts faster than \(\mathrm{H_2}\) with \(\mathrm{Cl_2}\) under identical conditions.</li>
+    <li>\(\mathrm{H}, \mathrm{D},\) and \(\mathrm{T}\) have the same electronic configuration (\(1s^1\)).</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> (A) \(\mathrm{^3_1H \to {}^3_2He + {}^{\,0}_{-1}e + \bar{\nu}_e}\) is correct. (B) Because \(\mathrm{D_2}\) has lower zero-point vibrational energy, its bond dissociation enthalpy (\(443.35\,\mathrm{kJ\,mol^{-1}}\)) exceeds that of \(\mathrm{H_2}\) (\(435.88\,\mathrm{kJ\,mol^{-1}}\)). (C) is false: \(\mathrm{H_2}\) reacts faster than \(\mathrm{D_2}\) due to the kinetic isotope effect. (D) Isotopes share the same atomic number and electronic configuration.</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 2</span>
+  <div class="q-meta">प्रकार: बहु-सही विकल्प | उत्तर नियम: एक या अधिक विकल्प सही हो सकते हैं।</div>
+  <p><strong>प्र2.</strong> हाइड्रोजन के समस्थानिकों (\(\mathrm{H}, \mathrm{D}, \mathrm{T}\)) के संबंध में निम्नलिखित में से कौन-से कथन सही हैं?</p>
+  <ol type="A">
+    <li>ट्राइटियम \(\beta^-\) उत्सर्जन द्वारा क्षयित होकर \(\mathrm{^3_2He}\) बनाता है।</li>
+    <li>\(298\,\mathrm{K}\) पर \(\mathrm{D_2}\) की बंध वियोजन एन्थैल्पी \(\mathrm{H_2}\) से अधिक होती है।</li>
+    <li>समान परिस्थितियों में \(\mathrm{D_2}\), \(\mathrm{Cl_2}\) के साथ \(\mathrm{H_2}\) की अपेक्षा तीव्र अभिक्रिया करता है।</li>
+    <li>\(\mathrm{H}, \mathrm{D},\) तथा \(\mathrm{T}\) का इलेक्ट्रॉनिक विन्यास (\(1s^1\)) समान होता है।</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> (A) \(\mathrm{^3_1H \to {}^3_2He + {}^{\,0}_{-1}e + \bar{\nu}_e}\) सही है। (B) \(\mathrm{D_2}\) की शून्य-बिंदु कंपन ऊर्जा कम होने के कारण इसकी बंध वियोजन एन्थैल्पी (\(443.35\,\mathrm{kJ\,mol^{-1}}\)) \(\mathrm{H_2}\) (\(435.88\,\mathrm{kJ\,mol^{-1}}\)) से अधिक होती है। (C) गलत है: गतिक समस्थानिक प्रभाव के कारण \(\mathrm{H_2}\), \(\mathrm{D_2}\) से तीव्र अभिक्रिया करता है। (D) समस्थानिकों का परमाणु क्रमांक और इलेक्ट्रॉनिक विन्यास समान होता है।</div>
+</article>
+
+<!-- Q3 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-en">English — Question 3</span>
+  <div class="q-meta">Type: Numerical Value | Response Rule: Enter answer rounded to one decimal place.</div>
+  <p><strong>Q3.</strong> In the water-gas shift reaction, \(\mathrm{CO(g) + H_2O(g) \xrightarrow{FeCrO_4} CO_2(g) + H_2(g)}\), the percentage yield of \(\mathrm{H_2}\) is \(80\%\). What mass of \(\mathrm{CO}\) (in \(\mathrm{g}\), molar mass \(= 28\,\mathrm{g\,mol^{-1}}\)) is required to produce the same number of moles of \(\mathrm{H_2}\) as obtained by reacting \(2.4\,\mathrm{g}\) of \(\mathrm{Mg}\) (\(M = 24\,\mathrm{g\,mol^{-1}}\)) completely with excess dilute \(\mathrm{HCl}\)?</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 3.5</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> \(\mathrm{Mg + 2HCl \to MgCl_2 + H_2}\) gives \(n(\mathrm{H_2}) = 2.4 / 24 = 0.10\,\mathrm{mol}\). For \(80\%\) yield in the shift reaction, \(n(\mathrm{CO}) = 0.10 / 0.80 = 0.125\,\mathrm{mol}\). Mass of \(\mathrm{CO} = 0.125 \times 28 = 3.5\,\mathrm{g}\).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 3</span>
+  <div class="q-meta">प्रकार: संख्यात्मक मान | उत्तर नियम: एक दशमलव स्थान तक पूर्णांकित मान लिखें।</div>
+  <p><strong>प्र3.</strong> भाप-अंगार गैस सृति अभिक्रिया \(\mathrm{CO(g) + H_2O(g) \xrightarrow{FeCrO_4} CO_2(g) + H_2(g)}\) में \(\mathrm{H_2}\) की प्रतिशत लब्धि \(80\%\) है। \(2.4\,\mathrm{g}\) \(\mathrm{Mg}\) (\(M = 24\,\mathrm{g\,mol^{-1}}\)) की आधिक्य तनु \(\mathrm{HCl}\) से पूर्ण अभिक्रिया द्वारा प्राप्त \(\mathrm{H_2}\) के समान मोल उत्पन्न करने के लिए कितने ग्राम \(\mathrm{CO}\) (मोलर द्रव्यमान \(= 28\,\mathrm{g\,mol^{-1}}\)) की आवश्यकता होगी?</p>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: 3.5</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{Mg + 2HCl \to MgCl_2 + H_2}\) से \(n(\mathrm{H_2}) = 2.4 / 24 = 0.10\,\mathrm{mol}\)। सृति अभिक्रिया में \(80\%\) लब्धि हेतु, \(n(\mathrm{CO}) = 0.10 / 0.80 = 0.125\,\mathrm{mol}\)। \(\mathrm{CO}\) का द्रव्यमान \(= 0.125 \times 28 = 3.5\,\mathrm{g}\)।</div>
+</article>
+
+<!-- Q4 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-en">English — Question 4</span>
+  <div class="q-meta">Type: Single Correct | Response Rule: Choose the single best option.</div>
+  <p><strong>Q4.</strong> At room temperature (\(298\,\mathrm{K}\)) and near \(0\,\mathrm{K}\), the equilibrium percentages of <em>para</em>-hydrogen in ordinary dihydrogen are respectively closest to:</p>
+  <ol type="A">
+    <li>\(75\%\) and \(100\%\)</li>
+    <li>\(25\%\) and \(100\%\)</li>
+    <li>\(50\%\) and \(0\%\)</li>
+    <li>\(25\%\) and \(0\%\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Para-hydrogen (antiparallel nuclear spins, \(I = 0\), degeneracy \(1\)) occupies the lowest rotational state (\(J = 0\)), so at \(0\,\mathrm{K}\) it is \(100\%\). At \(298\,\mathrm{K}\), the 3:1 statistical degeneracy ratio of ortho (\(I=1\)) to para (\(I=0\)) gives \(75\%\) ortho and \(25\%\) para.</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 4</span>
+  <div class="q-meta">प्रकार: एकल सही विकल्प | उत्तर नियम: एक सर्वोत्तम विकल्प चुनें।</div>
+  <p><strong>प्र4.</strong> कमरे के ताप (\(298\,\mathrm{K}\)) तथा \(0\,\mathrm{K}\) के निकट सामान्य डाइहाइड्रोजन में <em>पैरा</em>-हाइड्रोजन का साम्य प्रतिशत क्रमशः किसके निकटतम होता है?</p>
+  <ol type="A">
+    <li>\(75\%\) और \(100\%\)</li>
+    <li>\(25\%\) और \(100\%\)</li>
+    <li>\(50\%\) और \(0\%\)</li>
+    <li>\(25\%\) और \(0\%\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> पैरा-हाइड्रोजन (प्रतिसमांतर नाभिकीय चक्रण, \(I = 0\), अपभ्रष्टता \(1\)) निम्नतम घूर्णी अवस्था (\(J = 0\)) में रहता है, अतः \(0\,\mathrm{K}\) पर यह \(100\%\) होता है। \(298\,\mathrm{K}\) पर ऑर्थो (\(I=1\)) और पैरा (\(I=0\)) का 3:1 सांख्यिकीय अपभ्रष्टता अनुपात \(75\%\) ऑर्थो व \(25\%\) पैरा देता है।</div>
+</article>
+
+<!-- Q5 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+  <span class="lang-tag lang-tag-en">English — Question 5</span>
+  <div class="q-meta">Type: Multiple Correct | Response Rule: One or more options may be correct.</div>
+  <p><strong>Q5.</strong> Identify the correct statements about hydrides:</p>
+  <ol type="A">
+    <li>Molten \(\mathrm{NaH}\) liberates \(\mathrm{H_2}\) gas at the anode upon electrolysis.</li>
+    <li>\(\mathrm{BeH_2}\) and \(\mathrm{AlH_3}\) are polymeric covalent hydrides containing 3c–2e bonds.</li>
+    <li>Elements of Groups 7, 8, and 9 readily form stoichiometric interstitial hydrides.</li>
+    <li>Thermal stability of alkali metal hydrides increases from \(\mathrm{LiH}\) to \(\mathrm{CsH}\).</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> (A) \(\mathrm{2H^- \to H_2 + 2e^-}\) occurs at the anode. (B) Both \(\mathrm{BeH_2}\) and \(\mathrm{AlH_3}\) are electron-deficient polymeric hydrides with 3c–2e bridges. (C) is false: Groups 7, 8, 9 form the "hydride gap". (D) is false: thermal stability decreases down the group (\(\mathrm{LiH &gt; NaH &gt; \cdots &gt; CsH}\)).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 5</span>
+  <div class="q-meta">प्रकार: बहु-सही विकल्प | उत्तर नियम: एक या अधिक विकल्प सही हो सकते हैं।</div>
+  <p><strong>प्र5.</strong> हाइड्राइडों के संबंध में सही कथनों की पहचान कीजिए:</p>
+  <ol type="A">
+    <li>गलित \(\mathrm{NaH}\) के वैद्युत अपघटन पर ऐनोड पर \(\mathrm{H_2}\) गैस मुक्त होती है।</li>
+    <li>\(\mathrm{BeH_2}\) तथा \(\mathrm{AlH_3}\) 3c–2e बंधों युक्त बहुलक सहसंयोजक हाइड्राइड हैं।</li>
+    <li>वर्ग 7, 8 तथा 9 के तत्व सरलता से रससमीकरणमितीय अंतराकाशी हाइड्राइड बनाते हैं।</li>
+    <li>क्षार धातु हाइड्राइडों का तापीय स्थायित्व \(\mathrm{LiH}\) से \(\mathrm{CsH}\) तक बढ़ता है।</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> (A) ऐनोड पर \(\mathrm{2H^- \to H_2 + 2e^-}\) होता है। (B) \(\mathrm{BeH_2}\) और \(\mathrm{AlH_3}\) दोनों 3c–2e सेतुओं युक्त इलेक्ट्रॉन-न्यून बहुलक हाइड्राइड हैं। (C) गलत है: वर्ग 7, 8, 9 "हाइड्राइड अंतराल" बनाते हैं। (D) गलत है: वर्ग में नीचे जाने पर तापीय स्थायित्व घटता है (\(\mathrm{LiH &gt; NaH &gt; \cdots &gt; CsH}\))।</div>
+</article>
+
+<!-- Q6 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+  <span class="lang-tag lang-tag-en">English — Question 6</span>
+  <div class="q-meta">Type: Single Correct | Response Rule: Choose the single best option.</div>
+  <p><strong>Q6.</strong> Which of the following sequences correctly represents the increasing order of boiling points of Group 16 hydrides?</p>
+  <ol type="A">
+    <li>\(\mathrm{H_2O &lt; H_2S &lt; H_2Se &lt; H_2Te}\)</li>
+    <li>\(\mathrm{H_2S &lt; H_2Se &lt; H_2Te &lt; H_2O}\)</li>
+    <li>\(\mathrm{H_2Te &lt; H_2Se &lt; H_2S &lt; H_2O}\)</li>
+    <li>\(\mathrm{H_2S &lt; H_2O &lt; H_2Se &lt; H_2Te}\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> From \(\mathrm{H_2S}\) to \(\mathrm{H_2Te}\), van der Waals dispersion forces increase with molar mass, raising boiling points. \(\mathrm{H_2O}\) has the highest boiling point (\(373\,\mathrm{K}\)) due to strong intermolecular hydrogen bonding.</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 6</span>
+  <div class="q-meta">प्रकार: एकल सही विकल्प | उत्तर नियम: एक सर्वोत्तम विकल्प चुनें।</div>
+  <p><strong>प्र6.</strong> निम्नलिखित में से कौन-सा क्रम वर्ग 16 के हाइड्राइडों के क्वथनांक के बढ़ते क्रम को सही दर्शाता है?</p>
+  <ol type="A">
+    <li>\(\mathrm{H_2O &lt; H_2S &lt; H_2Se &lt; H_2Te}\)</li>
+    <li>\(\mathrm{H_2S &lt; H_2Se &lt; H_2Te &lt; H_2O}\)</li>
+    <li>\(\mathrm{H_2Te &lt; H_2Se &lt; H_2S &lt; H_2O}\)</li>
+    <li>\(\mathrm{H_2S &lt; H_2O &lt; H_2Se &lt; H_2Te}\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{H_2S}\) से \(\mathrm{H_2Te}\) तक मोलर द्रव्यमान बढ़ने से वांडर वाल्स परिक्षेपण बल बढ़ते हैं, जिससे क्वथनांक बढ़ता है। प्रबल अंतरा-आण्विक हाइड्रोजन आबंधन के कारण \(\mathrm{H_2O}\) का क्वथनांक सर्वाधिक (\(373\,\mathrm{K}\)) होता है।</div>
+</article>
+
+<!-- Q7 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-en">English — Question 7</span>
+  <div class="q-meta">Type: Numerical Value | Response Rule: Enter an integer value.</div>
+  <p><strong>Q7.</strong> A \(50\,\mathrm{mL}\) sample of hard water (density \(= 1.0\,\mathrm{g\,mL^{-1}}\)) requires \(10\,\mathrm{mL}\) of \(0.01\,\mathrm{M}\) \(\mathrm{Na_2EDTA}\) solution (which complexes \(\mathrm{Ca^{2+}}/\mathrm{Mg^{2+}}\) in a \(1:1\) molar ratio) for complete titration. Calculate the total hardness of the water sample in ppm of \(\mathrm{CaCO_3}\) (\(M = 100\,\mathrm{g\,mol^{-1}}\)).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 200</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Moles of \(\mathrm{Ca^{2+}+Mg^{2+}} = 0.010\,\mathrm{L} \times 0.01\,\mathrm{mol\,L^{-1}} = 1.0 \times 10^{-4}\,\mathrm{mol}\) in \(50\,\mathrm{g}\) of water. Mass of \(\mathrm{CaCO_3}\) eq \(= 1.0 \times 10^{-4} \times 100 = 0.010\,\mathrm{g}\). Hardness \(= \frac{0.010}{50} \times 10^6 = 200\,\mathrm{ppm}\).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 7</span>
+  <div class="q-meta">प्रकार: संख्यात्मक मान | उत्तर नियम: पूर्णांक मान लिखें।</div>
+  <p><strong>प्र7.</strong> कठोर जल के \(50\,\mathrm{mL}\) नमूने (घनत्व \(= 1.0\,\mathrm{g\,mL^{-1}}\)) के पूर्ण अनुमापन के लिए \(0.01\,\mathrm{M}\) \(\mathrm{Na_2EDTA}\) विलयन (जो \(\mathrm{Ca^{2+}}/\mathrm{Mg^{2+}}\) से \(1:1\) मोलर अनुपात में संकुल बनाता है) के \(10\,\mathrm{mL}\) की आवश्यकता होती है। जल के नमूने की कुल कठोरता \(\mathrm{CaCO_3}\) (\(M = 100\,\mathrm{g\,mol^{-1}}\)) के ppm में ज्ञात कीजिए।</p>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: 200</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(50\,\mathrm{g}\) जल में \(\mathrm{Ca^{2+}+Mg^{2+}}\) के मोल \(= 0.010\,\mathrm{L} \times 0.01\,\mathrm{mol\,L^{-1}} = 1.0 \times 10^{-4}\,\mathrm{mol}\)। \(\mathrm{CaCO_3}\) तुल्यांक द्रव्यमान \(= 1.0 \times 10^{-4} \times 100 = 0.010\,\mathrm{g}\)। कठोरता \(= \frac{0.010}{50} \times 10^6 = 200\,\mathrm{ppm}\)।</div>
+</article>
+
+<!-- Q8 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-en">English — Question 8</span>
+  <div class="q-meta">Type: Multiple Correct | Response Rule: One or more options may be correct.</div>
+  <p><strong>Q8.</strong> Which of the following statements about water (\(\mathrm{H_2O}\)) and heavy water (\(\mathrm{D_2O}\)) are correct?</p>
+  <ol type="A">
+    <li>In hexagonal ice, each oxygen atom is tetrahedrally surrounded by four other oxygen atoms.</li>
+    <li>The boiling point and melting point of \(\mathrm{D_2O}\) are higher than those of \(\mathrm{H_2O}\).</li>
+    <li>The ionic product \(K_w\) of \(\mathrm{D_2O}\) at \(298\,\mathrm{K}\) is greater than that of \(\mathrm{H_2O}\).</li>
+    <li>Calgon softens hard water by sequestering \(\mathrm{Ca^{2+}}\) and \(\mathrm{Mg^{2+}}\) into soluble complex anions.</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> (A), (B), and (D) are correct. (C) is false: \(\mathrm{D_2O}\) has a lower \(K_w\) (\(1.95 \times 10^{-15}\)) than \(\mathrm{H_2O}\) (\(1.0 \times 10^{-14}\)) at \(298\,\mathrm{K}\) because \(\mathrm{O-D}\) bonds are stronger than \(\mathrm{O-H}\) bonds.</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 8</span>
+  <div class="q-meta">प्रकार: बहु-सही विकल्प | उत्तर नियम: एक या अधिक विकल्प सही हो सकते हैं।</div>
+  <p><strong>प्र8.</strong> जल (\(\mathrm{H_2O}\)) तथा भारी जल (\(\mathrm{D_2O}\)) के संबंध में निम्नलिखित में से कौन-से कथन सही हैं?</p>
+  <ol type="A">
+    <li>षट्कोणीय बर्फ में प्रत्येक ऑक्सीजन परमाणु चार अन्य ऑक्सीजन परमाणुओं द्वारा चतुष्फलकीय रूप से घिरा रहता है।</li>
+    <li>\(\mathrm{D_2O}\) का क्वथनांक और गलनांक \(\mathrm{H_2O}\) से अधिक होता है।</li>
+    <li>\(298\,\mathrm{K}\) पर \(\mathrm{D_2O}\) का आयनिक गुणनफल \(K_w\), \(\mathrm{H_2O}\) से अधिक होता है।</li>
+    <li>कैल्गॉन \(\mathrm{Ca^{2+}}\) और \(\mathrm{Mg^{2+}}\) को विलेय संकुल ऋणायनों में आबद्ध कर कठोर जल को मृदु बनाता है।</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> (A), (B), तथा (D) सही हैं। (C) गलत है: \(\mathrm{O-D}\) बंध \(\mathrm{O-H}\) बंध से अधिक प्रबल होने के कारण \(298\,\mathrm{K}\) पर \(\mathrm{D_2O}\) का \(K_w\) (\(1.95 \times 10^{-15}\)) \(\mathrm{H_2O}\) (\(1.0 \times 10^{-14}\)) से कम होता है।</div>
+</article>
+
+<!-- Q9 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-en">English — Question 9</span>
+  <div class="q-meta">Type: Single Correct | Response Rule: Choose the single best option.</div>
+  <p><strong>Q9.</strong> Hydrolysis of \(\mathrm{CaC_2}\) and \(\mathrm{Mg_3N_2}\) with excess \(\mathrm{D_2O}\) produces, respectively, the gases:</p>
+  <ol type="A">
+    <li>\(\mathrm{CD_4}\) and \(\mathrm{ND_3}\)</li>
+    <li>\(\mathrm{C_2D_2}\) and \(\mathrm{ND_3}\)</li>
+    <li>\(\mathrm{C_2D_4}\) and \(\mathrm{N_2D_4}\)</li>
+    <li>\(\mathrm{C_2D_2}\) and \(\mathrm{D_2}\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> \(\mathrm{CaC_2 + 2D_2O \to Ca(OD)_2 + C_2D_2}\) (deuteroacetylene) and \(\mathrm{Mg_3N_2 + 6D_2O \to 3Mg(OD)_2 + 2ND_3}\) (deuteroammonia).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 9</span>
+  <div class="q-meta">प्रकार: एकल सही विकल्प | उत्तर नियम: एक सर्वोत्तम विकल्प चुनें।</div>
+  <p><strong>प्र9.</strong> आधिक्य \(\mathrm{D_2O}\) के साथ \(\mathrm{CaC_2}\) तथा \(\mathrm{Mg_3N_2}\) का जल-अपघटन करने पर क्रमशः कौन-सी गैसें प्राप्त होती हैं?</p>
+  <ol type="A">
+    <li>\(\mathrm{CD_4}\) और \(\mathrm{ND_3}\)</li>
+    <li>\(\mathrm{C_2D_2}\) और \(\mathrm{ND_3}\)</li>
+    <li>\(\mathrm{C_2D_4}\) और \(\mathrm{N_2D_4}\)</li>
+    <li>\(\mathrm{C_2D_2}\) और \(\mathrm{D_2}\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{CaC_2 + 2D_2O \to Ca(OD)_2 + C_2D_2}\) (ड्यूटीरोऐसीटिलीन) तथा \(\mathrm{Mg_3N_2 + 6D_2O \to 3Mg(OD)_2 + 2ND_3}\) (ड्यूटीरोअमोनिया)।</div>
+</article>
+
+<!-- Q10 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-en">English — Question 10</span>
+  <div class="q-meta">Type: Numerical Value | Response Rule: Enter answer rounded to two decimal places.</div>
+  <p><strong>Q10.</strong> \(100\,\mathrm{mL}\) of a "\(22.4\,\mathrm{V}\)" \(\mathrm{H_2O_2}\) solution (defined at STP, \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) is diluted with water to \(1.0\,\mathrm{L}\). A \(25.0\,\mathrm{mL}\) aliquot of this diluted solution is titrated with \(0.10\,\mathrm{M}\) \(\mathrm{K_2Cr_2O_7}\) in acidic medium (\(\mathrm{Cr_2O_7^{2-} \to Cr^{3+}}\)). Calculate the volume (in \(\mathrm{mL}\)) of \(\mathrm{K_2Cr_2O_7}\) required.</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 16.67</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Initial \(M = 22.4 / 11.2 = 2.0\,\mathrm{M}\). After \(10\times\) dilution, \(M_{\text{dil}} = 0.20\,\mathrm{M}\). Equivalents of \(\mathrm{H_2O_2}\) in \(25.0\,\mathrm{mL}\) \(= 0.025 \times 0.20 \times 2 = 0.010\,\mathrm{eq}\). Normality of \(0.10\,\mathrm{M}\) \(\mathrm{K_2Cr_2O_7}\) (\(n\)-factor \(= 6\)) \(= 0.60\,\mathrm{N}\). Thus \(V = \frac{0.010}{0.60}\,\mathrm{L} = \frac{1000}{60}\,\mathrm{mL} = 16.67\,\mathrm{mL}\).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 10</span>
+  <div class="q-meta">प्रकार: संख्यात्मक मान | उत्तर नियम: दो दशमलव स्थानों तक पूर्णांकित मान लिखें।</div>
+  <p><strong>प्र10.</strong> "\(22.4\,\mathrm{V}\)" \(\mathrm{H_2O_2}\) विलयन के \(100\,\mathrm{mL}\) (STP पर परिभाषित, \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\)) को जल मिलाकर \(1.0\,\mathrm{L}\) तक तनु किया जाता है। इस तनु विलयन के \(25.0\,\mathrm{mL}\) अंश का अम्लीय माध्यम में \(0.10\,\mathrm{M}\) \(\mathrm{K_2Cr_2O_7}\) (\(\mathrm{Cr_2O_7^{2-} \to Cr^{3+}}\)) के साथ अनुमापन किया जाता है। आवश्यक \(\mathrm{K_2Cr_2O_7}\) का आयतन (\(\mathrm{mL}\) में) ज्ञात कीजिए।</p>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: 16.67</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> प्रारंभिक \(M = 22.4 / 11.2 = 2.0\,\mathrm{M}\)। \(10\) गुना तनुकरण के बाद, \(M_{\text{dil}} = 0.20\,\mathrm{M}\)। \(25.0\,\mathrm{mL}\) में \(\mathrm{H_2O_2}\) के तुल्यांक \(= 0.025 \times 0.20 \times 2 = 0.010\,\mathrm{eq}\)। \(0.10\,\mathrm{M}\) \(\mathrm{K_2Cr_2O_7}\) (\(n\)-गुणक \(= 6\)) की नॉर्मलता \(= 0.60\,\mathrm{N}\)। अतः \(V = \frac{0.010}{0.60}\,\mathrm{L} = \frac{1000}{60}\,\mathrm{mL} = 16.67\,\mathrm{mL}\)।</div>
+</article>
+
+<!-- Q11 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-en">English — Question 11</span>
+  <div class="q-meta">Type: Multiple Correct | Response Rule: One or more options may be correct.</div>
+  <p><strong>Q11.</strong> Which of the following statements about \(\mathrm{H_2O_2}\) are true?</p>
+  <ol type="A">
+    <li>Its dihedral angle in the gas phase (\(111.5^\circ\)) is larger than in the crystalline solid phase (\(90.2^\circ\)).</li>
+    <li>It oxidizes \(\mathrm{Cr(OH)_3}\) to \(\mathrm{CrO_4^{2-}}\) in alkaline medium.</li>
+    <li>It reduces \(\mathrm{I_2}\) to \(\mathrm{I^-}\) in alkaline medium with evolution of \(\mathrm{O_2}\).</li>
+    <li>It is a planar molecule in the solid phase due to hydrogen bonding.</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> (A) Dihedral angle is \(111.5^\circ\) (gas) vs \(90.2^\circ\) (solid). (B) \(\mathrm{2Cr(OH)_3 + 3H_2O_2 + 4OH^- \to 2CrO_4^{2-} + 8H_2O}\). (C) \(\mathrm{I_2 + H_2O_2 + 2OH^- \to 2I^- + 2H_2O + O_2}\). (D) is false: it remains non-planar in both phases.</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 11</span>
+  <div class="q-meta">प्रकार: बहु-सही विकल्प | उत्तर नियम: एक या अधिक विकल्प सही हो सकते हैं।</div>
+  <p><strong>प्र11.</strong> \(\mathrm{H_2O_2}\) के विषय में निम्नलिखित में से कौन-से कथन सत्य हैं?</p>
+  <ol type="A">
+    <li>गैस प्रावस्था में इसका द्वितल कोण (\(111.5^\circ\)) क्रिस्टलीय ठोस प्रावस्था (\(90.2^\circ\)) से बड़ा होता है।</li>
+    <li>यह क्षारीय माध्यम में \(\mathrm{Cr(OH)_3}\) को \(\mathrm{CrO_4^{2-}}\) में ऑक्सीकृत करता है।</li>
+    <li>यह क्षारीय माध्यम में \(\mathrm{O_2}\) मुक्त करते हुए \(\mathrm{I_2}\) को \(\mathrm{I^-}\) में अपचयित करता है।</li>
+    <li>हाइड्रोजन आबंधन के कारण यह ठोस प्रावस्था में समतलीय अणु होता है।</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> (A) द्वितल कोण \(111.5^\circ\) (गैस) बनाम \(90.2^\circ\) (ठोस) होता है। (B) \(\mathrm{2Cr(OH)_3 + 3H_2O_2 + 4OH^- \to 2CrO_4^{2-} + 8H_2O}\)। (C) \(\mathrm{I_2 + H_2O_2 + 2OH^- \to 2I^- + 2H_2O + O_2}\)। (D) गलत है: यह दोनों प्रावस्थाओं में असमतलीय रहता है।</div>
+</article>
+
+<!-- Q12 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-en">English — Question 12</span>
+  <div class="q-meta">Type: Single Correct | Response Rule: Choose the single best option.</div>
+  <p><strong>Q12.</strong> In the industrial preparation of \(\mathrm{H_2O_2}\) by electrolysis of \(50\%\,\mathrm{H_2SO_4}\), the intermediate formed at the anode that hydrolyzes to give \(\mathrm{H_2O_2}\) is:</p>
+  <ol type="A">
+    <li>Peroxomonosulphuric acid (\(\mathrm{H_2SO_5}\))</li>
+    <li>Peroxydisulphuric acid (\(\mathrm{H_2S_2O_8}\))</li>
+    <li>Pyrosulphuric acid (\(\mathrm{H_2S_2O_7}\))</li>
+    <li>Thiosulphuric acid (\(\mathrm{H_2S_2O_3}\))</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Electrolysis of \(50\%\,\mathrm{H_2SO_4}\) oxidizes \(\mathrm{HSO_4^-}\) to \(\mathrm{H_2S_2O_8}\) at the anode, which upon hydrolysis yields \(\mathrm{H_2SO_4}\) and \(\mathrm{H_2O_2}\) (via \(\mathrm{H_2SO_5}\) as a subsequent hydrolysis step).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 12</span>
+  <div class="q-meta">प्रकार: एकल सही विकल्प | उत्तर नियम: एक सर्वोत्तम विकल्प चुनें।</div>
+  <p><strong>प्र12.</strong> \(50\%\,\mathrm{H_2SO_4}\) के वैद्युत अपघटन द्वारा \(\mathrm{H_2O_2}\) के औद्योगिक निर्माण में ऐनोड पर बनने वाला मध्यवर्ती, जो जल-अपघटित होकर \(\mathrm{H_2O_2}\) देता है, क्या है?</p>
+  <ol type="A">
+    <li>परॉक्सोमोनोसल्फ्यूरिक अम्ल (\(\mathrm{H_2SO_5}\))</li>
+    <li>परॉक्सोडाइसल्फ्यूरिक अम्ल (\(\mathrm{H_2S_2O_8}\))</li>
+    <li>पायरोसल्फ्यूरिक अम्ल (\(\mathrm{H_2S_2O_7}\))</li>
+    <li>थायोसल्फ्यूरिक अम्ल (\(\mathrm{H_2S_2O_3}\))</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(50\%\,\mathrm{H_2SO_4}\) का वैद्युत अपघटन ऐनोड पर \(\mathrm{HSO_4^-}\) को \(\mathrm{H_2S_2O_8}\) में ऑक्सीकृत करता है, जो जल-अपघटन पर \(\mathrm{H_2SO_4}\) और \(\mathrm{H_2O_2}\) देता है।</div>
+</article>
+
+<!-- Q13 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+  <span class="lang-tag lang-tag-en">English — Question 13</span>
+  <div class="q-meta">Type: Single Correct | Response Rule: Choose the single best option.</div>
+  <p><strong>Q13.</strong> In an alkaline \(\mathrm{H_2}-\mathrm{O_2}\) fuel cell using aqueous \(\mathrm{KOH}\) as electrolyte, which half-reaction occurs at the anode?</p>
+  <ol type="A">
+    <li>\(\mathrm{O_2(g) + 2H_2O(l) + 4e^- \to 4OH^-(aq)}\)</li>
+    <li>\(\mathrm{2H_2(g) + 4OH^-(aq) \to 4H_2O(l) + 4e^-}\)</li>
+    <li>\(\mathrm{H_2(g) \to 2H^+(aq) + 2e^-}\)</li>
+    <li>\(\mathrm{4OH^-(aq) \to O_2(g) + 2H_2O(l) + 4e^-}\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> In an alkaline fuel cell, \(\mathrm{H_2}\) is oxidized at the anode in the presence of \(\mathrm{OH^-}\): \(\mathrm{2H_2(g) + 4OH^-(aq) \to 4H_2O(l) + 4e^-}\). Option (A) is the cathode reduction reaction.</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 13</span>
+  <div class="q-meta">प्रकार: एकल सही विकल्प | उत्तर नियम: एक सर्वोत्तम विकल्प चुनें।</div>
+  <p><strong>प्र13.</strong> जलीय \(\mathrm{KOH}\) विद्युत-अपघट्य का उपयोग करने वाले क्षारीय \(\mathrm{H_2}-\mathrm{O_2}\) ईंधन सेल में ऐनोड पर कौन-सी अर्ध-अभिक्रिया होती है?</p>
+  <ol type="A">
+    <li>\(\mathrm{O_2(g) + 2H_2O(l) + 4e^- \to 4OH^-(aq)}\)</li>
+    <li>\(\mathrm{2H_2(g) + 4OH^-(aq) \to 4H_2O(l) + 4e^-}\)</li>
+    <li>\(\mathrm{H_2(g) \to 2H^+(aq) + 2e^-}\)</li>
+    <li>\(\mathrm{4OH^-(aq) \to O_2(g) + 2H_2O(l) + 4e^-}\)</li>
+  </ol>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> क्षारीय ईंधन सेल में, ऐनोड पर \(\mathrm{OH^-}\) की उपस्थिति में \(\mathrm{H_2}\) का ऑक्सीकरण होता है: \(\mathrm{2H_2(g) + 4OH^-(aq) \to 4H_2O(l) + 4e^-}\)। विकल्प (A) कैथोड अपचयन अभिक्रिया है।</div>
+</article>
+
+<!-- Q14 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="5">
+  <span class="lang-tag lang-tag-en">English — Question 14</span>
+  <div class="q-meta">Type: Numerical Value | Response Rule: Enter answer rounded to two decimal places.</div>
+  <p><strong>Q14.</strong> The standard enthalpies of combustion of \(\mathrm{H_2(g)}\) (\(M = 2\,\mathrm{g\,mol^{-1}}\)) and \(\mathrm{CH_4(g)}\) (\(M = 16\,\mathrm{g\,mol^{-1}}\)) are \(-286\,\mathrm{kJ\,mol^{-1}}\) and \(-890\,\mathrm{kJ\,mol^{-1}}\), respectively. Calculate the ratio of heat released per gram of \(\mathrm{H_2}\) to that per gram of \(\mathrm{CH_4}\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 2.57</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> Heat per gram of \(\mathrm{H_2} = 286 / 2 = 143\,\mathrm{kJ\,g^{-1}}\). Heat per gram of \(\mathrm{CH_4} = 890 / 16 = 55.625\,\mathrm{kJ\,g^{-1}}\). Ratio \(= 143 / 55.625 \approx 2.57\).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 14</span>
+  <div class="q-meta">प्रकार: संख्यात्मक मान | उत्तर नियम: दो दशमलव स्थानों तक पूर्णांकित मान लिखें।</div>
+  <p><strong>प्र14.</strong> \(\mathrm{H_2(g)}\) (\(M = 2\,\mathrm{g\,mol^{-1}}\)) तथा \(\mathrm{CH_4(g)}\) (\(M = 16\,\mathrm{g\,mol^{-1}}\)) की मानक दहन एन्थैल्पी क्रमशः \(-286\,\mathrm{kJ\,mol^{-1}}\) और \(-890\,\mathrm{kJ\,mol^{-1}}\) हैं। प्रति ग्राम \(\mathrm{H_2}\) तथा प्रति ग्राम \(\mathrm{CH_4}\) से मुक्त ऊष्मा का अनुपात ज्ञात कीजिए।</p>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: 2.57</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{H_2}\) से प्रति ग्राम ऊष्मा \(= 286 / 2 = 143\,\mathrm{kJ\,g^{-1}}\)। \(\mathrm{CH_4}\) से प्रति ग्राम ऊष्मा \(= 890 / 16 = 55.625\,\mathrm{kJ\,g^{-1}}\)। अनुपात \(= 143 / 55.625 \approx 2.57\)।</div>
+</article>
+
+<!-- Q15 -->
+<article class="lang-block-en question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3,4">
+  <span class="lang-tag lang-tag-en">English — Question 15</span>
+  <div class="q-meta">Type: Matrix-Match | Response Rule: Match each entry in List I with the single best entry in List II.</div>
+  <p><strong>Q15.</strong> Match the species in List I with their characteristic property in List II:</p>
+  <table>
+    <thead>
+      <tr><th>List I</th><th>List II</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>(P) \(\mathrm{NaH}\)</td><td>(1) Electron-deficient hydride with 3c–2e bonds</td></tr>
+      <tr><td>(Q) \(\mathrm{B_2H_6}\)</td><td>(2) Non-planar open-book structure</td></tr>
+      <tr><td>(R) \(\mathrm{D_2O}\)</td><td>(3) Saline hydride liberating \(\mathrm{H_2}\) at anode when molten</td></tr>
+      <tr><td>(S) \(\mathrm{H_2O_2}\)</td><td>(4) Neutron moderator in nuclear reactors</td></tr>
+    </tbody>
+  </table>
+  <div class="answer-box" data-tutorial-part="answer">Answer: P → 3, Q → 1, R → 4, S → 2</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>Solution:</strong> \(\mathrm{NaH}\) is a saline hydride yielding \(\mathrm{H_2}\) at the anode on electrolysis (P → 3). \(\mathrm{B_2H_6}\) has two 3c–2e bridges (Q → 1). \(\mathrm{D_2O}\) slows fast neutrons in reactors (R → 4). \(\mathrm{H_2O_2}\) has a non-planar open-book geometry (S → 2).</div>
+</article>
+
+<article class="lang-block-hi question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1,2,3,4">
+  <span class="lang-tag lang-tag-hi">हिन्दी — प्रश्न 15</span>
+  <div class="q-meta">प्रकार: सुमेलन | उत्तर नियम: सूची I की प्रत्येक प्रविष्टि को सूची II की एक सर्वोत्तम प्रविष्टि से सुमेलित कीजिए।</div>
+  <p><strong>प्र15.</strong> सूची I की स्पीशीज़ को सूची II के उनके विशिष्ट गुणधर्म से सुमेलित कीजिए:</p>
+  <table>
+    <thead>
+      <tr><th>सूची I</th><th>सूची II</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>(P) \(\mathrm{NaH}\)</td><td>(1) 3c–2e बंधों युक्त इलेक्ट्रॉन-न्यून हाइड्राइड</td></tr>
+      <tr><td>(Q) \(\mathrm{B_2H_6}\)</td><td>(2) असमतलीय खुली-पुस्तक जैसी संरचना</td></tr>
+      <tr><td>(R) \(\mathrm{D_2O}\)</td><td>(3) लवणमय हाइड्राइड जो गलित अवस्था में ऐनोड पर \(\mathrm{H_2}\) मुक्त करता है</td></tr>
+      <tr><td>(S) \(\mathrm{H_2O_2}\)</td><td>(4) नाभिकीय रिएक्टरों में न्यूट्रॉन मंदक</td></tr>
+    </tbody>
+  </table>
+  <div class="answer-box" data-tutorial-part="answer">उत्तर: P → 3, Q → 1, R → 4, S → 2</div>
+  <div class="solution-box" data-tutorial-part="solution"><strong>हल:</strong> \(\mathrm{NaH}\) एक लवणमय हाइड्राइड है जो वैद्युत अपघटन पर ऐनोड पर \(\mathrm{H_2}\) देता है (P → 3)। \(\mathrm{B_2H_6}\) में दो 3c–2e सेतु होते हैं (Q → 1)। \(\mathrm{D_2O}\) रिएक्टरों में तीव्र न्यूट्रॉनों को मंदित करता है (R → 4)। \(\mathrm{H_2O_2}\) की संरचना असमतलीय खुली-पुस्तक जैसी होती है (S → 2)।</div>
+</article>
+
+<!-- PITFALLS & REVISION -->
+<h2>8. Common Pitfalls &amp; Concise Revision Recap / सामान्य त्रुटियाँ एवं संक्षिप्त पुनरावृत्ति</h2>
+
+<div class="lang-block-en">
+  <span class="lang-tag lang-tag-en">English</span>
+  <ul>
+    <li><strong>Clark's Method Stoichiometry:</strong> Always use \(2\,\mathrm{mol}\,\mathrm{Ca(OH)_2}\) per mole of \(\mathrm{Mg(HCO_3)_2}\) (not \(1\,\mathrm{mol}\)), because \(\mathrm{Mg^{2+}}\) precipitates as \(\mathrm{Mg(OH)_2}\) rather than \(\mathrm{MgCO_3}\).</li>
+    <li><strong>Volume Strength Convention:</strong> Remember \(M = V / 11.2\) assumes \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\) at STP (\(0\,^\circ\mathrm{C}, 1\,\mathrm{atm}\)).</li>
+    <li><strong>\(\mathrm{H_2O_2}\) Dihedral Angle:</strong> Do not confuse gas-phase (\(111.5^\circ\)) with solid-phase (\(90.2^\circ\)); in both phases the molecule is non-planar.</li>
+    <li><strong>Hydride Gap:</strong> Groups 7, 8, and 9 do not form metallic hydrides; in Group 6, only \(\mathrm{CrH}\) is known.</li>
+    <li><strong>Anode vs. Cathode in Saline Hydrides:</strong> In molten \(\mathrm{NaH}/\mathrm{CaH_2}\), \(\mathrm{H}^-\) is oxidized to \(\mathrm{H_2}\) at the <em>anode</em>, whereas in aqueous electrolysis \(\mathrm{H_2}\) is evolved at the <em>cathode</em>.</li>
+  </ul>
+</div>
+
+<div class="lang-block-hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <ul>
+    <li><strong>क्लार्क विधि की रससमीकरणमिति:</strong> \(\mathrm{Mg(HCO_3)_2}\) के प्रति मोल के लिए सदैव \(2\,\mathrm{mol}\,\mathrm{Ca(OH)_2}\) लें (\(1\,\mathrm{mol}\) नहीं), क्योंकि \(\mathrm{Mg^{2+}}\), \(\mathrm{MgCO_3}\) के स्थान पर \(\mathrm{Mg(OH)_2}\) के रूप में अवक्षेपित होता है।</li>
+    <li><strong>आयतन शक्ति परिपाटी:</strong> ध्यान रखें कि \(M = V / 11.2\) STP (\(0\,^\circ\mathrm{C}, 1\,\mathrm{atm}\)) पर \(V_m = 22.4\,\mathrm{L\,mol^{-1}}\) मानता है।</li>
+    <li><strong>\(\mathrm{H_2O_2}\) द्वितल कोण:</strong> गैस प्रावस्था (\(111.5^\circ\)) और ठोस प्रावस्था (\(90.2^\circ\)) में भ्रमित न हों; दोनों प्रावस्थाओं में अणु असमतलीय होता है।</li>
+    <li><strong>हाइड्राइड अंतराल:</strong> वर्ग 7, 8 तथा 9 धात्विक हाइड्राइड नहीं बनाते; वर्ग 6 में केवल \(\mathrm{CrH}\) ज्ञात है।</li>
+    <li><strong>लवणमय हाइड्राइडों में ऐनोड बनाम कैथोड:</strong> गलित \(\mathrm{NaH}/\mathrm{CaH_2}\) में \(\mathrm{H}^-\) <em>ऐनोड</em> पर \(\mathrm{H_2}\) में ऑक्सीकृत होता है, जबकि जलीय वैद्युत अपघटन में \(\mathrm{H_2}\) <em>कैथोड</em> पर मुक्त होती है।</li>
+  </ul>
+</div>
+
+<!-- COVERAGE CHECKLIST -->
+<h2>9. Syllabus Coverage Checklist / पाठ्यक्रम आवरण जाँच-सूची</h2>
+
+<div class="lang-block-en">
+  <span class="lang-tag lang-tag-en">English</span>
+  <table>
+    <thead>
+      <tr><th>Syllabus Concept</th><th>Teaching Section</th><th>Worked Examples</th><th>Practice Questions</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Position of hydrogen in periodic table</td><td>Section 1.1</td><td>—</td><td>Q1, Q15</td></tr>
+      <tr><td>Occurrence of hydrogen</td><td>Section 1.2</td><td>—</td><td>Q1 (context)</td></tr>
+      <tr><td>Isotopes of hydrogen &amp; isotope effect</td><td>Section 1.3</td><td>Ex 1</td><td>Q2</td></tr>
+      <tr><td>Preparation of dihydrogen</td><td>Section 2.1</td><td>Ex 1</td><td>Q3</td></tr>
+      <tr><td>Properties (incl. ortho/para) &amp; uses of \(\mathrm{H_2}\)</td><td>Sections 2.2, 2.3</td><td>Ex 1</td><td>Q4</td></tr>
+      <tr><td>Ionic, covalent &amp; interstitial hydrides</td><td>Section 3 (3.1–3.3)</td><td>Ex 2</td><td>Q5, Q6, Q15</td></tr>
+      <tr><td>Physical &amp; chemical properties of water; hardness</td><td>Sections 4.1–4.3</td><td>Ex 3</td><td>Q7, Q8</td></tr>
+      <tr><td>Heavy water (\(\mathrm{D_2O}\))</td><td>Section 4.4</td><td>Ex 4</td><td>Q8, Q9, Q15</td></tr>
+      <tr><td>\(\mathrm{H_2O_2}\) preparation &amp; structure</td><td>Sections 5.1, 5.2</td><td>—</td><td>Q11, Q12, Q15</td></tr>
+      <tr><td>\(\mathrm{H_2O_2}\) volume strength, reactions &amp; uses</td><td>Sections 5.3, 5.4</td><td>Ex 5</td><td>Q10, Q11</td></tr>
+      <tr><td>Hydrogen as a fuel &amp; fuel cells</td><td>Section 6</td><td>Ex 6</td><td>Q13, Q14</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="lang-block-hi">
+  <span class="lang-tag lang-tag-hi">हिन्दी</span>
+  <table>
+    <thead>
+      <tr><th>पाठ्यक्रम अवधारणा</th><th>शिक्षण अनुभाग</th><th>हल किए गए उदाहरण</th><th>अभ्यास प्रश्न</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>आवर्त सारणी में हाइड्रोजन का स्थान</td><td>अनुभाग 1.1</td><td>—</td><td>प्र1, प्र15</td></tr>
+      <tr><td>हाइड्रोजन की उपलब्धता</td><td>अनुभाग 1.2</td><td>—</td><td>प्र1 (संदर्भ)</td></tr>
+      <tr><td>हाइड्रोजन के समस्थानिक एवं समस्थानिक प्रभाव</td><td>अनुभाग 1.3</td><td>उदाहरण 1</td><td>प्र2</td></tr>
+      <tr><td>डाइहाइड्रोजन का निर्माण</td><td>अनुभाग 2.1</td><td>उदाहरण 1</td><td>प्र3</td></tr>
+      <tr><td>\(\mathrm{H_2}\) के गुणधर्म (ऑर्थो/पैरा सहित) एवं उपयोग</td><td>अनुभाग 2.2, 2.3</td><td>उदाहरण 1</td><td>प्र4</td></tr>
+      <tr><td>आयनिक, सहसंयोजक एवं अंतराकाशी हाइड्राइड</td><td>अनुभाग 3 (3.1–3.3)</td><td>उदाहरण 2</td><td>प्र5, प्र6, प्र15</td></tr>
+      <tr><td>जल के भौतिक व रासायनिक गुणधर्म; कठोरता</td><td>अनुभाग 4.1–4.3</td><td>उदाहरण 3</td><td>प्र7, प्र8</td></tr>
+      <tr><td>भारी जल (\(\mathrm{D_2O}\))</td><td>अनुभाग 4.4</td><td>उदाहरण 4</td><td>प्र8, प्र9, प्र15</td></tr>
+      <tr><td>\(\mathrm{H_2O_2}\) का निर्माण एवं संरचना</td><td>अनुभाग 5.1, 5.2</td><td>—</td><td>प्र11, प्र12, प्र15</td></tr>
+      <tr><td>\(\mathrm{H_2O_2}\) की आयतन शक्ति, अभिक्रियाएँ एवं उपयोग</td><td>अनुभाग 5.3, 5.4</td><td>उदाहरण 5</td><td>प्र10, प्र11</td></tr>
+      <tr><td>ईंधन के रूप में हाइड्रोजन एवं ईंधन सेल</td><td>अनुभाग 6</td><td>उदाहरण 6</td><td>प्र13, प्र14</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+</body>
+</html>

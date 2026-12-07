@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector Algebra — JEE Advanced Tutorial</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: false
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    color: #1E293B;
+    background-color: #FFFFFF;
+  }
+
+  .page-container {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 20px 48px 20px;
+  }
+
+  header.doc-header {
+    border-bottom: 3px solid #2563EB;
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+  }
+
+  .exam-badge {
+    display: inline-block;
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    color: #0F172A;
+    margin: 6px 0 10px 0;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: #0F172A;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 6px;
+    margin: 34px 0 16px 0;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: #1E3A8A;
+    margin: 22px 0 10px 0;
+  }
+
+  h4 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #0F172A;
+    margin: 14px 0 8px 0;
+  }
+
+  p {
+    margin: 0 0 12px 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  ul, ol {
+    margin: 0 0 14px 0;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .overview-box, .callout, .concept-block, .example-block, .question-block, .pitfall-box, .recap-box {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    max-width: 100%;
+  }
+
+  .concept-block {
+    background-color: #FFFFFF;
+    border-left: 4px solid #2563EB;
+  }
+
+  .example-block {
+    background-color: #F8FAFC;
+    border-left: 4px solid #0D9488;
+  }
+
+  .question-block {
+    background-color: #FFFFFF;
+    border-left: 4px solid #475569;
+  }
+
+  .pitfall-box {
+    background-color: #FEF2F2;
+    border-color: #FECACA;
+    border-left: 4px solid #DC2626;
+  }
+
+  .recap-box {
+    background-color: #F0FDF4;
+    border-color: #BBF7D0;
+    border-left: 4px solid #16A34A;
+  }
+
+  .formula-box {
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    max-width: 100%;
+  }
+
+  .block-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0D9488;
+    margin-bottom: 6px;
+  }
+
+  .question-meta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+  }
+
+  .options-list {
+    list-style-type: none;
+    padding-left: 4px;
+    margin: 10px 0 14px 0;
+  }
+
+  .options-list li {
+    margin-bottom: 6px;
+  }
+
+  .answer-box {
+    background-color: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 12px 0 10px 0;
+    font-weight: 600;
+  }
+
+  .solution-box {
+    border-top: 1px dashed #CBD5E1;
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+
+  figure.svg-figure {
+    margin: 18px 0;
+    padding: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  figure.svg-figure svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 560px;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    font-size: 0.88rem;
+    color: #475569;
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.92rem;
+    table-layout: auto;
+  }
+
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  th {
+    background-color: #F1F5F9;
+    color: #0F172A;
+    font-weight: 700;
+  }
+
+  mjx-container {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  @media print {
+    body {
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: #000000;
+    }
+
+    .page-container {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .concept-block, .example-block, .question-block, .pitfall-box, .recap-box, .formula-box, figure.svg-figure {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    h2, h3, h4 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    table, tr, td, th {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="page-container">
+
+<header class="doc-header">
+  <div class="exam-badge">JEE Advanced Standard · Class 11–12 Mathematics</div>
+  <h1>Vector Algebra</h1>
+  <p>A rigorous, concept-driven tutorial covering vector operations, scalar and vector products, triple products, and their geometric interpretations for JEE Advanced preparation.</p>
+</header>
+
+<section class="overview-box">
+  <h2>1. Exam Context, Learning Objectives, and Overview</h2>
+  <p>In JEE Advanced, Vector Algebra serves both as an independent scoring topic and as the algebraic backbone of three-dimensional coordinate geometry. Problems routinely integrate linear combinations with dot, cross, and triple products, testing geometric visualization alongside algebraic manipulation.</p>
+  <h4>Learning Objectives</h4>
+  <ul>
+    <li>Master vector addition, scalar multiplication, section formulae, and linear independence to characterize collinearity and coplanarity.</li>
+    <li>Use scalar (dot) and vector (cross) products to compute angles, projections, orthogonal decompositions, and areas of triangles, parallelograms, and quadrilaterals.</li>
+    <li>Apply scalar and vector triple products to find volumes of parallelepipeds and tetrahedra, test coplanarity, and solve vector equations.</li>
+    <li>Identify subtle constraints, degenerate cases, and common algebraic traps (such as non-associativity of the cross product).</li>
+  </ul>
+</section>
+
+<h2>2. Core Concepts and Theoretical Foundations</h2>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>2.1 Scalars, Vectors, Addition, and Scalar Multiplication</h3>
+  <p>A <strong>scalar</strong> is a quantity completely specified by a real number (e.g., mass, distance, work), whereas a <strong>vector</strong> possesses both magnitude and direction and obeys the triangle law of addition. A vector \(\vec{a}\) represented by a directed line segment \(\vec{AB}\) has magnitude \(|\vec{a}| = AB \ge 0\). If \(|\vec{a}| = 0\), it is the <strong>zero vector</strong> \(\mathbf{0}\), whose direction is indeterminate; if \(|\vec{a}| = 1\), it is a <strong>unit vector</strong>, denoted \(\hat{a} = \frac{\vec{a}}{|\vec{a}|}\) (defined only for \(\vec{a} \neq \mathbf{0}\)).</p>
+
+  <h4>Position Vectors and Cartesian Components</h4>
+  <p>Fixing an origin \(O\), the <strong>position vector</strong> of a point \(P\) is \(\vec{OP} = \vec{p}\). In a right-handed Cartesian frame with mutually orthogonal unit vectors \(\hat{i}, \hat{j}, \hat{k}\) along the \(x, y, z\) axes, any vector \(\vec{a}\) has a unique representation:</p>
+  <div class="formula-box">
+    \[\vec{a} = a_x \hat{i} + a_y \hat{j} + a_z \hat{k}, \qquad |\vec{a}| = \sqrt{a_x^2 + a_y^2 + a_z^2}\]
+  </div>
+  <p>The displacement vector from \(A(\vec{a})\) to \(B(\vec{b})\) is \(\vec{AB} = \vec{b} - \vec{a}\).</p>
+
+  <h4>Vector Addition and Scalar Multiplication</h4>
+  <ul>
+    <li><strong>Triangle Law:</strong> If \(\vec{a} = \vec{AB}\) and \(\vec{b} = \vec{BC}\), then \(\vec{a} + \vec{b} = \vec{AC}\).</li>
+    <li><strong>Parallelogram Law:</strong> If \(\vec{a}\) and \(\vec{b}\) are represented by two adjacent sides of a parallelogram from a common vertex, then \(\vec{a} + \vec{b}\) is the diagonal passing through that vertex, and \(\vec{a} - \vec{b}\) is the other diagonal.</li>
+    <li><strong>Algebraic Properties:</strong> Vector addition is commutative (\(\vec{a}+\vec{b}=\vec{b}+\vec{a}\)) and associative (\((\vec{a}+\vec{b})+\vec{c}=\vec{a}+(\vec{b}+\vec{c})\)).</li>
+    <li><strong>Scalar Multiplication:</strong> For \(k \in \mathbb{R}\), \(k\vec{a}\) has magnitude \(|k||\vec{a}|\). If \(k &gt; 0\), it has the same direction as \(\vec{a}\); if \(k &lt; 0\), the opposite direction; if \(k = 0\), \(k\vec{a} = \mathbf{0}\). Scalar multiplication distributes over both vector and scalar addition: \(k(\vec{a}+\vec{b}) = k\vec{a}+k\vec{b}\) and \((k_1+k_2)\vec{a} = k_1\vec{a}+k_2\vec{a}\).</li>
+  </ul>
+
+  <figure class="svg-figure">
+    <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-teal" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+        </marker>
+      </defs>
+      <!-- Parallelogram Law -->
+      <line x1="40" y1="170" x2="200" y2="170" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+      <line x1="40" y1="170" x2="100" y2="60" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+      <line x1="200" y1="170" x2="260" y2="60" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="100" y1="60" x2="260" y2="60" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <line x1="40" y1="170" x2="256" y2="62" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+      <text x="115" y="190" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+      <text x="55" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+      <text x="155" y="102" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a + b</text>
+      <text x="110" y="212" font-family="sans-serif" font-size="12" fill="#475569">Parallelogram Law</text>
+
+      <!-- Scalar Multiplication -->
+      <line x1="340" y1="70" x2="420" y2="70" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+      <text x="375" y="58" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+
+      <line x1="340" y1="120" x2="500" y2="120" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+      <text x="410" y="108" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">2a</text>
+
+      <line x1="460" y1="170" x2="340" y2="170" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+      <text x="385" y="158" font-family="sans-serif" font-size="14" font-weight="bold" fill="#DC2626">−1.5a</text>
+      <text x="365" y="212" font-family="sans-serif" font-size="12" fill="#475569">Scalar Multiplication</text>
+    </svg>
+    <figcaption>Figure 1: Parallelogram law of vector addition and scaling/reversal under scalar multiplication.</figcaption>
+  </figure>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+  <h3>2.2 Section Formula, Linear Independence, Collinearity, and Coplanarity</h3>
+
+  <h4>Section Formula</h4>
+  <p>Let \(A\) and \(B\) have position vectors \(\vec{a}\) and \(\vec{b}\). A point \(P(\vec{p})\) dividing segment \(AB\) in the ratio \(m : n\) (\(m + n \neq 0\)) satisfies:</p>
+  <div class="formula-box">
+    \[\vec{p} = \frac{m\vec{b} + n\vec{a}}{m + n} \quad (\text{internal if } mn &gt; 0;\ \text{external if } mn &lt; 0)\]
+  </div>
+  <p>When \(m, n &gt; 0\), \(P\) lies between \(A\) and \(B\) with \(AP : PB = m : n\) (internal division). When \(m\) and \(n\) have opposite signs (e.g., ratio \(m : -n\) with \(m \neq n\)), \(P\) lies on line \(AB\) outside segment \(AB\) (external division), giving \(\vec{p} = \frac{m\vec{b} - n\vec{a}}{m - n}\). For \(m = n = 1\), the midpoint is \(\frac{\vec{a}+\vec{b}}{2}\).</p>
+
+  <h4>Linear Combination and Linear Independence</h4>
+  <p>A vector \(\vec{v}\) is a <strong>linear combination</strong> of \(\vec{a}_1, \vec{a}_2, \dots, \vec{a}_n\) if \(\vec{v} = \sum_{i=1}^n \lambda_i \vec{a}_i\) for scalars \(\lambda_i \in \mathbb{R}\). Vectors \(\vec{a}_1, \dots, \vec{a}_n\) are <strong>linearly independent</strong> if</p>
+  \[\lambda_1 \vec{a}_1 + \lambda_2 \vec{a}_2 + \dots + \lambda_n \vec{a}_n = \mathbf{0} \implies \lambda_1 = \lambda_2 = \dots = \lambda_n = 0.\]
+  <p>Otherwise, they are <strong>linearly dependent</strong>. In 3D space:</p>
+  <ul>
+    <li><strong>Collinearity of two vectors:</strong> Non-zero \(\vec{a}, \vec{b}\) are collinear (parallel) if and only if \(\vec{b} = \lambda \vec{a}\) for some \(\lambda \in \mathbb{R} \setminus \{0\}\).</li>
+    <li><strong>Collinearity of three points \(A(\vec{a}), B(\vec{b}), C(\vec{c})\):</strong> Necessary and sufficient condition is the existence of scalars \(x, y, z\), not all zero, such that \(x\vec{a} + y\vec{b} + z\vec{c} = \mathbf{0}\) and \(x + y + z = 0\).</li>
+    <li><strong>Coplanarity of three vectors:</strong> Non-zero, non-collinear \(\vec{a}, \vec{b}\) span a plane. Any third vector \(\vec{c}\) is coplanar with \(\vec{a}, \vec{b}\) if and only if \(\vec{c} = x\vec{a} + y\vec{b}\) for unique scalars \(x, y \in \mathbb{R}\).</li>
+    <li><strong>Fundamental Theorem in 3D:</strong> Any three non-coplanar vectors \(\vec{a}, \vec{b}, \vec{c}\) are linearly independent and form a basis for \(\mathbb{R}^3\); every vector \(\vec{r}\) can be uniquely written as \(\vec{r} = x\vec{a} + y\vec{b} + z\vec{c}\). Any four or more vectors in 3D are always linearly dependent.</li>
+  </ul>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+  <h3>2.3 Scalar (Dot) Product and Geometrical Interpretation</h3>
+  <p>For two non-zero vectors \(\vec{a}\) and \(\vec{b}\) with angle \(\theta \in [0, \pi]\) between them (placed tail-to-tail), the <strong>scalar product</strong> (or <strong>dot product</strong>) is defined as:</p>
+  <div class="formula-box">
+    \[\vec{a} \cdot \vec{b} = |\vec{a}||\vec{b}|\cos\theta\]
+  </div>
+  <p>If either vector is \(\mathbf{0}\), \(\vec{a} \cdot \vec{b} = 0\). In Cartesian components, \(\vec{a} \cdot \vec{b} = a_x b_x + a_y b_y + a_z b_z\), which follows directly from \(\hat{i}\cdot\hat{i}=\hat{j}\cdot\hat{j}=\hat{k}\cdot\hat{k}=1\) and \(\hat{i}\cdot\hat{j}=\hat{j}\cdot\hat{k}=\hat{k}\cdot\hat{i}=0\) together with distributivity.</p>
+
+  <h4>Geometrical Interpretations and Key Results</h4>
+  <ul>
+    <li><strong>Projection:</strong> The <em>scalar projection</em> (component) of \(\vec{a}\) onto \(\vec{b}\) (\(\vec{b} \neq \mathbf{0}\)) is \(|\vec{a}|\cos\theta = \frac{\vec{a}\cdot\vec{b}}{|\vec{b}|} = \vec{a}\cdot\hat{b}\) (signed: positive if \(\theta &lt; \pi/2\), negative if \(\theta &gt; \pi/2\)). The <em>vector projection</em> of \(\vec{a}\) onto \(\vec{b}\) is \((\vec{a}\cdot\hat{b})\hat{b} = \frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\vec{b}\).</li>
+    <li><strong>Orthogonal Decomposition:</strong> Any vector \(\vec{a}\) can be uniquely split relative to \(\vec{b} \neq \mathbf{0}\) as \(\vec{a} = \vec{a}_{\parallel} + \vec{a}_{\perp}\), where \(\vec{a}_{\parallel} = \frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\vec{b}\) and \(\vec{a}_{\perp} = \vec{a} - \vec{a}_{\parallel}\) satisfies \(\vec{a}_{\perp}\cdot\vec{b} = 0\).</li>
+    <li><strong>Perpendicularity:</strong> Two non-zero vectors are orthogonal if and only if \(\vec{a}\cdot\vec{b} = 0\).</li>
+    <li><strong>Cauchy–Schwarz Inequality:</strong> Since \(|\cos\theta| \le 1\), \(|\vec{a}\cdot\vec{b}| \le |\vec{a}||\vec{b}|\), with equality if and only if \(\vec{a}\) and \(\vec{b}\) are collinear.</li>
+    <li><strong>Angle Bisectors:</strong> Vectors along the internal and external angle bisectors of non-zero \(\vec{a}\) and \(\vec{b}\) are \(\hat{a} + \hat{b}\) and \(\hat{a} - \hat{b}\) respectively (note: \(\vec{a} + \vec{b}\) itself is an angle bisector only when \(|\vec{a}| = |\vec{b}|\)).</li>
+  </ul>
+
+  <figure class="svg-figure">
+    <svg viewBox="0 0 540 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-b2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-t2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-d2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+        </marker>
+      </defs>
+      <!-- Base line for b -->
+      <line x1="60" y1="150" x2="460" y2="150" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t2)"/>
+      <!-- Vector a -->
+      <line x1="60" y1="150" x2="290" y2="45" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b2)"/>
+      <!-- Perpendicular drop -->
+      <line x1="290" y1="45" x2="290" y2="150" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4"/>
+      <!-- Right angle mark -->
+      <polyline points="278,150 278,138 290,138" fill="none" stroke="#64748B" stroke-width="1.5"/>
+      <!-- Projection vector -->
+      <line x1="60" y1="150" x2="286" y2="150" stroke="#1E293B" stroke-width="4" marker-end="url(#arr-d2)"/>
+      <!-- Angle arc -->
+      <path d="M 110 150 A 50 50 0 0 0 105 129" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+      <text x="120" y="136" font-family="sans-serif" font-size="14" fill="#1E293B">θ</text>
+      <text x="165" y="82" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2563EB">a</text>
+      <text x="410" y="172" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0D9488">b</text>
+      <text x="145" y="174" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">a∥ = (a · b̂) b̂</text>
+      <text x="300" y="102" font-family="sans-serif" font-size="13" fill="#475569">a⊥</text>
+    </svg>
+    <figcaption>Figure 2: Orthogonal decomposition of vector a along and perpendicular to vector b.</figcaption>
+  </figure>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+  <h3>2.4 Vector (Cross) Product, Geometrical Interpretation, and Lagrange's Identity</h3>
+  <p>For two non-zero vectors \(\vec{a}\) and \(\vec{b}\) with angle \(\theta \in [0, \pi]\) between them, the <strong>vector product</strong> (or <strong>cross product</strong>) is defined as:</p>
+  <div class="formula-box">
+    \[\vec{a} \times \vec{b} = |\vec{a}||\vec{b}|\sin\theta \, \hat{n}\]
+  </div>
+  <p>where \(\hat{n}\) is the unit vector perpendicular to both \(\vec{a}\) and \(\vec{b}\) such that \((\vec{a}, \vec{b}, \hat{n})\) forms a right-handed triad. If \(\vec{a}\) and \(\vec{b}\) are collinear (\(\theta = 0\) or \(\pi\)) or either is \(\mathbf{0}\), then \(\vec{a} \times \vec{b} = \mathbf{0}\).</p>
+
+  <h4>Algebraic Properties and Determinant Form</h4>
+  <ul>
+    <li><strong>Anti-commutativity:</strong> \(\vec{a} \times \vec{b} = -(\vec{b} \times \vec{a})\).</li>
+    <li><strong>Distributivity:</strong> \(\vec{a} \times (\vec{b} + \vec{c}) = \vec{a} \times \vec{b} + \vec{a} \times \vec{c}\) (order must be preserved!).</li>
+    <li><strong>Non-associativity:</strong> In general, \((\vec{a} \times \vec{b}) \times \vec{c} \neq \vec{a} \times (\vec{b} \times \vec{c})\).</li>
+    <li><strong>Component Formula:</strong> Using \(\hat{i}\times\hat{j}=\hat{k}\), \(\hat{j}\times\hat{k}=\hat{i}\), \(\hat{k}\times\hat{i}=\hat{j}\):
+      \[\vec{a} \times \vec{b} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ a_x & a_y & a_z \\ b_x & b_y & b_z \end{vmatrix}\]
+    </li>
+    <li><strong>Lagrange's Identity:</strong> Relating dot and cross products,
+      \[|\vec{a} \times \vec{b}|^2 + (\vec{a} \cdot \vec{b})^2 = |\vec{a}|^2 |\vec{b}|^2\]
+      which follows immediately from \(\sin^2\theta + \cos^2\theta = 1\).
+    </li>
+  </ul>
+
+  <h4>Geometrical Interpretations</h4>
+  <ul>
+    <li><strong>Area of a Parallelogram:</strong> With adjacent sides \(\vec{a}\) and \(\vec{b}\), Area \(= |\vec{a} \times \vec{b}|\).</li>
+    <li><strong>Area of a Triangle:</strong> For \(\triangle ABC\), Area \(= \frac{1}{2}|\vec{AB} \times \vec{AC}| = \frac{1}{2}|\vec{a}\times\vec{b} + \vec{b}\times\vec{c} + \vec{c}\times\vec{a}|\) (where \(\vec{a},\vec{b},\vec{c}\) are position vectors of \(A, B, C\)).</li>
+    <li><strong>Area of a Planar Quadrilateral:</strong> With diagonals \(\vec{d}_1\) and \(\vec{d}_2\), Area \(= \frac{1}{2}|\vec{d}_1 \times \vec{d}_2|\).</li>
+    <li><strong>Unit Normal to a Plane:</strong> A unit vector perpendicular to the plane of non-collinear \(\vec{a}, \vec{b}\) is \(\pm \frac{\vec{a}\times\vec{b}}{|\vec{a}\times\vec{b}|}\).</li>
+  </ul>
+
+  <figure class="svg-figure">
+    <svg viewBox="0 0 540 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-b3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-t3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-d3" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+        </marker>
+      </defs>
+      <!-- Parallelogram base -->
+      <polygon points="120,175 340,175 410,115 190,115" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <!-- Vector a -->
+      <line x1="120" y1="175" x2="340" y2="175" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b3)"/>
+      <!-- Vector b -->
+      <line x1="120" y1="175" x2="190" y2="115" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t3)"/>
+      <!-- Normal vector a x b -->
+      <line x1="120" y1="175" x2="120" y2="30" stroke="#1E293B" stroke-width="2.5" marker-end="url(#arr-d3)"/>
+      <!-- Height line -->
+      <line x1="190" y1="115" x2="190" y2="175" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <text x="230" y="195" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">a</text>
+      <text x="142" y="140" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">b</text>
+      <text x="132" y="45" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">a × b (along n̂)</text>
+      <text x="196" y="150" font-family="sans-serif" font-size="12" fill="#475569">h = |b| sin θ</text>
+      <text x="245" y="150" font-family="sans-serif" font-size="12" fill="#1E3A8A">Area = |a × b|</text>
+    </svg>
+    <figcaption>Figure 3: Right-handed orientation of a × b and the area of the parallelogram spanned by a and b.</figcaption>
+  </figure>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+  <h3>2.5 Scalar Triple Product (STP) and Geometrical Interpretation</h3>
+  <p>The <strong>scalar triple product</strong> of three vectors \(\vec{a}, \vec{b}, \vec{c}\) is defined as \(\vec{a} \cdot (\vec{b} \times \vec{c})\), compactly denoted \([\vec{a}\ \vec{b}\ \vec{c}]\). In Cartesian components:</p>
+  <div class="formula-box">
+    \[[\vec{a}\ \vec{b}\ \vec{c}] = \vec{a} \cdot (\vec{b} \times \vec{c}) = \begin{vmatrix} a_x & a_y & a_z \\ b_x & b_y & b_z \\ c_x & c_y & c_z \end{vmatrix}\]
+  </div>
+
+  <h4>Key Algebraic Properties</h4>
+  <ul>
+    <li><strong>Cyclic Invariance:</strong> \([\vec{a}\ \vec{b}\ \vec{c}] = [\vec{b}\ \vec{c}\ \vec{a}] = [\vec{c}\ \vec{a}\ \vec{b}]\).</li>
+    <li><strong>Swapping Dot and Cross:</strong> \(\vec{a}\cdot(\vec{b}\times\vec{c}) = (\vec{a}\times\vec{b})\cdot\vec{c}\).</li>
+    <li><strong>Anti-symmetry on Transposition:</strong> Swapping any two vectors negates the STP: \([\vec{a}\ \vec{c}\ \vec{b}] = -[\vec{a}\ \vec{b}\ \vec{c}]\).</li>
+    <li><strong>Repeated Vectors:</strong> If any two vectors are equal or collinear, \([\vec{a}\ \vec{b}\ \vec{c}] = 0\).</li>
+    <li><strong>Coplanarity Criterion:</strong> Three vectors \(\vec{a}, \vec{b}, \vec{c}\) are coplanar if and only if \([\vec{a}\ \vec{b}\ \vec{c}] = 0\).</li>
+    <li><strong>Gram Determinant Identity:</strong> \([\vec{a}\ \vec{b}\ \vec{c}]^2 = \det \begin{pmatrix} \vec{a}\cdot\vec{a} & \vec{a}\cdot\vec{b} & \vec{a}\cdot\vec{c} \\ \vec{b}\cdot\vec{a} & \vec{b}\cdot\vec{b} & \vec{b}\cdot\vec{c} \\ \vec{c}\cdot\vec{a} & \vec{c}\cdot\vec{b} & \vec{c}\cdot\vec{c} \end{pmatrix}\), which lets us compute \(|[\vec{a}\ \vec{b}\ \vec{c}]|\) from pairwise magnitudes and angles alone.</li>
+  </ul>
+
+  <h4>Geometrical Interpretations</h4>
+  <ul>
+    <li><strong>Volume of a Parallelepiped:</strong> If \(\vec{a}, \vec{b}, \vec{c}\) are coterminous edges of a parallelepiped, the base area is \(|\vec{b}\times\vec{c}|\) and the altitude along \(\vec{b}\times\vec{c}\) is \(h = |\vec{a}\cdot\hat{n}|\). Thus, Volume \(= |[\vec{a}\ \vec{b}\ \vec{c}]|\).</li>
+    <li><strong>Volume of a Tetrahedron:</strong> With coterminous edges \(\vec{a}, \vec{b}, \vec{c}\) from one vertex, Volume \(= \frac{1}{6}|[\vec{a}\ \vec{b}\ \vec{c}]|\).</li>
+  </ul>
+
+  <figure class="svg-figure">
+    <svg viewBox="0 0 540 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-b4" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+        </marker>
+        <marker id="arr-t4" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#0D9488"/>
+        </marker>
+        <marker id="arr-d4" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 8 3.5, 0 7" fill="#1E293B"/>
+        </marker>
+      </defs>
+      <!-- Base parallelogram -->
+      <polygon points="110,190 310,190 375,145 175,145" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1.2"/>
+      <!-- Top parallelogram -->
+      <polygon points="180,85 380,85 445,40 245,40" fill="#F0FDFA" fill-opacity="0.7" stroke="#64748B" stroke-width="1.5"/>
+      <!-- Vertical/slanted edges -->
+      <line x1="310" y1="190" x2="380" y2="85" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="375" y1="145" x2="445" y2="40" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="175" y1="145" x2="245" y2="40" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <!-- Coterminous vectors a, b, c -->
+      <line x1="110" y1="190" x2="310" y2="190" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-b4)"/>
+      <line x1="110" y1="190" x2="175" y2="145" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-t4)"/>
+      <line x1="110" y1="190" x2="180" y2="85" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arr-d4)"/>
+      <!-- Normal a x b -->
+      <line x1="110" y1="190" x2="110" y2="45" stroke="#1E293B" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-d4)"/>
+      <line x1="110" y1="85" x2="180" y2="85" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+      <text x="210" y="208" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">b</text>
+      <text x="148" y="160" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0D9488">c</text>
+      <text x="152" y="122" font-family="sans-serif" font-size="14" font-weight="bold" fill="#DC2626">a</text>
+      <text x="65" y="55" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">b × c</text>
+      <text x="95" y="135" font-family="sans-serif" font-size="12" fill="#475569">h</text>
+    </svg>
+    <figcaption>Figure 4: Parallelepiped with coterminous edges a, b, c; Volume = |[a b c]| = (Base area |b × c|) × (height h).</figcaption>
+  </figure>
+</section>
+
+<section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="3">
+  <h3>2.6 Vector Triple Product (VTP) and Geometrical Interpretation</h3>
+  <p>The <strong>vector triple product</strong> of \(\vec{a}, \vec{b}, \vec{c}\) is \(\vec{a} \times (\vec{b} \times \vec{c})\). Because \(\vec{b}\times\vec{c}\) is perpendicular to the plane of \(\vec{b}\) and \(\vec{c}\), and \(\vec{a}\times(\vec{b}\times\vec{c})\) is perpendicular to \(\vec{b}\times\vec{c}\), the resulting vector <strong>lies in the plane spanned by \(\vec{b}\) and \(\vec{c}\)</strong> and is <strong>perpendicular to \(\vec{a}\)</strong>.</p>
+  <div class="formula-box">
+    \[\vec{a} \times (\vec{b} \times \vec{c}) = (\vec{a} \cdot \vec{c})\vec{b} - (\vec{a} \cdot \vec{b})\vec{c}\]
+    \[(\vec{a} \times \vec{b}) \times \vec{c} = (\vec{a} \cdot \vec{c})\vec{b} - (\vec{b} \cdot \vec{c})\vec{a}\]
+  </div>
+  <p><em>Mnemonic &amp; Justification:</em> In \(\vec{a} \times (\vec{b} \times \vec{c})\), the result must be of the form \(\lambda\vec{b} + \mu\vec{c}\) (since it is coplanar with \(\vec{b}, \vec{c}\)). Orthogonality to \(\vec{a}\) gives \(\lambda(\vec{a}\cdot\vec{b}) + \mu(\vec{a}\cdot\vec{c}) = 0\), so \(\lambda = k(\vec{a}\cdot\vec{c})\) and \(\mu = -k(\vec{a}\cdot\vec{b})\). Testing with \(\vec{a} = \hat{i}, \vec{b} = \hat{i}, \vec{c} = \hat{j}\) gives \(\hat{i}\times(\hat{i}\times\hat{j}) = \hat{i}\times\hat{k} = -\hat{j}\), while \((\hat{i}\cdot\hat{j})\hat{i} - (\hat{i}\cdot\hat{i})\hat{j} = -\hat{j}\), confirming \(k = 1\).</p>
+
+  <h4>Important Consequences and Extensions</h4>
+  <ul>
+    <li><strong>Jacobi's Identity:</strong> \(\vec{a}\times(\vec{b}\times\vec{c}) + \vec{b}\times(\vec{c}\times\vec{a}) + \vec{c}\times(\vec{a}\times\vec{b}) = \mathbf{0}\).</li>
+    <li><strong>Scalar Quadruple Product:</strong>
+      \[(\vec{a}\times\vec{b})\cdot(\vec{c}\times\vec{d}) = \begin{vmatrix} \vec{a}\cdot\vec{c} & \vec{a}\cdot\vec{d} \\ \vec{b}\cdot\vec{c} & \vec{b}\cdot\vec{d} \end{vmatrix} = (\vec{a}\cdot\vec{c})(\vec{b}\cdot\vec{d}) - (\vec{a}\cdot\vec{d})(\vec{b}\cdot\vec{c})\]
+    </li>
+    <li><strong>Vector Quadruple Product:</strong> Treating \(\vec{a}\times\vec{b}\) as one vector gives
+      \[(\vec{a}\times\vec{b})\times(\vec{c}\times\vec{d}) = [\vec{a}\ \vec{b}\ \vec{d}]\vec{c} - [\vec{a}\ \vec{b}\ \vec{c}]\vec{d} = [\vec{a}\ \vec{c}\ \vec{d}]\vec{b} - [\vec{b}\ \vec{c}\ \vec{d}]\vec{a}\]
+      Geometrically, this vector lies along the line of intersection of the plane of \(\vec{a}, \vec{b}\) and the plane of \(\vec{c}, \vec{d}\).</li>
+    <li><strong>STP of Cross Products:</strong> \([\vec{a}\times\vec{b}\ \ \vec{b}\times\vec{c}\ \ \vec{c}\times\vec{a}] = [\vec{a}\ \vec{b}\ \vec{c}]^2\).</li>
+  </ul>
+</section>
+
+<h2>3. Worked Examples</h2>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+  <div class="block-tag">Worked Example 1 · Section Formula &amp; Collinearity</div>
+  <h4>Applying the Section Formula and Collinearity Criteria</h4>
+  <p><strong>Problem:</strong> In \(\triangle ABC\), let \(\vec{a}, \vec{b}, \vec{c}\) be the position vectors of \(A, B, C\) respectively. Point \(D\) divides \(BC\) internally in the ratio \(2:3\), and point \(E\) divides \(CA\) externally in the ratio \(3:1\). Find the position vector of the intersection \(P\) of lines \(AD\) and \(BE\), and determine the ratio in which \(P\) divides \(AD\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>Using the section formula, the position vectors of \(D\) and \(E\) are:</p>
+  \[\vec{d} = \frac{3\vec{b} + 2\vec{c}}{2 + 3} = \frac{3\vec{b} + 2\vec{c}}{5}, \qquad \vec{e} = \frac{3\vec{a} - 1\vec{c}}{3 - 1} = \frac{3\vec{a} - \vec{c}}{2}.\]
+  <p>Since \(P\) lies on line \(AD\), there exists a scalar \(\lambda \in \mathbb{R}\) such that \(\vec{p} = (1-\lambda)\vec{a} + \lambda \vec{d}\):</p>
+  \[\vec{p} = (1-\lambda)\vec{a} + \frac{3\lambda}{5}\vec{b} + \frac{2\lambda}{5}\vec{c}.\]
+  <p>Similarly, since \(P\) lies on line \(BE\), there exists \(\mu \in \mathbb{R}\) such that \(\vec{p} = (1-\mu)\vec{b} + \mu \vec{e}\):</p>
+  \[\vec{p} = \frac{3\mu}{2}\vec{a} + (1-\mu)\vec{b} - \frac{\mu}{2}\vec{c}.\]
+  <p>Subtracting the two expressions for \(\vec{p}\) gives a linear combination of \(\vec{a}, \vec{b}, \vec{c}\) equal to \(\mathbf{0}\) whose coefficients sum to \(0\). Because \(A, B, C\) are non-collinear, the coefficients of \(\vec{a}, \vec{b}, \vec{c}\) must each vanish:</p>
+  \[1 - \lambda = \frac{3\mu}{2}, \qquad \frac{3\lambda}{5} = 1 - \mu, \qquad \frac{2\lambda}{5} = -\frac{\mu}{2}.\]
+  <p>From the third equation, \(\mu = -\frac{4\lambda}{5}\). Substituting into the second equation yields:</p>
+  \[\frac{3\lambda}{5} = 1 + \frac{4\lambda}{5} \implies -\frac{\lambda}{5} = 1 \implies \lambda = -5.\]
+  <p>Then \(\mu = 4\). Checking the first equation: \(1 - (-5) = 6\) and \(\frac{3}{2}(4) = 6\), which is consistent. Substituting \(\lambda = -5\) gives:</p>
+  \[\vec{p} = 6\vec{a} - 3\vec{b} - 2\vec{c}.\]
+  <p>Writing \(\vec{p} = 6\vec{a} - 5\vec{d} = \frac{6\vec{a} - 5\vec{d}}{6 - 5}\), we see that \(P\) divides \(AD\) <strong>externally in the ratio \(5:6\)</strong> (i.e., \(PA : PD = 5 : 6\)).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+  <div class="block-tag">Worked Example 2 · Linear Independence &amp; Coplanarity</div>
+  <h4>Testing Coplanarity via Linear Independence</h4>
+  <p><strong>Problem:</strong> Let \(\vec{u}, \vec{v}, \vec{w}\) be three non-coplanar vectors. Find all real values of \(k\) for which the vectors \(\vec{p} = (k+1)\vec{u} + \vec{v} - \vec{w}\), \(\vec{q} = \vec{u} + (k+1)\vec{v} + \vec{w}\), and \(\vec{r} = -\vec{u} + \vec{v} + (k+1)\vec{w}\) are coplanar.</p>
+  <p><strong>Solution:</strong></p>
+  <p>Three vectors \(\vec{p}, \vec{q}, \vec{r}\) are coplanar if and only if they are linearly dependent, i.e., there exist scalars \(x, y, z\) not all zero such that \(x\vec{p} + y\vec{q} + z\vec{r} = \mathbf{0}\). Since \(\vec{u}, \vec{v}, \vec{w}\) are non-coplanar (linearly independent), the coefficients of \(\vec{u}, \vec{v}, \vec{w}\) must vanish separately, yielding a homogeneous linear system whose determinant must be zero.</p>
+  <p>Let \(m = k + 1\). Setting the coefficient determinant to zero:</p>
+  \[\begin{vmatrix} m & 1 & -1 \\ 1 & m & 1 \\ -1 & 1 & m \end{vmatrix} = 0.\]
+  <p>Expanding along the first row:</p>
+  \[m(m^2 - 1) - 1(m + 1) - 1(1 + m) = 0 \implies (m + 1)\bigl(m(m - 1) - 2\bigr) = 0.\]
+  <p>Factoring the quadratic:</p>
+  \[(m + 1)(m^2 - m - 2) = (m + 1)^2 (m - 2) = 0.\]
+  <p>Thus \(m = -1\) or \(m = 2\). Since \(m = k + 1\), the required values are \(k = -2\) and \(k = 1\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+  <div class="block-tag">Worked Example 3 · Dot Product &amp; Projections</div>
+  <h4>Vector Projections and Orthogonality Conditions</h4>
+  <p><strong>Problem:</strong> Let \(\vec{a} = 2\hat{i} - \hat{j} + 2\hat{k}\) and \(\vec{b} = \hat{i} + 2\hat{j} - 2\hat{k}\). Decompose \(\vec{a}\) into \(\vec{a}_{\parallel}\) (parallel to \(\vec{b}\)) and \(\vec{a}_{\perp}\) (perpendicular to \(\vec{b}\)). Also find a unit vector \(\hat{c}\) coplanar with \(\vec{a}\) and \(\vec{b}\) such that \(\hat{c} \perp \vec{a}\) and \(\hat{c} \cdot \vec{b} &gt; 0\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>First compute \(|\vec{b}|^2 = 1^2 + 2^2 + (-2)^2 = 9\) and \(\vec{a}\cdot\vec{b} = 2(1) + (-1)(2) + 2(-2) = -4\).</p>
+  <p>The component of \(\vec{a}\) parallel to \(\vec{b}\) is:</p>
+  \[\vec{a}_{\parallel} = \frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\vec{b} = -\frac{4}{9}(\hat{i} + 2\hat{j} - 2\hat{k}).\]
+  <p>The perpendicular component is:</p>
+  \[\vec{a}_{\perp} = \vec{a} - \vec{a}_{\parallel} = \left(2 + \frac{4}{9}\right)\hat{i} + \left(-1 + \frac{8}{9}\right)\hat{j} + \left(2 - \frac{8}{9}\right)\hat{k} = \frac{22}{9}\hat{i} - \frac{1}{9}\hat{j} + \frac{10}{9}\hat{k}.\]
+  <p>Check: \(\vec{a}_{\perp}\cdot\vec{b} = \frac{22 - 2 - 20}{9} = 0\).</p>
+  <p>Next, any vector \(\vec{v}\) coplanar with \(\vec{a}, \vec{b}\) and perpendicular to \(\vec{a}\) is parallel to the component of \(\vec{b}\) perpendicular to \(\vec{a}\). Since \(|\vec{a}|^2 = 4 + 1 + 4 = 9\):</p>
+  \[\vec{v} = \vec{b} - \frac{\vec{b}\cdot\vec{a}}{|\vec{a}|^2}\vec{a} = \vec{b} + \frac{4}{9}\vec{a} = \frac{1}{9}(9\vec{b} + 4\vec{a}) = \frac{1}{9}(17\hat{i} + 14\hat{j} - 10\hat{k}).\]
+  <p>Notice that \((17\hat{i} + 14\hat{j} - 10\hat{k})\cdot\vec{b} = 17 + 28 + 20 = 65 &gt; 0\), so \(\vec{v}\) already has the required orientation. Its norm is:</p>
+  \[|17\hat{i} + 14\hat{j} - 10\hat{k}| = \sqrt{289 + 196 + 100} = \sqrt{585} = 3\sqrt{65}.\]
+  <p>Therefore, \(\hat{c} = \frac{17\hat{i} + 14\hat{j} - 10\hat{k}}{3\sqrt{65}}\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+  <div class="block-tag">Worked Example 4 · Cross Product &amp; Lagrange's Identity</div>
+  <h4>Area of a Quadrilateral and Lagrange's Identity</h4>
+  <p><strong>Problem:</strong> The diagonals of a planar quadrilateral \(PQRS\) are \(\vec{PR} = 3\hat{i} + \hat{j} - 2\hat{k}\) and \(\vec{QS} = \hat{i} - 3\hat{j} + 4\hat{k}\). Find the area of \(PQRS\). Furthermore, if two vectors \(\vec{u}, \vec{v}\) satisfy \(|\vec{u}| = 4\), \(|\vec{v}| = 5\), and \(|\vec{u} \times \vec{v}| = 12\), find all possible values of \(|\vec{u} + \vec{v}|\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>The area of quadrilateral \(PQRS\) is \(\frac{1}{2}|\vec{PR} \times \vec{QS}|\). Computing the cross product:</p>
+  \[\vec{PR} \times \vec{QS} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 3 & 1 & -2 \\ 1 & -3 & 4 \end{vmatrix} = (4 - 6)\hat{i} - (12 + 2)\hat{j} + (-9 - 1)\hat{k} = -2\hat{i} - 14\hat{j} - 10\hat{k}.\]
+  <p>Its magnitude is \(\sqrt{4 + 196 + 100} = \sqrt{300} = 10\sqrt{3}\), so the area is \(5\sqrt{3}\) square units.</p>
+  <p>For the second part, Lagrange's identity gives:</p>
+  \[(\vec{u}\cdot\vec{v})^2 = |\vec{u}|^2|\vec{v}|^2 - |\vec{u}\times\vec{v}|^2 = 16(25) - 144 = 256 \implies \vec{u}\cdot\vec{v} = \pm 16.\]
+  <p>Using \(|\vec{u} + \vec{v}|^2 = |\vec{u}|^2 + |\vec{v}|^2 + 2(\vec{u}\cdot\vec{v}) = 16 + 25 \pm 32 = 41 \pm 32\), we obtain \(|\vec{u} + \vec{v}|^2 = 73\) or \(9\). Hence, \(|\vec{u} + \vec{v}| = \sqrt{73}\) or \(3\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+  <div class="block-tag">Worked Example 5 · Scalar Triple Product</div>
+  <h4>Volume of a Tetrahedron and Altitude via STP</h4>
+  <p><strong>Problem:</strong> Find the volume of the tetrahedron with vertices \(A(1, 0, 2)\), \(B(3, -1, 1)\), \(C(2, 2, -1)\), and \(D(0, 1, 4)\), and determine the length of the altitude from \(D\) to face \(ABC\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>The three coterminous edge vectors from \(A\) are \(\vec{AB} = 2\hat{i} - \hat{j} - \hat{k}\), \(\vec{AC} = \hat{i} + 2\hat{j} - 3\hat{k}\), and \(\vec{AD} = -\hat{i} + \hat{j} + 2\hat{k}\). Their scalar triple product is:</p>
+  \[[\vec{AB}\ \vec{AC}\ \vec{AD}] = \begin{vmatrix} 2 & -1 & -1 \\ 1 & 2 & -3 \\ -1 & 1 & 2 \end{vmatrix} = 2(4 + 3) + 1(2 - 3) - 1(1 + 2) = 14 - 1 - 3 = 10.\]
+  <p>Thus, the volume of tetrahedron \(ABCD\) is \(V = \frac{1}{6}|[\vec{AB}\ \vec{AC}\ \vec{AD}]| = \frac{10}{6} = \frac{5}{3}\) cubic units.</p>
+  <p>To find the altitude \(h\) from \(D\) to face \(ABC\), compute \(\vec{AB} \times \vec{AC}\):</p>
+  \[\vec{AB} \times \vec{AC} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & -1 & -1 \\ 1 & 2 & -3 \end{vmatrix} = 5\hat{i} + 5\hat{j} + 5\hat{k}.\]
+  <p>Since \(|\vec{AB} \times \vec{AC}| = 5\sqrt{3}\), the altitude is \(h = \frac{|[\vec{AB}\ \vec{AC}\ \vec{AD}]|}{|\vec{AB} \times \vec{AC}|} = \frac{10}{5\sqrt{3}} = \frac{2}{\sqrt{3}}\) units.</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+  <div class="block-tag">Worked Example 6 · Vector Triple Product</div>
+  <h4>Solving a Vector Equation Using the Vector Triple Product</h4>
+  <p><strong>Problem:</strong> Solve for the vector \(\vec{r}\) satisfying \(\vec{r} \times \vec{a} = \vec{c}\) and \(\vec{r} \cdot \vec{b} = 4\), where \(\vec{a} = \hat{i} + \hat{j} - \hat{k}\), \(\vec{c} = 2\hat{i} - \hat{j} + \hat{k}\), and \(\vec{b} = \hat{i} + 2\hat{j} + \hat{k}\).</p>
+  <p><strong>Solution:</strong></p>
+  <p>First check the consistency condition: since \(\vec{r}\times\vec{a}\) is orthogonal to \(\vec{a}\), we must have \(\vec{a}\cdot\vec{c} = 0\). Here \(\vec{a}\cdot\vec{c} = 2 - 1 - 1 = 0\), so a solution exists. Also \(\vec{a}\cdot\vec{b} = 1 + 2 - 1 = 2 \neq 0\), which guarantees uniqueness.</p>
+  <p>Take the cross product of \(\vec{r} \times \vec{a} = \vec{c}\) on the left with \(\vec{b}\):</p>
+  \[\vec{b} \times (\vec{r} \times \vec{a}) = \vec{b} \times \vec{c}.\]
+  <p>Applying the VTP expansion to the left-hand side:</p>
+  \[(\vec{b}\cdot\vec{a})\vec{r} - (\vec{b}\cdot\vec{r})\vec{a} = \vec{b} \times \vec{c}.\]
+  <p>Substitute \(\vec{b}\cdot\vec{a} = 2\) and \(\vec{b}\cdot\vec{r} = 4\):</p>
+  \[2\vec{r} - 4\vec{a} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 1 & 2 & 1 \\ 2 & -1 & 1 \end{vmatrix} = 3\hat{i} + \hat{j} - 5\hat{k}.\]
+  <p>Hence \(2\vec{r} = 4(\hat{i} + \hat{j} - \hat{k}) + (3\hat{i} + \hat{j} - 5\hat{k}) = 7\hat{i} + 5\hat{j} - 9\hat{k}\), giving \(\vec{r} = \frac{7}{2}\hat{i} + \frac{5}{2}\hat{j} - \frac{9}{2}\hat{k}\).</p>
+</article>
+
+<article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+  <div class="block-tag">Worked Example 7 · Integrated Triple &amp; Quadruple Products</div>
+  <h4>Evaluating Vector Quadruple Products and Angle Constraints</h4>
+  <p><strong>Problem:</strong> Let \(\hat{a}, \hat{b}, \hat{c}\) be three unit vectors such that \(\hat{a} \times (\hat{b} \times \hat{c}) = \frac{1}{2}\hat{b}\), where \(\hat{b}\) and \(\hat{c}\) are non-parallel. Find the angles that \(\hat{a}\) makes with \(\hat{b}\) and \(\hat{c}\). Also express \((\vec{p} \times \vec{q}) \cdot (\vec{r} \times \vec{s})\) in terms of dot products.</p>
+  <p><strong>Solution:</strong></p>
+  <p>Expanding the left-hand side using VTP:</p>
+  \[(\hat{a}\cdot\hat{c})\hat{b} - (\hat{a}\cdot\hat{b})\hat{c} = \frac{1}{2}\hat{b}.\]
+  <p>Since \(\hat{b}\) and \(\hat{c}\) are non-parallel, they are linearly independent, so their coefficients on both sides must match:</p>
+  \[\hat{a}\cdot\hat{c} = \frac{1}{2} \implies \cos\theta_{ac} = \frac{1}{2} \implies \theta_{ac} = \frac{\pi}{3},\]
+  \[\hat{a}\cdot\hat{b} = 0 \implies \theta_{ab} = \frac{\pi}{2}.\]
+  <p>For the second part, let \(\vec{u} = \vec{p} \times \vec{q}\). Using cyclic invariance of STP and VTP:</p>
+  \[(\vec{p}\times\vec{q})\cdot(\vec{r}\times\vec{s}) = \vec{u}\cdot(\vec{r}\times\vec{s}) = (\vec{u}\times\vec{r})\cdot\vec{s} = \bigl((\vec{p}\times\vec{q})\times\vec{r}\bigr)\cdot\vec{s}.\]
+  <p>Since \((\vec{p}\times\vec{q})\times\vec{r} = (\vec{p}\cdot\vec{r})\vec{q} - (\vec{q}\cdot\vec{r})\vec{p}\), dotting with \(\vec{s}\) yields:</p>
+  \[(\vec{p}\times\vec{q})\cdot(\vec{r}\times\vec{s}) = (\vec{p}\cdot\vec{r})(\vec{q}\cdot\vec{s}) - (\vec{q}\cdot\vec{r})(\vec{p}\cdot\vec{s}).\]
+</article>
+
+<h2>4. Practice Questions</h2>
+<p><em>Instructions:</em> These are original practice questions designed at the JEE Advanced level. For <strong>Single-Correct</strong> questions, choose the one best option. For <strong>Multiple-Correct</strong> questions, one or more options may be correct; identify all correct options. For <strong>Numerical Value</strong> questions, enter the exact integer or numerical value as specified.</p>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="question-meta">Question 1 · Single-Correct MCQ · Difficulty: Easy–Medium</div>
+  <p>Let \(A, B, C\) be three non-collinear points with position vectors \(\vec{a}, \vec{b}, \vec{c}\), and let \(M\) be the midpoint of \(BC\). If a point \(P\) satisfies \(3\vec{PA} + 2\vec{PB} + 2\vec{PC} = \mathbf{0}\), then \(P\) lies on:</p>
+  <ul class="options-list">
+    <li>(A) Line segment \(AM\), dividing \(AM\) internally in the ratio \(4:3\)</li>
+    <li>(B) Line segment \(AM\), dividing \(AM\) internally in the ratio \(3:4\)</li>
+    <li>(C) Line segment \(BC\), dividing \(BC\) internally in the ratio \(2:3\)</li>
+    <li>(D) Line \(AM\) outside segment \(AM\), beyond \(A\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Expressing \(\vec{PA} = \vec{a} - \vec{p}\), \(\vec{PB} = \vec{b} - \vec{p}\), and \(\vec{PC} = \vec{c} - \vec{p}\):</p>
+    \[3(\vec{a} - \vec{p}) + 2(\vec{b} - \vec{p}) + 2(\vec{c} - \vec{p}) = \mathbf{0} \implies 7\vec{p} = 3\vec{a} + 2(\vec{b} + \vec{c}).\]
+    <p>Since \(\vec{m} = \frac{\vec{b}+\vec{c}}{2}\), we have \(\vec{b} + \vec{c} = 2\vec{m}\), so:</p>
+    \[\vec{p} = \frac{3\vec{a} + 4\vec{m}}{3 + 4}.\]
+    <p>By the section formula, \(P\) lies on segment \(AM\) and divides \(AM\) internally in the ratio \(4:3\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="question-meta">Question 2 · Multiple-Correct MCQ · Difficulty: Medium</div>
+  <p>Consider \(\vec{u} = \hat{i} + 2\hat{j} - \hat{k}\), \(\vec{v} = 2\hat{i} - \hat{j} + \hat{k}\), and \(\vec{w} = 5\hat{i} + \lambda\hat{j} + \mu\hat{k}\). If \(\vec{w}\) is a linear combination of \(\vec{u}\) and \(\vec{v}\), which of the following statements <strong>must</strong> be true?</p>
+  <ul class="options-list">
+    <li>(A) \(3\lambda + 5\mu = 5\)</li>
+    <li>(B) \(\vec{u}, \vec{v}, \vec{w}\) are linearly dependent</li>
+    <li>(C) If \(\lambda = 0\), then \(\mu = 1\)</li>
+    <li>(D) \(\lambda\) and \(\mu\) are uniquely determined</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Since \(\vec{w} = x\vec{u} + y\vec{v}\) for some \(x, y \in \mathbb{R}\), equating components gives \(x + 2y = 5\), \(2x - y = \lambda\), and \(-x + y = \mu\). From the first equation, \(x = 5 - 2y\), so \(\lambda = 10 - 5y\) and \(\mu = 3y - 5\). Eliminating \(y\) yields \(3\lambda + 5\mu = 30 - 15y + 15y - 25 = 5\), proving (A). If \(\lambda = 0\), \(5\mu = 5 \implies \mu = 1\), proving (C). Since \(\vec{w} - x\vec{u} - y\vec{v} = \mathbf{0}\) is a non-trivial relation, (B) is true. Because \(y\) can vary freely, (D) is false.</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+  <div class="question-meta">Question 3 · Numerical Value (Exact Integer) · Difficulty: Medium</div>
+  <p>Let \(\vec{p}, \vec{q}, \vec{r}\) be three non-coplanar vectors. If \(\vec{a} = 2\vec{p} - \vec{q} + \vec{r}\), \(\vec{b} = \vec{p} + 3\vec{q} - 2\vec{r}\), and \(\vec{c} = \alpha \vec{p} + 5\vec{q} - 3\vec{r}\) are coplanar, find the value of \(\alpha\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 4</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Coplanarity of \(\vec{a}, \vec{b}, \vec{c}\) with respect to the basis \(\{\vec{p}, \vec{q}, \vec{r}\}\) requires the determinant of their coordinate matrix to be zero:</p>
+    \[\begin{vmatrix} 2 & -1 & 1 \\ 1 & 3 & -2 \\ \alpha & 5 & -3 \end{vmatrix} = 0 \implies 2(-9 + 10) + 1(-3 + 2\alpha) + 1(5 - 3\alpha) = 0.\]
+    <p>Simplifying: \(2 - 3 + 2\alpha + 5 - 3\alpha = 0 \implies 4 - \alpha = 0 \implies \alpha = 4\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="question-meta">Question 4 · Single-Correct MCQ · Difficulty: Easy–Medium</div>
+  <p>Let \(\vec{a}\) and \(\vec{b}\) be two unit vectors such that \(|\vec{a} + 2\vec{b}| = |\vec{a} - \vec{b}|\). The angle between \(\vec{a}\) and \(\vec{b}\) is:</p>
+  <ul class="options-list">
+    <li>(A) \(\frac{\pi}{6}\)</li>
+    <li>(B) \(\frac{\pi}{3}\)</li>
+    <li>(C) \(\frac{2\pi}{3}\)</li>
+    <li>(D) \(\frac{3\pi}{4}\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Squaring both sides gives \(|\vec{a}|^2 + 4|\vec{b}|^2 + 4\vec{a}\cdot\vec{b} = |\vec{a}|^2 + |\vec{b}|^2 - 2\vec{a}\cdot\vec{b}\). Since \(|\vec{a}| = |\vec{b}| = 1\), we get \(5 + 4\cos\theta = 2 - 2\cos\theta \implies 6\cos\theta = -3 \implies \cos\theta = -\frac{1}{2}\). Thus \(\theta = \frac{2\pi}{3}\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1,2">
+  <div class="question-meta">Question 5 · Multiple-Correct MCQ · Difficulty: Medium–Hard</div>
+  <p>Let \(\vec{a} = \hat{i} + \hat{j} + \hat{k}\) and \(\vec{b} = 2\hat{i} - \hat{j} + 2\hat{k}\). A vector \(\vec{c}\) lies in the plane of \(\vec{a}\) and \(\vec{b}\), has magnitude \(3\), and its scalar projection onto \(\vec{a}\) is \(\sqrt{3}\). Which of the following statements is/are true?</p>
+  <ul class="options-list">
+    <li>(A) \(\vec{c}\) can be \(3\hat{j}\)</li>
+    <li>(B) \(\vec{c}\) can be \(2\hat{i} - \hat{j} + 2\hat{k}\)</li>
+    <li>(C) \(\vec{c} \cdot \vec{b}\) can be \(9\)</li>
+    <li>(D) \(\vec{c}\) is uniquely determined</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Since \(\vec{c}\) is coplanar with \(\vec{a}, \vec{b}\), write \(\vec{c} = x\vec{a} + y\vec{b} = (x+2y)\hat{i} + (x-y)\hat{j} + (x+2y)\hat{k}\). The scalar projection condition \(\frac{\vec{c}\cdot\vec{a}}{|\vec{a}|} = \sqrt{3}\) gives \(\vec{c}\cdot\vec{a} = 3\). Since \(|\vec{a}|^2 = 3\) and \(\vec{a}\cdot\vec{b} = 3\), we get \(3x + 3y = 3 \implies y = 1 - x\). Substituting into \(|\vec{c}|^2 = 9\):</p>
+    \[2(2 - x)^2 + (2x - 1)^2 = 9 \implies 6x^2 - 12x + 9 = 9 \implies 6x(x - 2) = 0.\]
+    <p>For \(x = 0, y = 1\): \(\vec{c} = 2\hat{i} - \hat{j} + 2\hat{k} = \vec{b}\), with \(\vec{c}\cdot\vec{b} = 9\). For \(x = 2, y = -1\): \(\vec{c} = 2\vec{a} - \vec{b} = 3\hat{j}\). Hence (A), (B), (C) are true and (D) is false.</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="question-meta">Question 6 · Numerical Value (Exact Integer) · Difficulty: Medium</div>
+  <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three vectors such that \(|\vec{a}| = 3\), \(|\vec{b}| = 4\), \(|\vec{c}| = 5\), and each vector is perpendicular to the sum of the other two. Find \(|\vec{a} + \vec{b} + \vec{c}|^2\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 50</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> We are given \(\vec{a}\cdot(\vec{b}+\vec{c}) = 0\), \(\vec{b}\cdot(\vec{c}+\vec{a}) = 0\), and \(\vec{c}\cdot(\vec{a}+\vec{b}) = 0\). Adding these three equations gives \(2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a}) = 0\). Therefore,</p>
+    \[|\vec{a}+\vec{b}+\vec{c}|^2 = |\vec{a}|^2 + |\vec{b}|^2 + |\vec{c}|^2 + 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a}) = 9 + 16 + 25 + 0 = 50.\]
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="question-meta">Question 7 · Single-Correct MCQ · Difficulty: Medium</div>
+  <p>For any vector \(\vec{r}\), the sum \(|\vec{r} \times \hat{i}|^2 + |\vec{r} \times \hat{j}|^2 + |\vec{r} \times \hat{k}|^2\) is equal to:</p>
+  <ul class="options-list">
+    <li>(A) \(|\vec{r}|^2\)</li>
+    <li>(B) \(2|\vec{r}|^2\)</li>
+    <li>(C) \(3|\vec{r}|^2\)</li>
+    <li>(D) \(0\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Let \(\vec{r} = x\hat{i} + y\hat{j} + z\hat{k}\). By Lagrange's identity, \(|\vec{r}\times\hat{i}|^2 = |\vec{r}|^2 - (\vec{r}\cdot\hat{i})^2 = |\vec{r}|^2 - x^2\). Summing over \(\hat{i}, \hat{j}, \hat{k}\) gives \(3|\vec{r}|^2 - (x^2 + y^2 + z^2) = 2|\vec{r}|^2\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+  <div class="question-meta">Question 8 · Numerical Value (Exact Integer) · Difficulty: Medium</div>
+  <p>Let \(S\) be the area of \(\triangle ABC\) with vertices \(A(1, 2, 0)\), \(B(3, 0, 2)\), and \(C(2, 4, -1)\). Find the value of \(S^2\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 14</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> We have \(\vec{AB} = 2\hat{i} - 2\hat{j} + 2\hat{k}\) and \(\vec{AC} = \hat{i} + 2\hat{j} - \hat{k}\). Their cross product is:</p>
+    \[\vec{AB} \times \vec{AC} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & -2 & 2 \\ 1 & 2 & -1 \end{vmatrix} = -2\hat{i} + 4\hat{j} + 6\hat{k}.\]
+    <p>Thus \(|\vec{AB} \times \vec{AC}|^2 = 4 + 16 + 36 = 56\), and \(S^2 = \frac{1}{4}|\vec{AB} \times \vec{AC}|^2 = \frac{56}{4} = 14\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2,3">
+  <div class="question-meta">Question 9 · Multiple-Correct MCQ · Difficulty: Hard</div>
+  <p>Let \(\vec{a}\) and \(\vec{b}\) be two vectors with \(|\vec{a}| = 2\), \(|\vec{b}| = 3\), and angle \(\frac{\pi}{3}\) between them. Define \(\vec{c} = (\vec{a} \times \vec{b}) - 2\vec{a}\). Which of the following statements is/are true?</p>
+  <ul class="options-list">
+    <li>(A) \(|\vec{c}| = \sqrt{43}\)</li>
+    <li>(B) \(\vec{c} \cdot \vec{b} = -6\)</li>
+    <li>(C) \(\vec{c} \times \vec{a} = 4\vec{b} - 3\vec{a}\)</li>
+    <li>(D) \(\vec{c}\) is perpendicular to \(\vec{a}\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Here \(\vec{a}\cdot\vec{b} = 2(3)\cos(\pi/3) = 3\) and \(|\vec{a}\times\vec{b}|^2 = 4(9)\sin^2(\pi/3) = 27\). Since \((\vec{a}\times\vec{b}) \perp \vec{a}\), we have \(|\vec{c}|^2 = |\vec{a}\times\vec{b}|^2 + 4|\vec{a}|^2 = 27 + 16 = 43\), so (A) is true. Next, \(\vec{c}\cdot\vec{b} = 0 - 2(\vec{a}\cdot\vec{b}) = -6\), so (B) is true. Using VTP, \(\vec{c}\times\vec{a} = (\vec{a}\times\vec{b})\times\vec{a} = |\vec{a}|^2\vec{b} - (\vec{b}\cdot\vec{a})\vec{a} = 4\vec{b} - 3\vec{a}\), so (C) is true. Finally, \(\vec{c}\cdot\vec{a} = -2|\vec{a}|^2 = -8 \neq 0\), so (D) is false.</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+  <div class="question-meta">Question 10 · Single-Correct MCQ · Difficulty: Medium</div>
+  <p>For any three vectors \(\vec{a}, \vec{b}, \vec{c}\), the scalar triple product \([\vec{a}+\vec{b}\ \ \vec{b}+\vec{c}\ \ \vec{c}+\vec{a}]\) equals:</p>
+  <ul class="options-list">
+    <li>(A) \(0\)</li>
+    <li>(B) \([\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+    <li>(C) \(2[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+    <li>(D) \(3[\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Expanding \((\vec{b}+\vec{c})\times(\vec{c}+\vec{a}) = \vec{b}\times\vec{c} + \vec{b}\times\vec{a} + \vec{c}\times\vec{a}\) (since \(\vec{c}\times\vec{c}=\mathbf{0}\)) and dotting with \(\vec{a}+\vec{b}\) eliminates all terms with repeated vectors, leaving \([\vec{a}\ \vec{b}\ \vec{c}] + [\vec{b}\ \vec{c}\ \vec{a}] = 2[\vec{a}\ \vec{b}\ \vec{c}]\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+  <div class="question-meta">Question 11 · Numerical Value (Exact Integer) · Difficulty: Medium</div>
+  <p>Let \(\vec{a} = \hat{i} + 2\hat{j} - \hat{k}\), \(\vec{b} = 2\hat{i} - \hat{j} + \hat{k}\), and \(\vec{c} = \hat{i} + \hat{j} + 2\hat{k}\). Find the volume of the parallelepiped whose coterminous edges are \(\vec{a} \times \vec{b}\), \(\vec{b} \times \vec{c}\), and \(\vec{c} \times \vec{a}\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 144</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Using the identity \([\vec{a}\times\vec{b}\ \ \vec{b}\times\vec{c}\ \ \vec{c}\times\vec{a}] = [\vec{a}\ \vec{b}\ \vec{c}]^2\), we compute:</p>
+    \[[\vec{a}\ \vec{b}\ \vec{c}] = \begin{vmatrix} 1 & 2 & -1 \\ 2 & -1 & 1 \\ 1 & 1 & 2 \end{vmatrix} = 1(-2 - 1) - 2(4 - 1) - 1(2 + 1) = -12.\]
+    <p>Therefore, the required volume is \(|[\vec{a}\ \vec{b}\ \vec{c}]^2| = (-12)^2 = 144\) cubic units.</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+  <div class="question-meta">Question 12 · Single-Correct MCQ · Difficulty: Medium–Hard</div>
+  <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three non-zero vectors such that no two are collinear. If \((\vec{a} \times \vec{b}) \times \vec{c} = \frac{1}{3}|\vec{b}||\vec{c}|\vec{a}\), and \(\theta\) is the angle between \(\vec{b}\) and \(\vec{c}\), then \(\sin\theta\) is equal to:</p>
+  <ul class="options-list">
+    <li>(A) \(\frac{1}{3}\)</li>
+    <li>(B) \(\frac{2}{3}\)</li>
+    <li>(C) \(\frac{2\sqrt{2}}{3}\)</li>
+    <li>(D) \(\frac{\sqrt{2}}{3}\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Expanding the left-hand side gives \((\vec{a}\cdot\vec{c})\vec{b} - (\vec{b}\cdot\vec{c})\vec{a} = \frac{1}{3}|\vec{b}||\vec{c}|\vec{a}\). Because \(\vec{a}\) and \(\vec{b}\) are non-collinear, equating coefficients yields \(\vec{a}\cdot\vec{c} = 0\) and \(\vec{b}\cdot\vec{c} = -\frac{1}{3}|\vec{b}||\vec{c}|\). Hence \(\cos\theta = -\frac{1}{3}\), and since \(\theta \in [0, \pi]\), \(\sin\theta = \sqrt{1 - \frac{1}{9}} = \frac{2\sqrt{2}}{3}\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3">
+  <div class="question-meta">Question 13 · Multiple-Correct MCQ · Difficulty: Hard</div>
+  <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three non-coplanar unit vectors such that the angle between any two of them is \(\frac{\pi}{3}\). Let \(\vec{v} = \vec{a} \times (\vec{b} \times \vec{c})\). Which of the following statements is/are true?</p>
+  <ul class="options-list">
+    <li>(A) \(|\vec{v}| = \frac{1}{2}\)</li>
+    <li>(B) \(\vec{v}\) is perpendicular to \(\vec{a}\)</li>
+    <li>(C) \(\vec{v}\) is perpendicular to \(\vec{b} + \vec{c}\)</li>
+    <li>(D) \(|[\vec{a}\ \vec{b}\ \vec{c}]| = \frac{1}{2}\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Since \(\vec{a}\cdot\vec{b} = \vec{b}\cdot\vec{c} = \vec{c}\cdot\vec{a} = \frac{1}{2}\), we have \(\vec{v} = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c} = \frac{1}{2}(\vec{b} - \vec{c})\). Now \(|\vec{b} - \vec{c}|^2 = 1 + 1 - 2(1/2) = 1\), so \(|\vec{v}| = \frac{1}{2}\), proving (A). Also \(\vec{v}\cdot\vec{a} = \frac{1}{2}(1/2 - 1/2) = 0\) and \(\vec{v}\cdot(\vec{b}+\vec{c}) = \frac{1}{2}(|\vec{b}|^2 - |\vec{c}|^2) = 0\), proving (B) and (C). Using the Gram determinant, \([\vec{a}\ \vec{b}\ \vec{c}]^2 = 1 - 3(1/4) + 2(1/8) = \frac{1}{2}\), so \(|[\vec{a}\ \vec{b}\ \vec{c}]| = \frac{1}{\sqrt{2}}\), making (D) false.</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+  <div class="question-meta">Question 14 · Numerical Value (Exact Integer) · Difficulty: Hard</div>
+  <p>Let \(\vec{a} = \hat{i} + \hat{j}\), \(\vec{b} = \hat{j} + \hat{k}\), and \(\vec{c} = \hat{k} + \hat{i}\). If \(\vec{r}\) is a vector satisfying \(\vec{r} \times \vec{a} = \vec{b} \times \vec{a}\) and \(\vec{r} \cdot \vec{c} = 6\), find \(|\vec{r}|^2\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 62</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> From \((\vec{r} - \vec{b})\times\vec{a} = \mathbf{0}\), we obtain \(\vec{r} = \vec{b} + \lambda\vec{a}\) for some \(\lambda \in \mathbb{R}\). Dotting with \(\vec{c}\) gives \(\vec{b}\cdot\vec{c} + \lambda(\vec{a}\cdot\vec{c}) = 6\). Since \(\vec{b}\cdot\vec{c} = 1\) and \(\vec{a}\cdot\vec{c} = 1\), we get \(1 + \lambda = 6 \implies \lambda = 5\). Thus \(\vec{r} = (\hat{j}+\hat{k}) + 5(\hat{i}+\hat{j}) = 5\hat{i} + 6\hat{j} + \hat{k}\), and \(|\vec{r}|^2 = 25 + 36 + 1 = 62\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+  <div class="question-meta">Question 15 · Single-Correct MCQ · Difficulty: Hard</div>
+  <p>Let \(\vec{a}, \vec{b}, \vec{c}\) be three non-coplanar vectors, and define \(\vec{p} = \frac{\vec{b}\times\vec{c}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), \(\vec{q} = \frac{\vec{c}\times\vec{a}}{[\vec{a}\ \vec{b}\ \vec{c}]}\), and \(\vec{r} = \frac{\vec{a}\times\vec{b}}{[\vec{a}\ \vec{b}\ \vec{c}]}\). Then \((\vec{a} + \vec{b})\cdot\vec{p} + (\vec{b} + \vec{c})\cdot\vec{q} + (\vec{c} + \vec{a})\cdot\vec{r}\) equals:</p>
+  <ul class="options-list">
+    <li>(A) \(0\)</li>
+    <li>(B) \(1\)</li>
+    <li>(C) \(3\)</li>
+    <li>(D) \([\vec{a}\ \vec{b}\ \vec{c}]\)</li>
+  </ul>
+  <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> By definition of the reciprocal system, \(\vec{a}\cdot\vec{p} = \frac{[\vec{a}\ \vec{b}\ \vec{c}]}{[\vec{a}\ \vec{b}\ \vec{c}]} = 1\) and \(\vec{b}\cdot\vec{p} = \frac{[\vec{b}\ \vec{b}\ \vec{c}]}{[\vec{a}\ \vec{b}\ \vec{c}]} = 0\). Similarly, \(\vec{b}\cdot\vec{q} = 1, \vec{c}\cdot\vec{q} = 0\) and \(\vec{c}\cdot\vec{r} = 1, \vec{a}\cdot\vec{r} = 0\). Summing the three terms gives \(1 + 1 + 1 = 3\).</p>
+  </div>
+</article>
+
+<article class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="1,2,3">
+  <div class="question-meta">Question 16 · Numerical Value (Exact Integer) · Difficulty: Hard</div>
+  <p>Let \(\vec{a} = \hat{i} + \hat{j} + \hat{k}\) and \(\vec{b} = \hat{i} - \hat{j} + 2\hat{k}\). A vector \(\vec{c}\) satisfies \([\vec{a}\ \vec{b}\ \vec{c}] = 0\), \(\vec{c} \cdot \vec{a} = 3\), and \(\vec{c} \perp (\vec{b} - \vec{a})\). Find the value of \(14|\vec{c}|^2\).</p>
+  <div class="answer-box" data-tutorial-part="answer">Answer: 45</div>
+  <div class="solution-box" data-tutorial-part="solution">
+    <p><strong>Solution:</strong> Since \([\vec{a}\ \vec{b}\ \vec{c}] = 0\) and \(\vec{a}, \vec{b}\) are non-collinear, \(\vec{c} = x\vec{a} + y\vec{b}\). From \(\vec{c}\cdot(\vec{b}-\vec{a}) = 0\), we have \(\vec{c}\cdot\vec{b} = \vec{c}\cdot\vec{a} = 3\). Computing \(|\vec{a}|^2 = 3\), \(|\vec{b}|^2 = 6\), and \(\vec{a}\cdot\vec{b} = 2\) yields:</p>
+    \[3x + 2y = 3, \qquad 2x + 6y = 3.\]
+    <p>Solving gives \(x = \frac{6}{7}\) and \(y = \frac{3}{14}\). Finally, \(|\vec{c}|^2 = \vec{c}\cdot(x\vec{a} + y\vec{b}) = 3(x + y) = 3\left(\frac{15}{14}\right) = \frac{45}{14}\), so \(14|\vec{c}|^2 = 45\).</p>
+  </div>
+</article>
+
+<section class="pitfall-box">
+  <h2>5. Common Pitfalls and Misconceptions</h2>
+  <ul>
+    <li><strong>Treating \(\vec{a} \times \vec{b}\) as associative:</strong> \((\vec{a}\times\vec{b})\times\vec{c}\) lies in the plane of \(\vec{a}, \vec{b}\), whereas \(\vec{a}\times(\vec{b}\times\vec{c})\) lies in the plane of \(\vec{b}, \vec{c}\). Always use parentheses.</li>
+    <li><strong>Cancelling in dot or cross products:</strong> \(\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}\) does <em>not</em> imply \(\vec{b} = \vec{c}\); it only implies \(\vec{a} \perp (\vec{b}-\vec{c})\). Similarly, \(\vec{a}\times\vec{b} = \vec{a}\times\vec{c}\) implies \(\vec{b} - \vec{c}\) is parallel to \(\vec{a}\) (not necessarily \(\mathbf{0}\)).</li>
+    <li><strong>Angle bisector error:</strong> \(\vec{a} + \vec{b}\) bisects the angle between \(\vec{a}\) and \(\vec{b}\) only when \(|\vec{a}| = |\vec{b}|\). In general, use unit vectors \(\hat{a} \pm \hat{b}\).</li>
+    <li><strong>Sign of scalar projection:</strong> Scalar projection \(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|}\) is signed; if asked for the <em>length</em> of projection, take \(\frac{|\vec{a}\cdot\vec{b}|}{|\vec{b}|}\).</li>
+    <li><strong>Zero vector direction:</strong> Never divide by \(|\vec{a}|\) without checking \(\vec{a} \neq \mathbf{0}\).</li>
+  </ul>
+</section>
+
+<section class="recap-box">
+  <h2>6. Concise Revision Recap</h2>
+  <ul>
+    <li><strong>Section Formula:</strong> \(\vec{p} = \frac{m\vec{b}+n\vec{a}}{m+n}\). Collinear points \(A, B, C\): \(x\vec{a}+y\vec{b}+z\vec{c}=\mathbf{0}\) with \(x+y+z=0\).</li>
+    <li><strong>Dot Product:</strong> \(\vec{a}\cdot\vec{b} = |\vec{a}||\vec{b}|\cos\theta\); projection of \(\vec{a}\) on \(\vec{b}\) is \((\vec{a}\cdot\hat{b})\hat{b}\).</li>
+    <li><strong>Cross Product:</strong> \(\vec{a}\times\vec{b} = |\vec{a}||\vec{b}|\sin\theta\,\hat{n}\); Area\((\triangle ABC) = \frac{1}{2}|\vec{AB}\times\vec{AC}|\); Lagrange: \(|\vec{a}\times\vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2\).</li>
+    <li><strong>STP:</strong> \([\vec{a}\ \vec{b}\ \vec{c}] = \vec{a}\cdot(\vec{b}\times\vec{c})\); Volume\((\text{parallelepiped}) = |[\vec{a}\ \vec{b}\ \vec{c}]|\); Volume\((\text{tetrahedron}) = \frac{1}{6}|[\vec{a}\ \vec{b}\ \vec{c}]|\); Coplanar \(\iff [\vec{a}\ \vec{b}\ \vec{c}] = 0\).</li>
+    <li><strong>VTP:</strong> \(\vec{a}\times(\vec{b}\times\vec{c}) = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c}\); \((\vec{a}\times\vec{b})\times\vec{c} = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{b}\cdot\vec{c})\vec{a}\).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Syllabus Coverage Checklist</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Syllabus Topic &amp; Individual Concept</th>
+        <th>Teaching Section(s)</th>
+        <th>Worked Example(s)</th>
+        <th>Practice Question(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Vector addition (triangle &amp; parallelogram laws) and properties</td>
+        <td>Section 2.1</td>
+        <td>Example 1</td>
+        <td>Q1, Q4, Q6</td>
+      </tr>
+      <tr>
+        <td>Scalar multiplication, unit vectors, and section formula</td>
+        <td>Sections 2.1, 2.2</td>
+        <td>Example 1, Example 3</td>
+        <td>Q1, Q4, Q5</td>
+      </tr>
+      <tr>
+        <td>Linear combination, linear independence, collinearity, coplanarity</td>
+        <td>Section 2.2</td>
+        <td>Example 1, Example 2</td>
+        <td>Q2, Q3, Q5, Q15, Q16</td>
+      </tr>
+      <tr>
+        <td>Scalar (dot) product, angle, orthogonality, projections</td>
+        <td>Section 2.3</td>
+        <td>Example 3, Example 4</td>
+        <td>Q4, Q5, Q6, Q9, Q14, Q16</td>
+      </tr>
+      <tr>
+        <td>Vector (cross) product, areas, normal vector, Lagrange's identity</td>
+        <td>Section 2.4</td>
+        <td>Example 4, Example 5</td>
+        <td>Q7, Q8, Q9, Q14, Q15</td>
+      </tr>
+      <tr>
+        <td>Scalar triple product (STP), coplanarity, parallelepiped &amp; tetrahedron volumes</td>
+        <td>Section 2.5</td>
+        <td>Example 5, Example 7</td>
+        <td>Q10, Q11, Q13, Q15, Q16</td>
+      </tr>
+      <tr>
+        <td>Vector triple product (VTP), vector equations, quadruple products</td>
+        <td>Section 2.6</td>
+        <td>Example 6, Example 7</td>
+        <td>Q9, Q12, Q13, Q14</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+</body>
+</html>

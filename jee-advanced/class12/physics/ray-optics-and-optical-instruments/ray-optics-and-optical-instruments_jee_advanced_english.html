@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ray Optics and Optical Instruments — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+      background-color: #FFFFFF;
+    }
+
+    header.tutorial-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 34px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 20px 0 10px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .concept-card, .example-card, .question-card, .pitfalls-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .concept-card {
+      border-top: 3px solid #2563EB;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .question-card {
+      border-left: 4px solid #1E293B;
+    }
+
+    .formula-box {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: #FEFCE8;
+      border: 1px solid #FDE047;
+      border-left: 4px solid #CA8A04;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .tag-row {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .q-type {
+      display: inline-block;
+      background-color: #E2E8F0;
+      color: #1E293B;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .options-list {
+      list-style-type: upper-alpha;
+      margin: 10px 0 14px 0;
+      padding-left: 24px;
+    }
+
+    .answer-block {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    .solution-block {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 8px;
+    }
+
+    figure.svg-figure {
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    figure.svg-figure svg {
+      max-width: 560px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-card, .example-card, .question-card, .formula-box, .note-box, figure.svg-figure, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="tutorial-header">
+      <div class="exam-badge">JEE Advanced Physics Tutorial</div>
+      <h1>Ray Optics and Optical Instruments</h1>
+      <p>A rigorous conceptual and problem-solving guide covering rectilinear propagation, reflection and refraction at plane and spherical surfaces, total internal reflection, prism deviation and dispersion, thin lenses, mirror–lens combinations, and magnification.</p>
+    </header>
+
+    <section class="overview-box" aria-label="Learning Objectives and Overview">
+      <h2>Learning Objectives and Exam Context</h2>
+      <p>Geometric (ray) optics models light propagation in the short-wavelength limit, where obstacle and aperture dimensions far exceed the optical wavelength. At the JEE Advanced level, success depends on mastering three pillars: (1) consistent Cartesian sign conventions and vector formulations of reflection and refraction, (2) distinguishing real versus virtual objects and images in multi-element optical trains, and (3) identifying limiting conditions such as critical angles, grazing emergence, and paraxial approximations.</p>
+      <ul>
+        <li>Apply Fermat's principle, ray geometry, and shadow formation in homogeneous media.</li>
+        <li>Formulate reflection and refraction at plane and spherical boundaries in both scalar and vector forms.</li>
+        <li>Analyze total internal reflection, Snell's window, and optical waveguides.</li>
+        <li>Determine prism deviation, minimum deviation, no-emergence conditions, angular dispersion, and achromatic prism pairs.</li>
+        <li>Derive and apply the lens-maker's equation, thin-lens equation, Newton's formula, and Bessel's displacement method.</li>
+        <li>Trace coaxial combinations of lenses and mirrors using both equivalent power and step-by-step imaging.</li>
+        <li>Compute lateral, longitudinal, velocity, and angular magnifications accurately.</li>
+      </ul>
+    </section>
+
+    <h2>Core Concepts and Principles</h2>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1. Rectilinear Propagation of Light, Rays, and Object–Image Definitions</h3>
+      <p>In a homogeneous and isotropic medium, light propagates along straight lines called <strong>rays</strong>, which are everywhere perpendicular to the optical wavefronts. This ray approximation holds when the wavelength \(\lambda\) is much smaller than the characteristic aperture or obstacle size \(d\) (\(\lambda \ll d\)), so diffraction spreading is negligible.</p>
+      <p>More generally, light obeys <strong>Fermat's principle</strong>: the actual path taken by light between two points makes the optical path length \(\int n\,ds\) stationary (typically a minimum) with respect to nearby paths. In a uniform medium where refractive index \(n\) is constant, minimizing \(\int n\,ds\) reduces to minimizing geometric length, yielding a straight line.</p>
+      <div class="formula-box">
+        <p><strong>Key Geometric Consequence (Pinhole &amp; Shadow Scaling):</strong> If an opaque disc of radius \(r\) is placed at distance \(d_1\) from a point source and \(d_2\) in front of a parallel screen, similar triangles give the shadow radius \(R\):</p>
+        \[R = r \left(\frac{d_1 + d_2}{d_1}\right)\]
+        <p>For a pinhole camera with object distance \(u\) and screen distance \(v\), the inverted image height \(h_i\) for object height \(h_o\) has magnitude \(h_i = h_o (v/u)\).</p>
+      </div>
+      <p><strong>Real vs. Virtual Objects and Images:</strong></p>
+      <ul>
+        <li><strong>Object (defined by incident rays):</strong> A <em>real object</em> is the point from which incident rays diverge. A <em>virtual object</em> is the point toward which converging incident rays are directed (it only exists downstream of another optical element).</li>
+        <li><strong>Image (defined by emergent/reflected rays):</strong> A <em>real image</em> is formed where outgoing rays actually intersect. A <em>virtual image</em> is the point from which outgoing diverging rays appear to originate.</li>
+      </ul>
+      <div class="note-box">
+        <strong>Common Misconception:</strong> Light does <em>not</em> always travel in straight lines. In a medium with a spatially varying refractive index \(n(\vec{r})\) (such as the atmosphere or a graded-index fiber), rays bend continuously toward regions of higher refractive index.
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2. Reflection at Plane and Spherical Surfaces</h3>
+      <p>At any smooth reflecting boundary, the incident ray, the reflected ray, and the surface normal at the point of incidence lie in the same plane, and the angle of incidence equals the angle of reflection (\(i = r\)).</p>
+      <div class="formula-box">
+        <p><strong>Vector Law of Reflection:</strong> Let \(\hat{i}\) be the unit vector along the incident ray, \(\hat{r}\) along the reflected ray, and \(\hat{n}\) the unit normal at the point of incidence (either inward or outward). Reversing the component normal to the surface gives:</p>
+        \[\hat{r} = \hat{i} - 2(\hat{i} \cdot \hat{n})\hat{n}\]
+        <p><strong>Plane Mirror Deviation &amp; Rotation:</strong> The angle of deviation is \(\delta = \pi - 2i\) (measured as the angle between forward incident and reflected directions). If the mirror rotates by an angle \(\theta\) about an axis in its plane while the incident ray stays fixed, the reflected ray rotates by \(2\theta\) in the same sense.</p>
+      </div>
+      <p><strong>Plane Mirror Imaging Rules:</strong></p>
+      <ul>
+        <li>The image distance behind the mirror equals the object distance in front of it along the normal. For velocities: \(\vec{v}_{i,\perp} - \vec{v}_{m,\perp} = -(\vec{v}_{o,\perp} - \vec{v}_{m,\perp})\), so \(v_{i,\perp} = 2v_{m,\perp} - v_{o,\perp}\), while components parallel to the mirror are unaffected (\(v_{i,\parallel} = v_{o,\parallel}\)).</li>
+        <li><strong>Two Inclined Plane Mirrors (angle \(\theta\)):</strong> All images lie on a circle centred at the line of intersection with radius equal to the object's distance from that line. If \(360^\circ / \theta = k\) is an even integer, \(k - 1\) distinct images are formed for any object position. If \(k\) is odd, \(k - 1\) images form when the object lies on the angle bisector, and \(k\) images form otherwise. In general, one can always trace reflections sequentially until the image falls in the blind zone behind both mirrors.</li>
+      </ul>
+      <p><strong>Spherical Mirrors and Cartesian Sign Convention:</strong> Place the origin at the pole \(P\) of the mirror. The positive \(x\)-axis is taken along the direction of <em>incident light</em>. Distances measured in the direction of incident light are positive; distances opposite to incident light are negative. Heights above the principal axis are positive.</p>
+      <div class="formula-box">
+        <p><strong>Paraxial Mirror Equation:</strong> For rays making small angles with the principal axis (\(\sin\alpha \approx \alpha\), \(\cos\alpha \approx 1\)):</p>
+        \[f = \frac{R}{2}, \qquad \frac{1}{v} + \frac{1}{u} = \frac{1}{f}\]
+        <p>Here \(u\) is the object coordinate, \(v\) is the image coordinate, \(R\) is the radius of curvature, and \(f\) is the focal length (\(f &lt; 0\) for a concave mirror, \(f &gt; 0\) for a convex mirror when light is incident from the left).</p>
+        <p><strong>Non-Paraxial (Marginal) Rays:</strong> A ray parallel to the axis hitting the mirror at an angle of incidence \(\theta\) intersects the axis at distance \(x = R - \frac{R}{2\cos\theta}\) from the pole. As \(\theta \to 0\), \(x \to R/2\). For large \(\theta\), \(x &lt; R/2\), which is <em>spherical aberration</em>.</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>3. Refraction at Plane and Spherical Surfaces</h3>
+      <p>When light crosses a boundary between media of refractive indices \(n_1\) and \(n_2\), its frequency remains unchanged, while its speed \(v = c/n\) and wavelength \(\lambda = \lambda_0 / n\) change.</p>
+      <div class="formula-box">
+        <p><strong>Snell's Law (Scalar and Vector Forms):</strong></p>
+        \[n_1 \sin i = n_2 \sin r\]
+        \[n_1(\hat{i} \times \hat{n}) = n_2(\hat{r} \times \hat{n})\]
+        <p>In a stratified medium where \(n = n(y)\) varies only along \(y\), the invariant along any ray is \(n(y)\sin\theta(y) = \text{constant}\), where \(\theta(y)\) is the angle between the ray and the \(y\)-axis.</p>
+      </div>
+      <p><strong>Refraction at a Plane Interface and Parallel Slab:</strong></p>
+      <ul>
+        <li><strong>Apparent Depth (near-normal viewing):</strong> For an object at real depth \(d\) in medium \(n_1\) viewed nearly normally from medium \(n_2\), the apparent depth is \(d' = d\,(n_2 / n_1)\).</li>
+        <li><strong>Normal Shift by a Parallel Slab:</strong> A slab of thickness \(t\) and refractive index \(n\) placed in air shifts the apparent position of an object along the normal by \(\Delta x = t\left(1 - \frac{1}{n}\right)\) in the direction of light propagation.</li>
+        <li><strong>Lateral Shift:</strong> An oblique ray incident at angle \(i\) emerges parallel to itself, displaced laterally by \(d_{\text{lat}} = \frac{t\sin(i - r)}{\cos r}\).</li>
+      </ul>
+
+      <figure class="svg-figure">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Refraction at a spherical surface">
+          <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="6"/>
+          <!-- Medium 2 shading -->
+          <path d="M 270 20 A 130 130 0 0 0 270 200 L 540 200 L 540 20 Z" fill="#EFF6FF"/>
+          <!-- Principal axis -->
+          <line x1="20" y1="110" x2="540" y2="110" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <!-- Spherical surface -->
+          <path d="M 270 20 A 130 130 0 0 0 270 200" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <!-- Normal from C(370, 110) through M(245, 58) -->
+          <line x1="370" y1="110" x2="210" y2="43" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Incident ray from O(80, 110) to M(245, 58) -->
+          <line x1="80" y1="110" x2="245" y2="58" stroke="#1E293B" stroke-width="2"/>
+          <!-- Refracted ray from M(245, 58) to I(485, 110) -->
+          <line x1="245" y1="58" x2="485" y2="110" stroke="#1E293B" stroke-width="2"/>
+          <!-- Points -->
+          <circle cx="80" cy="110" r="3.5" fill="#1E293B"/>
+          <circle cx="240" cy="110" r="3.5" fill="#2563EB"/>
+          <circle cx="370" cy="110" r="3.5" fill="#0D9488"/>
+          <circle cx="485" cy="110" r="3.5" fill="#1E293B"/>
+          <circle cx="245" cy="58" r="3.5" fill="#1E293B"/>
+          <!-- Labels -->
+          <text x="74" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">O</text>
+          <text x="234" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">P</text>
+          <text x="364" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">C</text>
+          <text x="480" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">I</text>
+          <text x="242" y="48" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">M</text>
+          <text x="130" y="40" font-family="sans-serif" font-size="13" fill="#475569">n₁</text>
+          <text x="420" y="40" font-family="sans-serif" font-size="13" fill="#2563EB">n₂ (&gt; n₁)</text>
+          <text x="205" y="75" font-family="sans-serif" font-size="12" fill="#0D9488">i</text>
+          <text x="285" y="74" font-family="sans-serif" font-size="12" fill="#0D9488">r</text>
+        </svg>
+        <figcaption>Paraxial refraction at a spherical interface separating media of refractive indices n₁ and n₂, with pole P and centre of curvature C.</figcaption>
+      </figure>
+
+      <div class="formula-box">
+        <p><strong>Paraxial Refraction at a Single Spherical Surface:</strong> Using the same Cartesian sign convention (origin at pole \(P\), positive along incident light):</p>
+        \[\frac{n_2}{v} - \frac{n_1}{u} = \frac{n_2 - n_1}{R}\]
+        <p>Here \(n_1\) is the refractive index of the medium containing the <em>incident</em> rays, and \(n_2\) is the medium containing the <em>refracted</em> rays. Setting \(R \to \infty\) recovers the plane-interface formula \(v = (n_2/n_1)u\).</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>4. Total Internal Reflection (TIR)</h3>
+      <p>When a ray travels from an optically denser medium (\(n_1\)) toward an optically rarer medium (\(n_2 &lt; n_1\)), Snell's law \(\sin r = (n_1 / n_2)\sin i\) implies \(r &gt; i\). As \(i\) increases, \(r\) reaches \(90^\circ\) at the <strong>critical angle</strong> \(i_c\):</p>
+      <div class="formula-box">
+        \[\sin i_c = \frac{n_2}{n_1} \qquad (n_1 &gt; n_2)\]
+        <p>For any angle of incidence \(i &gt; i_c\), no refracted ray can exist in the rarer medium; 100% of the incident energy is reflected back into the denser medium obeying \(i = r\). This phenomenon is <strong>Total Internal Reflection (TIR)</strong>.</p>
+      </div>
+
+      <figure class="svg-figure">
+        <svg viewBox="0 0 560 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Total internal reflection and critical angle">
+          <rect x="0" y="0" width="560" height="220" fill="#F8FAFC" rx="6"/>
+          <!-- Denser medium below y=110 -->
+          <rect x="20" y="110" width="520" height="95" fill="#EFF6FF"/>
+          <line x1="20" y1="110" x2="540" y2="110" stroke="#2563EB" stroke-width="2"/>
+          <!-- Source S -->
+          <circle cx="110" cy="190" r="4.5" fill="#1E293B"/>
+          <text x="95" y="195" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">S</text>
+          <!-- Normal 1 at x=180 -->
+          <line x1="180" y1="40" x2="180" y2="180" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="110" y1="190" x2="180" y2="110" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="180" y1="110" x2="255" y2="50" stroke="#0D9488" stroke-width="1.8"/>
+          <text x="150" y="135" font-family="sans-serif" font-size="11" fill="#1E293B">i &lt; i_c</text>
+          <!-- Normal 2 at x=280 -->
+          <line x1="280" y1="40" x2="280" y2="180" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="110" y1="190" x2="280" y2="110" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="280" y1="110" x2="365" y2="108" stroke="#2563EB" stroke-width="2"/>
+          <text x="242" y="142" font-family="sans-serif" font-size="11" fill="#2563EB">i = i_c</text>
+          <!-- Normal 3 at x=400 -->
+          <line x1="400" y1="40" x2="400" y2="180" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="110" y1="190" x2="400" y2="110" stroke="#1E293B" stroke-width="1.8"/>
+          <line x1="400" y1="110" x2="520" y2="143" stroke="#DC2626" stroke-width="2"/>
+          <text x="358" y="148" font-family="sans-serif" font-size="11" fill="#DC2626">i &gt; i_c (TIR)</text>
+          <!-- Medium labels -->
+          <text x="35" y="45" font-family="sans-serif" font-size="13" fill="#475569">Rarer (n₂)</text>
+          <text x="35" y="135" font-family="sans-serif" font-size="13" fill="#2563EB">Denser (n₁)</text>
+        </svg>
+        <figcaption>Three rays from a point source S in a denser medium: partial refraction (i &lt; i_c), grazing emergence (i = i_c), and total internal reflection (i &gt; i_c).</figcaption>
+      </figure>
+
+      <p><strong>Key Applications:</strong></p>
+      <ul>
+        <li><strong>Circle of Illuminance (Snell's Window):</strong> A point source at depth \(h\) inside a liquid of index \(n\) (with air above) illuminates a circular patch of radius \(r = h\tan i_c = \frac{h}{\sqrt{n^2 - 1}}\) on the surface.</li>
+        <li><strong>Optical Fibers:</strong> A core of index \(n_1\) surrounded by cladding of index \(n_2 &lt; n_1\) traps rays inside the core by repeated TIR. If light enters from air (\(n_0 = 1\)) into the flat end-face, the maximum acceptance angle \(i_{\max}\) satisfies \(\sin i_{\max} = \sqrt{n_1^2 - n_2^2}\) (provided \(n_1^2 - n_2^2 \le 1\); otherwise all rays entering the end-face are trapped).</li>
+      </ul>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>5. Deviation and Dispersion of Light by a Prism</h3>
+      <p>A prism is a transparent medium bounded by two plane refracting surfaces inclined at the <strong>refracting angle</strong> \(A\). Tracing a monochromatic ray entering at angle \(i_1\) (refracting to \(r_1\)) and emerging at angle \(i_2\) (from internal angle \(r_2\)) gives the fundamental prism relations:</p>
+      <div class="formula-box">
+        \[A = r_1 + r_2, \qquad \delta = i_1 + i_2 - A\]
+        \[\sin i_1 = n\sin r_1, \qquad n\sin r_2 = \sin i_2\]
+      </div>
+
+      <figure class="svg-figure">
+        <svg viewBox="0 0 560 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Ray path and deviation through a prism">
+          <rect x="0" y="0" width="560" height="230" fill="#F8FAFC" rx="6"/>
+          <!-- Prism triangle -->
+          <polygon points="280,35 160,195 400,195" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- Normals -->
+          <line x1="175" y1="85" x2="255" y2="145" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="385" y1="85" x2="305" y2="145" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <!-- Incident ray -->
+          <line x1="70" y1="155" x2="215" y2="115" stroke="#1E293B" stroke-width="2"/>
+          <!-- Internal ray -->
+          <line x1="215" y1="115" x2="345" y2="115" stroke="#1E293B" stroke-width="2"/>
+          <!-- Emergent ray -->
+          <line x1="345" y1="115" x2="490" y2="155" stroke="#1E293B" stroke-width="2"/>
+          <!-- Extended lines for deviation -->
+          <line x1="215" y1="115" x2="330" y2="83" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <line x1="345" y1="115" x2="255" y2="90" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <!-- Labels -->
+          <text x="275" y="27" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2563EB">A</text>
+          <text x="155" y="122" font-family="sans-serif" font-size="12" fill="#1E293B">i₁</text>
+          <text x="235" y="110" font-family="sans-serif" font-size="12" fill="#0D9488">r₁</text>
+          <text x="315" y="110" font-family="sans-serif" font-size="12" fill="#0D9488">r₂</text>
+          <text x="392" y="122" font-family="sans-serif" font-size="12" fill="#1E293B">i₂</text>
+          <text x="275" y="82" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">δ</text>
+        </svg>
+        <figcaption>Symmetric passage through a prism of refracting angle A, showing incidence angle i₁, emergence angle i₂, internal angles r₁ and r₂, and net deviation δ.</figcaption>
+      </figure>
+
+      <p><strong>Minimum Deviation, Grazing Emergence, and No-Emergence Bounds:</strong></p>
+      <ul>
+        <li><strong>Minimum Deviation (\(\delta_m\)):</strong> By symmetry (or differentiating \(\delta(i_1)\) and setting \(d\delta/di_1 = 0\)), \(\delta\) reaches its unique minimum when \(i_1 = i_2 = i\) and \(r_1 = r_2 = A/2\):
+          \[n = \frac{\sin\left(\frac{A + \delta_m}{2}\right)}{\sin\left(\frac{A}{2}\right)}\]
+        </li>
+        <li><strong>Maximum Deviation &amp; Grazing Bounds:</strong> Maximum deviation occurs at grazing incidence (\(i_1 = 90^\circ\)) or grazing emergence (\(i_2 = 90^\circ\)). For a ray to emerge at all, we need \(r_2 \le i_c\), where \(\sin i_c = 1/n\). Since \(r_1 \le i_c\) always, if \(A &gt; 2i_c\), <em>no ray can emerge</em> from the second face for any \(i_1\). If \(i_c &lt; A \le 2i_c\), only rays with \(i_1 \ge \arcsin[n\sin(A - i_c)]\) emerge.</li>
+        <li><strong>Thin Prism (\(A \lesssim 10^\circ\)):</strong> Using \(\sin\theta \approx \theta\) in radians, \(\delta \approx (n - 1)A\), independent of \(i_1\) for small \(i_1\).</li>
+      </ul>
+      <p><strong>Dispersion by a Prism:</strong> Because refractive index \(n(\lambda)\) decreases with increasing wavelength \(\lambda\) in normal transparent media (\(n_v &gt; n_y &gt; n_r\)), white light splits into a spectrum. For a thin prism:</p>
+      <div class="formula-box">
+        <p><strong>Angular Dispersion (\(\theta\)) and Dispersive Power (\(\omega\)):</strong></p>
+        \[\theta = \delta_v - \delta_r \approx (n_v - n_r)A, \qquad \omega = \frac{n_v - n_r}{n_y - 1} = \frac{\delta_v - \delta_r}{\delta_y}\]
+        <p><strong>Two-Prism Combinations (inverted relative to each other):</strong></p>
+        <ul>
+          <li><em>Achromatic (deviation without net dispersion):</em> \(\theta_1 + \theta_2 = 0 \implies \omega_1 \delta_{y1} + \omega_2 \delta_{y2} = 0\).</li>
+          <li><em>Direct-vision spectroscope (dispersion without net deviation):</em> \(\delta_{y1} + \delta_{y2} = 0 \implies (n_{y1} - 1)A_1 + (n_{y2} - 1)A_2 = 0\).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="5">
+      <h3>6. Thin Lenses</h3>
+      <p>A thin lens is bounded by two spherical (or one spherical and one plane) refracting surfaces whose separation \(t\) is negligible compared with \(R_1\), \(R_2\), and object/image distances. Applying the spherical refraction formula twice in succession eliminates the intermediate image and yields the <strong>lens-maker's formula</strong> and <strong>thin-lens formula</strong>:</p>
+      <div class="formula-box">
+        \[\frac{1}{f} = \left(\frac{n_l}{n_s} - 1\right)\left(\frac{1}{R_1} - \frac{1}{R_2}\right), \qquad \frac{1}{v} - \frac{1}{u} = \frac{1}{f}\]
+        <p>Here \(n_l\) is the lens refractive index, \(n_s\) is the surrounding medium index (assumed identical on both sides), and \(R_1, R_2\) follow the Cartesian sign convention (positive if the centre of curvature lies in the direction of incident light). Optical power is \(P = \frac{n_s}{f}\) (in air, \(P = 1/f\) in dioptres when \(f\) is in metres).</p>
+      </div>
+      <p><strong>Important JEE Advanced Results for Thin Lenses:</strong></p>
+      <ul>
+        <li><strong>Changing the Surrounding Medium:</strong> If \(n_s &gt; n_l\), \(\left(\frac{n_l}{n_s} - 1\right)\) reverses sign, so a converging lens becomes diverging and vice versa!</li>
+        <li><strong>Cutting a Lens:</strong> Cutting a symmetric lens <em>transversely</em> (perpendicular to the principal axis) into two plano-convex halves doubles the focal length of each half (\(f' = 2f\)). Cutting it <em>longitudinally</em> (along the principal axis) keeps \(f\) unchanged (same radii of curvature), though each half has a shifted optical centre if displaced.</li>
+        <li><strong>Newton's Formula:</strong> If \(x_1\) is the distance of the object from the first focus \(F_1\) and \(x_2\) is the distance of the image from the second focus \(F_2\) (with \(x_1, x_2\) on opposite sides of the lens for a real image), then \(x_1 x_2 = f^2\).</li>
+        <li><strong>Bessel's Displacement Method:</strong> When a real object and screen are fixed at distance \(D &gt; 4f\), a converging lens forms sharp images on the screen at two positions separated by \(d\). The focal length is \(f = \frac{D^2 - d^2}{4D}\), and the two magnifications satisfy \(m_1 m_2 = 1\) with \(h_o = \sqrt{h_1 h_2}\).</li>
+      </ul>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="6">
+      <h3>7. Combinations of Mirrors and Thin Lenses</h3>
+      <p>Multi-element coaxial systems are solved cleanly either by sequential image formation (where the image of element \(k\) serves as the object for element \(k + 1\)) or, in special cases, by equivalent focal length and power.</p>
+      <div class="formula-box">
+        <p><strong>Two Coaxial Thin Lenses in Contact:</strong></p>
+        \[\frac{1}{f_{\text{eq}}} = \frac{1}{f_1} + \frac{1}{f_2}, \qquad P_{\text{eq}} = P_1 + P_2\]
+        <p><strong>Two Coaxial Thin Lenses Separated by Distance \(d\) (in air):</strong></p>
+        \[\frac{1}{f_{\text{eq}}} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}\]
+        <p><em>Validity Note:</em> For separated lenses, \(f_{\text{eq}}\) is measured from the <em>equivalent principal plane</em>, not from either physical lens. To locate the final image of a finite object, step-by-step application of \(\frac{1}{v} - \frac{1}{u} = \frac{1}{f}\) is direct and error-free.</p>
+      </div>
+
+      <figure class="svg-figure">
+        <svg viewBox="0 0 560 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Silvered thin lens combination">
+          <rect x="0" y="0" width="560" height="210" fill="#F8FAFC" rx="6"/>
+          <!-- Principal axis -->
+          <line x1="20" y1="105" x2="540" y2="105" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <!-- Convex lens -->
+          <path d="M 310 35 Q 332 105 310 175 Q 288 105 310 35 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <!-- Silvered right face hatch -->
+          <path d="M 310 35 Q 332 105 310 175" fill="none" stroke="#1E293B" stroke-width="3.5"/>
+          <!-- Object O at x=90 -->
+          <circle cx="90" cy="105" r="4" fill="#1E293B"/>
+          <text x="84" y="125" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">O</text>
+          <!-- Incident ray from O to lens -->
+          <line x1="90" y1="105" x2="310" y2="55" stroke="#1E293B" stroke-width="1.8"/>
+          <!-- Reflected & refracted ray back to I at x=230 -->
+          <line x1="310" y1="55" x2="230" y2="105" stroke="#DC2626" stroke-width="2"/>
+          <circle cx="230" cy="105" r="4" fill="#DC2626"/>
+          <text x="225" y="125" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">I</text>
+          <!-- Labels -->
+          <text x="275" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Lens + Silvered Back</text>
+          <text x="345" y="95" font-family="sans-serif" font-size="12" fill="#475569">P_eq = 2P_L + P_M</text>
+        </svg>
+        <figcaption>A silvered thin lens acts as an equivalent mirror: light refracts through the lens, reflects off the silvered surface, and refracts back through the lens.</figcaption>
+      </figure>
+
+      <div class="formula-box">
+        <p><strong>Silvered Lens (Lens in Contact with a Mirror):</strong> Because light passes through the lens twice and reflects once from the mirror, the system acts as an equivalent mirror of power:</p>
+        \[P_{\text{eq}} = 2P_L + P_M, \qquad \text{where } P_L = \frac{1}{f_L}, \quad P_M = -\frac{1}{f_M}, \quad P_{\text{eq}} = -\frac{1}{f_{\text{eq}}}\]
+        <p>Note the minus sign for mirror power: a concave mirror (\(f_M &lt; 0\)) has positive converging power \(P_M &gt; 0\), while a convex mirror (\(f_M &gt; 0\)) has negative diverging power \(P_M &lt; 0\).</p>
+      </div>
+    </section>
+
+    <section class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="7">
+      <h3>8. Magnification: Lateral, Longitudinal, Velocity, and Angular</h3>
+      <p>Magnification quantifies how an optical system scales image dimensions or apparent angular size relative to the object.</p>
+      <div class="formula-box">
+        <p><strong>Lateral (Transverse) Magnification \(m = h_i / h_o\):</strong></p>
+        <ul>
+          <li><strong>Spherical Mirror:</strong> \(m = -\frac{v}{u} = \frac{f}{f - u} = \frac{f - v}{f}\)</li>
+          <li><strong>Single Spherical Refracting Surface:</strong> \(m = \frac{n_1 v}{n_2 u}\)</li>
+          <li><strong>Thin Lens:</strong> \(m = \frac{v}{u} = \frac{f}{f + u} = \frac{f - v}{f}\)</li>
+          <li><strong>Multi-Element System:</strong> Total lateral magnification is the product \(m_{\text{total}} = m_1 m_2 \cdots m_k\).</li>
+        </ul>
+        <p><strong>Longitudinal (Axial) Magnification \(m_L = dv / du\):</strong> For a short object of length \(\Delta u\) along the principal axis:</p>
+        \[m_L = -\left(\frac{v}{u}\right)^2 = -m^2 \quad (\text{mirror}), \qquad m_L = \left(\frac{v}{u}\right)^2 = m^2 \quad (\text{thin lens})\]
+        <p><em>Finite Rod Warning:</em> If the object length along the axis is not infinitesimal, do <em>not</em> use \(m_L\); instead compute the image positions \(v_1\) and \(v_2\) of both ends separately and take \(|v_2 - v_1|\).</p>
+        <p><strong>Axial Velocity of Image:</strong> Differentiating the mirror/lens equation with respect to time gives \(v_{\text{img},x} = -m^2 v_{\text{obj},x}\) (mirror, relative to mirror) and \(v_{\text{img},x} = m^2 v_{\text{obj},x}\) (thin lens, relative to lens).</p>
+        <p><strong>Angular Magnification (Simple Magnifier):</strong> For a converging lens of focal length \(f\) held close to the eye with least distance of distinct vision \(D\) (typically \(25\) cm):</p>
+        \[M = \frac{D}{f} \quad (\text{relaxed eye, image at } \infty), \qquad M_{\max} = 1 + \frac{D}{f} \quad (\text{image at } -D)\]
+      </div>
+    </section>
+
+    <h2>Worked Examples</h2>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <div class="tag-row">Worked Example 1 &bull; Vector Reflection and Mirror Rotation</div>
+      <h3>Determining the Reflected Ray Vector and Rotation Angle</h3>
+      <p><strong>Problem:</strong> A light ray travels along the vector \(\vec{a} = \hat{i} - \sqrt{3}\hat{j}\) and strikes a plane mirror lying in the \(xz\)-plane (with reflecting normal \(\hat{n} = \hat{j}\)). Find the unit vector along the reflected ray. If the mirror is then rotated clockwise by \(10^\circ\) about the \(z\)-axis while the incident ray remains fixed, find the new angle of the reflected ray with the \(+x\)-axis.</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, normalize the incident ray vector: \(|\vec{a}| = \sqrt{1^2 + (-\sqrt{3})^2} = 2\), so \(\hat{i}_{\text{in}} = \frac{1}{2}\hat{i} - \frac{\sqrt{3}}{2}\hat{j}\).</p>
+      <p>Applying the vector law of reflection \(\hat{r} = \hat{i}_{\text{in}} - 2(\hat{i}_{\text{in}} \cdot \hat{n})\hat{n}\) with \(\hat{n} = \hat{j}\):</p>
+      \[\hat{i}_{\text{in}} \cdot \hat{n} = -\frac{\sqrt{3}}{2} \implies \hat{r} = \left(\frac{1}{2}\hat{i} - \frac{\sqrt{3}}{2}\hat{j}\right) - 2\left(-\frac{\sqrt{3}}{2}\right)\hat{j} = \frac{1}{2}\hat{i} + \frac{\sqrt{3}}{2}\hat{j}\]
+      <p>Initially, \(\hat{r}\) makes an angle \(\arctan(\sqrt{3}) = 60^\circ\) with the \(+x\)-axis (in the first quadrant). When the mirror rotates clockwise by \(\theta = 10^\circ\) about the \(z\)-axis, the reflected ray rotates clockwise by \(2\theta = 20^\circ\). Therefore, the new angle with the \(+x\)-axis is \(60^\circ - 20^\circ = 40^\circ\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <div class="tag-row">Worked Example 2 &bull; Spherical Refraction</div>
+      <h3>Apparent Position of an Off-Centre Bubble Inside a Glass Sphere</h3>
+      <p><strong>Problem:</strong> A small air bubble inside a solid glass sphere (\(n = 1.5\)) of radius \(10\) cm is located \(4\) cm from the centre along a diameter. Find its apparent position when viewed nearly normally through the nearer surface.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Light travels from the bubble (inside glass, \(n_1 = 1.5\)) to air (\(n_2 = 1.0\)) through the nearer surface. Set the pole \(P\) at the nearer surface and take the direction of incident light (from bubble to \(P\)) as positive.</p>
+      <ul>
+        <li>Distance of bubble from nearer surface: \(10 - 4 = 6\) cm, so \(u = -6\) cm.</li>
+        <li>Centre of curvature \(C\) lies \(10\) cm behind \(P\) (opposite to incident light), so \(R = -10\) cm.</li>
+      </ul>
+      <p>Applying \(\frac{n_2}{v} - \frac{n_1}{u} = \frac{n_2 - n_1}{R}\):</p>
+      \[\frac{1.0}{v} - \frac{1.5}{-6} = \frac{1.0 - 1.5}{-10} \implies \frac{1}{v} + 0.25 = 0.05 \implies \frac{1}{v} = -0.20 \implies v = -5\text{ cm}\]
+      <p>The virtual image appears \(5\) cm inside the glass from the nearer surface (shifted \(1\) cm closer to the surface).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <div class="tag-row">Worked Example 3 &bull; Total Internal Reflection</div>
+      <h3>Critical Coating Index for Total Internal Reflection in a Prism</h3>
+      <p><strong>Problem:</strong> A right-angled prism \(ABC\) (\(\angle B = 90^\circ\), \(\angle A = 60^\circ\), \(\angle C = 30^\circ\)) made of glass (\(n_g = 1.6\)) has its hypotenuse \(AC\) coated with a transparent liquid of refractive index \(n_l\). A ray enters face \(AB\) normally. Find the maximum value of \(n_l\) for which the ray undergoes total internal reflection at face \(AC\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Because the ray enters face \(AB\) normally (\(i_1 = 0^\circ\)), it passes undeviated into the prism (\(r_1 = 0^\circ\)) parallel to \(BC\). Since \(\angle A = 60^\circ\), the angle between the normal to \(AB\) and the normal to \(AC\) is \(60^\circ\). Thus, the ray strikes face \(AC\) at an angle of incidence \(i = 60^\circ\).</p>
+      <p>For total internal reflection at the glass–liquid interface, we require \(n_g &gt; n_l\) and \(i \ge i_c\), which gives:</p>
+      \[n_g \sin 60^\circ \ge n_l \implies n_l \le 1.6 \times \frac{\sqrt{3}}{2} = 0.8\sqrt{3} \approx 1.386\]
+      <p>Hence, the maximum refractive index of the liquid is \(0.8\sqrt{3}\) (approximately \(1.386\)).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <div class="tag-row">Worked Example 4 &bull; Prism Dispersion</div>
+      <h3>Designing an Achromatic Prism Combination</h3>
+      <p><strong>Problem:</strong> Two thin prisms—one of crown glass (\(n_{yc} = 1.50\), \(\omega_c = 0.02\)) and one of flint glass (\(n_{yf} = 1.60\), \(\omega_f = 0.04\))—are combined with their refracting angles oppositely oriented to produce a net deviation of \(1.5^\circ\) for yellow light without any net angular dispersion. Find the refracting angles \(A_c\) and \(A_f\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>For zero net angular dispersion, \(\theta_c + \theta_f = \omega_c \delta_{yc} + \omega_f \delta_{yf} = 0\):</p>
+      \[0.02\,\delta_{yc} + 0.04\,\delta_{yf} = 0 \implies \delta_{yf} = -0.5\,\delta_{yc}\]
+      <p>The net deviation condition \(\delta_{yc} + \delta_{yf} = 1.5^\circ\) gives:</p>
+      \[\delta_{yc} - 0.5\,\delta_{yc} = 1.5^\circ \implies \delta_{yc} = 3.0^\circ, \qquad \delta_{yf} = -1.5^\circ\]
+      <p>Using \(\delta_y = (n_y - 1)A\) for thin prisms:</p>
+      \[A_c = \frac{3.0^\circ}{1.50 - 1} = 6.0^\circ, \qquad A_f = \frac{-1.5^\circ}{1.60 - 1} = -2.5^\circ\]
+      <p>The crown prism has angle \(6.0^\circ\) and the flint prism has angle \(2.5^\circ\) oriented in the opposite sense.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <div class="tag-row">Worked Example 5 &bull; Thin Lenses and Medium Immersion</div>
+      <h3>Bessel's Displacement Method and Liquid Immersion</h3>
+      <p><strong>Problem:</strong> A luminous object and a screen are fixed \(90\) cm apart. A thin convex glass lens (\(n_g = 1.5\)) forms a sharp image on the screen at two positions separated by \(30\) cm. Find the focal length of the lens in air, and its new focal length when the entire apparatus is immersed in a liquid of refractive index \(n_l = 1.25\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>By Bessel's displacement formula with \(D = 90\) cm and \(d = 30\) cm:</p>
+      \[f_{\text{air}} = \frac{D^2 - d^2}{4D} = \frac{90^2 - 30^2}{4 \times 90} = \frac{8100 - 900}{360} = \frac{7200}{360} = 20\text{ cm}\]
+      <p>From the lens-maker's equation, the ratio of focal lengths in liquid and in air is:</p>
+      \[\frac{f_{\text{liq}}}{f_{\text{air}}} = \frac{n_g - 1}{\left(\frac{n_g}{n_l} - 1\right)} = \frac{1.5 - 1}{\left(\frac{1.5}{1.25} - 1\right)} = \frac{0.5}{1.2 - 1} = \frac{0.5}{0.2} = 2.5\]
+      <p>Therefore, \(f_{\text{liq}} = 2.5 \times 20 = 50\) cm.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <div class="tag-row">Worked Example 6 &bull; Mirror–Lens Combination</div>
+      <h3>Image Formation by a Silvered Equiconvex Lens</h3>
+      <p><strong>Problem:</strong> An equiconvex lens of refractive index \(n = 1.5\) and radii of curvature \(20\) cm on both faces is silvered on one face. Find the equivalent focal length of the system, and locate the final image of a point object placed \(20\) cm in front of the unsilvered face.</p>
+      <p><strong>Solution:</strong></p>
+      <p>For the lens alone: \(\frac{1}{f_L} = (1.5 - 1)\left(\frac{1}{20} - \frac{1}{-20}\right) = 0.5 \times \frac{2}{20} = \frac{1}{20}\text{ cm}^{-1}\), so \(f_L = +20\) cm.</p>
+      <p>The silvered back face acts as a concave mirror of radius \(R_M = -20\) cm, so \(f_M = -10\) cm. Adding powers:</p>
+      \[P_{\text{eq}} = 2P_L + P_M = \frac{2}{20} - \frac{1}{-10} = \frac{1}{10} + \frac{1}{10} = \frac{1}{5}\text{ cm}^{-1}\]
+      <p>Since the silvered lens acts as a mirror, \(P_{\text{eq}} = -1/f_{\text{eq}}\), giving \(f_{\text{eq}} = -5\) cm (equivalent to a concave mirror of focal length \(5\) cm).</p>
+      <p>For an object at \(u = -20\) cm, the mirror equation gives:</p>
+      \[\frac{1}{v} + \frac{1}{-20} = \frac{1}{-5} \implies \frac{1}{v} = -\frac{1}{5} + \frac{1}{20} = -\frac{3}{20} \implies v = -\frac{20}{3}\text{ cm}\]
+      <p>The real final image forms \(20/3\) cm (\(\approx 6.67\) cm) in front of the unsilvered face.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="ex7" data-tutorial-language="english">
+      <div class="tag-row">Worked Example 7 &bull; Longitudinal and Velocity Magnification</div>
+      <h3>Axial Rod Length and Image Speed for a Converging Lens</h3>
+      <p><strong>Problem:</strong> A thin converging lens of focal length \(f = 20\) cm forms an image of an object placed at \(u = -30\) cm. (a) If the object is a short rod of length \(1.2\) mm lying along the principal axis, find the length of its image. (b) If the object moves toward the lens at \(5.0\) cm/s, find the instantaneous speed of the image.</p>
+      <p><strong>Solution:</strong></p>
+      <p>First locate the image: \(\frac{1}{v} - \frac{1}{-30} = \frac{1}{20} \implies \frac{1}{v} = \frac{1}{20} - \frac{1}{30} = \frac{1}{60} \implies v = +60\) cm. The lateral magnification is \(m = \frac{v}{u} = \frac{60}{-30} = -2\).</p>
+      <p>(a) Because the rod is very short compared with \(u\), longitudinal magnification applies: \(m_L = m^2 = (-2)^2 = 4\). Thus, the image length is \(4 \times 1.2\text{ mm} = 4.8\) mm.</p>
+      <p>(b) Differentiating \(\frac{1}{v} - \frac{1}{u} = \frac{1}{f}\) with respect to time gives \(v_{\text{img}} = m^2 v_{\text{obj}} = 4 \times 5.0 = 20.0\) cm/s, moving away from the lens (in the same direction as the object).</p>
+    </article>
+
+    <h2>Practice Questions</h2>
+    <p>Attempt every question independently before checking the answers and worked solutions. Response rules are stated at the top of each question.</p>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 1 (Easy)</div>
+      <p>A point source of light is placed \(20\) cm in front of an opaque circular disc of radius \(4\) cm. A screen is placed parallel to the disc at a distance of \(60\) cm behind the disc. What is the radius of the circular shadow cast on the screen?</p>
+      <ol class="options-list">
+        <li>\(8\) cm</li>
+        <li>\(12\) cm</li>
+        <li>\(16\) cm</li>
+        <li>\(20\) cm</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: C (\(16\) cm)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> By rectilinear propagation and similar triangles, the shadow radius is \(R = r\left(\frac{d_1 + d_2}{d_1}\right) = 4\left(\frac{20 + 60}{20}\right) = 4 \times 4 = 16\) cm.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 2 (Medium)</div>
+      <p>A plane mirror moves away from a point object along its normal at \(3\) m/s, while the object moves toward the mirror along the same normal at \(2\) m/s. What is the speed of the image relative to the ground?</p>
+      <ol class="options-list">
+        <li>\(1\) m/s</li>
+        <li>\(4\) m/s</li>
+        <li>\(5\) m/s</li>
+        <li>\(8\) m/s</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: B (\(4\) m/s)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Choose the direction of the mirror's motion as positive. Then \(v_m = +3\) m/s and \(v_o = +2\) m/s (toward the mirror). Using \(v_i = 2v_m - v_o = 2(3) - 2 = +4\) m/s, so the image speed is \(4\) m/s.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="tag-row"><span class="q-type">Multiple Correct (One or More)</span> Question 3 (Hard)</div>
+      <p>Two plane mirrors \(M_1\) and \(M_2\) are inclined at an angle of \(60^\circ\) with their reflecting surfaces facing each other. A point object \(P\) is placed between them at angular position \(20^\circ\) from \(M_1\) and \(40^\circ\) from \(M_2\), at a distance \(R\) from the line of intersection \(O\). Which of the following statements are correct?</p>
+      <ol class="options-list">
+        <li>All images lie on a circle of radius \(R\) centred at \(O\).</li>
+        <li>Exactly \(5\) distinct images are formed.</li>
+        <li>Two of the images coincide at an angular separation of \(180^\circ\) from \(P\).</li>
+        <li>A ray from \(P\) can undergo at most \(3\) reflections between the mirrors.</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: A, B, D</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Every reflection preserves distance \(R\) from \(O\), so A is true. Let \(M_1\) be at \(0^\circ\), \(P\) at \(20^\circ\), and \(M_2\) at \(60^\circ\). The blind zone behind both mirrors is \([180^\circ, 240^\circ]\).
+        <br>Sequence starting at \(M_1\): \(340^\circ \to 140^\circ \to 220^\circ\) (stops, in blind zone).
+        <br>Sequence starting at \(M_2\): \(100^\circ \to 260^\circ \to 220^\circ\) (stops, in blind zone).
+        <br>The distinct image angles are \(100^\circ, 140^\circ, 220^\circ, 260^\circ, 340^\circ\), giving \(5\) distinct images (B is true). The overlapping image at \(220^\circ\) is \(200^\circ\) from \(P\), not \(180^\circ\) (C is false). Reaching \(220^\circ\) requires \(3\) reflections and terminates there (D is true).
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,7">
+      <div class="tag-row"><span class="q-type">Numerical Value</span> Question 4 (Medium — enter exact decimal)</div>
+      <p>A concave mirror of focal length \(15\) cm forms a real image twice the size of the object. Find the distance (in cm) of the object from the pole of the mirror.</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 22.5</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a real image formed by a concave mirror (\(f = -15\) cm), the image is inverted, so \(m = -2\). Using \(m = \frac{f}{f - u}\):
+        \[-2 = \frac{-15}{-15 - u} \implies 30 + 2u = -15 \implies 2u = -45 \implies u = -22.5\text{ cm}\]
+        The object distance is \(22.5\) cm.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 5 (Hard)</div>
+      <p>A light ray in the \(xy\)-plane enters an inhomogeneous medium at \((0, 0)\) at an angle of incidence \(60^\circ\) with the \(+y\)-axis. The refractive index varies with \(y\) as \(n(y) = \sqrt{1 + y}\) for \(y \ge 0\). What is the slope \(dy/dx\) of the ray at \(y = 2\)?</p>
+      <ol class="options-list">
+        <li>\(1 / \sqrt{3}\)</li>
+        <li>\(1\)</li>
+        <li>\(\sqrt{3}\)</li>
+        <li>\(2\)</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: C (\(\sqrt{3}\))</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> At \(y = 0\), \(n_0 = 1\) and \(\theta_0 = 60^\circ\). Because \(n\) depends only on \(y\), Snell's invariant gives:
+        \[n(y)\sin\theta(y) = n_0 \sin 60^\circ = \frac{\sqrt{3}}{2}\]
+        At \(y = 2\), \(n = \sqrt{3}\), so \(\sqrt{3}\sin\theta = \frac{\sqrt{3}}{2} \implies \sin\theta = \frac{1}{2} \implies \theta = 30^\circ\). Since \(\theta\) is the angle with the \(y\)-axis, \(\frac{dx}{dy} = \tan 30^\circ = \frac{1}{\sqrt{3}}\), hence \(\frac{dy}{dx} = \sqrt{3}\).
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 6 (Medium)</div>
+      <p>A narrow parallel beam of light in air (\(n = 1\)) is incident paraxially on a solid glass sphere (\(n = 1.5\)) of radius \(10\) cm. Where does the beam come to a focus after emerging from the sphere, measured from the exit surface?</p>
+      <ol class="options-list">
+        <li>\(5\) cm beyond the exit surface</li>
+        <li>\(10\) cm beyond the exit surface</li>
+        <li>\(15\) cm beyond the exit surface</li>
+        <li>\(30\) cm beyond the exit surface</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: A (\(5\) cm beyond the exit surface)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> At the first surface (\(u_1 = \infty\), \(R_1 = +10\) cm):
+        \[\frac{1.5}{v_1} - 0 = \frac{1.5 - 1}{10} \implies v_1 = +30\text{ cm}\]
+        This image lies \(30 - 20 = 10\) cm beyond the second surface, acting as a virtual object (\(u_2 = +10\) cm, \(R_2 = -10\) cm):
+        \[\frac{1.0}{v_2} - \frac{1.5}{10} = \frac{1.0 - 1.5}{-10} = +0.05 \implies \frac{1}{v_2} = 0.15 + 0.05 = 0.20 \implies v_2 = +5\text{ cm}\]
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="tag-row"><span class="q-type">Numerical Value</span> Question 7 (Medium — enter integer)</div>
+      <p>A point source of light is placed at the bottom of a tank filled with water (\(n = 4/3\)) to a depth of \(\sqrt{7}\) m. Find the radius (in m) of the circular patch on the water surface through which light emerges into air.</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Light emerges within the critical cone of half-angle \(i_c\), where \(\sin i_c = 1/n = 3/4\). The radius of the circle of illuminance is:
+        \[r = \frac{h}{\sqrt{n^2 - 1}} = \frac{\sqrt{7}}{\sqrt{(4/3)^2 - 1}} = \frac{\sqrt{7}}{\sqrt{7/9}} = 3\text{ m}\]
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 8 (Hard)</div>
+      <p>A straight cylindrical glass rod of refractive index \(n_1 = 1.5\) is surrounded by air (\(n_0 = 1.0\)). What is the maximum angle of incidence \(i_{\max}\) (measured in air) at the flat circular end-face so that any ray entering the rod undergoes total internal reflection at the cylindrical wall?</p>
+      <ol class="options-list">
+        <li>\(30^\circ\)</li>
+        <li>\(45^\circ\)</li>
+        <li>\(60^\circ\)</li>
+        <li>\(90^\circ\) (all rays entering the end-face undergo TIR)</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: D (\(90^\circ\) — all rays entering the end-face undergo TIR)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> At the end-face, \(\sin r = \frac{\sin i}{n_1}\). The angle of incidence on the cylindrical wall is \(90^\circ - r\). For TIR at the wall, we need \(\sin(90^\circ - r) = \cos r \ge \frac{1}{n_1}\), which requires:
+        \[1 - \frac{\sin^2 i}{n_1^2} \ge \frac{1}{n_1^2} \implies \sin^2 i \le n_1^2 - 1\]
+        Since \(n_1 = 1.5\), \(n_1^2 - 1 = 2.25 - 1 = 1.25 &gt; 1\). Because \(\sin^2 i \le 1\) for all real angles \(i\), every ray entering the flat end-face (\(0 \le i &lt; 90^\circ\)) undergoes TIR at the wall.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 9 (Medium)</div>
+      <p>An equilateral prism (\(A = 60^\circ\)) produces a minimum deviation of \(30^\circ\) for a monochromatic light ray. What are the refractive index of the prism material and the angle of incidence at minimum deviation?</p>
+      <ol class="options-list">
+        <li>\(n = \sqrt{2},\; i = 45^\circ\)</li>
+        <li>\(n = \sqrt{3},\; i = 45^\circ\)</li>
+        <li>\(n = \sqrt{2},\; i = 60^\circ\)</li>
+        <li>\(n = 1.5,\; i = 45^\circ\)</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: A (\(n = \sqrt{2},\; i = 45^\circ\))</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> At minimum deviation, \(i = \frac{A + \delta_m}{2} = \frac{60^\circ + 30^\circ}{2} = 45^\circ\), and \(r = A/2 = 30^\circ\). Thus:
+        \[n = \frac{\sin 45^\circ}{\sin 30^\circ} = \frac{1/\sqrt{2}}{1/2} = \sqrt{2}\]
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="tag-row"><span class="q-type">Multiple Correct (One or More)</span> Question 10 (Hard)</div>
+      <p>A glass prism has refracting angle \(A = 60^\circ\) and refractive index \(n = 2/\sqrt{3}\) in air. Which of the following statements are correct?</p>
+      <ol class="options-list">
+        <li>The critical angle for the glass–air interface is \(60^\circ\).</li>
+        <li>No ray can emerge from the second face for any angle of incidence on the first face.</li>
+        <li>A ray incident normally on the first face emerges grazing the second face.</li>
+        <li>At minimum deviation, the angle of incidence is \(45^\circ\).</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: A, C</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(\sin i_c = 1/n = \sqrt{3}/2 \implies i_c = 60^\circ\) (A is true). Since \(A = 60^\circ &lt; 2i_c = 120^\circ\), rays can emerge (B is false). For normal incidence (\(i_1 = 0^\circ\)), \(r_1 = 0^\circ \implies r_2 = A = 60^\circ = i_c\), so the ray emerges at \(i_2 = 90^\circ\) (C is true). At minimum deviation, \(\sin i = n\sin(30^\circ) = \frac{2}{\sqrt{3}}\cdot\frac{1}{2} = \frac{1}{\sqrt{3}} \ne \sin 45^\circ\) (D is false).
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="tag-row"><span class="q-type">Numerical Value</span> Question 11 (Medium — enter to 2 decimal places)</div>
+      <p>A thin prism of refracting angle \(5^\circ\) is made of glass having \(n_v = 1.54\) for violet and \(n_r = 1.50\) for red. Find the angular dispersion (in degrees) produced by the prism.</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 0.20</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a thin prism, angular dispersion is \(\theta = (n_v - n_r)A = (1.54 - 1.50) \times 5^\circ = 0.04 \times 5^\circ = 0.20^\circ\).
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 12 (Medium)</div>
+      <p>An equiconvex lens of focal length \(20\) cm in air is cut into two identical plano-convex halves along a plane perpendicular to the principal axis. An object is placed \(40\) cm in front of one such half. Where is the image formed?</p>
+      <ol class="options-list">
+        <li>\(20\) cm behind the lens</li>
+        <li>\(40\) cm behind the lens</li>
+        <li>\(40\) cm in front of the lens</li>
+        <li>At infinity</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: D (At infinity)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Cutting an equiconvex lens transversely doubles its focal length, so each plano-convex half has \(f' = 2f = 40\) cm. Placing the object at \(u = -40\) cm puts it at the first focus, so the emergent rays are parallel and the image forms at infinity.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="tag-row"><span class="q-type">Numerical Value</span> Question 13 (Hard — enter to 1 decimal place)</div>
+      <p>A biconvex lens of glass (\(n = 1.5\)) has radii of curvature \(20\) cm and \(30\) cm. A real object is placed \(5\) cm beyond its first focus. Find the distance (in cm) of the real image from the second focus.</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 115.2</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using the lens-maker's equation with \(R_1 = +20\) cm and \(R_2 = -30\) cm:
+        \[\frac{1}{f} = (1.5 - 1)\left(\frac{1}{20} - \frac{1}{-30}\right) = 0.5 \times \frac{5}{60} = \frac{1}{24}\text{ cm}^{-1} \implies f = 24\text{ cm}\]
+        By Newton's formula, \(x_1 x_2 = f^2 \implies 5 x_2 = 24^2 = 576 \implies x_2 = 115.2\) cm.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 14 (Medium)</div>
+      <p>Two thin converging lenses of focal lengths \(f_1 = 20\) cm and \(f_2 = 30\) cm are placed coaxially \(10\) cm apart in air. A parallel beam of light is incident on the first lens. Where does the final image form relative to the second lens?</p>
+      <ol class="options-list">
+        <li>\(7.5\) cm behind the second lens</li>
+        <li>\(12\) cm behind the second lens</li>
+        <li>\(15\) cm behind the second lens</li>
+        <li>\(20\) cm behind the second lens</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: A (\(7.5\) cm behind the second lens)</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> The first lens focuses the parallel beam at \(v_1 = +20\) cm behind it, which is \(20 - 10 = 10\) cm behind the second lens (a virtual object, \(u_2 = +10\) cm). Applying the thin-lens equation to the second lens:
+        \[\frac{1}{v_2} - \frac{1}{10} = \frac{1}{30} \implies \frac{1}{v_2} = \frac{4}{30} \implies v_2 = +7.5\text{ cm}\]
+        The final image forms \(7.5\) cm behind the second lens.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="tag-row"><span class="q-type">Numerical Value</span> Question 15 (Hard — enter integer)</div>
+      <p>A point object \(O\) is placed \(30\) cm in front of a thin convex lens of focal length \(20\) cm. A plane mirror is placed \(50\) cm behind the lens, perpendicular to the principal axis. Find the distance (in cm) of the final image from the lens after reflection from the mirror and a second pass through the lens.</p>
+      <div class="answer-block" data-tutorial-part="answer">Answer: 40</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong>
+        <br>1. First pass through lens (\(u_1 = -30\) cm, \(f = +20\) cm): \(\frac{1}{v_1} = \frac{1}{20} - \frac{1}{30} = \frac{1}{60} \implies v_1 = +60\) cm behind the lens.
+        <br>2. This point lies \(60 - 50 = 10\) cm behind the plane mirror (virtual object). The mirror forms a real image \(10\) cm in front of itself, i.e., \(50 - 10 = 40\) cm behind the lens.
+        <br>3. Second pass through the lens (light now travels back toward the object side): the object is \(40\) cm from the lens on the incoming side, so \(u_3 = -40\) cm and \(f = +20\) cm:
+        \[\frac{1}{v_3} - \frac{1}{-40} = \frac{1}{20} \implies \frac{1}{v_3} = \frac{1}{20} - \frac{1}{40} = \frac{1}{40} \implies v_3 = +40\text{ cm}\]
+        The final image forms \(40\) cm from the lens on the object side.
+      </div>
+    </div>
+
+    <div class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="5,7">
+      <div class="tag-row"><span class="q-type">Single Correct</span> Question 16 (Medium)</div>
+      <p>A thin converging lens of focal length \(10\) cm is used as a simple magnifier by an observer whose near point is \(D = 25\) cm. What are the maximum angular magnification \(M_{\max}\) and the corresponding lateral magnification \(m\) of the virtual image?</p>
+      <ol class="options-list">
+        <li>\(M_{\max} = 2.5,\; m = 2.5\)</li>
+        <li>\(M_{\max} = 3.5,\; m = 2.5\)</li>
+        <li>\(M_{\max} = 3.5,\; m = 3.5\)</li>
+        <li>\(M_{\max} = 2.5,\; m = 3.5\)</li>
+      </ol>
+      <div class="answer-block" data-tutorial-part="answer">Answer: C (\(M_{\max} = 3.5,\; m = 3.5\))</div>
+      <div class="solution-block" data-tutorial-part="solution">
+        <strong>Solution:</strong> Maximum angular magnification is achieved when the virtual image forms at the near point (\(v = -25\) cm):
+        \[M_{\max} = 1 + \frac{D}{f} = 1 + \frac{25}{10} = 3.5\]
+        The lateral magnification is \(m = \frac{f - v}{f} = \frac{10 - (-25)}{10} = +3.5\).
+      </div>
+    </div>
+
+    <section class="pitfalls-card" aria-label="Common Pitfalls and Concise Revision Recap">
+      <h2>Common Pitfalls and Concise Revision Recap</h2>
+      <ul>
+        <li><strong>Sign Flip on Second Pass:</strong> When rays reverse direction after reflecting from a mirror, redefine the positive Cartesian direction along the <em>new</em> direction of incident light.</li>
+        <li><strong>Real vs. Virtual Object:</strong> An object is virtual if incident rays converge toward it. Always check whether the intermediate image lies downstream of the next optical element.</li>
+        <li><strong>Equivalent Focal Length of Separated Lenses:</strong> \(\frac{1}{f_{\text{eq}}} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}\) locates the focus from the equivalent principal plane, not from the second lens. For finite objects, trace element by element.</li>
+        <li><strong>Finite Axial Rods:</strong> Do not apply \(m_L = \pm m^2\) to finite-length axial objects; compute \(v_1\) and \(v_2\) for the two endpoints separately.</li>
+        <li><strong>No-Emergence Prism Condition:</strong> A prism with \(A &gt; 2i_c\) traps every ray by TIR at the second face regardless of incidence angle.</li>
+      </ul>
+    </section>
+
+    <section aria-label="Syllabus Coverage Checklist">
+      <h2>Coverage Checklist</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Syllabus Item &amp; Sub-Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Example(s)</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Rectilinear propagation of light (rays, Fermat's principle, shadows, real/virtual)</td>
+            <td>Concept 1</td>
+            <td>—</td>
+            <td>Q1</td>
+          </tr>
+          <tr>
+            <td>2a. Reflection at plane surfaces (vector law, rotation, velocity, inclined mirrors)</td>
+            <td>Concept 2</td>
+            <td>Example 1</td>
+            <td>Q2, Q3</td>
+          </tr>
+          <tr>
+            <td>2b. Reflection at spherical surfaces (paraxial mirror equation, marginal rays)</td>
+            <td>Concept 2</td>
+            <td>—</td>
+            <td>Q4</td>
+          </tr>
+          <tr>
+            <td>2c. Refraction at plane surfaces (Snell's law, variable \(n\), apparent depth, slab)</td>
+            <td>Concept 3</td>
+            <td>—</td>
+            <td>Q5</td>
+          </tr>
+          <tr>
+            <td>2d. Refraction at spherical surfaces (paraxial spherical refraction formula)</td>
+            <td>Concept 3</td>
+            <td>Example 2</td>
+            <td>Q6</td>
+          </tr>
+          <tr>
+            <td>3. Total internal reflection (critical angle, Snell's window, optical fibers)</td>
+            <td>Concept 4</td>
+            <td>Example 3</td>
+            <td>Q7, Q8, Q10</td>
+          </tr>
+          <tr>
+            <td>4a. Deviation by a prism (minimum deviation, grazing/no-emergence bounds)</td>
+            <td>Concept 5</td>
+            <td>—</td>
+            <td>Q9, Q10</td>
+          </tr>
+          <tr>
+            <td>4b. Dispersion by a prism (angular dispersion, dispersive power, achromatism)</td>
+            <td>Concept 5</td>
+            <td>Example 4</td>
+            <td>Q11</td>
+          </tr>
+          <tr>
+            <td>5. Thin lenses (lens-maker's, medium change, cut lenses, Newton's &amp; Bessel's)</td>
+            <td>Concept 6</td>
+            <td>Example 5</td>
+            <td>Q12, Q13, Q16</td>
+          </tr>
+          <tr>
+            <td>6a. Combinations of thin lenses (contact and separated coaxial lenses)</td>
+            <td>Concept 7</td>
+            <td>—</td>
+            <td>Q14</td>
+          </tr>
+          <tr>
+            <td>6b. Combinations of mirrors and thin lenses (silvered lens, sequential trace)</td>
+            <td>Concept 7</td>
+            <td>Example 6</td>
+            <td>Q15</td>
+          </tr>
+          <tr>
+            <td>7. Magnification (lateral, longitudinal, axial velocity, angular magnifier)</td>
+            <td>Concept 8</td>
+            <td>Example 7</td>
+            <td>Q4, Q16</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

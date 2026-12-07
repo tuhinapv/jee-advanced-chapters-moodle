@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equilibrium — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1e293b;
+      --muted: #475569;
+      --accent: #2563eb;
+      --teal: #0d9488;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 6px 0 8px;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 34px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin: 18px 0 10px;
+      color: var(--accent);
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin: 14px 0 6px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .concept-card, .example-card, .question-card, .pitfall-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .concept-card {
+      background: #ffffff;
+      border-left: 4px solid var(--accent);
+    }
+
+    .example-card {
+      background: var(--surface);
+      border-left: 4px solid var(--teal);
+    }
+
+    .question-card {
+      background: #ffffff;
+      border-left: 4px solid #334155;
+    }
+
+    .pitfall-box {
+      background: var(--warn-bg);
+      border-color: #fde68a;
+      border-left: 4px solid var(--warn-border);
+    }
+
+    .math-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .figure-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .q-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .options-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0 12px;
+    }
+
+    .options-list li {
+      padding: 4px 0;
+    }
+
+    .answer-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 10px 0 8px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+        background: #ffffff;
+      }
+      main {
+        max-width: 100%;
+        padding: 0;
+      }
+      .concept-card, .example-card, .question-card, .figure-wrap, .pitfall-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+  <header class="doc-header">
+    <div class="badge-row">
+      <span class="badge">JEE Advanced</span>
+      <span class="badge">Physical Chemistry</span>
+      <span class="badge">English</span>
+    </div>
+    <h1>Equilibrium: Chemical and Ionic Systems</h1>
+    <p>A rigorous, self-contained tutorial covering thermodynamic foundations, reaction quotients, Le Chatelier's principle, acid–base theories, solubility equilibria, buffers, and salt hydrolysis.</p>
+  </header>
+
+  <section class="overview-box">
+    <h2>1. Exam Context, Learning Objectives, and Overview</h2>
+    <p>Equilibrium governs how far a reversible chemical or ionic process proceeds before macroscopic change ceases. At the JEE Advanced level, success requires moving beyond memorized formulas to understanding <em>why</em> an equilibrium shifts, <em>when</em> simplifying approximations (such as neglecting water autoionization or degree of hydrolysis) break down, and <em>how</em> coupled equilibria interact through charge and mass balance.</p>
+    <h4>Learning Objectives</h4>
+    <ul>
+      <li>Formulate equilibrium constants \(K_p\), \(K_c\), and \(K_x\) from the law of mass action and distinguish thermodynamic \(K\) from reaction quotient \(Q\).</li>
+      <li>Connect \(\Delta_r G\) and \(\Delta_r G^\ominus\) to reaction direction, extent of reaction, and temperature dependence via the van 't Hoff equation.</li>
+      <li>Apply Le Chatelier's principle rigorously to concentration, pressure/volume, inert gas addition, and temperature perturbations.</li>
+      <li>Analyze ionic equilibria: solubility product \(K_{sp}\), common ion effect, selective precipitation, Brønsted–Lowry and Lewis acid–base behavior, exact \(\mathrm{pH}\) calculations, buffer capacity, and salt hydrolysis.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Core Concepts and Principles</h2>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>2.1 Dynamic Equilibrium and the Law of Mass Action</h3>
+      <p>A reversible reaction in a closed system reaches <strong>dynamic equilibrium</strong> when the forward rate equals the reverse rate. Macroscopic properties (pressure, concentration, color) remain constant even though molecular-level forward and reverse conversions continue at equal rates.</p>
+      <p>According to the <strong>Law of Mass Action</strong> (Guldberg and Waage), the rate of an <em>elementary</em> reaction is proportional to the product of the active masses of the reactants, each raised to its stoichiometric coefficient. Consider an elementary reversible step:</p>
+      <div class="math-block">
+        \[a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}\]
+      </div>
+      <p>The forward and reverse rates are \(r_f = k_f [\mathrm{A}]^a [\mathrm{B}]^b\) and \(r_r = k_r [\mathrm{C}]^c [\mathrm{D}]^d\). At equilibrium, \(r_f = r_r\), which yields the concentration equilibrium constant:</p>
+      <div class="math-block">
+        \[K_c = \frac{k_f}{k_r} = \frac{[\mathrm{C}]_{\mathrm{eq}}^c [\mathrm{D}]_{\mathrm{eq}}^d}{[\mathrm{A}]_{\mathrm{eq}}^a [\mathrm{B}]_{\mathrm{eq}}^b}\]
+      </div>
+      <p><strong>Crucial Distinction (Elementary vs. Multi-Step Reactions):</strong> For a complex (multi-step) reaction, individual rate laws generally do <em>not</em> match the overall stoichiometry. However, because equilibrium is a thermodynamic state, the ratio of equilibrium concentrations raised to the overall stoichiometric coefficients still equals a constant \(K_c\) at fixed temperature (obtained by multiplying the \(K_c\) values of the elementary steps).</p>
+      <p><strong>Active Mass and Pure Condensed Phases:</strong> In thermodynamic terms, active mass is replaced by <em>activity</em> \(a_i\):</p>
+      <ul>
+        <li>For an ideal gas: \(a_i = P_i / P^\ominus\), where \(P^\ominus = 1\,\mathrm{bar}\) is the standard pressure.</li>
+        <li>For an ideal dilute solute: \(a_i = c_i / c^\ominus\), where \(c^\ominus = 1\,\mathrm{mol\,L^{-1}}\).</li>
+        <li>For a pure solid or pure liquid: \(a_i = 1\) (constant density/molar concentration at fixed \(T\) and moderate \(P\)). Consequently, pure solids and pure liquids are omitted from \(K_p\) and \(K_c\) expressions.</li>
+      </ul>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.2 Significance of \(\Delta G\) and \(\Delta G^\ominus\) in Chemical Equilibrium</h3>
+      <p>At constant temperature and pressure, a closed chemical system evolves spontaneously in the direction that decreases its total Gibbs free energy \(G\). If \(\xi\) is the extent of reaction, the reaction Gibbs energy is the slope \(\Delta_r G = (\partial G / \partial \xi)_{T,P}\). Its dependence on composition is given by the fundamental thermodynamic relation:</p>
+      <div class="math-block">
+        \[\Delta_r G = \Delta_r G^\ominus + RT \ln Q\]
+      </div>
+      <p>where \(Q\) is the dimensionless thermodynamic reaction quotient (evaluated using activities), \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\), and \(T\) is the absolute temperature in kelvin.</p>
+      <p>At chemical equilibrium, the system sits at the minimum of the \(G(\xi)\) curve, so \(\Delta_r G = 0\) and \(Q = K\):</p>
+      <div class="math-block">
+        \[0 = \Delta_r G^\ominus + RT \ln K \implies \Delta_r G^\ominus = -RT \ln K\]
+      </div>
+      <p>Substituting \(\Delta_r G^\ominus = -RT \ln K\) back into the first equation gives \(\Delta_r G = RT \ln(Q/K)\), which clearly separates the roles of \(\Delta_r G\) and \(\Delta_r G^\ominus\):</p>
+      <ul>
+        <li><strong>Significance of \(\Delta_r G\):</strong> Determines spontaneity <em>at the current composition</em>. If \(\Delta_r G &lt; 0\) (\(Q &lt; K\)), the forward reaction is spontaneous; if \(\Delta_r G &gt; 0\) (\(Q &gt; K\)), the reverse reaction is spontaneous; if \(\Delta_r G = 0\) (\(Q = K\)), the system is at equilibrium.</li>
+        <li><strong>Significance of \(\Delta_r G^\ominus\):</strong> Compares products and reactants in their <em>standard states</em> (each gas at \(1\,\mathrm{bar}\), each solute at \(1\,\mathrm{mol\,L^{-1}}\)) and fixes the magnitude of \(K\). If \(\Delta_r G^\ominus &lt; 0\), then \(K &gt; 1\) (products are favored at equilibrium); if \(\Delta_r G^\ominus &gt; 0\), then \(K &lt; 1\) (reactants are favored). Crucially, a reaction with \(\Delta_r G^\ominus &gt; 0\) can still proceed forward spontaneously if \(Q\) is sufficiently small (\(Q &lt; K &lt; 1\))!</li>
+      </ul>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gibbs free energy versus extent of reaction curve showing equilibrium minimum">
+          <rect x="0" y="0" width="640" height="280" fill="#f8fafc" rx="6" />
+          <!-- Axes -->
+          <line x1="70" y1="230" x2="580" y2="230" stroke="#1e293b" stroke-width="2" />
+          <line x1="70" y1="230" x2="70" y2="30" stroke="#1e293b" stroke-width="2" />
+          <!-- Right boundary for pure products -->
+          <line x1="540" y1="230" x2="540" y2="40" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,5" />
+          <!-- G(xi) curve -->
+          <path d="M 70 85 Q 240 245 360 205 Q 460 175 540 135" fill="none" stroke="#2563eb" stroke-width="3" />
+          <!-- Minimum point -->
+          <circle cx="315" cy="211" r="5.5" fill="#0d9488" />
+          <line x1="315" y1="211" x2="315" y2="230" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,4" />
+          <!-- Tangent at minimum -->
+          <line x1="255" y1="211" x2="375" y2="211" stroke="#0d9488" stroke-width="1.8" />
+          <!-- Standard state markers -->
+          <circle cx="70" cy="85" r="4" fill="#1e293b" />
+          <circle cx="540" cy="135" r="4" fill="#1e293b" />
+          <line x1="70" y1="85" x2="540" y2="85" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+          <line x1="550" y1="85" x2="550" y2="135" stroke="#1e293b" stroke-width="1.5" />
+          <polygon points="550,135 546,127 554,127" fill="#1e293b" />
+          <!-- Labels -->
+          <text x="20" y="135" font-family="sans-serif" font-size="14" font-weight="600" fill="#1e293b">G</text>
+          <text x="588" y="234" font-family="sans-serif" font-size="14" font-weight="600" fill="#1e293b">ξ</text>
+          <text x="55" y="250" font-family="sans-serif" font-size="12" fill="#475569">Pure Reactants</text>
+          <text x="485" y="250" font-family="sans-serif" font-size="12" fill="#475569">Pure Products</text>
+          <text x="275" y="250" font-family="sans-serif" font-size="12" font-weight="600" fill="#0d9488">Equilibrium (Q = K)</text>
+          <text x="125" y="140" font-family="sans-serif" font-size="12" fill="#2563eb">Q &lt; K : ΔG &lt; 0</text>
+          <text x="125" y="156" font-family="sans-serif" font-size="11" fill="#475569">(Forward spontaneous)</text>
+          <text x="390" y="140" font-family="sans-serif" font-size="12" fill="#2563eb">Q &gt; K : ΔG &gt; 0</text>
+          <text x="390" y="156" font-family="sans-serif" font-size="11" fill="#475569">(Reverse spontaneous)</text>
+          <text x="558" y="114" font-family="sans-serif" font-size="12" font-weight="600" fill="#1e293b">ΔG⊖ &lt; 0</text>
+          <text x="265" y="198" font-family="sans-serif" font-size="12" font-weight="600" fill="#0d9488">ΔG = 0</text>
+        </svg>
+        <div class="figure-caption"><strong>Figure 1:</strong> Variation of total Gibbs free energy \(G\) with extent of reaction \(\xi\) at constant \(T\) and \(P\). Equilibrium occurs at the minimum (\(\Delta_r G = 0\)), whereas \(\Delta_r G^\ominus\) measures the standard-state difference between pure products and pure reactants.</div>
+      </div>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>2.3 Equilibrium Constants (\(K_p\), \(K_c\), \(K_x\)) and Reaction Quotient</h3>
+      <p>For a gas-phase reaction \(a\mathrm{A(g)} + b\mathrm{B(g)} \rightleftharpoons c\mathrm{C(g)} + d\mathrm{D(g)}\), assuming ideal gas behavior (\(P_i = c_i RT\)), the equilibrium constants in terms of partial pressures (\(K_p\)) and molar concentrations (\(K_c\)) are:</p>
+      <div class="math-block">
+        \[K_p = \frac{P_{\mathrm{C}}^c P_{\mathrm{D}}^d}{P_{\mathrm{A}}^a P_{\mathrm{B}}^b}, \qquad K_c = \frac{[\mathrm{C}]^c [\mathrm{D}]^d}{[\mathrm{A}]^a [\mathrm{B}]^b}\]
+      </div>
+      <p>Substituting \(P_i = [\mathrm{i}] RT\) relates \(K_p\) and \(K_c\):</p>
+      <div class="math-block">
+        \[K_p = K_c (RT)^{\Delta n_g}, \qquad \Delta n_g = (c + d) - (a + b)\]
+      </div>
+      <p>Here \(\Delta n_g\) counts <em>only gaseous</em> stoichiometric coefficients. When \(P_i\) is in \(\mathrm{bar}\) and \([\mathrm{i}]\) is in \(\mathrm{mol\,L^{-1}}\), use \(R = 0.08314\,\mathrm{L\,bar\,mol^{-1}\,K^{-1}}\) (or \(0.0821\,\mathrm{L\,atm\,mol^{-1}\,K^{-1}}\) if \(P_i\) is in \(\mathrm{atm}\)). Note that \(K_p\) in terms of mole fractions (\(P_i = x_i P_{\mathrm{total}}\)) gives \(K_p = K_x (P_{\mathrm{total}})^{\Delta n_g}\); thus \(K_x\) depends on total pressure whenever \(\Delta n_g \neq 0\), whereas \(K_p\) and \(K_c\) depend <strong>only on temperature</strong>.</p>
+      <p><strong>Manipulating Equilibrium Equations:</strong></p>
+      <ul>
+        <li>Reversing a reaction inverts \(K\): \(K_{\mathrm{rev}} = 1/K\).</li>
+        <li>Multiplying coefficients by \(n\) raises \(K\) to the power \(n\): \(K_{\mathrm{new}} = K^n\).</li>
+        <li>Adding two reactions multiplies their \(K\) values: \(K_{\mathrm{net}} = K_1 \cdot K_2\).</li>
+      </ul>
+      <p><strong>Reaction Quotient (\(Q\)):</strong> \(Q_p\) and \(Q_c\) have the exact same mathematical form as \(K_p\) and \(K_c\), but use <em>instantaneous</em> (non-equilibrium) partial pressures or concentrations. Comparing \(Q\) with \(K\) predicts reaction direction: \(Q &lt; K \implies\) forward shift; \(Q &gt; K \implies\) reverse shift; \(Q = K \implies\) equilibrium.</p>
+      <p><strong>Degree of Dissociation (\(\alpha\)) and Vapour Density:</strong> For a dissociation \(\mathrm{A(g)} \rightleftharpoons n\mathrm{B(g)}\), if \(1\,\mathrm{mol}\) of \(\mathrm{A}\) dissociates to extent \(\alpha\), total moles become \(1 + (n-1)\alpha\). Because molar mass is inversely proportional to total moles at fixed mass, the ratio of initial vapour density \(D\) (or molar mass \(M_{\mathrm{A}}\)) to equilibrium vapour density \(d\) (or average molar mass \(M_{\mathrm{mix}}\)) is:</p>
+      <div class="math-block">
+        \[\frac{D}{d} = \frac{M_{\mathrm{A}}}{M_{\mathrm{mix}}} = 1 + (n - 1)\alpha \implies \alpha = \frac{D - d}{(n - 1)d}\]
+      </div>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>2.4 Le Chatelier's Principle and the van 't Hoff Equation</h3>
+      <p><strong>Le Chatelier's Principle</strong> states that if a system at equilibrium is subjected to a perturbation in concentration, pressure/volume, or temperature, the equilibrium shifts in the direction that partially counteracts the imposed change. Rather than treating this as a vague rule of thumb, JEE Advanced problems require verifying every shift using \(Q\) versus \(K\):</p>
+      <ol>
+        <li><strong>Effect of Concentration:</strong> Adding a gaseous or dissolved reactant increases its concentration, making \(Q &lt; K\) (at constant \(T\), \(K\) is unchanged), so the reaction shifts forward. Adding or removing a <em>pure solid or pure liquid</em> does not change \(Q\) (its activity remains \(1\)), so equilibrium does <strong>not</strong> shift (provided some solid/liquid remains).</li>
+        <li><strong>Effect of Pressure / Volume Change:</strong> Compressing a gas mixture (decreasing \(V\), increasing \(P_{\mathrm{total}}\)) multiplies every gas concentration by the same factor \(\gamma &gt; 1\), so \(Q_c\) becomes \(\gamma^{\Delta n_g} K_c\):
+          <ul>
+            <li>If \(\Delta n_g &gt; 0\), \(Q_c = \gamma^{\Delta n_g} K_c &gt; K_c\), so the reaction shifts <em>backward</em> (toward fewer gas moles).</li>
+            <li>If \(\Delta n_g &lt; 0\), \(Q_c = \gamma^{\Delta n_g} K_c &lt; K_c\), so it shifts <em>forward</em> (toward fewer gas moles).</li>
+            <li>If \(\Delta n_g = 0\), \(Q_c = K_c\), so pressure/volume changes cause <strong>no shift</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Addition of an Inert Gas (e.g., He or Ar):</strong>
+          <ul>
+            <li><em>At constant volume (\(T, V\) fixed):</em> Partial pressures and molar concentrations of all reacting gases remain unchanged, so \(Q = K\) and <strong>no shift occurs</strong> (even though total pressure rises).</li>
+            <li><em>At constant total pressure (\(T, P_{\mathrm{total}}\) fixed):</em> Adding inert gas expands the volume, lowering all reacting partial pressures (equivalent to decreasing pressure). The equilibrium shifts toward the side with <strong>more gas moles</strong> (\(\Delta n_g &gt; 0\) shifts forward; \(\Delta n_g &lt; 0\) shifts backward; \(\Delta n_g = 0\) causes no shift).</li>
+          </ul>
+        </li>
+        <li><strong>Effect of Temperature (van 't Hoff Equation):</strong> Temperature is the <em>only</em> variable among \(C, P, T\) that changes the equilibrium constant \(K\) itself. Differentiating \(\ln K = -\Delta_r G^\ominus / (RT)\) with respect to \(T\) using the Gibbs–Helmholtz relation gives:
+          <div class="math-block">
+            \[\frac{d \ln K}{dT} = \frac{\Delta_r H^\ominus}{RT^2}\]
+          </div>
+          Assuming \(\Delta_r H^\ominus\) is constant over \([T_1, T_2]\), integration yields:
+          <div class="math-block">
+            \[\ln\left(\frac{K_2}{K_1}\right) = -\frac{\Delta_r H^\ominus}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right) = \frac{\Delta_r H^\ominus}{R}\left(\frac{T_2 - T_1}{T_1 T_2}\right)\]
+          </div>
+          For an <strong>endothermic</strong> reaction (\(\Delta_r H^\ominus &gt; 0\)), \(K\) increases with \(T\); for an <strong>exothermic</strong> reaction (\(\Delta_r H^\ominus &lt; 0\)), \(K\) decreases as \(T\) increases. (Note: a catalyst lowers \(E_a\) for both forward and reverse steps equally, speeding up attainment of equilibrium without altering \(K\) or equilibrium composition.)
+        </li>
+      </ol>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Van t Hoff plot of ln K versus 1/T for endothermic and exothermic reactions">
+          <rect x="0" y="0" width="640" height="260" fill="#f8fafc" rx="6" />
+          <!-- Axes -->
+          <line x1="80" y1="215" x2="580" y2="215" stroke="#1e293b" stroke-width="2" />
+          <line x1="80" y1="215" x2="80" y2="25" stroke="#1e293b" stroke-width="2" />
+          <!-- Exothermic line (positive slope) -->
+          <line x1="120" y1="175" x2="530" y2="65" stroke="#2563eb" stroke-width="3" />
+          <!-- Endothermic line (negative slope) -->
+          <line x1="120" y1="55" x2="530" y2="185" stroke="#0d9488" stroke-width="3" />
+          <!-- Labels -->
+          <text x="22" y="125" font-family="sans-serif" font-size="14" font-weight="600" fill="#1e293b">ln K</text>
+          <text x="310" y="242" font-family="sans-serif" font-size="14" font-weight="600" fill="#1e293b">1 / T (K⁻¹)</text>
+          <text x="355" y="75" font-family="sans-serif" font-size="13" font-weight="600" fill="#2563eb">Exothermic (ΔH⊖ &lt; 0)</text>
+          <text x="355" y="93" font-family="sans-serif" font-size="12" fill="#475569">Slope = −ΔH⊖/R &gt; 0</text>
+          <text x="145" y="55" font-family="sans-serif" font-size="13" font-weight="600" fill="#0d9488">Endothermic (ΔH⊖ &gt; 0)</text>
+          <text x="145" y="73" font-family="sans-serif" font-size="12" fill="#475569">Slope = −ΔH⊖/R &lt; 0</text>
+          <text x="95" y="233" font-family="sans-serif" font-size="11" fill="#475569">High T</text>
+          <text x="515" y="233" font-family="sans-serif" font-size="11" fill="#475569">Low T</text>
+        </svg>
+        <div class="figure-caption"><strong>Figure 2:</strong> Van 't Hoff plot of \(\ln K\) versus \(1/T\). Increasing \(T\) (moving left) raises \(K\) for endothermic reactions and lowers \(K\) for exothermic reactions.</div>
+      </div>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>2.5 Solubility Product (\(K_{sp}\)) and Its Applications</h3>
+      <p>For a sparingly soluble ionic solid \(\mathrm{A}_x\mathrm{B}_y(\mathrm{s})\) in equilibrium with its saturated aqueous solution:</p>
+      <div class="math-block">
+        \[\mathrm{A}_x\mathrm{B}_y(\mathrm{s}) \rightleftharpoons x\mathrm{A}^{y+}(\mathrm{aq}) + y\mathrm{B}^{x-}(\mathrm{aq}), \qquad K_{sp} = [\mathrm{A}^{y+}]_{\mathrm{eq}}^x [\mathrm{B}^{x-}]_{\mathrm{eq}}^y\]
+      </div>
+      <p>If the molar solubility in pure water (neglecting hydrolysis) is \(s\,\mathrm{mol\,L^{-1}}\), then \([\mathrm{A}^{y+}] = xs\) and \([\mathrm{B}^{x-}] = ys\), giving:</p>
+      <div class="math-block">
+        \[K_{sp} = (xs)^x (ys)^y = x^x y^y s^{x+y}\]
+      </div>
+      <p>The <strong>ionic product</strong> \(Q_{sp} = [\mathrm{A}^{y+}]^x [\mathrm{B}^{x-}]^y\) (using instantaneous concentrations) governs precipitation:</p>
+      <ul>
+        <li>\(Q_{sp} &lt; K_{sp}\): Unsaturated solution; no precipitate forms (more solid can dissolve).</li>
+        <li>\(Q_{sp} = K_{sp}\): Saturated solution at equilibrium.</li>
+        <li>\(Q_{sp} &gt; K_{sp}\): Supersaturated; precipitation occurs until \(Q_{sp} = K_{sp}\).</li>
+      </ul>
+      <p><strong>Key Applications:</strong></p>
+      <ul>
+        <li><strong>Selective (Fractional) Precipitation:</strong> When a common precipitating agent is added slowly to a mixture of two cations (e.g., \(\mathrm{Ba^{2+}}\) and \(\mathrm{Sr^{2+}}\) with \(\mathrm{SO_4^{2-}}\)), the salt requiring the <em>lower</em> concentration of the precipitating ion precipitates first. Note: you cannot compare \(K_{sp}\) values directly unless the salts have the same stoichiometry! Always compute the required \([\mathrm{precipitating\ ion}]\).</li>
+        <li><strong>Simultaneous Solubility:</strong> When two sparingly soluble salts share a common ion (e.g., \(\mathrm{AgCl}\) and \(\mathrm{AgBr}\)) in water, both \(K_{sp}\) equilibria must be satisfied simultaneously, coupled through charge balance \([\mathrm{Ag^+}] = [\mathrm{Cl^-}] + [\mathrm{Br^-}]\).</li>
+        <li><strong>Effect of pH on Solubility:</strong> If the anion \(\mathrm{A^-}\) is the conjugate base of a weak acid \(\mathrm{HA}\), lowering \(\mathrm{pH}\) protonates \(\mathrm{A^-}\) into \(\mathrm{HA}\), reducing \([\mathrm{A^-}]\) and increasing solubility. Using mass balance \([\mathrm{M^+}] = s = [\mathrm{A^-}] + [\mathrm{HA}] = [\mathrm{A^-}]\left(1 + \frac{[\mathrm{H^+}]}{K_a}\right)\), we obtain \(K_{sp} = s^2 / \left(1 + \frac{[\mathrm{H^+}]}{K_a}\right)\).</li>
+      </ul>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>2.6 Common Ion Effect and Ostwald's Dilution Law</h3>
+      <p>For a weak monoprotic acid \(\mathrm{HA}\) of initial concentration \(c\), degree of ionization \(\alpha\) satisfies <strong>Ostwald's dilution law</strong>:</p>
+      <div class="math-block">
+        \[K_a = \frac{c\alpha^2}{1 - \alpha}\]
+      </div>
+      <p>When \(\alpha \ll 1\) (typically \(\alpha &lt; 0.05\), i.e., \(c/K_a &gt; 400\)), \(1 - \alpha \approx 1\), so \(\alpha \approx \sqrt{K_a / c}\) and \([\mathrm{H^+}] \approx \sqrt{K_a c}\). As the solution is diluted (\(c \to 0\)), \(\alpha\) increases, though \([\mathrm{H^+}]\) decreases until water autoionization becomes comparable.</p>
+      <p>The <strong>Common Ion Effect</strong> is the suppression of the ionization of a weak electrolyte (or the solubility of a sparingly soluble salt) by adding a strong electrolyte that supplies an ion already present in the equilibrium. For instance, adding \(\mathrm{CH_3COONa}\) (concentration \(c_s\)) to \(\mathrm{CH_3COOH}\) (concentration \(c_a\)) shifts \(\mathrm{CH_3COOH} \rightleftharpoons \mathrm{H^+} + \mathrm{CH_3COO^-}\) backward. Similarly, adding \(\mathrm{AgNO_3}\) to \(\mathrm{AgCl(s)}\) suppresses the solubility of \(\mathrm{AgCl}\) from \(\sqrt{K_{sp}}\) to \(K_{sp}/[\mathrm{Ag^+}]_{\mathrm{added}}\) (when \([\mathrm{Ag^+}]_{\mathrm{added}} \gg s\)).</p>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>2.7 Autoionization of Water, Exact pH, and Polyprotic Acids</h3>
+      <p>Pure water undergoes autoionization: \(2\mathrm{H_2O(l)} \rightleftharpoons \mathrm{H_3O^+(aq)} + \mathrm{OH^-(aq)}\), with ionic product \(K_w = [\mathrm{H^+}][\mathrm{OH^-}]\). At \(25\,^\circ\mathrm{C}\), \(K_w = 1.0 \times 10^{-14}\) (\(\mathrm{p}K_w = 14\)). Because autoionization is endothermic (\(\Delta H^\ominus \approx +57\,\mathrm{kJ\,mol^{-1}}\)), \(K_w\) increases with temperature (e.g., at \(60\,^\circ\mathrm{C}\), \(K_w \approx 10^{-13}\), so neutral water has \(\mathrm{pH} \approx 6.5\), yet remains neutral because \([\mathrm{H^+}] = [\mathrm{OH^-}]\)).</p>
+      <p>The definitions \(\mathrm{pH} = -\log_{10}[\mathrm{H^+}]\) and \(\mathrm{pOH} = -\log_{10}[\mathrm{OH^-}]\) satisfy \(\mathrm{pH} + \mathrm{pOH} = \mathrm{p}K_w\) at all temperatures.</p>
+      <p><strong>Exact Charge-Balance Method (When Approximations Fail):</strong> For a very dilute strong acid \(\mathrm{HCl}\) of concentration \(c_a\) (e.g., \(10^{-8}\,\mathrm{M}\)), neglecting water autoionization gives \(\mathrm{pH} = 8\), which is physically impossible for an acid in water! Applying electroneutrality (charge balance) gives:</p>
+      <div class="math-block">
+        \[[\mathrm{H^+}] = [\mathrm{Cl^-}] + [\mathrm{OH^-}] = c_a + \frac{K_w}{[\mathrm{H^+}]} \implies [\mathrm{H^+}]^2 - c_a[\mathrm{H^+}] - K_w = 0\]
+      </div>
+      <p>Solving the quadratic yields \([\mathrm{H^+}] = \frac{c_a + \sqrt{c_a^2 + 4K_w}}{2}\), which always stays slightly above \(10^{-7}\,\mathrm{M}\) (\(\mathrm{pH} &lt; 7\)) at \(25\,^\circ\mathrm{C}\).</p>
+      <p><strong>Mixture of Two Weak Acids:</strong> For \(\mathrm{HA}_1(c_1, K_{a1})\) and \(\mathrm{HA}_2(c_2, K_{a2})\) (assuming \([\mathrm{H^+}] \gg [\mathrm{OH^-}]\) and \(\alpha_1, \alpha_2 \ll 1\)), charge balance gives \([\mathrm{H^+}] \approx [\mathrm{A_1^-}] + [\mathrm{A_2^-}] = \frac{K_{a1}c_1}{[\mathrm{H^+}]} + \frac{K_{a2}c_2}{[\mathrm{H^+]}}\), so:</p>
+      <div class="math-block">
+        \[[\mathrm{H^+}] \approx \sqrt{K_{a1}c_1 + K_{a2}c_2}\]
+      </div>
+      <p><strong>Polyprotic Acids (\(\mathrm{H_2A}\)):</strong> Ionization occurs stepwise with \(K_{a1} \gg K_{a2}\) (typically by \(10^4\) or more). Consequently, \([\mathrm{H^+}]\) is governed almost entirely by the first ionization, while \([\mathrm{A^{2-}}] \approx K_{a2}\).</p>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>2.8 Buffer Solutions and Buffer Capacity</h3>
+      <p>A <strong>buffer solution</strong> resists large changes in \(\mathrm{pH}\) upon addition of small amounts of strong acid or strong base, or upon moderate dilution. Buffers are typically prepared as:</p>
+      <ul>
+        <li><strong>Acidic Buffer:</strong> Weak acid \(\mathrm{HA}\) + its conjugate base salt (e.g., \(\mathrm{CH_3COOH} + \mathrm{CH_3COONa}\)).</li>
+        <li><strong>Basic Buffer:</strong> Weak base \(\mathrm{B}\) + its conjugate acid salt (e.g., \(\mathrm{NH_3} + \mathrm{NH_4Cl}\)).</li>
+        <li><strong>Simple Salt Buffer:</strong> Aqueous solution of a salt of a weak acid and weak base (e.g., \(\mathrm{CH_3COONH_4}\)).</li>
+      </ul>
+      <p>From \(K_a = \frac{[\mathrm{H^+}][\mathrm{A^-}]}{[\mathrm{HA}]}\), taking \(-\log_{10}\) gives the <strong>Henderson–Hasselbalch equation</strong> (and its basic counterpart):</p>
+      <div class="math-block">
+        \[\mathrm{pH} = \mathrm{p}K_a + \log_{10}\left(\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}\right), \qquad \mathrm{pOH} = \mathrm{p}K_b + \log_{10}\left(\frac{[\mathrm{BH^+}]}{[\mathrm{B}]}\right)\]
+      </div>
+      <p><strong>Assumptions and Range of Validity:</strong> The Henderson–Hasselbalch equation replaces equilibrium concentrations \([\mathrm{A^-}]_{\mathrm{eq}}\) and \([\mathrm{HA}]_{\mathrm{eq}}\) with initial (analytical) concentrations \(c_s\) and \(c_a\). This is valid when \([\mathrm{H^+}]\) and \([\mathrm{OH^-}]\) are negligible compared to \(c_a\) and \(c_s\) (typically \(c_a, c_s \ge 10^{-3}\,\mathrm{M}\) and \(0.1 \le c_s/c_a \le 10\), i.e., effective buffer range \(\mathrm{pH} \approx \mathrm{p}K_a \pm 1\)).</p>
+      <p><strong>Buffer Capacity (\(\beta\)):</strong> Defined as \(\beta = \frac{dn}{d(\mathrm{pH})}\), where \(dn\) is the moles of strong base (or acid, with a minus sign) added per litre of buffer. For a monoprotic buffer of total concentration \(C = [\mathrm{HA}] + [\mathrm{A^-}]\):</p>
+      <div class="math-block">
+        \[\beta = 2.303 \frac{C K_a [\mathrm{H^+}]}{(K_a + [\mathrm{H^+}])^2} = 2.303 \frac{[\mathrm{HA}][\mathrm{A^-}]}{C}\]
+      </div>
+      <p>Buffer capacity is <strong>maximum</strong> when \([\mathrm{HA}] = [\mathrm{A^-}]\), i.e., at \(\mathrm{pH} = \mathrm{p}K_a\), where \(\beta_{\max} = 0.576\,C\).</p>
+
+      <div class="figure-wrap">
+        <svg viewBox="0 0 640 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Titration curve of weak acid with strong base highlighting buffer region and half-equivalence point">
+          <rect x="0" y="0" width="640" height="270" fill="#f8fafc" rx="6" />
+          <!-- Axes -->
+          <line x1="75" y1="225" x2="585" y2="225" stroke="#1e293b" stroke-width="2" />
+          <line x1="75" y1="225" x2="75" y2="25" stroke="#1e293b" stroke-width="2" />
+          <!-- Buffer region highlight -->
+          <rect x="130" y="135" width="170" height="36" fill="#dbeafe" opacity="0.65" rx="4" />
+          <!-- Titration Curve -->
+          <path d="M 75 185 C 100 165, 145 156, 215 150 C 285 144, 325 138, 345 100 C 355 75, 365 55, 415 48 L 560 44" fill="none" stroke="#2563eb" stroke-width="3" />
+          <!-- Half-equivalence point -->
+          <circle cx="215" cy="150" r="5" fill="#0d9488" />
+          <line x1="215" y1="150" x2="215" y2="225" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,4" />
+          <line x1="75" y1="150" x2="215" y2="150" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,4" />
+          <!-- Equivalence point -->
+          <circle cx="350" cy="90" r="5" fill="#1e293b" />
+          <line x1="350" y1="90" x2="350" y2="225" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" />
+          <!-- pH = 7 reference -->
+          <line x1="75" y1="120" x2="380" y2="120" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3" />
+          <!-- Labels -->
+          <text x="26" y="128" font-family="sans-serif" font-size="14" font-weight="600" fill="#1e293b">pH</text>
+          <text x="275" y="250" font-family="sans-serif" font-size="13" font-weight="600" fill="#1e293b">Volume of Strong Base Added</text>
+          <text x="45" y="154" font-family="sans-serif" font-size="12" font-weight="600" fill="#0d9488">pKa</text>
+          <text x="52" y="124" font-family="sans-serif" font-size="11" fill="#475569">7</text>
+          <text x="195" y="240" font-family="sans-serif" font-size="11" font-weight="600" fill="#0d9488">Veq / 2</text>
+          <text x="338" y="240" font-family="sans-serif" font-size="11" font-weight="600" fill="#1e293b">Veq</text>
+          <text x="145" y="130" font-family="sans-serif" font-size="12" font-weight="600" fill="#2563eb">Buffer Region (max β at pH = pKa)</text>
+          <text x="362" y="92" font-family="sans-serif" font-size="12" fill="#1e293b">Equivalence Point (pH &gt; 7)</text>
+        </svg>
+        <div class="figure-caption"><strong>Figure 3:</strong> Weak acid–strong base titration curve. Near the half-equivalence point (\(V_{\mathrm{eq}}/2\)), \([\mathrm{HA}] = [\mathrm{A^-}]\), \(\mathrm{pH} = \mathrm{p}K_a\), and buffer capacity \(\beta\) is maximized. At \(V_{\mathrm{eq}}\), anion hydrolysis makes \(\mathrm{pH} &gt; 7\).</div>
+      </div>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="english" data-syllabus-items="5">
+      <h3>2.9 Acids and Bases: Brønsted–Lowry and Lewis Concepts</h3>
+      <p><strong>Brønsted–Lowry Concept:</strong> An acid is a proton (\(\mathrm{H^+}\)) donor; a base is a proton acceptor. Every acid–base reaction involves two <strong>conjugate acid–base pairs</strong> differing by a single proton:</p>
+      <div class="math-block">
+        \[\mathrm{HA} + \mathrm{B} \rightleftharpoons \mathrm{A^-} + \mathrm{BH^+}\]
+      </div>
+      <p>For any conjugate pair \(\mathrm{HA} / \mathrm{A^-}\) in water, multiplying \(K_a(\mathrm{HA})\) and \(K_b(\mathrm{A^-})\) gives:</p>
+      <div class="math-block">
+        \[K_a \cdot K_b = K_w \implies \mathrm{p}K_a + \mathrm{p}K_b = \mathrm{p}K_w\]
+      </div>
+      <p>Thus, a stronger acid has a weaker conjugate base. Species that can both donate and accept a proton (e.g., \(\mathrm{H_2O}\), \(\mathrm{HCO_3^-}\), \(\mathrm{H_2PO_4^-}\), \(\mathrm{HS^-}\)) are <strong>amphiprotic</strong>. In water, all acids stronger than \(\mathrm{H_3O^+}\) (e.g., \(\mathrm{HClO_4}, \mathrm{HCl}, \mathrm{HNO_3}\)) are completely converted to \(\mathrm{H_3O^+}\)—known as the <strong>levelling effect</strong> of the solvent.</p>
+      <p><strong>Lewis Concept:</strong> A <strong>Lewis acid</strong> is an electron-pair acceptor (electrophile), and a <strong>Lewis base</strong> is an electron-pair donor (nucleophile). Reaction forms a coordinate covalent (dative) bond, e.g., \(\mathrm{BF_3} + \mathrm{:NH_3} \rightarrow \mathrm{F_3B\leftarrow NH_3}\). Common classes of Lewis acids include:</p>
+      <ul>
+        <li>Molecules with an incomplete octet on the central atom: \(\mathrm{BF_3}, \mathrm{BCl_3}, \mathrm{AlCl_3}, \mathrm{BeCl_2}\).</li>
+        <li>Molecules whose central atom has vacant \(d\)-orbitals and can expand its octet: \(\mathrm{SiF_4}, \mathrm{SnCl_4}, \mathrm{PF_5}\).</li>
+        <li>Molecules with polar multiple bonds between atoms of different electronegativity: \(\mathrm{CO_2}, \mathrm{SO_2}, \mathrm{SO_3}\) (e.g., \(\mathrm{CO_2} + \mathrm{OH^-} \rightarrow \mathrm{HCO_3^-}\)).</li>
+        <li>Simple metal cations (especially small, highly charged ions like \(\mathrm{Fe^{3+}}, \mathrm{Al^{3+}}, \mathrm{Cu^{2+}}\)) and \(\mathrm{H^+}\).</li>
+      </ul>
+      <p><em>Scope Comparison:</em> Every Brønsted base is a Lewis base (it uses a lone pair to bind \(\mathrm{H^+}\)), whereas many Lewis acids (such as \(\mathrm{BF_3}\) or \(\mathrm{CO_2}\)) lack ionizable protons and are not Brønsted acids.</p>
+    </article>
+
+    <article class="concept-card" data-tutorial-kind="concept" data-tutorial-id="c10" data-tutorial-language="english" data-syllabus-items="6">
+      <h3>2.10 Hydrolysis of Salts</h3>
+      <p><strong>Salt hydrolysis</strong> is the reaction of the cation and/or anion of a dissolved salt with water, shifting the \(\mathrm{pH}\) away from neutrality. Ions derived from strong acids (\(\mathrm{Cl^-}, \mathrm{NO_3^-}, \mathrm{ClO_4^-}\)) or strong bases (\(\mathrm{Na^+}, \mathrm{K^+}, \mathrm{Ca^{2+}}\)) have negligible tendency to react with water, so salts of a strong acid and strong base (e.g., \(\mathrm{NaCl}\)) give \(\mathrm{pH} = 7\) at \(25\,^\circ\mathrm{C}\).</p>
+      <p>For hydrolyzing salts of initial concentration \(c\), let \(K_h\) be the hydrolysis constant and \(h\) be the degree of hydrolysis (valid approximations assume \(h \ll 1\) and \([\mathrm{H^+}]\) or \([\mathrm{OH^-}] \gg 10^{-7}\,\mathrm{M}\)):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Salt Type (Example)</th>
+            <th>Hydrolysis Reaction &amp; \(K_h\)</th>
+            <th>Degree \(h\) (when \(h \ll 1\))</th>
+            <th>\(\mathrm{pH}\) Formula (at \(25\,^\circ\mathrm{C}\), \(\mathrm{p}K_w = 14\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Weak Acid + Strong Base</strong><br />(\(\mathrm{CH_3COONa}, \mathrm{NaCN}\))</td>
+            <td>\(\mathrm{A^-} + \mathrm{H_2O} \rightleftharpoons \mathrm{HA} + \mathrm{OH^-}\)<br />\(K_h = \frac{K_w}{K_a}\)</td>
+            <td>\(h = \sqrt{\frac{K_h}{c}} = \sqrt{\frac{K_w}{K_a c}}\)</td>
+            <td>\(\mathrm{pH} = 7 + \frac{1}{2}(\mathrm{p}K_a + \log_{10} c)\)<br />(Basic: \(\mathrm{pH} &gt; 7\))</td>
+          </tr>
+          <tr>
+            <td><strong>Strong Acid + Weak Base</strong><br />(\(\mathrm{NH_4Cl}, \mathrm{C_6H_5NH_3Cl}\))</td>
+            <td>\(\mathrm{BH^+} + \mathrm{H_2O} \rightleftharpoons \mathrm{B} + \mathrm{H_3O^+}\)<br />\(K_h = \frac{K_w}{K_b}\)</td>
+            <td>\(h = \sqrt{\frac{K_h}{c}} = \sqrt{\frac{K_w}{K_b c}}\)</td>
+            <td>\(\mathrm{pH} = 7 - \frac{1}{2}(\mathrm{p}K_b + \log_{10} c)\)<br />(Acidic: \(\mathrm{pH} &lt; 7\))</td>
+          </tr>
+          <tr>
+            <td><strong>Weak Acid + Weak Base</strong><br />(\(\mathrm{CH_3COONH_4}, \mathrm{NH_4CN}\))</td>
+            <td>\(\mathrm{BH^+} + \mathrm{A^-} \rightleftharpoons \mathrm{B} + \mathrm{HA}\)<br />\(K_h = \frac{K_w}{K_a K_b}\)</td>
+            <td>\(\frac{h}{1-h} = \sqrt{K_h}\)<br />(\(h \approx \sqrt{K_h}\) if \(h \ll 1\), independent of \(c\))</td>
+            <td>\(\mathrm{pH} = 7 + \frac{1}{2}(\mathrm{p}K_a - \mathrm{p}K_b)\)<br />(Independent of \(c\) when \(c\) is moderate)</td>
+          </tr>
+          <tr>
+            <td><strong>Amphiprotic Salt</strong><br />(\(\mathrm{NaHCO_3}, \mathrm{NaH_2PO_4}\))</td>
+            <td>\(2\mathrm{HA^-} \rightleftharpoons \mathrm{H_2A} + \mathrm{A^{2-}}\)<br />(Competing \(K_{a2}\) and \(K_w/K_{a1}\))</td>
+            <td>—</td>
+            <td>\(\mathrm{pH} \approx \frac{1}{2}(\mathrm{p}K_{a1} + \mathrm{p}K_{a2})\)<br />(Valid when \(c \gg K_{a1}\) and \(K_{a2}c \gg K_w\))</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Important Caveat for Weak Acid + Weak Base Salts:</strong> If \(K_h\) is not small (e.g., \(\mathrm{NH_4CN}\), where \(K_h \approx 0.90\)), the shortcut \(h \approx \sqrt{K_h}\) fails badly! Always solve \(\frac{h}{1-h} = \sqrt{K_h}\) (giving \(h = \frac{\sqrt{K_h}}{1+\sqrt{K_h}}\)), while \(\mathrm{pH} = \frac{1}{2}(\mathrm{p}K_w + \mathrm{p}K_a - \mathrm{p}K_b)\) still holds whenever \([\mathrm{BH^+}] \approx [\mathrm{A^-}]\) and \([\mathrm{H^+}], [\mathrm{OH^-}]\) are negligible in the charge balance.</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>3. Worked Examples</h2>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <h3>Worked Example 1: Vapour Density, Degree of Dissociation, and \(K_p\) vs. \(K_c\)</h3>
+      <p><strong>Problem:</strong> Pure \(\mathrm{PCl_5(g)}\) is introduced into a vessel at \(500\,\mathrm{K}\) and allowed to reach equilibrium: \(\mathrm{PCl_5(g)} \rightleftharpoons \mathrm{PCl_3(g)} + \mathrm{Cl_2(g)}\). At a total equilibrium pressure of \(2.00\,\mathrm{bar}\), the vapour density of the equilibrium gas mixture (relative to \(\mathrm{H_2}\), so \(M_{\mathrm{mix}} = 2d\)) is \(69.5\). Calculate the degree of dissociation \(\alpha\), \(K_p\) (in \(\mathrm{bar}\)), and \(K_c\) (in \(\mathrm{mol\,L^{-1}}\)). (Atomic masses: \(\mathrm{P} = 31.0\), \(\mathrm{Cl} = 35.5\,\mathrm{g\,mol^{-1}}\); \(R = 0.08314\,\mathrm{L\,bar\,mol^{-1}\,K^{-1}}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Molar mass of \(\mathrm{PCl_5} = 31.0 + 5(35.5) = 208.5\,\mathrm{g\,mol^{-1}}\). The equilibrium mixture has \(M_{\mathrm{mix}} = 2 \times 69.5 = 139.0\,\mathrm{g\,mol^{-1}}\).</p>
+      <p>For \(\mathrm{PCl_5} \rightleftharpoons \mathrm{PCl_3} + \mathrm{Cl_2}\), \(n = 2\) product moles per mole of reactant, so:</p>
+      <div class="math-block">
+        \[\alpha = \frac{M_{\mathrm{PCl_5}}}{M_{\mathrm{mix}}} - 1 = \frac{208.5}{139.0} - 1 = 1.500 - 1 = 0.500\]
+      </div>
+      <p>Starting from \(1\,\mathrm{mol}\) of \(\mathrm{PCl_5}\), equilibrium moles are \(n_{\mathrm{PCl_5}} = 1 - \alpha\), \(n_{\mathrm{PCl_3}} = \alpha\), \(n_{\mathrm{Cl_2}} = \alpha\), and \(n_{\mathrm{total}} = 1 + \alpha\). Therefore:</p>
+      <div class="math-block">
+        \[K_p = \frac{P_{\mathrm{PCl_3}} P_{\mathrm{Cl_2}}}{P_{\mathrm{PCl_5}}} = \frac{\left(\frac{\alpha}{1+\alpha} P\right)^2}{\left(\frac{1-\alpha}{1+\alpha} P\right)} = \frac{\alpha^2 P}{1 - \alpha^2} = \frac{(0.500)^2 (2.00)}{1 - (0.500)^2} = \frac{0.500}{0.750} = 0.667\,\mathrm{bar}\]
+      </div>
+      <p>Here \(\Delta n_g = (1 + 1) - 1 = 1\). Using \(K_p = K_c(RT)^{\Delta n_g}\) (assuming ideal gas behavior):</p>
+      <div class="math-block">
+        \[K_c = \frac{K_p}{RT} = \frac{0.6667}{0.08314 \times 500} = 1.60 \times 10^{-2}\,\mathrm{mol\,L^{-1}}\]
+      </div>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <h3>Worked Example 2: Predicting Spontaneity from \(\Delta_r G^\ominus\) and \(\Delta_r G\)</h3>
+      <p><strong>Problem:</strong> At \(1000\,\mathrm{K}\), the equilibrium constant for \(2\mathrm{SO_2(g)} + \mathrm{O_2(g)} \rightleftharpoons 2\mathrm{SO_3(g)}\) is \(K_p = 3.50\) (with standard pressure \(P^\ominus = 1\,\mathrm{bar}\)). Calculate \(\Delta_r G^\ominus\) and determine \(\Delta_r G\) (and the spontaneous direction) when a mixture at \(1000\,\mathrm{K}\) has \(P_{\mathrm{SO_2}} = 0.40\,\mathrm{bar}\), \(P_{\mathrm{O_2}} = 0.25\,\mathrm{bar}\), and \(P_{\mathrm{SO_3}} = 0.80\,\mathrm{bar}\). (\(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First, calculate the standard reaction Gibbs energy:</p>
+      <div class="math-block">
+        \[\Delta_r G^\ominus = -RT \ln K_p = -(8.314)(1000)\ln(3.50) = -10\,416\,\mathrm{J\,mol^{-1}} = -10.42\,\mathrm{kJ\,mol^{-1}}\]
+      </div>
+      <p>Next, compute the thermodynamic reaction quotient \(Q_p\) at the given partial pressures:</p>
+      <div class="math-block">
+        \[Q_p = \frac{P_{\mathrm{SO_3}}^2}{P_{\mathrm{SO_2}}^2 P_{\mathrm{O_2}}} = \frac{(0.80)^2}{(0.40)^2 (0.25)} = \frac{0.64}{0.16 \times 0.25} = 16.0\]
+      </div>
+      <p>Now evaluate \(\Delta_r G\):</p>
+      <div class="math-block">
+        \[\Delta_r G = \Delta_r G^\ominus + RT \ln Q_p = -10.42 + \frac{(8.314)(1000)\ln(16.0)}{1000} = -10.42 + 23.05 = +12.63\,\mathrm{kJ\,mol^{-1}}\]
+      </div>
+      <p><strong>Interpretation:</strong> Even though \(\Delta_r G^\ominus &lt; 0\) (\(K_p &gt; 1\)), at this specific composition \(Q_p = 16.0 &gt; K_p = 3.50\), so \(\Delta_r G &gt; 0\). The reaction proceeds spontaneously in the <strong>reverse</strong> direction (\(\mathrm{SO_3}\) decomposes to \(\mathrm{SO_2}\) and \(\mathrm{O_2}\)).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <h3>Worked Example 3: Temperature Dependence via van 't Hoff and Inert Gas Perturbation</h3>
+      <p><strong>Problem:</strong> For an endothermic gas-phase reaction with \(\Delta_r H^\ominus = +50.0\,\mathrm{kJ\,mol^{-1}}\) (assumed constant) and \(\Delta n_g = +1\), \(K_p = 0.150\) at \(400\,\mathrm{K}\). (a) Calculate \(K_p\) at \(500\,\mathrm{K}\). (b) At \(500\,\mathrm{K}\), if argon gas is injected into the equilibrium mixture at constant total pressure, how does the equilibrium shift?</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Applying the integrated van 't Hoff equation with \(T_1 = 400\,\mathrm{K}\), \(T_2 = 500\,\mathrm{K}\), and \(\Delta_r H^\ominus = 50\,000\,\mathrm{J\,mol^{-1}}\):</p>
+      <div class="math-block">
+        \[\ln\left(\frac{K_2}{0.150}\right) = -\frac{50\,000}{8.314}\left(\frac{1}{500} - \frac{1}{400}\right) = \frac{50\,000}{8.314}\left(\frac{100}{200\,000}\right) = 3.007\]
+      </div>
+      <div class="math-block">
+        \[K_2 = 0.150 \times e^{3.007} = 0.150 \times 20.23 = 3.03\]
+      </div>
+      <p>(b) Injecting inert argon at <em>constant total pressure</em> forces the container volume to expand, lowering the partial pressures of all reacting gases. Because \(\Delta n_g = +1 &gt; 0\), \(Q_p\) decreases below \(K_p\), so the equilibrium shifts <strong>forward</strong> (toward more gas moles).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <h3>Worked Example 4: Selective Precipitation Using Solubility Product</h3>
+      <p><strong>Problem:</strong> An aqueous solution contains \(0.010\,\mathrm{M}\) \(\mathrm{Ba^{2+}}\) and \(0.010\,\mathrm{M}\) \(\mathrm{Sr^{2+}}\). Solid \(\mathrm{Na_2SO_4}\) is added slowly without changing the volume. Given \(K_{sp}(\mathrm{BaSO_4}) = 1.1 \times 10^{-10}\) and \(K_{sp}(\mathrm{SrSO_4}) = 3.2 \times 10^{-7}\) at \(25\,^\circ\mathrm{C}\), determine which salt precipitates first and what percentage of that cation remains unprecipitated when the second salt just begins to precipitate.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Both salts have \(1:1\) stoichiometry, so the required \([\mathrm{SO_4^{2-}}]\) to initiate precipitation is:</p>
+      <ul>
+        <li>For \(\mathrm{BaSO_4}\): \([\mathrm{SO_4^{2-}}]_{\mathrm{Ba}} = \frac{1.1 \times 10^{-10}}{0.010} = 1.1 \times 10^{-8}\,\mathrm{M}\)</li>
+        <li>For \(\mathrm{SrSO_4}\): \([\mathrm{SO_4^{2-}}]_{\mathrm{Sr}} = \frac{3.2 \times 10^{-7}}{0.010} = 3.2 \times 10^{-5}\,\mathrm{M}\)</li>
+      </ul>
+      <p>Since \(1.1 \times 10^{-8}\,\mathrm{M} &lt; 3.2 \times 10^{-5}\,\mathrm{M}\), <strong>\(\mathrm{BaSO_4}\) precipitates first</strong>.</p>
+      <p>When \(\mathrm{SrSO_4}\) just begins to precipitate, \([\mathrm{SO_4^{2-}}] = 3.2 \times 10^{-5}\,\mathrm{M}\). At this instant, \([\mathrm{Ba^{2+}}]\) remaining in equilibrium with \(\mathrm{BaSO_4(s)}\) is:</p>
+      <div class="math-block">
+        \[[\mathrm{Ba^{2+}}] = \frac{K_{sp}(\mathrm{BaSO_4})}{[\mathrm{SO_4^{2-}}]} = \frac{1.1 \times 10^{-10}}{3.2 \times 10^{-5}} = 3.44 \times 10^{-6}\,\mathrm{M}\]
+      </div>
+      <p>Percentage of \(\mathrm{Ba^{2+}}\) remaining unprecipitated:</p>
+      <div class="math-block">
+        \[\%\ \mathrm{remaining} = \frac{3.44 \times 10^{-6}}{0.010} \times 100\% = 0.0344\%\]
+      </div>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <h3>Worked Example 5: Exact \(\mathrm{pH}\) of a Very Dilute Strong Acid</h3>
+      <p><strong>Problem:</strong> Calculate the \(\mathrm{pH}\) of a \(1.0 \times 10^{-8}\,\mathrm{M}\) aqueous \(\mathrm{HCl}\) solution at \(25\,^\circ\mathrm{C}\) (\(K_w = 1.0 \times 10^{-14}\)).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Ignoring water autoionization would give \(\mathrm{pH} = 8\), which is physically invalid for an acidic solution. Applying charge balance (\([\mathrm{H^+}] = [\mathrm{Cl^-}] + [\mathrm{OH^-}]\)) with \([\mathrm{Cl^-}] = 1.0 \times 10^{-8}\,\mathrm{M}\) and \([\mathrm{OH^-}] = K_w / [\mathrm{H^+}]\):</p>
+      <div class="math-block">
+        \[[\mathrm{H^+}] = 1.0 \times 10^{-8} + \frac{1.0 \times 10^{-14}}{[\mathrm{H^+}]} \implies [\mathrm{H^+}]^2 - (1.0 \times 10^{-8})[\mathrm{H^+}] - 1.0 \times 10^{-14} = 0\]
+      </div>
+      <p>Taking the positive root of the quadratic:</p>
+      <div class="math-block">
+        \[[\mathrm{H^+}] = \frac{1.0 \times 10^{-8} + \sqrt{1.0 \times 10^{-16} + 4.0 \times 10^{-14}}}{2} = \frac{1.0 \times 10^{-8} + 2.0025 \times 10^{-7}}{2} = 1.051 \times 10^{-7}\,\mathrm{M}\]
+      </div>
+      <div class="math-block">
+        \[\mathrm{pH} = -\log_{10}(1.051 \times 10^{-7}) = 6.98\]
+      </div>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <h3>Worked Example 6: Buffer Action Upon Adding Strong Base</h3>
+      <p><strong>Problem:</strong> A buffer is prepared by taking \(500\,\mathrm{mL}\) of an aqueous solution containing \(0.20\,\mathrm{M}\) \(\mathrm{CH_3COOH}\) (\(\mathrm{p}K_a = 4.76\)) and \(0.30\,\mathrm{M}\) \(\mathrm{CH_3COONa}\). Calculate (a) the initial \(\mathrm{pH}\), and (b) the \(\mathrm{pH}\) after adding \(0.020\,\mathrm{mol}\) of solid \(\mathrm{NaOH}\) (assuming negligible volume change).</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Initial moles in \(0.500\,\mathrm{L}\): \(n_{\mathrm{HA}} = 0.20 \times 0.500 = 0.100\,\mathrm{mol}\) and \(n_{\mathrm{A^-}} = 0.30 \times 0.500 = 0.150\,\mathrm{mol}\). Since \(c_a, c_s \gg 10^{-4}\,\mathrm{M}\) and the ratio is within [0.1, 10], the Henderson–Hasselbalch equation is valid:</p>
+      <div class="math-block">
+        \[\mathrm{pH}_0 = 4.76 + \log_{10}\left(\frac{0.150}{0.100}\right) = 4.76 + 0.176 = 4.94\]
+      </div>
+      <p>(b) Added \(\mathrm{OH^-}\) (\(0.020\,\mathrm{mol}\)) reacts quantitatively with \(\mathrm{CH_3COOH}\): \(\mathrm{HA} + \mathrm{OH^-} \rightarrow \mathrm{A^-} + \mathrm{H_2O}\). Updated moles:</p>
+      <ul>
+        <li>\(n_{\mathrm{HA}} = 0.100 - 0.020 = 0.080\,\mathrm{mol}\)</li>
+        <li>\(n_{\mathrm{A^-}} = 0.150 + 0.020 = 0.170\,\mathrm{mol}\)</li>
+      </ul>
+      <div class="math-block">
+        \[\mathrm{pH}_1 = 4.76 + \log_{10}\left(\frac{0.170}{0.080}\right) = 4.76 + 0.327 = 5.09\]
+      </div>
+      <p>Notice that adding \(0.020\,\mathrm{mol}\) of \(\mathrm{NaOH}\) to \(500\,\mathrm{mL}\) of pure water would have raised the \(\mathrm{pH}\) from \(7.00\) to \(12.60\), whereas the buffer limits \(\Delta\mathrm{pH}\) to just \(+0.15\).</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <h3>Worked Example 7: Conjugate Acid–Base Strength and Lewis Acid–Base Classification</h3>
+      <p><strong>Problem:</strong> (a) At \(25\,^\circ\mathrm{C}\), \(K_a(\mathrm{HCOOH}) = 1.8 \times 10^{-4}\) and \(K_a(\mathrm{HCN}) = 6.2 \times 10^{-10}\). Which conjugate base (\(\mathrm{HCOO^-}\) or \(\mathrm{CN^-}\)) is stronger, and what is its \(K_b\)? (b) Identify the Lewis acid and Lewis base in \(\mathrm{SiF_4} + 2\mathrm{F^-} \rightarrow \mathrm{SiF_6^{2-}}\) and explain why \(\mathrm{SiF_4}\) can act as a Lewis acid despite silicon having a complete octet.</p>
+      <p><strong>Solution:</strong></p>
+      <p>(a) Because \(K_a \cdot K_b = K_w = 1.0 \times 10^{-14}\), the weaker acid (\(\mathrm{HCN}\)) has the stronger conjugate base (\(\mathrm{CN^-}\)):</p>
+      <div class="math-block">
+        \[K_b(\mathrm{CN^-}) = \frac{1.0 \times 10^{-14}}{6.2 \times 10^{-10}} = 1.61 \times 10^{-5}, \qquad K_b(\mathrm{HCOO^-}) = \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-4}} = 5.56 \times 10^{-11}\]
+      </div>
+      <p>Thus \(\mathrm{CN^-}\) is the stronger Brønsted base by more than five orders of magnitude.</p>
+      <p>(b) \(\mathrm{F^-}\) donates an electron pair, so \(\mathrm{F^-}\) is the <strong>Lewis base</strong>. \(\mathrm{SiF_4}\) accepts electron pairs, so \(\mathrm{SiF_4}\) is the <strong>Lewis acid</strong>. Even though silicon has an octet in \(\mathrm{SiF_4}\), it is a Period 3 element with accessible vacant \(3d\)-orbitals (and strong \(\mathrm{Si-F}\) polarity), allowing it to expand its coordination number to 6.</p>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <h3>Worked Example 8: Hydrolysis of a Weak Acid–Weak Base Salt (\(\mathrm{NH_4CN}\))</h3>
+      <p><strong>Problem:</strong> Calculate the degree of hydrolysis \(h\) and the \(\mathrm{pH}\) of a \(0.10\,\mathrm{M}\) aqueous solution of \(\mathrm{NH_4CN}\) at \(25\,^\circ\mathrm{C}\). Given: \(K_a(\mathrm{HCN}) = 6.2 \times 10^{-10}\), \(K_b(\mathrm{NH_3}) = 1.8 \times 10^{-5}\), and \(K_w = 1.0 \times 10^{-14}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Both \(\mathrm{NH_4^+}\) and \(\mathrm{CN^-}\) hydrolyze simultaneously: \(\mathrm{NH_4^+} + \mathrm{CN^-} + \mathrm{H_2O} \rightleftharpoons \mathrm{NH_4OH} + \mathrm{HCN}\) (or \(\mathrm{NH_3} + \mathrm{H_2O}\)). The hydrolysis constant is:</p>
+      <div class="math-block">
+        \[K_h = \frac{K_w}{K_a K_b} = \frac{1.0 \times 10^{-14}}{(6.2 \times 10^{-10})(1.8 \times 10^{-5})} = 0.896\]
+      </div>
+      <p><strong>Validity Check:</strong> Because \(K_h = 0.896\) is <em>not</em> much smaller than \(1\), the common shortcut \(h \approx \sqrt{K_h} = 0.947\) is invalid! Using the exact relation \(\frac{h}{1 - h} = \sqrt{K_h}\):</p>
+      <div class="math-block">
+        \[\frac{h}{1 - h} = \sqrt{0.896} = 0.9466 \implies h = \frac{0.9466}{1.9466} = 0.486\ (48.6\%)\]
+      </div>
+      <p>From \(K_a = \frac{[\mathrm{H^+}][\mathrm{CN^-}]}{[\mathrm{HCN}]}\) with \([\mathrm{CN^-}] = c(1-h)\) and \([\mathrm{HCN}] = ch\):</p>
+      <div class="math-block">
+        \[[\mathrm{H^+}] = K_a \frac{h}{1-h} = K_a \sqrt{K_h} = \sqrt{\frac{K_w K_a}{K_b}} = \sqrt{\frac{(1.0 \times 10^{-14})(6.2 \times 10^{-10})}{1.8 \times 10^{-5}}} = 5.87 \times 10^{-10}\,\mathrm{M}\]
+      </div>
+      <div class="math-block">
+        \[\mathrm{pH} = -\log_{10}(5.87 \times 10^{-10}) = 9.23\]
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>4. Practice Questions</h2>
+    <p><em>Instructions:</em> These are original JEE Advanced–level practice questions. Response types are specified for each question: <strong>Single-Correct</strong> (choose the single best option), <strong>Multiple-Correct</strong> (one or more options may be correct), <strong>Numerical Value</strong> (provide the exact value to the requested precision), or <strong>Matching</strong> (select the correct code). Unless stated otherwise, assume \(T = 25\,^\circ\mathrm{C}\), \(K_w = 1.0 \times 10^{-14}\), and ideal gas/dilute solution behavior.</p>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 1 | Single-Correct | Syllabus Item 1</div>
+      <p>For the elementary reversible gas-phase reaction \(2\mathrm{A(g)} + \mathrm{B(g)} \rightleftharpoons 2\mathrm{C(g)}\), the forward and reverse rate constants at \(400\,\mathrm{K}\) are \(k_f = 2.4 \times 10^{-2}\,\mathrm{L^2\,mol^{-2}\,s^{-1}}\) and \(k_r = 6.0 \times 10^{-4}\,\mathrm{L\,mol^{-1}\,s^{-1}}\). What is the equilibrium constant \(K_c\) for the reaction \(\mathrm{C(g)} \rightleftharpoons \mathrm{A(g)} + \frac{1}{2}\mathrm{B(g)}\) at \(400\,\mathrm{K}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(40.0\,\mathrm{L\,mol^{-1}}\)</li>
+        <li>(B) \(0.158\,\mathrm{mol^{1/2}\,L^{-1/2}}\)</li>
+        <li>(C) \(6.32\,\mathrm{L^{1/2}\,mol^{-1/2}}\)</li>
+        <li>(D) \(0.025\,\mathrm{mol\,L^{-1}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(0.158\,\mathrm{mol^{1/2}\,L^{-1/2}}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> For the elementary forward reaction, \(K_{c1} = \frac{k_f}{k_r} = \frac{2.4 \times 10^{-2}}{6.0 \times 10^{-4}} = 40.0\,\mathrm{L\,mol^{-1}}\). The target equation is obtained by reversing the original equation and multiplying all stoichiometric coefficients by \(1/2\). Therefore:</p>
+        <div class="math-block">
+          \[K_{c2} = \left(\frac{1}{K_{c1}}\right)^{1/2} = \frac{1}{\sqrt{40.0}} = 0.158\,\mathrm{mol^{1/2}\,L^{-1/2}}\]
+        </div>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="q-meta">Question 2 | Numerical Value (Round to 2 decimal places) | Syllabus Items 1, 3</div>
+      <p>At \(300\,\mathrm{K}\) and a total equilibrium pressure of \(1.00\,\mathrm{bar}\), the gas-phase dissociation \(\mathrm{N_2O_4(g)} \rightleftharpoons 2\mathrm{NO_2(g)}\) produces an equilibrium mixture with a vapour density (relative to \(\mathrm{H_2}\)) of \(36.8\). Calculate \(K_p\) in \(\mathrm{bar}\) (round to two decimal places). (Atomic masses: \(\mathrm{N} = 14.0\), \(\mathrm{O} = 16.0\,\mathrm{g\,mol^{-1}}\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(0.27\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(M_{\mathrm{N_2O_4}} = 2(14.0) + 4(16.0) = 92.0\,\mathrm{g\,mol^{-1}}\), and \(M_{\mathrm{mix}} = 2 \times 36.8 = 73.6\,\mathrm{g\,mol^{-1}}\). For \(n = 2\) product moles per mole dissociated:</p>
+        <div class="math-block">
+          \[\alpha = \frac{92.0}{73.6} - 1 = 1.25 - 1 = 0.25\]
+        </div>
+        <p>With \(1\,\mathrm{mol}\) initial \(\mathrm{N_2O_4}\), equilibrium moles are \(1-\alpha\) of \(\mathrm{N_2O_4}\) and \(2\alpha\) of \(\mathrm{NO_2}\) (total \(1+\alpha\)):</p>
+        <div class="math-block">
+          \[K_p = \frac{4\alpha^2 P}{1 - \alpha^2} = \frac{4(0.25)^2 (1.00)}{1 - (0.25)^2} = \frac{0.25}{0.9375} = 0.2667\,\mathrm{bar} \approx 0.27\,\mathrm{bar}\]
+        </div>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 3 | Multiple-Correct | Syllabus Item 2</div>
+      <p>Which of the following statements regarding \(\Delta_r G\) and \(\Delta_r G^\ominus\) for a chemical reaction at constant temperature and pressure are <strong>correct</strong>?</p>
+      <ul class="options-list">
+        <li>(A) If \(\Delta_r G^\ominus &lt; 0\), the reaction must proceed spontaneously in the forward direction for any initial composition.</li>
+        <li>(B) At chemical equilibrium, \(\Delta_r G = 0\) regardless of whether \(\Delta_r G^\ominus\) is positive, negative, or zero.</li>
+        <li>(C) Doubling all stoichiometric coefficients in a balanced chemical equation doubles \(\Delta_r G^\ominus\) and squares the thermodynamic equilibrium constant \(K\).</li>
+        <li>(D) A reaction with \(\Delta_r G^\ominus &gt; 0\) can still proceed spontaneously in the forward direction if the reaction quotient \(Q\) satisfies \(Q &lt; K\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>(A) is false:</strong> Spontaneity at a given composition depends on \(\Delta_r G = \Delta_r G^\ominus + RT \ln Q\). Even if \(\Delta_r G^\ominus &lt; 0\), if \(Q &gt; K\), then \(\Delta_r G &gt; 0\) and the reverse reaction is spontaneous.</li>
+          <li><strong>(B) is true:</strong> Equilibrium is the minimum of \(G(\xi)\), so \(\Delta_r G = 0\) always at equilibrium.</li>
+          <li><strong>(C) is true:</strong> \(\Delta_r G^\ominus\) is an extensive molar quantity per extent of reaction; doubling coefficients gives \(2\Delta_r G^\ominus = -RT \ln(K^2)\).</li>
+          <li><strong>(D) is true:</strong> Since \(\Delta_r G = RT \ln(Q/K)\), any state with \(Q &lt; K\) has \(\Delta_r G &lt; 0\) and shifts forward, even when \(K &lt; 1\) (\(\Delta_r G^\ominus &gt; 0\)).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="q-meta">Question 4 | Numerical Value (Round to 2 decimal places) | Syllabus Items 2, 3</div>
+      <p>At \(500\,\mathrm{K}\), the standard reaction Gibbs energy for \(\mathrm{A(g)} \rightleftharpoons 2\mathrm{B(g)}\) is \(\Delta_r G^\ominus = -5.744\,\mathrm{kJ\,mol^{-1}}\) (standard state \(P^\ominus = 1\,\mathrm{bar}\)). Calculate \(\Delta_r G\) in \(\mathrm{kJ\,mol^{-1}}\) for a mixture at \(500\,\mathrm{K}\) with \(P_{\mathrm{A}} = 2.0\,\mathrm{bar}\) and \(P_{\mathrm{B}} = 4.0\,\mathrm{bar}\). (Use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\), \(\ln 2 = 0.693\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(2.90\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The reaction quotient is \(Q_p = \frac{(P_{\mathrm{B}}/P^\ominus)^2}{(P_{\mathrm{A}}/P^\ominus)} = \frac{4.0^2}{2.0} = 8.0\). Thus \(\ln Q_p = \ln(2^3) = 3 \times 0.693 = 2.079\).</p>
+        <div class="math-block">
+          \[\Delta_r G = \Delta_r G^\ominus + RT \ln Q_p = -5.744 + \frac{8.314 \times 500 \times 2.079}{1000} = -5.744 + 8.642 = +2.90\,\mathrm{kJ\,mol^{-1}}\]
+        </div>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 5 | Multiple-Correct | Syllabus Item 3</div>
+      <p>Consider the equilibrium \(\mathrm{CaCO_3(s)} \rightleftharpoons \mathrm{CaO(s)} + \mathrm{CO_2(g)}\) (\(\Delta_r H^\ominus = +178\,\mathrm{kJ\,mol^{-1}}\)) established in a cylinder fitted with a movable piston at \(1100\,\mathrm{K}\), with all three phases present. Which of the following actions will increase the equilibrium number of moles of \(\mathrm{CO_2(g)}\)?</p>
+      <ul class="options-list">
+        <li>(A) Adding more solid \(\mathrm{CaCO_3}\) at constant temperature and volume.</li>
+        <li>(B) Injecting helium gas at constant temperature and constant total pressure.</li>
+        <li>(C) Injecting helium gas at constant temperature and constant volume.</li>
+        <li>(D) Increasing the temperature while keeping the volume constant.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Here \(K_p = P_{\mathrm{CO_2}}\).</p>
+        <ul>
+          <li><strong>(A) False:</strong> Pure solids have unit activity; adding \(\mathrm{CaCO_3(s)}\) does not alter \(Q_p = P_{\mathrm{CO_2}}\).</li>
+          <li><strong>(B) True:</strong> Adding He at constant total pressure expands the volume, lowering \(P_{\mathrm{CO_2}}\) below \(K_p\). More \(\mathrm{CaCO_3}\) decomposes to restore \(P_{\mathrm{CO_2}} = K_p\), increasing \(n_{\mathrm{CO_2}}\).</li>
+          <li><strong>(C) False:</strong> At constant \(V\) and \(T\), \(P_{\mathrm{CO_2}}\) is unchanged, so no shift occurs.</li>
+          <li><strong>(D) True:</strong> Because \(\Delta_r H^\ominus &gt; 0\), raising \(T\) increases \(K_p\) (and \(K_c\)), shifting the equilibrium forward and increasing \(n_{\mathrm{CO_2}}\).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 6 | Numerical Value (Nearest integer) | Syllabus Item 3</div>
+      <p>The equilibrium constant \(K_p\) of an endothermic reaction doubles when the temperature is raised from \(300\,\mathrm{K}\) to \(310\,\mathrm{K}\). Assuming \(\Delta_r H^\ominus\) is independent of temperature over this interval, calculate \(\Delta_r H^\ominus\) in \(\mathrm{kJ\,mol^{-1}}\) (round to the nearest integer). (Use \(R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}\), \(\ln 2 = 0.693\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(54\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Using the integrated van 't Hoff equation:</p>
+        <div class="math-block">
+          \[\ln\left(\frac{K_2}{K_1}\right) = \frac{\Delta_r H^\ominus}{R}\left(\frac{T_2 - T_1}{T_1 T_2}\right) \implies 0.693 = \frac{\Delta_r H^\ominus}{8.314}\left(\frac{10}{300 \times 310}\right)\]
+        </div>
+        <div class="math-block">
+          \[\Delta_r H^\ominus = \frac{0.693 \times 8.314 \times 93\,000}{10} = 53\,583\,\mathrm{J\,mol^{-1}} \approx 54\,\mathrm{kJ\,mol^{-1}}\]
+        </div>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="q-meta">Question 7 | Single-Correct | Syllabus Item 3</div>
+      <p>Two solid–gas equilibria are simultaneously established in an evacuated rigid vessel at \(1000\,\mathrm{K}\):</p>
+      <div class="math-block">
+        \[(1)\ \mathrm{A(s)} \rightleftharpoons \mathrm{B(s)} + \mathrm{CO_2(g)}, \quad K_{p1} = 0.40\,\mathrm{bar} \qquad (2)\ \mathrm{C(s)} + \mathrm{CO_2(g)} \rightleftharpoons 2\mathrm{CO(g)}, \quad K_{p2} = 1.60\,\mathrm{bar}\]
+      </div>
+      <p>Assuming all solids remain in excess at equilibrium, what is the total pressure inside the vessel at equilibrium?</p>
+      <ul class="options-list">
+        <li>(A) \(0.80\,\mathrm{bar}\)</li>
+        <li>(B) \(1.20\,\mathrm{bar}\)</li>
+        <li>(C) \(1.60\,\mathrm{bar}\)</li>
+        <li>(D) \(2.00\,\mathrm{bar}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(1.20\,\mathrm{bar}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Because solid \(\mathrm{A}\) and \(\mathrm{B}\) are both present at equilibrium, reaction (1) fixes \(P_{\mathrm{CO_2}} = K_{p1} = 0.40\,\mathrm{bar}\). Substituting this into reaction (2):</p>
+        <div class="math-block">
+          \[K_{p2} = \frac{P_{\mathrm{CO}}^2}{P_{\mathrm{CO_2}}} \implies P_{\mathrm{CO}}^2 = 1.60 \times 0.40 = 0.64 \implies P_{\mathrm{CO}} = 0.80\,\mathrm{bar}\]
+        </div>
+        <p>Total pressure \(P_{\mathrm{total}} = P_{\mathrm{CO_2}} + P_{\mathrm{CO}} = 0.40 + 0.80 = 1.20\,\mathrm{bar}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 8 | Numerical Value (Round to 2 decimal places) | Syllabus Item 4</div>
+      <p>The solubility product of \(\mathrm{Ag_2CrO_4}\) at \(25\,^\circ\mathrm{C}\) is \(K_{sp} = 1.1 \times 10^{-12}\). If the molar solubility of \(\mathrm{Ag_2CrO_4}\) in \(0.10\,\mathrm{M}\) aqueous \(\mathrm{AgNO_3}\) is expressed as \(x \times 10^{-10}\,\mathrm{mol\,L^{-1}}\), find \(x\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1.10\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(s\) be the molar solubility of \(\mathrm{Ag_2CrO_4}\). Then \([\mathrm{Ag^+}] = 0.10 + 2s\) and \([\mathrm{CrO_4^{2-}}] = s\). Assuming \(2s \ll 0.10\):</p>
+        <div class="math-block">
+          \[K_{sp} = [\mathrm{Ag^+}]^2 [\mathrm{CrO_4^{2-}}] \approx (0.10)^2 s = 1.1 \times 10^{-12} \implies s = 1.10 \times 10^{-10}\,\mathrm{mol\,L^{-1}}\]
+        </div>
+        <p>Checking the assumption: \(2s = 2.2 \times 10^{-10} \ll 0.10\), so the approximation is exact. Hence \(x = 1.10\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 9 | Single-Correct | Syllabus Item 4</div>
+      <p>A sparingly soluble salt \(\mathrm{MA}\) (\(K_{sp} = 2.0 \times 10^{-10}\)) is the salt of a weak monoprotic acid \(\mathrm{HA}\) (\(K_a = 1.0 \times 10^{-5}\)). What is the molar solubility of \(\mathrm{MA}\) in an aqueous solution buffered at \(\mathrm{pH} = 4.00\)?</p>
+      <ul class="options-list">
+        <li>(A) \(1.41 \times 10^{-5}\,\mathrm{mol\,L^{-1}}\)</li>
+        <li>(B) \(4.47 \times 10^{-5}\,\mathrm{mol\,L^{-1}}\)</li>
+        <li>(C) \(4.69 \times 10^{-5}\,\mathrm{mol\,L^{-1}}\)</li>
+        <li>(D) \(2.00 \times 10^{-6}\,\mathrm{mol\,L^{-1}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(4.69 \times 10^{-5}\,\mathrm{mol\,L^{-1}}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> At \(\mathrm{pH} = 4.00\), \([\mathrm{H^+}] = 1.0 \times 10^{-4}\,\mathrm{M}\). By mass balance, \(s = [\mathrm{M^+}] = [\mathrm{A^-}] + [\mathrm{HA}] = [\mathrm{A^-}]\left(1 + \frac{[\mathrm{H^+}]}{K_a}\right) = [\mathrm{A^-}]\left(1 + \frac{10^{-4}}{10^{-5}}\right) = 11[\mathrm{A^-}]\).</p>
+        <div class="math-block">
+          \[K_{sp} = [\mathrm{M^+}][\mathrm{A^-}] = s\left(\frac{s}{11}\right) \implies s = \sqrt{11 \times 2.0 \times 10^{-10}} = \sqrt{22 \times 10^{-10}} = 4.69 \times 10^{-5}\,\mathrm{mol\,L^{-1}}\]
+        </div>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 10 | Numerical Value (Round to 2 decimal places) | Syllabus Item 4</div>
+      <p>Equal volumes (\(100\,\mathrm{mL}\) each) of \(0.10\,\mathrm{M}\) \(\mathrm{CH_3COOH}\) (\(K_a = 1.8 \times 10^{-5}\)) and \(0.050\,\mathrm{M}\) \(\mathrm{HCl}\) are mixed at \(25\,^\circ\mathrm{C}\). Calculate the \(\mathrm{pH}\) of the resulting solution (round to two decimal places). (Use \(\log_{10} 2 = 0.301\)).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1.60\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Total volume doubles to \(200\,\mathrm{mL}\), so initial analytical concentrations are \([\mathrm{CH_3COOH}]_0 = 0.050\,\mathrm{M}\) and \([\mathrm{HCl}]_0 = 0.025\,\mathrm{M}\). Due to the common ion effect of \(\mathrm{H^+}\) from \(\mathrm{HCl}\):</p>
+        <div class="math-block">
+          \[[\mathrm{CH_3COO^-}] \approx \frac{K_a [\mathrm{CH_3COOH}]}{[\mathrm{H^+}]} = \frac{1.8 \times 10^{-5} \times 0.050}{0.025} = 3.6 \times 10^{-5}\,\mathrm{M}\]
+        </div>
+        <p>Since \(3.6 \times 10^{-5}\,\mathrm{M} \ll 0.025\,\mathrm{M}\), \([\mathrm{H^+}] = 0.025\,\mathrm{M} = 2.5 \times 10^{-2}\,\mathrm{M}\), and:</p>
+        <div class="math-block">
+          \[\mathrm{pH} = -\log_{10}(0.025) = \log_{10}(40) = 1 + 2\log_{10} 2 = 1.60\]
+        </div>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="q-meta">Question 11 | Multiple-Correct | Syllabus Item 4</div>
+      <p>Which of the following statements regarding aqueous buffer solutions are <strong>correct</strong>?</p>
+      <ul class="options-list">
+        <li>(A) Mixing \(100\,\mathrm{mL}\) of \(0.20\,\mathrm{M}\) \(\mathrm{CH_3COOH}\) with \(100\,\mathrm{mL}\) of \(0.10\,\mathrm{M}\) \(\mathrm{NaOH}\) produces an acidic buffer at its maximum buffer capacity for that total acetate concentration.</li>
+        <li>(B) Mixing \(100\,\mathrm{mL}\) of \(0.10\,\mathrm{M}\) \(\mathrm{NH_3}\) with \(100\,\mathrm{mL}\) of \(0.10\,\mathrm{M}\) \(\mathrm{HCl}\) produces a basic buffer.</li>
+        <li>(C) Diluting a \(0.10\,\mathrm{M}\) \(\mathrm{CH_3COOH} / 0.10\,\mathrm{M}\) \(\mathrm{CH_3COONa}\) buffer with an equal volume of pure water leaves its \(\mathrm{pH}\) practically unchanged, but halves its buffer capacity.</li>
+        <li>(D) A buffer solution is effective over any \(\mathrm{pH}\) range regardless of the \(\mathrm{p}K_a\) of the weak acid used.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li><strong>(A) True:</strong> \(20\,\mathrm{mmol}\) \(\mathrm{CH_3COOH}\) + \(10\,\mathrm{mmol}\) \(\mathrm{NaOH}\) leaves \(10\,\mathrm{mmol}\) \(\mathrm{CH_3COOH}\) and \(10\,\mathrm{mmol}\) \(\mathrm{CH_3COONa}\). Since \([\mathrm{HA}] = [\mathrm{A^-}]\), \(\mathrm{pH} = \mathrm{p}K_a\) and buffer capacity \(\beta\) is maximum.</li>
+          <li><strong>(B) False:</strong> Equimolar \(\mathrm{NH_3}\) and \(\mathrm{HCl}\) react completely to form \(\mathrm{NH_4Cl}\) (a hydrolyzing salt, not a buffer).</li>
+          <li><strong>(C) True:</strong> The ratio \([\mathrm{A^-}]/[\mathrm{HA}]\) is unchanged by moderate dilution, so \(\mathrm{pH}\) stays constant, while total concentration \(C\) halves, halving \(\beta = 0.576\,C\).</li>
+          <li><strong>(D) False:</strong> Buffers are effective only within \(\mathrm{pH} \approx \mathrm{p}K_a \pm 1\).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="4,5">
+      <div class="q-meta">Question 12 | Single-Correct | Syllabus Items 4, 5</div>
+      <p>Given the acid dissociation constants in water at \(25\,^\circ\mathrm{C}\): \(\mathrm{HF}\) (\(K_a = 6.8 \times 10^{-4}\)), \(\mathrm{HCOOH}\) (\(K_a = 1.8 \times 10^{-4}\)), \(\mathrm{HNO_2}\) (\(K_a = 4.5 \times 10^{-4}\)), and \(\mathrm{HCN}\) (\(K_a = 6.2 \times 10^{-10}\)). Which of the following orders correctly represents increasing Brønsted base strength of their conjugate bases?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{CN^-} &lt; \mathrm{HCOO^-} &lt; \mathrm{NO_2^-} &lt; \mathrm{F^-}\)</li>
+        <li>(B) \(\mathrm{F^-} &lt; \mathrm{NO_2^-} &lt; \mathrm{HCOO^-} &lt; \mathrm{CN^-}\)</li>
+        <li>(C) \(\mathrm{NO_2^-} &lt; \mathrm{F^-} &lt; \mathrm{HCOO^-} &lt; \mathrm{CN^-}\)</li>
+        <li>(D) \(\mathrm{F^-} &lt; \mathrm{HCOO^-} &lt; \mathrm{NO_2^-} &lt; \mathrm{CN^-}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\mathrm{F^-} &lt; \mathrm{NO_2^-} &lt; \mathrm{HCOO^-} &lt; \mathrm{CN^-}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Acid strength order is \(\mathrm{HF}\ (6.8 \times 10^{-4}) &gt; \mathrm{HNO_2}\ (4.5 \times 10^{-4}) &gt; \mathrm{HCOOH}\ (1.8 \times 10^{-4}) &gt; \mathrm{HCN}\ (6.2 \times 10^{-10})\). Because \(K_b = K_w / K_a\), conjugate base strength follows the exact reverse order: \(\mathrm{F^-} &lt; \mathrm{NO_2^-} &lt; \mathrm{HCOO^-} &lt; \mathrm{CN^-}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="5">
+      <div class="q-meta">Question 13 | Multiple-Correct | Syllabus Item 5</div>
+      <p>Which of the following species can act as a <strong>Lewis acid</strong>?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{BCl_3}\)</li>
+        <li>(B) \(\mathrm{CO_2}\)</li>
+        <li>(C) \(\mathrm{NH_3}\)</li>
+        <li>(D) \(\mathrm{Al^{3+}}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(\mathrm{BCl_3}\) has an incomplete octet on boron (electron-pair acceptor); \(\mathrm{CO_2}\) has a polar \(\mathrm{C=O}\) double bond with an electrophilic carbon that accepts a lone pair from \(\mathrm{OH^-}\) to form \(\mathrm{HCO_3^-}\); \(\mathrm{Al^{3+}}\) is a small, highly charged cation with vacant orbitals that accepts lone pairs from \(\mathrm{H_2O}\) to form \([\mathrm{Al(H_2O)_6}]^{3+}\). By contrast, \(\mathrm{NH_3}\) has a lone pair on nitrogen and acts as a Lewis base.</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="q-meta">Question 14 | Single-Correct | Syllabus Item 6</div>
+      <p>Consider \(0.10\,\mathrm{M}\) aqueous solutions of four salts at \(25\,^\circ\mathrm{C}\): (I) \(\mathrm{NH_4Cl}\), (II) \(\mathrm{NaCl}\), (III) \(\mathrm{CH_3COONH_4}\), and (IV) \(\mathrm{CH_3COONa}\). Given \(K_a(\mathrm{CH_3COOH}) = 1.8 \times 10^{-5}\) and \(K_b(\mathrm{NH_3}) = 1.8 \times 10^{-5}\), what is the correct order of \(\mathrm{pH}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(\mathrm{I} &lt; \mathrm{III} &lt; \mathrm{II} &lt; \mathrm{IV}\)</li>
+        <li>(B) \(\mathrm{I} &lt; \mathrm{II} = \mathrm{III} &lt; \mathrm{IV}\)</li>
+        <li>(C) \(\mathrm{IV} &lt; \mathrm{II} = \mathrm{III} &lt; \mathrm{I}\)</li>
+        <li>(D) \(\mathrm{III} &lt; \mathrm{I} &lt; \mathrm{II} &lt; \mathrm{IV}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(\mathrm{I} &lt; \mathrm{II} = \mathrm{III} &lt; \mathrm{IV}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(\mathrm{NH_4Cl}\) (strong acid + weak base) undergoes cationic hydrolysis, giving \(\mathrm{pH} &lt; 7\). \(\mathrm{NaCl}\) does not hydrolyze, so \(\mathrm{pH} = 7.00\). For \(\mathrm{CH_3COONH_4}\), \(\mathrm{p}K_a = \mathrm{p}K_b\), so \(\mathrm{pH} = 7 + \frac{1}{2}(\mathrm{p}K_a - \mathrm{p}K_b) = 7.00\). \(\mathrm{CH_3COONa}\) (weak acid + strong base) undergoes anionic hydrolysis, giving \(\mathrm{pH} &gt; 7\). Hence \(\mathrm{I} &lt; \mathrm{II} = \mathrm{III} &lt; \mathrm{IV}\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="6">
+      <div class="q-meta">Question 15 | Numerical Value (Round to 2 decimal places) | Syllabus Item 6</div>
+      <p>Calculate the \(\mathrm{pH}\) of a \(0.050\,\mathrm{M}\) aqueous solution of \(\mathrm{NaCN}\) at \(25\,^\circ\mathrm{C}\). Given \(K_a(\mathrm{HCN}) = 5.0 \times 10^{-10}\) and \(K_w = 1.0 \times 10^{-14}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(11.00\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(\mathrm{CN^-}\) undergoes anionic hydrolysis: \(\mathrm{CN^-} + \mathrm{H_2O} \rightleftharpoons \mathrm{HCN} + \mathrm{OH^-}\).</p>
+        <div class="math-block">
+          \[K_h = \frac{K_w}{K_a} = \frac{1.0 \times 10^{-14}}{5.0 \times 10^{-10}} = 2.0 \times 10^{-5}\]
+        </div>
+        <p>Assuming \(h \ll 1\):</p>
+        <div class="math-block">
+          \[[\mathrm{OH^-}] = \sqrt{K_h c} = \sqrt{(2.0 \times 10^{-5})(0.050)} = \sqrt{1.0 \times 10^{-6}} = 1.0 \times 10^{-3}\,\mathrm{M}\]
+        </div>
+        <p>Check: \(h = 1.0 \times 10^{-3} / 0.050 = 0.020\) (\(2\% \ll 1\), valid). Thus \(\mathrm{pOH} = 3.00\) and \(\mathrm{pH} = 14.00 - 3.00 = 11.00\).</p>
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="4,5,6">
+      <div class="q-meta">Question 16 | Matching | Syllabus Items 4, 5, 6</div>
+      <p>Match each \(0.10\,\mathrm{M}\) aqueous system in <strong>Column I</strong> with its governing \(\mathrm{pH}\) expression at \(25\,^\circ\mathrm{C}\) in <strong>Column II</strong>:</p>
+      <table>
+        <thead>
+          <tr><th>Column I (Aqueous System)</th><th>Column II (Governing \(\mathrm{pH}\) Expression)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>(P) \(\mathrm{NaHCO_3}\)</td><td>(1) \(\mathrm{pH} = 7 + \frac{1}{2}(\mathrm{p}K_a + \log_{10} c)\)</td></tr>
+          <tr><td>(Q) \(\mathrm{NH_4NO_3}\)</td><td>(2) \(\mathrm{pH} = \mathrm{p}K_a\)</td></tr>
+          <tr><td>(R) Equimolar \(\mathrm{CH_3COOH} + \mathrm{CH_3COONa}\)</td><td>(3) \(\mathrm{pH} = \frac{1}{2}(\mathrm{p}K_{a1} + \mathrm{p}K_{a2})\)</td></tr>
+          <tr><td>(S) \(\mathrm{KCN}\)</td><td>(4) \(\mathrm{pH} = 7 - \frac{1}{2}(\mathrm{p}K_b + \log_{10} c)\)</td></tr>
+        </tbody>
+      </table>
+      <ul class="options-list">
+        <li>(A) P–3, Q–4, R–2, S–1</li>
+        <li>(B) P–1, Q–4, R–2, S–3</li>
+        <li>(C) P–3, Q–1, R–2, S–4</li>
+        <li>(D) P–4, Q–3, R–1, S–2</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) P–3, Q–4, R–2, S–1</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> \(\mathrm{NaHCO_3}\) is an amphiprotic salt, so \(\mathrm{pH} \approx \frac{1}{2}(\mathrm{p}K_{a1} + \mathrm{p}K_{a2})\) (P–3). \(\mathrm{NH_4NO_3}\) is a strong acid–weak base salt undergoing cationic hydrolysis (Q–4). Equimolar \(\mathrm{CH_3COOH} + \mathrm{CH_3COONa}\) is an acidic buffer with \([\mathrm{A^-}]/[\mathrm{HA}] = 1\), so \(\mathrm{pH} = \mathrm{p}K_a\) (R–2). \(\mathrm{KCN}\) is a weak acid–strong base salt undergoing anionic hydrolysis (S–1).</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="pitfall-box">
+    <h2>5. Common Pitfalls and Concise Revision Recap</h2>
+    <ul>
+      <li><strong>Confusing \(\Delta_r G\) with \(\Delta_r G^\ominus\):</strong> \(\Delta_r G^\ominus\) only tells you whether \(K &gt; 1\) or \(K &lt; 1\) at standard state; actual reaction direction at any moment is governed by \(\Delta_r G = RT \ln(Q/K)\).</li>
+      <li><strong>Inert Gas Addition Trap:</strong> Adding an inert gas at <em>constant volume</em> never shifts a gas-phase equilibrium. Only adding it at <em>constant total pressure</em> expands the volume and shifts toward more gas moles (\(\Delta n_g &gt; 0\)).</li>
+      <li><strong>Comparing \(K_{sp}\) Directly:</strong> Never compare \(K_{sp}\) values directly to rank solubilities or precipitation order unless the salts have identical cation-to-anion stoichiometry.</li>
+      <li><strong>Blindly Using \(10^{-8}\,\mathrm{M}\) Acid \(\implies \mathrm{pH} = 8\):</strong> Always include water autoionization via charge balance when \(c_a \lesssim 10^{-6}\,\mathrm{M}\).</li>
+      <li><strong>Hydrolysis Shortcut \(h \approx \sqrt{K_h}\):</strong> For weak acid–weak base salts where \(K_h\) is not small (e.g., \(\mathrm{NH_4CN}\)), solve \(\frac{h}{1-h} = \sqrt{K_h}\) instead.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching Section</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Law of mass action, dynamic equilibrium, active mass</td>
+          <td>Section 2.1</td>
+          <td>Q1, Q2</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Significance of \(\Delta G\) and \(\Delta G^\ominus\)</td>
+          <td>Section 2.2</td>
+          <td>Q3, Q4</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Equilibrium constants (\(K_p, K_c\)) and reaction quotient</td>
+          <td>Section 2.3</td>
+          <td>Q2, Q4, Q7</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Le Chatelier's principle (concentration, pressure, temperature)</td>
+          <td>Section 2.4</td>
+          <td>Q5, Q6</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Solubility product (\(K_{sp}\)) and its applications</td>
+          <td>Section 2.5</td>
+          <td>Q8, Q9</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Common ion effect</td>
+          <td>Section 2.6</td>
+          <td>Q8, Q10</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>pH scale, water autoionization, exact charge balance</td>
+          <td>Section 2.7</td>
+          <td>Q10, Q12, Q16</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Buffer solutions and buffer capacity</td>
+          <td>Section 2.8</td>
+          <td>Q11, Q16</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Acids and bases: Brønsted–Lowry concept</td>
+          <td>Section 2.9</td>
+          <td>Q12, Q16</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Acids and bases: Lewis concept</td>
+          <td>Section 2.9</td>
+          <td>Q13</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Hydrolysis of salts</td>
+          <td>Section 2.10</td>
+          <td>Q14, Q15, Q16</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wave Optics — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 0 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #1E3A8A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 32px 0 16px 0;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      color: #0F172A;
+      margin: 22px 0 10px 0;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      color: #0D9488;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .objectives-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .note-box {
+      background-color: #FEFCE8;
+      border-left: 4px solid #CA8A04;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .example-card {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0D9488;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .q-options {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 10px 0 14px 0;
+    }
+
+    .q-options li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #065F46;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .svg-wrap {
+      margin: 18px auto;
+      padding: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .pitfalls-box {
+      background-color: #FFF1F2;
+      border: 1px solid #FECDD3;
+      border-left: 4px solid #E11D48;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .recap-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid #16A34A;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      body {
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.5;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      h2 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      .example-card,
+      .question-card,
+      .svg-wrap,
+      .formula-box,
+      .note-box,
+      .objectives-box,
+      .pitfalls-box,
+      .recap-box {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Advanced Physics Tutorial</div>
+      <h1>Wave Optics</h1>
+      <p><strong>Scope:</strong> Huygens' principle, interference limited to Young's double slit experiment (YDSE), diffraction due to a single slit, polarization of light and plane-polarized light, Brewster's law, and Polaroids.</p>
+    </header>
+
+    <section class="objectives-box">
+      <h3>Learning Objectives and Overview</h3>
+      <p>Geometric (ray) optics treats light as traveling in straight lines, which works well when obstacles and apertures are much larger than the wavelength of light. When apertures, slits, or obstacles have dimensions comparable to the wavelength \(\lambda\) (typically \(400\text{–}700\,\mathrm{nm}\) for visible light), light exhibits wave phenomena: <strong>interference</strong> and <strong>diffraction</strong>. Furthermore, <strong>polarization</strong> demonstrates that light is a <em>transverse</em> electromagnetic wave.</p>
+      <ul>
+        <li>Construct wavefronts using Huygens' principle and derive the laws of reflection and refraction.</li>
+        <li>Analyze coherent superposition and fringe formation in Young's double slit experiment, including slab insertion, oblique incidence, medium immersion, and bichromatic light.</li>
+        <li>Determine angular positions of minima, central maximum width, and intensity profiles in single-slit Fraunhofer diffraction.</li>
+        <li>Distinguish unpolarized from plane-polarized light, apply Brewster's law for polarization by reflection, and solve multi-polaroid problems using Malus's law.</li>
+      </ul>
+    </section>
+
+    <h2>Core Concepts and Principles</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1. Huygens' Principle and Wavefronts</h3>
+      <p>A <strong>wavefront</strong> is the locus of all points in a medium that vibrate in the same phase at a given instant. Because energy propagates outward along the direction of wave motion, <strong>light rays are always perpendicular to the wavefronts</strong> in an isotropic medium.</p>
+      <ul>
+        <li><strong>Spherical wavefront:</strong> Produced by a point source in a uniform three-dimensional medium. Amplitude decreases as \(1/r\) and intensity as \(1/r^2\).</li>
+        <li><strong>Cylindrical wavefront:</strong> Produced by a linear (slit) source. Amplitude decreases as \(1/\sqrt{r}\) and intensity as \(1/r\).</li>
+        <li><strong>Plane wavefront:</strong> A small portion of a spherical or cylindrical wavefront at a very large distance from the source. Amplitude and intensity remain uniform.</li>
+      </ul>
+
+      <h4>Huygens' Construction</h4>
+      <p>Christian Huygens proposed a geometric rule to determine the new position of a wavefront at a later time \(t + \Delta t\):</p>
+      <ol>
+        <li>Every point on a given primary wavefront acts as a source of secondary disturbances called <strong>secondary wavelets</strong>, which spread out in all directions with the speed of light \(v\) in that medium.</li>
+        <li>The new wavefront at time \(t + \Delta t\) is the <strong>forward tangential envelope</strong> touching all these secondary spherical wavelets of radius \(v \Delta t\).</li>
+      </ol>
+      <p><em>Limitation &amp; refinement:</em> Huygens' original construction could not explain why a backward-traveling wavefront is absent. Later, Fresnel and Kirchhoff showed that the amplitude of a secondary wavelet is proportional to an obliquity factor \((1 + \cos\theta)/2\), where \(\theta\) is the angle with the forward normal; for the backward direction (\(\theta = 180^\circ\)), this factor vanishes.</p>
+
+      <h4>Laws of Reflection and Refraction from Huygens' Principle</h4>
+      <p>Consider a plane wavefront \(AB\) incident at angle \(i\) on a plane interface separating medium 1 (speed \(v_1\), refractive index \(\mu_1\)) and medium 2 (speed \(v_2\), refractive index \(\mu_2\)). Let \(\Delta t\) be the time taken for the disturbance at \(B\) to reach the interface at \(C\), so \(BC = v_1 \Delta t\).</p>
+      <ul>
+        <li><strong>Reflection:</strong> During the same time \(\Delta t\), the secondary wavelet from \(A\) travels a distance \(AD = v_1 \Delta t\) back into medium 1. Drawing the tangent \(CD\) from \(C\) to this wavelet gives the reflected wavefront. In right triangles \(\triangle ABC\) and \(\triangle ADC\), \(AC\) is common and \(BC = AD = v_1 \Delta t\), so \(\angle i = \angle r\).</li>
+        <li><strong>Refraction (Snell's Law):</strong> During time \(\Delta t\), the secondary wavelet from \(A\) enters medium 2 and travels a distance \(AE = v_2 \Delta t\). The tangent \(CE\) forms the refracted wavefront at angle \(r\) to the interface. From \(\triangle ABC\) and \(\triangle AEC\):</li>
+      </ul>
+      <div class="formula-box">
+        \[\sin i = \frac{BC}{AC} = \frac{v_1 \Delta t}{AC}, \qquad \sin r = \frac{AE}{AC} = \frac{v_2 \Delta t}{AC} \implies \frac{\sin i}{\sin r} = \frac{v_1}{v_2} = \frac{\mu_2}{\mu_1}\]
+      </div>
+      <p>Because wave crests must cross the boundary continuously without piling up, the <strong>frequency \(f\) remains unchanged</strong> across the interface. Since \(v = f\lambda\) and \(v = c/\mu\), the wavelength changes according to:</p>
+      <div class="formula-box">
+        \[\mu_1 \lambda_1 = \mu_2 \lambda_2 \implies \lambda_2 = \frac{\mu_1}{\mu_2}\lambda_1\]
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Huygens construction for refraction at a plane interface">
+          <rect x="0" y="0" width="640" height="140" fill="#F8FAFC"/>
+          <rect x="0" y="140" width="640" height="130" fill="#EFF6FF"/>
+          <line x1="20" y1="140" x2="620" y2="140" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="515" y="128" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">Medium 1 (v₁, μ₁)</text>
+          <text x="515" y="160" font-family="sans-serif" font-size="13" fill="#1D4ED8" font-weight="bold">Medium 2 (v₂, μ₂)</text>
+
+          <!-- Normals -->
+          <line x1="180" y1="30" x2="180" y2="250" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <line x1="420" y1="30" x2="420" y2="250" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+          <!-- Incident rays -->
+          <line x1="90" y1="35" x2="180" y2="140" stroke="#2563EB" stroke-width="2"/>
+          <line x1="330" y1="35" x2="420" y2="140" stroke="#2563EB" stroke-width="2"/>
+          <!-- Incident wavefront AB -->
+          <line x1="180" y1="140" x2="365" y2="75" stroke="#0D9488" stroke-width="3"/>
+          <circle cx="180" cy="140" r="3.5" fill="#1E293B"/>
+          <circle cx="365" cy="75" r="3.5" fill="#1E293B"/>
+          <circle cx="420" cy="140" r="3.5" fill="#1E293B"/>
+          <text x="165" y="135" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">A</text>
+          <text x="372" y="72" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">B</text>
+          <text x="428" y="135" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">C</text>
+
+          <!-- Secondary wavelet from A in Medium 2 -->
+          <path d="M 105 140 A 75 75 0 0 0 255 140" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <!-- Refracted wavefront CE -->
+          <line x1="420" y1="140" x2="204" y2="211" stroke="#0D9488" stroke-width="3"/>
+          <circle cx="204" cy="211" r="3.5" fill="#1E293B"/>
+          <text x="192" y="228" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">E</text>
+
+          <!-- Refracted rays -->
+          <line x1="180" y1="140" x2="218" y2="255" stroke="#2563EB" stroke-width="2"/>
+          <line x1="420" y1="140" x2="458" y2="255" stroke="#2563EB" stroke-width="2"/>
+
+          <!-- Labels for distances and angles -->
+          <text x="398" y="108" font-family="sans-serif" font-size="12" fill="#2563EB">v₁Δt</text>
+          <text x="148" y="185" font-family="sans-serif" font-size="12" fill="#0D9488">v₂Δt</text>
+          <text x="155" y="100" font-family="sans-serif" font-size="13" fill="#1E293B">i</text>
+          <text x="186" y="180" font-family="sans-serif" font-size="13" fill="#1E293B">r</text>
+        </svg>
+        <div class="svg-caption">Huygens' construction for refraction: wavefront AB advances to CE in time Δt while secondary wavelet from A expands to radius v₂Δt.</div>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-2" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>2. Interference of Light and Young's Double Slit Experiment (YDSE)</h3>
+      <p>When two light waves of the same frequency overlap in space, the resultant electric field is the vector sum \(\vec{E} = \vec{E}_1 + \vec{E}_2\) (superposition principle). For <strong>sustained interference</strong> (stationary bright and dark fringes), the two sources must be <strong>coherent</strong>—meaning they maintain a constant phase difference over time—and must have the same frequency and same state of polarization.</p>
+
+      <h4>Resultant Intensity and Fringe Visibility</h4>
+      <p>If two coherent waves of intensities \(I_1\) and \(I_2\) arrive at a point with phase difference \(\phi\), the resultant intensity \(I\) is:</p>
+      <div class="formula-box">
+        \[I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\phi\]
+      </div>
+      <ul>
+        <li><strong>Constructive interference (maxima):</strong> \(\phi = 2n\pi\) (\(n = 0, \pm 1, \pm 2, \dots\)), corresponding to path difference \(\Delta x = n\lambda\). Here \(I_{\max} = (\sqrt{I_1} + \sqrt{I_2})^2\).</li>
+        <li><strong>Destructive interference (minima):</strong> \(\phi = (2n - 1)\pi\) (\(n = 1, 2, 3, \dots\)), corresponding to \(\Delta x = (2n - 1)\lambda/2\). Here \(I_{\min} = (\sqrt{I_1} - \sqrt{I_2})^2\).</li>
+        <li><strong>Equal intensities (\(I_1 = I_2 = I_0\)):</strong> \(I = 4I_0 \cos^2(\phi/2)\), with \(I_{\max} = 4I_0\) and \(I_{\min} = 0\). Note that the average intensity over a fringe is \(2I_0 = I_1 + I_2\), demonstrating conservation of energy (energy is redistributed from dark fringes to bright fringes).</li>
+        <li><strong>Fringe visibility:</strong> \(V = \dfrac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} = \dfrac{2\sqrt{I_1 I_2}}{I_1 + I_2}\). Visibility is \(1\) when \(I_1 = I_2\) and drops to \(0\) when sources are incoherent (\(I_{\text{incoh}} = I_1 + I_2\)).</li>
+      </ul>
+
+      <h4>Young's Double Slit Experiment (YDSE) Geometry</h4>
+      <p>Two narrow parallel slits \(S_1\) and \(S_2\) separated by distance \(d\) are illuminated by a monochromatic source \(S\) of wavelength \(\lambda\), and an interference pattern is observed on a screen at distance \(D\) (\(D \gg d \gg \lambda\)). For a point \(P\) on the screen at distance \(y\) from the central line \(O\), the path difference is:</p>
+      <div class="formula-box">
+        \[\Delta x = S_2 P - S_1 P \approx d \sin\theta \approx \frac{y d}{D} \quad (\text{valid for small }\theta,\; y \ll D)\]
+      </div>
+      <ul>
+        <li><strong>Positions of bright fringes:</strong> \(y_n = \dfrac{n\lambda D}{d}\) (\(n = 0, \pm 1, \pm 2, \dots\)).</li>
+        <li><strong>Positions of dark fringes:</strong> \(y_n = \dfrac{(2n-1)\lambda D}{2d}\) (\(n = 1, 2, 3, \dots\)).</li>
+        <li><strong>Fringe width (\(\beta\)) and angular fringe width (\(\theta_\beta\)):</strong>
+          \[\beta = \frac{\lambda D}{d}, \qquad \theta_\beta = \frac{\beta}{D} = \frac{\lambda}{d}\]
+        </li>
+      </ul>
+      <div class="note-box">
+        <strong>Validity of \(y_n = n\lambda D/d\):</strong> The linear approximation \(\sin\theta \approx \tan\theta = y/D\) fails at large angles. The <em>exact</em> condition for maxima is \(d\sin\theta = n\lambda\), which bounds the maximum possible order \(|n| \le d/\lambda\). Similarly, the total number of maxima on an infinitely large screen is finite.
+      </div>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Young's double slit experiment geometry">
+          <!-- Slit wall -->
+          <line x1="140" y1="20" x2="140" y2="75" stroke="#1E293B" stroke-width="5"/>
+          <line x1="140" y1="87" x2="140" y2="153" stroke="#1E293B" stroke-width="5"/>
+          <line x1="140" y1="165" x2="140" y2="220" stroke="#1E293B" stroke-width="5"/>
+          <!-- Slit labels -->
+          <text x="114" y="85" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">S₁</text>
+          <text x="114" y="164" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">S₂</text>
+          <!-- Slab in front of S1 (optional dashed indicator) -->
+          <rect x="148" y="74" width="10" height="14" fill="#99F6E4" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="163" y="84" font-family="sans-serif" font-size="11" fill="#0D9488">slab (μ, t)</text>
+
+          <!-- Screen -->
+          <line x1="540" y1="20" x2="540" y2="220" stroke="#1E293B" stroke-width="4"/>
+          <text x="550" y="32" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">Screen</text>
+
+          <!-- Center axis -->
+          <line x1="140" y1="120" x2="540" y2="120" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <circle cx="540" cy="120" r="3" fill="#1E293B"/>
+          <text x="548" y="124" font-family="sans-serif" font-size="13" fill="#1E293B">O</text>
+
+          <!-- Point P -->
+          <circle cx="540" cy="52" r="4" fill="#2563EB"/>
+          <text x="548" y="56" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">P (y)</text>
+
+          <!-- Rays -->
+          <line x1="140" y1="81" x2="540" y2="52" stroke="#2563EB" stroke-width="1.8"/>
+          <line x1="140" y1="159" x2="540" y2="52" stroke="#2563EB" stroke-width="1.8"/>
+          <line x1="140" y1="120" x2="540" y2="52" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="3,3"/>
+
+          <!-- Dimension d and D -->
+          <line x1="95" y1="81" x2="95" y2="159" stroke="#475569" stroke-width="1.2"/>
+          <text x="78" y="124" font-family="sans-serif" font-size="13" fill="#475569" font-weight="bold">d</text>
+          <line x1="140" y1="210" x2="540" y2="210" stroke="#475569" stroke-width="1.2"/>
+          <text x="335" y="203" font-family="sans-serif" font-size="13" fill="#475569" font-weight="bold">D</text>
+          <text x="235" y="108" font-family="sans-serif" font-size="12" fill="#0D9488">θ</text>
+        </svg>
+        <div class="svg-caption">Young's double slit setup showing slit separation d, screen distance D, point P at height y, and an optional transparent slab in front of S₁.</div>
+      </div>
+
+      <h4>Important JEE Advanced Variations in YDSE</h4>
+      <ul>
+        <li><strong>Thin transparent slab in one path:</strong> Placing a slab of thickness \(t\) and refractive index \(\mu\) in front of \(S_1\) increases the optical path of ray 1 by \((\mu - 1)t\). The net optical path difference at \(P\) (above \(O\)) becomes \(\Delta x = \frac{yd}{D} - (\mu - 1)t\). Setting \(\Delta x = 0\) gives the shifted central maximum:
+          \[\Delta y = \frac{(\mu - 1)t D}{d} = \frac{(\mu - 1)t}{\lambda}\beta\]
+          The entire fringe pattern shifts toward the slit with the slab, while the fringe width \(\beta = \lambda D/d\) remains unchanged.</li>
+        <li><strong>Oblique incidence on the slits:</strong> If a plane wavefront strikes the slit plane at angle \(\alpha\) (so ray 2 travels an extra distance \(d\sin\alpha\) before reaching \(S_2\)), the total path difference at \(P\) is \(\Delta x = d\sin\alpha + d\sin\theta \approx d\sin\alpha + \frac{yd}{D}\). The central maximum shifts to \(y_0 = -D\sin\alpha\), while \(\beta = \lambda D/d\) is unchanged.</li>
+        <li><strong>Immersion in a liquid of refractive index \(\mu\):</strong> The wavelength decreases to \(\lambda' = \lambda/\mu\), so the fringe width shrinks to \(\beta' = \beta/\mu\).</li>
+        <li><strong>Bichromatic and white light:</strong> With two wavelengths \(\lambda_1\) and \(\lambda_2\), the \(n_1\)-th bright fringe of \(\lambda_1\) coincides with the \(n_2\)-th bright fringe of \(\lambda_2\) when \(n_1 \lambda_1 = n_2 \lambda_2\). With white light, the central fringe (\(n=0\)) is white; because \(\beta \propto \lambda\), violet fringes appear closest to \(O\) and red fringes farthest, and beyond a few orders the colors overlap into uniform white illumination.</li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-3" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>3. Diffraction Due to a Single Slit</h3>
+      <p><strong>Diffraction</strong> is the bending and spreading of waves around obstacles or through apertures whose dimensions are comparable to the wavelength \(\lambda\). In <strong>Fraunhofer diffraction</strong>, both the source and the screen are effectively at infinite distance from the slit (achieved practically using collimating and focusing lenses), so incident and diffracted wavefronts are plane.</p>
+
+      <h4>Condition for Minima and Maxima</h4>
+      <p>Consider a plane wavefront of wavelength \(\lambda\) incident normally on a single slit of width \(a\). By Huygens' principle, every point across the slit width \(a\) emits secondary wavelets. For rays diffracted at angle \(\theta\) to the normal, the path difference between the extreme edges of the slit is \(a\sin\theta\).</p>
+      <ul>
+        <li><strong>Central maximum (\(\theta = 0\)):</strong> All secondary wavelets arrive in phase (\(\Delta x = 0\)) and interfere constructively, producing a bright central peak of intensity \(I_0\).</li>
+        <li><strong>Minima (dark fringes):</strong> Divide the slit into \(2n\) equal strips (\(n = 1, 2, 3, \dots\)). If the path difference between the top and bottom of the slit is \(a\sin\theta = n\lambda\), then each point in the first strip pairs with a point in the adjacent strip whose path difference is \(\lambda/2\), causing pairwise destructive interference across the entire slit:
+          \[a\sin\theta = n\lambda \quad (n = \pm 1, \pm 2, \pm 3, \dots)\]
+          <em>Crucial distinction:</em> \(n = 0\) is a <strong>maximum</strong>, not a minimum.</li>
+        <li><strong>Secondary maxima:</strong> Between consecutive minima lie secondary maxima, approximately at:
+          \[a\sin\theta \approx \left(n + \frac{1}{2}\right)\lambda \quad (n = \pm 1, \pm 2, \dots)\]
+          (More precisely, maximizing the intensity function yields \(\tan\alpha = \alpha\), which places the first secondary maximum at \(\alpha \approx 1.43\pi\) rather than \(1.5\pi\), with intensity \(\approx 0.047\,I_0\), i.e., less than \(5\%\) of the central peak.)</li>
+      </ul>
+
+      <h4>Intensity Distribution and Central Maximum Width</h4>
+      <p>Integrating the contributions of infinitesimal strips across the slit gives the Fraunhofer single-slit intensity distribution:</p>
+      <div class="formula-box">
+        \[I(\theta) = I_0 \left(\frac{\sin\alpha}{\alpha}\right)^2, \qquad \alpha = \frac{\pi a \sin\theta}{\lambda}\]
+      </div>
+      <p>The <strong>central maximum</strong> extends between the two first minima (\(\sin\theta_1 = \pm \lambda/a\)). For small angles (\(\sin\theta_1 \approx \theta_1 \approx y_1/D\)):</p>
+      <div class="formula-box">
+        \[\Delta\theta = \frac{2\lambda}{a}, \qquad W = \frac{2\lambda D}{a}\]
+      </div>
+      <p>where \(\Delta\theta\) is the angular width and \(W\) is the linear width of the central maximum on a screen at distance \(D\) (or in the focal plane of a lens of focal length \(f\), replacing \(D\) by \(f\)).</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single-slit Fraunhofer diffraction intensity curve">
+          <!-- Axes -->
+          <line x1="60" y1="185" x2="580" y2="185" stroke="#1E293B" stroke-width="2"/>
+          <line x1="320" y1="25" x2="320" y2="192" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Intensity curve (sinc^2 approximation) -->
+          <path d="M 70 184 Q 100 184 120 176 Q 138 168 155 185 Q 182 185 200 162 Q 218 145 235 185 Q 255 185 280 95 Q 300 32 320 32 Q 340 32 360 95 Q 385 185 405 185 Q 422 145 440 162 Q 458 185 485 185 Q 502 168 520 176 Q 540 184 570 184" fill="none" stroke="#2563EB" stroke-width="2.8"/>
+
+          <!-- Labels -->
+          <text x="328" y="38" font-family="sans-serif" font-size="13" fill="#0F172A" font-weight="bold">I₀</text>
+          <text x="315" y="205" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">0</text>
+          <text x="392" y="205" font-family="sans-serif" font-size="12" fill="#0D9488">λ/a</text>
+          <text x="470" y="205" font-family="sans-serif" font-size="12" fill="#0D9488">2λ/a</text>
+          <text x="220" y="205" font-family="sans-serif" font-size="12" fill="#0D9488">-λ/a</text>
+          <text x="140" y="205" font-family="sans-serif" font-size="12" fill="#0D9488">-2λ/a</text>
+          <text x="530" y="205" font-family="sans-serif" font-size="13" fill="#1E293B">sin θ</text>
+          <!-- Central width bracket -->
+          <line x1="235" y1="168" x2="405" y2="168" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="275" y="160" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">Width = 2λ/a</text>
+        </svg>
+        <div class="svg-caption">Fraunhofer single-slit diffraction intensity profile: central maximum of angular width 2λ/a flanked by rapidly decaying secondary maxima.</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>YDSE (Interference)</th>
+            <th>Single-Slit Diffraction</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Physical origin</td>
+            <td>Superposition of waves from two distinct coherent slits (separation \(d\))</td>
+            <td>Superposition of continuous secondary wavelets across one slit (width \(a\))</td>
+          </tr>
+          <tr>
+            <td>Condition for maxima</td>
+            <td>\(d\sin\theta = n\lambda\) (\(n = 0, \pm 1, \pm 2, \dots\))</td>
+            <td>Central: \(\theta = 0\); Secondary: \(a\sin\theta \approx (n + 1/2)\lambda\)</td>
+          </tr>
+          <tr>
+            <td>Condition for minima</td>
+            <td>\(d\sin\theta = (n - 1/2)\lambda\) (\(n = 1, 2, 3, \dots\))</td>
+            <td>\(a\sin\theta = n\lambda\) (\(n = \pm 1, \pm 2, \pm 3, \dots\))</td>
+          </tr>
+          <tr>
+            <td>Fringe / peak width</td>
+            <td>All bright fringes have equal width \(\lambda D/d\)</td>
+            <td>Central max width \(2\lambda D/a\); secondary maxima have width \(\lambda D/a\)</td>
+          </tr>
+          <tr>
+            <td>Intensity of maxima</td>
+            <td>Uniform (\(4I_0\) for equal slits)</td>
+            <td>Decreases rapidly away from the central maximum</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-4" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>4. Polarization of Light and Plane-Polarized Light</h3>
+      <p>Interference and diffraction prove that light is a wave, but they occur for longitudinal waves (such as sound) as well as transverse waves. <strong>Polarization</strong> is the phenomenon that exclusively demonstrates the <strong>transverse nature</strong> of light waves.</p>
+      <ul>
+        <li><strong>Electromagnetic structure:</strong> Light consists of mutually perpendicular oscillating electric (\(\vec{E}\)) and magnetic (\(\vec{B}\)) fields, both perpendicular to the direction of propagation \(\vec{v}\). Because optical detectors and matter interact primarily with \(\vec{E}\), the polarization direction is defined by the oscillation of \(\vec{E}\).</li>
+        <li><strong>Unpolarized light:</strong> Ordinary sources (sunlight, incandescent bulbs) emit light containing millions of independent wave trains whose \(\vec{E}\) vectors are oriented randomly in all directions in the plane perpendicular to \(\vec{v}\).</li>
+        <li><strong>Plane-polarized (linearly polarized) light:</strong> Light in which the oscillation of \(\vec{E}\) is confined to a single fixed straight line in the plane perpendicular to \(\vec{v}\). The plane containing \(\vec{E}\) and \(\vec{v}\) is called the <strong>plane of vibration</strong>, while the plane perpendicular to \(\vec{E}\) containing \(\vec{v}\) is the <strong>plane of polarization</strong>.</li>
+      </ul>
+      <p>Any unpolarized beam of intensity \(I_0\) can be resolved into two mutually perpendicular, incoherent plane-polarized components of equal intensity \(I_0/2\) each.</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 160" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unpolarized vs plane polarized light electric field representation">
+          <!-- Unpolarized -->
+          <circle cx="160" cy="75" r="45" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="160" y1="25" x2="160" y2="125" stroke="#2563EB" stroke-width="2"/>
+          <line x1="110" y1="75" x2="210" y2="75" stroke="#2563EB" stroke-width="2"/>
+          <line x1="125" y1="40" x2="195" y2="110" stroke="#2563EB" stroke-width="2"/>
+          <line x1="125" y1="110" x2="195" y2="40" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="160" cy="75" r="4" fill="#1E293B"/>
+          <text x="85" y="146" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">Unpolarized (E in all directions)</text>
+
+          <!-- Plane polarized -->
+          <circle cx="460" cy="75" r="45" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="460" y1="22" x2="460" y2="128" stroke="#0D9488" stroke-width="3"/>
+          <polygon points="460,18 455,28 465,28" fill="#0D9488"/>
+          <polygon points="460,132 455,122 465,122" fill="#0D9488"/>
+          <circle cx="460" cy="75" r="4" fill="#1E293B"/>
+          <text x="382" y="146" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">Plane-Polarized (single E axis)</text>
+        </svg>
+        <div class="svg-caption">Cross-sectional view (propagation out of the page) comparing unpolarized light and vertically plane-polarized light.</div>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="concept-5" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>5. Brewster's Law and Polaroids</h3>
+
+      <h4>Brewster's Law (Polarization by Reflection)</h4>
+      <p>When unpolarized light is incident on a smooth dielectric interface (from medium 1 of refractive index \(\mu_1\) into medium 2 of refractive index \(\mu_2\)), the reflected beam is generally partially polarized. However, at one specific angle of incidence—the <strong>polarizing angle</strong> or <strong>Brewster's angle</strong> \(\theta_p\)—the reflected ray is <strong>100% plane-polarized</strong> with its electric field \(\vec{E}\) oscillating <strong>perpendicular to the plane of incidence</strong>.</p>
+      <p><em>Physical mechanism:</em> Incident light drives oscillating electric dipoles in medium 2 along the direction of the refracted \(\vec{E}\) field. An oscillating dipole radiates zero energy along its own dipole axis. When the angle between the reflected ray and the refracted ray is \(90^\circ\), the \(\vec{E}\)-component parallel to the plane of incidence points directly along the reflected ray direction and therefore cannot radiate into the reflected beam!</p>
+      <p>Since the reflected ray (angle \(\theta_p\)) and refracted ray (angle \(r\)) are perpendicular, \(\theta_p + r = 90^\circ\), so \(\sin r = \cos\theta_p\). Applying Snell's law (\(\mu_1 \sin\theta_p = \mu_2 \sin r\)) gives <strong>Brewster's Law</strong>:</p>
+      <div class="formula-box">
+        \[\tan\theta_p = \frac{\mu_2}{\mu_1}, \qquad \theta_p + r = 90^\circ\]
+      </div>
+      <p>At \(\theta_p\), the <em>refracted</em> beam contains all of the parallel component plus the unreflected portion of the perpendicular component, so the refracted beam is <strong>partially polarized</strong>.</p>
+
+      <h4>Polaroids and Malus's Law</h4>
+      <p>A <strong>Polaroid</strong> is a thin sheet (typically stretched polyvinyl alcohol doped with iodine) exhibiting selective absorption (dichroism): it strongly absorbs electric field oscillations perpendicular to a preferred direction called the <strong>pass axis</strong> (or transmission axis), while transmitting the component parallel to the pass axis.</p>
+      <ul>
+        <li><strong>Unpolarized light on an ideal Polaroid:</strong> Since \(\langle \cos^2\theta \rangle = 1/2\) over all random orientations, the transmitted intensity is always:
+          \[I = \frac{I_0}{2}\]
+          and the emerging light is plane-polarized along the Polaroid's pass axis.</li>
+        <li><strong>Malus's Law (plane-polarized light on an ideal Polaroid/analyzer):</strong> If plane-polarized light of intensity \(I_0\) has its \(\vec{E}\) vector at angle \(\theta\) to the pass axis of an analyzer, only the component \(E_0 \cos\theta\) is transmitted. Since intensity \(I \propto E^2\):
+          \[I = I_0 \cos^2\theta\]
+        </li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 640 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brewster angle reflection and Polaroid transmission">
+          <!-- Left: Brewster's Law -->
+          <rect x="15" y="110" width="280" height="90" fill="#EFF6FF"/>
+          <line x1="15" y1="110" x2="295" y2="110" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="155" y1="20" x2="155" y2="200" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <!-- Incident ray -->
+          <line x1="65" y1="35" x2="155" y2="110" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- Reflected ray -->
+          <line x1="155" y1="110" x2="245" y2="35" stroke="#0D9488" stroke-width="2.2"/>
+          <!-- Refracted ray (perp to reflected) -->
+          <line x1="155" y1="110" x2="218" y2="185" stroke="#2563EB" stroke-width="2.2"/>
+          <!-- 90 degree marker -->
+          <path d="M 172 96 L 186 112 L 170 126" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Polarization dots on reflected ray -->
+          <circle cx="195" cy="77" r="3.5" fill="#0D9488"/>
+          <circle cx="220" cy="56" r="3.5" fill="#0D9488"/>
+          <text x="128" y="65" font-family="sans-serif" font-size="12" fill="#1E293B">θₚ</text>
+          <text x="165" y="65" font-family="sans-serif" font-size="12" fill="#1E293B">θₚ</text>
+          <text x="162" y="160" font-family="sans-serif" font-size="12" fill="#1E293B">r</text>
+          <text x="200" y="108" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">90°</text>
+          <text x="65" y="212" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">Brewster's Angle (tan θₚ = μ₂/μ₁)</text>
+
+          <!-- Right: Polarizer + Analyzer -->
+          <line x1="340" y1="110" x2="610" y2="110" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Polarizer P1 -->
+          <rect x="410" y="55" width="14" height="110" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <line x1="417" y1="65" x2="417" y2="155" stroke="#1D4ED8" stroke-width="2"/>
+          <text x="408" y="46" font-family="sans-serif" font-size="12" fill="#1D4ED8" font-weight="bold">P₁</text>
+          <!-- Analyzer P2 -->
+          <rect x="520" y="55" width="14" height="110" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <line x1="514" y1="80" x2="540" y2="140" stroke="#0F766E" stroke-width="2"/>
+          <text x="518" y="46" font-family="sans-serif" font-size="12" fill="#0F766E" font-weight="bold">P₂ (θ)</text>
+          <text x="355" y="102" font-family="sans-serif" font-size="12" fill="#1E293B">I₀</text>
+          <text x="452" y="102" font-family="sans-serif" font-size="12" fill="#1D4ED8">I₀/2</text>
+          <text x="550" y="102" font-family="sans-serif" font-size="12" fill="#0F766E">(I₀/2)cos²θ</text>
+          <text x="415" y="212" font-family="sans-serif" font-size="12" fill="#1E293B" font-weight="bold">Polaroids &amp; Malus's Law</text>
+        </svg>
+        <div class="svg-caption">Left: At Brewster's angle, reflected and refracted rays are perpendicular and the reflected ray is completely plane-polarized. Right: Malus's law through two Polaroids.</div>
+      </div>
+    </section>
+
+    <h2>Worked Examples</h2>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-1" data-tutorial-language="english">
+      <h3>Example 1: Wavefront Refraction and Wavelength Shift at a Glass Interface</h3>
+      <p><strong>Problem:</strong> A plane wavefront of monochromatic light with wavelength \(\lambda_1 = 600\,\mathrm{nm}\) in air (\(\mu_1 = 1.0\), speed \(c = 3.0 \times 10^8\,\mathrm{m/s}\)) is incident at \(i = 45^\circ\) on a flat glass slab of refractive index \(\mu_2 = 1.5\). Find the speed, frequency, and wavelength of light in glass, and the angle between the refracted wavefront and the air–glass interface.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Speed in glass:</strong> \(v_2 = \dfrac{c}{\mu_2} = \dfrac{3.0 \times 10^8}{1.5} = 2.0 \times 10^8\,\mathrm{m/s}\).</li>
+        <li><strong>Frequency:</strong> Frequency is determined by the source and remains unchanged across the boundary:
+          \[f = \frac{c}{\lambda_1} = \frac{3.0 \times 10^8}{600 \times 10^{-9}} = 5.0 \times 10^{14}\,\mathrm{Hz}\]
+        </li>
+        <li><strong>Wavelength in glass:</strong> \(\lambda_2 = \dfrac{\lambda_1}{\mu_2} = \dfrac{600\,\mathrm{nm}}{1.5} = 400\,\mathrm{nm}\).</li>
+        <li><strong>Angle of refracted wavefront:</strong> By Snell's law, \(\sin r = \dfrac{\mu_1 \sin i}{\mu_2} = \dfrac{1.0 \times \sin 45^\circ}{1.5} = \dfrac{\sqrt{2}}{3} \approx 0.4714\), so \(r = \arcsin(\sqrt{2}/3) \approx 28.1^\circ\). Because the refracted wavefront is perpendicular to the refracted ray and the interface is perpendicular to the normal, the angle between the refracted wavefront and the interface equals \(r \approx 28.1^\circ\).</li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-2" data-tutorial-language="english">
+      <h3>Example 2: Unequal Slit Intensities and Fringe Visibility in YDSE</h3>
+      <p><strong>Problem:</strong> In a Young's double slit experiment, the intensities of light reaching the screen from the two slits individually are in the ratio \(I_1 : I_2 = 9 : 1\), with \(I_2 = I_0\). Find (a) the ratio \(I_{\max}/I_{\min}\), (b) the fringe visibility \(V\), and (c) the resultant intensity at a point on the screen where the path difference is \(\lambda/3\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Maximum and minimum intensities:</strong> Given \(I_1 = 9I_0\) and \(I_2 = I_0\):
+          \[I_{\max} = (\sqrt{9I_0} + \sqrt{I_0})^2 = 16I_0, \qquad I_{\min} = (\sqrt{9I_0} - \sqrt{I_0})^2 = 4I_0\]
+          Thus, \(\dfrac{I_{\max}}{I_{\min}} = \dfrac{16I_0}{4I_0} = 4\).</li>
+        <li><strong>Fringe visibility:</strong>
+          \[V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} = \frac{16I_0 - 4I_0}{16I_0 + 4I_0} = \frac{12}{20} = 0.60\]
+        </li>
+        <li><strong>Intensity at \(\Delta x = \lambda/3\):</strong> The phase difference is \(\phi = \dfrac{2\pi}{\lambda}\Delta x = \dfrac{2\pi}{3}\). Therefore:
+          \[I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\phi = 9I_0 + I_0 + 2\sqrt{9I_0^2}\cos\left(\frac{2\pi}{3}\right) = 10I_0 + 6I_0\left(-\frac{1}{2}\right) = 7I_0\]
+        </li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-3" data-tutorial-language="english">
+      <h3>Example 3: Shift of Central Maximum with a Transparent Slab and Liquid Immersion</h3>
+      <p><strong>Problem:</strong> In a YDSE setup with \(d = 1.0\,\mathrm{mm}\), \(D = 1.0\,\mathrm{m}\), and \(\lambda = 500\,\mathrm{nm}\) in air, a thin glass slab of thickness \(t = 2.0\,\mu\mathrm{m}\) and refractive index \(\mu_g = 1.5\) is placed in front of the upper slit \(S_1\). (a) Find the shift of the central maximum and the number of fringes shifted. (b) If the entire apparatus is now immersed in a liquid of refractive index \(\mu_L = 4/3\), find the new shift of the central maximum and the new number of fringes shifted.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>In air:</strong> The fringe width is \(\beta = \dfrac{\lambda D}{d} = \dfrac{500 \times 10^{-9} \times 1.0}{1.0 \times 10^{-3}} = 0.50\,\mathrm{mm}\).
+          The slab adds an optical path \((\mu_g - 1)t = (1.5 - 1)(2.0\,\mu\mathrm{m}) = 1.0\,\mu\mathrm{m}\) to \(S_1\), shifting the central maximum upward (toward \(S_1\)) by:
+          \[\Delta y = \frac{(\mu_g - 1)t D}{d} = \frac{1.0 \times 10^{-6} \times 1.0}{1.0 \times 10^{-3}} = 1.0\,\mathrm{mm}\]
+          Number of fringes shifted: \(N = \dfrac{\Delta y}{\beta} = \dfrac{1.0\,\mathrm{mm}}{0.50\,\mathrm{mm}} = 2\).</li>
+        <li><strong>In the liquid (\(\mu_L = 4/3\)):</strong> The optical path difference introduced by the slab relative to the surrounding liquid is \((\mu_g - \mu_L)t\), while the geometrical path difference \(yd/D\) in the liquid corresponds to an optical path difference \(\mu_L \frac{yd}{D}\). Setting total optical path difference to zero:
+          \[\mu_L \frac{\Delta y' d}{D} = (\mu_g - \mu_L)t \implies \Delta y' = \left(\frac{\mu_g}{\mu_L} - 1\right)\frac{t D}{d} = \left(\frac{1.5}{4/3} - 1\right)(2.0\,\mathrm{mm}) = 0.25\,\mathrm{mm}\]
+          The fringe width in the liquid is \(\beta' = \dfrac{\beta}{\mu_L} = \dfrac{0.50}{4/3} = 0.375\,\mathrm{mm}\). Thus, the number of fringes shifted is \(N' = \dfrac{\Delta y'}{\beta'} = \dfrac{0.25}{0.375} = \dfrac{2}{3}\).</li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-4" data-tutorial-language="english">
+      <h3>Example 4: Bichromatic Light and Coinciding Maxima in YDSE</h3>
+      <p><strong>Problem:</strong> A double slit with \(d = 0.50\,\mathrm{mm}\) and screen distance \(D = 1.5\,\mathrm{m}\) is illuminated simultaneously by two wavelengths \(\lambda_1 = 450\,\mathrm{nm}\) and \(\lambda_2 = 600\,\mathrm{nm}\). (a) Find the minimum non-zero distance from the central maximum where bright fringes of both wavelengths coincide. (b) Can dark fringes of both wavelengths ever coincide?</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Coincidence of bright fringes:</strong> For bright fringes to coincide at the same position \(y\):
+          \[n_1 \frac{\lambda_1 D}{d} = n_2 \frac{\lambda_2 D}{d} \implies \frac{n_1}{n_2} = \frac{\lambda_2}{\lambda_1} = \frac{600}{450} = \frac{4}{3}\]
+          The smallest positive integers are \(n_1 = 4\) and \(n_2 = 3\). Thus:
+          \[y = 4 \cdot \frac{\lambda_1 D}{d} = 4 \cdot \frac{450 \times 10^{-9} \times 1.5}{0.50 \times 10^{-3}} = 5.40\,\mathrm{mm}\]
+        </li>
+        <li><strong>Coincidence of dark fringes:</strong> Dark fringes coincide if:
+          \[\left(m_1 - \frac{1}{2}\right)\lambda_1 = \left(m_2 - \frac{1}{2}\right)\lambda_2 \implies \frac{2m_1 - 1}{2m_2 - 1} = \frac{4}{3} \implies 3(2m_1 - 1) = 4(2m_2 - 1)\]
+          For any integers \(m_1, m_2\), the left side is odd while the right side is even, which is impossible. Hence, dark fringes of these two wavelengths never coincide.</li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-5" data-tutorial-language="english">
+      <h3>Example 5: Angular Width and Intensity Ratio in Single-Slit Diffraction</h3>
+      <p><strong>Problem:</strong> Monochromatic light of wavelength \(\lambda = 600\,\mathrm{nm}\) is incident normally on a single slit of width \(a = 0.20\,\mathrm{mm}\). A screen is placed at \(D = 1.2\,\mathrm{m}\). Find (a) the linear width of the central maximum, and (b) the intensity at an angular position \(\theta = 1.5 \times 10^{-3}\,\mathrm{rad}\) in terms of the central maximum intensity \(I_0\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Linear width of central maximum:</strong>
+          \[W = \frac{2\lambda D}{a} = \frac{2 \times 600 \times 10^{-9} \times 1.2}{0.20 \times 10^{-3}} = 7.2 \times 10^{-3}\,\mathrm{m} = 7.2\,\mathrm{mm}\]
+        </li>
+        <li><strong>Intensity at \(\theta = 1.5 \times 10^{-3}\,\mathrm{rad}\):</strong> Using the small-angle approximation \(\sin\theta \approx \theta\):
+          \[\alpha = \frac{\pi a \sin\theta}{\lambda} \approx \frac{\pi (0.20 \times 10^{-3})(1.5 \times 10^{-3})}{600 \times 10^{-9}} = \frac{\pi}{2}\]
+          Substituting into the single-slit intensity formula:
+          \[I = I_0 \left(\frac{\sin(\pi/2)}{\pi/2}\right)^2 = \frac{4}{\pi^2} I_0 \approx 0.405\,I_0\]
+        </li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-6" data-tutorial-language="english">
+      <h3>Example 6: Brewster's Angle and Polarization by Reflection</h3>
+      <p><strong>Problem:</strong> Unpolarized light traveling in air (\(\mu_1 = 1\)) strikes a flat glass plate at Brewster's angle \(\theta_p = 60^\circ\). Find (a) the refractive index of the glass, (b) the angle of refraction, and (c) Brewster's angle \(\theta_p'\) if the light instead travels from glass into air, comparing \(\theta_p'\) with the critical angle \(\theta_c\).</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Refractive index:</strong> By Brewster's law, \(\mu_2 = \mu_1 \tan\theta_p = 1 \cdot \tan 60^\circ = \sqrt{3} \approx 1.732\).</li>
+        <li><strong>Angle of refraction:</strong> Since reflected and refracted rays are perpendicular at \(\theta_p\), \(r = 90^\circ - 60^\circ = 30^\circ\).</li>
+        <li><strong>Glass-to-air incidence:</strong> \(\tan\theta_p' = \dfrac{1}{\sqrt{3}} \implies \theta_p' = 30^\circ\). Meanwhile, the critical angle satisfies \(\sin\theta_c = \dfrac{1}{\sqrt{3}} \implies \theta_c \approx 35.26^\circ\). Thus \(\theta_p' &lt; \theta_c\); Brewster's angle is always smaller than the critical angle because \(\tan\theta &gt; \sin\theta\) for \(0^\circ &lt; \theta &lt; 90^\circ\).</li>
+      </ol>
+    </article>
+
+    <article class="example-card" data-tutorial-kind="example" data-tutorial-id="example-7" data-tutorial-language="english">
+      <h3>Example 7: Multi-Polaroid System and Malus's Law Optimization</h3>
+      <p><strong>Problem:</strong> Unpolarized light of intensity \(I_0\) passes through three ideal Polaroids \(P_1\), \(P_2\), and \(P_3\). The pass axes of \(P_1\) and \(P_3\) are perpendicular (crossed). \(P_2\) is placed between them with its pass axis at an angle \(\theta\) to \(P_1\). (a) Express the final transmitted intensity \(I_3\) in terms of \(I_0\) and \(\theta\). (b) Find the maximum possible value of \(I_3\). (c) If \(P_2\) rotates at constant angular speed \(\omega\), find the time-averaged transmitted intensity.</p>
+      <p><strong>Solution:</strong></p>
+      <ol>
+        <li><strong>Sequential transmission:</strong>
+          <ul>
+            <li>After \(P_1\): \(I_1 = \dfrac{I_0}{2}\) (plane-polarized along \(P_1\)).</li>
+            <li>After \(P_2\): \(I_2 = I_1 \cos^2\theta = \dfrac{I_0}{2}\cos^2\theta\).</li>
+            <li>After \(P_3\) (angle between \(P_2\) and \(P_3\) is \(90^\circ - \theta\)):
+              \[I_3 = I_2 \cos^2(90^\circ - \theta) = \frac{I_0}{2}\cos^2\theta \sin^2\theta = \frac{I_0}{8}\sin^2(2\theta)\]
+            </li>
+          </ul>
+        </li>
+        <li><strong>Maximum intensity:</strong> \(\sin^2(2\theta)\) reaches its maximum value of \(1\) when \(2\theta = 90^\circ\), i.e., \(\theta = 45^\circ\). Hence \(I_{3,\max} = \dfrac{I_0}{8}\).</li>
+        <li><strong>Time-averaged intensity:</strong> With \(\theta = \omega t\), the average of \(\sin^2(2\omega t)\) over a full period is \(1/2\), giving \(\langle I_3 \rangle = \dfrac{I_0}{8} \cdot \dfrac{1}{2} = \dfrac{I_0}{16}\).</li>
+      </ol>
+    </article>
+
+    <h2>Practice Questions</h2>
+    <p><em>Instructions:</em> Questions 1–16 are original JEE Advanced practice problems. Single-correct questions have exactly one correct option; multiple-correct questions may have one or more correct options; numerical value questions require an exact integer or decimal to the stated precision.</p>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 1 &bull; Single-Correct</div>
+      <p>Plane wavefronts of light of wavelength \(540\,\mathrm{nm}\) in air (\(\mu = 1\)) enter a glass medium of refractive index \(\mu = 1.5\) at an angle of incidence \(30^\circ\). What are the wavelength of light in glass and the angle that the refracted wavefront makes with the air–glass interface?</p>
+      <ul class="q-options">
+        <li>(A) \(360\,\mathrm{nm},\; \arcsin(1/3)\)</li>
+        <li>(B) \(810\,\mathrm{nm},\; \arcsin(1/3)\)</li>
+        <li>(C) \(360\,\mathrm{nm},\; \arccos(1/3)\)</li>
+        <li>(D) \(540\,\mathrm{nm},\; 30^\circ\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Wavelength in glass is \(\lambda' = \lambda/\mu = 540/1.5 = 360\,\mathrm{nm}\). By Snell's law, \(1 \cdot \sin 30^\circ = 1.5 \sin r \implies \sin r = 1/3 \implies r = \arcsin(1/3)\). Because the refracted wavefront is perpendicular to the refracted ray, the angle between the refracted wavefront and the interface equals the angle of refraction \(r = \arcsin(1/3)\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 2 &bull; Single-Correct</div>
+      <p>In a Young's double slit experiment, the two slits have widths in the ratio \(1 : 4\) (assume the individual intensity on the screen is directly proportional to the slit width). What is the ratio of the intensity at a point where the path difference is \(\lambda/4\) to the maximum intensity on the screen?</p>
+      <ul class="q-options">
+        <li>(A) \(4/9\)</li>
+        <li>(B) \(5/9\)</li>
+        <li>(C) \(1/3\)</li>
+        <li>(D) \(5/8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(I_1 = I_0\) and \(I_2 = 4I_0\). Then \(I_{\max} = (\sqrt{I_0} + \sqrt{4I_0})^2 = 9I_0\). At path difference \(\Delta x = \lambda/4\), the phase difference is \(\phi = \pi/2\), so \(\cos\phi = 0\). Hence \(I = I_1 + I_2 = 5I_0\), and \(I/I_{\max} = 5/9\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 3 &bull; Multiple-Correct</div>
+      <p>In a YDSE with slit separation \(d\) and screen distance \(D \gg d\), monochromatic light of wavelength \(\lambda\) is incident obliquely at angle \(\alpha\) from above the horizontal axis, so the wavefront reaches the upper slit \(S_1\) before the lower slit \(S_2\) (adding path \(d\sin\alpha\) to ray 2 before the slits). A thin transparent slab of thickness \(t\) and refractive index \(\mu\) is placed in front of \(S_1\). Which of the following statements are correct?</p>
+      <ul class="q-options">
+        <li>(A) The central maximum lies at the geometric center \(O\) if \((\mu - 1)t = d\sin\alpha\).</li>
+        <li>(B) The fringe width on the screen is \(\lambda D / (d\cos\alpha)\).</li>
+        <li>(C) If \((\mu - 1)t &gt; d\sin\alpha\), the central maximum shifts upward (toward \(S_1\)).</li>
+        <li>(D) Changing \(\alpha\) shifts the central maximum without changing the fringe width.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Measuring \(y\) upward from \(O\), the net optical path difference is \(\Delta x = \frac{yd}{D} + d\sin\alpha - (\mu - 1)t\). Setting \(\Delta x = 0\) gives \(y_0 = \frac{D}{d}[(\mu - 1)t - d\sin\alpha]\). Thus \(y_0 = 0\) when \((\mu - 1)t = d\sin\alpha\) (A is true), and \(y_0 &gt; 0\) when \((\mu - 1)t &gt; d\sin\alpha\) (C is true). Because the \(y\)-dependent term is still \(yd/D\), the fringe width remains \(\beta = \lambda D/d\) independent of \(\alpha\) (B is false, D is true).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-4" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 4 &bull; Numerical Value (Integer)</div>
+      <p>In a YDSE with \(d = 0.40\,\mathrm{mm}\) and \(D = 1.0\,\mathrm{m}\), white light spanning wavelengths from \(400\,\mathrm{nm}\) to \(700\,\mathrm{nm}\) (inclusive) is incident normally. Find the number of wavelengths in this visible range that undergo complete destructive interference at a point \(P\) located at \(y = 2.5\,\mathrm{mm}\) from the central maximum.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 2</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The path difference at \(P\) is \(\Delta x = \dfrac{yd}{D} = \dfrac{2.5 \times 10^{-3} \times 0.40 \times 10^{-3}}{1.0} = 1000\,\mathrm{nm}\). For destructive interference, \(\Delta x = (2n - 1)\dfrac{\lambda}{2} \implies \lambda = \dfrac{2000\,\mathrm{nm}}{2n - 1}\). Testing odd integers \(2n - 1\): for \(1\), \(\lambda = 2000\,\mathrm{nm}\); for \(3\), \(\lambda \approx 666.7\,\mathrm{nm}\) (visible); for \(5\), \(\lambda = 400\,\mathrm{nm}\) (visible); for \(7\), \(\lambda \approx 285.7\,\mathrm{nm}\). Thus 2 wavelengths are missing.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-5" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 5 &bull; Single-Correct</div>
+      <p>In a YDSE, the screen is initially at \(D = 1.0\,\mathrm{m}\) in air (\(\mu = 1\)) and the fringe width is \(0.60\,\mathrm{mm}\). The screen is moved to \(D' = 0.80\,\mathrm{m}\) and the entire apparatus is immersed in a liquid of refractive index \(\mu = 1.6\). What is the new fringe width?</p>
+      <ul class="q-options">
+        <li>(A) \(0.30\,\mathrm{mm}\)</li>
+        <li>(B) \(0.48\,\mathrm{mm}\)</li>
+        <li>(C) \(0.75\,\mathrm{mm}\)</li>
+        <li>(D) \(0.96\,\mathrm{mm}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The new fringe width is \(\beta' = \dfrac{(\lambda/\mu)D'}{d} = \beta \cdot \dfrac{1}{\mu} \cdot \dfrac{D'}{D} = 0.60 \times \dfrac{1}{1.6} \times \dfrac{0.80}{1.0} = 0.30\,\mathrm{mm}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-6" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 6 &bull; Single-Correct</div>
+      <p>Monochromatic light of wavelength \(600\,\mathrm{nm}\) is incident normally on a single slit of width \(a\). On a screen at distance \(D = 2.0\,\mathrm{m}\), the first minimum is observed at \(4.0\,\mathrm{mm}\) from the central maximum. What are the slit width \(a\) and the angular position of the second minimum?</p>
+      <ul class="q-options">
+        <li>(A) \(0.30\,\mathrm{mm},\; 4.0 \times 10^{-3}\,\mathrm{rad}\)</li>
+        <li>(B) \(0.30\,\mathrm{mm},\; 2.0 \times 10^{-3}\,\mathrm{rad}\)</li>
+        <li>(C) \(0.15\,\mathrm{mm},\; 8.0 \times 10^{-3}\,\mathrm{rad}\)</li>
+        <li>(D) \(0.60\,\mathrm{mm},\; 2.0 \times 10^{-3}\,\mathrm{rad}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For the first minimum, \(y_1 = \dfrac{\lambda D}{a} \implies a = \dfrac{600 \times 10^{-9} \times 2.0}{4.0 \times 10^{-3}} = 3.0 \times 10^{-4}\,\mathrm{m} = 0.30\,\mathrm{mm}\). The second minimum occurs at \(\theta_2 \approx \dfrac{2\lambda}{a} = \dfrac{2 \times 600 \times 10^{-9}}{3.0 \times 10^{-4}} = 4.0 \times 10^{-3}\,\mathrm{rad}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-7" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 7 &bull; Multiple-Correct</div>
+      <p>In a Fraunhofer single-slit diffraction pattern for slit width \(a\) and wavelength \(\lambda &lt; a/2\), let \(I_0\) be the intensity at the central maximum. Which of the following statements are correct?</p>
+      <ul class="q-options">
+        <li>(A) At \(\sin\theta = \lambda/(2a)\), the intensity is \(4I_0/\pi^2\).</li>
+        <li>(B) The first secondary maximum occurs at exactly \(\sin\theta = 3\lambda/(2a)\).</li>
+        <li>(C) Doubling \(\lambda\) while keeping \(a\) fixed doubles the angular width of the central maximum (in the small-angle regime).</li>
+        <li>(D) At \(\sin\theta = 2\lambda/a\), the intensity is zero.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At \(\sin\theta = \lambda/(2a)\), \(\alpha = \pi a\sin\theta/\lambda = \pi/2\), giving \(I = I_0(\sin(\pi/2)/(\pi/2))^2 = 4I_0/\pi^2\) (A is true). Exact secondary maxima satisfy \(\tan\alpha = \alpha\), which gives \(\alpha \approx 1.43\pi &lt; 1.5\pi\), so (B) is false. Angular width \(\Delta\theta \approx 2\lambda/a\) doubles when \(\lambda\) doubles (C is true). At \(\sin\theta = 2\lambda/a\), \(\alpha = 2\pi\) and \(\sin(2\pi) = 0\), giving the \(n=2\) minimum (D is true).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-8" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 8 &bull; Numerical Value (1 decimal place)</div>
+      <p>A single slit of width \(a = 0.15\,\mathrm{mm}\) is illuminated normally by light of wavelength \(\lambda = 500\,\mathrm{nm}\). A converging lens of focal length \(f = 0.60\,\mathrm{m}\) placed immediately behind the slit focuses the Fraunhofer diffraction pattern onto a screen in its focal plane. Find the linear width (in \(\mathrm{mm}\)) of the central maximum.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 4.0</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> With the screen in the focal plane of the lens, \(D\) is replaced by \(f\). The linear width of the central maximum is \(W = \dfrac{2\lambda f}{a} = \dfrac{2 \times 500 \times 10^{-9} \times 0.60}{0.15 \times 10^{-3}} = 4.0 \times 10^{-3}\,\mathrm{m} = 4.0\,\mathrm{mm}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-9" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 9 &bull; Single-Correct</div>
+      <p>Which statement accurately characterizes a beam of plane-polarized light propagating along the \(+z\)-axis?</p>
+      <ul class="q-options">
+        <li>(A) Its electric field vector oscillates along the \(z\)-axis.</li>
+        <li>(B) Its electric field vector oscillates along a single fixed line in the \(x\)-\(y\) plane, while its magnetic field oscillates in phase along the perpendicular line in the \(x\)-\(y\) plane.</li>
+        <li>(C) Its electric field vector rotates with constant magnitude in the \(x\)-\(y\) plane.</li>
+        <li>(D) Its electric field vector points in random directions in the \(x\)-\(y\) plane over time.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Light is a transverse electromagnetic wave (\(\vec{E} \perp \vec{B} \perp \vec{v}\)). In plane-polarized light, \(\vec{E}\) is confined to a single fixed axis in the transverse \(x\)-\(y\) plane, and \(\vec{B}\) oscillates perpendicular to both \(\vec{E}\) and the propagation direction \(+z\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-10" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="q-meta">Question 10 &bull; Multiple-Correct</div>
+      <p>According to Huygens' principle, when a plane wavefront travels from a rarer medium (\(\mu_1\)) into a denser medium (\(\mu_2 &gt; \mu_1\)) at an angle of incidence \(i\) (\(0^\circ &lt; i &lt; 90^\circ\)):</p>
+      <ul class="q-options">
+        <li>(A) The speed of secondary wavelets in the denser medium is smaller than in the rarer medium.</li>
+        <li>(B) The frequency of light decreases upon entering the denser medium.</li>
+        <li>(C) The wavelength decreases by a factor of \(\mu_2/\mu_1\).</li>
+        <li>(D) Every point on the incident wavefront acts as a source of secondary wavelets.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Wave speed is \(v = c/\mu\), so \(v_2 &lt; v_1\) (A is true). Frequency \(f\) depends only on the source and remains invariant across the boundary (B is false). Since \(v = f\lambda\), \(\lambda_2 = \lambda_1 (\mu_1/\mu_2)\) (C is true). Statement (D) is the fundamental postulate of Huygens' principle.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-11" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 11 &bull; Single-Correct</div>
+      <p>Unpolarized light in air (\(\mu = 1\)) is incident on a transparent dielectric surface at Brewster's angle \(\theta_p = 53^\circ\) (take \(\tan 53^\circ = 4/3\)). What is the angle of refraction and the polarization state of the reflected beam?</p>
+      <ul class="q-options">
+        <li>(A) \(37^\circ\); completely plane-polarized with \(\vec{E}\) perpendicular to the plane of incidence</li>
+        <li>(B) \(37^\circ\); completely plane-polarized with \(\vec{E}\) parallel to the plane of incidence</li>
+        <li>(C) \(53^\circ\); partially polarized</li>
+        <li>(D) \(37^\circ\); unpolarized</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At Brewster's angle, \(\theta_p + r = 90^\circ \implies r = 90^\circ - 53^\circ = 37^\circ\). The reflected ray is completely plane-polarized with \(\vec{E}\) perpendicular to the plane of incidence because oscillating dipoles in the medium cannot radiate along their own axis (parallel to the reflected ray).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-12" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 12 &bull; Multiple-Correct</div>
+      <p>A light ray travels from medium \(A\) (refractive index \(\mu_A\)) toward medium \(B\) (refractive index \(\mu_B &lt; \mu_A\)). Let \(\theta_c\) be the critical angle for total internal reflection and \(\theta_p\) be Brewster's angle for this interface. Which of the following statements are correct?</p>
+      <ul class="q-options">
+        <li>(A) \(\sin\theta_c = \mu_B/\mu_A\)</li>
+        <li>(B) \(\tan\theta_p = \mu_B/\mu_A\)</li>
+        <li>(C) \(\theta_p &lt; \theta_c\) always</li>
+        <li>(D) At \(\theta_p\), the refracted ray is completely plane-polarized.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Critical angle satisfies \(\sin\theta_c = \mu_B/\mu_A\) (A is true), and Brewster's angle satisfies \(\tan\theta_p = \mu_B/\mu_A\) (B is true). Thus \(\tan\theta_p = \sin\theta_c &lt; \tan\theta_c\) for \(0^\circ &lt; \theta_c &lt; 90^\circ\), proving \(\theta_p &lt; \theta_c\) always (C is true). The refracted ray at \(\theta_p\) is only partially polarized (D is false).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-13" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 13 &bull; Numerical Value (Integer)</div>
+      <p>Plane-polarized light of intensity \(I_0 = 64\,\mathrm{W/m^2}\) is incident normally on an ideal Polaroid whose pass axis makes an angle of \(30^\circ\) with the electric field vector of the incident light. Calculate the transmitted intensity in \(\mathrm{W/m^2}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 48</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By Malus's law, \(I = I_0 \cos^2 30^\circ = 64 \times \left(\dfrac{\sqrt{3}}{2}\right)^2 = 64 \times \dfrac{3}{4} = 48\,\mathrm{W/m^2}\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-14" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="q-meta">Question 14 &bull; Single-Correct</div>
+      <p>Unpolarized light of intensity \(I_0\) passes sequentially through three ideal Polaroids \(P_1\), \(P_2\), and \(P_3\). The pass axis of \(P_2\) is at \(30^\circ\) to \(P_1\), and the pass axis of \(P_3\) is at \(60^\circ\) to \(P_2\) such that \(P_1\) and \(P_3\) are crossed. What is the transmitted intensity?</p>
+      <ul class="q-options">
+        <li>(A) \(\dfrac{3}{32}I_0\)</li>
+        <li>(B) \(\dfrac{3}{16}I_0\)</li>
+        <li>(C) \(\dfrac{1}{8}I_0\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> After \(P_1\), intensity is \(I_1 = I_0/2\). After \(P_2\), \(I_2 = \dfrac{I_0}{2}\cos^2 30^\circ = \dfrac{3}{8}I_0\). After \(P_3\), \(I_3 = \dfrac{3}{8}I_0 \cos^2 60^\circ = \dfrac{3}{8}I_0 \cdot \dfrac{1}{4} = \dfrac{3}{32}I_0\).
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-15" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-meta">Question 15 &bull; Multiple-Correct</div>
+      <p>In a YDSE with two identical slits, unpolarized light illuminates the slits such that each slit alone would produce intensity \(I_0\) on the screen in the absence of Polaroids. Now, an ideal Polaroid \(P_1\) with a vertical pass axis is placed in front of \(S_1\), and an ideal Polaroid \(P_2\) with its pass axis at angle \(\theta\) to the vertical is placed in front of \(S_2\). Which of the following statements are correct?</p>
+      <ul class="q-options">
+        <li>(A) For \(\theta = 0^\circ\), \(I_{\max} = 2I_0\) and \(I_{\min} = 0\).</li>
+        <li>(B) For \(\theta = 90^\circ\), the screen shows uniform illumination of intensity \(I_0\) with no interference fringes.</li>
+        <li>(C) For \(\theta = 60^\circ\), \(I_{\max} = 1.5\,I_0\) and \(I_{\min} = 0.5\,I_0\).</li>
+        <li>(D) The fringe visibility on the screen is \(V = |\cos\theta|\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Each Polaroid transmits intensity \(I_0/2\) of unpolarized light. Resolving the field from \(P_2\) into components parallel (\(\sqrt{I_0/2}\cos\theta\)) and perpendicular (\(\sqrt{I_0/2}\sin\theta\)) to \(P_1\): only the parallel component interferes with \(P_1\)'s wave, while the perpendicular component adds incoherently. Thus:
+        \[I(\phi) = \left(\frac{I_0}{2} + \frac{I_0}{2}\cos^2\theta + I_0\cos\theta\cos\phi\right) + \frac{I_0}{2}\sin^2\theta = I_0(1 + \cos\theta\cos\phi)\]
+        Hence \(I_{\max} = I_0(1 + |\cos\theta|)\) and \(I_{\min} = I_0(1 - |\cos\theta|)\). Checking: at \(\theta = 0^\circ\), \(I_{\max} = 2I_0, I_{\min} = 0\); at \(\theta = 90^\circ\), \(I = I_0\) everywhere; at \(\theta = 60^\circ\), \(I_{\max} = 1.5\,I_0, I_{\min} = 0.5\,I_0\); and visibility \(V = (I_{\max} - I_{\min})/(I_{\max} + I_{\min}) = |\cos\theta|\). All four options are correct.
+      </div>
+    </article>
+
+    <article class="question-card" data-tutorial-kind="question" data-tutorial-id="question-16" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="q-meta">Question 16 &bull; Matching-Type (Single-Correct)</div>
+      <p>Match each optical setup or condition in Column I with the corresponding physical result in Column II.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column I</th>
+            <th>Column II</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(P) YDSE with a thin slab (\(\mu, t\)) in front of one slit</td>
+            <td>(1) Reflected and refracted rays are perpendicular</td>
+          </tr>
+          <tr>
+            <td>(Q) Single-slit diffraction at \(a\sin\theta = \lambda\)</td>
+            <td>(2) Transmitted intensity is half the incident intensity</td>
+          </tr>
+          <tr>
+            <td>(R) Reflection at Brewster's angle \(\theta_p\)</td>
+            <td>(3) Central maximum shifts by \((\mu - 1)tD/d\)</td>
+          </tr>
+          <tr>
+            <td>(S) Plane-polarized light through an analyzer at \(45^\circ\)</td>
+            <td>(4) First diffraction minimum</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="q-options">
+        <li>(A) P–3, Q–4, R–1, S–2</li>
+        <li>(B) P–3, Q–1, R–4, S–2</li>
+        <li>(C) P–4, Q–3, R–1, S–2</li>
+        <li>(D) P–3, Q–4, R–2, S–1</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> A slab in YDSE shifts the central maximum by \((\mu-1)tD/d\) (P–3). In single-slit diffraction, \(a\sin\theta = \lambda\) is the first minimum (Q–4). At Brewster's angle, \(\theta_p + r = 90^\circ\) (R–1). By Malus's law at \(45^\circ\), \(I = I_0\cos^2 45^\circ = I_0/2\) (S–2).
+      </div>
+    </article>
+
+    <h2>Common Pitfalls and Concise Revision Recap</h2>
+
+    <section class="pitfalls-box">
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Confusing YDSE and single-slit conditions:</strong> \(a\sin\theta = n\lambda\) gives <em>minima</em> in single-slit diffraction (\(n \neq 0\)), whereas \(d\sin\theta = n\lambda\) gives <em>maxima</em> in YDSE.</li>
+        <li><strong>Using \(y_n = n\lambda D/d\) at large angles:</strong> The small-angle formula breaks down when \(y\) is comparable to \(D\); always revert to \(d\sin\theta = n\lambda\) when \(d\) is only a few wavelengths.</li>
+        <li><strong>Forgetting the \(1/2\) factor for unpolarized light on a Polaroid:</strong> Malus's law \(I = I_0\cos^2\theta\) applies <em>only</em> to plane-polarized incident light; unpolarized light always drops to \(I_0/2\) through the first ideal Polaroid.</li>
+        <li><strong>Assuming the refracted ray is completely polarized at \(\theta_p\):</strong> Only the <em>reflected</em> ray is 100% plane-polarized at Brewster's angle; the refracted ray is partially polarized.</li>
+        <li><strong>Interference between orthogonally polarized beams:</strong> Two coherent waves with perpendicular \(\vec{E}\) vectors do not produce interference fringes (\(I = I_1 + I_2\) everywhere).</li>
+      </ul>
+    </section>
+
+    <section class="recap-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Huygens' Principle:</strong> \(\sin i / \sin r = v_1 / v_2 = \mu_2 / \mu_1\); frequency \(f\) is invariant, \(\lambda_2 = (\mu_1/\mu_2)\lambda_1\).</li>
+        <li><strong>YDSE:</strong> \(I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\phi\); \(\beta = \lambda D/d\); slab shift \(\Delta y = (\mu - 1)t D/d\); liquid immersion \(\beta' = \beta/\mu\).</li>
+        <li><strong>Single-Slit Diffraction:</strong> Minima at \(a\sin\theta = n\lambda\) (\(n = \pm 1, \pm 2, \dots\)); central max width \(W = 2\lambda D/a\); \(I = I_0(\sin\alpha/\alpha)^2\).</li>
+        <li><strong>Brewster's Law &amp; Polaroids:</strong> \(\tan\theta_p = \mu_2/\mu_1\) with \(\theta_p + r = 90^\circ\); unpolarized \(\to I_0/2\); Malus's law \(I = I_0\cos^2\theta\).</li>
+      </ul>
+    </section>
+
+    <h2>Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples &amp; Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Huygens' principle, wavefronts, reflection &amp; refraction laws</td>
+          <td>Section 1 (Huygens' Principle and Wavefronts)</td>
+          <td>Example 1; Questions 1, 10</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Interference &amp; YDSE fundamentals (intensity, visibility, fringe width)</td>
+          <td>Section 2 (Interference of Light and YDSE)</td>
+          <td>Example 2; Questions 2, 15</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>YDSE variations (slab, oblique incidence, liquid, bichromatic)</td>
+          <td>Section 2 (Important JEE Advanced Variations in YDSE)</td>
+          <td>Examples 3, 4; Questions 3, 4, 5, 16</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Diffraction due to a single slit</td>
+          <td>Section 3 (Diffraction Due to a Single Slit)</td>
+          <td>Example 5; Questions 6, 7, 8, 16</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Polarization of light and plane-polarized light</td>
+          <td>Section 4 (Polarization of Light and Plane-Polarized Light)</td>
+          <td>Questions 9, 15</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Brewster's law</td>
+          <td>Section 5 (Brewster's Law and Polaroids)</td>
+          <td>Example 6; Questions 11, 12, 16</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Polaroids and Malus's law</td>
+          <td>Section 5 (Brewster's Law and Polaroids)</td>
+          <td>Example 7; Questions 13, 14, 15, 16</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

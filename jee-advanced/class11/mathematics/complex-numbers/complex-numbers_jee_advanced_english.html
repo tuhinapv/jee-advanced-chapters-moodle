@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complex Numbers — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: false
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --bg-page: #FFFFFF;
+      --bg-surface: #F8FAFC;
+      --bg-accent: #EFF6FF;
+      --bg-teal: #F0FDFA;
+      --bg-warn: #FEF2F2;
+      --border-light: #CBD5E1;
+      --primary: #2563EB;
+      --teal: #0D9488;
+      --danger: #DC2626;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background-color: var(--bg-accent);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 6px 0 10px 0;
+      color: var(--text-main);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 34px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border-light);
+      color: var(--primary);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 22px 0 10px 0;
+      color: var(--text-main);
+    }
+
+    h4 {
+      font-size: 1.03rem;
+      margin: 16px 0 8px 0;
+      color: var(--teal);
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .formula-card, .note-box, .pitfall-box {
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 16px 0;
+      max-width: 100%;
+    }
+
+    .overview-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+    }
+
+    .formula-card {
+      background-color: var(--bg-accent);
+      border-left: 4px solid var(--primary);
+    }
+
+    .note-box {
+      background-color: var(--bg-teal);
+      border-left: 4px solid var(--teal);
+    }
+
+    .pitfall-box {
+      background-color: var(--bg-warn);
+      border-left: 4px solid var(--danger);
+    }
+
+    .math-display {
+      margin: 12px 0;
+      padding: 8px 10px;
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      max-width: 100%;
+    }
+
+    .figure-block {
+      margin: 20px auto;
+      padding: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      max-width: 640px;
+      width: 100%;
+      break-inside: avoid;
+    }
+
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .example-block {
+      margin: 20px 0;
+      padding: 16px 18px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      break-inside: avoid;
+    }
+
+    .example-title {
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .question-block {
+      margin: 20px 0;
+      padding: 16px 18px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      break-inside: avoid;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 6px;
+    }
+
+    .question-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .question-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 5px;
+      padding-left: 6px;
+    }
+
+    .answer-part {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background-color: var(--bg-teal);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .solution-part {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      border-left: 3px solid var(--primary);
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-light);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-accent);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--bg-surface);
+    }
+
+    .match-grid {
+      display: block;
+      margin: 10px 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background: #FFFFFF;
+        color: #000000;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      h2, h3 {
+        break-after: avoid;
+      }
+      .example-block, .question-block, .figure-block, .formula-card, .note-box, .pitfall-box, table {
+        break-inside: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="badge-row">
+        <span class="badge">JEE Advanced Standard</span>
+        <span class="badge">Mathematics — Algebra &amp; Geometry</span>
+      </div>
+      <h1>Complex Numbers</h1>
+      <p>A rigorous, self-contained tutorial bridging algebraic manipulation and Argand-plane geometry for JEE Advanced preparation.</p>
+    </header>
+
+    <section class="overview-box" aria-label="Learning Objectives and Prerequisites">
+      <h3>Learning Objectives &amp; Scope</h3>
+      <ul>
+        <li>Master algebraic operations, conjugation, and polar/Euler representations of complex numbers.</li>
+        <li>Compute and apply properties of the modulus and the principal argument \(\arg_0(z) \in (-\pi, \pi]\), including branch-jump adjustments.</li>
+        <li>Interpret complex arithmetic geometrically in the Argand plane and apply the triangle inequality and rotation theorem to locus and extremum problems.</li>
+        <li>Use the cube roots of unity (\(1, \omega, \omega^2\)) to simplify symmetric algebraic expressions, factorizations, and equilateral-triangle conditions.</li>
+      </ul>
+      <p><strong>Prerequisites:</strong> Real numbers, basic trigonometric identities and inverse trigonometric values, and two-dimensional coordinate geometry (distance formula and vectors).</p>
+    </section>
+
+    <h2>1. Addition, Multiplication, Conjugation, and Polar Representation</h2>
+
+    <div data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <h3>1.1 Definition and Algebraic Structure</h3>
+      <p>A complex number \(z\) is an ordered pair of real numbers \((x, y)\) written in standard Cartesian (rectangular) form as \(z = x + iy\), where \(x, y \in \mathbb{R}\) and \(i\) is the imaginary unit satisfying \(i^2 = -1\). We call \(x = \Re(z)\) the real part and \(y = \Im(z)\) the imaginary part of \(z\). Note that both \(\Re(z)\) and \(\Im(z)\) are real numbers.</p>
+      <ul>
+        <li><strong>Equality:</strong> Two complex numbers \(z_1 = x_1 + iy_1\) and \(z_2 = x_2 + iy_2\) are equal if and only if \(x_1 = x_2\) and \(y_1 = y_2\). Consequently, a single complex equation \(z_1 = z_2\) encodes two real equations.</li>
+        <li><strong>No Order Relation:</strong> Unlike \(\mathbb{R}\), the set \(\mathbb{C}\) cannot be ordered compatibly with field arithmetic. Inequalities such as \(z_1 &gt; z_2\) are meaningless unless both \(z_1\) and \(z_2\) are purely real (or one compares real quantities such as \(|z_1| &gt; |z_2|\)).</li>
+        <li><strong>Purely Real and Purely Imaginary:</strong> \(z\) is purely real iff \(\Im(z) = 0\), and purely imaginary iff \(\Re(z) = 0\) and \(\Im(z) \ne 0\) (though \(0\) is sometimes treated separately as both \(\Re(0)=0\) and \(\Im(0)=0\)).</li>
+      </ul>
+
+      <h3>1.2 Addition, Multiplication, and Division</h3>
+      <p>For \(z_1 = x_1 + iy_1\) and \(z_2 = x_2 + iy_2\) with \(x_1, y_1, x_2, y_2 \in \mathbb{R}\):</p>
+      <div class="formula-card">
+        <p><strong>Addition &amp; Subtraction:</strong> \(z_1 \pm z_2 = (x_1 \pm x_2) + i(y_1 \pm y_2)\).</p>
+        <p><strong>Multiplication:</strong> \(z_1 z_2 = (x_1 x_2 - y_1 y_2) + i(x_1 y_2 + x_2 y_1)\).</p>
+        <p><strong>Multiplicative Inverse (\(z \ne 0\)):</strong> \(z^{-1} = \dfrac{1}{x + iy} = \dfrac{x - iy}{x^2 + y^2}\).</p>
+      </div>
+      <p>Because complex addition and multiplication are commutative, associative, and distributive, all standard real-variable polynomial identities—such as \((a+b)^2\), \(a^3 - b^3\), and the binomial theorem for positive integers—remain valid in \(\mathbb{C}\).</p>
+
+      <h3>1.3 Complex Conjugation</h3>
+      <p>The complex conjugate of \(z = x + iy\) is defined as \(\bar{z} = x - iy\). Geometrically, \(\bar{z}\) is the reflection of \(z\) across the real axis.</p>
+      <div class="formula-card">
+        <p><strong>Key Conjugation Identities:</strong></p>
+        <ul>
+          <li>\(\overline{(\bar{z})} = z\)</li>
+          <li>\(z + \bar{z} = 2\Re(z)\) and \(z - \bar{z} = 2i\Im(z)\)</li>
+          <li>\(z = \bar{z} \iff z \in \mathbb{R}\); and \(z = -\bar{z} \iff \Re(z) = 0\)</li>
+          <li>\(\overline{z_1 \pm z_2} = \bar{z}_1 \pm \bar{z}_2\), \(\overline{z_1 z_2} = \bar{z}_1 \bar{z}_2\), and \(\overline{(z_1 / z_2)} = \bar{z}_1 / \bar{z}_2\) for \(z_2 \ne 0\)</li>
+          <li>\(z \bar{z} = x^2 + y^2\) (always non-negative real; equals \(0\) iff \(z = 0\))</li>
+          <li>For any polynomial \(P(z)\) with <em>real</em> coefficients, \(\overline{P(z)} = P(\bar{z})\). Hence non-real roots of real polynomials occur in conjugate pairs.</li>
+        </ul>
+      </div>
+
+      <h3>1.4 Polar and Euler Representations</h3>
+      <p>Every non-zero complex number \(z = x + iy\) corresponds to a point \(P(x, y) \ne (0, 0)\) in the Argand plane. Using polar coordinates \((r, \theta)\) where \(r = \sqrt{x^2 + y^2} &gt; 0\) is the distance from the origin and \(\theta\) is the directed angle from the positive real axis to the ray \(OP\), we have \(x = r\cos\theta\) and \(y = r\sin\theta\). This yields the <strong>polar (trigonometric) form</strong> and <strong>Euler form</strong>:</p>
+      <div class="math-display">
+        \[
+          z = r(\cos\theta + i\sin\theta) = r e^{i\theta}, \qquad r &gt; 0,\; \theta \in \mathbb{R}.
+        \]
+      </div>
+      <p><strong>Why Euler's form simplifies multiplication and powers:</strong> Using trigonometric angle-addition formulas, \((\cos\theta_1 + i\sin\theta_1)(\cos\theta_2 + i\sin\theta_2) = \cos(\theta_1+\theta_2) + i\sin(\theta_1+\theta_2)\), which matches the exponential law \(e^{i\theta_1}e^{i\theta_2} = e^{i(\theta_1+\theta_2)}\). For any integer \(n \in \mathbb{Z}\) and \(z = r e^{i\theta} \ne 0\):</p>
+      <div class="math-display">
+        \[
+          z^n = r^n e^{i n\theta} = r^n(\cos n\theta + i\sin n\theta), \qquad \bar{z} = r e^{-i\theta}.
+        \]
+      </div>
+
+      <figure class="figure-block">
+        <svg viewBox="0 0 460 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Argand plane showing z, its polar coordinates r and theta, and its conjugate">
+          <rect x="0" y="0" width="460" height="300" fill="#F8FAFC" rx="6" />
+          <!-- Axes -->
+          <line x1="40" y1="150" x2="420" y2="150" stroke="#1E293B" stroke-width="1.5" />
+          <line x1="140" y1="20" x2="140" y2="280" stroke="#1E293B" stroke-width="1.5" />
+          <polygon points="420,150 412,146 412,154" fill="#1E293B" />
+          <polygon points="140,20 136,28 144,28" fill="#1E293B" />
+          <text x="405" y="168" font-family="sans-serif" font-size="13" fill="#1E293B">Re(z)</text>
+          <text x="148" y="34" font-family="sans-serif" font-size="13" fill="#1E293B">Im(z)</text>
+          <text x="124" y="166" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+          <!-- Dashed projections -->
+          <line x1="300" y1="60" x2="300" y2="240" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" />
+          <line x1="140" y1="60" x2="300" y2="60" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" />
+          <line x1="140" y1="240" x2="300" y2="240" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4" />
+          <!-- Vectors -->
+          <line x1="140" y1="150" x2="300" y2="60" stroke="#2563EB" stroke-width="2.2" />
+          <line x1="140" y1="150" x2="300" y2="240" stroke="#0D9488" stroke-width="2.2" />
+          <!-- Angle arcs -->
+          <path d="M 185 150 A 45 45 0 0 0 179 128" fill="none" stroke="#2563EB" stroke-width="1.5" />
+          <path d="M 185 150 A 45 45 0 0 1 179 172" fill="none" stroke="#0D9488" stroke-width="1.5" />
+          <text x="192" y="138" font-family="sans-serif" font-size="13" fill="#2563EB">θ</text>
+          <text x="190" y="172" font-family="sans-serif" font-size="13" fill="#0D9488">−θ</text>
+          <!-- Points -->
+          <circle cx="300" cy="60" r="4.5" fill="#2563EB" />
+          <circle cx="300" cy="240" r="4.5" fill="#0D9488" />
+          <!-- Labels -->
+          <text x="308" y="58" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">z = x + iy = r e^(iθ)</text>
+          <text x="308" y="246" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">z̄ = x − iy = r e^(−iθ)</text>
+          <text x="206" y="96" font-family="sans-serif" font-size="13" fill="#2563EB">r = |z|</text>
+          <text x="305" y="145" font-family="sans-serif" font-size="12" fill="#475569">x</text>
+          <text x="122" y="64" font-family="sans-serif" font-size="12" fill="#475569">y</text>
+          <text x="116" y="244" font-family="sans-serif" font-size="12" fill="#475569">−y</text>
+        </svg>
+        <figcaption class="figure-caption">Figure 1: Polar representation of \(z\) and reflection across the real axis giving the conjugate \(\bar{z}\).</figcaption>
+      </figure>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <div class="example-title">Worked Example 1: Using Conjugate Symmetry in Algebraic Simplification</div>
+      <p><strong>Problem:</strong> Let \(z = \dfrac{(1 + 2i)^2}{1 - i} + \dfrac{(1 - 2i)^2}{1 + i}\). Determine \(\Re(z)\), \(\Im(z)\), and \(\bar{z}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Observe that the second term is the exact complex conjugate of the first term. Let \(w = \dfrac{(1 + 2i)^2}{1 - i}\). Then \(\bar{w} = \dfrac{(1 - 2i)^2}{1 + i}\), so \(z = w + \bar{w} = 2\Re(w)\).</p>
+      <p>First expand the numerator of \(w\): \((1 + 2i)^2 = 1 + 4i + 4i^2 = -3 + 4i\). Multiply numerator and denominator by \(1 + i\):</p>
+      <div class="math-display">
+        \[
+          w = \frac{(-3 + 4i)(1 + i)}{(1 - i)(1 + i)} = \frac{-3 - 3i + 4i + 4i^2}{1^2 + 1^2} = \frac{-7 + i}{2} = -\frac{7}{2} + \frac{1}{2}i.
+        \]
+      </div>
+      <p>Hence \(z = 2\Re(w) = 2\left(-\dfrac{7}{2}\right) = -7\). Therefore, \(\Re(z) = -7\), \(\Im(z) = 0\), and \(\bar{z} = -7\).</p>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <div class="example-title">Worked Example 2: Polar Form and High Integer Powers</div>
+      <p><strong>Problem:</strong> Express \(z = \dfrac{1 + i\sqrt{3}}{1 - i}\) in polar form and evaluate \(z^{12}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Convert the numerator and denominator separately to Euler form:</p>
+      <ul>
+        <li>For \(1 + i\sqrt{3}\): \(r_1 = \sqrt{1^2 + (\sqrt{3})^2} = 2\), and \(\theta_1 = \dfrac{\pi}{3}\), so \(1 + i\sqrt{3} = 2e^{i\pi/3}\).</li>
+        <li>For \(1 - i\): \(r_2 = \sqrt{1^2 + (-1)^2} = \sqrt{2}\), and \(\theta_2 = -\dfrac{\pi}{4}\), so \(1 - i = \sqrt{2}e^{-i\pi/4}\).</li>
+      </ul>
+      <p>Dividing gives:</p>
+      <div class="math-display">
+        \[
+          z = \frac{2e^{i\pi/3}}{\sqrt{2}e^{-i\pi/4}} = \sqrt{2}\,e^{i(\pi/3 + \pi/4)} = \sqrt{2}\,e^{i\,7\pi/12}.
+        \]
+      </div>
+      <p>Since \(\dfrac{7\pi}{12} \in (-\pi, \pi]\), the polar form is \(z = \sqrt{2}\left(\cos\dfrac{7\pi}{12} + i\sin\dfrac{7\pi}{12}\right)\). Raising to the \(12\)-th power:</p>
+      <div class="math-display">
+        \[
+          z^{12} = (\sqrt{2})^{12} e^{i \cdot 12 \cdot (7\pi/12)} = 2^6 e^{i\,7\pi} = 64(\cos 7\pi + i\sin 7\pi) = -64.
+        \]
+      </div>
+    </div>
+
+    <h2>2. Modulus, Principal Argument, and Their Properties</h2>
+
+    <div data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <h3>2.1 Modulus and Its Properties</h3>
+      <p>The modulus of \(z = x + iy\) is the non-negative real number \(|z| = \sqrt{x^2 + y^2}\). It represents the Euclidean distance from the origin \(O\) to \(z\) in the Argand plane.</p>
+      <div class="formula-card">
+        <p><strong>Core Modulus Properties:</strong></p>
+        <ul>
+          <li>\(|z| \ge 0\), with \(|z| = 0 \iff z = 0\).</li>
+          <li>\(|z| = |\bar{z}| = |-z|\) and \(|z|^2 = z\bar{z}\).</li>
+          <li>\(-|z| \le \Re(z) \le |z|\) and \(-|z| \le \Im(z) \le |z|\).</li>
+          <li><strong>Multiplicativity:</strong> \(|z_1 z_2| = |z_1|\,|z_2|\), \(|z^n| = |z|^n\) (\(n \in \mathbb{Z}\), \(z \ne 0\) if \(n &lt; 0\)), and \(\left|\dfrac{z_1}{z_2}\right| = \dfrac{|z_1|}{|z_2|}\) (\(z_2 \ne 0\)).</li>
+          <li><strong>Unimodular Numbers:</strong> \(|z| = 1 \iff z\bar{z} = 1 \iff \bar{z} = \dfrac{1}{z}\).</li>
+          <li><strong>Parallelogram Identity:</strong> \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)\), derived by expanding \((z_1+z_2)(\bar{z}_1+\bar{z}_2) + (z_1-z_2)(\bar{z}_1-\bar{z}_2)\).</li>
+        </ul>
+      </div>
+
+      <h3>2.2 General Argument vs. Principal Argument</h3>
+      <p>For \(z \ne 0\), any real \(\theta\) satisfying \(z = |z|(\cos\theta + i\sin\theta)\) is called an <strong>argument</strong> of \(z\), denoted \(\arg(z)\). Because \(\cos\theta\) and \(\sin\theta\) are \(2\pi\)-periodic, \(\arg(z)\) is multi-valued: if \(\theta_0\) is one argument, then \(\theta_0 + 2k\pi\) (\(k \in \mathbb{Z}\)) are all arguments. Note that \(\arg(0)\) is <strong>undefined</strong>.</p>
+      <p>To obtain a unique value, we define the <strong>principal argument</strong>, denoted here by \(\arg_0(z)\), as the unique argument lying in the half-open interval \((-\pi, \pi]\). To compute \(\arg_0(z)\) for \(z = x + iy \ne 0\), first find the acute reference angle \(\alpha = \arctan\left|\dfrac{y}{x}\right| \in \left(0, \dfrac{\pi}{2}\right)\) when \(x \ne 0, y \ne 0\), and assign the sign and quadrant offset:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Location of \(z = x + iy\)</th>
+            <th>Sign of \(x, y\)</th>
+            <th>Principal Argument \(\arg_0(z) \in (-\pi, \pi]\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Positive real axis</td>
+            <td>\(x &gt; 0, y = 0\)</td>
+            <td>\(0\)</td>
+          </tr>
+          <tr>
+            <td>Quadrant I</td>
+            <td>\(x &gt; 0, y &gt; 0\)</td>
+            <td>\(\alpha = \arctan(y/x)\)</td>
+          </tr>
+          <tr>
+            <td>Positive imaginary axis</td>
+            <td>\(x = 0, y &gt; 0\)</td>
+            <td>\(\pi/2\)</td>
+          </tr>
+          <tr>
+            <td>Quadrant II</td>
+            <td>\(x &lt; 0, y &gt; 0\)</td>
+            <td>\(\pi - \alpha\)</td>
+          </tr>
+          <tr>
+            <td>Negative real axis</td>
+            <td>\(x &lt; 0, y = 0\)</td>
+            <td>\(\pi\) (never \(-\pi\))</td>
+          </tr>
+          <tr>
+            <td>Quadrant III</td>
+            <td>\(x &lt; 0, y &lt; 0\)</td>
+            <td>\(-(\pi - \alpha) = \alpha - \pi\)</td>
+          </tr>
+          <tr>
+            <td>Negative imaginary axis</td>
+            <td>\(x = 0, y &lt; 0\)</td>
+            <td>\(-\pi/2\)</td>
+          </tr>
+          <tr>
+            <td>Quadrant IV</td>
+            <td>\(x &gt; 0, y &lt; 0\)</td>
+            <td>\(-\alpha\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.3 Properties of Arguments and the \(2k\pi\) Branch Jump</h3>
+      <p>For general (set-valued) arguments, \(\arg(z_1 z_2) = \arg(z_1) + \arg(z_2)\) and \(\arg(z_1/z_2) = \arg(z_1) - \arg(z_2)\) hold modulo \(2\pi\). However, for the <strong>principal argument</strong> \(\arg_0\), the sum \(\arg_0(z_1) + \arg_0(z_2)\) can fall outside \((-\pi, \pi]\):</p>
+      <div class="formula-card">
+        <p><strong>Principal Argument Formulas (\(z_1, z_2 \ne 0\)):</strong></p>
+        <ul>
+          <li>\(\arg_0(z_1 z_2) = \arg_0(z_1) + \arg_0(z_2) + 2k\pi\), where \(k \in \{-1, 0, 1\}\) is chosen so the result lies in \((-\pi, \pi]\).</li>
+          <li>\(\arg_0(z_1 / z_2) = \arg_0(z_1) - \arg_0(z_2) + 2k\pi\), with \(k \in \{-1, 0, 1\}\) chosen to land in \((-\pi, \pi]\).</li>
+          <li>\(\arg_0(\bar{z}) = -\arg_0(z)\) <em>except</em> when \(z\) is negative real (\(\arg_0(z) = \pi\)), in which case \(\bar{z} = z\) and \(\arg_0(\bar{z}) = \pi\).</li>
+          <li>\(\arg_0(-z) = \arg_0(z) - \pi\) if \(\arg_0(z) &gt; 0\), and \(\arg_0(z) + \pi\) if \(\arg_0(z) \le 0\).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <div class="example-title">Worked Example 3: Principal Argument and Branch-Jump Correction</div>
+      <p><strong>Problem:</strong> Let \(z_1 = -1 + i\sqrt{3}\) and \(z_2 = -\sqrt{3} + i\). Find \(\arg_0(z_1)\), \(\arg_0(z_2)\), and \(\arg_0(z_1 z_2)\), and verify the \(2k\pi\) adjustment.</p>
+      <p><strong>Solution:</strong></p>
+      <ul>
+        <li>\(z_1 = -1 + i\sqrt{3}\) lies in Quadrant II. The acute reference angle is \(\arctan(\sqrt{3}) = \dfrac{\pi}{3}\), so \(\arg_0(z_1) = \pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}\).</li>
+        <li>\(z_2 = -\sqrt{3} + i\) also lies in Quadrant II. The reference angle is \(\arctan\left(\dfrac{1}{\sqrt{3}}\right) = \dfrac{\pi}{6}\), so \(\arg_0(z_2) = \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}\).</li>
+      </ul>
+      <p>Adding the principal arguments gives \(\arg_0(z_1) + \arg_0(z_2) = \dfrac{2\pi}{3} + \dfrac{5\pi}{6} = \dfrac{3\pi}{2}\), which is strictly greater than \(\pi\) and therefore <em>not</em> a principal argument.</p>
+      <p>Subtracting \(2\pi\) (\(k = -1\)) brings the angle into \((-\pi, \pi]\): \(\dfrac{3\pi}{2} - 2\pi = -\dfrac{\pi}{2}\). Direct multiplication confirms this:</p>
+      <div class="math-display">
+        \[
+          z_1 z_2 = (-1 + i\sqrt{3})(-\sqrt{3} + i) = \sqrt{3} - i - 3i - \sqrt{3} = -4i,
+        \]
+      </div>
+      <p>which lies on the negative imaginary axis, so \(\arg_0(z_1 z_2) = -\dfrac{\pi}{2}\).</p>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <div class="example-title">Worked Example 4: Modulus Identity on a Circle \(|z_k| = r\)</div>
+      <p><strong>Problem:</strong> Let \(z_1, z_2, z_3\) be complex numbers satisfying \(|z_1| = |z_2| = |z_3| = r &gt; 0\) and \(z_1 + z_2 + z_3 \ne 0\). Find the value of \(\left|\dfrac{z_1 z_2 + z_2 z_3 + z_3 z_1}{z_1 + z_2 + z_3}\right|\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(|z_k| = r\), we have \(z_k \bar{z}_k = r^2\), so \(\dfrac{1}{z_k} = \dfrac{\bar{z}_k}{r^2}\) for \(k = 1, 2, 3\). Factor out \(z_1 z_2 z_3\) from the numerator:</p>
+      <div class="math-display">
+        \[
+          |z_1 z_2 + z_2 z_3 + z_3 z_1| = |z_1 z_2 z_3| \left|\frac{1}{z_3} + \frac{1}{z_1} + \frac{1}{z_2}\right| = r^3 \left|\frac{\bar{z}_1 + \bar{z}_2 + \bar{z}_3}{r^2}\right|.
+        \]
+      </div>
+      <p>Since \(|\overline{z_1 + z_2 + z_3}| = |z_1 + z_2 + z_3|\), we obtain:</p>
+      <div class="math-display">
+        \[
+          |z_1 z_2 + z_2 z_3 + z_3 z_1| = r |z_1 + z_2 + z_3| \implies \left|\frac{z_1 z_2 + z_2 z_3 + z_3 z_1}{z_1 + z_2 + z_3}\right| = r.
+        \]
+      </div>
+    </div>
+
+    <h2>3. Triangle Inequality and Geometric Interpretation of Complex Operations</h2>
+
+    <div data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <h3>3.1 Vector Addition, Subtraction, and Distance</h3>
+      <p>Identifying \(z = x + iy\) with the position vector \(\overrightarrow{OP} = (x, y)\) in the Argand plane gives immediate geometric meaning to sums and differences:</p>
+      <ul>
+        <li><strong>Addition:</strong> \(z_1 + z_2\) is the fourth vertex of the parallelogram formed by \(O, z_1, z_2\) (the vector sum \(\overrightarrow{OP_1} + \overrightarrow{OP_2}\)).</li>
+        <li><strong>Subtraction:</strong> \(z_1 - z_2\) represents the directed vector \(\overrightarrow{P_2 P_1}\) from \(z_2\) to \(z_1\). Hence \(|z_1 - z_2|\) is the Euclidean distance between \(z_1\) and \(z_2\).</li>
+      </ul>
+
+      <figure class="figure-block">
+        <svg viewBox="0 0 460 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallelogram law for complex addition and subtraction">
+          <rect x="0" y="0" width="460" height="280" fill="#F8FAFC" rx="6" />
+          <line x1="30" y1="220" x2="430" y2="220" stroke="#1E293B" stroke-width="1.3" />
+          <line x1="70" y1="20" x2="70" y2="260" stroke="#1E293B" stroke-width="1.3" />
+          <text x="54" y="236" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+          <!-- Parallelogram sides -->
+          <line x1="70" y1="220" x2="230" y2="180" stroke="#2563EB" stroke-width="2.2" />
+          <line x1="70" y1="220" x2="170" y2="90" stroke="#0D9488" stroke-width="2.2" />
+          <line x1="230" y1="180" x2="330" y2="50" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4" />
+          <line x1="170" y1="90" x2="330" y2="50" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4" />
+          <!-- Diagonals -->
+          <line x1="70" y1="220" x2="330" y2="50" stroke="#1E293B" stroke-width="2" />
+          <line x1="170" y1="90" x2="230" y2="180" stroke="#DC2626" stroke-width="2" />
+          <!-- Points -->
+          <circle cx="230" cy="180" r="4" fill="#2563EB" />
+          <circle cx="170" cy="90" r="4" fill="#0D9488" />
+          <circle cx="330" cy="50" r="4.5" fill="#1E293B" />
+          <!-- Labels -->
+          <text x="238" y="186" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563EB">z₁</text>
+          <text x="150" y="84" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">z₂</text>
+          <text x="338" y="52" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">z₁ + z₂</text>
+          <text x="206" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#DC2626">z₁ − z₂</text>
+        </svg>
+        <figcaption class="figure-caption">Figure 2: Parallelogram representation of \(z_1 + z_2\) and the difference vector \(z_1 - z_2\) directed from \(z_2\) to \(z_1\).</figcaption>
+      </figure>
+
+      <h3>3.2 Multiplication as Rotation-Scaling and the Rotation Theorem</h3>
+      <p>If \(z_1 = r_1 e^{i\theta_1}\) and \(z_2 = r_2 e^{i\theta_2}\), then \(z_1 z_2 = (r_1 r_2) e^{i(\theta_1 + \theta_2)}\). Multiplying \(z_1\) by \(z_2\) stretches the vector \(z_1\) by factor \(r_2 = |z_2|\) and rotates it anticlockwise by angle \(\theta_2\). In particular, multiplying by \(i = e^{i\pi/2}\) rotates a vector anticlockwise by \(90°\) without changing its length.</p>
+      <p><strong>Rotation Theorem (Coni's Method):</strong> Let \(A(z_1), B(z_2), C(z_3)\) be three points such that the directed angle from \(\overrightarrow{AB}\) to \(\overrightarrow{AC}\) is \(\alpha\) (measured anticlockwise). Then:</p>
+      <div class="math-display">
+        \[
+          \frac{z_3 - z_1}{z_2 - z_1} = \frac{|z_3 - z_1|}{|z_2 - z_1|} e^{i\alpha}.
+        \]
+      </div>
+      <p>This single equation captures collinearity (\(\alpha = 0\) or \(\pi\), i.e., \(\dfrac{z_3-z_1}{z_2-z_1} \in \mathbb{R}\)), perpendicularity (\(\alpha = \pm\pi/2\), i.e., \(\dfrac{z_3-z_1}{z_2-z_1}\) is purely imaginary), and rigid triangle geometry.</p>
+
+      <h3>3.3 Standard Loci in the Argand Plane</h3>
+      <ul>
+        <li>\(|z - z_0| = R\) (\(R &gt; 0\)): circle centered at \(z_0\) with radius \(R\). Similarly, \(|z - z_0| \le R\) is the closed disk.</li>
+        <li>\(|z - z_1| = |z - z_2|\) (\(z_1 \ne z_2\)): perpendicular bisector of the segment joining \(z_1\) and \(z_2\).</li>
+        <li>\(\arg_0(z - z_0) = \alpha\): open ray starting at \(z_0\) (excluding \(z_0\)) making angle \(\alpha\) with the positive real direction.</li>
+      </ul>
+
+      <h3>3.4 The Triangle Inequality</h3>
+      <p>For any two complex numbers \(z_1, z_2 \in \mathbb{C}\):</p>
+      <div class="formula-card">
+        <div class="math-display">
+          \[
+            \big||z_1| - |z_2|\big| \le |z_1 + z_2| \le |z_1| + |z_2|, \qquad \big||z_1| - |z_2|\big| \le |z_1 - z_2| \le |z_1| + |z_2|.
+          \]
+        </div>
+        <p><strong>Proof of \(|z_1 + z_2| \le |z_1| + |z_2|\):</strong></p>
+        <div class="math-display">
+          \[
+            |z_1 + z_2|^2 = (z_1 + z_2)(\bar{z}_1 + \bar{z}_2) = |z_1|^2 + |z_2|^2 + 2\Re(z_1 \bar{z}_2) \le |z_1|^2 + |z_2|^2 + 2|z_1 \bar{z}_2| = (|z_1| + |z_2|)^2.
+          \]
+        </div>
+        <p><strong>Equality Conditions (for \(z_1, z_2 \ne 0\)):</strong></p>
+        <ul>
+          <li>\(|z_1 + z_2| = |z_1| + |z_2| \iff \Re(z_1 \bar{z}_2) = |z_1||z_2| \iff \arg_0(z_1) = \arg_0(z_2)\) (same direction, \(z_1 = k z_2\) with \(k &gt; 0\)).</li>
+          <li>\(|z_1 + z_2| = \big||z_1| - |z_2|\big| \iff |\arg_0(z_1) - \arg_0(z_2)| = \pi\) (opposite directions, \(z_1 = -k z_2\) with \(k &gt; 0\)).</li>
+        </ul>
+      </div>
+
+      <figure class="figure-block">
+        <svg viewBox="0 0 460 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multiplication rotation-scaling and triangle inequality">
+          <rect x="0" y="0" width="460" height="260" fill="#F8FAFC" rx="6" />
+          <!-- Left: Triangle Inequality -->
+          <text x="20" y="26" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Triangle Inequality</text>
+          <line x1="30" y1="210" x2="155" y2="170" stroke="#2563EB" stroke-width="2.2" />
+          <line x1="155" y1="170" x2="205" y2="75" stroke="#0D9488" stroke-width="2.2" />
+          <line x1="30" y1="210" x2="205" y2="75" stroke="#DC2626" stroke-width="2.2" />
+          <circle cx="30" cy="210" r="3.5" fill="#1E293B" />
+          <circle cx="155" cy="170" r="3.5" fill="#2563EB" />
+          <circle cx="205" cy="75" r="3.5" fill="#DC2626" />
+          <text x="18" y="226" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+          <text x="90" y="205" font-family="sans-serif" font-size="12" fill="#2563EB">|z₁|</text>
+          <text x="188" y="132" font-family="sans-serif" font-size="12" fill="#0D9488">|z₂|</text>
+          <text x="90" y="128" font-family="sans-serif" font-size="12" font-weight="bold" fill="#DC2626">|z₁ + z₂|</text>
+          <text x="35" y="246" font-family="sans-serif" font-size="12" fill="#475569">|z₁ + z₂| ≤ |z₁| + |z₂|</text>
+
+          <!-- Divider -->
+          <line x1="235" y1="20" x2="235" y2="245" stroke="#CBD5E1" stroke-width="1.2" />
+
+          <!-- Right: Multiplication Rotation -->
+          <text x="255" y="26" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">Rotation &amp; Scaling</text>
+          <line x1="260" y1="210" x2="435" y2="210" stroke="#1E293B" stroke-width="1.2" />
+          <line x1="275" y1="45" x2="275" y2="225" stroke="#1E293B" stroke-width="1.2" />
+          <line x1="275" y1="210" x2="365" y2="180" stroke="#2563EB" stroke-width="2" />
+          <line x1="275" y1="210" x2="345" y2="75" stroke="#0D9488" stroke-width="2.2" />
+          <path d="M 320 210 A 45 45 0 0 0 318 196" fill="none" stroke="#2563EB" stroke-width="1.4" />
+          <path d="M 328 192 A 56 56 0 0 0 301 160" fill="none" stroke="#0D9488" stroke-width="1.4" />
+          <text x="370" y="184" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">z₁</text>
+          <text x="352" y="74" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">z₁z₂</text>
+          <text x="326" y="205" font-family="sans-serif" font-size="11" fill="#2563EB">θ₁</text>
+          <text x="326" y="168" font-family="sans-serif" font-size="11" fill="#0D9488">+θ₂</text>
+          <text x="255" y="246" font-family="sans-serif" font-size="12" fill="#475569">|z₁z₂| = r₁r₂, arg = θ₁+θ₂</text>
+        </svg>
+        <figcaption class="figure-caption">Figure 3: Geometric meaning of the triangle inequality (left) and complex multiplication as rotation plus scaling (right).</figcaption>
+      </figure>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <div class="example-title">Worked Example 5: Extremum Values via the Triangle Inequality</div>
+      <p><strong>Problem:</strong> If \(|z + 1 - i| \le 2\), find the minimum and maximum possible values of \(|z - 3 + 4i|\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Rewrite \(z - 3 + 4i = (z + 1 - i) - (4 - 5i)\). Let \(w = z + 1 - i\), so \(|w| \le 2\), and note that \(|4 - 5i| = \sqrt{4^2 + (-5)^2} = \sqrt{41}\).</p>
+      <p>By the triangle inequality:</p>
+      <div class="math-display">
+        \[
+          \big||w| - \sqrt{41}\big| \le |w - (4 - 5i)| \le |w| + \sqrt{41}.
+        \]
+      </div>
+      <p>Since \(|w| \le 2 &lt; \sqrt{41}\), we have \(\big||w| - \sqrt{41}\big| = \sqrt{41} - |w| \ge \sqrt{41} - 2\), and \(|w| + \sqrt{41} \le \sqrt{41} + 2\).</p>
+      <p>Both bounds are attained on the boundary \(|w| = 2\): the minimum \(\sqrt{41} - 2\) when \(w = \dfrac{2}{\sqrt{41}}(4 - 5i)\), and the maximum \(\sqrt{41} + 2\) when \(w = -\dfrac{2}{\sqrt{41}}(4 - 5i)\).</p>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <div class="example-title">Worked Example 6: Applying the Rotation Theorem</div>
+      <p><strong>Problem:</strong> Points \(A(z_1)\) and \(B(z_2)\) in the Argand plane are given by \(z_1 = 2 + 3i\) and \(z_2 = 5 + 7i\). Find \(z_3\) representing point \(C\) such that \(\triangle ABC\) is right-angled isosceles at \(A\) (\(AC = AB\)) with \(A, B, C\) oriented anticlockwise.</p>
+      <p><strong>Solution:</strong></p>
+      <p>The vector \(\overrightarrow{AC}\) is obtained by rotating \(\overrightarrow{AB}\) anticlockwise about \(A\) by \(\alpha = \dfrac{\pi}{2}\) with scaling ratio \(\dfrac{AC}{AB} = 1\):</p>
+      <div class="math-display">
+        \[
+          \frac{z_3 - z_1}{z_2 - z_1} = 1 \cdot e^{i\pi/2} = i \implies z_3 - z_1 = i(z_2 - z_1).
+        \]
+      </div>
+      <p>Compute \(z_2 - z_1 = (5 + 7i) - (2 + 3i) = 3 + 4i\). Thus:</p>
+      <div class="math-display">
+        \[
+          z_3 = (2 + 3i) + i(3 + 4i) = 2 + 3i + 3i - 4 = -2 + 6i.
+        \]
+      </div>
+    </div>
+
+    <h2>4. Cube Roots of Unity</h2>
+
+    <div data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <h3>4.1 Solving \(z^3 = 1\) and Fundamental Identities</h3>
+      <p>Factoring \(z^3 - 1 = 0\) gives \((z - 1)(z^2 + z + 1) = 0\). Solving the quadratic factor yields the three cube roots of unity: \(1, \omega, \omega^2\), where:</p>
+      <div class="math-display">
+        \[
+          \omega = -\frac{1}{2} + i\frac{\sqrt{3}}{2} = e^{i\,2\pi/3}, \qquad \omega^2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2} = e^{-i\,2\pi/3} = \bar{\omega}.
+        \]
+      </div>
+      <p>(By symmetry, either non-real root may be labeled \(\omega\), and the other is then \(\omega^2\).)</p>
+      <div class="formula-card">
+        <p><strong>Essential Identities for \(\omega\):</strong></p>
+        <ul>
+          <li>\(\omega^3 = 1\) and \(1 + \omega + \omega^2 = 0\).</li>
+          <li>For any integer \(n\): \(\omega^n = \omega^r\) where \(r\) is the remainder of \(n\) modulo \(3\).</li>
+          <li>\(1 + \omega^n + \omega^{2n} = 3\) if \(3 \mid n\), and \(0\) if \(3 \nmid n\).</li>
+          <li>\(\bar{\omega} = \omega^2 = \dfrac{1}{\omega}\), and \(|\omega| = |\omega^2| = 1\).</li>
+          <li><strong>Algebraic Factorizations:</strong>
+            <ul>
+              <li>\(a^2 + ab + b^2 = (a - b\omega)(a - b\omega^2)\)</li>
+              <li>\(a^3 + b^3 = (a + b)(a + b\omega)(a + b\omega^2)\)</li>
+              <li>\(a^3 + b^3 + c^3 - 3abc = (a + b + c)(a + b\omega + c\omega^2)(a + b\omega^2 + c\omega)\)</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <h3>4.2 Geometric Interpretation</h3>
+      <p>The points \(1, \omega, \omega^2\) lie on the unit circle \(|z| = 1\) at angles \(0°, 120°\), and \(-120°\) (\(240°\)). They form the vertices of an equilateral triangle inscribed in the unit circle, with centroid \(\dfrac{1 + \omega + \omega^2}{3} = 0\).</p>
+
+      <figure class="figure-block">
+        <svg viewBox="0 0 360 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cube roots of unity on the unit circle forming an equilateral triangle">
+          <rect x="0" y="0" width="360" height="300" fill="#F8FAFC" rx="6" />
+          <!-- Axes -->
+          <line x1="30" y1="150" x2="330" y2="150" stroke="#94A3B8" stroke-width="1.2" />
+          <line x1="180" y1="15" x2="180" y2="285" stroke="#94A3B8" stroke-width="1.2" />
+          <!-- Unit Circle -->
+          <circle cx="180" cy="150" r="100" fill="none" stroke="#2563EB" stroke-width="1.8" />
+          <!-- Equilateral Triangle -->
+          <polygon points="280,150 130,63.4 130,236.6" fill="#EFF6FF" fill-opacity="0.6" stroke="#0D9488" stroke-width="2" />
+          <!-- Radii -->
+          <line x1="180" y1="150" x2="130" y2="63.4" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" />
+          <line x1="180" y1="150" x2="130" y2="236.6" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" />
+          <!-- Angle label -->
+          <path d="M 210 150 A 30 30 0 0 0 165 124" fill="none" stroke="#DC2626" stroke-width="1.5" />
+          <text x="195" y="122" font-family="sans-serif" font-size="12" fill="#DC2626">120°</text>
+          <!-- Vertices -->
+          <circle cx="280" cy="150" r="4.5" fill="#2563EB" />
+          <circle cx="130" cy="63.4" r="4.5" fill="#2563EB" />
+          <circle cx="130" cy="236.6" r="4.5" fill="#2563EB" />
+          <text x="288" y="146" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">1</text>
+          <text x="72" y="58" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">ω = e^(i·2π/3)</text>
+          <text x="64" y="254" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E293B">ω² = e^(−i·2π/3)</text>
+          <text x="186" y="164" font-family="sans-serif" font-size="12" fill="#475569">O</text>
+        </svg>
+        <figcaption class="figure-caption">Figure 4: The cube roots of unity \(1, \omega, \omega^2\) as vertices of an equilateral triangle on \(|z| = 1\).</figcaption>
+      </figure>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <div class="example-title">Worked Example 7: Simplifying Symmetric Powers with \(\omega\)</div>
+      <p><strong>Problem:</strong> Evaluate \((1 - \omega + \omega^2)^5 + (1 + \omega - \omega^2)^5\), where \(\omega\) is a non-real cube root of unity.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Using \(1 + \omega + \omega^2 = 0\), we replace \(1 + \omega^2 = -\omega\) and \(1 + \omega = -\omega^2\):</p>
+      <div class="math-display">
+        \[
+          1 - \omega + \omega^2 = -2\omega, \qquad 1 + \omega - \omega^2 = -2\omega^2.
+        \]
+      </div>
+      <p>Substitute into the expression and reduce exponents modulo \(3\) using \(\omega^3 = 1\):</p>
+      <div class="math-display">
+        \[
+          (-2\omega)^5 + (-2\omega^2)^5 = -32(\omega^5 + \omega^{10}) = -32(\omega^2 + \omega) = -32(-1) = 32.
+        \]
+      </div>
+    </div>
+
+    <div data-tutorial-kind="example" data-tutorial-id="e8" data-tutorial-language="english">
+      <div class="example-title">Worked Example 8: Equilateral Triangle Condition via \(\omega\)</div>
+      <p><strong>Problem:</strong> Prove that three distinct complex numbers \(z_1, z_2, z_3\) form the vertices of an equilateral triangle if and only if \(z_1^2 + z_2^2 + z_3^2 = z_1 z_2 + z_2 z_3 + z_3 z_1\).</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>(\(\Rightarrow\))</strong> Suppose \(\triangle z_1 z_2 z_3\) is equilateral. By the rotation theorem applied at \(z_1\) and \(z_2\) (with the same orientation angle \(\pm\pi/3\)),</p>
+      <div class="math-display">
+        \[
+          \frac{z_3 - z_1}{z_2 - z_1} = e^{\pm i\pi/3} = \frac{z_1 - z_2}{z_3 - z_2}.
+        \]
+      </div>
+      <p>Cross-multiplying gives \((z_3 - z_1)(z_3 - z_2) = -(z_1 - z_2)^2\). Expanding both sides:</p>
+      <div class="math-display">
+        \[
+          z_3^2 - z_1 z_3 - z_2 z_3 + z_1 z_2 = -z_1^2 + 2z_1 z_2 - z_2^2 \implies z_1^2 + z_2^2 + z_3^2 = z_1 z_2 + z_2 z_3 + z_3 z_1.
+        \]
+      </div>
+      <p><strong>(\(\Leftarrow\))</strong> Conversely, note the identity \(z_1^2 + z_2^2 + z_3^2 - z_1 z_2 - z_2 z_3 - z_3 z_1 = (z_1 + \omega z_2 + \omega^2 z_3)(z_1 + \omega^2 z_2 + \omega z_3)\). If this equals \(0\), then either \(z_1 + \omega z_2 + \omega^2 z_3 = 0\) or \(z_1 + \omega^2 z_2 + \omega z_3 = 0\). Using \(1 = -\omega - \omega^2\), the first case rewrites as \(z_1 - z_2 = \omega^2(z_2 - z_3)\), so \(|z_1 - z_2| = |z_2 - z_3|\) and the angle between \(\overrightarrow{z_3 z_2}\) and \(\overrightarrow{z_2 z_1}\) is \(120°\) (interior angle \(60°\)). The second case is identical with \(\omega\), so \(\triangle z_1 z_2 z_3\) is equilateral.</p>
+    </div>
+
+    <h2>5. Practice Questions (JEE Advanced Style)</h2>
+    <div class="note-box">
+      <p><strong>Instructions:</strong> These are original practice questions aligned to JEE Advanced difficulty. Questions 1–6 are <em>Single-Correct MCQs</em>; Questions 7–10 are <em>Multiple-Correct MCQs</em> (one or more options may be correct); Questions 11–14 are <em>Numerical-Value</em> questions (exact integers); Questions 15–16 are <em>Matching-Style</em> questions.</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="question-label">Question 1</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy–Medium</span>
+      </div>
+      <p>If \(z = \dfrac{3 + 2i\sin\theta}{1 - 2i\sin\theta}\) is purely imaginary, then the sum of all values of \(\theta \in [0, 2\pi]\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(2\pi\)</li>
+        <li>(B) \(3\pi\)</li>
+        <li>(C) \(4\pi\)</li>
+        <li>(D) \(6\pi\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (C) \(4\pi\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Multiply numerator and denominator by \(1 + 2i\sin\theta\):</p>
+        <div class="math-display">
+          \[
+            z = \frac{(3 + 2i\sin\theta)(1 + 2i\sin\theta)}{1 + 4\sin^2\theta} = \frac{(3 - 4\sin^2\theta) + 8i\sin\theta}{1 + 4\sin^2\theta}.
+          \]
+        </div>
+        <p>For \(z\) to be purely imaginary, \(\Re(z) = 0\) and \(\Im(z) \ne 0\). Thus \(3 - 4\sin^2\theta = 0 \implies \sin\theta = \pm\dfrac{\sqrt{3}}{2}\). In \([0, 2\pi]\), the solutions are \(\theta = \dfrac{\pi}{3}, \dfrac{2\pi}{3}, \dfrac{4\pi}{3}, \dfrac{5\pi}{3}\) (at all of which \(\Im(z) \ne 0\)). Their sum is \(\dfrac{12\pi}{3} = 4\pi\).</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-label">Question 2</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>The polar form of \(z = \dfrac{(1 + i)^5}{(1 - i\sqrt{3})^2}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{2}\left(\cos\dfrac{\pi}{12} - i\sin\dfrac{\pi}{12}\right)\)</li>
+        <li>(B) \(\sqrt{2}\left(\cos\dfrac{\pi}{12} + i\sin\dfrac{\pi}{12}\right)\)</li>
+        <li>(C) \(2\left(\cos\dfrac{5\pi}{12} - i\sin\dfrac{5\pi}{12}\right)\)</li>
+        <li>(D) \(\sqrt{2}\left(\cos\dfrac{11\pi}{12} + i\sin\dfrac{11\pi}{12}\right)\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (A) \(\sqrt{2}\left(\cos\dfrac{\pi}{12} - i\sin\dfrac{\pi}{12}\right)\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Write \(1 + i = \sqrt{2}e^{i\pi/4}\) and \(1 - i\sqrt{3} = 2e^{-i\pi/3}\). Then:</p>
+        <div class="math-display">
+          \[
+            z = \frac{(\sqrt{2})^5 e^{i\,5\pi/4}}{2^2 e^{-i\,2\pi/3}} = \frac{4\sqrt{2}}{4} e^{i(5\pi/4 + 2\pi/3)} = \sqrt{2}\,e^{i\,23\pi/12} = \sqrt{2}\,e^{-i\pi/12}.
+          \]
+        </div>
+        <p>Hence \(z = \sqrt{2}\left(\cos\left(-\dfrac{\pi}{12}\right) + i\sin\left(-\dfrac{\pi}{12}\right)\right) = \sqrt{2}\left(\cos\dfrac{\pi}{12} - i\sin\dfrac{\pi}{12}\right)\).</p>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-label">Question 3</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>If a complex number \(z\) satisfies \(\arg_0(z + 1) = \dfrac{\pi}{6}\) and \(\arg_0(z - 1) = \dfrac{2\pi}{3}\), then \(|z|\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(\sqrt{3}\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) \(\dfrac{1}{2}\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (A) \(1\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Let \(z = x + iy\). Since both arguments are in \((0, \pi)\), \(y &gt; 0\). The first condition gives the ray \(y = \dfrac{x + 1}{\sqrt{3}}\) (\(x &gt; -1\)), and the second gives \(y = -\sqrt{3}(x - 1)\) (\(x &lt; 1\)). Equating \(y\):</p>
+        <div class="math-display">
+          \[
+            \frac{x + 1}{\sqrt{3}} = -\sqrt{3}(x - 1) \implies x + 1 = -3x + 3 \implies x = \frac{1}{2}, \quad y = \frac{\sqrt{3}}{2}.
+          \]
+        </div>
+        <p>Thus \(z = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}\), and \(|z| = \sqrt{\dfrac{1}{4} + \dfrac{3}{4}} = 1\). (Geometrically, the two rays meet at \(90°\), so \(z\) lies on the circle with diameter joining \(-1\) and \(1\), which has radius \(1\).)</p>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-label">Question 4</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>For a complex number \(z\) satisfying \(|z - 2i| = |z + 2|\) and \(|z| = \sqrt{2}\), the possible value(s) of \(\arg_0(z)\) are:</p>
+      <ul class="options-list">
+        <li>(A) \(-\dfrac{\pi}{4}\) or \(\dfrac{3\pi}{4}\)</li>
+        <li>(B) \(\dfrac{\pi}{4}\) or \(-\dfrac{3\pi}{4}\)</li>
+        <li>(C) \(\dfrac{\pi}{4}\) only</li>
+        <li>(D) \(\dfrac{3\pi}{4}\) only</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (A) \(-\dfrac{\pi}{4}\) or \(\dfrac{3\pi}{4}\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Let \(z = x + iy\). The locus \(|z - 2i| = |z + 2|\) is the perpendicular bisector of \((0, 2)\) and \((-2, 0)\), which is \(x^2 + (y - 2)^2 = (x + 2)^2 + y^2 \implies y = -x\). Substituting into \(|z|^2 = x^2 + y^2 = 2\) gives \(2x^2 = 2 \implies x = \pm 1\). Hence \(z = 1 - i\) (principal argument \(-\pi/4\)) or \(z = -1 + i\) (principal argument \(3\pi/4\)).</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-label">Question 5</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>Let \(z_1, z_2 \in \mathbb{C}\) satisfy \(|z_1| = 3\), \(|z_2| = 4\), and \(|z_1 - z_2| = 5\). Then \(|z_1 + z_2|\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(1\)</li>
+        <li>(B) \(5\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(\sqrt{13}\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (B) \(5\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> By the parallelogram identity, \(|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)\). Thus \(|z_1 + z_2|^2 + 25 = 2(9 + 16) = 50 \implies |z_1 + z_2|^2 = 25 \implies |z_1 + z_2| = 5\). (Geometrically, the parallelogram is a rectangle.)</p>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-label">Question 6</span>
+        <span class="question-meta">Single-Correct MCQ | Difficulty: Easy</span>
+      </div>
+      <p>If \(\alpha\) and \(\beta\) are the two non-real cube roots of unity, then \(\alpha^{2024} + \beta^{2024} + (\alpha\beta)^{2024}\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(-1\)</li>
+        <li>(B) \(0\)</li>
+        <li>(C) \(1\)</li>
+        <li>(D) \(3\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (B) \(0\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Without loss of generality, \(\alpha = \omega\) and \(\beta = \omega^2\), so \(\alpha\beta = \omega^3 = 1\). Since \(2024 = 3 \times 674 + 2\), we have \(\omega^{2024} = \omega^2\) and \((\omega^2)^{2024} = \omega^{4048} = \omega\). Therefore the sum is \(\omega^2 + \omega + 1 = 0\).</p>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="1,2,4">
+      <div class="question-header">
+        <span class="question-label">Question 7</span>
+        <span class="question-meta">Multiple-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Let \(z\) be a non-zero complex number satisfying \(z^2 = \bar{z}\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) \(|z| = 1\)</li>
+        <li>(B) \(z = 1\) is a solution</li>
+        <li>(C) The sum of all non-zero solutions is \(1\)</li>
+        <li>(D) Every non-zero solution satisfies \(z^3 = 1\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (A), (B), (D)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Taking moduli of \(z^2 = \bar{z}\) gives \(|z|^2 = |z|\). Since \(z \ne 0\), \(|z| = 1\), so (A) is true. Then \(\bar{z} = 1/z\), so \(z^2 = 1/z \implies z^3 = 1\), making (D) true. The solutions are \(1, \omega, \omega^2\), so (B) is true, while their sum is \(1 + \omega + \omega^2 = 0 \ne 1\), making (C) false.</p>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-label">Question 8</span>
+        <span class="question-meta">Multiple-Correct MCQ | Difficulty: Medium–Hard</span>
+      </div>
+      <p>Let \(z\) be a complex number satisfying \(|z - 4| \le 2\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) The maximum value of \(|z|\) is \(6\)</li>
+        <li>(B) The minimum value of \(|z|\) is \(2\)</li>
+        <li>(C) The maximum value of \(|\arg_0(z)|\) is \(\dfrac{\pi}{3}\)</li>
+        <li>(D) When \(|z|\) attains its minimum value, \(\arg_0(z) = 0\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (A), (B), (D)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> The region \(|z - 4| \le 2\) is a closed disk centered at \((4, 0)\) of radius \(2\). By the triangle inequality, \(4 - 2 \le |z| \le 4 + 2\), so \(\min|z| = 2\) (attained at \(z = 2\), where \(\arg_0(2) = 0\)) and \(\max|z| = 6\) (attained at \(z = 6\)). Thus (A), (B), (D) are true. For \(\max|\arg_0(z)|\), draw a tangent from the origin to the circle: \(\sin\theta = \dfrac{\text{radius}}{\text{center distance}} \implies \sin\theta = \dfrac{2}{4} = \dfrac{1}{2} \implies \theta = \dfrac{\pi}{6} \ne \dfrac{\pi}{3}\). Thus (C) is false.</p>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="question-header">
+        <span class="question-label">Question 9</span>
+        <span class="question-meta">Multiple-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Let \(z_1, z_2\) be non-zero complex numbers such that \(|z_1 + z_2| = |z_1| + |z_2|\). Which of the following must hold?</p>
+      <ul class="options-list">
+        <li>(A) \(\arg_0(z_1) = \arg_0(z_2)\)</li>
+        <li>(B) \(\dfrac{z_1}{z_2}\) is a positive real number</li>
+        <li>(C) \(\Im(z_1 \bar{z}_2) = 0\)</li>
+        <li>(D) \(|z_1 - z_2| = \big||z_1| - |z_2|\big|\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (A), (B), (C), (D)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Equality in the triangle inequality \(|z_1 + z_2| = |z_1| + |z_2|\) for \(z_1, z_2 \ne 0\) holds if and only if \(z_1 = k z_2\) for some real \(k &gt; 0\). Hence \(\arg_0(z_1) = \arg_0(z_2)\) (A), \(z_1/z_2 = k &gt; 0\) (B), \(z_1 \bar{z}_2 = k|z_2|^2 \in \mathbb{R} \implies \Im(z_1\bar{z}_2) = 0\) (C), and \(|z_1 - z_2| = |k-1||z_2| = \big||z_1| - |z_2|\big|\) (D).</p>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-label">Question 10</span>
+        <span class="question-meta">Multiple-Correct MCQ | Difficulty: Medium</span>
+      </div>
+      <p>Let \(\omega\) be a non-real cube root of unity. Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) \((1 + \omega^2)^4 = \omega\)</li>
+        <li>(B) \(\left|\dfrac{1 + 2\omega}{1 + 2\omega^2}\right| = 1\)</li>
+        <li>(C) The roots of \((z - 1)^3 + 8 = 0\) are \(-1\), \(1 - 2\omega\), and \(1 - 2\omega^2\)</li>
+        <li>(D) \(1 + \omega^n + \omega^{2n} = 0\) for every integer \(n\)</li>
+      </ul>
+      <div data-tutorial-part="answer" class="answer-part">Answer: (A), (B), (C)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li>(A) \((1 + \omega^2)^4 = (-\omega)^4 = \omega^4 = \omega\). True.</li>
+          <li>(B) Since \(\overline{1 + 2\omega} = 1 + 2\bar{\omega} = 1 + 2\omega^2\), the numerator and denominator are conjugates and have equal moduli, so the ratio has modulus \(1\). True.</li>
+          <li>(C) \(\left(\dfrac{z - 1}{-2}\right)^3 = 1 \implies \dfrac{z - 1}{-2} \in \{1, \omega, \omega^2\} \implies z \in \{-1, 1 - 2\omega, 1 - 2\omega^2\}\). True.</li>
+          <li>(D) When \(n\) is a multiple of \(3\), \(1 + \omega^n + \omega^{2n} = 1 + 1 + 1 = 3 \ne 0\). False.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-label">Question 11</span>
+        <span class="question-meta">Numerical Value (Integer) | Difficulty: Medium</span>
+      </div>
+      <p>Let \(z\) be a non-zero complex number satisfying \(\left|z - \dfrac{3}{z}\right| = 2\). Find the maximum possible value of \(|z|\).</p>
+      <div data-tutorial-part="answer" class="answer-part">Answer: \(3\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> By the reverse triangle inequality:</p>
+        <div class="math-display">
+          \[
+            |z| - \frac{3}{|z|} \le \left|z - \frac{3}{z}\right| = 2 \implies |z|^2 - 2|z| - 3 \le 0 \implies (|z| - 3)(|z| + 1) \le 0.
+          \]
+        </div>
+        <p>Since \(|z| &gt; 0\), we get \(|z| \le 3\). Equality holds at \(z = 3\) (indeed, \(|3 - 3/3| = 2\)), so the maximum value of \(|z|\) is \(3\).</p>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="question-label">Question 12</span>
+        <span class="question-meta">Numerical Value (Integer) | Difficulty: Hard</span>
+      </div>
+      <p>Let \(z_1, z_2, z_3\) be three complex numbers such that \(|z_1| = |z_2| = |z_3| = 2\) and \(z_1 + z_2 + z_3 = 0\). If the area of the triangle with vertices \(z_1, z_2, z_3\) in the Argand plane is \(k\sqrt{3}\), find the integer \(k\).</p>
+      <div data-tutorial-part="answer" class="answer-part">Answer: \(3\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> Since \(|z_1| = |z_2| = |z_3| = 2\), the circumcenter of \(\triangle z_1 z_2 z_3\) is the origin \(0\), with circumradius \(R = 2\). The centroid is \(\dfrac{z_1 + z_2 + z_3}{3} = 0\), which coincides with the circumcenter. A triangle whose centroid and circumcenter coincide must be equilateral. Its side length is \(a = R\sqrt{3} = 2\sqrt{3}\), so its area is:</p>
+        <div class="math-display">
+          \[
+            \frac{\sqrt{3}}{4} a^2 = \frac{\sqrt{3}}{4}(12) = 3\sqrt{3} \implies k = 3.
+          \]
+        </div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="4">
+      <div class="question-header">
+        <span class="question-label">Question 13</span>
+        <span class="question-meta">Numerical Value (Integer) | Difficulty: Medium</span>
+      </div>
+      <p>If \(\omega\) is a non-real cube root of unity, find the exact integer value of \(\displaystyle\sum_{k=1}^{10} \left(\omega^k + \omega^{2k}\right)^2\).</p>
+      <div data-tutorial-part="answer" class="answer-part">Answer: \(19\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> If \(3 \mid k\), then \(\omega^k + \omega^{2k} = 1 + 1 = 2\), so its square is \(4\). If \(3 \nmid k\), then \(\omega^k + \omega^{2k} = -1\), so its square is \(1\). Among \(k \in \{1, 2, \dots, 10\}\), there are \(3\) multiples of \(3\) (\(3, 6, 9\)) and \(7\) non-multiples. Hence the sum is \(3(4) + 7(1) = 19\).</p>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="question-label">Question 14</span>
+        <span class="question-meta">Numerical Value (Integer) | Difficulty: Easy</span>
+      </div>
+      <p>If \(z \in \mathbb{C}\) satisfies \(|z - 5 + 12i| = 4\), find the minimum possible value of \(|z|\).</p>
+      <div data-tutorial-part="answer" class="answer-part">Answer: \(9\)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong> The point \(z\) lies on the circle centered at \(5 - 12i\) with radius \(4\). The distance of the center from the origin is \(|5 - 12i| = \sqrt{5^2 + (-12)^2} = 13\). By the triangle inequality, \(|z| \ge |5 - 12i| - |z - 5 + 12i| = 13 - 4 = 9\), which is attained on the segment joining \(0\) to \(5 - 12i\).</p>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="question-label">Question 15</span>
+        <span class="question-meta">Matching-Style | Difficulty: Easy–Medium</span>
+      </div>
+      <p>Match each complex number \(z\) in Column I with its principal argument \(\arg_0(z) \in (-\pi, \pi]\) in Column II:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column I (\(z\))</th>
+            <th>Column II (\(\arg_0(z)\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>(P) \(-1 - i\)</td><td>(1) \(\pi\)</td></tr>
+          <tr><td>(Q) \(1 - i\sqrt{3}\)</td><td>(2) \(-\dfrac{3\pi}{4}\)</td></tr>
+          <tr><td>(R) \(-5\)</td><td>(3) \(\dfrac{5\pi}{6}\)</td></tr>
+          <tr><td>(S) \(-\sqrt{3} + i\)</td><td>(4) \(-\dfrac{\pi}{3}\)</td></tr>
+        </tbody>
+      </table>
+      <div data-tutorial-part="answer" class="answer-part">Answer: P &rarr; (2), Q &rarr; (4), R &rarr; (1), S &rarr; (3)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li>(P) \(-1 - i\) is in Quadrant III with reference angle \(\pi/4\), so \(\arg_0 = -(\pi - \pi/4) = -3\pi/4\) &rarr; (2).</li>
+          <li>(Q) \(1 - i\sqrt{3}\) is in Quadrant IV with reference angle \(\pi/3\), so \(\arg_0 = -\pi/3\) &rarr; (4).</li>
+          <li>(R) \(-5\) lies on the negative real axis, so \(\arg_0 = \pi\) &rarr; (1).</li>
+          <li>(S) \(-\sqrt{3} + i\) is in Quadrant II with reference angle \(\pi/6\), so \(\arg_0 = \pi - \pi/6 = 5\pi/6\) &rarr; (3).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="question-block" data-tutorial-kind="question" data-tutorial-id="q16" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="question-label">Question 16</span>
+        <span class="question-meta">Matching-Style | Difficulty: Medium</span>
+      </div>
+      <p>Match each equation or condition on \(z \in \mathbb{C}\) in Column I with its geometric description in the Argand plane in Column II:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Column I (Condition)</th>
+            <th>Column II (Geometric Description)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>(P) \(|z - 1| = |z + i|\)</td><td>(1) Circle centered at \((0, 2)\) of radius \(3\)</td></tr>
+          <tr><td>(Q) \(|z - 2i| = 3\)</td><td>(2) Open ray starting at \((1, 0)\) at angle \(45°\)</td></tr>
+          <tr><td>(R) \(z^2 + z + 1 = 0\)</td><td>(3) Perpendicular bisector of \((1, 0)\) and \((0, -1)\)</td></tr>
+          <tr><td>(S) \(\arg_0(z - 1) = \dfrac{\pi}{4}\)</td><td>(4) Two points \(\omega, \omega^2\) on the unit circle \(|z| = 1\)</td></tr>
+        </tbody>
+      </table>
+      <div data-tutorial-part="answer" class="answer-part">Answer: P &rarr; (3), Q &rarr; (1), R &rarr; (4), S &rarr; (2)</div>
+      <div data-tutorial-part="solution" class="solution-part">
+        <p><strong>Solution:</strong></p>
+        <ul>
+          <li>(P) \(|z - 1| = |z - (-i)|\) equates distances from \(1\) and \(-i\), giving their perpendicular bisector &rarr; (3).</li>
+          <li>(Q) \(|z - 2i| = 3\) is the circle centered at \(2i = (0, 2)\) with radius \(3\) &rarr; (1).</li>
+          <li>(R) \(z^2 + z + 1 = 0\) has roots \(\omega, \omega^2\), which lie on \(|z| = 1\) &rarr; (4).</li>
+          <li>(S) \(\arg_0(z - 1) = \pi/4\) is the open ray from \((1, 0)\) (excluding \((1, 0)\)) at \(45°\) &rarr; (2).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>6. Common Pitfalls &amp; Concise Revision Recap</h2>
+    <div class="pitfall-box">
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Treating principal argument as strictly additive:</strong> \(\arg_0(z_1 z_2)\) is not always \(\arg_0(z_1) + \arg_0(z_2)\); always adjust by \(2k\pi\) so the final angle lies in \((-\pi, \pi]\).</li>
+        <li><strong>Using \(\arctan(y/x)\) blindly:</strong> \(\arctan(y/x)\) always returns an angle in \((-\pi/2, \pi/2)\) (Quadrants I and IV). For Quadrants II and III (\(x &lt; 0\)), you must add or subtract \(\pi\).</li>
+        <li><strong>Writing inequalities between complex numbers:</strong> Expressions like \(z_1 &gt; z_2\) are invalid unless \(z_1, z_2 \in \mathbb{R}\).</li>
+        <li><strong>Forgetting \(\arg(0)\) is undefined:</strong> Always exclude \(z = z_0\) in loci such as \(\arg_0(z - z_0) = \alpha\).</li>
+        <li><strong>Confusing \(\bar{\omega} = \omega^2\) with \(-\omega\):</strong> On the unit circle, \(\bar{\omega} = 1/\omega = \omega^2\), whereas \(-\omega = e^{-i\pi/3}\) is a sixth root of unity, not a cube root of unity.</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Polar &amp; Euler:</strong> \(z = x + iy = r(\cos\theta + i\sin\theta) = r e^{i\theta}\); \(\bar{z} = x - iy = r e^{-i\theta}\); \(z\bar{z} = |z|^2\).</li>
+        <li><strong>Triangle Inequality:</strong> \(\big||z_1| - |z_2|\big| \le |z_1 \pm z_2| \le |z_1| + |z_2|\).</li>
+        <li><strong>Rotation Theorem:</strong> \(\dfrac{z_3 - z_1}{z_2 - z_1} = \dfrac{|z_3 - z_1|}{|z_2 - z_1|} e^{i\alpha}\).</li>
+        <li><strong>Cube Roots of Unity:</strong> \(\omega^3 = 1\), \(1 + \omega + \omega^2 = 0\), \(\bar{\omega} = \omega^2 = 1/\omega\).</li>
+      </ul>
+    </div>
+
+    <h2>7. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item</th>
+          <th>Individual Concept</th>
+          <th>Teaching &amp; Worked Examples</th>
+          <th>Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Item 1</td>
+          <td>Addition &amp; multiplication of complex numbers</td>
+          <td>Sections 1.1–1.2, Example 1</td>
+          <td>Questions 1, 7, 9</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Complex conjugation &amp; properties</td>
+          <td>Section 1.3, Example 1</td>
+          <td>Questions 1, 7, 9</td>
+        </tr>
+        <tr>
+          <td>Item 1</td>
+          <td>Polar &amp; Euler representation</td>
+          <td>Section 1.4, Figure 1, Example 2</td>
+          <td>Questions 2, 15</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Modulus &amp; its properties</td>
+          <td>Section 2.1, Example 4</td>
+          <td>Questions 3, 4, 5, 7, 8, 11, 14</td>
+        </tr>
+        <tr>
+          <td>Item 2</td>
+          <td>Principal argument &amp; its properties</td>
+          <td>Sections 2.2–2.3, Example 3</td>
+          <td>Questions 2, 3, 4, 8, 15</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Triangle inequality</td>
+          <td>Section 3.4, Figure 3, Example 5</td>
+          <td>Questions 8, 9, 11, 14</td>
+        </tr>
+        <tr>
+          <td>Item 3</td>
+          <td>Geometric interpretation of operations &amp; loci</td>
+          <td>Sections 3.1–3.3, Figures 2–3, Example 6</td>
+          <td>Questions 3, 4, 5, 12, 16</td>
+        </tr>
+        <tr>
+          <td>Item 4</td>
+          <td>Cube roots of unity (\(1, \omega, \omega^2\))</td>
+          <td>Sections 4.1–4.2, Figure 4, Examples 7–8</td>
+          <td>Questions 6, 7, 10, 12, 13, 16</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

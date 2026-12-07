@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Differential Equations — JEE Advanced Tutorial</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+
+    header.doc-header {
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #0F172A;
+      margin: 6px 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0F172A;
+      border-left: 4px solid #2563EB;
+      padding-left: 12px;
+      margin: 34px 0 14px 0;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: #1E293B;
+      margin: 20px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .overview-box, .prereq-box, .pitfall-box, .recap-box {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .pitfall-box {
+      border-left: 4px solid #DC2626;
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+      border-left-color: #DC2626;
+    }
+
+    .recap-box {
+      border-left: 4px solid #0D9488;
+      background-color: #F0FDFA;
+      border-color: #99F6E4;
+      border-left-color: #0D9488;
+    }
+
+    .concept-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #2563EB;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 4px solid #0D9488;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-block {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .block-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .tag-concept {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .tag-example {
+      background-color: #CCFBF1;
+      color: #0F766E;
+    }
+
+    .tag-question {
+      background-color: #F1F5F9;
+      color: #334155;
+    }
+
+    .formula-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 5px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-callout {
+      background-color: #FFFBEB;
+      border-left: 4px solid #D97706;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .svg-wrap {
+      margin: 16px 0;
+      padding: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      text-align: center;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 8px;
+      margin: 10px 0 12px 0;
+    }
+
+    .options-list li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background-color: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #0F766E;
+    }
+
+    .solution-box {
+      background-color: #F8FAFC;
+      border-top: 1px dashed #CBD5E1;
+      padding: 10px 12px 4px 12px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      html, body {
+        font-size: 11pt;
+        line-height: 1.5;
+        background-color: #FFFFFF;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      h2 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .example-block, .question-block, .svg-wrap, .formula-box, .pitfall-box, .recap-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .concept-block {
+        border-color: #94A3B8;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <div class="exam-badge">JEE Advanced Mathematics Tutorial</div>
+      <h1>Differential Equations</h1>
+      <p><strong>Scope:</strong> Formation of ordinary differential equations; homogeneous first-order, first-degree equations and separation of variables; linear first-order differential equations.</p>
+    </header>
+
+    <section class="overview-box">
+      <h3>Learning Objectives and Exam Context</h3>
+      <p>In JEE Advanced, Differential Equations is a high-weightage calculus topic that tests structural recognition, domain awareness, and geometric interpretation rather than mechanical formula plugging. By the end of this tutorial, you will be able to:</p>
+      <ul>
+        <li>Determine the order and degree of an ordinary differential equation (ODE), including subtle cases where degree is undefined.</li>
+        <li>Form ODEs from algebraic and geometric families of curves by identifying and eliminating only <em>essential</em> arbitrary constants.</li>
+        <li>Solve first-order, first-degree ODEs using separation of variables (including reducible forms and constant-solution checks), homogeneous substitutions (and reducible shifted-origin forms), and linear integrating factors (including linear-in-\(x\) and Bernoulli forms).</li>
+        <li>Analyze qualitative properties of solutions—such as non-intersection of distinct solution curves, domain restrictions, extrema, and asymptotic behavior—for first-order ODEs.</li>
+      </ul>
+    </section>
+
+    <section class="prereq-box">
+      <h3>Quick Prerequisite Check</h3>
+      <p>This chapter builds directly on single-variable calculus. Ensure you are comfortable with implicit differentiation, the product and chain rules, standard indefinite integrals (substitution, partial fractions, integration by parts), and basic coordinate geometry of lines, circles, and conics.</p>
+    </section>
+
+    <h2>1. Core Concepts and Methods</h2>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-tag tag-concept">Concept 1 &bull; Syllabus Item 1</div>
+      <h3>Order, Degree, and Types of Solutions of an ODE</h3>
+      <p>An <strong>ordinary differential equation (ODE)</strong> is an equation relating an independent variable \(x\), an unknown dependent variable \(y = y(x)\), and one or more ordinary derivatives \(y', y'', \dots, y^{(n)}\).</p>
+      <ul>
+        <li><strong>Order:</strong> The order of the highest-order derivative appearing in the ODE. It is always a positive integer.</li>
+        <li><strong>Degree:</strong> The exponent (positive integer) of the highest-order derivative <em>after</em> the equation has been cleared of all radicals and fractional powers in the derivatives and expressed as a polynomial in \(y', y'', \dots, y^{(n)}\).</li>
+      </ul>
+      <div class="note-callout">
+        <strong>Crucial JEE Advanced Edge Cases:</strong>
+        <ol>
+          <li>If an ODE cannot be written as a polynomial in its derivatives—for instance, \(\sin(y') + y = x\) or \(e^{y''} + y' = 0\)—its <strong>order</strong> is defined, but its <strong>degree is not defined</strong>.</li>
+          <li>If an equation contains an integral of \(y\), such as \(\frac{dy}{dx} + \int y\,dx = x^2\), differentiate once with respect to \(x\) to eliminate the integral before determining order and degree: \(\frac{d^2y}{dx^2} + y = 2x\) (order \(2\), degree \(1\)).</li>
+          <li>Fractional powers of \(x\) or \(y\) (such as \(\sqrt{x}\) or \(y^{1/3}\)) do <em>not</em> affect the degree; only fractional powers or transcendental functions of derivatives matter.</li>
+        </ol>
+      </div>
+      <p>A <strong>general solution</strong> of an \(n\)-th order ODE contains \(n\) independent arbitrary constants. Assigning specific numerical values to those constants (usually via initial or boundary conditions) yields a <strong>particular solution</strong>. Occasionally, a first-order ODE also admits a <strong>singular solution</strong>—an envelope of the family of curves that satisfies the ODE at every point but cannot be obtained by choosing any finite value of the arbitrary constant in the general solution.</p>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-tag tag-concept">Concept 2 &bull; Syllabus Item 1</div>
+      <h3>Formation of Ordinary Differential Equations</h3>
+      <p>Suppose a family of curves is given by \(F(x, y, c_1, c_2, \dots, c_n) = 0\), where \(c_1, c_2, \dots, c_n\) are \(n\) <strong>essential</strong> (mutually independent) arbitrary constants. Differentiating \(n\) times with respect to \(x\) produces \(n\) additional equations. Together with the original relation, these \(n + 1\) equations allow us to eliminate all \(n\) constants, yielding an ODE of order \(n\).</p>
+      <p><strong>Essential vs. Redundant Constants:</strong> Always simplify the given family first to count the true number of independent parameters. For example:</p>
+      <ul>
+        <li>\(y = A e^{x + B} = (A e^B) e^x = C e^x\) has only \(1\) essential constant \(C\), so its ODE is of order \(1\) (\(y' - y = 0\)), not order \(2\).</li>
+        <li>\(y = A \sin(x + B) + C \cos(x + D)\) expands to \(P \sin x + Q \cos x\), which has only \(2\) essential constants \(P\) and \(Q\), so its ODE is of order \(2\) (\(y'' + y = 0\)).</li>
+      </ul>
+      <p><strong>Geometric Formation &amp; Orthogonal Trajectories:</strong> Many JEE Advanced problems describe a curve via a geometric property of its tangent, normal, or intercepts. At any point \((x, y)\) on a differentiable curve, the tangent slope is \(m = \frac{dy}{dx}\). Two families of curves are <strong>orthogonal trajectories</strong> if every intersection is perpendicular, meaning the product of their slopes is \(-1\). Thus, given the ODE \(G(x, y, \frac{dy}{dx}) = 0\) of a family, the ODE of its orthogonal trajectories is obtained by replacing \(\frac{dy}{dx}\) with \(-\frac{dx}{dy}\).</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="260" fill="#F8FAFC" />
+          <!-- Axes -->
+          <line x1="60" y1="210" x2="560" y2="210" stroke="#1E293B" stroke-width="1.8" />
+          <line x1="120" y1="240" x2="120" y2="20" stroke="#1E293B" stroke-width="1.8" />
+          <polygon points="560,210 551,205 551,215" fill="#1E293B" />
+          <polygon points="120,20 115,29 125,29" fill="#1E293B" />
+          <text x="568" y="214" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">x</text>
+          <text x="116" y="14" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">y</text>
+          <text x="104" y="226" font-family="sans-serif" font-size="13" fill="#475569">O</text>
+
+          <!-- Family of parabolas y = c x^2 -->
+          <path d="M 120 210 Q 250 205 380 120" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4" />
+          <path d="M 120 210 Q 260 200 440 50" fill="none" stroke="#2563EB" stroke-width="2.5" />
+          <path d="M 120 210 Q 210 190 300 35" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4" />
+
+          <!-- Point P(x0, y0) on highlighted curve -->
+          <circle cx="320" cy="133" r="5" fill="#0D9488" />
+          <line x1="320" y1="133" x2="320" y2="210" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3" />
+          <line x1="120" y1="133" x2="320" y2="133" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3" />
+          <text x="312" y="226" font-family="sans-serif" font-size="12" fill="#475569">x₀</text>
+          <text x="96" y="137" font-family="sans-serif" font-size="12" fill="#475569">y₀</text>
+
+          <!-- Tangent line at P -->
+          <line x1="215" y1="210" x2="435" y2="49" stroke="#0D9488" stroke-width="2" />
+          <text x="330" y="145" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0D9488">P(x₀, y₀)</text>
+          <text x="415" y="160" font-family="sans-serif" font-size="13" fill="#2563EB">Particular curve (c fixed)</text>
+          <text x="290" y="34" font-family="sans-serif" font-size="12" fill="#64748B">Family: y = c x² (1 constant)</text>
+          <text x="395" y="75" font-family="sans-serif" font-size="12" fill="#0D9488">Tangent slope = dy/dx = 2y/x</text>
+        </svg>
+        <p class="svg-caption">Figure 1: A one-parameter family of curves \(y = c x^2\) satisfies the first-order ODE \(x \frac{dy}{dx} = 2y\). Fixing a point \(P(x_0, y_0)\) with \(x_0 \neq 0\) selects a unique particular solution.</p>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-tag tag-concept">Concept 3 &bull; Syllabus Item 2</div>
+      <h3>Separation of Variables and Reducible-to-Separable Equations</h3>
+      <p>A first-order, first-degree ODE is <strong>variable-separable</strong> if it can be written in the form</p>
+      <div class="formula-box">
+        \[\frac{dy}{dx} = f(x)\,g(y) \quad \text{or} \quad M(x)\,dx + N(y)\,dy = 0.\]
+      </div>
+      <p><strong>Method and Validity:</strong> On any interval where \(g(y) \neq 0\), divide both sides by \(g(y)\) and integrate:</p>
+      <div class="formula-box">
+        \[\int \frac{dy}{g(y)} = \int f(x)\,dx + C.\]
+      </div>
+      <p><strong>Checking Lost Constant Solutions:</strong> Whenever you divide by \(g(y)\), you exclude values \(y = y_0\) satisfying \(g(y_0) = 0\). Because \(\frac{d}{dx}(y_0) = 0 = f(x)g(y_0)\), every root \(y = y_0\) of \(g(y) = 0\) is a valid constant solution of the ODE. Always test whether \(y = y_0\) is already covered by the general formula (for some \(C\)) or must be listed separately—especially when an initial condition \(y(x_0) = y_0\) is given.</p>
+      <p><strong>Equations Reducible to Separable Form:</strong></p>
+      <ul>
+        <li><strong>Linear-argument form \(\frac{dy}{dx} = f(ax + by + c)\) with \(b \neq 0\):</strong> Substitute \(u = ax + by + c\). Then \(\frac{du}{dx} = a + b\frac{dy}{dx} = a + b f(u)\), which is immediately separable in \(u\) and \(x\).</li>
+        <li><strong>Exact differential groupings:</strong> Many JEE Advanced equations become separable after recognizing standard total differentials:
+          <ul>
+            <li>\(x\,dy + y\,dx = d(xy)\)</li>
+            <li>\(\frac{x\,dy - y\,dx}{x^2} = d\!\left(\frac{y}{x}\right)\), \(\quad \frac{x\,dy - y\,dx}{x^2 + y^2} = d\!\left(\tan^{-1}\frac{y}{x}\right)\), \(\quad \frac{x\,dy - y\,dx}{xy} = d\!\left(\ln\left|\frac{y}{x}\right|\right)\)</li>
+            <li>\(x\,dx + y\,dy = \frac{1}{2}d(x^2 + y^2)\)</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-tag tag-concept">Concept 4 &bull; Syllabus Item 2</div>
+      <h3>Homogeneous First-Order, First-Degree Equations and Reducible Forms</h3>
+      <p>A function \(f(x, y)\) is <strong>homogeneous of degree \(n\)</strong> if \(f(\lambda x, \lambda y) = \lambda^n f(x, y)\) for all \(\lambda > 0\) (in its domain). A first-order, first-degree ODE \(\frac{dy}{dx} = \frac{M(x, y)}{N(x, y)}\) is <strong>homogeneous</strong> if \(M(x, y)\) and \(N(x, y)\) are homogeneous functions of the <em>same</em> degree \(n\). Equivalently, for \(x \neq 0\), the equation can be written purely in terms of the ratio \(y/x\):</p>
+      <div class="formula-box">
+        \[\frac{dy}{dx} = g\!\left(\frac{y}{x}\right).\]
+      </div>
+      <p><strong>Why \(y = v x\) Works:</strong> Geometrically, \(\frac{dy}{dx} = g(y/x)\) means the slope of every solution curve is constant along any straight ray \(y = m x\) emanating from the origin. Substituting \(y = v x\) (where \(v = y/x\) is a function of \(x\)) gives \(\frac{dy}{dx} = v + x \frac{dv}{dx}\), transforming the ODE into</p>
+      <div class="formula-box">
+        \[v + x \frac{dv}{dx} = g(v) \implies \frac{dv}{g(v) - v} = \frac{dx}{x}.\]
+      </div>
+      <p>This is separable in \(v\) and \(x\)! Remember to check any roots \(v = v_0\) of \(g(v) - v = 0\), which correspond to straight-line solutions \(y = v_0 x\). (If the equation is simpler in \(x/y\), use \(x = u y\) instead.)</p>
+
+      <p><strong>Equations Reducible to Homogeneous Form:</strong> Consider</p>
+      <div class="formula-box">
+        \[\frac{dy}{dx} = \frac{a_1 x + b_1 y + c_1}{a_2 x + b_2 y + c_2}.\]
+      </div>
+      <ul>
+        <li><strong>Case 1 (Intersecting lines, \(a_1 b_2 - a_2 b_1 \neq 0\)):</strong> Find the intersection point \((h, k)\) solving \(a_1 h + b_1 k + c_1 = 0\) and \(a_2 h + b_2 k + c_2 = 0\). Shift the origin via \(x = X + h\) and \(y = Y + k\). Since \(dx = dX\) and \(dy = dY\), the equation becomes homogeneous in \(X, Y\): \(\frac{dY}{dX} = \frac{a_1 X + b_1 Y}{a_2 X + b_2 Y}\).</li>
+        <li><strong>Case 2 (Parallel lines, \(a_1 b_2 - a_2 b_1 = 0\)):</strong> Here \(a_2 x + b_2 y = m(a_1 x + b_1 y)\) for some constant \(m\) (assuming \(a_1, b_1\) are not both zero). Substitute \(u = a_1 x + b_1 y\) to reduce the ODE directly to a variable-separable equation.</li>
+      </ul>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="600" height="240" fill="#F8FAFC" />
+          <!-- Left panel: Homogeneous rays -->
+          <line x1="30" y1="200" x2="270" y2="200" stroke="#1E293B" stroke-width="1.5" />
+          <line x1="60" y1="220" x2="60" y2="25" stroke="#1E293B" stroke-width="1.5" />
+          <text x="275" y="204" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">x</text>
+          <text x="56" y="18" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B">y</text>
+
+          <!-- Ray y = v x -->
+          <line x1="60" y1="200" x2="245" y2="55" stroke="#2563EB" stroke-width="2" />
+          <text x="210" y="48" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Ray y = v x</text>
+
+          <!-- Equal slope segments along the ray -->
+          <circle cx="120" cy="153" r="4" fill="#0D9488" />
+          <line x1="100" y1="163" x2="140" y2="143" stroke="#0D9488" stroke-width="2.2" />
+          <circle cx="195" cy="94" r="4" fill="#0D9488" />
+          <line x1="175" y1="104" x2="215" y2="84" stroke="#0D9488" stroke-width="2.2" />
+          <text x="128" y="176" font-family="sans-serif" font-size="11" fill="#0D9488">Slope = g(v)</text>
+          <text x="195" y="116" font-family="sans-serif" font-size="11" fill="#0D9488">Same slope g(v)</text>
+
+          <!-- Divider -->
+          <line x1="305" y1="20" x2="305" y2="220" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4" />
+
+          <!-- Right panel: Shifted origin -->
+          <line x1="330" y1="200" x2="570" y2="200" stroke="#94A3B8" stroke-width="1.3" />
+          <line x1="360" y1="220" x2="360" y2="25" stroke="#94A3B8" stroke-width="1.3" />
+          <text x="574" y="204" font-family="sans-serif" font-size="12" fill="#64748B">x</text>
+          <text x="356" y="18" font-family="sans-serif" font-size="12" fill="#64748B">y</text>
+
+          <!-- New axes at (h, k) -->
+          <line x1="340" y1="125" x2="560" y2="125" stroke="#2563EB" stroke-width="1.8" />
+          <line x1="440" y1="210" x2="440" y2="35" stroke="#2563EB" stroke-width="1.8" />
+          <circle cx="440" cy="125" r="4.5" fill="#0D9488" />
+          <text x="448" y="140" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0D9488">(h, k)</text>
+          <text x="545" y="118" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">X</text>
+          <text x="446" y="44" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Y</text>
+          <text x="380" y="232" font-family="sans-serif" font-size="11" fill="#475569">x = X + h, y = Y + k restores radial symmetry</text>
+        </svg>
+        <p class="svg-caption">Figure 2: Left—a homogeneous ODE has identical tangent slopes along any ray \(y = v x\). Right—shifting the origin to the intersection \((h, k)\) eliminates constant terms and restores homogeneity.</p>
+      </div>
+    </section>
+
+    <section class="concept-block" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-tag tag-concept">Concept 5 &bull; Syllabus Item 3</div>
+      <h3>Linear First-Order Differential Equations and Integrating Factors</h3>
+      <p>A first-order ODE is <strong>linear in \(y\)</strong> if it can be written in the standard form</p>
+      <div class="formula-box">
+        \[\frac{dy}{dx} + P(x)\,y = Q(x),\]
+      </div>
+      <p>where \(P(x)\) and \(Q(x)\) are continuous functions of \(x\) on an interval \(I\). Notice that both \(y\) and \(\frac{dy}{dx}\) appear only to the first power and are never multiplied together.</p>
+      <p><strong>Derivation of the Integrating Factor (IF):</strong> We seek a positive multiplier \(\mu(x)\) such that the left-hand side becomes the exact derivative of \(\mu(x)y\):</p>
+      <div class="formula-box">
+        \[\frac{d}{dx}\big(\mu(x)y\big) = \mu(x)\frac{dy}{dx} + \mu'(x)y \stackrel{?}{=} \mu(x)\frac{dy}{dx} + \mu(x)P(x)y.\]
+      </div>
+      <p>Matching coefficients requires \(\mu'(x) = \mu(x)P(x) \implies \frac{\mu'(x)}{\mu(x)} = P(x)\). Integrating gives \(\mu(x) = e^{\int P(x)\,dx}\). (No arbitrary constant is needed in \(\int P(x)\,dx\), because any multiplicative constant \(e^{C_0}\) cancels from both sides.) Multiplying the standard form by \(\mu(x)\) and integrating yields the general solution:</p>
+      <div class="formula-box">
+        \[y \cdot e^{\int P(x)\,dx} = \int Q(x)\,e^{\int P(x)\,dx}\,dx + C.\]
+      </div>
+
+      <p><strong>Linear in \(x\):</strong> If an ODE is nonlinear in \(y\) (for example, it contains \(y^2\), \(\sin y\), or \(e^y\)) but \(x\) and \(\frac{dx}{dy}\) appear linearly, invert \(\frac{dy}{dx}\) to write</p>
+      <div class="formula-box">
+        \[\frac{dx}{dy} + P_1(y)\,x = Q_1(y), \quad \mu(y) = e^{\int P_1(y)\,dy}, \quad x \cdot \mu(y) = \int Q_1(y)\,\mu(y)\,dy + C.\]
+      </div>
+
+      <p><strong>Equations Reducible to Linear Form (Bernoulli's Equation):</strong> An equation of the form \(\frac{dy}{dx} + P(x)y = Q(x)y^n\) (\(n \neq 0, 1\)) becomes linear upon dividing by \(y^n\) (checking \(y = 0\) separately if \(n &gt; 0\)) and substituting \(z = y^{1-n}\), so \(\frac{dz}{dx} = (1 - n)y^{-n}\frac{dy}{dx}\):</p>
+      <div class="formula-box">
+        \[\frac{dz}{dx} + (1 - n)P(x)\,z = (1 - n)Q(x).\]
+      </div>
+      <p>More generally, any equation of the form \(f'(y)\frac{dy}{dx} + P(x)f(y) = Q(x)\) reduces to a linear ODE in \(z = f(y)\).</p>
+
+      <div class="note-callout">
+        <strong>Structural Property (JEE Advanced High-Yield):</strong> If \(y_1(x)\) and \(y_2(x)\) are two solutions of \(\frac{dy}{dx} + P(x)y = Q(x)\) on \(I\), then their difference \(w(x) = y_1(x) - y_2(x)\) satisfies \(\frac{dw}{dx} + P(x)w = 0\), so \(y_1(x) - y_2(x) = C e^{-\int P(x)\,dx}\). Because \(e^{-\int P(x)\,dx} &gt; 0\) everywhere on \(I\), distinct solution curves (\(C \neq 0\)) <strong>never intersect</strong> on \(I\).
+      </div>
+    </section>
+
+    <h2>2. Worked Examples</h2>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <div class="block-tag tag-example">Worked Example 1</div>
+      <h3>Determining Order, Degree, and Eliminating Redundant Constants</h3>
+      <p><strong>Problem:</strong> (a) Find the order and degree of (i) \(\left(1 + \left(\frac{dy}{dx}\right)^2\right)^{3/2} = k \frac{d^2y}{dx^2}\) (\(k \neq 0\)) and (ii) \(\frac{d^2y}{dx^2} + \cos\!\left(\frac{dy}{dx}\right) = x\). (b) Form the differential equation of the family \(y = A e^{2x + B} + C e^{-x}\), where \(A, B, C\) are arbitrary constants.</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>(a)(i)</strong> The highest derivative is \(\frac{d^2y}{dx^2}\), so the order is \(2\). To clear the fractional power \(3/2\), square both sides:</p>
+      \[\left(1 + \left(\frac{dy}{dx}\right)^2\right)^3 = k^2 \left(\frac{d^2y}{dx^2}\right)^2.\]
+      <p>This is a polynomial in \(y'\) and \(y''\), and the exponent of \(\frac{d^2y}{dx^2}\) is \(2\). Hence, <strong>order \(= 2\), degree \(= 2\)</strong>.</p>
+      <p><strong>(a)(ii)</strong> The highest derivative is \(\frac{d^2y}{dx^2}\), so the order is \(2\). However, \(\cos(y')\) cannot be written as a finite polynomial in \(y'\). Hence, <strong>order \(= 2\), degree is not defined</strong>.</p>
+      <p><strong>(b)</strong> Rewrite the family by combining constants: \(y = (A e^B) e^{2x} + C e^{-x} = c_1 e^{2x} + c_2 e^{-x}\), where \(c_1 = A e^B\) and \(c_2 = C\). There are only \(2\) essential arbitrary constants, so the ODE has order \(2\). Differentiating twice:</p>
+      \[y' = 2c_1 e^{2x} - c_2 e^{-x}, \qquad y'' = 4c_1 e^{2x} + c_2 e^{-x}.\]
+      <p>Adding \(y' + y = 3c_1 e^{2x}\) and \(y'' + y' = 6c_1 e^{2x}\) eliminates \(c_2\). Then \(y'' + y' = 2(y' + y)\), giving</p>
+      \[\frac{d^2y}{dx^2} - \frac{dy}{dx} - 2y = 0.\]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <div class="block-tag tag-example">Worked Example 2</div>
+      <h3>Forming the Differential Equation of a Geometric Family of Circles</h3>
+      <p><strong>Problem:</strong> Find the differential equation of all circles passing through the origin whose centers lie on the line \(y = x\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Let the center of a circle in the family be \((a, a)\), where \(a \neq 0\) is a single arbitrary constant. Since the circle passes through \((0, 0)\), its radius squared is \(r^2 = a^2 + a^2 = 2a^2\). Its equation is</p>
+      \[(x - a)^2 + (y - a)^2 = 2a^2 \implies x^2 + y^2 - 2a(x + y) = 0.\]
+      <p>Differentiating with respect to \(x\):</p>
+      \[2x + 2y\frac{dy}{dx} - 2a\left(1 + \frac{dy}{dx}\right) = 0 \implies a = \frac{x + y y'}{1 + y'} \quad (y' \neq -1).\]
+      <p>Substituting \(2a\) back into \(x^2 + y^2 = 2a(x + y)\) gives \((x^2 + y^2)(1 + y') = 2(x + y)(x + y y')\). Grouping terms with \(y'\):</p>
+      \[\big(x^2 + y^2 - 2xy - 2y^2\big)\frac{dy}{dx} = 2x^2 + 2xy - x^2 - y^2 \implies (x^2 - y^2 - 2xy)\frac{dy}{dx} = x^2 - y^2 + 2xy.\]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <div class="block-tag tag-example">Worked Example 3</div>
+      <h3>Separation of Variables with Constant-Solution Check</h3>
+      <p><strong>Problem:</strong> Solve \((1 + x^2)\frac{dy}{dx} = y(y - 2)\) subject to \(y(0) = 1\). Also state the solution if the initial condition is instead \(y(0) = 2\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>First note that \(y = 0\) and \(y = 2\) make the right-hand side zero and satisfy \(\frac{dy}{dx} = 0\), so they are constant solutions. For \(y \neq 0, 2\), separate variables:</p>
+      \[\frac{dy}{y(y - 2)} = \frac{dx}{1 + x^2} \implies \frac{1}{2}\left(\frac{1}{y - 2} - \frac{1}{y}\right)dy = \frac{dx}{1 + x^2}.\]
+      <p>Integrating both sides:</p>
+      \[\frac{1}{2}\ln\left|\frac{y - 2}{y}\right| = \tan^{-1} x + C_1 \implies \frac{y - 2}{y} = C e^{2\tan^{-1} x} \quad (C \neq 0).\]
+      <p>Applying \(y(0) = 1\): \(\frac{1 - 2}{1} = C e^0 \implies C = -1\). Thus \(1 - \frac{2}{y} = -e^{2\tan^{-1} x}\), which yields</p>
+      \[y(x) = \frac{2}{1 + e^{2\tan^{-1} x}}.\]
+      <p>If instead \(y(0) = 2\), we cannot divide by \(y - 2\) at \(x = 0\); the unique solution passing through \((0, 2)\) is the constant solution \(y(x) = 2\) for all \(x \in \mathbb{R}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <div class="block-tag tag-example">Worked Example 4</div>
+      <h3>Solving a Homogeneous Differential Equation with Initial Condition</h3>
+      <p><strong>Problem:</strong> Solve \(x\frac{dy}{dx} - y = \sqrt{x^2 + y^2}\) for \(x &gt; 0\), given \(y(1) = 0\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Since \(x &gt; 0\), dividing by \(x\) gives \(\sqrt{x^2 + y^2}/x = \sqrt{1 + (y/x)^2}\), so the equation is homogeneous:</p>
+      \[\frac{dy}{dx} = \frac{y}{x} + \sqrt{1 + \left(\frac{y}{x}\right)^2}.\]
+      <p>Substitute \(y = v x\), so \(\frac{dy}{dx} = v + x\frac{dv}{dx}\):</p>
+      \[v + x\frac{dv}{dx} = v + \sqrt{1 + v^2} \implies \frac{dv}{\sqrt{1 + v^2}} = \frac{dx}{x}.\]
+      <p>Integrating both sides (with \(x &gt; 0\)):</p>
+      \[\ln\left(v + \sqrt{1 + v^2}\right) = \ln x + C.\]
+      <p>At \(x = 1\), \(y = 0 \implies v = 0\), giving \(\ln(0 + 1) = 0 + C \implies C = 0\). Hence \(v + \sqrt{1 + v^2} = x\), or</p>
+      \[\frac{y}{x} + \frac{\sqrt{x^2 + y^2}}{x} = x \implies y + \sqrt{x^2 + y^2} = x^2.\]
+      <p>Isolating the radical: \(\sqrt{x^2 + y^2} = x^2 - y\). Squaring gives \(x^2 + y^2 = x^4 - 2x^2 y + y^2\), so \(y(x) = \frac{x^2 - 1}{2}\) for \(x &gt; 0\) (note \(x^2 - y = \frac{x^2 + 1}{2} &gt; 0\), so no extraneous branch is introduced).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <div class="block-tag tag-example">Worked Example 5</div>
+      <h3>Reducing a Non-Homogeneous Rational Equation to Homogeneous Form</h3>
+      <p><strong>Problem:</strong> Find the general solution of \(\frac{dy}{dx} = \frac{x + 2y - 3}{2x + y - 3}\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Here \(a_1 b_2 - a_2 b_1 = 1(1) - 2(2) = -3 \neq 0\), so the lines \(x + 2y - 3 = 0\) and \(2x + y - 3 = 0\) intersect. Solving simultaneously gives \((h, k) = (1, 1)\). Set \(x = X + 1\) and \(y = Y + 1\):</p>
+      \[\frac{dY}{dX} = \frac{X + 2Y}{2X + Y}.\]
+      <p>This is homogeneous in \(X, Y\). Substitute \(Y = v X\) (\(X \neq 0\)):</p>
+      \[v + X\frac{dv}{dX} = \frac{1 + 2v}{2 + v} \implies X\frac{dv}{dX} = \frac{1 - v^2}{2 + v} \implies \frac{2 + v}{1 - v^2}\,dv = \frac{dX}{X}.\]
+      <p>Using partial fractions, \(\frac{2 + v}{1 - v^2} = \frac{3/2}{1 - v} + \frac{1/2}{1 + v}\). Integrating:</p>
+      \[-\frac{3}{2}\ln|1 - v| + \frac{1}{2}\ln|1 + v| = \ln|X| + C_1 \implies \frac{|1 + v|}{|1 - v|^3} = K X^2 \quad (K &gt; 0).\]
+      <p>Replacing \(v = Y/X\) gives \(\frac{|X + Y|}{|X - Y|^3} X^2 = K X^2\), so \(X + Y = C (X - Y)^3\). Substituting back \(X = x - 1\) and \(Y = y - 1\) yields</p>
+      \[x + y - 2 = C (x - y)^3 \quad \text{and the line } x = y \text{ (from } v = 1\text{)}.\]
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <div class="block-tag tag-example">Worked Example 6</div>      <h3>Linear First-Order ODE: Standard Form and Non-Intersecting Curves</h3>
+      <p><strong>Problem:</strong> Solve \((1 + x^2)\frac{dy}{dx} + 2xy = 4x^2\) given \(y(0) = 0\). Also determine whether any other solution curve of this ODE can pass through \((1, 1/3)\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>Divide by \(1 + x^2 &gt; 0\) to put the equation in standard linear form \(\frac{dy}{dx} + P(x)y = Q(x)\):</p>
+      \[\frac{dy}{dx} + \frac{2x}{1 + x^2}y = \frac{4x^2}{1 + x^2}.\]
+      <p>Here \(P(x) = \frac{2x}{1 + x^2}\) and \(Q(x) = \frac{4x^2}{1 + x^2}\) are continuous on \(\mathbb{R}\). The integrating factor is</p>
+      \[\mu(x) = \exp\!\left(\int \frac{2x}{1 + x^2}\,dx\right) = \exp\!\big(\ln(1 + x^2)\big) = 1 + x^2.\]
+      <p>Multiplying the standard form by \(1 + x^2\) gives \(\frac{d}{dx}\big((1 + x^2)y\big) = 4x^2\). Integrating:</p>
+      \[(1 + x^2)y = \frac{4}{3}x^3 + C \implies y(x) = \frac{4x^3 + 3C}{3(1 + x^2)}.\]
+      <p>Using \(y(0) = 0\): \(0 = C\), so the particular solution is \(y(x) = \frac{4x^3}{3(1 + x^2)}\). At \(x = 1\), this curve gives \(y(1) = \frac{4}{6} = \frac{2}{3} \neq \frac{1}{3}\). Because \(P(x)\) and \(Q(x)\) are continuous on \(\mathbb{R}\), a unique solution curve passes through \((1, 1/3)\) (corresponding to \(4 + 3C = 2 \implies C = -2/3\)), and it never intersects \(y(x) = \frac{4x^3}{3(1 + x^2)}\).</p>
+    </article>
+
+    <article class="example-block" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <div class="block-tag tag-example">Worked Example 7</div>
+      <h3>Linear in \(x\) and Bernoulli Reduction</h3>
+      <p><strong>Problem:</strong> Solve \(\frac{dy}{dx} = \frac{y}{x + y^3}\) for \(y &gt; 0\), given \(y(1) = 1\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The equation is nonlinear in \(y\) (due to \(y^3\)) and not homogeneous. Inverting \(\frac{dy}{dx}\) (for \(y \neq 0\)):</p>
+      \[\frac{dx}{dy} = \frac{x + y^3}{y} \implies \frac{dx}{dy} - \frac{1}{y}x = y^2.\]
+      <p>This is linear in \(x\) with \(P_1(y) = -\frac{1}{y}\) and \(Q_1(y) = y^2\) on \(y &gt; 0\). The integrating factor is</p>
+      \[\mu(y) = \exp\!\left(-\int \frac{dy}{y}\right) = e^{-\ln y} = \frac{1}{y}.\]
+      <p>Multiplying by \(1/y\) gives \(\frac{d}{dy}\!\left(\frac{x}{y}\right) = y\). Integrating with respect to \(y\):</p>
+      \[\frac{x}{y} = \frac{y^2}{2} + C \implies x = \frac{y^3}{2} + C y.\]
+      <p>Applying \(y(1) = 1\) (meaning \(x = 1\) when \(y = 1\)): \(1 = \frac{1}{2} + C \implies C = \frac{1}{2}\). Thus, the particular solution is</p>
+      \[2x = y^3 + y \quad (y &gt; 0).\]
+    </article>
+
+    <h2>3. Practice Questions (JEE Advanced Style)</h2>
+    <p><em>Response Rules:</em> Unless stated otherwise, single-correct questions have exactly one correct option; multiple-correct questions may have one or more correct options; numerical questions require an exact integer or decimal rounded to two decimal places as specified. All questions are practice problems designed for this tutorial.</p>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-tag tag-question">Question 1 &bull; Single Correct &bull; Easy</div>
+      <p>The order and degree of the differential equation \(\left(\frac{d^2y}{dx^2}\right)^{1/3} + \left(\frac{dy}{dx}\right)^{1/2} = x\) are, respectively:</p>
+      <ul class="options-list">
+        <li>(A) \(2\) and \(1\)</li>
+        <li>(B) \(2\) and \(2\)</li>
+        <li>(C) \(2\) and \(3\)</li>
+        <li>(D) \(2\) and \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The highest derivative is \(\frac{d^2y}{dx^2}\), so the order is \(2\). Isolate the highest derivative to clear radicals cleanly: \((y'')^{1/3} = x - (y')^{1/2}\). Cubing both sides:</p>
+        \[y'' = x^3 - 3x^2(y')^{1/2} + 3x y' - (y')^{3/2} \implies y'' - x^3 - 3x y' = -(y')^{1/2}(3x^2 + y').\]
+        <p>Squaring both sides removes the remaining fractional power \((y')^{1/2}\), making the left-hand side \((y'' - x^3 - 3x y')^2\). The highest power of \(y''\) in the resulting polynomial in \(y', y''\) is \(2\). Hence order \(= 2\) and degree \(= 2\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-tag tag-question">Question 2 &bull; Numerical &bull; Easy</div>
+      <p>Let \(m\) be the order of the differential equation of the family of curves \(y = c_1 e^{x + c_2} + c_3 \cos(x + c_4) + c_5 \sin x\), where \(c_1, c_2, c_3, c_4, c_5\) are arbitrary constants. Find the value of \(m\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Simplify the expression to identify the essential arbitrary constants:</p>
+        \[y = (c_1 e^{c_2}) e^x + (c_3 \cos c_4)\cos x + (c_5 - c_3 \sin c_4)\sin x = A e^x + B \cos x + C \sin x,\]
+        <p>where \(A, B, C\) are \(3\) mutually independent arbitrary constants. Eliminating \(3\) essential constants requires differentiating \(3\) times, so the order of the resulting ODE is \(m = 3\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="block-tag tag-question">Question 3 &bull; Single Correct &bull; Medium</div>
+      <p>The differential equation of the family of all parabolas whose axes are parallel to the \(y\)-axis and whose latus rectum is \(4a\) (where \(a &gt; 0\) is a fixed given constant) is:</p>
+      <ul class="options-list">
+        <li>(A) \(2a \frac{d^2y}{dx^2} = 1\)</li>
+        <li>(B) \(2a \frac{d^2y}{dx^2} = \pm 1\)</li>
+        <li>(C) \(4a \frac{d^2y}{dx^2} = 1\)</li>
+        <li>(D) \(2a \frac{d^2y}{dx^2} = 0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The family is \((x-h)^2=\pm 4a(y-k)\). Differentiating twice gives \(2=\pm 4a y''\), or \(2a y''=\pm 1\), which is (B).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="block-tag tag-question">Question 4 &bull; Single Correct &bull; Medium</div>
+      <p>A differentiable curve \(y = f(x)\) in the first quadrant has the property that at every point \(P(x, y)\) on it, the tangent line meets the \(x\)-axis at \(T \ne O\) such that \(OP = PT\), where \(O\) is the origin. If the curve passes through \((1, 1)\), its equation is:</p>
+      <ul class="options-list">
+        <li>(A) \(x y = 1\)</li>
+        <li>(B) \(x^2 + y^2 = 2\)</li>
+        <li>(C) \(y = x\)</li>
+        <li>(D) \(x^2 - y^2 = 0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The tangent at \(P(x, y)\) meets the \(x\)-axis at \(T = (x - y/y', 0)\). Since \(OP = PT\) and \(T \ne O\), \(P\) lies on the perpendicular bisector of \(OT\), giving \(x - y/y' = 2x\), hence \(dy/dx = -y/x\).</p>
+        <p>Separating variables in \(\frac{dy}{dx} = -\frac{y}{x}\): \(\frac{dy}{y} = -\frac{dx}{x} \implies xy = C\). Passing through \((1, 1)\) gives \(C = 1\), so \(xy = 1\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-tag tag-question">Question 5 &bull; Single Correct &bull; Easy</div>
+      <p>The general solution of \(\frac{dy}{dx} = \cos(x + y) + \sin(x + y)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(\ln\left|1 + \tan\left(\frac{x + y}{2}\right)\right| = x + C\)</li>
+        <li>(B) \(\ln\left|1 - \tan\left(\frac{x + y}{2}\right)\right| = x + C\)</li>
+        <li>(C) \(\tan\left(\frac{x + y}{2}\right) = x + C\)</li>
+        <li>(D) \(\ln\left|\sec(x + y) + \tan(x + y)\right| = x + C\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Let \(u = x + y\), so \(\frac{du}{dx} = 1 + \frac{dy}{dx} = 1 + \cos u + \sin u\). Separating variables:</p>
+        \[\frac{du}{1 + \cos u + \sin u} = dx.\]
+        <p>Using half-angle identities \(1 + \cos u = 2\cos^2(u/2)\) and \(\sin u = 2\sin(u/2)\cos(u/2)\):</p>
+        \[\frac{du}{2\cos^2(u/2)\big(1 + \tan(u/2)\big)} = \frac{\frac{1}{2}\sec^2(u/2)\,du}{1 + \tan(u/2)} = dx.\]
+        <p>Integrating both sides gives \(\ln\left|1 + \tan\left(\frac{x + y}{2}\right)\right| = x + C\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-tag tag-question">Question 6 &bull; Multiple Correct &bull; Medium</div>
+      <p>Let \(y(x)\) be a differentiable function satisfying \((x^2 + y^2)\,dx - 2xy\,dy = 0\) for \(x &gt; 2\), with \(y(3) = \sqrt{3}\). Which of the following statements is/are TRUE?</p>
+      <ul class="options-list">
+        <li>(A) \(y(x)\) can be \(\sqrt{x^2 - 2x}\) for \(x &gt; 2\)</li>
+        <li>(B) \(y(x)\) can be \(-\sqrt{x^2 - 2x}\) for \(x &gt; 2\)</li>
+        <li>(C) The curve \(y(x)\) is a hyperbola</li>
+        <li>(D) \(\lim_{x \to \infty} \frac{y(x)}{x} = 1\) for the positive branch</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The ODE is homogeneous: \(\frac{dy}{dx} = \frac{x^2 + y^2}{2xy}\). Setting \(y = v x\):</p>
+        \[v + x\frac{dv}{dx} = \frac{1 + v^2}{2v} \implies x\frac{dv}{dx} = \frac{1 - v^2}{2v} \implies \frac{2v}{1 - v^2}\,dv = \frac{dx}{x}.\]
+        <p>Integrating gives \(x^2-y^2=Cx\). The initial condition gives \(C=2\), hence \((x-1)^2-y^2=1\). On \(x&gt;2\) the initial condition selects \(y=\sqrt{x^2-2x}\), not the negative branch. The curve lies on a rectangular hyperbola and \(y/x\to1\), so (A), (C), and (D) are true.</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-tag tag-question">Question 7 &bull; Numerical &bull; Medium</div>
+      <p>Let \(y = f(x)\) be the solution of \(x\cos\!\left(\frac{y}{x}\right)\frac{dy}{dx} = y\cos\!\left(\frac{y}{x}\right) + x\) near \(x=1\), satisfying \(f(1) = \frac{\pi}{6}\). Find \(\frac{f(e^{1/4})}{e^{1/4}}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(\sin^{-1}(3/4)\) (approximately \(0.85\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Divide by \(x\) and substitute \(y = v x\):</p>
+        \[\cos v \left(v + x\frac{dv}{dx}\right) = v\cos v + 1 \implies \cos v \cdot x\frac{dv}{dx} = 1 \implies \cos v\,dv = \frac{dx}{x}.\]
+        <p>Integrating and using \(f(1)=\pi/6\) gives \(\sin v=\ln x+1/2\). The branch continuous from \(v(1)=\pi/6\) yields \(v(e^{1/4})=\sin^{-1}(3/4)\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-tag tag-question">Question 8 &bull; Single Correct &bull; Hard</div>
+      <p>The general solution of \(\frac{dy}{dx} = \frac{2x - 4y + 3}{x - 2y + 5}\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(2x - y + \frac{7}{3}\ln|3x - 6y + 1| = C\)</li>
+        <li>(B) \(2x - y - \frac{7}{3}\ln|3x - 6y + 11| = C\)</li>
+        <li>(C) \(x - 2y - \frac{7}{3}\ln|3x - 6y + 11| = C\)</li>
+        <li>(D) \(2y - x + \frac{7}{3}\ln|3x - 6y + 11| = C\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Here \(a_1 b_2 - a_2 b_1 = 2(-2) - 1(-4) = 0\) (parallel lines). Substitute \(u = x - 2y\), so \(\frac{du}{dx} = 1 - 2\frac{dy}{dx}\). The ODE becomes</p>
+        \[\frac{dy}{dx} = \frac{2u + 3}{u + 5} \implies \frac{du}{dx} = 1 - 2\left(\frac{2u + 3}{u + 5}\right) = \frac{-3u - 1}{u + 5}.\]
+        <p>Separating variables:</p>
+        \[\frac{u + 5}{3u + 1}\,du = -dx \implies \left(\frac{1}{3} + \frac{14/3}{3u + 1}\right)du = -dx.\]
+        <p>Integrating and substituting back gives \(2x-y+\frac{7}{3}\ln|3x-6y+1|=C\), option (A). The additional solution \(u=-1/3\), lost when separating, is \(y=(x+1/3)/2\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="block-tag tag-question">Question 9 &bull; Single Correct &bull; Hard</div>
+      <p>If \(x\,dy - y\,dx = \sqrt{x^2 - y^2}\,dx\) for \(x &gt; |y|\) and \(y(1) = 0\), then \(y(e^{\pi/6})\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(\frac{1}{2}e^{\pi/6}\)</li>
+        <li>(B) \(\frac{\sqrt{3}}{2}e^{\pi/6}\)</li>
+        <li>(C) \(\frac{1}{\sqrt{2}}e^{\pi/6}\)</li>
+        <li>(D) \(e^{\pi/6}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Divide by \(x^2\) (for \(x &gt; 0\)):</p>
+        \[\frac{x\,dy - y\,dx}{x^2} = \frac{\sqrt{x^2 - y^2}}{x^2}\,dx \implies d\!\left(\frac{y}{x}\right) = \sqrt{1 - \left(\frac{y}{x}\right)^2}\,\frac{dx}{x}.\]
+        <p>Separating variables: \(\frac{d(y/x)}{\sqrt{1 - (y/x)^2}} = \frac{dx}{x}\). Integrating gives \(\sin^{-1}\!\left(\frac{y}{x}\right) = \ln x + C\). Since \(y(1) = 0\), \(C = 0\), so \(y = x \sin(\ln x)\). At \(x = e^{\pi/6}\), \(y(e^{\pi/6}) = e^{\pi/6}\sin(\pi/6) = \frac{1}{2}e^{\pi/6}\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-tag tag-question">Question 10 &bull; Single Correct &bull; Easy</div>
+      <p>The integrating factor of the differential equation \((x \ln x)\frac{dy}{dx} + y = 2 \ln x\) for \(x &gt; 1\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(x\)</li>
+        <li>(B) \(\ln x\)</li>
+        <li>(C) \(x \ln x\)</li>
+        <li>(D) \(\frac{1}{\ln x}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Convert to standard linear form by dividing by \(x \ln x &gt; 0\):</p>
+        \[\frac{dy}{dx} + \frac{1}{x \ln x}y = \frac{2}{x}.\]
+        <p>The integrating factor is \(\mu(x) = \exp\!\left(\int \frac{dx}{x \ln x}\right) = \exp\big(\ln(\ln x)\big) = \ln x\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-tag tag-question">Question 11 &bull; Numerical &bull; Medium</div>
+      <p>Let \(y(x)\) be the solution of \(\frac{dy}{dx} + y \tan x = \sec x\) on \((-\pi/2, \pi/2)\) satisfying \(y(0) = 1\). Find the value of \(y(\pi/3)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 1.37 (specifically \(\frac{1 + \sqrt{3}}{2} \approx 1.37\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The ODE is linear with \(P(x) = \tan x\) and \(Q(x) = \sec x\). On \((-\pi/2, \pi/2)\), \(\cos x &gt; 0\), so the integrating factor is</p>
+        \[\mu(x) = e^{\int \tan x\,dx} = e^{-\ln(\cos x)} = \sec x.\]
+        <p>Multiplying by \(\sec x\): \(\frac{d}{dx}(y \sec x) = \sec^2 x\). Integrating gives \(y \sec x = \tan x + C\), so \(y(x) = \sin x + C\cos x\). Using \(y(0) = 1\): \(1 = 0 + C(1) \implies C = 1\). Thus \(y(x) = \sin x + \cos x\), and \(y(\pi/3) = \frac{\sqrt{3}}{2} + \frac{1}{2} = \frac{1 + \sqrt{3}}{2} \approx 1.37\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-tag tag-question">Question 12 &bull; Multiple Correct &bull; Hard</div>
+      <p>Let \(y(x)\) satisfy \((x + 1)\frac{dy}{dx} - y = e^{3x}(x + 1)^2\) for \(x &gt; -1\), with \(y(0) = \frac{1}{3}\). Which of the following is/are TRUE?</p>
+      <ul class="options-list">
+        <li>(A) \(y(x) = \frac{1}{3}(x + 1)e^{3x}\)</li>
+        <li>(B) \(y(x)\) has no local extremum on \((-1, \infty)\)</li>
+        <li>(C) \(y'(0) = \frac{4}{3}\)</li>
+        <li>(D) \(\lim_{x \to -1^+} y(x) = 0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Divide by \(x + 1 &gt; 0\): \(\frac{dy}{dx} - \frac{1}{x + 1}y = e^{3x}(x + 1)\). The integrating factor is \(\mu(x) = e^{-\ln(x+1)} = \frac{1}{x+1}\). Multiplying gives</p>
+        \[\frac{d}{dx}\!\left(\frac{y}{x + 1}\right) = e^{3x} \implies \frac{y}{x + 1} = \frac{e^{3x}}{3} + C.\]
+        <p>The initial condition gives \(C=0\), so \(y=\frac13(x+1)e^{3x}\) and \(y'=\frac13e^{3x}(3x+4)&gt;0\) for \(x&gt;-1\). Thus there is no local extremum, \(y'(0)=4/3\), and \(\lim_{x\to-1^+}y=0\). All four statements are true.</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="block-tag tag-question">Question 13 &bull; Single Correct &bull; Medium</div>
+      <p>The solution of \(x\frac{dy}{dx} + y = x^2 y^4\) for \(x &gt; 0, y &gt; 0\) passing through \((1, 1)\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(y^{-3} = \frac{3}{2}x^2 - \frac{1}{2}x^3\)</li>
+        <li>(B) \(y^{-3} = 3x^2 - 2x^3\)</li>
+        <li>(C) \(y^{-3} = \frac{3}{2}x^2 - \frac{1}{2}x^{-3}\)</li>
+        <li>(D) \(y^{-3} = \frac{1}{2}x^2 + \frac{1}{2}x^3\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> This is a Bernoulli equation. Divide by \(x y^4\): \(y^{-4}\frac{dy}{dx} + \frac{1}{x}y^{-3} = x\). Set \(z = y^{-3}\), so \(\frac{dz}{dx} = -3y^{-4}\frac{dy}{dx}\):</p>
+        \[\frac{dz}{dx} - \frac{3}{x}z = -3x.\]
+        <p>Integrating factor: \(\mu(x) = x^{-3}\). Multiplication gives \(\frac{d}{dx}(z x^{-3}) = -3x^{-2}\), so \(y^{-3} = 3x^2 + C x^3\). The condition \(y(1)=1\) gives \(C=-2\), hence \(y^{-3}=3x^2-2x^3\), option (B). The positive solution through \(x=1\) has domain \(0&lt;x&lt;3/2\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="1,3">
+      <div class="block-tag tag-question">Question 14 &bull; Numerical &bull; Hard</div>
+      <p>A curve \(y = f(x)\) passes through \((0, 2)\) and has the property that at every point \((x, y)\) on it, the sum of the ordinate and the \(x\)-intercept of the tangent is \(x + 1\), with \(y' \ne 0\). Find \(f(1)\), rounded to two decimal places.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 3.58</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> The \(x\)-intercept of the tangent at \((x, y)\) is \(x - \frac{y}{y'}\). The given condition states:</p>
+        \[y + x - \frac{y}{y'} = x + 1 \implies y - 1 = \frac{y}{y'} \implies \frac{dy}{dx} = \frac{y}{y - 1}.\]
+        <p>Inverting gives \(\frac{dx}{dy} = 1 - \frac{1}{y}\), hence \(x = y - \ln y + C\) on the positive branch. Using \(y(0)=2\) gives \(C=\ln2-2\). At \(x=1\), solve \(y-\ln y=3-\ln2\) on the branch \(y&gt;2\), giving \(f(1)\approx3.58307\).</p>
+      </div>
+    </article>
+
+    <article class="question-block" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3">
+      <div class="block-tag tag-question">Question 15 &bull; Multiple Correct &bull; Hard</div>
+      <p>Consider the family of curves \(\mathcal{F}\): \(y^2 = 4a(x + a)\), where \(a \neq 0\) is a parameter. Which of the following statements is/are TRUE?</p>
+      <ul class="options-list">
+        <li>(A) The differential equation of \(\mathcal{F}\) is \(y\left(\frac{dy}{dx}\right)^2 + 2x\frac{dy}{dx} - y = 0\)</li>
+        <li>(B) The family \(\mathcal{F}\) is self-orthogonal (its orthogonal trajectories form the same family)</li>
+        <li>(C) Every curve in \(\mathcal{F}\) is a parabola with focus at the origin</li>
+        <li>(D) The ODE of \(\mathcal{F}\) is of order \(1\) and degree \(2\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <p><strong>Solution:</strong> Differentiating \(y^2 = 4a(x + a)\) gives \(2y y' = 4a \implies a = \frac{y y'}{2}\). Substituting back:</p>
+        \[y^2 = 2y y'\left(x + \frac{y y'}{2}\right) \implies y = 2x y' + y (y')^2 \implies y(y')^2 + 2x y' - y = 0.\]
+        <p>This confirms (A) and (D) (order \(1\), degree \(2\)). Replacing \(y'\) with \(-\frac{1}{y'}\) for orthogonal trajectories gives \(y\left(-\frac{1}{y'}\right)^2 + 2x\left(-\frac{1}{y'}\right) - y = 0 \implies -y(y')^2 - 2x y' + y = 0\), which is identical to the original ODE, confirming (B). Finally, \(y^2 = 4a(x + a)\) has vertex \((-a, 0)\) and focal length \(a\), so its focus is \((-a + a, 0) = (0, 0)\), confirming (C).</p>
+      </div>
+    </article>
+
+    <h2>4. Common Pitfalls and Concise Revision Recap</h2>
+
+    <section class="pitfall-box">
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Counting non-essential constants:</strong> Always combine constants like \(A e^{x+B}\) or \(c_1 \cos x + c_2 \cos(x + \alpha)\) before determining the order of the ODE.</li>
+        <li><strong>Ignoring degree conditions:</strong> Never read off degree while fractional powers or transcendental functions of derivatives remain.</li>
+        <li><strong>Dropping constant/singular-branch solutions:</strong> Dividing by \(g(y)\) in separation of variables or by \(y^n\) in Bernoulli's equation can silently discard \(y = 0\) or \(g(y) = 0\).</li>
+        <li><strong>Forgetting domain signs in \(\ln|\cdot|\):</strong> When integrating \(\int \frac{dx}{x} = \ln|x|\), keep absolute values until the initial condition fixes the sign of \(x\) or \(y\).</li>
+        <li><strong>Missing the \(\frac{dy}{dx}\) inversion:</strong> If an equation is nonlinear in \(y\) (e.g., contains \(y^2, e^y, \sin y\)), immediately test whether it is linear in \(x\) as \(\frac{dx}{dy} + P_1(y)x = Q_1(y)\).</li>
+      </ul>
+    </section>
+
+    <section class="recap-box">
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>Formation:</strong> \(n\) essential constants \(\implies\) \(n\)-th order ODE; orthogonal trajectories replace \(y'\) with \(-1/y'\).</li>
+        <li><strong>Separable:</strong> \(\frac{dy}{dx} = f(x)g(y) \implies \int \frac{dy}{g(y)} = \int f(x)\,dx + C\) (plus roots of \(g(y) = 0\)).</li>
+        <li><strong>Homogeneous:</strong> \(\frac{dy}{dx} = g(y/x) \implies y = v x \implies \frac{dv}{g(v) - v} = \frac{dx}{x}\).</li>
+        <li><strong>Linear:</strong> \(\frac{dy}{dx} + P(x)y = Q(x) \implies \mu(x) = e^{\int P(x)\,dx},\; y\mu(x) = \int Q(x)\mu(x)\,dx + C\).</li>
+      </ul>
+    </section>
+
+    <h2>5. Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Syllabus Item &amp; Concept</th>
+          <th>Teaching Section</th>
+          <th>Worked Examples &amp; Practice Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Item 1:</strong> Order and degree of an ODE</td>
+          <td>Concept 1</td>
+          <td>Example 1; Questions 1, 15</td>
+        </tr>
+        <tr>
+          <td><strong>Item 1:</strong> Formation of ODEs &amp; essential constants</td>
+          <td>Concept 2</td>
+          <td>Examples 1, 2; Questions 2, 3, 4, 14, 15</td>
+        </tr>
+        <tr>
+          <td><strong>Item 2:</strong> Separation of variables &amp; reducible forms</td>
+          <td>Concept 3</td>
+          <td>Example 3; Questions 4, 5, 9</td>
+        </tr>
+        <tr>
+          <td><strong>Item 2:</strong> Homogeneous first-order, first-degree ODEs &amp; shifted-origin forms</td>
+          <td>Concept 4</td>
+          <td>Examples 4, 5; Questions 6, 7, 8</td>
+        </tr>
+        <tr>
+          <td><strong>Item 3:</strong> Linear first-order ODEs, integrating factors, linear in \(x\), &amp; Bernoulli reduction</td>
+          <td>Concept 5</td>
+          <td>Examples 6, 7; Questions 10, 11, 12, 13, 14</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

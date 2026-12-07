@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theory of Equations — Quadratic Equations and Roots (JEE Advanced)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --ink: #1E293B;
+      --muted: #475569;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --border: #CBD5E1;
+      --surface: #F8FAFC;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background-color: var(--white);
+      font-family: 'Segoe UI', 'Noto Sans', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.6em;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-top: 0;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+      margin-top: 2em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0.65em 0;
+    }
+
+    ul, ol {
+      margin: 0.6em 0 0.8em;
+      padding-left: 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.35em;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .badge-en {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-hi {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+    }
+
+    .meta-bar {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      max-width: 100%;
+    }
+
+    .card-hi {
+      background-color: #FCFEFE;
+      border-left: 4px solid var(--teal);
+    }
+
+    .card-en {
+      border-left: 4px solid var(--primary);
+    }
+
+    .formula-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+
+    .note-box {
+      background-color: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    .svg-wrap {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .options-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+
+    .options-list li {
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      background-color: var(--surface);
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      background-color: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--surface);
+      font-weight: 700;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      main {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .card, .formula-box, .note-box, .svg-wrap {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<main>
+
+  <!-- SECTION 1: TITLE, EXAM CONTEXT, LEARNING OBJECTIVES -->
+  <section class="chapter-section">
+    <div class="meta-bar card-en">
+      <span class="lang-badge badge-en">English</span>
+      <h1>Theory of Equations: Quadratic Equations and Roots</h1>
+      <p><strong>Exam Standard:</strong> JEE Advanced &nbsp;|&nbsp; <strong>Scope:</strong> Fundamental Theorem of Algebra (statement), Quadratic equations with real coefficients, Relations between roots and coefficients, Symmetric functions of roots, Formation of a quadratic equation from given roots.</p>
+      <p><strong>Learning Objectives:</strong> After completing this tutorial, you will be able to:</p>
+      <ul>
+        <li>State the Fundamental Theorem of Algebra and apply the polynomial identity principle to distinguish equations from identities.</li>
+        <li>Analyze quadratic equations with real coefficients using the discriminant, including real, equal, complex conjugate, and rational-coefficient irrational conjugate roots.</li>
+        <li>Apply Vieta's relations and recurrence identities to evaluate symmetric and high-degree expressions of roots without solving explicitly for the roots.</li>
+        <li>Construct new quadratic equations with transformed roots using both symmetric-function algebra and variable substitution, while respecting domain constraints.</li>
+      </ul>
+    </div>
+
+    <div class="meta-bar card-hi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+      <h2>समीकरण सिद्धांत: द्विघात समीकरण और मूल</h2>
+      <p><strong>परीक्षा स्तर:</strong> JEE Advanced &nbsp;|&nbsp; <strong>पाठ्यक्रम सीमा:</strong> बीजगणित का मूलभूत प्रमेय (कथन), वास्तविक गुणांकों वाले द्विघात समीकरण, मूलों और गुणांकों के बीच संबंध, मूलों के सममित फलन, दिए गए मूलों से द्विघात समीकरण का निर्माण।</p>
+      <p><strong>अधिगम उद्देश्य:</strong> इस ट्यूटोरियल को पूरा करने के बाद, आप निम्न में सक्षम होंगे:</p>
+      <ul>
+        <li>बीजगणित के मूलभूत प्रमेय का कथन व्यक्त करना और समीकरणों तथा सर्वसमिकाओं में अंतर करने के लिए बहुपद सर्वसमिका सिद्धांत का उपयोग करना।</li>
+        <li>विविक्तकर की सहायता से वास्तविक गुणांकों वाले द्विघात समीकरणों का विश्लेषण करना, जिसमें वास्तविक, समान, सम्मिश्र संयुग्मी, और परिमेय गुणांकों के लिए अपरिमेय संयुग्मी मूल शामिल हैं।</li>
+        <li>मूलों को स्पष्ट रूप से निकाले बिना सममित और उच्च-घातीय व्यंजकों का मान निकालने के लिए विएटा के संबंधों और पुनरावृत्ति सर्वसमिकाओं का उपयोग करना।</li>
+        <li>प्रांत (domain) की शर्तों का ध्यान रखते हुए सममित-फलन बीजगणित और चर प्रतिस्थापन दोनों विधियों से रूपांतरित मूलों वाले नए द्विघात समीकरणों का निर्माण करना।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CORE CONCEPTS -->
+  <section class="chapter-section">
+    <h2>Core Concepts / मुख्य अवधारणाएँ</h2>
+
+    <!-- CONCEPT 1: EN -->
+    <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="lang-badge badge-en">English</span>
+      <h3>1. Fundamental Theorem of Algebra and the Identity Principle</h3>
+      <p>A polynomial of degree \(n\) (\(n \ge 1\)) in a single variable \(z\) with complex coefficients has the form:</p>
+      <div class="formula-box">
+        \[P(z) = a_n z^n + a_{n-1} z^{n-1} + \dots + a_1 z + a_0, \quad a_n \neq 0,\; a_k \in \mathbb{C}\]
+      </div>
+      <p><strong>Statement of the Fundamental Theorem of Algebra (FTA):</strong> Every non-constant polynomial \(P(z)\) of degree \(n \ge 1\) with complex coefficients has at least one root in the set of complex numbers \(\mathbb{C}\).</p>
+      <p><strong>Immediate Consequences for Equations:</strong></p>
+      <ul>
+        <li><strong>Exact Root Count:</strong> Repeatedly factoring out \((z - z_k)\) using the factor theorem shows that a degree-\(n\) polynomial factors completely over \(\mathbb{C}\) into \(n\) linear factors: \(P(z) = a_n (z - z_1)(z - z_2)\cdots(z - z_n)\). Counting multiplicities, \(P(z) = 0\) has <em>exactly</em> \(n\) complex roots.</li>
+        <li><strong>At Most \(n\) Distinct Roots:</strong> A non-zero polynomial of degree \(n\) can vanish at most at \(n\) distinct values in \(\mathbb{C}\). In particular, a quadratic equation \(ax^2 + bx + c = 0\) with \(a \neq 0\) has at most \(2\) distinct roots.</li>
+        <li><strong>The Polynomial Identity Principle:</strong> If a polynomial \(P(x) = a_n x^n + \dots + a_0\) vanishes for more than \(n\) distinct values of \(x\), then \(P(x)\) cannot be a non-zero polynomial of degree \(\le n\); therefore, it must be the zero polynomial:
+          \[a_n = a_{n-1} = \dots = a_1 = a_0 = 0.\]
+          For a quadratic-form expression \(ax^2 + bx + c = 0\), having <em>three or more</em> distinct roots forces \(a = b = c = 0\), turning the equation into an <strong>identity</strong> satisfied by every \(x \in \mathbb{C}\).</li>
+      </ul>
+      <div class="note-box">
+        <strong>JEE Advanced Insight:</strong> When a problem states that a quadratic-looking equation has "more than two roots" or "infinitely many solutions", do not apply the quadratic formula. Instead, set the coefficient of \(x^2\), the coefficient of \(x\), and the constant term simultaneously to zero.
+      </div>
+    </article>
+
+    <!-- CONCEPT 1: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>1. बीजगणित का मूलभूत प्रमेय और सर्वसमिका सिद्धांत</h3>
+      <p>सम्मिश्र गुणांकों वाले एक चर \(z\) में घात \(n\) (\(n \ge 1\)) के बहुपद का रूप निम्न होता है:</p>
+      <div class="formula-box">
+        \[P(z) = a_n z^n + a_{n-1} z^{n-1} + \dots + a_1 z + a_0, \quad a_n \neq 0,\; a_k \in \mathbb{C}\]
+      </div>
+      <p><strong>बीजगणित के मूलभूत प्रमेय (FTA) का कथन:</strong> सम्मिश्र गुणांकों वाले घात \(n \ge 1\) के प्रत्येक अचर-रहित बहुपद \(P(z)\) का सम्मिश्र संख्याओं के समुच्चय \(\mathbb{C}\) में कम से कम एक मूल अवश्य होता है।</p>
+      <p><strong>समीकरणों के लिए तात्कालिक परिणाम:</strong></p>
+      <ul>
+        <li><strong>मूलों की सटीक संख्या:</strong> गुणनखंड प्रमेय द्वारा बार-बार \((z - z_k)\) को गुणनखंडित करने पर ज्ञात होता है कि घात \(n\) का बहुपद \(\mathbb{C}\) पर पूर्णतः \(n\) रैखिक गुणनखंडों में टूट जाता है: \(P(z) = a_n (z - z_1)(z - z_2)\cdots(z - z_n)\)। बहुलता (multiplicity) गिनने पर, \(P(z) = 0\) के \(\mathbb{C}\) में <em>सटीक</em> \(n\) मूल होते हैं।</li>
+        <li><strong>अधिकतम \(n\) भिन्न मूल:</strong> घात \(n\) का एक शून्येतर बहुपद \(\mathbb{C}\) में अधिकतम \(n\) भिन्न मानों पर शून्य हो सकता है। विशेष रूप से, \(a \neq 0\) वाले द्विघात समीकरण \(ax^2 + bx + c = 0\) के अधिकतम \(2\) भिन्न मूल होते हैं।</li>
+        <li><strong>बहुपद सर्वसमिका सिद्धांत:</strong> यदि बहुपद \(P(x) = a_n x^n + \dots + a_0\) चर \(x\) के \(n\) से अधिक भिन्न मानों के लिए शून्य होता है, तो \(P(x)\) घात \(\le n\) का शून्येतर बहुपद नहीं हो सकता; अतः यह शून्य बहुपद होना चाहिए:
+          \[a_n = a_{n-1} = \dots = a_1 = a_0 = 0.\]
+          द्विघात रूप \(ax^2 + bx + c = 0\) के लिए, <em>तीन या अधिक</em> भिन्न मूल होने का अर्थ है \(a = b = c = 0\), जिससे समीकरण एक <strong>सर्वसमिका</strong> बन जाता है जो प्रत्येक \(x \in \mathbb{C}\) से संतुष्ट होता है।</li>
+      </ul>
+      <div class="note-box">
+        <strong>JEE Advanced अंतर्दृष्टि:</strong> जब किसी प्रश्न में कहा जाए कि द्विघात जैसे दिखने वाले समीकरण के "दो से अधिक मूल" या "अनंत हल" हैं, तो द्विघात सूत्र न लगाएँ। इसके बजाय \(x^2\) के गुणांक, \(x\) के गुणांक और अचर पद को एक साथ शून्य के बराबर रखें।
+      </div>
+    </article>
+
+    <!-- CONCEPT 2: EN -->
+    <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="lang-badge badge-en">English</span>
+      <h3>2. Quadratic Equations with Real Coefficients</h3>
+      <p>A quadratic equation with real coefficients has the standard form:</p>
+      <div class="formula-box">
+        \[ax^2 + bx + c = 0, \quad a, b, c \in \mathbb{R},\; a \neq 0\]
+      </div>
+      <p><strong>Derivation by Completing the Square:</strong> Dividing by \(a \neq 0\) and completing the square gives:</p>
+      \[\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2} = \frac{D}{4a^2}, \quad D = b^2 - 4ac\]
+      <p>Here \(D = b^2 - 4ac\) is called the <strong>discriminant</strong>. Taking square roots yields the quadratic formula:</p>
+      \[x = \frac{-b \pm \sqrt{D}}{2a}\]
+      <p><strong>Nature of Roots (when \(a, b, c \in \mathbb{R}\)):</strong></p>
+      <ul>
+        <li><strong>\(D > 0\):</strong> Two distinct real roots, \(\alpha \neq \beta\), \(\alpha, \beta \in \mathbb{R}\).</li>
+        <li><strong>\(D = 0\):</strong> Two equal (repeated) real roots, \(\alpha = \beta = -\frac{b}{2a}\). The expression \(ax^2 + bx + c = a\left(x + \frac{b}{2a}\right)^2\) is a perfect square up to the factor \(a\).</li>
+        <li><strong>\(D < 0\):</strong> No real roots; instead, there are two non-real complex conjugate roots:
+          \[x = -\frac{b}{2a} \pm i\frac{\sqrt{-D}}{2a}\]
+          Thus, if \(p + iq\) (\(p, q \in \mathbb{R}, q \neq 0\)) is a root of a quadratic with <em>real</em> coefficients, then \(p - iq\) must also be a root.</li>
+      </ul>
+      <p><strong>Irrational Conjugate Theorem (Special Case \(a, b, c \in \mathbb{Q}\)):</strong> If all coefficients are <em>rational</em> and \(D > 0\) is not the square of a rational number, then irrational roots occur in conjugate surd pairs: \(p + \sqrt{q}\) and \(p - \sqrt{q}\) (where \(p, q \in \mathbb{Q}, q > 0, \sqrt{q} \notin \mathbb{Q}\)).</p>
+      <div class="note-box">
+        <strong>Crucial Exception:</strong> The conjugate pair theorems require the stated coefficient domain!
+        <br>1. If \(a, b, c \notin \mathbb{R}\) (e.g., \(x^2 - (1+i)x + i = 0\) has roots \(1\) and \(i\)), non-real roots need <em>not</em> occur in conjugate pairs.
+        <br>2. If \(a, b, c \in \mathbb{R} \setminus \mathbb{Q}\) (e.g., \(x^2 - (2+\sqrt{3})x + 2\sqrt{3} = 0\) has roots \(2\) and \(\sqrt{3}\)), irrational roots need <em>not</em> occur in surd conjugate pairs.
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 720 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parabola position for D > 0, D = 0, and D < 0">
+          <!-- Panel 1: D > 0 -->
+          <rect x="10" y="10" width="220" height="200" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="25" y1="140" x2="215" y2="140" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 55 45 Q 120 215 185 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="83" cy="140" r="4.5" fill="#0D9488"/>
+          <circle cx="157" cy="140" r="4.5" fill="#0D9488"/>
+          <text x="120" y="32" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">D &gt; 0 (a &gt; 0)</text>
+          <text x="72" y="158" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">α</text>
+          <text x="168" y="158" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">β</text>
+          <text x="120" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">2 distinct real roots</text>
+
+          <!-- Panel 2: D = 0 -->
+          <rect x="250" y="10" width="220" height="200" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="265" y1="140" x2="455" y2="140" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 295 45 Q 360 235 425 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="360" cy="140" r="4.5" fill="#0D9488"/>
+          <text x="360" y="32" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">D = 0 (a &gt; 0)</text>
+          <text x="360" y="160" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">α = β = -b/(2a)</text>
+          <text x="360" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">2 equal real roots</text>
+
+          <!-- Panel 3: D < 0 -->
+          <rect x="490" y="10" width="220" height="200" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="505" y1="140" x2="695" y2="140" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 535 35 Q 600 185 665 35" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="600" y="32" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">D &lt; 0 (a &gt; 0)</text>
+          <text x="600" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#B45309">No x-axis intersection</text>
+          <text x="600" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">Complex conjugates</text>
+        </svg>
+        <div class="svg-caption">Geometric interpretation of the discriminant \(D = b^2 - 4ac\) for \(y = ax^2 + bx + c\) with \(a > 0\).</div>
+      </div>
+    </article>
+
+    <!-- CONCEPT 2: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="2">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>2. वास्तविक गुणांकों वाले द्विघात समीकरण</h3>
+      <p>वास्तविक गुणांकों वाले द्विघात समीकरण का मानक रूप निम्न होता है:</p>
+      <div class="formula-box">
+        \[ax^2 + bx + c = 0, \quad a, b, c \in \mathbb{R},\; a \neq 0\]
+      </div>
+      <p><strong>पूर्ण वर्ग बनाकर व्युत्पत्ति:</strong> \(a \neq 0\) से भाग देकर पूर्ण वर्ग बनाने पर प्राप्त होता है:</p>
+      \[\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2} = \frac{D}{4a^2}, \quad D = b^2 - 4ac\]
+      <p>यहाँ \(D = b^2 - 4ac\) को <strong>विविक्तकर</strong> (discriminant) कहते हैं। वर्गमूल लेने पर द्विघात सूत्र प्राप्त होता है:</p>
+      \[x = \frac{-b \pm \sqrt{D}}{2a}\]
+      <p><strong>मूलों की प्रकृति (जब \(a, b, c \in \mathbb{R}\)):</strong></p>
+      <ul>
+        <li><strong>\(D > 0\):</strong> दो भिन्न वास्तविक मूल, \(\alpha \neq \beta\), \(\alpha, \beta \in \mathbb{R}\)।</li>
+        <li><strong>\(D = 0\):</strong> दो समान (पुनरावृत्त) वास्तविक मूल, \(\alpha = \beta = -\frac{b}{2a}\)। व्यंजक \(ax^2 + bx + c = a\left(x + \frac{b}{2a}\right)^2\) गुणज \(a\) तक एक पूर्ण वर्ग होता है।</li>
+        <li><strong>\(D < 0\):</strong> कोई वास्तविक मूल नहीं; इसके बजाय दो अवास्तविक सम्मिश्र संयुग्मी मूल होते हैं:
+          \[x = -\frac{b}{2a} \pm i\frac{\sqrt{-D}}{2a}\]
+          अतः, यदि \(p + iq\) (\(p, q \in \mathbb{R}, q \neq 0\)) <em>वास्तविक</em> गुणांकों वाले द्विघात समीकरण का एक मूल है, तो \(p - iq\) भी उसका एक मूल अवश्य होगा।</li>
+      </ul>
+      <p><strong>अपरिमेय संयुग्मी प्रमेय (विशेष स्थिति \(a, b, c \in \mathbb{Q}\)):</strong> यदि सभी गुणांक <em>परिमेय</em> हैं और \(D > 0\) किसी परिमेय संख्या का वर्ग नहीं है, तो अपरिमेय मूल संयुग्मी करणी युग्मों में आते हैं: \(p + \sqrt{q}\) और \(p - \sqrt{q}\) (जहाँ \(p, q \in \mathbb{Q}, q > 0, \sqrt{q} \notin \mathbb{Q}\))।</p>
+      <div class="note-box">
+        <strong>महत्वपूर्ण अपवाद:</strong> संयुग्मी युग्म प्रमेय के लिए निर्धारित गुणांक प्रांत का होना आवश्यक है!
+        <br>1. यदि \(a, b, c \notin \mathbb{R}\) (जैसे, \(x^2 - (1+i)x + i = 0\) के मूल \(1\) और \(i\) हैं), तो अवास्तविक मूलों का संयुग्मी युग्मों में होना आवश्यक <em>नहीं</em> है।
+        <br>2. यदि \(a, b, c \in \mathbb{R} \setminus \mathbb{Q}\) (जैसे, \(x^2 - (2+\sqrt{3})x + 2\sqrt{3} = 0\) के मूल \(2\) और \(\sqrt{3}\) हैं), तो अपरिमेय मूलों का संयुग्मी युग्मों में होना आवश्यक <em>नहीं</em> है।
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 720 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="D > 0, D = 0, और D < 0 के लिए परवलय की स्थिति">
+          <!-- Panel 1: D > 0 -->
+          <rect x="10" y="10" width="220" height="200" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="25" y1="140" x2="215" y2="140" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 55 45 Q 120 215 185 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="83" cy="140" r="4.5" fill="#0D9488"/>
+          <circle cx="157" cy="140" r="4.5" fill="#0D9488"/>
+          <text x="120" y="32" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">D &gt; 0 (a &gt; 0)</text>
+          <text x="72" y="158" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">α</text>
+          <text x="168" y="158" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">β</text>
+          <text x="120" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">2 भिन्न वास्तविक मूल</text>
+
+          <!-- Panel 2: D = 0 -->
+          <rect x="250" y="10" width="220" height="200" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="265" y1="140" x2="455" y2="140" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 295 45 Q 360 235 425 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="360" cy="140" r="4.5" fill="#0D9488"/>
+          <text x="360" y="32" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">D = 0 (a &gt; 0)</text>
+          <text x="360" y="160" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">α = β = -b/(2a)</text>
+          <text x="360" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">2 समान वास्तविक मूल</text>
+
+          <!-- Panel 3: D < 0 -->
+          <rect x="490" y="10" width="220" height="200" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="505" y1="140" x2="695" y2="140" stroke="#475569" stroke-width="1.5"/>
+          <path d="M 535 35 Q 600 185 665 35" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <text x="600" y="32" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">D &lt; 0 (a &gt; 0)</text>
+          <text x="600" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#B45309">x-अक्ष से कोई प्रतिच्छेदन नहीं</text>
+          <text x="600" y="192" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">सम्मिश्र संयुग्मी मूल</text>
+        </svg>
+        <div class="svg-caption">\(a > 0\) के साथ \(y = ax^2 + bx + c\) के लिए विविक्तकर \(D = b^2 - 4ac\) की ज्यामितीय व्याख्या।</div>
+      </div>
+    </article>
+
+    <!-- CONCEPT 3: EN -->
+    <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="lang-badge badge-en">English</span>
+      <h3>3. Relations Between Roots and Coefficients; Symmetric Functions of Roots</h3>
+      <p>Let \(\alpha\) and \(\beta\) be the roots of \(ax^2 + bx + c = 0\) (\(a \neq 0\)) in \(\mathbb{C}\). By the factor theorem, \(ax^2 + bx + c \equiv a(x - \alpha)(x - \beta) = ax^2 - a(\alpha + \beta)x + a\alpha\beta\). Equating coefficients of like powers of \(x\) gives <strong>Vieta's relations</strong>:</p>
+      <div class="formula-box">
+        \[\alpha + \beta = -\frac{b}{a}, \qquad \alpha\beta = \frac{c}{a}\]
+      </div>
+      <p>For real roots (\(D \ge 0\)), the distance between the roots is:</p>
+      \[|\alpha - \beta| = \sqrt{(\alpha + \beta)^2 - 4\alpha\beta} = \frac{\sqrt{b^2 - 4ac}}{|a|} = \frac{\sqrt{D}}{|a|}\]
+      <p>Even for complex roots (\(D < 0\)), the identity \((\alpha - \beta)^2 = (\alpha + \beta)^2 - 4\alpha\beta = \frac{D}{a^2}\) remains valid.</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Symmetry of roots around x = -b/(2a)">
+          <line x1="60" y1="120" x2="540" y2="120" stroke="#475569" stroke-width="1.5"/>
+          <line x1="300" y1="20" x2="300" y2="165" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <path d="M 120 25 Q 300 220 480 25" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="176" cy="120" r="5" fill="#1E293B"/>
+          <circle cx="424" cy="120" r="5" fill="#1E293B"/>
+          <line x1="176" y1="95" x2="300" y2="95" stroke="#0D9488" stroke-width="1.5"/>
+          <line x1="300" y1="95" x2="424" y2="95" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="176" y="142" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">α</text>
+          <text x="424" y="142" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">β</text>
+          <text x="300" y="176" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">x = -b/(2a) = (α + β)/2</text>
+          <text x="238" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">√D / (2|a|)</text>
+          <text x="362" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">√D / (2|a|)</text>
+        </svg>
+        <div class="svg-caption">Real roots \(\alpha\) and \(\beta\) lie symmetrically at distance \(\frac{\sqrt{D}}{2|a|}\) on either side of the axis \(x = -\frac{b}{2a}\).</div>
+      </div>
+
+      <p><strong>Symmetric Functions of Roots:</strong> An expression \(E(\alpha, \beta)\) is <em>symmetric</em> if \(E(\alpha, \beta) = E(\beta, \alpha)\). By the fundamental theorem of symmetric polynomials, every polynomial symmetric in \(\alpha, \beta\) can be expressed solely in terms of \(S = \alpha + \beta\) and \(P = \alpha\beta\):</p>
+      <ul>
+        <li>\(\alpha^2 + \beta^2 = S^2 - 2P\)</li>
+        <li>\(\alpha^3 + \beta^3 = S^3 - 3PS\)</li>
+        <li>\(\alpha^4 + \beta^4 = (\alpha^2 + \beta^2)^2 - 2P^2 = (S^2 - 2P)^2 - 2P^2\)</li>
+        <li>\(\frac{1}{\alpha} + \frac{1}{\beta} = \frac{S}{P}\) (valid when \(P \neq 0\), i.e., \(c \neq 0\))</li>
+      </ul>
+      <p><strong>Power-Sum Recurrence (Newton's Identity for Quadratics):</strong> Let \(S_n = \alpha^n + \beta^n\) for integer \(n\). Since \(a\alpha^2 + b\alpha + c = 0\) and \(a\beta^2 + b\beta + c = 0\), multiplying both equations by \(\alpha^{n-2}\) and \(\beta^{n-2}\) respectively (valid for all \(n\) when \(c \neq 0\), and for \(n \ge 2\) in general) and adding yields:</p>
+      <div class="formula-box">
+        \[a S_n + b S_{n-1} + c S_{n-2} = 0\]
+      </div>
+      <p>This linear recurrence evaluates high powers effortlessly without computing \(\alpha\) and \(\beta\) individually.</p>
+    </article>
+
+    <!-- CONCEPT 3: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="3">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>3. मूलों और गुणांकों के बीच संबंध; मूलों के सममित फलन</h3>
+      <p>मान लीजिए \(\alpha\) और \(\beta\) समीकरण \(ax^2 + bx + c = 0\) (\(a \neq 0\)) के \(\mathbb{C}\) में मूल हैं। गुणनखंड प्रमेय से, \(ax^2 + bx + c \equiv a(x - \alpha)(x - \beta) = ax^2 - a(\alpha + \beta)x + a\alpha\beta\)। \(x\) की समान घातों के गुणांकों की तुलना करने पर <strong>विएटा के संबंध</strong> प्राप्त होते हैं:</p>
+      <div class="formula-box">
+        \[\alpha + \beta = -\frac{b}{a}, \qquad \alpha\beta = \frac{c}{a}\]
+      </div>
+      <p>वास्तविक मूलों (\(D \ge 0\)) के लिए, मूलों के बीच की दूरी है:</p>
+      \[|\alpha - \beta| = \sqrt{(\alpha + \beta)^2 - 4\alpha\beta} = \frac{\sqrt{b^2 - 4ac}}{|a|} = \frac{\sqrt{D}}{|a|}\]
+      <p>सम्मिश्र मूलों (\(D < 0\)) के लिए भी सर्वसमिका \((\alpha - \beta)^2 = (\alpha + \beta)^2 - 4\alpha\beta = \frac{D}{a^2}\) सत्य रहती है।</p>
+
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="x = -b/(2a) के परितः मूलों की सममिति">
+          <line x1="60" y1="120" x2="540" y2="120" stroke="#475569" stroke-width="1.5"/>
+          <line x1="300" y1="20" x2="300" y2="165" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <path d="M 120 25 Q 300 220 480 25" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="176" cy="120" r="5" fill="#1E293B"/>
+          <circle cx="424" cy="120" r="5" fill="#1E293B"/>
+          <line x1="176" y1="95" x2="300" y2="95" stroke="#0D9488" stroke-width="1.5"/>
+          <line x1="300" y1="95" x2="424" y2="95" stroke="#0D9488" stroke-width="1.5"/>
+          <text x="176" y="142" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">α</text>
+          <text x="424" y="142" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">β</text>
+          <text x="300" y="176" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488">x = -b/(2a) = (α + β)/2</text>
+          <text x="238" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">√D / (2|a|)</text>
+          <text x="362" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488">√D / (2|a|)</text>
+        </svg>
+        <div class="svg-caption">वास्तविक मूल \(\alpha\) और \(\beta\) अक्ष \(x = -\frac{b}{2a}\) के दोनों ओर \(\frac{\sqrt{D}}{2|a|}\) दूरी पर सममित रूप से स्थित होते हैं।</div>
+      </div>
+
+      <p><strong>मूलों के सममित फलन:</strong> कोई व्यंजक \(E(\alpha, \beta)\) <em>सममित</em> कहलाता है यदि \(E(\alpha, \beta) = E(\beta, \alpha)\) हो। सममित बहुपदों के मूलभूत प्रमेय से, \(\alpha, \beta\) में प्रत्येक सममित बहुपद को केवल \(S = \alpha + \beta\) और \(P = \alpha\beta\) के पदों में व्यक्त किया जा सकता है:</p>
+      <ul>
+        <li>\(\alpha^2 + \beta^2 = S^2 - 2P\)</li>
+        <li>\(\alpha^3 + \beta^3 = S^3 - 3PS\)</li>
+        <li>\(\alpha^4 + \beta^4 = (\alpha^2 + \beta^2)^2 - 2P^2 = (S^2 - 2P)^2 - 2P^2\)</li>
+        <li>\(\frac{1}{\alpha} + \frac{1}{\beta} = \frac{S}{P}\) (जब \(P \neq 0\), अर्थात \(c \neq 0\) हो)</li>
+      </ul>
+      <p><strong>घात-योग पुनरावृत्ति (द्विघात के लिए न्यूटन की सर्वसमिका):</strong> किसी पूर्णांक \(n\) के लिए \(S_n = \alpha^n + \beta^n\) मानें। चूँकि \(a\alpha^2 + b\alpha + c = 0\) और \(a\beta^2 + b\beta + c = 0\), दोनों समीकरणों को क्रमशः \(\alpha^{n-2}\) और \(\beta^{n-2}\) से गुणा करके (\(c \neq 0\) होने पर सभी \(n\) के लिए, तथा सामान्यतः \(n \ge 2\) के लिए वैध) जोड़ने पर प्राप्त होता है:</p>
+      <div class="formula-box">
+        \[a S_n + b S_{n-1} + c S_{n-2} = 0\]
+      </div>
+      <p>यह रैखिक पुनरावृत्ति \(\alpha\) और \(\beta\) को अलग-अलग निकाले बिना उच्च घातों का मान आसानी से ज्ञात करती है।</p>
+    </article>
+
+    <!-- CONCEPT 4: EN -->
+    <article class="card card-en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="lang-badge badge-en">English</span>
+      <h3>4. Formation of a Quadratic Equation from Given Roots</h3>
+      <p>Given two numbers \(\alpha, \beta \in \mathbb{C}\), the unique <strong>monic</strong> quadratic equation (leading coefficient \(1\)) having roots \(\alpha\) and \(\beta\) is \((x - \alpha)(x - \beta) = 0\), which expands to:</p>
+      <div class="formula-box">
+        \[x^2 - (\alpha + \beta)x + \alpha\beta = 0 \quad \Longleftrightarrow \quad x^2 - Sx + P = 0\]
+      </div>
+      <p>Multiplying by any non-zero constant \(k \neq 0\) gives the general family \(k(x^2 - Sx + P) = 0\).</p>
+      <p><strong>Forming Equations with Transformed Roots:</strong> Suppose \(\alpha, \beta\) are the roots of \(ax^2 + bx + c = 0\) (\(a \neq 0\)), and we want a quadratic equation with roots \(y_1 = f(\alpha)\) and \(y_2 = f(\beta)\). Two complementary methods apply:</p>
+      <ol>
+        <li><strong>Vieta's Symmetric Method (Always Valid):</strong> Compute \(S' = f(\alpha) + f(\beta)\) and \(P' = f(\alpha)f(\beta)\) using \(\alpha + \beta = -b/a\) and \(\alpha\beta = c/a\), then write \(y^2 - S'y + P' = 0\).</li>
+        <li><strong>Substitution Method (Fast when \(y = f(x)\) is invertible):</strong> Express \(x = g(y)\), substitute into \(ax^2 + bx + c = 0\), and clear denominators. Common transformations:
+          <ul>
+            <li>Roots \(-\alpha, -\beta\) (\(y = -x \implies x = -y\)): \(ay^2 - by + c = 0\).</li>
+            <li>Roots \(\frac{1}{\alpha}, \frac{1}{\beta}\) (\(c \neq 0\), \(x = \frac{1}{y}\)): \(cy^2 + by + a = 0\).</li>
+            <li>Roots \(\alpha + k, \beta + k\) (\(x = y - k\)): \(a(y - k)^2 + b(y - k) + c = 0\).</li>
+            <li>Roots \(k\alpha, k\beta\) (\(k \neq 0\), \(x = \frac{y}{k}\)): \(ay^2 + kby + k^2c = 0\).</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="note-box">
+        <strong>Caution on Non-Invertible Transformations:</strong> For \(y = x^2\), substituting \(x = \sqrt{y}\) gives \(ay + b\sqrt{y} + c = 0\). Isolating \(\sqrt{y}\) and squaring gives \((ay + c)^2 = b^2 y\), which is valid because both \(+\sqrt{y}\) and \(-\sqrt{y}\) square to \(y\). However, if the problem asks for roots \(\alpha^2 + \beta\) and \(\beta^2 + \alpha\), the transformation depends on <em>both</em> roots, so Vieta's symmetric method must be used.
+      </div>
+    </article>
+
+    <!-- CONCEPT 4: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="4">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>4. दिए गए मूलों से द्विघात समीकरण का निर्माण</h3>
+      <p>दी गई दो संख्याओं \(\alpha, \beta \in \mathbb{C}\) के लिए, \(\alpha\) और \(\beta\) मूलों वाला अद्वितीय <strong>एकगुणांकी</strong> (monic, अग्रणी गुणांक \(1\)) द्विघात समीकरण \((x - \alpha)(x - \beta) = 0\) होता है, जिसका प्रसार करने पर प्राप्त होता है:</p>
+      <div class="formula-box">
+        \[x^2 - (\alpha + \beta)x + \alpha\beta = 0 \quad \Longleftrightarrow \quad x^2 - Sx + P = 0\]
+      </div>
+      <p>किसी भी शून्येतर अचर \(k \neq 0\) से गुणा करने पर व्यापक परिवार \(k(x^2 - Sx + P) = 0\) प्राप्त होता है।</p>
+      <p><strong>रूपांतरित मूलों वाले समीकरणों का निर्माण:</strong> मान लीजिए \(\alpha, \beta\) समीकरण \(ax^2 + bx + c = 0\) (\(a \neq 0\)) के मूल हैं, और हमें \(y_1 = f(\alpha)\) तथा \(y_2 = f(\beta)\) मूलों वाला द्विघात समीकरण चाहिए। इसके लिए दो पूरक विधियाँ उपयोगी हैं:</p>
+      <ol>
+        <li><strong>विएटा की सममित विधि (सदैव वैध):</strong> \(\alpha + \beta = -b/a\) और \(\alpha\beta = c/a\) का उपयोग करके \(S' = f(\alpha) + f(\beta)\) तथा \(P' = f(\alpha)f(\beta)\) की गणना करें, और फिर \(y^2 - S'y + P' = 0\) लिखें।</li>
+        <li><strong>प्रतिस्थापन विधि (जब \(y = f(x)\) व्युत्क्रमणीय हो तो तीव्र):</strong> \(x = g(y)\) व्यक्त करें, \(ax^2 + bx + c = 0\) में प्रतिस्थापित करें और हर हटाएँ। सामान्य रूपांतरण:
+          <ul>
+            <li>मूल \(-\alpha, -\beta\) (\(y = -x \implies x = -y\)): \(ay^2 - by + c = 0\)।</li>
+            <li>मूल \(\frac{1}{\alpha}, \frac{1}{\beta}\) (\(c \neq 0\), \(x = \frac{1}{y}\)): \(cy^2 + by + a = 0\)।</li>
+            <li>मूल \(\alpha + k, \beta + k\) (\(x = y - k\)): \(a(y - k)^2 + b(y - k) + c = 0\)।</li>
+            <li>मूल \(k\alpha, k\beta\) (\(k \neq 0\), \(x = \frac{y}{k}\)): \(ay^2 + kby + k^2c = 0\)।</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="note-box">
+        <strong>अव्युत्क्रमणीय रूपांतरणों पर सावधानी:</strong> \(y = x^2\) के लिए \(x = \sqrt{y}\) रखने पर \(ay + b\sqrt{y} + c = 0\) मिलता है। \(\sqrt{y}\) को अलग करके वर्ग करने पर \((ay + c)^2 = b^2 y\) प्राप्त होता है, जो वैध है क्योंकि \(+\sqrt{y}\) और \(-\sqrt{y}\) दोनों का वर्ग \(y\) होता है। परंतु यदि प्रश्न \(\alpha^2 + \beta\) और \(\beta^2 + \alpha\) मूलों के बारे में पूछे, तो रूपांतरण <em>दोनों</em> मूलों पर निर्भर करता है, इसलिए विएटा की सममित विधि ही उपयोग करनी होगी।
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 3: WORKED EXAMPLES -->
+  <section class="chapter-section">
+    <h2>Worked Examples / हल किए गए उदाहरण</h2>
+
+    <!-- EXAMPLE 1: EN -->
+    <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 1: Applying the Identity Principle from the Fundamental Theorem of Algebra</h3>
+      <p><strong>Problem:</strong> Find all real values of \(p\) for which the equation \((p^2 - 5p + 6)x^2 + (p^2 - 4)x + (p^2 - 3p + 2) = 0\) has more than two distinct roots in \(\mathbb{C}\).</p>
+      <p><strong>Solution:</strong> By the Fundamental Theorem of Algebra, a non-zero polynomial of degree at most \(2\) can have at most \(2\) distinct roots. For this equation to have more than two distinct roots, it must be an identity, meaning all three coefficients must vanish simultaneously:</p>
+      <ul>
+        <li>\(p^2 - 5p + 6 = 0 \implies (p - 2)(p - 3) = 0 \implies p \in \{2, 3\}\)</li>
+        <li>\(p^2 - 4 = 0 \implies (p - 2)(p + 2) = 0 \implies p \in \{-2, 2\}\)</li>
+        <li>\(p^2 - 3p + 2 = 0 \implies (p - 1)(p - 2) = 0 \implies p \in \{1, 2\}\)</li>
+      </ul>
+      <p>The only value common to all three sets is \(p = 2\). Substituting \(p = 2\) yields \(0\cdot x^2 + 0\cdot x + 0 = 0\), which holds for every \(x \in \mathbb{C}\).</p>
+      <p><strong>Answer:</strong> \(p = 2\).</p>
+    </article>
+
+    <!-- EXAMPLE 1: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>उदाहरण 1: बीजगणित के मूलभूत प्रमेय से सर्वसमिका सिद्धांत का अनुप्रयोग</h3>
+      <p><strong>प्रश्न:</strong> \(p\) के वे सभी वास्तविक मान ज्ञात कीजिए जिनके लिए समीकरण \((p^2 - 5p + 6)x^2 + (p^2 - 4)x + (p^2 - 3p + 2) = 0\) के \(\mathbb{C}\) में दो से अधिक भिन्न मूल हों।</p>
+      <p><strong>हल:</strong> बीजगणित के मूलभूत प्रमेय के अनुसार, घात अधिकतम \(2\) वाले शून्येतर बहुपद के अधिकतम \(2\) भिन्न मूल हो सकते हैं। इस समीकरण के दो से अधिक भिन्न मूल होने के लिए इसका एक सर्वसमिका होना आवश्यक है, अर्थात तीनों गुणांक एक साथ शून्य होने चाहिए:</p>
+      <ul>
+        <li>\(p^2 - 5p + 6 = 0 \implies (p - 2)(p - 3) = 0 \implies p \in \{2, 3\}\)</li>
+        <li>\(p^2 - 4 = 0 \implies (p - 2)(p + 2) = 0 \implies p \in \{-2, 2\}\)</li>
+        <li>\(p^2 - 3p + 2 = 0 \implies (p - 1)(p - 2) = 0 \implies p \in \{1, 2\}\)</li>
+      </ul>
+      <p>तीनों समुच्चयों में उभयनिष्ठ एकमात्र मान \(p = 2\) है। \(p = 2\) रखने पर \(0\cdot x^2 + 0\cdot x + 0 = 0\) प्राप्त होता है, जो प्रत्येक \(x \in \mathbb{C}\) के लिए सत्य है।</p>
+      <p><strong>उत्तर:</strong> \(p = 2\)।</p>
+    </article>
+
+    <!-- EXAMPLE 2: EN -->
+    <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 2: Conjugate Roots and Real-Coefficient Constraints</h3>
+      <p><strong>Problem:</strong> Suppose \(a, b \in \mathbb{R}\) and \(z_1 = 2 + i\sqrt{3}\) is a root of \(x^2 + ax + b = 0\). Find \(a\) and \(b\), and determine the set of real values of \(k\) for which \(x^2 + ax + b + k = 0\) has two distinct real roots.</p>
+      <p><strong>Solution:</strong> Because \(a, b \in \mathbb{R}\) and \(z_1 = 2 + i\sqrt{3}\) is non-real, the second root must be its complex conjugate \(z_2 = 2 - i\sqrt{3}\). Using Vieta's relations:</p>
+      \[a = -(z_1 + z_2) = -(2 + i\sqrt{3} + 2 - i\sqrt{3}) = -4\]
+      \[b = z_1 z_2 = 2^2 + (\sqrt{3})^2 = 4 + 3 = 7\]
+      <p>The second equation becomes \(x^2 - 4x + (7 + k) = 0\). Since \(k \in \mathbb{R}\), all coefficients are real. For two distinct real roots, we require \(D > 0\):</p>
+      \[D = (-4)^2 - 4(1)(7 + k) = 16 - 28 - 4k = -12 - 4k > 0 \implies k < -3\]
+      <p><strong>Answer:</strong> \(a = -4\), \(b = 7\), and \(k \in (-\infty, -3)\).</p>
+    </article>
+
+    <!-- EXAMPLE 2: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>उदाहरण 2: संयुग्मी मूल और वास्तविक-गुणांक प्रतिबंध</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(a, b \in \mathbb{R}\) है और \(z_1 = 2 + i\sqrt{3}\) समीकरण \(x^2 + ax + b = 0\) का एक मूल है। \(a\) और \(b\) का मान ज्ञात कीजिए, तथा \(k\) के उन वास्तविक मानों का समुच्चय निर्धारित कीजिए जिनके लिए \(x^2 + ax + b + k = 0\) के दो भिन्न वास्तविक मूल हों।</p>
+      <p><strong>हल:</strong> चूँकि \(a, b \in \mathbb{R}\) और \(z_1 = 2 + i\sqrt{3}\) अवास्तविक है, अतः दूसरा मूल इसका सम्मिश्र संयुग्मी \(z_2 = 2 - i\sqrt{3}\) होना चाहिए। विएटा के संबंधों से:</p>
+      \[a = -(z_1 + z_2) = -(2 + i\sqrt{3} + 2 - i\sqrt{3}) = -4\]
+      \[b = z_1 z_2 = 2^2 + (\sqrt{3})^2 = 4 + 3 = 7\]
+      <p>दूसरा समीकरण \(x^2 - 4x + (7 + k) = 0\) हो जाता है। चूँकि \(k \in \mathbb{R}\), सभी गुणांक वास्तविक हैं। दो भिन्न वास्तविक मूलों के लिए \(D > 0\) आवश्यक है:</p>
+      \[D = (-4)^2 - 4(1)(7 + k) = 16 - 28 - 4k = -12 - 4k > 0 \implies k < -3\]
+      <p><strong>उत्तर:</strong> \(a = -4\), \(b = 7\), और \(k \in (-\infty, -3)\)।</p>
+    </article>
+
+    <!-- EXAMPLE 3: EN -->
+    <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 3: Using Power-Sum Recurrence for High-Degree Expressions</h3>
+      <p><strong>Problem:</strong> Let \(\alpha\) and \(\beta\) be the roots of \(x^2 - 5x - 2 = 0\). Define \(S_n = \alpha^n + \beta^n\) for integers \(n \ge 1\). Evaluate \(\frac{S_{10} - 2S_8}{S_9}\).</p>
+      <p><strong>Solution:</strong> Since \(\alpha\) and \(\beta\) satisfy \(x^2 - 5x - 2 = 0\), we have \(\alpha^2 - 5\alpha - 2 = 0\) and \(\beta^2 - 5\beta - 2 = 0\). Multiplying by \(\alpha^8\) and \(\beta^8\) respectively and adding:</p>
+      \[(\alpha^{10} + \beta^{10}) - 5(\alpha^9 + \beta^9) - 2(\alpha^8 + \beta^8) = 0 \implies S_{10} - 2S_8 = 5S_9\]
+      <p>Before dividing by \(S_9\), we must verify \(S_9 \neq 0\): the roots are \(\alpha = \frac{5 + \sqrt{33}}{2} > 5\) and \(\beta = \frac{5 - \sqrt{33}}{2} \in (-1, 0)\), so \(|\alpha| > |\beta|\) and therefore \(\alpha^9 + \beta^9 > 0\). Dividing by \(S_9\) gives:</p>
+      \[\frac{S_{10} - 2S_8}{S_9} = 5\]
+      <p><strong>Answer:</strong> \(5\).</p>
+    </article>
+
+    <!-- EXAMPLE 3: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>उदाहरण 3: उच्च-घातीय व्यंजकों के लिए घात-योग पुनरावृत्ति का उपयोग</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(\alpha\) और \(\beta\) समीकरण \(x^2 - 5x - 2 = 0\) के मूल हैं। पूर्णांकों \(n \ge 1\) के लिए \(S_n = \alpha^n + \beta^n\) परिभाषित है। \(\frac{S_{10} - 2S_8}{S_9}\) का मान ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong> चूँकि \(\alpha\) और \(\beta\) समीकरण \(x^2 - 5x - 2 = 0\) को संतुष्ट करते हैं, अतः \(\alpha^2 - 5\alpha - 2 = 0\) और \(\beta^2 - 5\beta - 2 = 0\)। क्रमशः \(\alpha^8\) और \(\beta^8\) से गुणा करके जोड़ने पर:</p>
+      \[(\alpha^{10} + \beta^{10}) - 5(\alpha^9 + \beta^9) - 2(\alpha^8 + \beta^8) = 0 \implies S_{10} - 2S_8 = 5S_9\]
+      <p>\(S_9\) से भाग देने से पहले हमें \(S_9 \neq 0\) की जाँच करनी होगी: मूल \(\alpha = \frac{5 + \sqrt{33}}{2} > 5\) और \(\beta = \frac{5 - \sqrt{33}}{2} \in (-1, 0)\) हैं, अतः \(|\alpha| > |\beta|\) और इसलिए \(\alpha^9 + \beta^9 > 0\) है। \(S_9\) से भाग देने पर प्राप्त होता है:</p>
+      \[\frac{S_{10} - 2S_8}{S_9} = 5\]
+      <p><strong>उत्तर:</strong> \(5\)।</p>
+    </article>
+
+    <!-- EXAMPLE 4: EN -->
+    <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 4: Symmetric Functions and Parameter Determination with Reality Check</h3>
+      <p><strong>Problem:</strong> Find all real values of \(m\) such that the roots \(\alpha, \beta\) of \(x^2 - (m - 2)x + (m + 1) = 0\) satisfy \(\alpha^2 + \beta^2 = 18\). Verify whether the resulting roots are real.</p>
+      <p><strong>Solution:</strong> From Vieta's relations, \(\alpha + \beta = m - 2\) and \(\alpha\beta = m + 1\). Using \(\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta\):</p>
+      \[(m - 2)^2 - 2(m + 1) = 18 \implies m^2 - 6m + 2 = 18 \implies m^2 - 6m - 16 = 0\]
+      \[(m - 8)(m + 2) = 0 \implies m = 8 \text{ or } m = -2\]
+      <p>The discriminant is \(D = (m - 2)^2 - 4(m + 1) = m^2 - 8m\). For each candidate:</p>
+      <ul>
+        <li>For \(m = 8\): \(D = 8^2 - 8(8) = 0\), giving equal real roots \(\alpha = \beta = 3\) (indeed \(3^2 + 3^2 = 18\)).</li>
+        <li>For \(m = -2\): \(D = (-2)^2 - 8(-2) = 20 > 0\), giving two distinct real roots for \(x^2 + 4x - 1 = 0\).</li>
+      </ul>
+      <p><strong>Answer:</strong> \(m = 8\) and \(m = -2\); in both cases, the roots are real.</p>
+    </article>
+
+    <!-- EXAMPLE 4: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>उदाहरण 4: सममित फलन और वास्तविकता की जाँच के साथ प्राचल निर्धारण</h3>
+      <p><strong>प्रश्न:</strong> \(m\) के वे सभी वास्तविक मान ज्ञात कीजिए जिनके लिए \(x^2 - (m - 2)x + (m + 1) = 0\) के मूल \(\alpha, \beta\) संबंध \(\alpha^2 + \beta^2 = 18\) को संतुष्ट करते हैं। यह भी जाँचें कि प्राप्त मूल वास्तविक हैं या नहीं।</p>
+      <p><strong>हल:</strong> विएटा के संबंधों से, \(\alpha + \beta = m - 2\) और \(\alpha\beta = m + 1\)। सर्वसमिका \(\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta\) का उपयोग करने पर:</p>
+      \[(m - 2)^2 - 2(m + 1) = 18 \implies m^2 - 6m + 2 = 18 \implies m^2 - 6m - 16 = 0\]
+      <p>\((m - 8)(m + 2) = 0 \implies m = 8\) या \(m = -2\)</p>
+      <p>प्रत्येक मान के लिए विविक्तकर \(D = (m - 2)^2 - 4(m + 1) = m^2 - 8m\) की जाँच करने पर:</p>
+      <ul>
+        <li>\(m = 8\) के लिए: \(D = 8^2 - 8(8) = 0\), जिससे समान वास्तविक मूल \(\alpha = \beta = 3\) प्राप्त होते हैं (तथा \(3^2 + 3^2 = 18\))।</li>
+        <li>\(m = -2\) के लिए: \(D = (-2)^2 - 8(-2) = 20 > 0\), जिससे \(x^2 + 4x - 1 = 0\) के दो भिन्न वास्तविक मूल प्राप्त होते हैं।</li>
+      </ul>
+      <p><strong>उत्तर:</strong> \(m = 8\) और \(m = -2\); दोनों स्थितियों में मूल वास्तविक हैं।</p>
+    </article>
+
+    <!-- EXAMPLE 5: EN -->
+    <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 5: Forming a Quadratic Equation with Transformed Roots</h3>
+      <p><strong>Problem:</strong> If \(\alpha, \beta\) are the roots of \(2x^2 - 3x + 4 = 0\), form a quadratic equation with integer coefficients whose roots are \(\frac{\alpha}{\alpha + 1}\) and \(\frac{\beta}{\beta + 1}\).</p>
+      <p><strong>Solution:</strong> First verify \(\alpha, \beta \neq -1\): at \(x = -1\), \(2(-1)^2 - 3(-1) + 4 = 9 \neq 0\), so the transformed roots are well-defined.</p>
+      <p><strong>Method 1 (Substitution):</strong> Let \(y = \frac{x}{x + 1}\). Solving for \(x\) gives \(xy + y = x \implies x = \frac{y}{1 - y}\) (\(y \neq 1\)). Substituting into \(2x^2 - 3x + 4 = 0\):</p>
+      \[2\left(\frac{y}{1 - y}\right)^2 - 3\left(\frac{y}{1 - y}\right) + 4 = 0\]
+      <p>Multiplying by \((1 - y)^2\):</p>
+      \[2y^2 - 3y(1 - y) + 4(1 - 2y + y^2) = 0 \implies 9y^2 - 11y + 4 = 0\]
+      <p><strong>Method 2 (Vieta's Relations):</strong> Here \(\alpha + \beta = \frac{3}{2}\) and \(\alpha\beta = 2\). Then:</p>
+      \[S' = \frac{\alpha}{\alpha + 1} + \frac{\beta}{\beta + 1} = \frac{2\alpha\beta + \alpha + \beta}{\alpha\beta + \alpha + \beta + 1} = \frac{4 + \frac{3}{2}}{2 + \frac{3}{2} + 1} = \frac{11}{9}, \qquad P' = \frac{\alpha\beta}{\alpha\beta + \alpha + \beta + 1} = \frac{2}{\frac{9}{2}} = \frac{4}{9}\]
+      <p>Hence \(y^2 - \frac{11}{9}y + \frac{4}{9} = 0\), or \(9y^2 - 11y + 4 = 0\).</p>
+      <p><strong>Answer:</strong> \(9y^2 - 11y + 4 = 0\) (or \(9x^2 - 11x + 4 = 0\)).</p>
+    </article>
+
+    <!-- EXAMPLE 5: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>उदाहरण 5: रूपांतरित मूलों वाले द्विघात समीकरण का निर्माण</h3>
+      <p><strong>प्रश्न:</strong> यदि \(\alpha, \beta\) समीकरण \(2x^2 - 3x + 4 = 0\) के मूल हैं, तो पूर्णांक गुणांकों वाला वह द्विघात समीकरण बनाइए जिसके मूल \(\frac{\alpha}{\alpha + 1}\) और \(\frac{\beta}{\beta + 1}\) हों।</p>
+      <p><strong>हल:</strong> पहले जाँचें कि \(\alpha, \beta \neq -1\): \(x = -1\) पर \(2(-1)^2 - 3(-1) + 4 = 9 \neq 0\), अतः रूपांतरित मूल सुपरिभाषित हैं।</p>
+      <p><strong>विधि 1 (प्रतिस्थापन):</strong> मान लीजिए \(y = \frac{x}{x + 1}\)। \(x\) के लिए हल करने पर \(xy + y = x \implies x = \frac{y}{1 - y}\) (\(y \neq 1\)) प्राप्त होता है। इसे \(2x^2 - 3x + 4 = 0\) में रखने पर:</p>
+      \[2\left(\frac{y}{1 - y}\right)^2 - 3\left(\frac{y}{1 - y}\right) + 4 = 0\]
+      <p>\((1 - y)^2\) से गुणा करने पर:</p>
+      \[2y^2 - 3y(1 - y) + 4(1 - 2y + y^2) = 0 \implies 9y^2 - 11y + 4 = 0\]
+      <p><strong>विधि 2 (विएटा के संबंध):</strong> यहाँ \(\alpha + \beta = \frac{3}{2}\) और \(\alpha\beta = 2\)। तब:</p>
+      \[S' = \frac{\alpha}{\alpha + 1} + \frac{\beta}{\beta + 1} = \frac{2\alpha\beta + \alpha + \beta}{\alpha\beta + \alpha + \beta + 1} = \frac{4 + \frac{3}{2}}{2 + \frac{3}{2} + 1} = \frac{11}{9}, \qquad P' = \frac{\alpha\beta}{\alpha\beta + \alpha + \beta + 1} = \frac{2}{\frac{9}{2}} = \frac{4}{9}\]
+      <p>अतः \(y^2 - \frac{11}{9}y + \frac{4}{9} = 0\), अर्थात \(9y^2 - 11y + 4 = 0\)।</p>
+      <p><strong>उत्तर:</strong> \(9y^2 - 11y + 4 = 0\) (या \(9x^2 - 11x + 4 = 0\))।</p>
+    </article>
+
+    <!-- EXAMPLE 6: EN -->
+    <article class="card card-en" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Example 6: Integrating Symmetric Functions, Complex Roots, and Equation Formation</h3>
+      <p><strong>Problem:</strong> Let \(\alpha, \beta\) be the roots of \(x^2 - 2x + 5 = 0\). Form the monic quadratic equation whose roots are \(u = \alpha^3 + \beta^2\) and \(v = \beta^3 + \alpha^2\), and determine whether \(u\) and \(v\) are real or non-real.</p>
+      <p><strong>Solution:</strong> Here \(\alpha + \beta = 2\) and \(\alpha\beta = 5\). We compute \(u + v\) and \(uv\) symmetrically:</p>
+      \[\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = 4 - 10 = -6\]
+      \[\alpha^3 + \beta^3 = (\alpha + \beta)^3 - 3\alpha\beta(\alpha + \beta) = 8 - 30 = -22\]
+      \[u + v = (\alpha^3 + \beta^3) + (\alpha^2 + \beta^2) = -22 + (-6) = -28\]
+      <p>Next, expand \(uv = (\alpha^3 + \beta^2)(\beta^3 + \alpha^2) = (\alpha\beta)^3 + \alpha^5 + \beta^5 + (\alpha\beta)^2\). Using \(\alpha^5 + \beta^5 = (\alpha^2 + \beta^2)(\alpha^3 + \beta^3) - (\alpha\beta)^2(\alpha + \beta)\):</p>
+      \[\alpha^5 + \beta^5 = (-6)(-22) - 25(2) = 132 - 50 = 82\]
+      \[uv = 5^3 + 82 + 5^2 = 125 + 82 + 25 = 232\]
+      <p>Thus, the monic quadratic equation is \(x^2 - (u + v)x + uv = 0\), i.e., \(x^2 + 28x + 232 = 0\). Its discriminant is:</p>
+      \[D = 28^2 - 4(232) = 784 - 928 = -144 < 0\]
+      <p>Hence \(u\) and \(v\) are non-real complex conjugates (\(-14 \pm 6i\)).</p>
+      <p><strong>Answer:</strong> \(x^2 + 28x + 232 = 0\); the roots are non-real complex conjugates.</p>
+    </article>
+
+    <!-- EXAMPLE 6: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>उदाहरण 6: सममित फलनों, सम्मिश्र मूलों और समीकरण निर्माण का एकीकरण</h3>
+      <p><strong>प्रश्न:</strong> मान लीजिए \(\alpha, \beta\) समीकरण \(x^2 - 2x + 5 = 0\) के मूल हैं। वह एकगुणांकी द्विघात समीकरण बनाइए जिसके मूल \(u = \alpha^3 + \beta^2\) और \(v = \beta^3 + \alpha^2\) हैं, तथा निर्धारित कीजिए कि \(u\) और \(v\) वास्तविक हैं या अवास्तविक।</p>
+      <p><strong>हल:</strong> यहाँ \(\alpha + \beta = 2\) और \(\alpha\beta = 5\)। हम सममित रूप से \(u + v\) और \(uv\) ज्ञात करते हैं:</p>
+      \[\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = 4 - 10 = -6\]
+      \[\alpha^3 + \beta^3 = (\alpha + \beta)^3 - 3\alpha\beta(\alpha + \beta) = 8 - 30 = -22\]
+      \[u + v = (\alpha^3 + \beta^3) + (\alpha^2 + \beta^2) = -22 + (-6) = -28\]
+      <p>अब \(uv = (\alpha^3 + \beta^2)(\beta^3 + \alpha^2) = (\alpha\beta)^3 + \alpha^5 + \beta^5 + (\alpha\beta)^2\) का प्रसार करें। \(\alpha^5 + \beta^5 = (\alpha^2 + \beta^2)(\alpha^3 + \beta^3) - (\alpha\beta)^2(\alpha + \beta)\) का उपयोग करने पर:</p>
+      \[\alpha^5 + \beta^5 = (-6)(-22) - 25(2) = 132 - 50 = 82\]
+      \[uv = 5^3 + 82 + 5^2 = 125 + 82 + 25 = 232\]
+      <p>अतः एकगुणांकी द्विघात समीकरण \(x^2 - (u + v)x + uv = 0\), अर्थात \(x^2 + 28x + 232 = 0\) है। इसका विविक्तकर है:</p>
+      \[D = 28^2 - 4(232) = 784 - 928 = -144 < 0\]
+      <p>इसलिए \(u\) और \(v\) अवास्तविक सम्मिश्र संयुग्मी (\(-14 \pm 6i\)) हैं।</p>
+      <p><strong>उत्तर:</strong> \(x^2 + 28x + 232 = 0\); मूल अवास्तविक सम्मिश्र संयुग्मी हैं।</p>
+    </article>
+  </section>
+
+  <!-- SECTION 4: PRACTICE QUESTIONS -->
+  <section class="chapter-section">
+    <h2>Practice Questions / अभ्यास प्रश्न</h2>
+
+    <!-- Q1: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q1 &bull; Single-Correct MCQ &bull; Easy</span>
+      </div>
+      <p>How many real values of \(k\) exist for which the equation \((k^2 - 1)x^2 + (k^2 - 3k + 2)x + (k^2 + k - 2) = 0\) has more than two distinct roots in \(\mathbb{C}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) Infinitely many</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By the Fundamental Theorem of Algebra, a non-zero polynomial of degree \(\le 2\) has at most \(2\) distinct roots. Having more than two distinct roots requires all three coefficients to vanish simultaneously:
+        \(k^2 - 1 = 0 \implies k = \pm 1\); \(k^2 - 3k + 2 = 0 \implies k \in \{1, 2\}\); \(k^2 + k - 2 = 0 \implies k \in \{1, -2\}\).
+        The only common value is \(k = 1\), so there is \(1\) such real value.
+      </div>
+    </article>
+
+    <!-- Q1: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र1 &bull; एकल-सही बहुविकल्पीय &bull; सरल</span>
+      </div>
+      <p>\(k\) के ऐसे कितने वास्तविक मान विद्यमान हैं जिनके लिए समीकरण \((k^2 - 1)x^2 + (k^2 - 3k + 2)x + (k^2 + k - 2) = 0\) के \(\mathbb{C}\) में दो से अधिक भिन्न मूल हों?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(1\)</li>
+        <li>(C) \(2\)</li>
+        <li>(D) अनंत</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> बीजगणित के मूलभूत प्रमेय के अनुसार, घात \(\le 2\) के शून्येतर बहुपद के अधिकतम \(2\) भिन्न मूल होते हैं। दो से अधिक भिन्न मूलों के लिए तीनों गुणांकों का एक साथ शून्य होना आवश्यक है:
+        \(k^2 - 1 = 0 \implies k = \pm 1\); \(k^2 - 3k + 2 = 0 \implies k \in \{1, 2\}\); \(k^2 + k - 2 = 0 \implies k \in \{1, -2\}\)।
+        एकमात्र उभयनिष्ठ मान \(k = 1\) है, अतः ऐसा केवल \(1\) वास्तविक मान है।
+      </div>
+    </article>
+
+    <!-- Q2: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q2 &bull; Single-Correct MCQ &bull; Easy</span>
+      </div>
+      <p>If \(3 - 2i\) is a root of \(x^2 + px + q = 0\), where \(p, q \in \mathbb{R}\), then the value of \(p + q\) is:</p>
+      <ul class="options-list">
+        <li>(A) \(-7\)</li>
+        <li>(B) \(7\)</li>
+        <li>(C) \(19\)</li>
+        <li>(D) \(-19\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since \(p, q \in \mathbb{R}\), the other root is the complex conjugate \(3 + 2i\). Thus \(p = -((3 - 2i) + (3 + 2i)) = -6\) and \(q = (3 - 2i)(3 + 2i) = 9 + 4 = 13\). Hence \(p + q = -6 + 13 = 7\).
+      </div>
+    </article>
+
+    <!-- Q2: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="2">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र2 &bull; एकल-सही बहुविकल्पीय &bull; सरल</span>
+      </div>
+      <p>यदि \(3 - 2i\) समीकरण \(x^2 + px + q = 0\) का एक मूल है, जहाँ \(p, q \in \mathbb{R}\), तो \(p + q\) का मान है:</p>
+      <ul class="options-list">
+        <li>(A) \(-7\)</li>
+        <li>(B) \(7\)</li>
+        <li>(C) \(19\)</li>
+        <li>(D) \(-19\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि \(p, q \in \mathbb{R}\), दूसरा मूल सम्मिश्र संयुग्मी \(3 + 2i\) होगा। अतः \(p = -((3 - 2i) + (3 + 2i)) = -6\) तथा \(q = (3 - 2i)(3 + 2i) = 9 + 4 = 13\)। इसलिए \(p + q = -6 + 13 = 7\)।
+      </div>
+    </article>
+
+    <!-- Q3: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q3 &bull; Numerical Value (Exact Integer) &bull; Easy</span>
+      </div>
+      <p>If \(\alpha\) and \(\beta\) are the roots of \(x^2 - 6x + 4 = 0\), find the exact integer value of \(\frac{\alpha^2}{\beta} + \frac{\beta^2}{\alpha}\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 36</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(\alpha + \beta = 6\) and \(\alpha\beta = 4\). Combining over a common denominator:
+        \[\frac{\alpha^2}{\beta} + \frac{\beta^2}{\alpha} = \frac{\alpha^3 + \beta^3}{\alpha\beta} = \frac{(\alpha + \beta)^3 - 3\alpha\beta(\alpha + \beta)}{\alpha\beta} = \frac{6^3 - 3(4)(6)}{4} = \frac{216 - 72}{4} = \frac{144}{4} = 36.\]
+      </div>
+    </article>
+
+    <!-- Q3: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र3 &bull; संख्यात्मक मान (सटीक पूर्णांक) &bull; सरल</span>
+      </div>
+      <p>यदि \(\alpha\) और \(\beta\) समीकरण \(x^2 - 6x + 4 = 0\) के मूल हैं, तो \(\frac{\alpha^2}{\beta} + \frac{\beta^2}{\alpha}\) का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 36</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(\alpha + \beta = 6\) और \(\alpha\beta = 4\)। उभयनिष्ठ हर लेने पर:
+        \[\frac{\alpha^2}{\beta} + \frac{\beta^2}{\alpha} = \frac{\alpha^3 + \beta^3}{\alpha\beta} = \frac{(\alpha + \beta)^3 - 3\alpha\beta(\alpha + \beta)}{\alpha\beta} = \frac{6^3 - 3(4)(6)}{4} = \frac{216 - 72}{4} = \frac{144}{4} = 36.\]
+      </div>
+    </article>
+
+    <!-- Q4: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,4">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q4 &bull; Single-Correct MCQ &bull; Medium</span>
+      </div>
+      <p>A monic quadratic equation with rational coefficients has one root equal to \(\frac{1}{2 + \sqrt{3}}\). This quadratic equation is:</p>
+      <ul class="options-list">
+        <li>(A) \(x^2 - 4x + 1 = 0\)</li>
+        <li>(B) \(x^2 + 4x + 1 = 0\)</li>
+        <li>(C) \(x^2 - 4x - 1 = 0\)</li>
+        <li>(D) \(x^2 - 2x + 1 = 0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Rationalizing the given root gives \(\alpha = \frac{2 - \sqrt{3}}{4 - 3} = 2 - \sqrt{3}\). Because the equation has rational coefficients, the other root must be the irrational conjugate \(\beta = 2 + \sqrt{3}\). Then \(\alpha + \beta = 4\) and \(\alpha\beta = 4 - 3 = 1\), so the monic equation is \(x^2 - 4x + 1 = 0\).
+      </div>
+    </article>
+
+    <!-- Q4: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2,4">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र4 &bull; एकल-सही बहुविकल्पीय &bull; मध्यम</span>
+      </div>
+      <p>परिमेय गुणांकों वाले एक एकगुणांकी द्विघात समीकरण का एक मूल \(\frac{1}{2 + \sqrt{3}}\) के बराबर है। यह द्विघात समीकरण है:</p>
+      <ul class="options-list">
+        <li>(A) \(x^2 - 4x + 1 = 0\)</li>
+        <li>(B) \(x^2 + 4x + 1 = 0\)</li>
+        <li>(C) \(x^2 - 4x - 1 = 0\)</li>
+        <li>(D) \(x^2 - 2x + 1 = 0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> दिए गए मूल का परिमेयकरण करने पर \(\alpha = \frac{2 - \sqrt{3}}{4 - 3} = 2 - \sqrt{3}\) प्राप्त होता है। चूँकि समीकरण के गुणांक परिमेय हैं, दूसरा मूल अपरिमेय संयुग्मी \(\beta = 2 + \sqrt{3}\) होगा। तब \(\alpha + \beta = 4\) और \(\alpha\beta = 4 - 3 = 1\), अतः एकगुणांकी समीकरण \(x^2 - 4x + 1 = 0\) है।
+      </div>
+    </article>
+
+    <!-- Q5: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q5 &bull; Multiple-Correct MCQ (One or More Correct) &bull; Medium</span>
+      </div>
+      <p>Consider the equation \((a - 2)x^2 + 2(a - 2)x + 2 = 0\), where \(a \in \mathbb{R}\). Which of the following statements are correct?</p>
+      <ul class="options-list">
+        <li>(A) If \(a = 2\), the equation has no solution in \(\mathbb{C}\).</li>
+        <li>(B) If \(a = 4\), the equation has two equal real roots.</li>
+        <li>(C) The equation has two distinct real roots if and only if \(a \in (2, 4)\).</li>
+        <li>(D) For \(a < 2\), the equation has two distinct real roots.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At \(a = 2\), the equation reduces to \(2 = 0\), which has no solution in \(\mathbb{C}\), so (A) is true. For \(a \neq 2\), the equation is quadratic with discriminant \(D = 4(a - 2)^2 - 8(a - 2) = 4(a - 2)(a - 4)\).
+        At \(a = 4\), \(D = 0\) and \(a - 2 \neq 0\), giving two equal real roots \(x = -1, -1\), so (B) is true.
+        Distinct real roots occur when \(D > 0 \iff (a - 2)(a - 4) > 0 \iff a < 2\) or \(a > 4\). For \(a \in (2, 4)\), \(D < 0\) (non-real roots), so (C) is false and (D) is true.
+      </div>
+    </article>
+
+    <!-- Q5: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र5 &bull; एक-या-अधिक सही बहुविकल्पीय &bull; मध्यम</span>
+      </div>
+      <p>समीकरण \((a - 2)x^2 + 2(a - 2)x + 2 = 0\) पर विचार कीजिए, जहाँ \(a \in \mathbb{R}\)। निम्नलिखित में से कौन-से कथन सही हैं?</p>
+      <ul class="options-list">
+        <li>(A) यदि \(a = 2\), तो समीकरण का \(\mathbb{C}\) में कोई हल नहीं है।</li>
+        <li>(B) यदि \(a = 4\), तो समीकरण के दो समान वास्तविक मूल हैं।</li>
+        <li>(C) समीकरण के दो भिन्न वास्तविक मूल होते हैं यदि और केवल यदि \(a \in (2, 4)\)।</li>
+        <li>(D) \(a < 2\) के लिए, समीकरण के दो भिन्न वास्तविक मूल हैं।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(a = 2\) पर समीकरण \(2 = 0\) बन जाता है, जिसका \(\mathbb{C}\) में कोई हल नहीं है, अतः (A) सत्य है। \(a \neq 2\) के लिए समीकरण द्विघात है जिसका विविक्तकर \(D = 4(a - 2)^2 - 8(a - 2) = 4(a - 2)(a - 4)\) है।
+        \(a = 4\) पर \(D = 0\) और \(a - 2 \neq 0\), जिससे दो समान वास्तविक मूल \(x = -1, -1\) मिलते हैं, अतः (B) सत्य है।
+        भिन्न वास्तविक मूल \(D > 0 \iff (a - 2)(a - 4) > 0 \iff a < 2\) या \(a > 4\) होने पर मिलते हैं। \(a \in (2, 4)\) के लिए \(D < 0\) (अवास्तविक मूल), अतः (C) असत्य और (D) सत्य है।
+      </div>
+    </article>
+
+    <!-- Q6: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q6 &bull; Single-Correct MCQ &bull; Medium</span>
+      </div>
+      <p>Let \(\alpha, \beta\) be the roots of \(x^2 + x - 3 = 0\). If \(P_n = \alpha^n + \beta^n\) for \(n \ge 1\), then \(P_5\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(-61\)</li>
+        <li>(B) \(61\)</li>
+        <li>(C) \(-41\)</li>
+        <li>(D) \(41\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(\alpha + \beta = -1\) and \(\alpha\beta = -3\). Thus \(P_1 = -1\) and \(P_2 = (-1)^2 - 2(-3) = 7\). From \(x^2 + x - 3 = 0\), the recurrence \(P_n + P_{n-1} - 3P_{n-2} = 0\) gives \(P_n = 3P_{n-2} - P_{n-1}\):
+        \[P_3 = 3(-1) - 7 = -10, \quad P_4 = 3(7) - (-10) = 31, \quad P_5 = 3(-10) - 31 = -61.\]
+      </div>
+    </article>
+
+    <!-- Q6: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="3">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र6 &bull; एकल-सही बहुविकल्पीय &bull; मध्यम</span>
+      </div>
+      <p>मान लीजिए \(\alpha, \beta\) समीकरण \(x^2 + x - 3 = 0\) के मूल हैं। यदि \(n \ge 1\) के लिए \(P_n = \alpha^n + \beta^n\) है, तो \(P_5\) बराबर है:</p>
+      <ul class="options-list">
+        <li>(A) \(-61\)</li>
+        <li>(B) \(61\)</li>
+        <li>(C) \(-41\)</li>
+        <li>(D) \(41\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(\alpha + \beta = -1\) और \(\alpha\beta = -3\)। अतः \(P_1 = -1\) और \(P_2 = (-1)^2 - 2(-3) = 7\)। समीकरण \(x^2 + x - 3 = 0\) से पुनरावृत्ति \(P_n + P_{n-1} - 3P_{n-2} = 0\) द्वारा \(P_n = 3P_{n-2} - P_{n-1}\) प्राप्त होता है:
+        \[P_3 = 3(-1) - 7 = -10, \quad P_4 = 3(7) - (-10) = 31, \quad P_5 = 3(-10) - 31 = -61.\]
+      </div>
+    </article>
+
+    <!-- Q7: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q7 &bull; Numerical Value (Exact Integer) &bull; Medium</span>
+      </div>
+      <p>Let \(\alpha, \beta\) be the roots of \(x^2 - 4x + 2 = 0\). If \(x^2 + bx + c = 0\) is the monic quadratic equation whose roots are \(\frac{1}{\alpha^2}\) and \(\frac{1}{\beta^2}\), find the exact integer value of \(4(c - b)\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 13</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> From \(x^2 - 4x + 2 = 0\), \(\alpha + \beta = 4\) and \(\alpha\beta = 2\). Therefore \(\alpha^2 + \beta^2 = 16 - 4 = 12\) and \(\alpha^2\beta^2 = 4\).
+        The sum of the new roots is \(\frac{1}{\alpha^2} + \frac{1}{\beta^2} = \frac{\alpha^2 + \beta^2}{\alpha^2\beta^2} = \frac{12}{4} = 3\), so \(b = -3\).
+        The product of the new roots is \(\frac{1}{\alpha^2\beta^2} = \frac{1}{4}\), so \(c = \frac{1}{4}\).
+        Hence \(4(c - b) = 4\left(\frac{1}{4} - (-3)\right) = 1 + 12 = 13\).
+      </div>
+    </article>
+
+    <!-- Q7: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र7 &bull; संख्यात्मक मान (सटीक पूर्णांक) &bull; मध्यम</span>
+      </div>
+      <p>मान लीजिए \(\alpha, \beta\) समीकरण \(x^2 - 4x + 2 = 0\) के मूल हैं। यदि \(x^2 + bx + c = 0\) वह एकगुणांकी द्विघात समीकरण है जिसके मूल \(\frac{1}{\alpha^2}\) और \(\frac{1}{\beta^2}\) हैं, तो \(4(c - b)\) का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 13</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x^2 - 4x + 2 = 0\) से \(\alpha + \beta = 4\) और \(\alpha\beta = 2\)। अतः \(\alpha^2 + \beta^2 = 16 - 4 = 12\) और \(\alpha^2\beta^2 = 4\)।
+        नए मूलों का योग \(\frac{1}{\alpha^2} + \frac{1}{\beta^2} = \frac{\alpha^2 + \beta^2}{\alpha^2\beta^2} = \frac{12}{4} = 3\) है, इसलिए \(b = -3\)।
+        नए मूलों का गुणनफल \(\frac{1}{\alpha^2\beta^2} = \frac{1}{4}\) है, इसलिए \(c = \frac{1}{4}\)।
+        अतः \(4(c - b) = 4\left(\frac{1}{4} - (-3)\right) = 1 + 12 = 13\)।
+      </div>
+    </article>
+
+    <!-- Q8: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q8 &bull; Single-Correct MCQ &bull; Medium</span>
+      </div>
+      <p>If the difference between the roots of \(x^2 + kx + 12 = 0\) is \(1\) and \(k > 0\), then \(k\) equals:</p>
+      <ul class="options-list">
+        <li>(A) \(5\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let the roots be \(\alpha, \beta\). Given \(|\alpha - \beta| = 1\), we have \((\alpha - \beta)^2 = (\alpha + \beta)^2 - 4\alpha\beta = 1\).
+        Since \(\alpha + \beta = -k\) and \(\alpha\beta = 12\), we get \(k^2 - 48 = 1 \implies k^2 = 49\). Since \(k > 0\), \(k = 7\) (roots are \(-3\) and \(-4\)).
+      </div>
+    </article>
+
+    <!-- Q8: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र8 &bull; एकल-सही बहुविकल्पीय &bull; मध्यम</span>
+      </div>
+      <p>यदि समीकरण \(x^2 + kx + 12 = 0\) के मूलों का अंतर \(1\) है और \(k > 0\) है, तो \(k\) बराबर है:</p>
+      <ul class="options-list">
+        <li>(A) \(5\)</li>
+        <li>(B) \(6\)</li>
+        <li>(C) \(7\)</li>
+        <li>(D) \(8\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए मूल \(\alpha, \beta\) हैं। \(|\alpha - \beta| = 1\) दिया है, अतः \((\alpha - \beta)^2 = (\alpha + \beta)^2 - 4\alpha\beta = 1\)।
+        चूँकि \(\alpha + \beta = -k\) और \(\alpha\beta = 12\), हमें \(k^2 - 48 = 1 \implies k^2 = 49\) मिलता है। चूँकि \(k > 0\), अतः \(k = 7\) (मूल \(-3\) और \(-4\) हैं)।
+      </div>
+    </article>
+
+    <!-- Q9: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q9 &bull; Multiple-Correct MCQ (One or More Correct) &bull; Medium</span>
+      </div>
+      <p>Let \(\alpha, \beta\) be the roots of \(ax^2 + bx + c = 0\) (\(a, b, c \in \mathbb{R}, a \neq 0\)) such that \(\alpha + \beta = \alpha^2 + \beta^2\) and \(\alpha\beta \neq 0\). Which of the following statements must be true?</p>
+      <ul class="options-list">
+        <li>(A) \(b(a + b) = 2ac\)</li>
+        <li>(B) \(a, b, c\) can all be positive.</li>
+        <li>(C) If \(a = 1\) and \(b = -2\), then \(c = 2\).</li>
+        <li>(D) The roots \(\alpha, \beta\) must be real.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Using \(\alpha + \beta = -b/a\) and \(\alpha^2 + \beta^2 = (b^2 - 2ac)/a^2\), the given condition gives:
+        \[-\frac{b}{a} = \frac{b^2 - 2ac}{a^2} \implies -ab = b^2 - 2ac \implies b(a + b) = 2ac,\]
+        so (A) is true. Taking \(a = b = c = 1\) gives \(1(1 + 1) = 2(1)(1)\), which satisfies the condition (for \(x^2 + x + 1 = 0\), \(\alpha + \beta = -1\) and \(\alpha^2 + \beta^2 = -1\)), so (B) is true and (D) is false (since \(x^2 + x + 1 = 0\) has non-real roots). For \(a = 1, b = -2\), \(b(a+b) = 2ac \implies (-2)(-1) = 2c \implies c = 1 \neq 2\), so (C) is false.
+      </div>
+    </article>
+
+    <!-- Q9: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र9 &bull; एक-या-अधिक सही बहुविकल्पीय &bull; मध्यम</span>
+      </div>
+      <p>मान लीजिए \(\alpha, \beta\) समीकरण \(ax^2 + bx + c = 0\) (\(a, b, c \in \mathbb{R}, a \neq 0\)) के मूल इस प्रकार हैं कि \(\alpha + \beta = \alpha^2 + \beta^2\) और \(\alpha\beta \neq 0\)। निम्नलिखित में से कौन-से कथन अवश्य सत्य हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(b(a + b) = 2ac\)</li>
+        <li>(B) \(a, b, c\) सभी धनात्मक हो सकते हैं।</li>
+        <li>(C) यदि \(a = 1\) और \(b = -2\), तो \(c = 2\)।</li>
+        <li>(D) मूल \(\alpha, \beta\) अवश्य वास्तविक होने चाहिए।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\alpha + \beta = -b/a\) और \(\alpha^2 + \beta^2 = (b^2 - 2ac)/a^2\) का उपयोग करने पर दी गई शर्त से प्राप्त होता है:
+        \[-\frac{b}{a} = \frac{b^2 - 2ac}{a^2} \implies -ab = b^2 - 2ac \implies b(a + b) = 2ac,\]
+        अतः (A) सत्य है। \(a = b = c = 1\) लेने पर \(1(1 + 1) = 2(1)(1)\) संतुष्ट होता है (\(x^2 + x + 1 = 0\) के लिए \(\alpha + \beta = -1\) तथा \(\alpha^2 + \beta^2 = -1\)), अतः (B) सत्य है और (D) असत्य है (क्योंकि \(x^2 + x + 1 = 0\) के मूल अवास्तविक हैं)। \(a = 1, b = -2\) के लिए \((-2)(-1) = 2c \implies c = 1 \neq 2\), अतः (C) असत्य है।
+      </div>
+    </article>
+
+    <!-- Q10: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q10 &bull; Numerical Value (Exact Integer) &bull; Medium</span>
+      </div>
+      <p>Suppose \(\alpha, \beta\) are the roots of \(x^2 - 3x + 5 = 0\). If the quadratic equation whose roots are \(\alpha + \frac{1}{\beta}\) and \(\beta + \frac{1}{\alpha}\) is written as \(5x^2 - px + q = 0\), find the exact integer value of \(p + q\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 54</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(\alpha + \beta = 3\) and \(\alpha\beta = 5\).
+        The sum of the new roots is:
+        \[S' = \left(\alpha + \frac{1}{\beta}\right) + \left(\beta + \frac{1}{\alpha}\right) = (\alpha + \beta) + \frac{\alpha + \beta}{\alpha\beta} = 3 + \frac{3}{5} = \frac{18}{5}.\]
+        The product of the new roots is:
+        \[P' = \left(\alpha + \frac{1}{\beta}\right)\left(\beta + \frac{1}{\alpha}\right) = \alpha\beta + 1 + 1 + \frac{1}{\alpha\beta} = 5 + 2 + \frac{1}{5} = \frac{36}{5}.\]
+        Thus \(x^2 - \frac{18}{5}x + \frac{36}{5} = 0 \implies 5x^2 - 18x + 36 = 0\), giving \(p = 18\), \(q = 36\), and \(p + q = 54\).
+      </div>
+    </article>
+
+    <!-- Q10: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र10 &bull; संख्यात्मक मान (सटीक पूर्णांक) &bull; मध्यम</span>
+      </div>
+      <p>मान लीजिए \(\alpha, \beta\) समीकरण \(x^2 - 3x + 5 = 0\) के मूल हैं। यदि \(\alpha + \frac{1}{\beta}\) और \(\beta + \frac{1}{\alpha}\) मूलों वाले द्विघात समीकरण को \(5x^2 - px + q = 0\) के रूप में लिखा जाता है, तो \(p + q\) का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 54</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(\alpha + \beta = 3\) और \(\alpha\beta = 5\)।
+        नए मूलों का योग:
+        \[S' = \left(\alpha + \frac{1}{\beta}\right) + \left(\beta + \frac{1}{\alpha}\right) = (\alpha + \beta) + \frac{\alpha + \beta}{\alpha\beta} = 3 + \frac{3}{5} = \frac{18}{5}.\]
+        नए मूलों का गुणनफल:
+        \[P' = \left(\alpha + \frac{1}{\beta}\right)\left(\beta + \frac{1}{\alpha}\right) = \alpha\beta + 1 + 1 + \frac{1}{\alpha\beta} = 5 + 2 + \frac{1}{5} = \frac{36}{5}.\]
+        अतः \(x^2 - \frac{18}{5}x + \frac{36}{5} = 0 \implies 5x^2 - 18x + 36 = 0\), जिससे \(p = 18\), \(q = 36\) और \(p + q = 54\) प्राप्त होता है।
+      </div>
+    </article>
+
+    <!-- Q11: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q11 &bull; Single-Correct MCQ &bull; Hard</span>
+      </div>
+      <p>Let \(a, b, c\) be three distinct non-zero real numbers. How many distinct roots does the equation
+        \[\frac{(x - a)(x - b)}{(c - a)(c - b)} + \frac{(x - b)(x - c)}{(a - b)(a - c)} + \frac{(x - c)(x - a)}{(b - c)(b - a)} = 1\]
+        have in \(\mathbb{C}\)?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) Infinitely many</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let \(P(x)\) be the left-hand side minus \(1\). Since each term on the left-hand side is at most quadratic in \(x\), \(P(x)\) is a polynomial of degree at most \(2\).
+        Direct substitution shows \(P(a) = 0 + 1 + 0 - 1 = 0\), \(P(b) = 0 + 0 + 1 - 1 = 0\), and \(P(c) = 1 + 0 + 0 - 1 = 0\).
+        Because \(a, b, c\) are three distinct values where \(P(x)\) vanishes, the Identity Principle (from the Fundamental Theorem of Algebra) forces \(P(x) \equiv 0\) for all \(x \in \mathbb{C}\). Thus, there are infinitely many roots.
+      </div>
+    </article>
+
+    <!-- Q11: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="1,2">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र11 &bull; एकल-सही बहुविकल्पीय &bull; कठिन</span>
+      </div>
+      <p>मान लीजिए \(a, b, c\) तीन भिन्न शून्येतर वास्तविक संख्याएँ हैं। समीकरण
+        \[\frac{(x - a)(x - b)}{(c - a)(c - b)} + \frac{(x - b)(x - c)}{(a - b)(a - c)} + \frac{(x - c)(x - a)}{(b - c)(b - a)} = 1\]
+        के \(\mathbb{C}\) में कितने भिन्न मूल हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(2\)</li>
+        <li>(C) \(3\)</li>
+        <li>(D) अनंत</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए \(P(x)\) बाएँ पक्ष में से \(1\) घटाने पर प्राप्त बहुपद है। चूँकि बाएँ पक्ष का प्रत्येक पद \(x\) में अधिकतम द्विघात है, \(P(x)\) की घात अधिकतम \(2\) है।
+        सीधे प्रतिस्थापन से \(P(a) = 0 + 1 + 0 - 1 = 0\), \(P(b) = 0 + 0 + 1 - 1 = 0\), और \(P(c) = 1 + 0 + 0 - 1 = 0\) प्राप्त होता है।
+        चूँकि \(P(x)\) तीन भिन्न मानों \(a, b, c\) पर शून्य होता है, सर्वसमिका सिद्धांत (बीजगणित के मूलभूत प्रमेय से) के अनुसार सभी \(x \in \mathbb{C}\) के लिए \(P(x) \equiv 0\) होना चाहिए। अतः इसके अनंत मूल हैं।
+      </div>
+    </article>
+
+    <!-- Q12: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q12 &bull; Numerical Value (Exact Integer) &bull; Hard</span>
+      </div>
+      <p>Find the sum of all real values of \(m\) for which the equation \(x^2 - (3m - 1)x + (2m^2 + 3m - 2) = 0\) has two <em>real</em> roots \(\alpha, \beta\) satisfying \(\alpha^2 + \beta^2 = 5\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 0</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(\alpha + \beta = 3m - 1\) and \(\alpha\beta = 2m^2 + 3m - 2\). Thus:
+        \[\alpha^2 + \beta^2 = (3m - 1)^2 - 2(2m^2 + 3m - 2) = 5m^2 - 12m + 5 = 5 \implies m(5m - 12) = 0.\]
+        So the candidates are \(m = 0\) and \(m = \frac{12}{5}\). Now check the reality condition \(D = \alpha^2 + \beta^2 - 2\alpha\beta \ge 0\):
+        <ul>
+          <li>For \(m = 0\): \(\alpha\beta = -2\), so \(D = 5 - 2(-2) = 9 \ge 0\) (valid, real roots \(-2\) and \(1\)).</li>
+          <li>For \(m = \frac{12}{5}\): \(\alpha\beta = 2\left(\frac{144}{25}\right) + \frac{36}{5} - 2 = \frac{418}{25}\), so \(D = 5 - \frac{836}{25} < 0\) (invalid, non-real roots).</li>
+        </ul>
+        Hence only \(m = 0\) is valid, and the required sum is \(0\).
+      </div>
+    </article>
+
+    <!-- Q12: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="2,3">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र12 &bull; संख्यात्मक मान (सटीक पूर्णांक) &bull; कठिन</span>
+      </div>
+      <p>\(m\) के उन सभी वास्तविक मानों का योग ज्ञात कीजिए जिनके लिए समीकरण \(x^2 - (3m - 1)x + (2m^2 + 3m - 2) = 0\) के दो <em>वास्तविक</em> मूल \(\alpha, \beta\) संबंध \(\alpha^2 + \beta^2 = 5\) को संतुष्ट करते हैं।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 0</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(\alpha + \beta = 3m - 1\) और \(\alpha\beta = 2m^2 + 3m - 2\)। अतः:
+        \[\alpha^2 + \beta^2 = (3m - 1)^2 - 2(2m^2 + 3m - 2) = 5m^2 - 12m + 5 = 5 \implies m(5m - 12) = 0.\]
+        इससे संभावित मान \(m = 0\) और \(m = \frac{12}{5}\) मिलते हैं। अब वास्तविकता की शर्त \(D = \alpha^2 + \beta^2 - 2\alpha\beta \ge 0\) की जाँच करें:
+        <ul>
+          <li>\(m = 0\) के लिए: \(\alpha\beta = -2\), अतः \(D = 5 - 2(-2) = 9 \ge 0\) (वैध, वास्तविक मूल \(-2\) और \(1\))।</li>
+          <li>\(m = \frac{12}{5}\) के लिए: \(\alpha\beta = 2\left(\frac{144}{25}\right) + \frac{36}{5} - 2 = \frac{418}{25}\), अतः \(D = 5 - \frac{836}{25} < 0\) (अमान्य, अवास्तविक मूल)।</li>
+        </ul>
+        इसलिए केवल \(m = 0\) वैध है, और अभीष्ट योग \(0\) है।
+      </div>
+    </article>
+
+    <!-- Q13: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="2,3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q13 &bull; Multiple-Correct MCQ (One or More Correct) &bull; Hard</span>
+      </div>
+      <p>Suppose \(a, b, c \in \mathbb{R}\) with \(a \neq 0\), and the roots \(\alpha, \beta\) of \(ax^2 + bx + c = 0\) are non-real complex numbers. Which of the following statements are necessarily true?</p>
+      <ul class="options-list">
+        <li>(A) \(ac > 0\)</li>
+        <li>(B) \(\frac{\alpha}{\beta} + \frac{\beta}{\alpha} < 2\)</li>
+        <li>(C) \(|\alpha| = |\beta| = \sqrt{\frac{c}{a}}\)</li>
+        <li>(D) The quadratic equation with roots \(\alpha^2\) and \(\beta^2\) has real coefficients and a strictly negative discriminant.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Since roots are non-real and \(a, b, c \in \mathbb{R}\), \(D = b^2 - 4ac < 0 \implies 4ac > b^2 \ge 0 \implies ac > 0\), so (A) is true.
+        Next, \(\frac{\alpha}{\beta} + \frac{\beta}{\alpha} = \frac{(\alpha + \beta)^2 - 2\alpha\beta}{\alpha\beta} = \frac{b^2}{ac} - 2\). Since \(ac > 0\) and \(b^2 < 4ac\), we have \(\frac{b^2}{ac} < 4\), so \(\frac{\alpha}{\beta} + \frac{\beta}{\alpha} < 2\); hence (B) is true.
+        Because \(\beta = \overline{\alpha}\), \(|\alpha| = |\beta|\) and \(|\alpha|^2 = \alpha\overline{\alpha} = \alpha\beta = \frac{c}{a} > 0\), proving (C) is true.
+        For (D), the equation with roots \(\alpha^2, \beta^2\) has real coefficients, and its discriminant is \(D' = (\alpha^2 - \beta^2)^2 = \frac{b^2 D}{a^4}\). If \(b = 0\) (e.g., \(x^2 + 1 = 0\)), then \(D' = 0\), not strictly negative; hence (D) is false.
+      </div>
+    </article>
+
+    <!-- Q13: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="2,3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र13 &bull; एक-या-अधिक सही बहुविकल्पीय &bull; कठिन</span>
+      </div>
+      <p>मान लीजिए \(a, b, c \in \mathbb{R}\) जहाँ \(a \neq 0\), और समीकरण \(ax^2 + bx + c = 0\) के मूल \(\alpha, \beta\) अवास्तविक सम्मिश्र संख्याएँ हैं। निम्नलिखित में से कौन-से कथन अनिवार्यतः सत्य हैं?</p>
+      <ul class="options-list">
+        <li>(A) \(ac > 0\)</li>
+        <li>(B) \(\frac{\alpha}{\beta} + \frac{\beta}{\alpha} < 2\)</li>
+        <li>(C) \(|\alpha| = |\beta| = \sqrt{\frac{c}{a}}\)</li>
+        <li>(D) \(\alpha^2\) और \(\beta^2\) मूलों वाले द्विघात समीकरण के गुणांक वास्तविक हैं और इसका विविक्तकर पूर्णतः ऋणात्मक है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> चूँकि मूल अवास्तविक हैं और \(a, b, c \in \mathbb{R}\), अतः \(D = b^2 - 4ac < 0 \implies 4ac > b^2 \ge 0 \implies ac > 0\), इसलिए (A) सत्य है।
+        आगे, \(\frac{\alpha}{\beta} + \frac{\beta}{\alpha} = \frac{(\alpha + \beta)^2 - 2\alpha\beta}{\alpha\beta} = \frac{b^2}{ac} - 2\)। चूँकि \(ac > 0\) और \(b^2 < 4ac\), अतः \(\frac{b^2}{ac} < 4\), जिससे \(\frac{\alpha}{\beta} + \frac{\beta}{\alpha} < 2\) प्राप्त होता है; अतः (B) सत्य है।
+        चूँकि \(\beta = \overline{\alpha}\), \(|\alpha| = |\beta|\) तथा \(|\alpha|^2 = \alpha\overline{\alpha} = \alpha\beta = \frac{c}{a} > 0\), जिससे (C) सत्य सिद्ध होता है।
+        (D) के लिए, \(\alpha^2, \beta^2\) मूलों वाले समीकरण के गुणांक वास्तविक हैं, और इसका विविक्तकर \(D' = (\alpha^2 - \beta^2)^2 = \frac{b^2 D}{a^4}\) है। यदि \(b = 0\) (जैसे, \(x^2 + 1 = 0\)), तो \(D' = 0\) होगा, न कि पूर्णतः ऋणात्मक; अतः (D) असत्य है।
+      </div>
+    </article>
+
+    <!-- Q14: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q14 &bull; Single-Correct MCQ &bull; Hard</span>
+      </div>
+      <p>Let \(\alpha, \beta\) be the roots of \(x^2 - px + q = 0\) with \(p, q \in \mathbb{R}\). How many ordered pairs \((p, q)\) exist such that \(\alpha^2\) and \(\beta^2\) are also the roots of the same equation \(x^2 - px + q = 0\)?</p>
+      <ul class="options-list">
+        <li>(A) \(2\)</li>
+        <li>(B) \(3\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The equation with roots \(\alpha^2, \beta^2\) is \(x^2 - (\alpha^2 + \beta^2)x + \alpha^2\beta^2 = 0\), which must match \(x^2 - px + q = 0\). Thus:
+        \[q^2 = q \implies q \in \{0, 1\}, \qquad p^2 - 2q = p.\]
+        <ul>
+          <li>If \(q = 0\): \(p^2 = p \implies p = 0\) or \(p = 1\), giving \((0, 0)\) and \((1, 0)\).</li>
+          <li>If \(q = 1\): \(p^2 - p - 2 = 0 \implies (p - 2)(p + 1) = 0\), giving \((2, 1)\) and \((-1, 1)\).</li>
+        </ul>
+        All \(4\) pairs satisfy the condition: \(\{0, 0\}\), \(\{0, 1\}\), \(\{1, 1\}\), and \(\{\omega, \omega^2\}\).
+      </div>
+    </article>
+
+    <!-- Q14: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र14 &bull; एकल-सही बहुविकल्पीय &bull; कठिन</span>
+      </div>
+      <p>मान लीजिए \(\alpha, \beta\) समीकरण \(x^2 - px + q = 0\) के मूल हैं जहाँ \(p, q \in \mathbb{R}\)। ऐसे कितने क्रमित युग्म \((p, q)\) विद्यमान हैं कि \(\alpha^2\) और \(\beta^2\) भी उसी समीकरण \(x^2 - px + q = 0\) के मूल हों?</p>
+      <ul class="options-list">
+        <li>(A) \(2\)</li>
+        <li>(B) \(3\)</li>
+        <li>(C) \(4\)</li>
+        <li>(D) \(6\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\alpha^2, \beta^2\) मूलों वाला समीकरण \(x^2 - (\alpha^2 + \beta^2)x + \alpha^2\beta^2 = 0\) है, जिसे \(x^2 - px + q = 0\) के समान होना चाहिए। अतः:
+        \[q^2 = q \implies q \in \{0, 1\}, \qquad p^2 - 2q = p.\]
+        <ul>
+          <li>यदि \(q = 0\): \(p^2 = p \implies p = 0\) या \(p = 1\), जिससे \((0, 0)\) और \((1, 0)\) मिलते हैं।</li>
+          <li>यदि \(q = 1\): \(p^2 - p - 2 = 0 \implies (p - 2)(p + 1) = 0\), जिससे \((2, 1)\) और \((-1, 1)\) मिलते हैं।</li>
+        </ul>
+        सभी \(4\) युग्म शर्त को संतुष्ट करते हैं: \(\{0, 0\}\), \(\{0, 1\}\), \(\{1, 1\}\), और \(\{\omega, \omega^2\}\)।
+      </div>
+    </article>
+
+    <!-- Q15: EN -->
+    <article class="card card-en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="1,2,3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-en">English</span>
+        <span class="q-meta">Q15 &bull; Numerical Value (Exact Integer) &bull; Hard</span>
+      </div>
+      <p>Let \(a, b \in \mathbb{R}\). Suppose \(x^2 + ax + b = 0\) has two distinct roots \(\alpha, \beta\), and the equation \(x^2 + bx + a = 0\) has roots \(\alpha + 1\) and \(\beta + 1\). Find the exact integer value of \(a^2 + b^2\).</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: 10</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> From \(x^2 + ax + b = 0\), \(\alpha + \beta = -a\) and \(\alpha\beta = b\).
+        By the Factor Theorem (from the Fundamental Theorem of Algebra), the equation with roots \(\alpha + 1, \beta + 1\) is uniquely \(x^2 - (\alpha + \beta + 2)x + (\alpha + 1)(\beta + 1) = 0\). Equating with \(x^2 + bx + a = 0\):
+        \[-b = -a + 2 \implies b = a - 2\]
+        \[a = \alpha\beta + \alpha + \beta + 1 = b - a + 1\]
+        Substituting \(b = a - 2\) into the second equation gives \(a = (a - 2) - a + 1 = -1\), and hence \(b = -3\).
+        Checking \(x^2 - x - 3 = 0\): \(D = 1 + 12 = 13 > 0\) (distinct roots). Thus \(a^2 + b^2 = (-1)^2 + (-3)^2 = 10\).
+      </div>
+    </article>
+
+    <!-- Q15: HI -->
+    <article class="card card-hi" lang="hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="1,2,3,4">
+      <div class="question-header">
+        <span class="lang-badge badge-hi">हिन्दी</span>
+        <span class="q-meta">प्र15 &bull; संख्यात्मक मान (सटीक पूर्णांक) &bull; कठिन</span>
+      </div>
+      <p>मान लीजिए \(a, b \in \mathbb{R}\)। यदि \(x^2 + ax + b = 0\) के दो भिन्न मूल \(\alpha, \beta\) हैं, और समीकरण \(x^2 + bx + a = 0\) के मूल \(\alpha + 1\) तथा \(\beta + 1\) हैं, तो \(a^2 + b^2\) का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: 10</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(x^2 + ax + b = 0\) से \(\alpha + \beta = -a\) और \(\alpha\beta = b\)।
+        गुणनखंड प्रमेय (बीजगणित के मूलभूत प्रमेय से) द्वारा, \(\alpha + 1, \beta + 1\) मूलों वाला समीकरण अद्वितीय रूप से \(x^2 - (\alpha + \beta + 2)x + (\alpha + 1)(\beta + 1) = 0\) है। इसकी \(x^2 + bx + a = 0\) से तुलना करने पर:
+        \[-b = -a + 2 \implies b = a - 2\]
+        \[a = \alpha\beta + \alpha + \beta + 1 = b - a + 1\]
+        दूसरे समीकरण में \(b = a - 2\) रखने पर \(a = (a - 2) - a + 1 = -1\), तथा \(b = -3\) प्राप्त होता है।
+        \(x^2 - x - 3 = 0\) की जाँच करने पर: \(D = 1 + 12 = 13 > 0\) (भिन्न मूल)। अतः \(a^2 + b^2 = (-1)^2 + (-3)^2 = 10\)।
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 5: COMMON PITFALLS & CONCISE REVISION RECAP -->
+  <section class="chapter-section">
+    <h2>Common Pitfalls and Revision Recap / सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति</h2>
+
+    <div class="card card-en">
+      <span class="lang-badge badge-en">English</span>
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Ignoring \(a = 0\):</strong> Always check whether the leading coefficient can vanish before applying \(D\) or Vieta's relations.</li>
+        <li><strong>Assuming Conjugate Roots Without Checking Coefficient Domains:</strong> Non-real roots pair as conjugates only when \(a, b, c \in \mathbb{R}\); irrational surd roots pair as conjugates only when \(a, b, c \in \mathbb{Q}\).</li>
+        <li><strong>Forgetting the Reality Constraint \(D \ge 0\):</strong> When solving for parameters from symmetric relations like \(\alpha^2 + \beta^2 = k\), always verify \(D \ge 0\) if the problem specifies real roots.</li>
+        <li><strong>Dividing by Zero:</strong> Check \(\alpha\beta \neq 0\) before forming \(\frac{1}{\alpha} + \frac{1}{\beta}\) or substituting \(x = \frac{1}{y}\).</li>
+      </ul>
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li><strong>FTA &amp; Identity:</strong> Degree-\(n\) polynomial has \(n\) roots in \(\mathbb{C}\) (with multiplicity); \(>2\) roots for \(ax^2 + bx + c = 0 \implies a = b = c = 0\).</li>
+        <li><strong>Discriminant (\(a, b, c \in \mathbb{R}, a \neq 0\)):</strong> \(D = b^2 - 4ac\); \(D > 0\) (distinct real), \(D = 0\) (equal real), \(D < 0\) (complex conjugates).</li>
+        <li><strong>Vieta's &amp; Recurrence:</strong> \(\alpha + \beta = -\frac{b}{a}\), \(\alpha\beta = \frac{c}{a}\), \(|\alpha - \beta| = \frac{\sqrt{D}}{|a|}\) (\(D \ge 0\)), \(aS_n + bS_{n-1} + cS_{n-2} = 0\).</li>
+        <li><strong>Formation:</strong> \(x^2 - Sx + P = 0\); use Vieta's method or invertible substitution \(x = g(y)\).</li>
+      </ul>
+    </div>
+
+    <div class="card card-hi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>\(a = 0\) की अनदेखी करना:</strong> \(D\) या विएटा के संबंध लगाने से पहले सदैव जाँचें कि क्या अग्रणी गुणांक शून्य हो सकता है।</li>
+        <li><strong>गुणांक प्रांत की जाँच किए बिना संयुग्मी मूल मान लेना:</strong> अवास्तविक मूल केवल \(a, b, c \in \mathbb{R}\) होने पर संयुग्मी युग्म बनाते हैं; अपरिमेय करणी मूल केवल \(a, b, c \in \mathbb{Q}\) होने पर संयुग्मी युग्म बनाते हैं।</li>
+        <li><strong>वास्तविकता प्रतिबंध \(D \ge 0\) भूल जाना:</strong> \(\alpha^2 + \beta^2 = k\) जैसे सममित संबंधों से प्राचल निकालते समय, यदि प्रश्न में वास्तविक मूल कहा गया हो तो सदैव \(D \ge 0\) की जाँच करें।</li>
+        <li><strong>शून्य से भाग देना:</strong> \(\frac{1}{\alpha} + \frac{1}{\beta}\) बनाने या \(x = \frac{1}{y}\) रखने से पहले \(\alpha\beta \neq 0\) की जाँच करें।</li>
+      </ul>
+      <h3>संक्षिप्त पुनरावृत्ति सारांश</h3>
+      <ul>
+        <li><strong>FTA और सर्वसमिका:</strong> घात-\(n\) के बहुपद के \(\mathbb{C}\) में \(n\) मूल (बहुलता सहित) होते हैं; \(ax^2 + bx + c = 0\) के \(>2\) मूल \(\implies a = b = c = 0\)।</li>
+        <li><strong>विविक्तकर (\(a, b, c \in \mathbb{R}, a \neq 0\)):</strong> \(D = b^2 - 4ac\); \(D > 0\) (भिन्न वास्तविक), \(D = 0\) (समान वास्तविक), \(D < 0\) (सम्मिश्र संयुग्मी)।</li>
+        <li><strong>विएटा और पुनरावृत्ति:</strong> \(\alpha + \beta = -\frac{b}{a}\), \(\alpha\beta = \frac{c}{a}\), \(|\alpha - \beta| = \frac{\sqrt{D}}{|a|}\) (\(D \ge 0\)), \(aS_n + bS_{n-1} + cS_{n-2} = 0\)।</li>
+        <li><strong>समीकरण निर्माण:</strong> \(x^2 - Sx + P = 0\); विएटा विधि या व्युत्क्रमणीय प्रतिस्थापन \(x = g(y)\) का उपयोग करें।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 6: COVERAGE CHECKLIST -->
+  <section class="chapter-section">
+    <h2>Syllabus Coverage Checklist / पाठ्यक्रम कवरेज जाँच-सूची</h2>
+
+    <div class="card card-en">
+      <span class="lang-badge badge-en">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Concept</th>
+            <th>Teaching Section</th>
+            <th>Worked Examples</th>
+            <th>Practice Questions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Fundamental theorem of algebra (statement) &amp; identity principle</td>
+            <td>Concept 1</td>
+            <td>Example 1</td>
+            <td>Q1, Q5, Q11, Q15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Quadratic equations with real coefficients (discriminant, conjugate roots)</td>
+            <td>Concept 2</td>
+            <td>Example 1, Example 2, Example 4</td>
+            <td>Q2, Q4, Q5, Q8, Q9, Q11, Q12, Q13, Q15</td>
+          </tr>
+          <tr>
+            <td>3a</td>
+            <td>Relations between roots and coefficients (Vieta's formulas)</td>
+            <td>Concept 3</td>
+            <td>Example 3, Example 4, Example 6</td>
+            <td>Q3, Q6, Q7, Q8, Q9, Q10, Q12, Q13, Q14, Q15</td>
+          </tr>
+          <tr>
+            <td>3b</td>
+            <td>Symmetric functions of roots &amp; power-sum recurrence</td>
+            <td>Concept 3</td>
+            <td>Example 3, Example 4, Example 6</td>
+            <td>Q3, Q6, Q7, Q9, Q10, Q12, Q13, Q14</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Formation of a quadratic equation from given/transformed roots</td>
+            <td>Concept 4</td>
+            <td>Example 5, Example 6</td>
+            <td>Q4, Q7, Q10, Q13, Q14, Q15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-hi" lang="hi">
+      <span class="lang-badge badge-hi">हिन्दी</span>
+      <table>
+        <thead>
+          <tr>
+            <th>क्रमांक</th>
+            <th>अवधारणा</th>
+            <th>शिक्षण अनुभाग</th>
+            <th>हल किए गए उदाहरण</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>बीजगणित का मूलभूत प्रमेय (कथन) और सर्वसमिका सिद्धांत</td>
+            <td>अवधारणा 1</td>
+            <td>उदाहरण 1</td>
+            <td>प्र1, प्र5, प्र11, प्र15</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>वास्तविक गुणांकों वाले द्विघात समीकरण (विविक्तकर, संयुग्मी मूल)</td>
+            <td>अवधारणा 2</td>
+            <td>उदाहरण 1, उदाहरण 2, उदाहरण 4</td>
+            <td>प्र2, प्र4, प्र5, प्र8, प्र9, प्र11, प्र12, प्र13, प्र15</td>
+          </tr>
+          <tr>
+            <td>3a</td>
+            <td>मूलों और गुणांकों के बीच संबंध (विएटा के सूत्र)</td>
+            <td>अवधारणा 3</td>
+            <td>उदाहरण 3, उदाहरण 4, उदाहरण 6</td>
+            <td>प्र3, प्र6, प्र7, प्र8, प्र9, प्र10, प्र12, प्र13, प्र14, प्र15</td>
+          </tr>
+          <tr>
+            <td>3b</td>
+            <td>मूलों के सममित फलन और घात-योग पुनरावृत्ति</td>
+            <td>अवधारणा 3</td>
+            <td>उदाहरण 3, उदाहरण 4, उदाहरण 6</td>
+            <td>प्र3, प्र6, प्र7, प्र9, प्र10, प्र12, प्र13, प्र14</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>दिए गए / रूपांतरित मूलों से द्विघात समीकरण का निर्माण</td>
+            <td>अवधारणा 4</td>
+            <td>उदाहरण 5, उदाहरण 6</td>
+            <td>प्र4, प्र7, प्र10, प्र13, प्र14, प्र15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

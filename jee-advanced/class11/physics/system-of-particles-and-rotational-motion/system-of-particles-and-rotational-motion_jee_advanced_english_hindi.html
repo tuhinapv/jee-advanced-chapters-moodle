@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System of Particles and Rotational Motion — JEE Advanced Tutorial</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF;
+    color: #1E293B;
+    font-family: "Noto Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 20px 48px 20px;
+  }
+  h1, h2, h3, h4 {
+    color: #0F172A;
+    line-height: 1.3;
+    margin-top: 1.4em;
+    margin-bottom: 0.5em;
+  }
+  h1 {
+    font-size: 1.9rem;
+    border-bottom: 3px solid #2563EB;
+    padding-bottom: 10px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 1.45rem;
+    border-left: 4px solid #2563EB;
+    padding-left: 12px;
+    background-color: #F8FAFC;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 1.2rem;
+    color: #1E3A8A;
+  }
+  h4 {
+    font-size: 1.05rem;
+    color: #0F766E;
+  }
+  p {
+    margin: 0.65em 0;
+  }
+  ul, ol {
+    margin: 0.6em 0;
+    padding-left: 1.5em;
+  }
+  li {
+    margin-bottom: 0.35em;
+  }
+  .lang-block {
+    margin-bottom: 24px;
+    padding: 16px 18px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+  }
+  .lang-hi {
+    background-color: #F8FAFC;
+    border-left: 4px solid #0D9488;
+  }
+  .lang-en {
+    border-left: 4px solid #2563EB;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-en {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+  }
+  .badge-hi {
+    background-color: #CCFBF1;
+    color: #115E59;
+  }
+  .badge-ex {
+    background-color: #FEF3C7;
+    color: #92400E;
+  }
+  .badge-q {
+    background-color: #EDE9FE;
+    color: #5B21B6;
+  }
+  .formula-box {
+    background-color: #F1F5F9;
+    border-left: 4px solid #2563EB;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 4px;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .note-box {
+    background-color: #FFFBEB;
+    border-left: 4px solid #D97706;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 4px;
+  }
+  .svg-wrapper {
+    margin: 14px auto;
+    padding: 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background-color: #F8FAFC;
+    max-width: 580px;
+    width: 100%;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .svg-caption {
+    font-size: 0.88rem;
+    color: #475569;
+    margin-top: 6px;
+  }
+  table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  th {
+    background-color: #E2E8F0;
+    color: #0F172A;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background-color: #F8FAFC;
+  }
+  .example-card, .question-card {
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    break-inside: avoid;
+  }
+  .question-card.lang-hi, .example-card.lang-hi {
+    background-color: #F8FAFC;
+    border-left: 4px solid #0D9488;
+  }
+  .question-card.lang-en, .example-card.lang-en {
+    border-left: 4px solid #2563EB;
+  }
+  .answer-box {
+    background-color: #ECFDF5;
+    border-left: 4px solid #059669;
+    padding: 8px 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .solution-box {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 4px;
+  }
+  .options-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 8px 0;
+  }
+  .options-list li {
+    margin-bottom: 5px;
+  }
+  mjx-container {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  @media print {
+    body {
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #000000;
+      background-color: #FFFFFF;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    .lang-block, .example-card, .question-card, .svg-wrapper, .formula-box, .note-box {
+      break-inside: avoid;
+    }
+    h1, h2, h3, h4 {
+      break-after: avoid;
+    }
+    table {
+      break-inside: auto;
+    }
+    tr {
+      break-inside: avoid;
+    }
+  }
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- ==================== HEADER & OVERVIEW ==================== -->
+  <header>
+    <div class="lang-block lang-en" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h1>System of Particles and Rotational Motion</h1>
+      <p><strong>Exam Context (JEE Advanced):</strong> This chapter bridges translational particle mechanics and full rigid-body dynamics. In JEE Advanced, problems frequently integrate linear impulse, conservation laws, constraint kinematics (such as pure rolling), and angular momentum about carefully chosen axes. Mastery requires understanding <em>why</em> a conservation law holds in a specific frame and checking limiting cases.</p>
+      <p><strong>Learning Objectives:</strong></p>
+      <ul>
+        <li>Determine the centre of mass (COM) of discrete and continuous systems and analyze its motion under external and internal forces.</li>
+        <li>Apply linear impulse-momentum theorem and analyze head-on and oblique elastic and inelastic collisions.</li>
+        <li>Compute moments of inertia using integration, the parallel and perpendicular axes theorems, and superposition.</li>
+        <li>Relate torque, angular momentum, and angular acceleration for fixed-axis rotation and general planar motion.</li>
+        <li>Analyze pure rolling of rings, cylinders, and spheres, static equilibrium of rigid bodies, and collisions of point masses with rigid bodies.</li>
+      </ul>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h2>कणों के निकाय तथा घूर्णी गति</h2>
+      <p><strong>परीक्षा संदर्भ (JEE Advanced):</strong> यह अध्याय कणों की स्थानांतरण यांत्रिकी और पूर्ण दृढ़-पिंड गतिकी के बीच सेतु का कार्य करता है। JEE Advanced में प्रश्न प्रायः रैखिक आवेग, संरक्षण नियमों, बाध्यता शुद्धगतिकी (जैसे शुद्ध लोटनी गति) और सावधानीपूर्वक चुने गए अक्षों के परितः कोणीय संवेग को एकीकृत करते हैं। दक्षता के लिए यह समझना आवश्यक है कि किसी विशिष्ट निर्देश तंत्र में कोई संरक्षण नियम <em>क्यों</em> लागू होता है।</p>
+      <p><strong>अधिगम उद्देश्य:</strong></p>
+      <ul>
+        <li>असतत और सतत निकायों का द्रव्यमान केंद्र ज्ञात करना तथा बाह्य एवं आंतरिक बलों के अंतर्गत इसकी गति का विश्लेषण करना।</li>
+        <li>रैखिक आवेग-संवेग प्रमेय का अनुप्रयोग करना तथा सम्मुख एवं तिर्यक प्रत्यास्थ व अप्रत्यास्थ संघट्टों का विश्लेषण करना।</li>
+        <li>समाकलन, समानांतर व लंबवत अक्ष प्रमेयों और अध्यारोपण द्वारा जड़त्व आघूर्ण की गणना करना।</li>
+        <li>स्थिर अक्ष के परितः घूर्णन तथा सामान्य समतलीय गति के लिए बल आघूर्ण, कोणीय संवेग और कोणीय त्वरण में संबंध स्थापित करना।</li>
+        <li>वलय, बेलन व गोले की बिना फिसले लोटनी गति, दृढ़ पिंडों के स्थैतिक संतुलन तथा बिंदु द्रव्यमानों के दृढ़ पिंडों से संघट्ट का विश्लेषण करना।</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: SYSTEM OF PARTICLES ==================== -->
+  <section>
+    <h2>Section 1: System of Particles — Centre of Mass, Impulse, and Collisions</h2>
+    <h2>अनुभाग 1: कणों का निकाय — द्रव्यमान केंद्र, आवेग और संघट्ट</h2>
+
+    <!-- Concept 1: Centre of mass -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="badge badge-en">Concept 1 • English</span>
+      <h3>Centre of Mass and Its Motion</h3>
+      <p>The <strong>centre of mass (COM)</strong> of a system of particles is the mass-weighted average position of all particles in the system. For \(n\) discrete particles of masses \(m_1, m_2, \dots, m_n\) at position vectors \(\vec{r}_1, \vec{r}_2, \dots, \vec{r}_n\), and for a continuous body:</p>
+      <div class="formula-box">
+        \[\vec{r}_{\mathrm{cm}} = \frac{\sum_{i=1}^{n} m_i \vec{r}_i}{\sum_{i=1}^{n} m_i} = \frac{1}{M}\int \vec{r}\,dm\]
+      </div>
+      <p>where \(M = \sum m_i\) is the total mass of the system. Note that the COM need not lie inside the physical material of the body (for example, a uniform circular ring has its COM at its geometric centre).</p>
+      <p><strong>Motion of the COM:</strong> Differentiating \(\vec{r}_{\mathrm{cm}}\) with respect to time gives the velocity \(\vec{v}_{\mathrm{cm}}\) and acceleration \(\vec{a}_{\mathrm{cm}}\):</p>
+      <div class="formula-box">
+        \[M\vec{v}_{\mathrm{cm}} = \sum_{i=1}^{n} m_i \vec{v}_i = \vec{P}_{\mathrm{sys}}, \qquad M\vec{a}_{\mathrm{cm}} = \sum \vec{F}_{\mathrm{ext}}\]
+      </div>
+      <p>By Newton's third law, all internal forces between pairs of particles cancel in action-reaction pairs (\(\sum \vec{F}_{\mathrm{int}} = \vec{0}\)). Thus, the COM moves as if the entire mass \(M\) were concentrated at the COM and all external forces acted directly on it. If the net external force along a particular axis is zero (\(\sum F_{\mathrm{ext},x} = 0\)), then \(v_{\mathrm{cm},x}\) remains constant; if the system starts from rest, \(\Delta x_{\mathrm{cm}} = 0\), meaning \(\sum m_i \Delta x_i = 0\).</p>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="85" x2="420" y2="85" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4"/>
+          <circle cx="90" cy="85" r="14" fill="#2563EB"/>
+          <circle cx="370" cy="85" r="22" fill="#0D9488"/>
+          <circle cx="280" cy="85" r="6" fill="#DC2626"/>
+          <line x1="90" y1="115" x2="280" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="280" y1="115" x2="370" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="90" y1="108" x2="90" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="280" y1="108" x2="280" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="370" y1="108" x2="370" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="90" y="55" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₁</text>
+          <text x="370" y="50" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₂ (&gt; m₁)</text>
+          <text x="280" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#DC2626" font-weight="bold">COM</text>
+          <text x="185" y="135" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">r₁</text>
+          <text x="325" y="135" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">r₂</text>
+        </svg>
+        <div class="svg-caption">Two-particle system: the COM lies closer to the heavier mass (m₁r₁ = m₂r₂).</div>
+      </div>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="badge badge-hi">अवधारणा 1 • हिन्दी</span>
+      <h3>द्रव्यमान केंद्र और इसकी गति</h3>
+      <p>किसी कणों के निकाय का <strong>द्रव्यमान केंद्र (COM)</strong> निकाय के सभी कणों की द्रव्यमान-भारित औसत स्थिति होती है। \(n\) असतत कणों (जिनके द्रव्यमान \(m_1, m_2, \dots, m_n\) तथा स्थिति सदिश \(\vec{r}_1, \vec{r}_2, \dots, \vec{r}_n\) हैं) तथा एक सतत पिंड के लिए:</p>
+      <div class="formula-box">
+        \[\vec{r}_{\mathrm{cm}} = \frac{\sum_{i=1}^{n} m_i \vec{r}_i}{\sum_{i=1}^{n} m_i} = \frac{1}{M}\int \vec{r}\,dm\]
+      </div>
+      <p>जहाँ \(M = \sum m_i\) निकाय का कुल द्रव्यमान है। ध्यान दें कि द्रव्यमान केंद्र का पिंड के भौतिक पदार्थ के भीतर होना आवश्यक नहीं है (उदाहरण के लिए, एकसमान वृत्ताकार वलय का द्रव्यमान केंद्र उसके ज्यामितीय केंद्र पर होता है)।</p>
+      <p><strong>द्रव्यमान केंद्र की गति:</strong> \(\vec{r}_{\mathrm{cm}}\) का समय के सापेक्ष अवकलन करने पर वेग \(\vec{v}_{\mathrm{cm}}\) तथा त्वरण \(\vec{a}_{\mathrm{cm}}\) प्राप्त होते हैं:</p>
+      <div class="formula-box">
+        \[M\vec{v}_{\mathrm{cm}} = \sum_{i=1}^{n} m_i \vec{v}_i = \vec{P}_{\mathrm{sys}}, \qquad M\vec{a}_{\mathrm{cm}} = \sum \vec{F}_{\mathrm{ext}}\]
+      </div>
+      <p>न्यूटन के तृतीय नियम के अनुसार, कणों के युग्मों के बीच सभी आंतरिक बल क्रिया-प्रतिक्रिया युग्मों में निरस्त हो जाते हैं (\(\sum \vec{F}_{\mathrm{int}} = \vec{0}\))। अतः द्रव्यमान केंद्र इस प्रकार गति करता है मानो संपूर्ण द्रव्यमान \(M\) वहीं केंद्रित हो और सभी बाह्य बल सीधे उसी पर कार्य कर रहे हों। यदि किसी अक्ष के अनुदिश कुल बाह्य बल शून्य है (\(\sum F_{\mathrm{ext},x} = 0\)), तो \(v_{\mathrm{cm},x}\) नियत रहता है; यदि निकाय विरामावस्था से प्रारंभ होता है, तो \(\Delta x_{\mathrm{cm}} = 0\), अर्थात \(\sum m_i \Delta x_i = 0\)।</p>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="85" x2="420" y2="85" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4"/>
+          <circle cx="90" cy="85" r="14" fill="#2563EB"/>
+          <circle cx="370" cy="85" r="22" fill="#0D9488"/>
+          <circle cx="280" cy="85" r="6" fill="#DC2626"/>
+          <line x1="90" y1="115" x2="280" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="280" y1="115" x2="370" y2="115" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="90" y1="108" x2="90" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="280" y1="108" x2="280" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <line x1="370" y1="108" x2="370" y2="122" stroke="#1E293B" stroke-width="1.5"/>
+          <text x="90" y="55" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₁</text>
+          <text x="370" y="50" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₂ (&gt; m₁)</text>
+          <text x="280" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#DC2626" font-weight="bold">द्रव्यमान केंद्र</text>
+          <text x="185" y="135" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">r₁</text>
+          <text x="325" y="135" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B">r₂</text>
+        </svg>
+        <div class="svg-caption">द्वि-कण निकाय: द्रव्यमान केंद्र भारी द्रव्यमान के अधिक निकट स्थित होता है (m₁r₁ = m₂r₂)।</div>
+      </div>
+    </div>
+
+    <!-- Concept 2: Impulse -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-en">Concept 2 • English</span>
+      <h3>Impulse and the Impulse-Momentum Theorem</h3>
+      <p>When a large force acts for a very short duration \(\Delta t = t_2 - t_1\), its cumulative effect on linear momentum is measured by the <strong>linear impulse</strong> \(\vec{J}\):</p>
+      <div class="formula-box">
+        \[\vec{J} = \int_{t_1}^{t_2} \vec{F}\,dt = \Delta \vec{p} = \vec{p}_2 - \vec{p}_1\]
+      </div>
+      <p><strong>Impulsive vs. Non-Impulsive Forces:</strong> During an instantaneous collision (\(\Delta t \to 0\)), finite forces such as gravity (\(mg\)) or a spring force (\(kx\), since \(x\) cannot jump instantaneously) deliver negligible impulse (\(\int F\,dt \to 0\)) and are called <em>non-impulsive</em>. By contrast, normal contact forces, impulsive tension in an inextensible taut string, or hinge reactions can become arbitrarily large over \(\Delta t \to 0\), producing finite impulses.</p>
+      <div class="note-box">
+        <strong>Key JEE Advanced Insight:</strong> A string becomes impulsive only when it is taut and velocity components along the string tend to separate its ends. If a string goes slack during impact, its impulse is zero.
+      </div>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="badge badge-hi">अवधारणा 2 • हिन्दी</span>
+      <h3>आवेग तथा आवेग-संवेग प्रमेय</h3>
+      <p>जब कोई बड़ा बल बहुत अल्प समयांतराल \(\Delta t = t_2 - t_1\) के लिए कार्य करता है, तो रैखिक संवेग पर उसके संचयी प्रभाव को <strong>रैखिक आवेग</strong> \(\vec{J}\) द्वारा मापा जाता है:</p>
+      <div class="formula-box">
+        \[\vec{J} = \int_{t_1}^{t_2} \vec{F}\,dt = \Delta \vec{p} = \vec{p}_2 - \vec{p}_1\]
+      </div>
+      <p><strong>आवेगी बनाम अनावेगी बल:</strong> तात्क्षणिक संघट्ट (\(\Delta t \to 0\)) के दौरान, परिमित बल जैसे गुरुत्वाकर्षण बल (\(mg\)) या स्प्रिंग बल (\(kx\), क्योंकि \(x\) तात्क्षणिक रूप से परिवर्तित नहीं हो सकता) नगण्य आवेग (\(\int F\,dt \to 0\)) प्रदान करते हैं और <em>अनावेगी</em> कहलाते हैं। इसके विपरीत, अभिलंब संपर्क बल, तनी हुई अवितान्य डोरी में तनाव, या कीलक प्रतिक्रियाएँ \(\Delta t \to 0\) में अत्यधिक बड़ी होकर परिमित आवेग उत्पन्न कर सकती हैं।</p>
+      <div class="note-box">
+        <strong>मुख्य JEE Advanced बिंदु:</strong> कोई डोरी केवल तभी आवेगी होती है जब वह तनी हुई हो और डोरी के अनुदिश वेग घटक उसके सिरों को दूर करने की प्रवृत्ति रखते हों। यदि संघट्ट के दौरान डोरी ढीली पड़ जाए, तो उसका आवेग शून्य होता है।
+      </div>
+    </div>
+
+    <!-- Concept 3: Elastic and Inelastic Collisions -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="badge badge-en">Concept 3 • English</span>
+      <h3>Elastic and Inelastic Collisions</h3>
+      <p>In an isolated collision between two bodies (or along an axis with zero external impulse), total linear momentum is conserved: \(m_1\vec{u}_1 + m_2\vec{u}_2 = m_1\vec{v}_1 + m_2\vec{v}_2\). For smooth bodies, the impulsive contact force acts strictly along the <strong>line of impact</strong> (common normal \(\hat{n}\)). Therefore, the velocity component of each body along the common tangent \(\hat{t}\) remains unchanged.</p>
+      <p>Along the line of impact, the collision is characterized by the <strong>coefficient of restitution</strong> \(e\) (\(0 \le e \le 1\)):</p>
+      <div class="formula-box">
+        \[e = \frac{v_{2n} - v_{1n}}{u_{1n} - u_{2n}}\]
+      </div>
+      <ul>
+        <li><strong>Elastic collision (\(e = 1\)):</strong> Total kinetic energy is conserved (\(K_i = K_f\)). For a head-on elastic collision of equal masses (\(m_1 = m_2\)), velocities are exchanged.</li>
+        <li><strong>Inelastic collision (\(0 &lt; e &lt; 1\)):</strong> Mechanical energy is partially lost to heat, sound, or deformation.</li>
+        <li><strong>Perfectly inelastic collision (\(e = 0\)):</strong> Both bodies have the same velocity along the line of impact after collision (\(v_{1n} = v_{2n}\)); energy loss is maximum.</li>
+      </ul>
+      <p>The kinetic energy lost in any two-body collision is given compactly using reduced mass \(\mu = \frac{m_1 m_2}{m_1 + m_2}\):</p>
+      <div class="formula-box">
+        \[\Delta K = \frac{1}{2}\mu (u_{1n} - u_{2n})^2 (1 - e^2)\]
+      </div>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="85" x2="400" y2="85" stroke="#2563EB" stroke-width="2" stroke-dasharray="6,4"/>
+          <line x1="230" y1="20" x2="230" y2="150" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,4"/>
+          <circle cx="195" cy="85" r="35" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="265" cy="85" r="35" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <line x1="120" y1="45" x2="170" y2="72" stroke="#1E293B" stroke-width="2.5"/>
+          <polygon points="170,72 160,72 165,63" fill="#1E293B"/>
+          <text x="195" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₁</text>
+          <text x="265" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₂</text>
+          <text x="115" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">u₁</text>
+          <text x="355" y="77" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">Line of Impact (n̂)</text>
+          <text x="305" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">Common Tangent (t̂)</text>
+        </svg>
+        <div class="svg-caption">Oblique collision of smooth spheres: tangential velocity is unchanged; restitution applies along n̂.</div>
+      </div>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <span class="badge badge-hi">अवधारणा 3 • हिन्दी</span>
+      <h3>प्रत्यास्थ और अप्रत्यास्थ संघट्ट</h3>
+      <p>दो पिंडों के बीच किसी विलगित संघट्ट में (या किसी ऐसे अक्ष के अनुदिश जहाँ बाह्य आवेग शून्य हो), कुल रैखिक संवेग संरक्षित रहता है: \(m_1\vec{u}_1 + m_2\vec{u}_2 = m_1\vec{v}_1 + m_2\vec{v}_2\)। चिकने पिंडों के लिए, आवेगी संपर्क बल केवल <strong>संघट्ट रेखा</strong> (उभयनिष्ठ अभिलंब \(\hat{n}\)) के अनुदिश कार्य करता है। अतः उभयनिष्ठ स्पर्शरेखा \(\hat{t}\) के अनुदिश प्रत्येक पिंड का वेग घटक अपरिवर्तित रहता है।</p>
+      <p>संघट्ट रेखा के अनुदिश, संघट्ट को <strong>प्रत्यावस्थान गुणांक</strong> \(e\) (\(0 \le e \le 1\)) द्वारा अभिलक्षित किया जाता है:</p>
+      <div class="formula-box">
+        \[e = \frac{v_{2n} - v_{1n}}{u_{1n} - u_{2n}}\]
+      </div>
+      <ul>
+        <li><strong>प्रत्यास्थ संघट्ट (\(e = 1\)):</strong> कुल गतिज ऊर्जा संरक्षित रहती है (\(K_i = K_f\))। समान द्रव्यमानों (\(m_1 = m_2\)) के सम्मुख प्रत्यास्थ संघट्ट में वेगों का विनिमय हो जाता है।</li>
+        <li><strong>अप्रत्यास्थ संघट्ट (\(0 &lt; e &lt; 1\)):</strong> यांत्रिक ऊर्जा का आंशिक रूप से ऊष्मा, ध्वनि या विरूपण में क्षय होता है।</li>
+        <li><strong>पूर्णतः अप्रत्यास्थ संघट्ट (\(e = 0\)):</strong> संघट्ट के पश्चात दोनों पिंडों का संघट्ट रेखा के अनुदिश वेग समान हो जाता है (\(v_{1n} = v_{2n}\)); ऊर्जा हानि अधिकतम होती है।</li>
+      </ul>
+      <p>किसी भी द्वि-पिंड संघट्ट में क्षय हुई गतिज ऊर्जा को समानीत द्रव्यमान \(\mu = \frac{m_1 m_2}{m_1 + m_2}\) के पदों में लिखा जाता है:</p>
+      <div class="formula-box">
+        \[\Delta K = \frac{1}{2}\mu (u_{1n} - u_{2n})^2 (1 - e^2)\]
+      </div>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 170" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="85" x2="400" y2="85" stroke="#2563EB" stroke-width="2" stroke-dasharray="6,4"/>
+          <line x1="230" y1="20" x2="230" y2="150" stroke="#0D9488" stroke-width="2" stroke-dasharray="4,4"/>
+          <circle cx="195" cy="85" r="35" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <circle cx="265" cy="85" r="35" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <line x1="120" y1="45" x2="170" y2="72" stroke="#1E293B" stroke-width="2.5"/>
+          <polygon points="170,72 160,72 165,63" fill="#1E293B"/>
+          <text x="195" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₁</text>
+          <text x="265" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1E293B" font-weight="bold">m₂</text>
+          <text x="115" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">u₁</text>
+          <text x="355" y="77" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">संघट्ट रेखा (n̂)</text>
+          <text x="305" y="28" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">उभयनिष्ठ स्पर्शरेखा (t̂)</text>
+        </svg>
+        <div class="svg-caption">चिकने गोलों का तिर्यक संघट्ट: स्पर्शरेखीय वेग अपरिवर्तित रहता है; प्रत्यावस्थान n̂ के अनुदिश लागू होता है।</div>
+      </div>
+    </div>
+
+    <!-- Worked Examples for Section 1 -->
+    <h3>Worked Examples (Section 1) / हल किए गए उदाहरण (अनुभाग 1)</h3>
+
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="english">
+      <span class="badge badge-ex">Worked Example 1 • English</span>
+      <h4>Motion of the Centre of Mass with a Moving Wedge</h4>
+      <p><strong>Problem:</strong> A smooth triangular wedge of mass \(M = 4\,\mathrm{kg}\) rests on a frictionless horizontal floor. A small block of mass \(m = 1\,\mathrm{kg}\) is released from rest at the top of the wedge and slides down until its horizontal displacement relative to the wedge is \(d = 1.2\,\mathrm{m}\) to the right. Find the horizontal displacement of the wedge.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Consider the (wedge + block) as a single system. All external forces (gravity and normal reaction from the horizontal floor) act purely vertically. Therefore, \(\sum F_{\mathrm{ext},x} = 0\).</p>
+      <p>Since the system starts from rest, the horizontal position of the COM remains fixed: \(\Delta x_{\mathrm{cm}} = 0\), which gives:</p>
+      \[M \Delta x_M + m \Delta x_m = 0\]
+      <p>Let the wedge shift to the left by \(x\), so \(\Delta x_M = -x\). Since the block moves by \(d = 1.2\,\mathrm{m}\) to the right relative to the wedge, its ground-frame displacement is \(\Delta x_m = d - x = 1.2 - x\). Substituting:</p>
+      \[4(-x) + 1(1.2 - x) = 0 \implies 5x = 1.2 \implies x = 0.24\,\mathrm{m}\]
+      <p>Thus, the wedge moves \(0.24\,\mathrm{m}\) to the left.</p>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e1" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-ex">हल किया गया उदाहरण 1 • हिन्दी</span>
+      <h4>गतिशील वेज के साथ द्रव्यमान केंद्र की गति</h4>
+      <p><strong>प्रश्न:</strong> \(M = 4\,\mathrm{kg}\) द्रव्यमान का एक चिकना त्रिभुजाकार वेज घर्षणरहित क्षैतिज फर्श पर रखा है। \(m = 1\,\mathrm{kg}\) द्रव्यमान का एक छोटा गुटका वेज के शीर्ष से विरामावस्था से छोड़ा जाता है और तब तक नीचे फिसलता है जब तक कि वेज के सापेक्ष उसका क्षैतिज विस्थापन दाईं ओर \(d = 1.2\,\mathrm{m}\) न हो जाए। वेज का क्षैतिज विस्थापन ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>(वेज + गुटका) को एक निकाय मानिए। सभी बाह्य बल (गुरुत्वाकर्षण तथा क्षैतिज फर्श से अभिलंब प्रतिक्रिया) पूर्णतः ऊर्ध्वाधर दिशा में कार्य करते हैं। अतः \(\sum F_{\mathrm{ext},x} = 0\)।</p>
+      <p>चूँकि निकाय विरामावस्था से प्रारंभ होता है, द्रव्यमान केंद्र की क्षैतिज स्थिति नियत रहती है: \(\Delta x_{\mathrm{cm}} = 0\), जिससे प्राप्त होता है:</p>
+      \[M \Delta x_M + m \Delta x_m = 0\]
+      <p>मान लीजिए वेज बाईं ओर \(x\) विस्थापित होता है, तो \(\Delta x_M = -x\)। चूँकि गुटका वेज के सापेक्ष दाईं ओर \(d = 1.2\,\mathrm{m}\) चलता है, अतः भूमि के निर्देश तंत्र में उसका विस्थापन \(\Delta x_m = d - x = 1.2 - x\) होगा। मान रखने पर:</p>
+      \[4(-x) + 1(1.2 - x) = 0 \implies 5x = 1.2 \implies x = 0.24\,\mathrm{m}\]
+      <p>अतः वेज बाईं ओर \(0.24\,\mathrm{m}\) खिसकता है।</p>
+    </div>
+
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="english">
+      <span class="badge badge-ex">Worked Example 2 • English</span>
+      <h4>Oblique Inelastic Impact on a Smooth Inclined Plane</h4>
+      <p><strong>Problem:</strong> A small ball of mass \(m = 0.5\,\mathrm{kg}\) moving horizontally with speed \(u = 10\,\mathrm{m/s}\) strikes a smooth fixed plane inclined at \(\theta = 37°\) to the horizontal (\(\sin 37° = 0.6\), \(\cos 37° = 0.8\)). If the coefficient of restitution is \(e = 0.5\), find the speed of the ball just after impact and the magnitude of impulse imparted by the plane.</p>
+      <p><strong>Solution:</strong></p>
+      <p>Resolve the initial velocity along the plane (tangent \(\hat{t}\)) and perpendicular to the plane (normal \(\hat{n}\), directed away from the plane):</p>
+      <ul>
+        <li>Tangential component before impact: \(u_t = u \cos 37° = 10 \times 0.8 = 8\,\mathrm{m/s}\). Since the plane is smooth, \(v_t = u_t = 8\,\mathrm{m/s}\).</li>
+        <li>Normal component before impact: \(u_n = -u \sin 37° = -10 \times 0.6 = -6\,\mathrm{m/s}\).</li>
+      </ul>
+      <p>Since the plane is fixed (\(v_{\mathrm{plane}} = 0\)), the restitution equation along \(\hat{n}\) gives:</p>
+      \[v_n = -e u_n = -(0.5)(-6) = 3\,\mathrm{m/s}\]
+      <p>The speed just after impact is:</p>
+      \[v = \sqrt{v_t^2 + v_n^2} = \sqrt{8^2 + 3^2} = \sqrt{73}\,\mathrm{m/s} \approx 8.54\,\mathrm{m/s}\]
+      <p>The impulse imparted by the plane acts along \(\hat{n}\):</p>
+      \[J = m(v_n - u_n) = 0.5 \times [3 - (-6)] = 4.5\,\mathrm{N\cdot s}\]
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e2" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-ex">हल किया गया उदाहरण 2 • हिन्दी</span>
+      <h4>चिकने आनत तल पर तिर्यक अप्रत्यास्थ संघट्ट</h4>
+      <p><strong>प्रश्न:</strong> \(m = 0.5\,\mathrm{kg}\) द्रव्यमान की एक छोटी गेंद \(u = 10\,\mathrm{m/s}\) की क्षैतिज चाल से क्षैतिज के साथ \(\theta = 37°\) पर झुके एक चिकने स्थिर तल से टकराती है (\(\sin 37° = 0.6\), \(\cos 37° = 0.8\))। यदि प्रत्यावस्थान गुणांक \(e = 0.5\) है, तो संघट्ट के तुरंत बाद गेंद की चाल तथा तल द्वारा दिए गए आवेग का परिमाण ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>प्रारंभिक वेग को तल के अनुदिश (स्पर्शरेखा \(\hat{t}\)) तथा तल के लंबवत (अभिलंब \(\hat{n}\), तल से दूर की ओर) घटकों में वियोजित कीजिए:</p>
+      <ul>
+        <li>संघट्ट से पूर्व स्पर्शरेखीय घटक: \(u_t = u \cos 37° = 10 \times 0.8 = 8\,\mathrm{m/s}\)। चूँकि तल चिकना है, \(v_t = u_t = 8\,\mathrm{m/s}\)।</li>
+        <li>संघट्ट से पूर्व अभिलंब घटक: \(u_n = -u \sin 37° = -10 \times 0.6 = -6\,\mathrm{m/s}\)।</li>
+      </ul>
+      <p>चूँकि तल स्थिर है (\(v_{\mathrm{plane}} = 0\)), \(\hat{n}\) के अनुदिश प्रत्यावस्थान समीकरण से:</p>
+      \[v_n = -e u_n = -(0.5)(-6) = 3\,\mathrm{m/s}\]
+      <p>संघट्ट के तुरंत बाद चाल:</p>
+      \[v = \sqrt{v_t^2 + v_n^2} = \sqrt{8^2 + 3^2} = \sqrt{73}\,\mathrm{m/s} \approx 8.54\,\mathrm{m/s}\]
+      <p>तल द्वारा दिया गया आवेग \(\hat{n}\) के अनुदिश कार्य करता है:</p>
+      \[J = m(v_n - u_n) = 0.5 \times [3 - (-6)] = 4.5\,\mathrm{N\cdot s}\]
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: MOMENT OF INERTIA ==================== -->
+  <section>
+    <h2>Section 2: Moment of Inertia and Axes Theorems</h2>
+    <h2>अनुभाग 2: जड़त्व आघूर्ण तथा अक्षों के प्रमेय</h2>
+
+    <!-- Concept 4: Moment of inertia -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="badge badge-en">Concept 4 • English</span>
+      <h3>Moment of Inertia, Parallel &amp; Perpendicular Axes Theorems, and Standard Bodies</h3>
+      <p>The <strong>moment of inertia (MI)</strong> \(I\) of a rigid body about a given axis measures its rotational inertia—resistance to angular acceleration about that axis:</p>
+      <div class="formula-box">
+        \[I = \sum_{i} m_i r_i^2 = \int r^2\,dm = M k^2\]
+      </div>
+      <p>where \(r_i\) is the perpendicular distance of mass \(m_i\) from the axis of rotation and \(k = \sqrt{I/M}\) is the <strong>radius of gyration</strong>.</p>
+      <ul>
+        <li><strong>Parallel Axes Theorem (valid for any 3D rigid body):</strong> If \(I_{\mathrm{cm}}\) is the MI about an axis passing through the COM, then the MI about any parallel axis at perpendicular distance \(d\) is:
+          \[I = I_{\mathrm{cm}} + M d^2\]
+          <em>Caution:</em> One of the two parallel axes <strong>must</strong> pass through the COM.</li>
+        <li><strong>Perpendicular Axes Theorem (valid ONLY for planar laminae):</strong> For a flat lamina lying in the \(x\)-\(y\) plane, if \(I_x\) and \(I_y\) are MIs about two mutually perpendicular axes in the plane intersecting at \(O\), then the MI about the \(z\)-axis perpendicular to the plane through \(O\) is:
+          \[I_z = I_x + I_y\]</li>
+      </ul>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="230" cy="100" rx="135" ry="50" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <line x1="205" y1="20" x2="205" y2="165" stroke="#DC2626" stroke-width="2.5"/>
+          <line x1="295" y1="20" x2="295" y2="165" stroke="#0D9488" stroke-width="2.5"/>
+          <circle cx="205" cy="100" r="5" fill="#DC2626"/>
+          <circle cx="295" cy="100" r="5" fill="#0D9488"/>
+          <line x1="205" y1="100" x2="295" y2="100" stroke="#1E293B" stroke-width="2"/>
+          <text x="205" y="15" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#DC2626" font-weight="bold">COM Axis (I_cm)</text>
+          <text x="295" y="15" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">Parallel Axis (I)</text>
+          <text x="250" y="93" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">d</text>
+          <text x="180" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">COM</text>
+        </svg>
+        <div class="svg-caption">Parallel axes theorem: I = I_cm + Md², where one axis passes through the COM.</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Uniform Body (Mass \(M\))</th>
+            <th>Axis Description</th>
+            <th>Moment of Inertia (\(I\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Thin rod (length \(L\))</td><td>Perpendicular to rod, through COM</td><td>\(\frac{1}{12}ML^2\)</td></tr>
+          <tr><td>Thin rod (length \(L\))</td><td>Perpendicular to rod, through one end</td><td>\(\frac{1}{3}ML^2\)</td></tr>
+          <tr><td>Circular ring (radius \(R\))</td><td>Perpendicular to plane, through COM</td><td>\(MR^2\)</td></tr>
+          <tr><td>Circular ring (radius \(R\))</td><td>About any diameter</td><td>\(\frac{1}{2}MR^2\)</td></tr>
+          <tr><td>Circular disc (radius \(R\))</td><td>Perpendicular to plane, through COM</td><td>\(\frac{1}{2}MR^2\)</td></tr>
+          <tr><td>Circular disc (radius \(R\))</td><td>About any diameter</td><td>\(\frac{1}{4}MR^2\)</td></tr>
+          <tr><td>Hollow cylinder (radius \(R\))</td><td>About its symmetry axis</td><td>\(MR^2\)</td></tr>
+          <tr><td>Solid cylinder (radius \(R\))</td><td>About its symmetry axis</td><td>\(\frac{1}{2}MR^2\)</td></tr>
+          <tr><td>Thin spherical shell (radius \(R\))</td><td>About any diameter</td><td>\(\frac{2}{3}MR^2\)</td></tr>
+          <tr><td>Solid sphere (radius \(R\))</td><td>About any diameter</td><td>\(\frac{2}{5}MR^2\)</td></tr>
+          <tr><td>Rectangular plate (\(a \times b\))</td><td>Perpendicular to plate, through COM</td><td>\(\frac{1}{12}M(a^2 + b^2)\)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Cavity / Superposition Method:</strong> For a body with a cavity, treat the removed portion as having negative mass: \(I_{\mathrm{remaining}} = I_{\mathrm{whole}} - I_{\mathrm{removed}}\), with both MIs evaluated about the <em>exact same axis</em>.</p>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="badge badge-hi">अवधारणा 4 • हिन्दी</span>
+      <h3>जड़त्व आघूर्ण, समानांतर व लंबवत अक्ष प्रमेय तथा मानक पिंड</h3>
+      <p>किसी दृढ़ पिंड का किसी दिए गए अक्ष के परितः <strong>जड़त्व आघूर्ण (MI)</strong> \(I\) उसकी घूर्णी जड़ता—अर्थात उस अक्ष के परितः कोणीय त्वरण के प्रतिरोध—को मापता है:</p>
+      <div class="formula-box">
+        \[I = \sum_{i} m_i r_i^2 = \int r^2\,dm = M k^2\]
+      </div>
+      <p>जहाँ \(r_i\) घूर्णन अक्ष से द्रव्यमान \(m_i\) की लंबवत दूरी है तथा \(k = \sqrt{I/M}\) <strong>घूर्णन त्रिज्या</strong> है।</p>
+      <ul>
+        <li><strong>समानांतर अक्ष प्रमेय (किसी भी 3D दृढ़ पिंड के लिए मान्य):</strong> यदि \(I_{\mathrm{cm}}\) द्रव्यमान केंद्र से गुजरने वाले अक्ष के परितः जड़त्व आघूर्ण है, तो उससे \(d\) लंबवत दूरी पर स्थित किसी भी समानांतर अक्ष के परितः जड़त्व आघूर्ण होगा:
+          \[I = I_{\mathrm{cm}} + M d^2\]
+          <em>सावधानी:</em> दोनों समानांतर अक्षों में से एक अक्ष का द्रव्यमान केंद्र से गुजरना <strong>अनिवार्य</strong> है।</li>
+        <li><strong>लंबवत अक्ष प्रमेय (केवल समतलीय पटल के लिए मान्य):</strong> \(x\)-\(y\) तल में स्थित किसी समतलीय पटल के लिए, यदि \(I_x\) और \(I_y\) तल में स्थित तथा बिंदु \(O\) पर प्रतिच्छेद करने वाले दो परस्पर लंबवत अक्षों के परितः जड़त्व आघूर्ण हैं, तो \(O\) से गुजरने वाले तल के लंबवत \(z\)-अक्ष के परितः जड़त्व आघूर्ण होगा:
+          \[I_z = I_x + I_y\]</li>
+      </ul>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="230" cy="100" rx="135" ry="50" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <line x1="205" y1="20" x2="205" y2="165" stroke="#DC2626" stroke-width="2.5"/>
+          <line x1="295" y1="20" x2="295" y2="165" stroke="#0D9488" stroke-width="2.5"/>
+          <circle cx="205" cy="100" r="5" fill="#DC2626"/>
+          <circle cx="295" cy="100" r="5" fill="#0D9488"/>
+          <line x1="205" y1="100" x2="295" y2="100" stroke="#1E293B" stroke-width="2"/>
+          <text x="165" y="15" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">COM अक्ष (I_cm)</text>
+          <text x="325" y="15" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">समानांतर अक्ष (I)</text>
+          <text x="250" y="93" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">d</text>
+          <text x="180" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">COM</text>
+        </svg>
+        <div class="svg-caption">समानांतर अक्ष प्रमेय: I = I_cm + Md², जहाँ एक अक्ष द्रव्यमान केंद्र से गुजरता है।</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>एकसमान पिंड (द्रव्यमान \(M\))</th>
+            <th>अक्ष का विवरण</th>
+            <th>जड़त्व आघूर्ण (\(I\))</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>पतली छड़ (लंबाई \(L\))</td><td>छड़ के लंबवत, COM से गुजरता हुआ</td><td>\(\frac{1}{12}ML^2\)</td></tr>
+          <tr><td>पतली छड़ (लंबाई \(L\))</td><td>छड़ के लंबवत, एक सिरे से गुजरता हुआ</td><td>\(\frac{1}{3}ML^2\)</td></tr>
+          <tr><td>वृत्ताकार वलय (त्रिज्या \(R\))</td><td>तल के लंबवत, COM से गुजरता हुआ</td><td>\(MR^2\)</td></tr>
+          <tr><td>वृत्ताकार वलय (त्रिज्या \(R\))</td><td>किसी भी व्यास के परितः</td><td>\(\frac{1}{2}MR^2\)</td></tr>
+          <tr><td>वृत्ताकार चकती (त्रिज्या \(R\))</td><td>तल के लंबवत, COM से गुजरता हुआ</td><td>\(\frac{1}{2}MR^2\)</td></tr>
+          <tr><td>वृत्ताकार चकती (त्रिज्या \(R\))</td><td>किसी भी व्यास के परितः</td><td>\(\frac{1}{4}MR^2\)</td></tr>
+          <tr><td>खोखला बेलन (त्रिज्या \(R\))</td><td>अपने सममिति अक्ष के परितः</td><td>\(MR^2\)</td></tr>
+          <tr><td>ठोस बेलन (त्रिज्या \(R\))</td><td>अपने सममिति अक्ष के परितः</td><td>\(\frac{1}{2}MR^2\)</td></tr>
+          <tr><td>पतला गोलीय कोश (त्रिज्या \(R\))</td><td>किसी भी व्यास के परितः</td><td>\(\frac{2}{3}MR^2\)</td></tr>
+          <tr><td>ठोस गोला (त्रिज्या \(R\))</td><td>किसी भी व्यास के परितः</td><td>\(\frac{2}{5}MR^2\)</td></tr>
+          <tr><td>आयताकार पटल (\(a \times b\))</td><td>पटल के लंबवत, COM से गुजरता हुआ</td><td>\(\frac{1}{12}M(a^2 + b^2)\)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>गुहा / अध्यारोपण विधि:</strong> किसी कोटर (गुहा) वाले पिंड के लिए, हटाए गए भाग को ऋणात्मक द्रव्यमान वाला मानें: \(I_{\mathrm{remaining}} = I_{\mathrm{whole}} - I_{\mathrm{removed}}\), जहाँ दोनों जड़त्व आघूर्ण <em>ठीक उसी अक्ष</em> के परितः ज्ञात किए जाते हैं।</p>
+    </div>
+
+    <!-- Worked Example 3 -->
+    <h3>Worked Examples (Section 2) / हल किए गए उदाहरण (अनुभाग 2)</h3>
+
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="english">
+      <span class="badge badge-ex">Worked Example 3 • English</span>
+      <h4>Moment of Inertia of a Disc with an Eccentric Circular Cavity</h4>
+      <p><strong>Problem:</strong> A uniform circular disc of radius \(R = 0.5\,\mathrm{m}\) has a mass \(M = 3.2\,\mathrm{kg}\) before a circular hole of radius \(R/2\) is cut out from it. The centre of the hole \(O'\) is at a distance \(R/2\) from the centre \(O\) of the original disc. Find the moment of inertia of the remaining lamina about an axis perpendicular to its plane passing through \(O\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>The MI of the complete original disc about the axis through \(O\) is:</p>
+      \[I_{\mathrm{whole}} = \frac{1}{2} M R^2\]
+      <p>Since the disc is uniform, mass is proportional to area. The area of the removed circle of radius \(R/2\) is \(\pi (R/2)^2 = \frac{1}{4}\pi R^2\), so its mass is \(m_{\mathrm{hole}} = M/4\).</p>
+      <p>The MI of the removed disc about its own centre \(O'\) is:</p>
+      \[I_{O',\mathrm{hole}} = \frac{1}{2} \left(\frac{M}{4}\right) \left(\frac{R}{2}\right)^2 = \frac{1}{32} M R^2\]
+      <p>Using the parallel axes theorem to shift from \(O'\) to \(O\) (distance \(d = R/2\)):</p>
+      \[I_{O,\mathrm{hole}} = I_{O',\mathrm{hole}} + m_{\mathrm{hole}} d^2 = \frac{1}{32} M R^2 + \frac{M}{4}\left(\frac{R}{2}\right)^2 = \left(\frac{1}{32} + \frac{1}{16}\right) M R^2 = \frac{3}{32} M R^2\]
+      <p>Subtracting the hole's MI from the whole disc's MI about \(O\):</p>
+      \[I_{\mathrm{rem}} = \frac{1}{2} M R^2 - \frac{3}{32} M R^2 = \frac{13}{32} M R^2 = \frac{13}{32} \times 3.2 \times (0.5)^2 = 0.325\,\mathrm{kg\cdot m^2}\]
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e3" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-ex">हल किया गया उदाहरण 3 • हिन्दी</span>
+      <h4>उत्केंद्र वृत्ताकार कोटर वाली चकती का जड़त्व आघूर्ण</h4>
+      <p><strong>प्रश्न:</strong> \(R = 0.5\,\mathrm{m}\) त्रिज्या की एक एकसमान वृत्ताकार चकती का द्रव्यमान \(R/2\) त्रिज्या का एक वृत्ताकार छिद्र काटने से पूर्व \(M = 3.2\,\mathrm{kg}\) है। छिद्र का केंद्र \(O'\), मूल चकती के केंद्र \(O\) से \(R/2\) दूरी पर है। शेष पटल का \(O\) से गुजरने वाले तथा उसके तल के लंबवत अक्ष के परितः जड़त्व आघूर्ण ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>मूल संपूर्ण चकती का \(O\) से गुजरने वाले अक्ष के परितः जड़त्व आघूर्ण:</p>
+      \[I_{\mathrm{whole}} = \frac{1}{2} M R^2\]
+      <p>चूँकि चकती एकसमान है, द्रव्यमान क्षेत्रफल के समानुपाती है। \(R/2\) त्रिज्या के हटाए गए वृत्त का क्षेत्रफल \(\pi (R/2)^2 = \frac{1}{4}\pi R^2\) है, अतः इसका द्रव्यमान \(m_{\mathrm{hole}} = M/4\) है।</p>
+      <p>हटाई गई चकती का अपने स्वयं के केंद्र \(O'\) के परितः जड़त्व आघूर्ण:</p>
+      \[I_{O',\mathrm{hole}} = \frac{1}{2} \left(\frac{M}{4}\right) \left(\frac{R}{2}\right)^2 = \frac{1}{32} M R^2\]
+      <p>\(O'\) से \(O\) (दूरी \(d = R/2\)) तक स्थानांतरित करने के लिए समानांतर अक्ष प्रमेय का उपयोग करने पर:</p>
+      \[I_{O,\mathrm{hole}} = I_{O',\mathrm{hole}} + m_{\mathrm{hole}} d^2 = \frac{1}{32} M R^2 + \frac{M}{4}\left(\frac{R}{2}\right)^2 = \left(\frac{1}{32} + \frac{1}{16}\right) M R^2 = \frac{3}{32} M R^2\]
+      <p>\(O\) के परितः संपूर्ण चकती के जड़त्व आघूर्ण में से छिद्र का जड़त्व आघूर्ण घटाने पर:</p>
+      \[I_{\mathrm{rem}} = \frac{1}{2} M R^2 - \frac{3}{32} M R^2 = \frac{13}{32} M R^2 = \frac{13}{32} \times 3.2 \times (0.5)^2 = 0.325\,\mathrm{kg\cdot m^2}\]
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: TORQUE, ANGULAR MOMENTUM & FIXED-AXIS DYNAMICS ==================== -->
+  <section>
+    <h2>Section 3: Torque, Angular Momentum, and Fixed-Axis Dynamics</h2>
+    <h2>अनुभाग 3: बल आघूर्ण, कोणीय संवेग तथा स्थिर-अक्ष गतिकी</h2>
+
+    <!-- Concept 5: Torque & Angular Momentum -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="5,6">
+      <span class="badge badge-en">Concept 5 • English</span>
+      <h3>Torque and Angular Momentum</h3>
+      <p><strong>Torque</strong> (moment of force) about a reference point \(O\) measures the turning tendency of a force \(\vec{F}\) applied at position \(\vec{r}\) relative to \(O\):</p>
+      <div class="formula-box">
+        \[\vec{\tau}_O = \vec{r} \times \vec{F}, \qquad |\vec{\tau}_O| = r F \sin\theta = F r_\perp\]
+      </div>
+      <p>where \(r_\perp = r\sin\theta\) is the perpendicular lever arm from \(O\) to the line of action of \(\vec{F}\). The torque about an axis \(\hat{n}\) passing through \(O\) is the projection \(\tau_n = \vec{\tau}_O \cdot \hat{n}\).</p>
+      <p><strong>Angular Momentum:</strong> For a single particle of linear momentum \(\vec{p} = m\vec{v}\) at position \(\vec{r}\) relative to \(O\), the angular momentum is \(\vec{L}_O = \vec{r} \times \vec{p}\). For a rigid body:</p>
+      <ul>
+        <li>In <strong>pure rotation about a fixed symmetric axis</strong> (\(z\)-axis): \(L_z = I_z \omega\).</li>
+        <li>In <strong>general 2D planar motion</strong> (translation + rotation):
+          \[\vec{L}_O = \vec{r}_{\mathrm{cm}} \times M\vec{v}_{\mathrm{cm}} + I_{\mathrm{cm}}\vec{\omega}\]</li>
+      </ul>
+      <p><strong>Rotational Newton's Second Law:</strong> \(\vec{\tau}_{\mathrm{ext},O} = \frac{d\vec{L}_O}{dt}\) is strictly valid when \(O\) is (i) fixed in an inertial frame, (ii) the COM of the system (even if accelerating), or (iii) a point whose velocity is parallel to \(\vec{v}_{\mathrm{cm}}\).</p>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5,6">
+      <span class="badge badge-hi">अवधारणा 5 • हिन्दी</span>
+      <h3>बल आघूर्ण और कोणीय संवेग</h3>
+      <p>किसी संदर्भ बिंदु \(O\) के परितः <strong>बल आघूर्ण</strong> (बल का आघूर्ण), \(O\) के सापेक्ष स्थिति \(\vec{r}\) पर आरोपित बल \(\vec{F}\) की घुमाने की प्रवृत्ति को मापता है:</p>
+      <div class="formula-box">
+        \[\vec{\tau}_O = \vec{r} \times \vec{F}, \qquad |\vec{\tau}_O| = r F \sin\theta = F r_\perp\]
+      </div>
+      <p>जहाँ \(r_\perp = r\sin\theta\), \(O\) से \(\vec{F}\) की क्रिया-रेखा की लंबवत दूरी (उत्तोलक भुजा) है। \(O\) से गुजरने वाले अक्ष \(\hat{n}\) के परितः बल आघूर्ण, प्रक्षेप \(\tau_n = \vec{\tau}_O \cdot \hat{n}\) होता है।</p>
+      <p><strong>कोणीय संवेग:</strong> \(O\) के सापेक्ष स्थिति \(\vec{r}\) पर रैखिक संवेग \(\vec{p} = m\vec{v}\) वाले एक कण का कोणीय संवेग \(\vec{L}_O = \vec{r} \times \vec{p}\) होता है। किसी दृढ़ पिंड के लिए:</p>
+      <ul>
+        <li><strong>स्थिर सममित अक्ष (\(z\)-अक्ष) के परितः शुद्ध घूर्णन</strong> में: \(L_z = I_z \omega\)।</li>
+        <li><strong>सामान्य 2D समतलीय गति</strong> (स्थानांतरण + घूर्णन) में:
+          \[\vec{L}_O = \vec{r}_{\mathrm{cm}} \times M\vec{v}_{\mathrm{cm}} + I_{\mathrm{cm}}\vec{\omega}\]</li>
+      </ul>
+      <p><strong>घूर्णन के लिए न्यूटन का द्वितीय नियम:</strong> \(\vec{\tau}_{\mathrm{ext},O} = \frac{d\vec{L}_O}{dt}\) पूर्णतः तभी मान्य होता है जब \(O\) (i) जड़त्वीय तंत्र में स्थिर हो, (ii) निकाय का द्रव्यमान केंद्र हो (भले ही वह त्वरित हो रहा हो), या (iii) ऐसा बिंदु हो जिसका वेग \(\vec{v}_{\mathrm{cm}}\) के समानांतर हो।</p>
+    </div>
+
+    <!-- Concept 6: Conservation of Angular Momentum -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="7">
+      <span class="badge badge-en">Concept 6 • English</span>
+      <h3>Conservation of Angular Momentum</h3>
+      <p>From \(\vec{\tau}_{\mathrm{ext},O} = \frac{d\vec{L}_O}{dt}\), if the net external torque about a valid reference point \(O\) is zero (\(\vec{\tau}_{\mathrm{ext},O} = \vec{0}\)), then \(\vec{L}_O\) remains constant in both magnitude and direction. Even if \(\vec{\tau}_{\mathrm{ext},O} \neq \vec{0}\), if its component along a fixed axis \(z\) is zero (\(\tau_{\mathrm{ext},z} = 0\)), then \(L_z\) is conserved:</p>
+      <div class="formula-box">
+        \[I_1 \omega_1 = I_2 \omega_2 \quad (\text{when } \tau_{\mathrm{ext},z} = 0)\]
+      </div>
+      <p><strong>Important Subtlety:</strong> Angular momentum conservation does <em>not</em> imply kinetic energy conservation. When internal forces rearrange mass radially (e.g., an ice skater pulling arms inward or a person walking on a turntable), internal forces do work and kinetic energy changes: \(\Delta K = W_{\mathrm{int}}\).</p>
+    </div>
+
+    <div class="lang-hi" style="display:none"></div>
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="7">
+      <span class="badge badge-hi">अवधारणा 6 • हिन्दी</span>
+      <h3>कोणीय संवेग संरक्षण</h3>
+      <p>समीकरण \(\vec{\tau}_{\mathrm{ext},O} = \frac{d\vec{L}_O}{dt}\) से, यदि किसी मान्य संदर्भ बिंदु \(O\) के परितः कुल बाह्य बल आघूर्ण शून्य है (\(\vec{\tau}_{\mathrm{ext},O} = \vec{0}\)), तो \(\vec{L}_O\) परिमाण और दिशा दोनों में नियत रहता है। यदि \(\vec{\tau}_{\mathrm{ext},O} \neq \vec{0}\) हो, परंतु किसी स्थिर अक्ष \(z\) के अनुदिश उसका घटक शून्य हो (\(\tau_{\mathrm{ext},z} = 0\)), तब भी \(L_z\) संरक्षित रहता है:</p>
+      <div class="formula-box">
+        \(I_1 \omega_1 = I_2 \omega_2\) (जब \(\tau_{\mathrm{ext},z} = 0\))
+      </div>
+      <p><strong>महत्वपूर्ण सूक्ष्मता:</strong> कोणीय संवेग संरक्षण का अर्थ यह <em>नहीं</em> है कि गतिज ऊर्जा भी संरक्षित रहेगी। जब आंतरिक बल द्रव्यमान को त्रिज्यतः पुनर्व्यवस्थित करते हैं (जैसे किसी घूमते मंच पर व्यक्ति का केंद्र की ओर चलना), तो आंतरिक बल कार्य करते हैं और गतिज ऊर्जा बदलती है: \(\Delta K = W_{\mathrm{int}}\)।</p>
+    </div>
+
+    <!-- Concept 7: Fixed-Axis Rotation -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="english" data-syllabus-items="8">
+      <span class="badge badge-en">Concept 7 • English</span>
+      <h3>Dynamics of Rigid Bodies with Fixed Axis of Rotation</h3>
+      <p>When a rigid body is constrained to rotate about a fixed axis (say \(z\)-axis) with moment of inertia \(I\), every particle moves in a circle centred on the axis with the same angular velocity \(\omega\) and angular acceleration \(\alpha\):</p>
+      <div class="formula-box">
+        \[\tau_{\mathrm{ext},z} = I \alpha, \qquad K_{\mathrm{rot}} = \frac{1}{2}I\omega^2, \qquad W = \int \tau_z\,d\theta, \qquad P = \tau_z \omega\]
+      </div>
+      <p><strong>Finding Hinge/Pivot Reactions:</strong> Even though the hinge force produces zero torque about the hinge axis, it is generally non-zero! To find the radial (\(R_r\)) and tangential (\(R_t\)) components of the hinge reaction, apply Newton's second law to the COM of the body:</p>
+      <div class="formula-box">
+        \[\sum F_r = M a_{\mathrm{cm},r} = M \omega^2 r_{\mathrm{cm}}, \qquad \sum F_t = M a_{\mathrm{cm},t} = M \alpha r_{\mathrm{cm}}\]
+      </div>
+      <p>where \(r_{\mathrm{cm}}\) is the distance of the COM from the hinge axis.</p>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="60" y="65" width="280" height="14" rx="3" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="65" cy="72" r="7" fill="#DC2626"/>
+          <circle cx="200" cy="72" r="4" fill="#2563EB"/>
+          <!-- Hinge reactions -->
+          <line x1="65" y1="72" x2="65" y2="25" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="65,25 60,34 70,34" fill="#0D9488"/>
+          <line x1="65" y1="72" x2="115" y2="72" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="115,72 106,67 106,77" fill="#0D9488"/>
+          <!-- Gravity -->
+          <line x1="200" y1="79" x2="200" y2="132" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="200,132 195,123 205,123" fill="#2563EB"/>
+          <text x="50" y="25" text-anchor="end" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">R_t</text>
+          <text x="125" y="62" text-anchor="start" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">R_r</text>
+          <text x="215" y="130" text-anchor="start" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">Mg</text>
+          <text x="65" y="100" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">Hinge O</text>
+          <text x="200" y="55" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">COM (L/2)</text>
+        </svg>
+        <div class="svg-caption">Hinged uniform rod released from horizontal: hinge exerts reaction components R_t and R_r.</div>
+      </div>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="8">
+      <span class="badge badge-hi">अवधारणा 7 • हिन्दी</span>
+      <h3>स्थिर घूर्णन अक्ष के साथ दृढ़ पिंडों की गतिकी</h3>
+      <p>जब कोई दृढ़ पिंड \(I\) जड़त्व आघूर्ण के साथ एक स्थिर अक्ष (मान लें \(z\)-अक्ष) के परितः घूर्णन करने के लिए बाध्य होता है, तो प्रत्येक कण अक्ष पर केंद्रित वृत्त में समान कोणीय वेग \(\omega\) तथा कोणीय त्वरण \(\alpha\) से गति करता है:</p>
+      <div class="formula-box">
+        \[\tau_{\mathrm{ext},z} = I \alpha, \qquad K_{\mathrm{rot}} = \frac{1}{2}I\omega^2, \qquad W = \int \tau_z\,d\theta, \qquad P = \tau_z \omega\]
+      </div>
+      <p><strong>कीलक (हिंज) प्रतिक्रियाएँ ज्ञात करना:</strong> यद्यपि कीलक बल कीलक अक्ष के परितः शून्य बल आघूर्ण उत्पन्न करता है, फिर भी यह सामान्यतः अशून्य होता है! कीलक प्रतिक्रिया के त्रिज्य (\(R_r\)) और स्पर्शरेखीय (\(R_t\)) घटकों को ज्ञात करने के लिए, पिंड के द्रव्यमान केंद्र पर न्यूटन का द्वितीय नियम लागू करें:</p>
+      <div class="formula-box">
+        \[\sum F_r = M a_{\mathrm{cm},r} = M \omega^2 r_{\mathrm{cm}}, \qquad \sum F_t = M a_{\mathrm{cm},t} = M \alpha r_{\mathrm{cm}}\]
+      </div>
+      <p>जहाँ \(r_{\mathrm{cm}}\) कीलक अक्ष से द्रव्यमान केंद्र की दूरी है।</p>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="60" y="65" width="280" height="14" rx="3" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="65" cy="72" r="7" fill="#DC2626"/>
+          <circle cx="200" cy="72" r="4" fill="#2563EB"/>
+          <line x1="65" y1="72" x2="65" y2="25" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="65,25 60,34 70,34" fill="#0D9488"/>
+          <line x1="65" y1="72" x2="115" y2="72" stroke="#0D9488" stroke-width="2.5"/>
+          <polygon points="115,72 106,67 106,77" fill="#0D9488"/>
+          <line x1="200" y1="79" x2="200" y2="132" stroke="#2563EB" stroke-width="2.5"/>
+          <polygon points="200,132 195,123 205,123" fill="#2563EB"/>
+          <text x="50" y="25" text-anchor="end" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">R_t</text>
+          <text x="125" y="62" text-anchor="start" font-family="sans-serif" font-size="13" fill="#0D9488" font-weight="bold">R_r</text>
+          <text x="215" y="130" text-anchor="start" font-family="sans-serif" font-size="13" fill="#2563EB" font-weight="bold">Mg</text>
+          <text x="65" y="100" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">कीलक O</text>
+          <text x="200" y="55" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563EB" font-weight="bold">COM (L/2)</text>
+        </svg>
+        <div class="svg-caption">क्षैतिज स्थिति से छोड़ी गई कीलकित एकसमान छड़: कीलक प्रतिक्रिया घटक R_t तथा R_r आरोपित करता है।</div>
+      </div>
+    </div>
+
+    <!-- Worked Examples 4 and 5 -->
+    <h3>Worked Examples (Section 3) / हल किए गए उदाहरण (अनुभाग 3)</h3>
+
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="english">
+      <span class="badge badge-ex">Worked Example 4 • English</span>
+      <h4>Hinge Reaction on a Uniform Rod Released from Horizontal</h4>
+      <p><strong>Problem:</strong> A uniform rod of mass \(M = 3\,\mathrm{kg}\) and length \(L = 1.2\,\mathrm{m}\) is smoothly hinged at one end \(O\) and released from rest in a horizontal position. Taking \(g = 10\,\mathrm{m/s^2}\), find (a) the angular acceleration and hinge reaction just after release, and (b) the angular speed and hinge reaction when the rod becomes vertical.</p>
+      <p><strong>Solution:</strong></p>
+      <p><strong>(a) Just after release:</strong> \(\omega = 0\), so radial acceleration \(a_{\mathrm{cm},r} = 0\), which gives \(R_r = 0\). Taking torque about \(O\) (\(I_O = \frac{1}{3}ML^2\)):</p>
+      \[Mg\frac{L}{2} = \left(\frac{1}{3}ML^2\right)\alpha \implies \alpha = \frac{3g}{2L} = \frac{3 \times 10}{2 \times 1.2} = 12.5\,\mathrm{rad/s^2}\]
+      <p>The downward tangential acceleration of the COM is \(a_{\mathrm{cm},t} = \alpha\frac{L}{2} = \frac{3g}{4} = 7.5\,\mathrm{m/s^2}\). Applying \(Mg - R_t = M a_{\mathrm{cm},t}\):</p>
+      \[R_t = Mg - \frac{3}{4}Mg = \frac{Mg}{4} = \frac{3 \times 10}{4} = 7.5\,\mathrm{N}\;\text{(upwards)}\]
+      <p><strong>(b) When the rod is vertical:</strong> Torque about \(O\) is zero, so \(\alpha = 0\) and \(R_t = 0\). By conservation of mechanical energy as the COM drops by \(L/2\):</p>
+      \[\frac{1}{2}\left(\frac{1}{3}ML^2\right)\omega^2 = Mg\frac{L}{2} \implies \omega^2 = \frac{3g}{L} = \frac{30}{1.2} = 25\,\mathrm{rad^2/s^2} \implies \omega = 5\,\mathrm{rad/s}\]
+      <p>At the lowest position, the upward hinge force \(R_r\) provides the centripetal acceleration:</p>
+      \[R_r - Mg = M\omega^2\frac{L}{2} = M\left(\frac{3g}{L}\right)\frac{L}{2} = 1.5 Mg \implies R_r = 2.5 Mg = 2.5 \times 3 \times 10 = 75\,\mathrm{N}\;\text{(upwards)}\]
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e4" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-ex">हल किया गया उदाहरण 4 • हिन्दी</span>
+      <h4>क्षैतिज से छोड़ी गई एकसमान छड़ पर कीलक प्रतिक्रिया</h4>
+      <p><strong>प्रश्न:</strong> \(M = 3\,\mathrm{kg}\) द्रव्यमान तथा \(L = 1.2\,\mathrm{m}\) लंबाई की एक एकसमान छड़ एक सिरे \(O\) पर चिकनी कीलक द्वारा जुड़ी है और क्षैतिज स्थिति में विरामावस्था से छोड़ी जाती है। \(g = 10\,\mathrm{m/s^2}\) लेते हुए ज्ञात कीजिए: (a) छोड़ने के तुरंत बाद कोणीय त्वरण और कीलक प्रतिक्रिया, तथा (b) जब छड़ ऊर्ध्वाधर हो जाए तब कोणीय चाल और कीलक प्रतिक्रिया।</p>
+      <p><strong>हल:</strong></p>
+      <p><strong>(a) छोड़ने के तुरंत बाद:</strong> \(\omega = 0\), अतः त्रिज्य त्वरण \(a_{\mathrm{cm},r} = 0\), जिससे \(R_r = 0\)। \(O\) के परितः बल आघूर्ण लेने पर (\(I_O = \frac{1}{3}ML^2\)):</p>
+      \[Mg\frac{L}{2} = \left(\frac{1}{3}ML^2\right)\alpha \implies \alpha = \frac{3g}{2L} = \frac{3 \times 10}{2 \times 1.2} = 12.5\,\mathrm{rad/s^2}\]
+      <p>द्रव्यमान केंद्र का नीचे की ओर स्पर्शरेखीय त्वरण \(a_{\mathrm{cm},t} = \alpha\frac{L}{2} = \frac{3g}{4} = 7.5\,\mathrm{m/s^2}\) है। \(Mg - R_t = M a_{\mathrm{cm},t}\) लागू करने पर:</p>
+      \[R_t = Mg - \frac{3}{4}Mg = \frac{Mg}{4} = \frac{3 \times 10}{4} = 7.5\,\mathrm{N}\]
+      <p>अतः \(R_t = 7.5\,\mathrm{N}\) ऊर्ध्वाधर ऊपर की ओर कार्य करता है।</p>
+      <p><strong>(b) जब छड़ ऊर्ध्वाधर होती है:</strong> \(O\) के परितः बल आघूर्ण शून्य है, अतः \(\alpha = 0\) तथा \(R_t = 0\)। यांत्रिक ऊर्जा संरक्षण से, जब द्रव्यमान केंद्र \(L/2\) नीचे आता है:</p>
+      \[\frac{1}{2}\left(\frac{1}{3}ML^2\right)\omega^2 = Mg\frac{L}{2} \implies \omega^2 = \frac{3g}{L} = \frac{30}{1.2} = 25\,\mathrm{rad^2/s^2} \implies \omega = 5\,\mathrm{rad/s}\]
+      <p>निम्नतम स्थिति पर, ऊपर की ओर लगने वाला कीलक बल \(R_r\) अभिकेंद्रीय त्वरण प्रदान करता है:</p>
+      \[R_r - Mg = M\omega^2\frac{L}{2} = M\left(\frac{3g}{L}\right)\frac{L}{2} = 1.5 Mg \implies R_r = 2.5 Mg = 2.5 \times 3 \times 10 = 75\,\mathrm{N}\]
+      <p>अतः \(R_r = 75\,\mathrm{N}\) ऊपर की ओर कार्य करता है।</p>
+    </div>
+
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="english">
+      <span class="badge badge-ex">Worked Example 5 • English</span>
+      <h4>Conservation of Angular Momentum on a Rotating Turntable</h4>
+      <p><strong>Problem:</strong> A uniform circular disc of mass \(M = 4\,\mathrm{kg}\) and radius \(R = 0.5\,\mathrm{m}\) rotates freely about a fixed vertical frictionless axis through its centre with angular speed \(\omega_0 = 6\,\mathrm{rad/s}\). A small block of mass \(m = 1\,\mathrm{kg}\) is gently placed onto the disc at a distance \(r = 0.4\,\mathrm{m}\) from the centre and soon rotates together with the disc without slipping. Find the final angular speed \(\omega_f\) and the loss in kinetic energy.</p>
+      <p><strong>Solution:</strong></p>
+      <p>About the vertical rotation axis, friction between the block and disc is an internal torque, and all external forces (gravity, normal reaction from axle) pass through or parallel to the axis, producing zero torque about it. Hence \(L_z\) is conserved.</p>
+      <p>Initial MI of the disc: \(I_i = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\cdot m^2}\).</p>
+      <p>Final MI of (disc + block): \(I_f = I_i + mr^2 = 0.5 + 1(0.4)^2 = 0.66\,\mathrm{kg\cdot m^2}\).</p>
+      <p>By conservation of angular momentum (\(I_i \omega_0 = I_f \omega_f\)):</p>
+      \[\omega_f = \frac{0.5 \times 6}{0.66} = \frac{3}{0.66} = \frac{50}{11}\,\mathrm{rad/s} \approx 4.55\,\mathrm{rad/s}\]
+      <p>Loss in kinetic energy (dissipated by kinetic friction during initial slipping):</p>
+      \[\Delta K = \frac{1}{2}I_i \omega_0^2 - \frac{1}{2}I_f \omega_f^2 = \frac{1}{2}(0.5)(36) - \frac{1}{2}(0.66)\left(\frac{50}{11}\right)^2 = 9 - \frac{75}{11} = \frac{24}{11}\,\mathrm{J} \approx 2.18\,\mathrm{J}\]
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e5" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-ex">हल किया गया उदाहरण 5 • हिन्दी</span>
+      <h4>घूमती हुई चकती पर कोणीय संवेग संरक्षण</h4>
+      <p><strong>प्रश्न:</strong> \(M = 4\,\mathrm{kg}\) द्रव्यमान और \(R = 0.5\,\mathrm{m}\) त्रिज्या की एक एकसमान वृत्ताकार चकती अपने केंद्र से गुजरने वाले स्थिर ऊर्ध्वाधर घर्षणरहित अक्ष के परितः \(\omega_0 = 6\,\mathrm{rad/s}\) की कोणीय चाल से स्वतंत्र रूप से घूम रही है। \(m = 1\,\mathrm{kg}\) द्रव्यमान का एक छोटा गुटका धीरे से चकती पर केंद्र से \(r = 0.4\,\mathrm{m}\) की दूरी पर रखा जाता है और शीघ्र ही बिना फिसले चकती के साथ घूमने लगता है। अंतिम कोणीय चाल \(\omega_f\) तथा गतिज ऊर्जा में हानि ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>ऊर्ध्वाधर घूर्णन अक्ष के परितः, गुटके और चकती के बीच घर्षण एक आंतरिक बल आघूर्ण है, तथा सभी बाह्य बल (गुरुत्वाकर्षण, धुरी से अभिलंब प्रतिक्रिया) अक्ष से गुजरते हैं या उसके समानांतर हैं, जिससे अक्ष के परितः शून्य बल आघूर्ण उत्पन्न होता है। अतः \(L_z\) संरक्षित रहता है।</p>
+      <p>चकती का प्रारंभिक जड़त्व आघूर्ण: \(I_i = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\cdot m^2}\)।</p>
+      <p>(चकती + गुटका) का अंतिम जड़त्व आघूर्ण: \(I_f = I_i + mr^2 = 0.5 + 1(0.4)^2 = 0.66\,\mathrm{kg\cdot m^2}\)।</p>
+      <p>कोणीय संवेग संरक्षण से (\(I_i \omega_0 = I_f \omega_f\)):</p>
+      \[\omega_f = \frac{0.5 \times 6}{0.66} = \frac{3}{0.66} = \frac{50}{11}\,\mathrm{rad/s} \approx 4.55\,\mathrm{rad/s}\]
+      <p>गतिज ऊर्जा में हानि (प्रारंभिक फिसलन के दौरान गतिक घर्षण द्वारा क्षयित):</p>
+      \[\Delta K = \frac{1}{2}I_i \omega_0^2 - \frac{1}{2}I_f \omega_f^2 = \frac{1}{2}(0.5)(36) - \frac{1}{2}(0.66)\left(\frac{50}{11}\right)^2 = 9 - \frac{75}{11} = \frac{24}{11}\,\mathrm{J} \approx 2.18\,\mathrm{J}\]
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: ROLLING, EQUILIBRIUM & RIGID BODY COLLISIONS ==================== -->
+  <section>
+    <h2>Section 4: Rolling Motion, Equilibrium, and Point-Mass–Rigid-Body Collisions</h2>
+    <h2>अनुभाग 4: लोटनी गति, संतुलन तथा बिंदु-द्रव्यमान–दृढ़-पिंड संघट्ट</h2>
+
+    <!-- Concept 8: Rolling without slipping -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="english" data-syllabus-items="9">
+      <span class="badge badge-en">Concept 8 • English</span>
+      <h3>Rolling Without Slipping of Rings, Cylinders, and Spheres</h3>
+      <p>For a symmetric body of radius \(R\) rolling without slipping (pure rolling) on a stationary surface, the instantaneous velocity of the point of contact \(P\) is zero:</p>
+      <div class="formula-box">
+        \[v_{\mathrm{cm}} = \omega R, \qquad a_{\mathrm{cm}} = \alpha R\]
+      </div>
+      <p>If the surface itself moves with velocity \(v_s\) and acceleration \(a_s\), the no-slip conditions become \(v_{\mathrm{cm}} - \omega R = v_s\) and \(a_{\mathrm{cm}} - \alpha R = a_s\). Because the contact point \(P\) is instantaneously at rest on a stationary surface, static friction \(f_s\) does <strong>zero work</strong>, and mechanical energy is conserved during pure rolling on a fixed surface.</p>
+      <p><strong>Total Kinetic Energy:</strong></p>
+      <div class="formula-box">
+        \[K = \frac{1}{2}M v_{\mathrm{cm}}^2 + \frac{1}{2}I_{\mathrm{cm}}\omega^2 = \frac{1}{2}M v_{\mathrm{cm}}^2 \left(1 + \frac{k^2}{R^2}\right)\]
+      </div>
+      <p><strong>Pure Rolling on an Inclined Plane (angle \(\theta\)):</strong> Using \(Mg\sin\theta - f_s = M a_{\mathrm{cm}}\) and \(f_s R = I_{\mathrm{cm}}\alpha = (Mk^2)(a_{\mathrm{cm}}/R)\):</p>
+      <div class="formula-box">
+        \[a_{\mathrm{cm}} = \frac{g\sin\theta}{1 + k^2/R^2}, \qquad f_s = \frac{Mg\sin\theta}{1 + R^2/k^2}, \qquad \mu_{s,\min} = \frac{\tan\theta}{1 + R^2/k^2}\]
+      </div>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,165 400,165 40,55" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+          <circle cx="170" cy="70" r="34" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="170" cy="70" r="3" fill="#1E293B"/>
+          <!-- Mg sin theta -->
+          <line x1="170" y1="70" x2="225" y2="87" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="225,87 215,89 218,80" fill="#DC2626"/>
+          <!-- Normal N -->
+          <line x1="160" y1="102" x2="175" y2="53" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="175,53 168,60 177,63" fill="#0D9488"/>
+          <!-- Static friction fs up the incline -->
+          <line x1="160" y1="102" x2="120" y2="90" stroke="#D97706" stroke-width="2.5"/>
+          <polygon points="120,90 130,88 127,97" fill="#D97706"/>
+          <text x="235" y="92" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">Mg sin θ</text>
+          <text x="182" y="48" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">N</text>
+          <text x="108" y="85" font-family="sans-serif" font-size="12" fill="#D97706" font-weight="bold">f_s</text>
+          <text x="330" y="156" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">θ</text>
+        </svg>
+        <div class="svg-caption">Pure rolling down an incline: static friction f_s provides the torque about the COM.</div>
+      </div>
+
+      <p>Notice that for a ring/hollow cylinder (\(k^2/R^2 = 1\)), \(a_{\mathrm{cm}} = \frac{1}{2}g\sin\theta\); for a disc/solid cylinder (\(k^2/R^2 = 1/2\)), \(a_{\mathrm{cm}} = \frac{2}{3}g\sin\theta\); and for a solid sphere (\(k^2/R^2 = 2/5\)), \(a_{\mathrm{cm}} = \frac{5}{7}g\sin\theta\). Thus, released from the same height, the solid sphere reaches the bottom first, regardless of mass or radius!</p>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="9">
+      <span class="badge badge-hi">अवधारणा 8 • हिन्दी</span>
+      <h3>वलय, बेलन और गोले की बिना फिसले लोटनी गति</h3>
+      <p>स्थिर सतह पर बिना फिसले लोटनी गति (शुद्ध लोटनी गति) करते हुए \(R\) त्रिज्या के सममित पिंड के लिए, संपर्क बिंदु \(P\) का तात्क्षणिक वेग शून्य होता है:</p>
+      <div class="formula-box">
+        \[v_{\mathrm{cm}} = \omega R, \qquad a_{\mathrm{cm}} = \alpha R\]
+      </div>
+      <p>यदि सतह स्वयं वेग \(v_s\) और त्वरण \(a_s\) से गतिशील है, तो बिना फिसलने की शर्तें \(v_{\mathrm{cm}} - \omega R = v_s\) तथा \(a_{\mathrm{cm}} - \alpha R = a_s\) हो जाती हैं। चूँकि स्थिर सतह पर संपर्क बिंदु \(P\) तात्क्षणिक रूप से विराम में होता है, स्थैतिक घर्षण \(f_s\) द्वारा किया गया कार्य <strong>शून्य</strong> होता है, और स्थिर सतह पर शुद्ध लोटनी गति के दौरान यांत्रिक ऊर्जा संरक्षित रहती है।</p>
+      <p><strong>कुल गतिज ऊर्जा:</strong></p>
+      <div class="formula-box">
+        \[K = \frac{1}{2}M v_{\mathrm{cm}}^2 + \frac{1}{2}I_{\mathrm{cm}}\omega^2 = \frac{1}{2}M v_{\mathrm{cm}}^2 \left(1 + \frac{k^2}{R^2}\right)\]
+      </div>
+      <p><strong>आनत तल (कोण \(\theta\)) पर शुद्ध लोटनी गति:</strong> \(Mg\sin\theta - f_s = M a_{\mathrm{cm}}\) तथा \(f_s R = I_{\mathrm{cm}}\alpha = (Mk^2)(a_{\mathrm{cm}}/R)\) का उपयोग करने पर:</p>
+      <div class="formula-box">
+        \[a_{\mathrm{cm}} = \frac{g\sin\theta}{1 + k^2/R^2}, \qquad f_s = \frac{Mg\sin\theta}{1 + R^2/k^2}, \qquad \mu_{s,\min} = \frac{\tan\theta}{1 + R^2/k^2}\]
+      </div>
+
+      <div class="svg-wrapper">
+        <svg viewBox="0 0 460 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,165 400,165 40,55" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+          <circle cx="170" cy="70" r="34" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+          <circle cx="170" cy="70" r="3" fill="#1E293B"/>
+          <line x1="170" y1="70" x2="225" y2="87" stroke="#DC2626" stroke-width="2"/>
+          <polygon points="225,87 215,89 218,80" fill="#DC2626"/>
+          <line x1="160" y1="102" x2="175" y2="53" stroke="#0D9488" stroke-width="2"/>
+          <polygon points="175,53 168,60 177,63" fill="#0D9488"/>
+          <line x1="160" y1="102" x2="120" y2="90" stroke="#D97706" stroke-width="2.5"/>
+          <polygon points="120,90 130,88 127,97" fill="#D97706"/>
+          <text x="235" y="92" font-family="sans-serif" font-size="12" fill="#DC2626" font-weight="bold">Mg sin θ</text>
+          <text x="182" y="48" font-family="sans-serif" font-size="12" fill="#0D9488" font-weight="bold">N</text>
+          <text x="108" y="85" font-family="sans-serif" font-size="12" fill="#D97706" font-weight="bold">f_s</text>
+          <text x="330" y="156" font-family="sans-serif" font-size="13" fill="#1E293B" font-weight="bold">θ</text>
+        </svg>
+        <div class="svg-caption">आनत तल पर शुद्ध लोटनी गति: स्थैतिक घर्षण f_s द्रव्यमान केंद्र के परितः बल आघूर्ण प्रदान करता है।</div>
+      </div>
+
+      <p>ध्यान दें कि वलय/खोखले बेलन (\(k^2/R^2 = 1\)) के लिए \(a_{\mathrm{cm}} = \frac{1}{2}g\sin\theta\); चकती/ठोस बेलन (\(k^2/R^2 = 1/2\)) के लिए \(a_{\mathrm{cm}} = \frac{2}{3}g\sin\theta\); तथा ठोस गोले (\(k^2/R^2 = 2/5\)) के लिए \(a_{\mathrm{cm}} = \frac{5}{7}g\sin\theta\) होता है। अतः समान ऊँचाई से छोड़ने पर, द्रव्यमान या त्रिज्या से स्वतंत्र होकर, ठोस गोला सबसे पहले तल पर पहुँचता है!</p>
+    </div>
+
+    <!-- Concept 9: Equilibrium of Rigid Bodies -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="english" data-syllabus-items="10">
+      <span class="badge badge-en">Concept 9 • English</span>
+      <h3>Equilibrium of Rigid Bodies</h3>
+      <p>A rigid body is in <strong>mechanical equilibrium</strong> when both its linear momentum and angular momentum are constant in time. For <strong>static equilibrium</strong> (body at rest), two independent vector conditions must hold simultaneously:</p>
+      <div class="formula-box">
+        \[\sum \vec{F}_{\mathrm{ext}} = \vec{0} \quad (\text{translational equilibrium}), \qquad \sum \vec{\tau}_{\mathrm{ext},O} = \vec{0} \quad (\text{rotational equilibrium})\]
+      </div>
+      <p><strong>Key Theorem:</strong> If \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\), then the net external torque is independent of the choice of reference point \(O\). Therefore, you should always choose \(O\) at a point where unknown forces (such as hinge reactions or friction) intersect, eliminating them from the torque equation.</p>
+      <p><strong>Toppling vs. Sliding:</strong> When a horizontal force \(F\) is applied at height \(h\) on a uniform block of width \(b\) and mass \(M\), the normal reaction \(N = Mg\) shifts toward the leading edge by \(x = F h / (Mg)\). Toppling begins when \(x\) reaches \(b/2\), i.e., \(F_{\mathrm{topple}} = \frac{Mgb}{2h}\). Comparing this with \(F_{\mathrm{slide}} = \mu_s Mg\) determines whether the block slides or topples first.</p>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="10">
+      <span class="badge badge-hi">अवधारणा 9 • हिन्दी</span>
+      <h3>दृढ़ पिंडों का संतुलन</h3>
+      <p>कोई दृढ़ पिंड <strong>यांत्रिक संतुलन</strong> में तब होता है जब उसका रैखिक संवेग और कोणीय संवेग दोनों समय के साथ नियत रहें। <strong>स्थैतिक संतुलन</strong> (पिंड विराम में) के लिए दो स्वतंत्र सदिश शर्तें एक साथ पूरी होनी चाहिए:</p>
+      <div class="formula-box">
+        \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\) (स्थानांतरण संतुलन), &emsp; \(\sum \vec{\tau}_{\mathrm{ext},O} = \vec{0}\) (घूर्णी संतुलन)
+      </div>
+      <p><strong>मुख्य प्रमेय:</strong> यदि \(\sum \vec{F}_{\mathrm{ext}} = \vec{0}\) है, तो कुल बाह्य बल आघूर्ण संदर्भ बिंदु \(O\) के चयन से स्वतंत्र होता है। अतः आपको सदैव \(O\) को ऐसे बिंदु पर चुनना चाहिए जहाँ अज्ञात बल (जैसे कीलक प्रतिक्रियाएँ या घर्षण) प्रतिच्छेद करते हों, ताकि वे बल आघूर्ण समीकरण से हट जाएँ।</p>
+      <p><strong>पलटना बनाम फिसलना:</strong> जब \(b\) चौड़ाई और \(M\) द्रव्यमान के एकसमान गुटके पर \(h\) ऊँचाई पर क्षैतिज बल \(F\) लगाया जाता है, तो अभिलंब प्रतिक्रिया \(N = Mg\) अग्रिम किनारे की ओर \(x = F h / (Mg)\) विस्थापित हो जाती है। पलटना तब प्रारंभ होता है जब \(x = b/2\) पर पहुँच जाए, अर्थात \(F_{\mathrm{topple}} = \frac{Mgb}{2h}\)। इसकी तुलना \(F_{\mathrm{slide}} = \mu_s Mg\) से करने पर यह निर्धारित होता है कि गुटका पहले फिसलेगा या पलटेगा।</p>
+    </div>
+
+    <!-- Concept 10: Collision of Point Masses with Rigid Bodies -->
+    <div class="lang-block lang-en" data-tutorial-kind="concept" data-tutorial-id="c10" data-tutorial-language="english" data-syllabus-items="11">
+      <span class="badge badge-en">Concept 10 • English</span>
+      <h3>Collision of Point Masses with Rigid Bodies</h3>
+      <p>When a point mass \(m\) collides with a rigid body, the analysis depends critically on whether the rigid body is <strong>free</strong> or <strong>hinged</strong>:</p>
+      <ol>
+        <li><strong>Free Rigid Body:</strong> There is no external impulse on the (point mass + rigid body) system. Both <em>linear momentum</em> (\(\vec{P}_{\mathrm{sys}}\)) and <em>angular momentum</em> about any fixed point (or the system COM) are conserved.</li>
+        <li><strong>Hinged Rigid Body:</strong> The hinge exerts an unknown impulsive reaction \(\vec{J}_{\mathrm{hinge}}\) during impact. Hence linear momentum of the system is generally <em>not</em> conserved! However, since \(\vec{J}_{\mathrm{hinge}}\) passes through the hinge axis, it produces zero angular impulse about the hinge. Therefore, <strong>angular momentum of (point mass + rigid body) about the hinge axis is conserved</strong>.</li>
+      </ol>
+      <p><strong>Coefficient of Restitution Condition:</strong> Along the common normal \(\hat{n}\) at the contact point \(P\), the restitution equation relates the <em>velocity of the contact point \(P\) of the rigid body</em> (\(\vec{v}_P = \vec{v}_{\mathrm{cm}} + \vec{\omega} \times \vec{r}_{P/\mathrm{cm}}\), or \(\vec{\omega} \times \vec{r}_P\) if hinged) to the point mass velocity:</p>
+      <div class="formula-box">
+        \[e = \frac{(\vec{v}_{P,\mathrm{body}} - \vec{v}_{\mathrm{mass}})\cdot \hat{n}}{(\vec{u}_{\mathrm{mass}} - \vec{u}_{P,\mathrm{body}})\cdot \hat{n}}\]
+      </div>
+      <p><strong>Centre of Percussion:</strong> If a hinged uniform rod of length \(L\) is struck perpendicularly at distance \(x = \frac{2}{3}L\) from the hinge, the impulsive hinge reaction vanishes (\(\vec{J}_{\mathrm{hinge}} = \vec{0}\)).</p>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-kind="concept" data-tutorial-id="c10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="11">
+      <span class="badge badge-hi">अवधारणा 10 • हिन्दी</span>
+      <h3>बिंदु द्रव्यमानों का दृढ़ पिंडों से संघट्ट</h3>
+      <p>जब कोई बिंदु द्रव्यमान \(m\) किसी दृढ़ पिंड से टकराता है, तो विश्लेषण इस बात पर निर्भर करता है कि दृढ़ पिंड <strong>स्वतंत्र</strong> है या <strong>कीलकित (हिंजित)</strong>:</p>
+      <ol>
+        <li><strong>स्वतंत्र दृढ़ पिंड:</strong> (बिंदु द्रव्यमान + दृढ़ पिंड) निकाय पर कोई बाह्य आवेग नहीं होता। अतः किसी भी स्थिर बिंदु (या निकाय के द्रव्यमान केंद्र) के परितः <em>रैखिक संवेग</em> (\(\vec{P}_{\mathrm{sys}}\)) और <em>कोणीय संवेग</em> दोनों संरक्षित रहते हैं।</li>
+        <li><strong>कीलकित दृढ़ पिंड:</strong> संघट्ट के दौरान कीलक एक अज्ञात आवेगी प्रतिक्रिया \(\vec{J}_{\mathrm{hinge}}\) लगाता है। अतः निकाय का रैखिक संवेग सामान्यतः संरक्षित <em>नहीं</em> रहता! किंतु चूँकि \(\vec{J}_{\mathrm{hinge}}\) कीलक अक्ष से गुजरता है, यह कीलक के परितः शून्य कोणीय आवेग उत्पन्न करता है। अतः <strong>कीलक अक्ष के परितः (बिंदु द्रव्यमान + दृढ़ पिंड) का कोणीय संवेग संरक्षित रहता है</strong>।</li>
+      </ol>
+      <p><strong>प्रत्यावस्थान गुणांक की शर्त:</strong> संपर्क बिंदु \(P\) पर उभयनिष्ठ अभिलंब \(\hat{n}\) के अनुदिश, प्रत्यावस्थान समीकरण <em>दृढ़ पिंड के संपर्क बिंदु \(P\) के वेग</em> (\(\vec{v}_P = \vec{v}_{\mathrm{cm}} + \vec{\omega} \times \vec{r}_{P/\mathrm{cm}}\), या कीलकित होने पर \(\vec{\omega} \times \vec{r}_P\)) को बिंदु द्रव्यमान के वेग से जोड़ता है:</p>
+      <div class="formula-box">
+        \[e = \frac{(\vec{v}_{P,\mathrm{body}} - \vec{v}_{\mathrm{mass}})\cdot \hat{n}}{(\vec{u}_{\mathrm{mass}} - \vec{u}_{P,\mathrm{body}})\cdot \hat{n}}\]
+      </div>
+      <p><strong>आघात केंद्र:</strong> यदि \(L\) लंबाई की कीलकित एकसमान छड़ पर कीलक से \(x = \frac{2}{3}L\) दूरी पर लंबवत प्रहार किया जाए, तो आवेगी कीलक प्रतिक्रिया शून्य हो जाती है (\(\vec{J}_{\mathrm{hinge}} = \vec{0}\))।</p>
+    </div>
+
+    <!-- Worked Examples 6 and 7 -->
+    <h3>Worked Examples (Section 4) / हल किए गए उदाहरण (अनुभाग 4)</h3>
+
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="english">
+      <span class="badge badge-ex">Worked Example 6 • English</span>
+      <h4>Transition from Pure Sliding to Pure Rolling</h4>
+      <p><strong>Problem:</strong> A uniform solid sphere of mass \(M = 2\,\mathrm{kg}\) and radius \(R = 0.2\,\mathrm{m}\) is projected along a rough horizontal floor with an initial linear speed \(v_0 = 7\,\mathrm{m/s}\) and zero initial angular speed (\(\omega_0 = 0\)). If the coefficient of kinetic friction is \(\mu_k = 0.2\) and \(g = 10\,\mathrm{m/s^2}\), find (a) the time \(t_0\) when pure rolling begins, and (b) the speed of the sphere's COM at \(t = t_0\).</p>
+      <p><strong>Solution:</strong></p>
+      <p>While the sphere slips (\(v > \omega R\)), kinetic friction \(f_k = \mu_k Mg\) acts backwards, decelerating the COM and producing a forward angular acceleration about the COM:</p>
+      \[a_{\mathrm{cm}} = -\mu_k g = -2\,\mathrm{m/s^2}, \qquad \alpha = \frac{f_k R}{I_{\mathrm{cm}}} = \frac{\mu_k Mg R}{\frac{2}{5}MR^2} = \frac{5\mu_k g}{2R} = \frac{5 \times 0.2 \times 10}{2 \times 0.2} = 25\,\mathrm{rad/s^2}\]
+      <p>At time \(t\), \(v(t) = v_0 - \mu_k g t = 7 - 2t\), and \(\omega(t) = \alpha t = 25t\).</p>
+      <p>Pure rolling begins at \(t = t_0\) when \(v(t_0) = \omega(t_0) R\):</p>
+      \[7 - 2t_0 = (25 t_0)(0.2) = 5t_0 \implies 7t_0 = 7 \implies t_0 = 1\,\mathrm{s}\]
+      <p>The COM speed when pure rolling begins is:</p>
+      \[v(t_0) = 7 - 2(1) = 5\,\mathrm{m/s}\]
+      <p><em>Alternative Check via Angular Momentum:</em> About any point on the floor, friction passes through the point, so \(L_P\) is conserved: \(M v_0 R = M v R + \frac{2}{5}MR^2 (v/R) = \frac{7}{5}MvR \implies v = \frac{5}{7}v_0 = 5\,\mathrm{m/s}\), independent of \(\mu_k\)!</p>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e6" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-ex">हल किया गया उदाहरण 6 • हिन्दी</span>
+      <h4>शुद्ध फिसलन से शुद्ध लोटनी गति में संक्रमण</h4>
+      <p><strong>प्रश्न:</strong> \(M = 2\,\mathrm{kg}\) द्रव्यमान और \(R = 0.2\,\mathrm{m}\) त्रिज्या का एक एकसमान ठोस गोला एक खुरदुरे क्षैतिज फर्श पर \(v_0 = 7\,\mathrm{m/s}\) की प्रारंभिक रैखिक चाल तथा शून्य प्रारंभिक कोणीय चाल (\(\omega_0 = 0\)) से प्रक्षेपित किया जाता है। यदि गतिक घर्षण गुणांक \(\mu_k = 0.2\) तथा \(g = 10\,\mathrm{m/s^2}\) है, तो ज्ञात कीजिए: (a) वह समय \(t_0\) जब शुद्ध लोटनी गति प्रारंभ होती है, तथा (b) \(t = t_0\) पर गोले के द्रव्यमान केंद्र की चाल।</p>
+      <p><strong>हल:</strong></p>
+      <p>जब तक गोला फिसलता है (\(v > \omega R\)), गतिक घर्षण \(f_k = \mu_k Mg\) पीछे की ओर कार्य करता है, जो द्रव्यमान केंद्र को मंदित करता है और द्रव्यमान केंद्र के परितः अग्र कोणीय त्वरण उत्पन्न करता है:</p>
+      \[a_{\mathrm{cm}} = -\mu_k g = -2\,\mathrm{m/s^2}, \qquad \alpha = \frac{f_k R}{I_{\mathrm{cm}}} = \frac{\mu_k Mg R}{\frac{2}{5}MR^2} = \frac{5\mu_k g}{2R} = \frac{5 \times 0.2 \times 10}{2 \times 0.2} = 25\,\mathrm{rad/s^2}\]
+      <p>समय \(t\) पर, \(v(t) = v_0 - \mu_k g t = 7 - 2t\), तथा \(\omega(t) = \alpha t = 25t\)।</p>
+      <p>शुद्ध लोटनी गति \(t = t_0\) पर प्रारंभ होती है जब \(v(t_0) = \omega(t_0) R\):</p>
+      \[7 - 2t_0 = (25 t_0)(0.2) = 5t_0 \implies 7t_0 = 7 \implies t_0 = 1\,\mathrm{s}\]
+      <p>शुद्ध लोटनी गति प्रारंभ होने पर द्रव्यमान केंद्र की चाल:</p>
+      \[v(t_0) = 7 - 2(1) = 5\,\mathrm{m/s}\]
+      <p><em>कोणीय संवेग द्वारा वैकल्पिक जाँच:</em> फर्श पर किसी भी बिंदु के परितः घर्षण उसी बिंदु से गुजरता है, अतः \(L_P\) संरक्षित रहता है: \(M v_0 R = M v R + \frac{2}{5}MR^2 (v/R) = \frac{7}{5}MvR \implies v = \frac{5}{7}v_0 = 5\,\mathrm{m/s}\), जो \(\mu_k\) से स्वतंत्र है!</p>
+    </div>
+
+    <div class="example-card lang-en" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="english">
+      <span class="badge badge-ex">Worked Example 7 • English</span>
+      <h4>Elastic Collision of a Point Mass with a Hinged Uniform Rod</h4>
+      <p><strong>Problem:</strong> A uniform rod of mass \(M = 3\,\mathrm{kg}\) and length \(L = 1.0\,\mathrm{m}\) is hinged smoothly at its upper end \(O\) and hangs vertically at rest. A point mass \(m = 1\,\mathrm{kg}\) moving horizontally with speed \(u = 4\,\mathrm{m/s}\) strikes the lower end of the rod elastically (\(e = 1\)). Find the angular speed \(\omega\) of the rod and the velocity \(v\) of the point mass immediately after collision.</p>
+      <p><strong>Solution:</strong></p>
+      <p>About the hinge \(O\), the external impulsive hinge reaction produces zero torque. Hence angular momentum about \(O\) is conserved:</p>
+      \[m u L = m v L + I_O \omega\]
+      <p>Here \(I_O = \frac{1}{3}ML^2 = \frac{1}{3}(3)(1)^2 = 1\,\mathrm{kg\cdot m^2}\). Substituting \(m = 1\), \(u = 4\), \(L = 1\):</p>
+      \[4 = v + \omega \quad \text{--- (1)}\]
+      <p>For an elastic collision (\(e = 1\)) at the lower end (whose speed after impact is \(\omega L\)):</p>
+      \[e = \frac{\omega L - v}{u - 0} = 1 \implies \omega (1) - v = 4 \quad \text{--- (2)}\]
+      <p>Adding equations (1) and (2):</p>
+      \[2\omega = 8 \implies \omega = 4\,\mathrm{rad/s}, \qquad v = 4 - \omega = 0\,\mathrm{m/s}\]
+      <p>Thus, the point mass comes to rest instantaneously and the rod acquires an angular speed of \(4\,\mathrm{rad/s}\).</p>
+    </div>
+
+    <div class="example-card lang-hi" data-tutorial-kind="example" data-tutorial-id="e7" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-ex">हल किया गया उदाहरण 7 • हिन्दी</span>
+      <h4>कीलकित एकसमान छड़ के साथ बिंदु द्रव्यमान का प्रत्यास्थ संघट्ट</h4>
+      <p><strong>प्रश्न:</strong> \(M = 3\,\mathrm{kg}\) द्रव्यमान और \(L = 1.0\,\mathrm{m}\) लंबाई की एक एकसमान छड़ अपने ऊपरी सिरे \(O\) पर चिकनी कीलक से जुड़ी है और ऊर्ध्वाधर रूप से विराम में लटकी है। \(m = 1\,\mathrm{kg}\) द्रव्यमान का एक बिंदु कण \(u = 4\,\mathrm{m/s}\) की क्षैतिज चाल से छड़ के निचले सिरे से प्रत्यास्थ रूप से (\(e = 1\)) टकराता है। संघट्ट के तुरंत बाद छड़ की कोणीय चाल \(\omega\) तथा बिंदु द्रव्यमान का वेग \(v\) ज्ञात कीजिए।</p>
+      <p><strong>हल:</strong></p>
+      <p>कीलक \(O\) के परितः बाह्य आवेगी कीलक प्रतिक्रिया शून्य बल आघूर्ण उत्पन्न करती है। अतः \(O\) के परितः कोणीय संवेग संरक्षित रहता है:</p>
+      \[m u L = m v L + I_O \omega\]
+      <p>यहाँ \(I_O = \frac{1}{3}ML^2 = \frac{1}{3}(3)(1)^2 = 1\,\mathrm{kg\cdot m^2}\)। \(m = 1\), \(u = 4\), \(L = 1\) रखने पर:</p>
+      \[4 = v + \omega \quad \text{--- (1)}\]
+      <p>निचले सिरे पर प्रत्यास्थ संघट्ट (\(e = 1\)) के लिए (जहाँ संघट्ट के बाद सिरे की चाल \(\omega L\) है):</p>
+      \[e = \frac{\omega L - v}{u - 0} = 1 \implies \omega (1) - v = 4 \quad \text{--- (2)}\]
+      <p>समीकरण (1) और (2) को जोड़ने पर:</p>
+      \[2\omega = 8 \implies \omega = 4\,\mathrm{rad/s}, \qquad v = 4 - \omega = 0\,\mathrm{m/s}\]
+      <p>अतः बिंदु द्रव्यमान तात्क्षणिक रूप से विराम में आ जाता है और छड़ \(4\,\mathrm{rad/s}\) की कोणीय चाल प्राप्त करती है।</p>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: PRACTICE QUESTIONS ==================== -->
+  <section>
+    <h2>Section 5: JEE Advanced Practice Questions</h2>
+    <h2>अनुभाग 5: JEE Advanced अभ्यास प्रश्न</h2>
+    <p><em>Note: All questions below are original practice problems designed for JEE Advanced preparation. Response rules: Single-Correct (choose one option A–D); Multiple-Correct (one or more options among A–D may be correct); Numerical (give exact value or rounded to 2 decimal places as specified).</em></p>
+    <p><em>नोट: नीचे दिए गए सभी प्रश्न JEE Advanced की तैयारी के लिए मौलिक अभ्यास प्रश्न हैं। उत्तर नियम: एकल-सही (विकल्प A–D में से एक चुनें); बहु-सही (A–D में से एक या अधिक विकल्प सही हो सकते हैं); संख्यात्मक (निर्दिष्टानुसार सटीक मान या 2 दशमलव स्थानों तक मान दें)।</em></p>
+
+    <!-- Q1 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="badge badge-q">Question 1 (Single-Correct) • English</span>
+      <p>Two blocks of masses \(2\,\mathrm{kg}\) and \(3\,\mathrm{kg}\) are connected by a light spring and placed on a smooth horizontal surface. At \(t = 0\), the \(2\,\mathrm{kg}\) block is given a velocity \(5\,\mathrm{m/s}\) to the right while the \(3\,\mathrm{kg}\) block is at rest. What is the maximum kinetic energy of the \(3\,\mathrm{kg}\) block during subsequent motion?</p>
+      <ul class="options-list">
+        <li>(A) \(12\,\mathrm{J}\)</li>
+        <li>(B) \(16\,\mathrm{J}\)</li>
+        <li>(C) \(24\,\mathrm{J}\)</li>
+        <li>(D) \(25\,\mathrm{J}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(24\,\mathrm{J}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The velocity of the COM is \(v_{\mathrm{cm}} = \frac{2(5) + 3(0)}{2 + 3} = 2\,\mathrm{m/s}\), which remains constant. In the COM frame, the \(3\,\mathrm{kg}\) block initially moves to the left with speed \(u'_2 = 2\,\mathrm{m/s}\). At maximum forward velocity in the ground frame, the spring returns to its natural length after half an oscillation, reversing the COM-frame velocity of the \(3\,\mathrm{kg}\) block to \(+2\,\mathrm{m/s}\) to the right. Thus its maximum ground-frame speed is \(v_{2,\max} = v_{\mathrm{cm}} + 2 = 4\,\mathrm{m/s}\), giving \(K_{2,\max} = \frac{1}{2}(3)(4)^2 = 24\,\mathrm{J}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="badge badge-q">प्रश्न 1 (एकल-सही) • हिन्दी</span>
+      <p>\(2\,\mathrm{kg}\) और \(3\,\mathrm{kg}\) द्रव्यमान के दो गुटके एक हल्की स्प्रिंग से जुड़े हैं और एक चिकनी क्षैतिज सतह पर रखे हैं। \(t = 0\) पर, \(2\,\mathrm{kg}\) के गुटके को दाईं ओर \(5\,\mathrm{m/s}\) का वेग दिया जाता है जबकि \(3\,\mathrm{kg}\) का गुटका विराम में है। परवर्ती गति के दौरान \(3\,\mathrm{kg}\) के गुटके की अधिकतम गतिज ऊर्जा क्या होगी?</p>
+      <ul class="options-list">
+        <li>(A) \(12\,\mathrm{J}\)</li>
+        <li>(B) \(16\,\mathrm{J}\)</li>
+        <li>(C) \(24\,\mathrm{J}\)</li>
+        <li>(D) \(25\,\mathrm{J}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(24\,\mathrm{J}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> द्रव्यमान केंद्र का वेग \(v_{\mathrm{cm}} = \frac{2(5) + 3(0)}{2 + 3} = 2\,\mathrm{m/s}\) है, जो नियत रहता है। द्रव्यमान केंद्र के निर्देश तंत्र में, \(3\,\mathrm{kg}\) का गुटका प्रारंभ में बाईं ओर \(u'_2 = 2\,\mathrm{m/s}\) की चाल से चलता है। भूमि के निर्देश तंत्र में अधिकतम अग्र वेग पर, आधे दोलन के बाद स्प्रिंग अपनी प्राकृतिक लंबाई में लौट आती है, जिससे \(3\,\mathrm{kg}\) गुटके का COM-तंत्र वेग उलट कर दाईं ओर \(+2\,\mathrm{m/s}\) हो जाता है। अतः भूमि-तंत्र में इसकी अधिकतम चाल \(v_{2,\max} = v_{\mathrm{cm}} + 2 = 4\,\mathrm{m/s}\) है, जिससे \(K_{2,\max} = \frac{1}{2}(3)(4)^2 = 24\,\mathrm{J}\) प्राप्त होता है।
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+      <span class="badge badge-q">Question 2 (Numerical) • English</span>
+      <p>A uniform semicircular wire of radius \(R = \pi\,\mathrm{m}\) lies in the \(x\)-\(y\) plane with its diameter along the \(x\)-axis from \(x = -R\) to \(x = +R\) and its arc in the region \(y \ge 0\). Find the \(y\)-coordinate (in \(\mathrm{m}\)) of its centre of mass.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(2.00\) (or \(2\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a uniform semicircular wire of radius \(R\), the \(y\)-coordinate of the COM is \(y_{\mathrm{cm}} = \frac{2R}{\pi}\). Substituting \(R = \pi\,\mathrm{m}\), we get \(y_{\mathrm{cm}} = \frac{2\pi}{\pi} = 2\,\mathrm{m}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" lang="hi" data-syllabus-items="1">
+      <span class="badge badge-q">प्रश्न 2 (संख्यात्मक) • हिन्दी</span>
+      <p>\(R = \pi\,\mathrm{m}\) त्रिज्या का एक एकसमान अर्धवृत्ताकार तार \(x\)-\(y\) तल में इस प्रकार स्थित है कि इसका व्यास \(x\)-अक्ष के अनुदिश \(x = -R\) से \(x = +R\) तक है तथा इसका चाप \(y \ge 0\) क्षेत्र में है। इसके द्रव्यमान केंद्र का \(y\)-निर्देशांक (\(\mathrm{m}\) में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(2.00\) (या \(2\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(R\) त्रिज्या के एकसमान अर्धवृत्ताकार तार के लिए द्रव्यमान केंद्र का \(y\)-निर्देशांक \(y_{\mathrm{cm}} = \frac{2R}{\pi}\) होता है। \(R = \pi\,\mathrm{m}\) रखने पर \(y_{\mathrm{cm}} = \frac{2\pi}{\pi} = 2\,\mathrm{m}\) प्राप्त होता है।
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="2">
+      <span class="badge badge-q">Question 3 (Single-Correct) • English</span>
+      <p>A particle of mass \(m = 2\,\mathrm{kg}\) is attached to one end of a light inextensible string of length \(L = 1\,\mathrm{m}\) whose other end is fixed. The particle is released from rest when the string is horizontal. At the instant the string becomes vertical, it is suddenly clamped at its midpoint. What is the impulsive tension (in \(\mathrm{N\cdot s}\)) in the string just after clamping? (Take \(g = 10\,\mathrm{m/s^2}\))</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(2\sqrt{5}\)</li>
+        <li>(C) \(4\sqrt{5}\)</li>
+        <li>(D) \(2\sqrt{10}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> At the lowest point, the velocity of the particle is purely horizontal, perpendicular to the vertical string. Clamping the string at its midpoint simply changes the radius of curvature from \(L\) to \(L/2\) without changing the direction of the string. Since the velocity has no component along the string, no impulsive tension is generated! (Non-impulsive tension jumps finitely from \(3mg\) to \(5mg\), so \(\int T\,dt \to 0\).)
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2">
+      <span class="badge badge-q">प्रश्न 3 (एकल-सही) • हिन्दी</span>
+      <p>\(m = 2\,\mathrm{kg}\) द्रव्यमान का एक कण \(L = 1\,\mathrm{m}\) लंबाई की हल्की अवितान्य डोरी के एक सिरे से बँधा है जिसका दूसरा सिरा स्थिर है। डोरी के क्षैतिज होने पर कण को विराम से छोड़ा जाता है। जिस क्षण डोरी ऊर्ध्वाधर होती है, उसे अचानक उसके मध्यबिंदु पर जकड़ दिया जाता है। जकड़ने के तुरंत बाद डोरी में आवेगी तनाव (\(\mathrm{N\cdot s}\) में) क्या होगा? (\(g = 10\,\mathrm{m/s^2}\) लें)</p>
+      <ul class="options-list">
+        <li>(A) \(0\)</li>
+        <li>(B) \(2\sqrt{5}\)</li>
+        <li>(C) \(4\sqrt{5}\)</li>
+        <li>(D) \(2\sqrt{10}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(0\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> निम्नतम बिंदु पर कण का वेग पूर्णतः क्षैतिज होता है, जो ऊर्ध्वाधर डोरी के लंबवत है। डोरी को मध्यबिंदु पर जकड़ने से डोरी की दिशा बदले बिना केवल वक्रता त्रिज्या \(L\) से \(L/2\) हो जाती है। चूँकि डोरी के अनुदिश वेग का कोई घटक नहीं है, अतः कोई आवेगी तनाव उत्पन्न नहीं होता! (अनावेगी तनाव परिमित रूप से \(3mg\) से \(5mg\) हो जाता है, अतः \(\int T\,dt \to 0\)।)
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2,3">
+      <span class="badge badge-q">Question 4 (Single-Correct) • English</span>
+      <p>Two identical smooth balls \(A\) and \(B\) of mass \(m\) each lie on a smooth horizontal table. Ball \(A\) moves with speed \(u\) and collides head-on with stationary ball \(B\) with coefficient of restitution \(e = 0.5\). The ratio of the kinetic energy lost in the collision to the initial kinetic energy is:</p>
+      <ul class="options-list">
+        <li>(A) \(1/4\)</li>
+        <li>(B) \(3/8\)</li>
+        <li>(C) \(1/2\)</li>
+        <li>(D) \(3/4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(3/8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Initial kinetic energy \(K_i = \frac{1}{2}mu^2\). Reduced mass \(\mu = \frac{m \cdot m}{m + m} = \frac{m}{2}\). Energy lost is \(\Delta K = \frac{1}{2}\mu u^2 (1 - e^2) = \frac{1}{2}\left(\frac{m}{2}\right)u^2 \left(1 - \frac{1}{4}\right) = \frac{3}{16}mu^2\). Therefore, \(\frac{\Delta K}{K_i} = \frac{3/16}{1/2} = \frac{3}{8}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" lang="hi" data-syllabus-items="2,3">
+      <span class="badge badge-q">प्रश्न 4 (एकल-सही) • हिन्दी</span>
+      <p>प्रत्येक \(m\) द्रव्यमान की दो समरूप चिकनी गेंदें \(A\) और \(B\) एक चिकनी क्षैतिज मेज पर रखी हैं। गेंद \(A\), \(u\) चाल से चलती हुई स्थिर गेंद \(B\) से प्रत्यावस्थान गुणांक \(e = 0.5\) के साथ सम्मुख संघट्ट करती है। संघट्ट में क्षय हुई गतिज ऊर्जा और प्रारंभिक गतिज ऊर्जा का अनुपात है:</p>
+      <ul class="options-list">
+        <li>(A) \(1/4\)</li>
+        <li>(B) \(3/8\)</li>
+        <li>(C) \(1/2\)</li>
+        <li>(D) \(3/4\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(3/8\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> प्रारंभिक गतिज ऊर्जा \(K_i = \frac{1}{2}mu^2\)। समानीत द्रव्यमान \(\mu = \frac{m \cdot m}{m + m} = \frac{m}{2}\)। ऊर्जा हानि \(\Delta K = \frac{1}{2}\mu u^2 (1 - e^2) = \frac{1}{2}\left(\frac{m}{2}\right)u^2 \left(1 - \frac{1}{4}\right) = \frac{3}{16}mu^2\)। अतः \(\frac{\Delta K}{K_i} = \frac{3/16}{1/2} = \frac{3}{8}\)।
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="3">
+      <span class="badge badge-q">Question 5 (Multiple-Correct) • English</span>
+      <p>A ball of mass \(m\) moving with velocity \(\vec{u}\) collides elastically (\(e = 1\)) with an identical stationary ball of mass \(m\) in an oblique collision (not head-on) on a smooth horizontal plane. Which of the following statements is/are correct after the collision?</p>
+      <ul class="options-list">
+        <li>(A) The angle between their final velocities is \(90°\).</li>
+        <li>(B) Both balls can never move with the same speed.</li>
+        <li>(C) The impulse imparted to the stationary ball is along the line of impact.</li>
+        <li>(D) Total kinetic energy of the two-ball system is conserved.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Momentum conservation gives \(\vec{u} = \vec{v}_1 + \vec{v}_2\), and kinetic energy conservation gives \(u^2 = v_1^2 + v_2^2\). Since \(|\vec{v}_1 + \vec{v}_2|^2 = v_1^2 + v_2^2 + 2\vec{v}_1\cdot\vec{v}_2\), we get \(\vec{v}_1\cdot\vec{v}_2 = 0\), so the angle between them is \(90°\) (A is correct). If the impact angle is \(45°\), both balls move with the same speed \(u/\sqrt{2}\), so (B) is false. Since the balls are smooth, the normal impulse acts strictly along the line of impact (C is correct), and \(e = 1\) ensures kinetic energy conservation (D is correct).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" lang="hi" data-syllabus-items="3">
+      <span class="badge badge-q">प्रश्न 5 (बहु-सही) • हिन्दी</span>
+      <p>\(\vec{u}\) वेग से गतिमान \(m\) द्रव्यमान की एक गेंद एक चिकने क्षैतिज तल पर \(m\) द्रव्यमान की एक समरूप स्थिर गेंद से तिर्यक (गैर-सम्मुख) प्रत्यास्थ संघट्ट (\(e = 1\)) करती है। संघट्ट के पश्चात निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) उनके अंतिम वेगों के बीच का कोण \(90°\) है।</li>
+        <li>(B) दोनों गेंदें कभी भी समान चाल से नहीं चल सकतीं।</li>
+        <li>(C) स्थिर गेंद को दिया गया आवेग संघट्ट रेखा के अनुदिश होता है।</li>
+        <li>(D) द्वि-गेंद निकाय की कुल गतिज ऊर्जा संरक्षित रहती है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (C), (D)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> संवेग संरक्षण से \(\vec{u} = \vec{v}_1 + \vec{v}_2\) तथा गतिज ऊर्जा संरक्षण से \(u^2 = v_1^2 + v_2^2\)। चूँकि \(|\vec{v}_1 + \vec{v}_2|^2 = v_1^2 + v_2^2 + 2\vec{v}_1\cdot\vec{v}_2\), अतः \(\vec{v}_1\cdot\vec{v}_2 = 0\), इसलिए उनके बीच का कोण \(90°\) है (A सही है)। यदि संघट्ट कोण \(45°\) हो, तो दोनों गेंदें समान चाल \(u/\sqrt{2}\) से चलती हैं, अतः (B) असत्य है। चूँकि गेंदें चिकनी हैं, अभिलंब आवेग पूर्णतः संघट्ट रेखा के अनुदिश कार्य करता है (C सही है), और \(e = 1\) गतिज ऊर्जा संरक्षण सुनिश्चित करता है (D सही है)।
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="badge badge-q">Question 6 (Single-Correct) • English</span>
+      <p>A uniform square plate of mass \(M\) and side \(a\) has a moment of inertia \(I_1\) about an axis passing through its centre and parallel to one of its sides. What is its moment of inertia about an axis passing through one corner and perpendicular to the plane of the plate?</p>
+      <ul class="options-list">
+        <li>(A) \(4 I_1\)</li>
+        <li>(B) \(6 I_1\)</li>
+        <li>(C) \(8 I_1\)</li>
+        <li>(D) \(12 I_1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(8 I_1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> By symmetry, \(I_x = I_y = I_1 = \frac{1}{12}Ma^2\). By the perpendicular axes theorem, the MI about the axis perpendicular to the plate through its centre is \(I_{\mathrm{cm},z} = I_x + I_y = 2 I_1 = \frac{1}{6}Ma^2\). The distance from the centre to a corner is \(d = \frac{a}{\sqrt{2}}\), so \(d^2 = \frac{a^2}{2}\). By the parallel axes theorem: \(I_{\mathrm{corner}} = I_{\mathrm{cm},z} + Md^2 = \frac{1}{6}Ma^2 + \frac{1}{2}Ma^2 = \frac{2}{3}Ma^2 = 8 \left(\frac{1}{12}Ma^2\right) = 8 I_1\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="badge badge-q">प्रश्न 6 (एकल-सही) • हिन्दी</span>
+      <p>\(M\) द्रव्यमान और \(a\) भुजा वाली एक एकसमान वर्गाकार प्लेट का उसके केंद्र से गुजरने वाले तथा उसकी किसी एक भुजा के समानांतर अक्ष के परितः जड़त्व आघूर्ण \(I_1\) है। प्लेट के एक कोने से गुजरने वाले तथा प्लेट के तल के लंबवत अक्ष के परितः इसका जड़त्व आघूर्ण क्या होगा?</p>
+      <ul class="options-list">
+        <li>(A) \(4 I_1\)</li>
+        <li>(B) \(6 I_1\)</li>
+        <li>(C) \(8 I_1\)</li>
+        <li>(D) \(12 I_1\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(8 I_1\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> सममिति से, \(I_x = I_y = I_1 = \frac{1}{12}Ma^2\)। लंबवत अक्ष प्रमेय से, केंद्र से गुजरने वाले प्लेट के लंबवत अक्ष के परितः जड़त्व आघूर्ण \(I_{\mathrm{cm},z} = I_x + I_y = 2 I_1 = \frac{1}{6}Ma^2\) है। केंद्र से कोने की दूरी \(d = \frac{a}{\sqrt{2}}\) है, अतः \(d^2 = \frac{a^2}{2}\)। समानांतर अक्ष प्रमेय से: \(I_{\mathrm{corner}} = I_{\mathrm{cm},z} + Md^2 = \frac{1}{6}Ma^2 + \frac{1}{2}Ma^2 = \frac{2}{3}Ma^2 = 8 \left(\frac{1}{12}Ma^2\right) = 8 I_1\)।
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="4">
+      <span class="badge badge-q">Question 7 (Numerical) • English</span>
+      <p>Four identical uniform thin rods, each of mass \(m = 1\,\mathrm{kg}\) and length \(L = 1\,\mathrm{m}\), are joined to form a rigid square frame. Find the moment of inertia (in \(\mathrm{kg\cdot m^2}\)) of the square frame about an axis passing through its centre and perpendicular to its plane. (Round to 2 decimal places.)</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(1.33\) (exact: \(4/3\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Each rod has \(I_{\mathrm{cm}} = \frac{1}{12}mL^2\) about the axis through its own centre perpendicular to the frame. Its centre is at distance \(d = L/2\) from the centre of the square. By the parallel axes theorem, each rod contributes \(I_{\mathrm{rod}} = \frac{1}{12}mL^2 + m\left(\frac{L}{2}\right)^2 = \frac{1}{3}mL^2\). For 4 rods: \(I_{\mathrm{frame}} = 4 \times \frac{1}{3}mL^2 = \frac{4}{3}(1)(1)^2 = \frac{4}{3}\,\mathrm{kg\cdot m^2} \approx 1.33\,\mathrm{kg\cdot m^2}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" lang="hi" data-syllabus-items="4">
+      <span class="badge badge-q">प्रश्न 7 (संख्यात्मक) • हिन्दी</span>
+      <p>प्रत्येक \(m = 1\,\mathrm{kg}\) द्रव्यमान और \(L = 1\,\mathrm{m}\) लंबाई की चार समरूप पतली छड़ों को जोड़कर एक दृढ़ वर्गाकार फ्रेम बनाया गया है। वर्गाकार फ्रेम के केंद्र से गुजरने वाले तथा उसके तल के लंबवत अक्ष के परितः फ्रेम का जड़त्व आघूर्ण (\(\mathrm{kg\cdot m^2}\) में) ज्ञात कीजिए। (2 दशमलव स्थानों तक पूर्णांकित करें।)</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(1.33\) (सटीक: \(4/3\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> प्रत्येक छड़ का अपने स्वयं के केंद्र से गुजरने वाले फ्रेम के लंबवत अक्ष के परितः जड़त्व आघूर्ण \(I_{\mathrm{cm}} = \frac{1}{12}mL^2\) है। इसका केंद्र वर्ग के केंद्र से \(d = L/2\) दूरी पर है। समानांतर अक्ष प्रमेय से, प्रत्येक छड़ का योगदान \(I_{\mathrm{rod}} = \frac{1}{12}mL^2 + m\left(\frac{L}{2}\right)^2 = \frac{1}{3}mL^2\) है। 4 छड़ों के लिए: \(I_{\mathrm{frame}} = 4 \times \frac{1}{3}mL^2 = \frac{4}{3}(1)(1)^2 = \frac{4}{3}\,\mathrm{kg\cdot m^2} \approx 1.33\,\mathrm{kg\cdot m^2}\)।
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="5,6">
+      <span class="badge badge-q">Question 8 (Single-Correct) • English</span>
+      <p>A particle of mass \(m = 2\,\mathrm{kg}\) moves in the \(x\)-\(y\) plane along the line \(y = 3\,\mathrm{m}\) with a constant velocity \(\vec{v} = 4\hat{i}\,\mathrm{m/s}\). What is the magnitude of its angular momentum (in \(\mathrm{kg\cdot m^2/s}\)) about the origin \((0, 0)\) when the particle is at \((5\,\mathrm{m}, 3\,\mathrm{m})\)?</p>
+      <ul class="options-list">
+        <li>(A) \(24\)</li>
+        <li>(B) \(40\)</li>
+        <li>(C) \(12\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(24\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> \(\vec{L}_O = \vec{r} \times m\vec{v} = (5\hat{i} + 3\hat{j}) \times 2(4\hat{i}) = (5\hat{i} + 3\hat{j}) \times (8\hat{i}) = -24\hat{k}\,\mathrm{kg\cdot m^2/s}\). Thus \(|\vec{L}_O| = 24\,\mathrm{kg\cdot m^2/s}\) (which equals \(m v r_\perp = 2 \times 4 \times 3 = 24\)).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5,6">
+      <span class="badge badge-q">प्रश्न 8 (एकल-सही) • हिन्दी</span>
+      <p>\(m = 2\,\mathrm{kg}\) द्रव्यमान का एक कण \(x\)-\(y\) तल में रेखा \(y = 3\,\mathrm{m}\) के अनुदिश नियत वेग \(\vec{v} = 4\hat{i}\,\mathrm{m/s}\) से गति कर रहा है। जब कण \((5\,\mathrm{m}, 3\,\mathrm{m})\) पर है, तब मूलबिंदु \((0, 0)\) के परितः इसके कोणीय संवेग का परिमाण (\(\mathrm{kg\cdot m^2/s}\) में) क्या है?</p>
+      <ul class="options-list">
+        <li>(A) \(24\)</li>
+        <li>(B) \(40\)</li>
+        <li>(C) \(12\)</li>
+        <li>(D) \(0\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(24\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> \(\vec{L}_O = \vec{r} \times m\vec{v} = (5\hat{i} + 3\hat{j}) \times 2(4\hat{i}) = (5\hat{i} + 3\hat{j}) \times (8\hat{i}) = -24\hat{k}\,\mathrm{kg\cdot m^2/s}\)। अतः \(|\vec{L}_O| = 24\,\mathrm{kg\cdot m^2/s}\) (जो \(m v r_\perp = 2 \times 4 \times 3 = 24\) के बराबर है)।
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="5,7">
+      <span class="badge badge-q">Question 9 (Single-Correct) • English</span>
+      <p>A uniform horizontal circular disc of mass \(M = 2\,\mathrm{kg}\) and radius \(R = 1\,\mathrm{m}\) is rotating freely about a fixed vertical axis through its centre with angular speed \(\omega_0 = 10\,\mathrm{rad/s}\). A small insect of mass \(m = 0.5\,\mathrm{kg}\) sits at the centre and slowly walks radially outward to the rim. What is the new angular speed of the disc?</p>
+      <ul class="options-list">
+        <li>(A) \(5\,\mathrm{rad/s}\)</li>
+        <li>(B) \(6.67\,\mathrm{rad/s}\)</li>
+        <li>(C) \(8\,\mathrm{rad/s}\)</li>
+        <li>(D) \(10\,\mathrm{rad/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(6.67\,\mathrm{rad/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> No external torque acts about the vertical axis, so \(L_z\) is conserved. Initially \(I_i = \frac{1}{2}MR^2 = \frac{1}{2}(2)(1)^2 = 1\,\mathrm{kg\cdot m^2}\). Finally \(I_f = I_i + mR^2 = 1 + 0.5(1)^2 = 1.5\,\mathrm{kg\cdot m^2}\). Thus \(\omega_f = \frac{I_i \omega_0}{I_f} = \frac{1 \times 10}{1.5} = \frac{20}{3}\,\mathrm{rad/s} \approx 6.67\,\mathrm{rad/s}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" lang="hi" data-syllabus-items="5,7">
+      <span class="badge badge-q">प्रश्न 9 (एकल-सही) • हिन्दी</span>
+      <p>\(M = 2\,\mathrm{kg}\) द्रव्यमान और \(R = 1\,\mathrm{m}\) त्रिज्या की एक एकसमान क्षैतिज वृत्ताकार चकती अपने केंद्र से गुजरने वाले स्थिर ऊर्ध्वाधर अक्ष के परितः \(\omega_0 = 10\,\mathrm{rad/s}\) की कोणीय चाल से स्वतंत्र रूप से घूम रही है। \(m = 0.5\,\mathrm{kg}\) द्रव्यमान का एक छोटा कीट केंद्र पर बैठा है और धीरे-धीरे त्रिज्यतः बाहर की ओर परिधि तक चलता है। चकती की नई कोणीय चाल क्या होगी?</p>
+      <ul class="options-list">
+        <li>(A) \(5\,\mathrm{rad/s}\)</li>
+        <li>(B) \(6.67\,\mathrm{rad/s}\)</li>
+        <li>(C) \(8\,\mathrm{rad/s}\)</li>
+        <li>(D) \(10\,\mathrm{rad/s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(6.67\,\mathrm{rad/s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> ऊर्ध्वाधर अक्ष के परितः कोई बाह्य बल आघूर्ण कार्य नहीं करता, अतः \(L_z\) संरक्षित रहता है। प्रारंभ में \(I_i = \frac{1}{2}MR^2 = \frac{1}{2}(2)(1)^2 = 1\,\mathrm{kg\cdot m^2}\)। अंत में \(I_f = I_i + mR^2 = 1 + 0.5(1)^2 = 1.5\,\mathrm{kg\cdot m^2}\)। अतः \(\omega_f = \frac{I_i \omega_0}{I_f} = \frac{1 \times 10}{1.5} = \frac{20}{3}\,\mathrm{rad/s} \approx 6.67\,\mathrm{rad/s}\)।
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="6,8">
+      <span class="badge badge-q">Question 10 (Numerical) • English</span>
+      <p>A solid cylinder of mass \(M = 4\,\mathrm{kg}\) and radius \(R = 0.5\,\mathrm{m}\) is free to rotate about its fixed horizontal symmetry axis. A light string is wrapped around it and pulled with a constant vertical downward force \(F = 20\,\mathrm{N}\). Find the angular acceleration \(\alpha\) (in \(\mathrm{rad/s^2}\)) of the cylinder.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(20.00\) (or \(20\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Torque about the symmetry axis is \(\tau = F R = 20 \times 0.5 = 10\,\mathrm{N\cdot m}\). Moment of inertia of the solid cylinder is \(I = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\cdot m^2}\). Thus \(\alpha = \frac{\tau}{I} = \frac{10}{0.5} = 20\,\mathrm{rad/s^2}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" lang="hi" data-syllabus-items="6,8">
+      <span class="badge badge-q">प्रश्न 10 (संख्यात्मक) • हिन्दी</span>
+      <p>\(M = 4\,\mathrm{kg}\) द्रव्यमान और \(R = 0.5\,\mathrm{m}\) त्रिज्या का एक ठोस बेलन अपने स्थिर क्षैतिज सममिति अक्ष के परितः घूमने के लिए स्वतंत्र है। इसके चारों ओर एक हल्की डोरी लपेटी गई है और इसे नियत ऊर्ध्वाधर नीचे की ओर बल \(F = 20\,\mathrm{N}\) से खींचा जाता है। बेलन का कोणीय त्वरण \(\alpha\) (\(\mathrm{rad/s^2}\) में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(20.00\) (या \(20\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> सममिति अक्ष के परितः बल आघूर्ण \(\tau = F R = 20 \times 0.5 = 10\,\mathrm{N\cdot m}\) है। ठोस बेलन का जड़त्व आघूर्ण \(I = \frac{1}{2}MR^2 = \frac{1}{2}(4)(0.5)^2 = 0.5\,\mathrm{kg\cdot m^2}\) है। अतः \(\alpha = \frac{\tau}{I} = \frac{10}{0.5} = 20\,\mathrm{rad/s^2}\)।
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="8">
+      <span class="badge badge-q">Question 11 (Single-Correct) • English</span>
+      <p>A uniform rod of mass \(M\) and length \(L\) is hinged smoothly at one end and released from rest at an angle of \(60°\) below the horizontal. What is the angular speed of the rod when it reaches its lowest (vertical) position?</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{\frac{3g}{L}(1 - \frac{\sqrt{3}}{2})}\)</li>
+        <li>(B) \(\sqrt{\frac{3g}{2L}}\)</li>
+        <li>(C) \(\sqrt{\frac{3g}{L}}\)</li>
+        <li>(D) \(\sqrt{\frac{g}{L}(2 - \sqrt{3})}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(\sqrt{\frac{3g}{L}(1 - \frac{\sqrt{3}}{2})}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Initially the rod makes \(60°\) below the horizontal, which is \(30°\) from the downward vertical. Thus the COM drops by \(h = \frac{L}{2}(1 - \cos 30°) = \frac{L}{2}\left(1 - \frac{\sqrt{3}}{2}\right)\). Equating gravitational potential energy loss to rotational kinetic energy: \(\frac{1}{2}\left(\frac{1}{3}ML^2\right)\omega^2 = Mg\frac{L}{2}\left(1 - \frac{\sqrt{3}}{2}\right) \implies \omega = \sqrt{\frac{3g}{L}\left(1 - \frac{\sqrt{3}}{2}\right)}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" lang="hi" data-syllabus-items="8">
+      <span class="badge badge-q">प्रश्न 11 (एकल-सही) • हिन्दी</span>
+      <p>\(M\) द्रव्यमान और \(L\) लंबाई की एक एकसमान छड़ एक सिरे पर चिकनी कीलक से जुड़ी है और क्षैतिज से \(60°\) नीचे के कोण पर विरामावस्था से छोड़ी जाती है। जब यह अपनी निम्नतम (ऊर्ध्वाधर) स्थिति पर पहुँचती है, तब छड़ की कोणीय चाल क्या होगी?</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{\frac{3g}{L}(1 - \frac{\sqrt{3}}{2})}\)</li>
+        <li>(B) \(\sqrt{\frac{3g}{2L}}\)</li>
+        <li>(C) \(\sqrt{\frac{3g}{L}}\)</li>
+        <li>(D) \(\sqrt{\frac{g}{L}(2 - \sqrt{3})}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(\sqrt{\frac{3g}{L}(1 - \frac{\sqrt{3}}{2})}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> प्रारंभ में छड़ क्षैतिज से \(60°\) नीचे है, अर्थात नीचे की ऊर्ध्वाधर रेखा से \(30°\) कोण पर है। अतः द्रव्यमान केंद्र \(h = \frac{L}{2}(1 - \cos 30°) = \frac{L}{2}\left(1 - \frac{\sqrt{3}}{2}\right)\) नीचे आता है। गुरुत्वीय स्थितिज ऊर्जा में हानि को घूर्णी गतिज ऊर्जा के बराबर रखने पर: \(\frac{1}{2}\left(\frac{1}{3}ML^2\right)\omega^2 = Mg\frac{L}{2}\left(1 - \frac{\sqrt{3}}{2}\right) \implies \omega = \sqrt{\frac{3g}{L}\left(1 - \frac{\sqrt{3}}{2}\right)}\)।
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="9">
+      <span class="badge badge-q">Question 12 (Single-Correct) • English</span>
+      <p>A ring, a solid cylinder, and a solid sphere—all of the same radius—are released simultaneously from rest at the top of a rough inclined plane and roll down without slipping. If the solid sphere reaches the bottom in \(t_s = 2\,\mathrm{s}\), how long does the ring take to reach the bottom?</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{14/5}\,\mathrm{s}\)</li>
+        <li>(B) \(\sqrt{10/7}\,\mathrm{s}\)</li>
+        <li>(C) \(2\sqrt{10/7}\,\mathrm{s}\)</li>
+        <li>(D) \(2\sqrt{7/5}\,\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (C) \(2\sqrt{10/7}\,\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> For a rolling body covering distance \(S\) from rest, \(t = \sqrt{\frac{2S}{a}}\) where \(a = \frac{g\sin\theta}{1 + k^2/R^2}\). Thus \(t \propto \sqrt{1 + k^2/R^2}\). For the solid sphere, \(1 + k^2/R^2 = 1 + \frac{2}{5} = \frac{7}{5}\). For the ring, \(1 + k^2/R^2 = 1 + 1 = 2\). Hence \(\frac{t_{\mathrm{ring}}}{t_s} = \sqrt{\frac{2}{7/5}} = \sqrt{\frac{10}{7}} \implies t_{\mathrm{ring}} = 2\sqrt{\frac{10}{7}}\,\mathrm{s}\).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" lang="hi" data-syllabus-items="9">
+      <span class="badge badge-q">प्रश्न 12 (एकल-सही) • हिन्दी</span>
+      <p>एक वलय, एक ठोस बेलन तथा एक ठोस गोला—सभी समान त्रिज्या के—एक खुरदुरे आनत तल के शीर्ष से एक साथ विरामावस्था से छोड़े जाते हैं और बिना फिसले नीचे लुढ़कते हैं। यदि ठोस गोला \(t_s = 2\,\mathrm{s}\) में तल पर पहुँचता है, तो वलय को तल पर पहुँचने में कितना समय लगेगा?</p>
+      <ul class="options-list">
+        <li>(A) \(\sqrt{14/5}\,\mathrm{s}\)</li>
+        <li>(B) \(\sqrt{10/7}\,\mathrm{s}\)</li>
+        <li>(C) \(2\sqrt{10/7}\,\mathrm{s}\)</li>
+        <li>(D) \(2\sqrt{7/5}\,\mathrm{s}\)</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \(2\sqrt{10/7}\,\mathrm{s}\)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> विराम से \(S\) दूरी तय करने वाले लोटनी पिंड के लिए, \(t = \sqrt{\frac{2S}{a}}\) जहाँ \(a = \frac{g\sin\theta}{1 + k^2/R^2}\)। अतः \(t \propto \sqrt{1 + k^2/R^2}\)। ठोस गोले के लिए \(1 + k^2/R^2 = 1 + \frac{2}{5} = \frac{7}{5}\)। वलय के लिए \(1 + k^2/R^2 = 1 + 1 = 2\)। अतः \(\frac{t_{\mathrm{ring}}}{t_s} = \sqrt{\frac{2}{7/5}} = \sqrt{\frac{10}{7}} \implies t_{\mathrm{ring}} = 2\sqrt{\frac{10}{7}}\,\mathrm{s}\)।
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="9">
+      <span class="badge badge-q">Question 13 (Multiple-Correct) • English</span>
+      <p>A uniform solid cylinder of mass \(M\) and radius \(R\) rests on a rough horizontal surface. A horizontal force \(F\) is applied at the top-most point of the cylinder, perpendicular to its axis. Assume the cylinder rolls without slipping. Which of the following is/are correct?</p>
+      <ul class="options-list">
+        <li>(A) The acceleration of the COM is \(\frac{4F}{3M}\).</li>
+        <li>(B) Static friction acts in the forward direction (same as \(F\)).</li>
+        <li>(C) The magnitude of static friction is \(\frac{F}{3}\).</li>
+        <li>(D) Static friction does positive work on the cylinder.</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Let static friction \(f_s\) act forward. Then \(F + f_s = Ma\) and \((F - f_s)R = I_{\mathrm{cm}}\alpha = \left(\frac{1}{2}MR^2\right)\left(\frac{a}{R}\right) \implies F - f_s = \frac{1}{2}Ma\). Adding the two equations: \(2F = \frac{3}{2}Ma \implies a = \frac{4F}{3M}\) (A is correct). Then \(f_s = Ma - F = \frac{4}{3}F - F = \frac{F}{3} > 0\), confirming it acts forward (B, C are correct). Since the cylinder rolls without slipping on a stationary floor, the contact point is instantaneously at rest, so static friction does zero work (D is false).
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" lang="hi" data-syllabus-items="9">
+      <span class="badge badge-q">प्रश्न 13 (बहु-सही) • हिन्दी</span>
+      <p>\(M\) द्रव्यमान और \(R\) त्रिज्या का एक एकसमान ठोस बेलन एक खुरदुरे क्षैतिज तल पर रखा है। बेलन के शीर्ष बिंदु पर उसके अक्ष के लंबवत एक क्षैतिज बल \(F\) लगाया जाता है। मान लें कि बेलन बिना फिसले लोटनी गति करता है। निम्नलिखित में से कौन-सा/से कथन सही है/हैं?</p>
+      <ul class="options-list">
+        <li>(A) द्रव्यमान केंद्र का त्वरण \(\frac{4F}{3M}\) है।</li>
+        <li>(B) स्थैतिक घर्षण अग्र दिशा में (\(F\) की ही दिशा में) कार्य करता है।</li>
+        <li>(C) स्थैतिक घर्षण का परिमाण \(\frac{F}{3}\) है।</li>
+        <li>(D) स्थैतिक घर्षण बेलन पर धनात्मक कार्य करता है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> मान लीजिए स्थैतिक घर्षण \(f_s\) आगे की ओर कार्य करता है। तब \(F + f_s = Ma\) तथा \((F - f_s)R = I_{\mathrm{cm}}\alpha = \left(\frac{1}{2}MR^2\right)\left(\frac{a}{R}\right) \implies F - f_s = \frac{1}{2}Ma\)। दोनों समीकरणों को जोड़ने पर: \(2F = \frac{3}{2}Ma \implies a = \frac{4F}{3M}\) (A सही है)। तब \(f_s = Ma - F = \frac{4}{3}F - F = \frac{F}{3} > 0\), जो पुष्टि करता है कि यह आगे की ओर कार्य करता है (B, C सही हैं)। चूँकि बेलन स्थिर फर्श पर बिना फिसले लुढ़कता है, संपर्क बिंदु तात्क्षणिक रूप से विराम में है, अतः स्थैतिक घर्षण शून्य कार्य करता है (D असत्य है)।
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="10">
+      <span class="badge badge-q">Question 14 (Single-Correct) • English</span>
+      <p>A uniform cube of side \(a\) and mass \(M\) rests on a rough horizontal surface with coefficient of static friction \(\mu_s = 0.6\). A horizontal force \(F\) is applied at the top edge of the cube perpendicular to the edge. As \(F\) is gradually increased from zero, what happens first?</p>
+      <ul class="options-list">
+        <li>(A) The cube slides before it topples.</li>
+        <li>(B) The cube topples before it slides.</li>
+        <li>(C) Both sliding and toppling start simultaneously.</li>
+        <li>(D) The cube remains at rest for any \(F &lt; Mg\).</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">Answer: (B) The cube topples before it slides.</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> Here \(b = a\) and \(h = a\). Minimum force required to slide: \(F_{\mathrm{slide}} = \mu_s Mg = 0.6 Mg\). Minimum force required to topple about the leading bottom edge: \(F_{\mathrm{topple}} \cdot a = Mg \cdot \frac{a}{2} \implies F_{\mathrm{topple}} = 0.5 Mg\). Since \(F_{\mathrm{topple}} = 0.5 Mg &lt; F_{\mathrm{slide}} = 0.6 Mg\), the cube topples before it slides.
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" lang="hi" data-syllabus-items="10">
+      <span class="badge badge-q">प्रश्न 14 (एकल-सही) • हिन्दी</span>
+      <p>\(a\) भुजा और \(M\) द्रव्यमान का एक एकसमान घन \(\mu_s = 0.6\) स्थैतिज घर्षण गुणांक वाली खुरदरी क्षैतिज सतह पर रखा है। घन के शीर्ष किनारे पर किनारे के लंबवत एक क्षैतिज बल \(F\) लगाया जाता है। जैसे-जैसे \(F\) को शून्य से धीरे-धीरे बढ़ाया जाता है, पहले क्या होगा?</p>
+      <ul class="options-list">
+        <li>(A) घन पलटने से पहले फिसलता है।</li>
+        <li>(B) घन फिसलने से पहले पलटता है।</li>
+        <li>(C) फिसलना और पलटना दोनों एक साथ प्रारंभ होते हैं।</li>
+        <li>(D) किसी भी \(F &lt; Mg\) के लिए घन विराम में रहता है।</li>
+      </ul>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) घन फिसलने से पहले पलटता है।</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> यहाँ \(b = a\) तथा \(h = a\)। फिसलने के लिए आवश्यक न्यूनतम बल: \(F_{\mathrm{slide}} = \mu_s Mg = 0.6 Mg\)। अग्रिम निचले किनारे के परितः पलटने के लिए आवश्यक न्यूनतम बल: \(F_{\mathrm{topple}} \cdot a = Mg \cdot \frac{a}{2} \implies F_{\mathrm{topple}} = 0.5 Mg\)। चूँकि \(F_{\mathrm{topple}} = 0.5 Mg &lt; F_{\mathrm{slide}} = 0.6 Mg\), घन फिसलने से पहले पलटता है।
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question-card lang-en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="11">
+      <span class="badge badge-q">Question 15 (Numerical) • English</span>
+      <p>A uniform rod of mass \(M = 2\,\mathrm{kg}\) and length \(L = 1.2\,\mathrm{m}\) lies at rest on a smooth horizontal table. A point mass \(m = 1\,\mathrm{kg}\) moving perpendicular to the rod with speed \(u = 6\,\mathrm{m/s}\) strikes one end of the rod and sticks to it. Find the angular speed \(\omega\) (in \(\mathrm{rad/s}\)) of the combined system immediately after the collision.</p>
+      <div class="answer-box" data-tutorial-part="answer">Answer: \(5.00\) (or \(5\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>Solution:</strong> The system is free (no external forces/torques in the horizontal plane). First, find the COM of the combined system from the struck end: \(x_{\mathrm{cm}} = \frac{m(0) + M(L/2)}{m + M} = \frac{2(0.6)}{1 + 2} = 0.4\,\mathrm{m}\).
+        <br>The COM velocity after collision (by linear momentum conservation): \(v_{\mathrm{cm}} = \frac{mu}{m + M} = \frac{1 \times 6}{3} = 2\,\mathrm{m/s}\).
+        <br>Moment of inertia about the combined COM:
+        \[I_{\mathrm{sys,cm}} = m(0.4)^2 + \left[\frac{1}{12}ML^2 + M(0.6 - 0.4)^2\right] = 1(0.16) + \left[\frac{1}{12}(2)(1.44) + 2(0.04)\right] = 0.16 + 0.24 + 0.08 = 0.48\,\mathrm{kg\cdot m^2}\]
+        <br>Conserving angular momentum about the combined COM:
+        \[m u (0.4) = I_{\mathrm{sys,cm}} \omega \implies 1 \times 6 \times 0.4 = 0.48 \omega \implies 2.4 = 0.48\omega \implies \omega = 5\,\mathrm{rad/s}\]
+      </div>
+    </div>
+
+    <div class="question-card lang-hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" lang="hi" data-syllabus-items="11">
+      <span class="badge badge-q">प्रश्न 15 (संख्यात्मक) • हिन्दी</span>
+      <p>\(M = 2\,\mathrm{kg}\) द्रव्यमान और \(L = 1.2\,\mathrm{m}\) लंबाई की एक एकसमान छड़ एक चिकनी क्षैतिज मेज पर विराम में रखी है। \(m = 1\,\mathrm{kg}\) द्रव्यमान का एक बिंदु कण छड़ के लंबवत \(u = 6\,\mathrm{m/s}\) चाल से गति करता हुआ छड़ के एक सिरे से टकराता है और उससे चिपक जाता है। संघट्ट के तुरंत बाद संयुक्त निकाय की कोणीय चाल \(\omega\) (\(\mathrm{rad/s}\) में) ज्ञात कीजिए।</p>
+      <div class="answer-box" data-tutorial-part="answer">उत्तर: \(5.00\) (या \(5\))</div>
+      <div class="solution-box" data-tutorial-part="solution">
+        <strong>हल:</strong> निकाय स्वतंत्र है (क्षैतिज तल में कोई बाह्य बल/बल आघूर्ण नहीं है)। सर्वप्रथम, टकराए गए सिरे से संयुक्त निकाय का द्रव्यमान केंद्र ज्ञात करें: \(x_{\mathrm{cm}} = \frac{m(0) + M(L/2)}{m + M} = \frac{2(0.6)}{1 + 2} = 0.4\,\mathrm{m}\)।
+        <br>संघट्ट के बाद द्रव्यमान केंद्र का वेग (रैखिक संवेग संरक्षण से): \(v_{\mathrm{cm}} = \frac{mu}{m + M} = \frac{1 \times 6}{3} = 2\,\mathrm{m/s}\)।
+        <br>संयुक्त द्रव्यमान केंद्र के परितः जड़त्व आघूर्ण:
+        \[I_{\mathrm{sys,cm}} = m(0.4)^2 + \left[\frac{1}{12}ML^2 + M(0.6 - 0.4)^2\right] = 1(0.16) + \left[\frac{1}{12}(2)(1.44) + 2(0.04)\right] = 0.16 + 0.24 + 0.08 = 0.48\,\mathrm{kg\cdot m^2}\]
+        <br>संयुक्त द्रव्यमान केंद्र के परितः कोणीय संवेग संरक्षण से:
+        \[m u (0.4) = I_{\mathrm{sys,cm}} \omega \implies 1 \times 6 \times 0.4 = 0.48 \omega \implies 2.4 = 0.48\omega \implies \omega = 5\,\mathrm{rad/s}\]
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: COMMON PITFALLS & REVISION RECAP ==================== -->
+  <section>
+    <h2>Section 6: Common Pitfalls and Concise Revision Recap</h2>
+    <h2>अनुभाग 6: सामान्य त्रुटियाँ और संक्षिप्त पुनरावृत्ति सारांश</h2>
+
+    <div class="lang-block lang-en" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <h3>Common Pitfalls to Avoid</h3>
+      <ul>
+        <li><strong>Parallel Axes Theorem Misuse:</strong> Never apply \(I_2 = I_1 + M d^2\) between two arbitrary parallel axes; one of them <em>must</em> pass through the COM.</li>
+        <li><strong>Perpendicular Axes Theorem on 3D Bodies:</strong> \(I_z = I_x + I_y\) applies <em>only</em> to flat planar laminae, never to spheres, cylinders, or cones.</li>
+        <li><strong>Assuming Momentum Conservation for Hinged Bodies:</strong> When a point mass hits a hinged rod, linear momentum is <em>not</em> conserved because of the impulsive hinge reaction; only angular momentum about the hinge axis is conserved.</li>
+        <li><strong>Static Friction Direction in Rolling:</strong> On an incline or under an external force, do not guess the direction of static friction blindly—assume a direction, solve \(a_{\mathrm{cm}}\) and \(\alpha\), and let the sign decide.</li>
+      </ul>
+      <h3>Concise Revision Recap</h3>
+      <ul>
+        <li>\(\vec{r}_{\mathrm{cm}} = \frac{1}{M}\int \vec{r}\,dm\); \(\vec{F}_{\mathrm{ext}} = M\vec{a}_{\mathrm{cm}}\).</li>
+        <li>\(\vec{J} = \Delta \vec{p}\); \(\Delta K = \frac{1}{2}\mu (u_{1n} - u_{2n})^2(1 - e^2)\).</li>
+        <li>\(I = I_{\mathrm{cm}} + Md^2\); \(I_z = I_x + I_y\) (planar); \(\vec{\tau}_{\mathrm{ext},O} = \frac{d\vec{L}_O}{dt}\).</li>
+        <li>Pure rolling on incline: \(a = \frac{g\sin\theta}{1 + k^2/R^2}\).</li>
+      </ul>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <h3>बचने योग्य सामान्य त्रुटियाँ</h3>
+      <ul>
+        <li><strong>समानांतर अक्ष प्रमेय का दुरुपयोग:</strong> किन्हीं भी दो स्वेच्छ समानांतर अक्षों के बीच कभी भी \(I_2 = I_1 + M d^2\) न लगाएँ; उनमें से एक अक्ष का द्रव्यमान केंद्र से गुजरना <em>अनिवार्य</em> है।</li>
+        <li><strong>3D पिंडों पर लंबवत अक्ष प्रमेय:</strong> \(I_z = I_x + I_y\) <em>केवल</em> समतलीय पटलों पर लागू होता है, गोलों, बेलनों या शंकुओं पर कभी नहीं।</li>
+        <li><strong>कीलकित पिंडों के लिए संवेग संरक्षण मान लेना:</strong> जब कोई बिंदु द्रव्यमान कीलकित छड़ से टकराता है, तो आवेगी कीलक प्रतिक्रिया के कारण रैखिक संवेग संरक्षित <em>नहीं</em> रहता; केवल कीलक अक्ष के परितः कोणीय संवेग संरक्षित रहता है।</li>
+        <li><strong>लोटनी गति में स्थैतिक घर्षण की दिशा:</strong> आनत तल पर या बाह्य बल के अंतर्गत स्थैतिक घर्षण की दिशा का अंधाधुंध अनुमान न लगाएँ—एक दिशा मान लें, \(a_{\mathrm{cm}}\) तथा \(\alpha\) हल करें, और चिह्न से निर्णय होने दें।</li>
+      </ul>
+      <h3>संक्षिप्त पुनरावृत्ति सारांश</h3>
+      <ul>
+        <li>\(\vec{r}_{\mathrm{cm}} = \frac{1}{M}\int \vec{r}\,dm\); \(\vec{F}_{\mathrm{ext}} = M\vec{a}_{\mathrm{cm}}\)।</li>
+        <li>\(\vec{J} = \Delta \vec{p}\); \(\Delta K = \frac{1}{2}\mu (u_{1n} - u_{2n})^2(1 - e^2)\)।</li>
+        <li>\(I = I_{\mathrm{cm}} + Md^2\); \(I_z = I_x + I_y\) (समतलीय); \(\vec{\tau}_{\mathrm{ext},O} = \frac{d\vec{L}_O}{dt}\)।</li>
+        <li>आनत तल पर शुद्ध लोटनी गति: \(a = \frac{g\sin\theta}{1 + k^2/R^2}\)।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7: COVERAGE CHECKLIST ==================== -->
+  <section>
+    <h2>Section 7: Syllabus Coverage Checklist</h2>
+    <h2>अनुभाग 7: पाठ्यक्रम कवरेज जाँच-सूची</h2>
+
+    <div class="lang-block lang-en" data-tutorial-language="english">
+      <span class="badge badge-en">English</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Item #</th>
+            <th>Syllabus Concept</th>
+            <th>Teaching Block(s)</th>
+            <th>Practice Question(s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Centre of mass and its motion</td><td>Concept 1 (c1), Example 1</td><td>Q1, Q2</td></tr>
+          <tr><td>2</td><td>Impulse</td><td>Concept 2 (c2), Example 2</td><td>Q3, Q4</td></tr>
+          <tr><td>3</td><td>Elastic and inelastic collisions</td><td>Concept 3 (c3), Example 2</td><td>Q4, Q5</td></tr>
+          <tr><td>4a</td><td>Moment of inertia (definition &amp; standard shapes)</td><td>Concept 4 (c4), Example 3</td><td>Q6, Q7</td></tr>
+          <tr><td>4b</td><td>Parallel and perpendicular axes theorems</td><td>Concept 4 (c4), Example 3</td><td>Q6, Q7</td></tr>
+          <tr><td>5</td><td>Angular momentum</td><td>Concept 5 (c5), Example 5</td><td>Q8, Q9</td></tr>
+          <tr><td>6</td><td>Torque</td><td>Concept 5 (c5), Example 4</td><td>Q8, Q10</td></tr>
+          <tr><td>7</td><td>Conservation of angular momentum</td><td>Concept 6 (c6), Example 5</td><td>Q9</td></tr>
+          <tr><td>8</td><td>Dynamics of rigid bodies with fixed axis of rotation</td><td>Concept 7 (c7), Example 4</td><td>Q10, Q11</td></tr>
+          <tr><td>9</td><td>Rolling without slipping of rings, cylinders and spheres</td><td>Concept 8 (c8), Example 6</td><td>Q12, Q13</td></tr>
+          <tr><td>10</td><td>Equilibrium of rigid bodies</td><td>Concept 9 (c9)</td><td>Q14</td></tr>
+          <tr><td>11</td><td>Collision of point masses with rigid bodies</td><td>Concept 10 (c10), Example 7</td><td>Q15</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lang-block lang-hi" data-tutorial-language="hindi" lang="hi">
+      <span class="badge badge-hi">हिन्दी</span>
+      <table>
+        <thead>
+          <tr>
+            <th>क्रमांक</th>
+            <th>पाठ्यक्रम अवधारणा</th>
+            <th>शिक्षण खंड</th>
+            <th>अभ्यास प्रश्न</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>द्रव्यमान केंद्र और इसकी गति</td><td>अवधारणा 1 (c1), उदाहरण 1</td><td>प्रश्न 1, प्रश्न 2</td></tr>
+          <tr><td>2</td><td>आवेग</td><td>अवधारणा 2 (c2), उदाहरण 2</td><td>प्रश्न 3, प्रश्न 4</td></tr>
+          <tr><td>3</td><td>प्रत्यास्थ और अप्रत्यास्थ संघट्ट</td><td>अवधारणा 3 (c3), उदाहरण 2</td><td>प्रश्न 4, प्रश्न 5</td></tr>
+          <tr><td>4a</td><td>जड़त्व आघूर्ण (परिभाषा एवं मानक आकृतियाँ)</td><td>अवधारणा 4 (c4), उदाहरण 3</td><td>प्रश्न 6, प्रश्न 7</td></tr>
+          <tr><td>4b</td><td>समानांतर तथा लंबवत अक्ष प्रमेय</td><td>अवधारणा 4 (c4), उदाहरण 3</td><td>प्रश्न 6, प्रश्न 7</td></tr>
+          <tr><td>5</td><td>कोणीय संवेग</td><td>अवधारणा 5 (c5), उदाहरण 5</td><td>प्रश्न 8, प्रश्न 9</td></tr>
+          <tr><td>6</td><td>बल आघूर्ण</td><td>अवधारणा 5 (c5), उदाहरण 4</td><td>प्रश्न 8, प्रश्न 10</td></tr>
+          <tr><td>7</td><td>कोणीय संवेग संरक्षण</td><td>अवधारणा 6 (c6), उदाहरण 5</td><td>प्रश्न 9</td></tr>
+          <tr><td>8</td><td>स्थिर घूर्णन अक्ष के साथ दृढ़ पिंडों की गतिकी</td><td>अवधारणा 7 (c7), उदाहरण 4</td><td>प्रश्न 10, प्रश्न 11</td></tr>
+          <tr><td>9</td><td>वलय, बेलन और गोले की बिना फिसले लोटनी गति</td><td>अवधारणा 8 (c8), उदाहरण 6</td><td>प्रश्न 12, प्रश्न 13</td></tr>
+          <tr><td>10</td><td>दृढ़ पिंडों का संतुलन</td><td>अवधारणा 9 (c9)</td><td>प्रश्न 14</td></tr>
+          <tr><td>11</td><td>बिंदु द्रव्यमानों का दृढ़ पिंडों से संघट्ट</td><td>अवधारणा 10 (c10), उदाहरण 7</td><td>प्रश्न 15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

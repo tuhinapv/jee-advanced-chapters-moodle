@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuity and Differentiability — JEE Advanced Tutorial (English &amp; Hindi)</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'svg']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1E293B;
+      background-color: #F8FAFC;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      padding: 2rem;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      line-height: 1.3;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-top: 0;
+      border-bottom: 3px solid #2563EB;
+      padding-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      border-left: 4px solid #2563EB;
+      padding-left: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #1E40AF;
+    }
+
+    p {
+      margin: 0.65rem 0;
+      overflow-wrap: break-word;
+    }
+
+    ul, ol {
+      margin: 0.65rem 0 0.9rem 1.4rem;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-en {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .badge-hi {
+      background-color: #CCFBF1;
+      color: #0F766E;
+    }
+
+    .meta-box, .concept-block, .example-block, .question-block, .pitfalls-block, .checklist-block {
+      margin: 1.35rem 0;
+      padding: 1.15rem 1.25rem;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      max-width: 100%;
+    }
+
+    .meta-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .concept-block {
+      border-left: 4px solid #2563EB;
+    }
+
+    .example-block {
+      background-color: #F8FAFC;
+      border-left: 4px solid #0D9488;
+    }
+
+    .question-block {
+      border-left: 4px solid #475569;
+    }
+
+    .pitfalls-block {
+      background-color: #FFFBEB;
+      border-left: 4px solid #D97706;
+    }
+
+    .formula-box {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 0.75rem 1rem;
+      margin: 0.85rem 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .diagram-wrap {
+      margin: 1rem 0;
+      padding: 0.75rem;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: #475569;
+      text-align: center;
+      margin-top: 0.45rem;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .options-list {
+      list-style-type: none;
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    .options-list li {
+      margin: 0.35rem 0;
+      padding: 0.25rem 0.5rem;
+      background-color: #F8FAFC;
+      border-radius: 4px;
+    }
+
+    .answer-box {
+      margin-top: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      background-color: #ECFDF5;
+      border-left: 3px solid #0D9488;
+      font-weight: 600;
+    }
+
+    .solution-box {
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.85rem;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+        font-size: 10.5pt;
+      }
+
+      .container {
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .concept-block, .example-block, .question-block, .pitfalls-block, .diagram-wrap, .formula-box {
+        break-inside: avoid;
+      }
+
+      h1, h2, h3 {
+        break-after: avoid;
+      }
+    }
+  
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm 8mm 10mm !important;
+}
+
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  font-size: 11pt !important;
+  line-height: 1.3 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+section, article, .section-card, .card, .formula-box, .callout {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.section-card, .card, .banner, .formula-box, .callout {
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.banner {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+h1 {
+  font-size: 1.6rem !important;
+  margin: 0 0 4px 0 !important;
+}
+
+h2, .section-title, .section-title-bn {
+  font-size: 1.2rem !important;
+  padding-bottom: 4px !important;
+  margin: 8px 0 8px 0 !important;
+}
+
+h3 {
+  font-size: 1.05rem !important;
+  margin: 8px 0 4px 0 !important;
+}
+
+p, li {
+  margin-bottom: 4px !important;
+}
+
+table {
+  font-size: 0.85rem !important;
+}
+
+th, td {
+  padding: 4px 8px !important;
+}
+
+.MathJax_Display, mjx-container[jax="CHTML"][display="true"] {
+  margin: 4px 0 !important;
+}
+
+h1, h2, h3, h4, .section-title, .section-title-bn {
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+
+table, img, svg, iframe, video, canvas, object, embed, pre, code, textarea, math,
+.MathJax, .MathJax_SVG {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media print {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+
+    <style>
+      @media print {
+        body {
+          position: relative;
+        }
+        body::before {
+          content: "BOSONANCE";
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-size: clamp(48pt, 12vw, 120pt);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: rgba(0, 0, 0, 0.08);
+          transform: rotate(-45deg);
+          pointer-events: none;
+          z-index: 9999;
+          white-space: nowrap;
+          overflow: hidden;
+          text-transform: uppercase;
+        }
+      }
+    </style>
+    
+
+    <style>
+      @page {
+        margin: 8mm 10mm 16mm 10mm !important;
+        
+        @bottom-center {
+          content: "Medical | JEE | Foundations - bosonance.com";
+          font: 9pt Arial, sans-serif;
+          color: #555;
+          text-align: center;
+          vertical-align: middle;
+        }
+        
+      }
+    </style>
+    </head>
+<body>
+<div class="container">
+
+  <!-- ==================== SECTION 0: HEADER & OVERVIEW ==================== -->
+  <header>
+    <h1>Continuity and Differentiability | सांतत्य तथा अवकलनीयता</h1>
+  </header>
+
+  <section class="meta-box" lang="en">
+    <span class="lang-badge badge-en">English</span>
+    <h2>Exam Context, Learning Objectives, and Chapter Overview</h2>
+    <p><strong>Target Standard:</strong> JEE Advanced (Differential Calculus, Class 12 Mathematics)</p>
+    <p>Continuity and differentiability form the logical foundation of differential calculus. At the JEE Advanced level, questions test deep conceptual understanding rather than routine formula substitution: you are expected to analyze piecewise definitions, composite functions, modulus and greatest-integer expressions, domain restrictions of inverse trigonometric functions, higher-order implicit derivatives, and existential arguments using the Intermediate Value Property (IVP), Rolle's Theorem, and Lagrange's Mean Value Theorem (LMVT).</p>
+    <p><strong>Learning Objectives:</strong></p>
+    <ul>
+      <li>Evaluate limits and test continuity at a point and on an interval, using limit and continuity laws for sums, differences, products, and quotients.</li>
+      <li>Analyze continuity of composite functions, including subtle cases where inner or outer functions have discontinuities, and apply the Intermediate Value Property.</li>
+      <li>Determine differentiability via left-hand and right-hand derivatives, and apply sum, difference, product, quotient, and chain rules rigorously.</li>
+      <li>Differentiate polynomial, rational, trigonometric, inverse trigonometric (with principal branch care), exponential, and logarithmic functions.</li>
+      <li>Perform implicit differentiation and compute derivatives up to order two, including parametric forms.</li>
+      <li>Apply Rolle's Theorem and Lagrange's Mean Value Theorem geometrically and analytically, including constructing auxiliary functions.</li>
+    </ul>
+  </section>
+
+  <section class="meta-box" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>परीक्षा संदर्भ, अधिगम उद्देश्य तथा अध्याय की रूपरेखा</h2>
+    <p><strong>लक्षित स्तर:</strong> JEE Advanced (अवकलन गणित, कक्षा 12 गणित)</p>
+    <p>सांतत्य तथा अवकलनीयता अवकलन गणित की तार्किक नींव हैं। JEE Advanced के स्तर पर प्रश्न केवल सूत्र रखने के बजाय गहन अवधारणात्मक समझ की जाँच करते हैं: आपसे खंडशः परिभाषित फलनों, संयुक्त फलनों, मापांक तथा महत्तम पूर्णांक व्यंजकों, प्रतिलोम त्रिकोणमितीय फलनों के प्रांत प्रतिबंधों, द्वितीय कोटि के अस्पष्ट अवकलजों, तथा मध्यवर्ती मान गुणधर्म (IVP), रोले की प्रमेय और लाग्रांज की मध्यमान प्रमेय (LMVT) पर आधारित अस्तित्व-सिद्ध तर्कों का विश्लेषण अपेक्षित होता है।</p>
+    <p><strong>अधिगम उद्देश्य:</strong></p>
+    <ul>
+      <li>योग, अंतर, गुणनफल तथा भागफल के लिए सीमा और सांतत्य के नियमों का उपयोग करते हुए किसी बिंदु तथा अंतराल पर सीमाओं का मूल्यांकन और सांतत्य की जाँच करना।</li>
+      <li>संयुक्त फलनों के सांतत्य का विश्लेषण करना (उन सूक्ष्म स्थितियों सहित जहाँ आंतरिक या बाह्य फलन असंतत हों) तथा मध्यवर्ती मान गुणधर्म का उपयोग करना।</li>
+      <li>वाम-हस्त और दक्षिण-हस्त अवकलजों के माध्यम से अवकलनीयता ज्ञात करना, तथा योग, अंतर, गुणनफल, भागफल और शृंखला नियम का सुदृढ़ प्रयोग करना।</li>
+      <li>बहुपद, परिमेय, त्रिकोणमितीय, प्रतिलोम त्रिकोणमितीय (मुख्य मान शाखा की सावधानी सहित), चरघातांकी और लघुगणकीय फलनों का अवकलन करना।</li>
+      <li>अस्पष्ट अवकलन करना तथा प्राचलिक रूपों सहित द्वितीय कोटि तक के अवकलज ज्ञात करना।</li>
+      <li>सहायक फलनों के निर्माण सहित रोले की प्रमेय और लाग्रांज की मध्यमान प्रमेय को ज्यामितीय तथा विश्लेषणात्मक रूप से लागू करना।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== CONCEPT 1 ==================== -->
+  <section class="concept-block" lang="en" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English</span>
+    <h2>1. Limits, Continuity, and Algebra of Limits and Continuity</h2>
+    <h3>1.1 Limits and One-Sided Behavior</h3>
+    <p>A real-valued function \(f(x)\) has the limit \(L\) as \(x\) approaches \(a\), written \(\lim_{x \to a} f(x) = L\), if for every \(\varepsilon &gt; 0\) there exists \(\delta &gt; 0\) such that \(0 &lt; |x - a| &lt; \delta \implies |f(x) - L| &lt; \varepsilon\). Notice the strict inequality \(0 &lt; |x - a|\): the value \(f(a)\) itself does not affect the limit; only the behavior of \(f(x)\) in a punctured neighborhood of \(a\) matters.</p>
+    <p>Equivalently, \(\lim_{x \to a} f(x) = L\) exists if and only if both the left-hand limit (LHL) and right-hand limit (RHL) exist finitely and are equal:</p>
+    <div class="formula-box">
+      \[
+        \lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h) = L = \lim_{h \to 0^+} f(a + h) = \lim_{x \to a^+} f(x)
+      \]
+    </div>
+
+    <h3>1.2 Continuity at a Point and on an Interval</h3>
+    <p>A function \(f\) is <strong>continuous at \(x = a\)</strong> if three conditions hold simultaneously:</p>
+    <ol>
+      <li>\(f(a)\) is defined (i.e., \(a\) lies in the domain of \(f\)).</li>
+      <li>\(\lim_{x \to a} f(x)\) exists finitely (LHL = RHL).</li>
+      <li>\(\lim_{x \to a} f(x) = f(a)\).</li>
+    </ol>
+    <p>If any of these fails, \(f\) is discontinuous at \(a\). A <strong>removable discontinuity</strong> occurs when \(\lim_{x \to a} f(x)\) exists finitely, but either \(f(a)\) is undefined or \(f(a) \neq \lim_{x \to a} f(x)\). A <strong>jump discontinuity</strong> occurs when LHL and RHL both exist finitely but are unequal. An <strong>infinite (or essential) discontinuity</strong> occurs when at least one one-sided limit is infinite or oscillates without approaching a limit.</p>
+    <p>On an open interval \((a, b)\), \(f\) is continuous if it is continuous at every point of \((a, b)\). On a closed interval \([a, b]\), \(f\) is continuous if it is continuous on \((a, b)\), right-continuous at \(a\) (\(\lim_{x \to a^+} f(x) = f(a)\)), and left-continuous at \(b\) (\(\lim_{x \to b^-} f(x) = f(b)\)).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left panel: Removable discontinuity -->
+        <rect x="10" y="10" width="245" height="190" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="30" y1="165" x2="235" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="50" y1="30" x2="50" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 55 140 Q 130 60 220 55" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="135" y1="84" x2="135" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle cx="135" cy="84" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+        <circle cx="135" cy="125" r="4.5" fill="#0D9488"/>
+        <text x="135" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="145" y="129" font-family="sans-serif" font-size="11" fill="#0D9488">f(a)</text>
+        <text x="132" y="27" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Removable Discontinuity</text>
+
+        <!-- Right panel: Jump discontinuity -->
+        <rect x="285" y="10" width="245" height="190" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="305" y1="165" x2="510" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="325" y1="30" x2="325" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 330 145 Q 375 130 410 120" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <path d="M 410 70 Q 455 55 500 50" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="410" y1="70" x2="410" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle cx="410" cy="120" r="4.5" fill="#2563EB"/>
+        <circle cx="410" cy="70" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+        <text x="410" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="385" y="112" font-family="sans-serif" font-size="11" fill="#1E293B">LHL</text>
+        <text x="420" y="68" font-family="sans-serif" font-size="11" fill="#1E293B">RHL</text>
+        <text x="407" y="27" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Jump Discontinuity</text>
+      </svg>
+      <div class="diagram-caption">Geometric distinction between removable discontinuity (limit exists, differs from f(a)) and jump discontinuity (LHL ≠ RHL).</div>
+    </div>
+
+    <h3>1.3 Limit and Continuity Rules for Sums, Differences, Products, and Quotients</h3>
+    <p>Suppose \(\lim_{x \to a} f(x) = L\) and \(\lim_{x \to a} g(x) = M\) exist finitely. Then for any real constant \(c\):</p>
+    <ul>
+      <li><strong>Sum and Difference:</strong> \(\lim_{x \to a} [f(x) \pm g(x)] = L \pm M\).</li>
+      <li><strong>Scalar Multiple &amp; Product:</strong> \(\lim_{x \to a} [c f(x)] = cL\), and \(\lim_{x \to a} [f(x)g(x)] = LM\).</li>
+      <li><strong>Quotient:</strong> \(\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}\), provided \(M \neq 0\).</li>
+    </ul>
+    <p>Consequently, if \(f\) and \(g\) are continuous at \(x = a\), then \(f + g\), \(f - g\), \(cf\), and \(fg\) are all continuous at \(x = a\); and \(f / g\) is continuous at \(x = a\) provided \(g(a) \neq 0\).</p>
+    <p><strong>Crucial JEE Advanced Exception:</strong> The converse of these algebraic rules is <em>false</em>! If \(f\) or \(g\) is discontinuous at \(a\), their sum \(f + g\) or product \(fg\) can still be continuous at \(a\). For instance, if \(f\) has a jump discontinuity at \(a\) and \(g(a) = 0\) with \(\lim_{x \to a} g(x) = 0\), then \(fg\) can be continuous at \(a\) because the zero limit kills the jump! Always test the combined function directly via LHL, RHL, and value at \(a\) whenever at least one component is discontinuous.</p>
+  </section>
+
+  <section class="concept-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>1. सीमाएँ, सांतत्य, तथा सीमा और सांतत्य के बीजगणितीय नियम</h2>
+    <h3>1.1 सीमाएँ तथा एक-पक्षीय व्यवहार</h3>
+    <p>किसी वास्तविक मान वाले फलन \(f(x)\) की \(x \to a\) पर सीमा \(L\) कहलाती है, जिसे \(\lim_{x \to a} f(x) = L\) लिखा जाता है, यदि प्रत्येक \(\varepsilon &gt; 0\) के लिए एक ऐसा \(\delta &gt; 0\) विद्यमान हो कि \(0 &lt; |x - a| &lt; \delta \implies |f(x) - L| &lt; \varepsilon\)। यहाँ सख्त असमिका \(0 &lt; |x - a|\) पर ध्यान दें: \(f(a)\) का मान सीमा को प्रभावित नहीं करता; केवल \(a\) के छिद्रित प्रतिवेश में \(f(x)\) का व्यवहार मायने रखता है।</p>
+    <p>समतुल्य रूप से, \(\lim_{x \to a} f(x) = L\) का अस्तित्व तभी होता है जब वाम-हस्त सीमा (LHL) तथा दक्षिण-हस्त सीमा (RHL) दोनों परिमित रूप से विद्यमान हों और बराबर हों:</p>
+    <div class="formula-box">
+      \[
+        \lim_{x \to a^-} f(x) = \lim_{h \to 0^+} f(a - h) = L = \lim_{h \to 0^+} f(a + h) = \lim_{x \to a^+} f(x)
+      \]
+    </div>
+
+    <h3>1.2 किसी बिंदु तथा अंतराल पर सांतत्य</h3>
+    <p>कोई फलन \(f\), बिंदु <strong>\(x = a\) पर संतत</strong> होता है यदि निम्नलिखित तीन शर्तें एक साथ पूरी हों:</p>
+    <ol>
+      <li>\(f(a)\) परिभाषित हो (अर्थात् \(a\), \(f\) के प्रांत में स्थित हो)।</li>
+      <li>\(\lim_{x \to a} f(x)\) परिमित रूप से विद्यमान हो (LHL = RHL)।</li>
+      <li>\(\lim_{x \to a} f(x) = f(a)\)।</li>
+    </ol>
+    <p>यदि इनमें से कोई भी शर्त विफल होती है, तो \(f\) बिंदु \(a\) पर असंतत होता है। <strong>निराकरणीय असांतत्य</strong> तब होता है जब \(\lim_{x \to a} f(x)\) परिमित रूप से विद्यमान हो, किंतु या तो \(f(a)\) अपरिभाषित हो या \(f(a) \neq \lim_{x \to a} f(x)\) हो। <strong>प्लुति (जंप) असांतत्य</strong> तब होता है जब LHL और RHL दोनों परिमित रूप से विद्यमान हों किंतु असमान हों। <strong>अनंत (या अनिवार्य) असांतत्य</strong> तब होता है जब कम से कम एक एक-पक्षीय सीमा अनंत हो या बिना किसी सीमा की ओर अग्रसर हुए दोलन करती हो।</p>
+    <p>खुले अंतराल \((a, b)\) पर \(f\) संतत होता है यदि वह \((a, b)\) के प्रत्येक बिंदु पर संतत हो। बंद अंतराल \([a, b]\) पर \(f\) संतत होता है यदि वह \((a, b)\) पर संतत हो, \(a\) पर दक्षिण-संतत हो (\(\lim_{x \to a^+} f(x) = f(a)\)), तथा \(b\) पर वाम-संतत हो (\(\lim_{x \to b^-} f(x) = f(b)\))।</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="245" height="190" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="30" y1="165" x2="235" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="50" y1="30" x2="50" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 55 140 Q 130 60 220 55" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="135" y1="84" x2="135" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle cx="135" cy="84" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+        <circle cx="135" cy="125" r="4.5" fill="#0D9488"/>
+        <text x="135" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="145" y="129" font-family="sans-serif" font-size="11" fill="#0D9488">f(a)</text>
+        <text x="132" y="27" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">निराकरणीय असांतत्य</text>
+
+        <rect x="285" y="10" width="245" height="190" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="305" y1="165" x2="510" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="325" y1="30" x2="325" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 330 145 Q 375 130 410 120" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <path d="M 410 70 Q 455 55 500 50" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="410" y1="70" x2="410" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle cx="410" cy="120" r="4.5" fill="#2563EB"/>
+        <circle cx="410" cy="70" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+        <text x="410" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="385" y="112" font-family="sans-serif" font-size="11" fill="#1E293B">LHL</text>
+        <text x="420" y="68" font-family="sans-serif" font-size="11" fill="#1E293B">RHL</text>
+        <text x="407" y="27" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">प्लुति (जंप) असांतत्य</text>
+      </svg>
+      <div class="diagram-caption">निराकरणीय असांतत्य (सीमा विद्यमान है, किंतु f(a) से भिन्न है) और प्लुति असांतत्य (LHL ≠ RHL) के बीच ज्यामितीय अंतर।</div>
+    </div>
+
+    <h3>1.3 योग, अंतर, गुणनफल तथा भागफल के लिए सीमा और सांतत्य के नियम</h3>
+    <p>मान लीजिए \(\lim_{x \to a} f(x) = L\) तथा \(\lim_{x \to a} g(x) = M\) परिमित रूप से विद्यमान हैं। तब किसी भी वास्तविक अचर \(c\) के लिए:</p>
+    <ul>
+      <li><strong>योग तथा अंतर:</strong> \(\lim_{x \to a} [f(x) \pm g(x)] = L \pm M\)।</li>
+      <li><strong>अदिश गुणज तथा गुणनफल:</strong> \(\lim_{x \to a} [c f(x)] = cL\), तथा \(\lim_{x \to a} [f(x)g(x)] = LM\)।</li>
+      <li><strong>भागफल:</strong> \(\lim_{x \to a} \frac{f(x)}{g(x)} = \frac{L}{M}\), बशर्ते \(M \neq 0\)।</li>
+    </ul>
+    <p>फलस्वरूप, यदि \(f\) और \(g\) बिंदु \(x = a\) पर संतत हैं, तो \(f + g\), \(f - g\), \(cf\), और \(fg\) सभी \(x = a\) पर संतत होते हैं; और \(f / g\) बिंदु \(x = a\) पर संतत होता है बशर्ते \(g(a) \neq 0\) हो।</p>
+    <p><strong>महत्वपूर्ण JEE Advanced अपवाद:</strong> इन बीजगणितीय नियमों का विलोम <em>असत्य</em> है! यदि \(f\) या \(g\) बिंदु \(a\) पर असंतत है, तब भी उनका योग \(f + g\) या गुणनफल \(fg\) बिंदु \(a\) पर संतत हो सकता है। उदाहरण के लिए, यदि \(f\) में \(a\) पर प्लुति असांतत्य है और \(g(a) = 0\) तथा \(\lim_{x \to a} g(x) = 0\) है, तो \(fg\) बिंदु \(a\) पर संतत हो सकता है क्योंकि शून्य सीमा प्लुति को समाप्त कर देती है! जब कम से कम एक घटक असंतत हो, तो सदैव संयुक्त फलन की जाँच सीधे LHL, RHL और \(a\) पर मान द्वारा करें।</p>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 1 ==================== -->
+  <article class="example-block" lang="en" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Worked Example 1: Determining Parameters for Continuity via Limits</h3>
+    <p><strong>Problem:</strong> Let \(f(x) = \begin{cases} \dfrac{a \sin(2x) - b x}{x^3}, &amp; x \neq 0 \\ 4, &amp; x = 0 \end{cases}\). Find the real constants \(a\) and \(b\) such that \(f\) is continuous at \(x = 0\).</p>
+    <p><strong>Solution:</strong> For \(f\) to be continuous at \(x = 0\), we require \(\lim_{x \to 0} f(x) = f(0) = 4\). Using the Maclaurin expansion \(\sin(2x) = 2x - \frac{(2x)^3}{3!} + O(x^5) = 2x - \frac{4}{3}x^3 + O(x^5)\) near \(x = 0\):</p>
+    \[
+      \lim_{x \to 0} \frac{a\left(2x - \frac{4}{3}x^3 + O(x^5)\right) - bx}{x^3}
+      = \lim_{x \to 0} \left[ \frac{(2a - b)x}{x^3} - \frac{4a}{3} + O(x^2) \right]
+    \]
+    <p>For the limit to exist finitely as \(x \to 0\), the coefficient of \(x^{-2}\) must vanish, which gives \(2a - b = 0 \implies b = 2a\). Under this condition, the limit equals \(-\frac{4a}{3}\). Setting this equal to \(f(0) = 4\) yields:</p>
+    \[
+      -\frac{4a}{3} = 4 \implies a = -3, \quad b = 2(-3) = -6
+    \]
+    <p><strong>Answer:</strong> \(a = -3\), \(b = -6\).</p>
+  </article>
+
+  <article class="example-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex1" data-tutorial-language="hindi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h3>हल किया गया उदाहरण 1: सीमाओं द्वारा सांतत्य के लिए प्राचलों का निर्धारण</h3>
+    <p><strong>प्रश्न:</strong> मान लीजिए \(f(x) = \begin{cases} \dfrac{a \sin(2x) - b x}{x^3}, &amp; x \neq 0 \\ 4, &amp; x = 0 \end{cases}\)। वास्तविक अचर \(a\) और \(b\) ज्ञात कीजिए ताकि \(f\), \(x = 0\) पर संतत हो।</p>
+    <p><strong>हल:</strong> \(f\) के \(x = 0\) पर संतत होने के लिए \(\lim_{x \to 0} f(x) = f(0) = 4\) होना आवश्यक है। \(x = 0\) के निकट मैकलॉरिन प्रसार \(\sin(2x) = 2x - \frac{(2x)^3}{3!} + O(x^5) = 2x - \frac{4}{3}x^3 + O(x^5)\) का उपयोग करने पर:</p>
+    \[
+      \lim_{x \to 0} \frac{a\left(2x - \frac{4}{3}x^3 + O(x^5)\right) - bx}{x^3}
+      = \lim_{x \to 0} \left[ \frac{(2a - b)x}{x^3} - \frac{4a}{3} + O(x^2) \right]
+    \]
+    <p>\(x \to 0\) पर सीमा के परिमित रूप से विद्यमान होने के लिए \(x^{-2}\) का गुणांक शून्य होना चाहिए, जिससे \(2a - b = 0 \implies b = 2a\) प्राप्त होता है। इस शर्त के अधीन, सीमा का मान \(-\frac{4a}{3}\) के बराबर होता है। इसे \(f(0) = 4\) के बराबर रखने पर:</p>
+    \[
+      -\frac{4a}{3} = 4 \implies a = -3, \quad b = 2(-3) = -6
+    \]
+    <p><strong>उत्तर:</strong> \(a = -3\), \(b = -6\)।</p>
+  </article>
+
+  <!-- ==================== CONCEPT 2 ==================== -->
+  <section class="concept-block" lang="en" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English</span>
+    <h2>2. Continuity of Composite Functions and the Intermediate Value Property</h2>
+    <h3>2.1 Continuity of Composite Functions</h3>
+    <p><strong>Theorem:</strong> If \(g\) is continuous at \(x = a\), and \(f\) is continuous at \(u = g(a)\), then the composite function \((f \circ g)(x) = f(g(x))\) is continuous at \(x = a\).</p>
+    <p><strong>Why this works:</strong> Because \(f\) is continuous at \(g(a)\), for any \(\varepsilon &gt; 0\) we can keep \(|f(u) - f(g(a))| &lt; \varepsilon\) by keeping \(|u - g(a)| &lt; \eta\). Because \(g\) is continuous at \(a\), we can keep \(|g(x) - g(a)| &lt; \eta\) by keeping \(|x - a| &lt; \delta\).</p>
+    <p><strong>Important Subtlety:</strong> The theorem gives a <em>sufficient</em> condition, not a necessary one. Even if \(g\) is discontinuous at \(a\) or \(f\) is discontinuous at \(g(a)\), the composite \(f(g(x))\) may still be continuous at \(a\)! In particular, if \(g\) is constant on a neighborhood of \(a\), or if \(g(x)\) approaches \(g(a)\) only from one side where \(f\) happens to be one-sided continuous, \(f(g(x))\) can be continuous. Conversely, if \(g\) is continuous at \(a\) and \(f\) is discontinuous at \(g(a)\), you must check the one-sided approach of \(g(x)\) near \(a\).</p>
+
+    <h3>2.2 The Intermediate Value Property (IVP)</h3>
+    <p><strong>Theorem (Intermediate Value Theorem):</strong> Suppose \(f: [a, b] \to \mathbb{R}\) is continuous on the closed and bounded interval \([a, b]\), and \(f(a) \neq f(b)\). For any real number \(k\) strictly between \(f(a)\) and \(f(b)\), there exists at least one \(c \in (a, b)\) such that \(f(c) = k\).</p>
+    <p><strong>Bolzano's Corollary (Root Existence):</strong> If \(f\) is continuous on \([a, b]\) and \(f(a) \cdot f(b) &lt; 0\), then \(f(x) = 0\) has at least one root in \((a, b)\).</p>
+    <p><strong>Hypotheses Matter:</strong> Both continuity on the <em>entire</em> closed interval \([a, b]\) and the interval being connected are essential. A single jump discontinuity in \([a, b]\) can allow \(f\) to skip over \(k\) without ever attaining it.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 480 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="45" y1="165" x2="440" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="60" y1="20" x2="60" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+        <!-- Horizontal line y = k -->
+        <line x1="60" y1="95" x2="420" y2="95" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <!-- Continuous curve -->
+        <path d="M 100 140 C 160 130, 180 65, 240 95 C 290 120, 330 50, 390 42" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Vertical projections -->
+        <line x1="100" y1="140" x2="100" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="240" y1="95" x2="240" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="390" y1="42" x2="390" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="100" cy="140" r="4.5" fill="#2563EB"/>
+        <circle cx="240" cy="95" r="4.5" fill="#0D9488"/>
+        <circle cx="390" cy="42" r="4.5" fill="#2563EB"/>
+        <text x="100" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="240" y="180" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle">c</text>
+        <text x="390" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">b</text>
+        <text x="48" y="99" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="end">k</text>
+        <text x="48" y="144" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">f(a)</text>
+        <text x="48" y="46" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">f(b)</text>
+      </svg>
+      <div class="diagram-caption">Intermediate Value Property: a continuous curve from (a, f(a)) to (b, f(b)) must intersect every horizontal line y = k between f(a) and f(b).</div>
+    </div>
+  </section>
+
+  <section class="concept-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c2" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>2. संयुक्त फलनों का सांतत्य तथा मध्यवर्ती मान गुणधर्म</h2>
+    <h3>2.1 संयुक्त फलनों का सांतत्य</h3>
+    <p><strong>प्रमेय:</strong> यदि \(g\) बिंदु \(x = a\) पर संतत है, तथा \(f\) बिंदु \(u = g(a)\) पर संतत है, तो संयुक्त फलन \((f \circ g)(x) = f(g(x))\) भी बिंदु \(x = a\) पर संतत होता है।</p>
+    <p><strong>यह क्यों सत्य है:</strong> चूँकि \(f\), \(g(a)\) पर संतत है, किसी भी \(\varepsilon &gt; 0\) के लिए हम \(|u - g(a)| &lt; \eta\) रखकर \(|f(u) - f(g(a))| &lt; \varepsilon\) सुनिश्चित कर सकते हैं। चूँकि \(g\), \(a\) पर संतत है, हम \(|x - a| &lt; \delta\) रखकर \(|g(x) - g(a)| &lt; \eta\) सुनिश्चित कर सकते हैं।</p>
+    <p><strong>महत्वपूर्ण सूक्ष्मता:</strong> यह प्रमेय एक <em>पर्याप्त</em> शर्त देती है, आवश्यक शर्त नहीं। यदि \(g\), \(a\) पर असंतत हो या \(f\), \(g(a)\) पर असंतत हो, तब भी संयुक्त फलन \(f(g(x))\) बिंदु \(a\) पर संतत हो सकता है! विशेष रूप से, यदि \(g\) बिंदु \(a\) के प्रतिवेश में अचर हो, या यदि \(g(x)\) केवल एक ही ओर से \(g(a)\) की ओर अग्रसर हो जहाँ \(f\) एक-पक्षीय संतत हो, तो \(f(g(x))\) संतत हो सकता है। इसके विपरीत, यदि \(g\), \(a\) पर संतत है और \(f\), \(g(a)\) पर असंतत है, तो आपको \(a\) के निकट \(g(x)\) के एक-पक्षीय व्यवहार की जाँच करनी होगी।</p>
+
+    <h3>2.2 मध्यवर्ती मान गुणधर्म (IVP)</h3>
+    <p><strong>प्रमेय (मध्यवर्ती मान प्रमेय):</strong> मान लीजिए \(f: [a, b] \to \mathbb{R}\) बंद तथा परिबद्ध अंतराल \([a, b]\) पर संतत है, और \(f(a) \neq f(b)\) है। तब \(f(a)\) तथा \(f(b)\) के ठीक बीच स्थित किसी भी वास्तविक संख्या \(k\) के लिए, कम से कम एक \(c \in (a, b)\) ऐसा विद्यमान होता है कि \(f(c) = k\)।</p>
+    <p><strong>बोल्ज़ानो का उपप्रमेय (मूल का अस्तित्व):</strong> यदि \(f\), \([a, b]\) पर संतत है और \(f(a) \cdot f(b) &lt; 0\) है, तो \(f(x) = 0\) का \((a, b)\) में कम से कम एक मूल अवश्य होता है।</p>
+    <p><strong>परिकल्पनाओं का महत्व:</strong> <em>संपूर्ण</em> बंद अंतराल \([a, b]\) पर सांतत्य तथा अंतराल का संबद्ध होना दोनों अनिवार्य हैं। \([a, b]\) में एक भी प्लुति असांतत्य \(f\) को बिना \(k\) मान ग्रहण किए उसके पार जाने दे सकता है।</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 480 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <line x1="45" y1="165" x2="440" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="60" y1="20" x2="60" y2="180" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="60" y1="95" x2="420" y2="95" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path d="M 100 140 C 160 130, 180 65, 240 95 C 290 120, 330 50, 390 42" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="100" y1="140" x2="100" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="240" y1="95" x2="240" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="390" y1="42" x2="390" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="100" cy="140" r="4.5" fill="#2563EB"/>
+        <circle cx="240" cy="95" r="4.5" fill="#0D9488"/>
+        <circle cx="390" cy="42" r="4.5" fill="#2563EB"/>
+        <text x="100" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="240" y="180" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="middle">c</text>
+        <text x="390" y="180" font-family="sans-serif" font-size="12" fill="#1E293B" text-anchor="middle">b</text>
+        <text x="48" y="99" font-family="sans-serif" font-size="12" fill="#0D9488" text-anchor="end">k</text>
+        <text x="48" y="144" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">f(a)</text>
+        <text x="48" y="46" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="end">f(b)</text>
+      </svg>
+      <div class="diagram-caption">मध्यवर्ती मान गुणधर्म: (a, f(a)) से (b, f(b)) तक जाने वाला संतत वक्र, f(a) और f(b) के बीच प्रत्येक क्षैतिज रेखा y = k को अवश्य काटता है।</div>
+    </div>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 2 ==================== -->
+  <article class="example-block" lang="en" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Worked Example 2: Composite Continuity and Root Existence via IVP</h3>
+    <p><strong>Problem:</strong> (a) Let \(f(x) = \begin{cases} 1, &amp; x \ge 0 \\ -1, &amp; x &lt; 0 \end{cases}\) and \(g(x) = x^2 - 1\). Determine all points of discontinuity of \(f(g(x))\) and \(g(f(x))\). (b) Prove that \(x \cos x = \frac{1}{2}\) has at least one root in \(\left(0, \frac{\pi}{2}\right)\).</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>(a)</strong> Note that \(g(x) = x^2 - 1\) is continuous everywhere on \(\mathbb{R}\), whereas \(f(u)\) is discontinuous only at \(u = 0\). Thus \(f(g(x))\) can only be discontinuous where \(g(x) = 0\), i.e., \(x = \pm 1\). At \(x = 1\): as \(x \to 1^+\), \(x^2 - 1 \to 0^+\) so \(f(g(x)) \to 1\); as \(x \to 1^-\), \(x^2 - 1 \to 0^-\) so \(f(g(x)) \to -1\). Hence \(f(g(x))\) is discontinuous at \(x = 1\), and by symmetry also at \(x = -1\). On the other hand, for all \(x \in \mathbb{R}\), \(f(x) \in \{-1, 1\}\), so \(g(f(x)) = (f(x))^2 - 1 = 1 - 1 = 0\), which is a constant function and therefore continuous everywhere on \(\mathbb{R}\).</p>
+    <p><strong>(b)</strong> Define \(h(x) = x \cos x - \frac{1}{2}\) on \(\left[0, \frac{\pi}{2}\right]\). As a difference of products of continuous functions, \(h\) is continuous on \(\left[0, \frac{\pi}{2}\right]\). Evaluating at \(x = 0\) and \(x = \frac{\pi}{3} \in \left(0, \frac{\pi}{2}\right)\):</p>
+    \[
+      h(0) = -\frac{1}{2} &lt; 0, \qquad h\left(\frac{\pi}{3}\right) = \frac{\pi}{3} \cdot \frac{1}{2} - \frac{1}{2} = \frac{\pi - 3}{6} &gt; 0 \quad (\text{since } \pi &gt; 3)
+    \]
+    <p>By the Intermediate Value Property on \([0, \pi/3]\), there exists \(c \in (0, \pi/3) \subset (0, \pi/2)\) such that \(h(c) = 0\), i.e., \(c \cos c = \frac{1}{2}\).</p>
+  </article>
+
+  <article class="example-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex2" data-tutorial-language="hindi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h3>हल किया गया उदाहरण 2: संयुक्त सांतत्य तथा IVP द्वारा मूल का अस्तित्व</h3>
+    <p><strong>प्रश्न:</strong> (a) मान लीजिए \(f(x) = \begin{cases} 1, &amp; x \ge 0 \\ -1, &amp; x &lt; 0 \end{cases}\) तथा \(g(x) = x^2 - 1\)। \(f(g(x))\) और \(g(f(x))\) के असांतत्य के सभी बिंदु ज्ञात कीजिए। (b) सिद्ध कीजिए कि \(\left(0, \frac{\pi}{2}\right)\) में \(x \cos x = \frac{1}{2}\) का कम से कम एक मूल अवश्य है।</p>
+    <p><strong>हल:</strong></p>
+    <p><strong>(a)</strong> ध्यान दें कि \(g(x) = x^2 - 1\) संपूर्ण \(\mathbb{R}\) पर संतत है, जबकि \(f(u)\) केवल \(u = 0\) पर असंतत है। अतः \(f(g(x))\) केवल वहीं असंतत हो सकता है जहाँ \(g(x) = 0\), अर्थात् \(x = \pm 1\)। बिंदु \(x = 1\) पर: जब \(x \to 1^+\), तब \(x^2 - 1 \to 0^+\) जिससे \(f(g(x)) \to 1\); जब \(x \to 1^-\), तब \(x^2 - 1 \to 0^-\) जिससे \(f(g(x)) \to -1\)। अतः \(f(g(x))\) बिंदु \(x = 1\) पर असंतत है, और सममिति से \(x = -1\) पर भी असंतत है। दूसरी ओर, सभी \(x \in \mathbb{R}\) के लिए \(f(x) \in \{-1, 1\}\), अतः \(g(f(x)) = (f(x))^2 - 1 = 1 - 1 = 0\), जो एक अचर फलन है और इसलिए \(\mathbb{R}\) पर सर्वत्र संतत है।</p>
+    <p><strong>(b)</strong> \(\left[0, \frac{\pi}{2}\right]\) पर \(h(x) = x \cos x - \frac{1}{2}\) परिभाषित कीजिए। संतत फलनों के गुणनफल और अंतर के रूप में, \(h\) अंतराल \(\left[0, \frac{\pi}{2}\right]\) पर संतत है। \(x = 0\) तथा \(x = \frac{\pi}{3} \in \left(0, \frac{\pi}{2}\right)\) पर मान निकालने पर:</p>
+    \[
+      h(0) = -\frac{1}{2} &lt; 0, \qquad h\left(\frac{\pi}{3}\right) = \frac{\pi}{3} \cdot \frac{1}{2} - \frac{1}{2} = \frac{\pi - 3}{6} &gt; 0
+    \]
+    <p>चूँकि \(\pi &gt; 3\), इसलिए \(h(\pi/3) &gt; 0\) है। अतः \([0, \pi/3]\) पर मध्यवर्ती मान गुणधर्म द्वारा, एक ऐसा \(c \in (0, \pi/3) \subset (0, \pi/2)\) विद्यमान है जिसके लिए \(h(c) = 0\), अर्थात् \(c \cos c = \frac{1}{2}\)।</p>
+  </article>
+
+  <!-- ==================== CONCEPT 3 ==================== -->
+  <section class="concept-block" lang="en" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English</span>
+    <h2>3. Derivatives and Differentiation Rules (Sum, Difference, Product, Quotient, Chain)</h2>
+    <h3>3.1 Definition of the Derivative and One-Sided Derivatives</h3>
+    <p>A function \(f\) defined in a neighborhood of \(x = a\) is <strong>differentiable at \(a\)</strong> if the limit of the difference quotient exists finitely:</p>
+    <div class="formula-box">
+      \[
+        f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
+      \]
+    </div>
+    <p>Equivalently, both the Left-Hand Derivative (LHD) and Right-Hand Derivative (RHD) must exist finitely and be equal:</p>
+    \[
+      \text{LHD at } a \text{ is } f'(a^-) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}, \qquad \text{RHD at } a \text{ is } f'(a^+) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}
+    \]
+    <p><strong>Differentiability Implies Continuity:</strong> If \(f'(a)\) exists finitely, then \(\lim_{h \to 0} [f(a+h) - f(a)] = \lim_{h \to 0} \left[\frac{f(a+h)-f(a)}{h} \cdot h\right] = f'(a) \cdot 0 = 0\), so \(f\) is continuous at \(a\). The converse is false: \(f(x) = |x|\) is continuous at \(0\), yet \(f'(0^-) = -1 \neq 1 = f'(0^+)\) (a sharp corner).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left panel: Secant approaching tangent -->
+        <rect x="10" y="10" width="245" height="180" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="30" y1="160" x2="235" y2="160" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="45" y1="25" x2="45" y2="170" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 55 145 Q 130 130 215 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Tangent at a -->
+        <line x1="70" y1="148" x2="195" y2="85" stroke="#0D9488" stroke-width="2"/>
+        <!-- Secant -->
+        <line x1="95" y1="142" x2="215" y2="45" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="120" cy="123" r="4" fill="#0D9488"/>
+        <circle cx="195" cy="61" r="4" fill="#64748B"/>
+        <text x="120" y="175" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="195" y="175" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a+h</text>
+        <text x="132" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Tangent as Limit of Secants</text>
+
+        <!-- Right panel: Corner at x = a -->
+        <rect x="285" y="10" width="245" height="180" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="305" y1="160" x2="510" y2="160" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="320" y1="25" x2="320" y2="170" stroke="#1E293B" stroke-width="1.5"/>
+        <polyline points="340,55 415,135 495,55" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="415" cy="135" r="4" fill="#0D9488"/>
+        <text x="415" y="175" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="407" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Corner: LHD ≠ RHD</text>
+      </svg>
+      <div class="diagram-caption">Left: differentiable point where secant slope approaches unique tangent slope. Right: continuous corner where LHD ≠ RHD.</div>
+    </div>
+
+    <h3>3.2 Fundamental Differentiation Rules</h3>
+    <p>If \(u(x)\) and \(v(x)\) are differentiable at \(x\) and \(c \in \mathbb{R}\) is a constant:</p>
+    <ul>
+      <li><strong>Sum and Difference Rules:</strong> \((u \pm v)'(x) = u'(x) \pm v'(x)\), and \((cu)'(x) = c u'(x)\).</li>
+      <li><strong>Product Rule:</strong> \((uv)'(x) = u'(x)v(x) + u(x)v'(x)\).</li>
+      <li><strong>Quotient Rule:</strong> \(\left(\frac{u}{v}\right)'(x) = \frac{v(x)u'(x) - u(x)v'(x)}{[v(x)]^2}\), provided \(v(x) \neq 0\).</li>
+      <li><strong>Chain Rule:</strong> If \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\), then \((f \circ g)'(x) = f'(g(x)) \cdot g'(x)\).</li>
+    </ul>
+    <p><strong>Caution:</strong> Just as with continuity, a sum or product of two non-differentiable functions can be differentiable (for example, \(|x| + (-|x|) = 0\)). Never blindly differentiate piecewise formulas at boundary points without checking LHD and RHD from first principles or verifying continuity first.</p>
+  </section>
+
+  <section class="concept-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c3" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>3. अवकलज तथा अवकलन के नियम (योग, अंतर, गुणनफल, भागफल, शृंखला नियम)</h2>
+    <h3>3.1 अवकलज की परिभाषा तथा एक-पक्षीय अवकलज</h3>
+    <p>बिंदु \(x = a\) के प्रतिवेश में परिभाषित फलन \(f\), बिंदु <strong>\(a\) पर अवकलनीय</strong> कहलाता है यदि अंतर-भागफल की सीमा परिमित रूप से विद्यमान हो:</p>
+    <div class="formula-box">
+      \[
+        f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}
+      \]
+    </div>
+    <p>समतुल्य रूप से, वाम-हस्त अवकलज (LHD) तथा दक्षिण-हस्त अवकलज (RHD) दोनों परिमित रूप से विद्यमान और बराबर होने चाहिए: \(a\) पर LHD, \(f'(a^-) = \lim_{h \to 0^+} \frac{f(a - h) - f(a)}{-h}\) है, तथा \(a\) पर RHD, \(f'(a^+) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}\) है।</p>
+    <p><strong>अवकलनीयता से सांतत्य का निगमन:</strong> यदि \(f'(a)\) परिमित रूप से विद्यमान है, तो \(\lim_{h \to 0} [f(a+h) - f(a)] = \lim_{h \to 0} \left[\frac{f(a+h)-f(a)}{h} \cdot h\right] = f'(a) \cdot 0 = 0\), अतः \(f\) बिंदु \(a\) पर संतत है। इसका विलोम असत्य है: \(f(x) = |x|\) बिंदु \(0\) पर संतत है, फिर भी \(f'(0^-) = -1 \neq 1 = f'(0^+)\) (एक तीक्ष्ण कोना)।</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="245" height="180" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="30" y1="160" x2="235" y2="160" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="45" y1="25" x2="45" y2="170" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 55 145 Q 130 130 215 45" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="70" y1="148" x2="195" y2="85" stroke="#0D9488" stroke-width="2"/>
+        <line x1="95" y1="142" x2="215" y2="45" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="120" cy="123" r="4" fill="#0D9488"/>
+        <circle cx="195" cy="61" r="4" fill="#64748B"/>
+        <text x="120" y="175" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="195" y="175" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a+h</text>
+        <text x="132" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">छेदक रेखा की सीमा: स्पर्श रेखा</text>
+
+        <rect x="285" y="10" width="245" height="180" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="305" y1="160" x2="510" y2="160" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="320" y1="25" x2="320" y2="170" stroke="#1E293B" stroke-width="1.5"/>
+        <polyline points="340,55 415,135 495,55" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="415" cy="135" r="4" fill="#0D9488"/>
+        <text x="415" y="175" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="407" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">कोना: LHD ≠ RHD</text>
+      </svg>
+      <div class="diagram-caption">बायाँ: अवकलनीय बिंदु जहाँ छेदक की प्रवणता अद्वितीय स्पर्श रेखा की प्रवणता की ओर अग्रसर होती है। दायाँ: संतत कोना जहाँ LHD ≠ RHD।</div>
+    </div>
+
+    <h3>3.2 अवकलन के आधारभूत नियम</h3>
+    <p>यदि \(u(x)\) और \(v(x)\) बिंदु \(x\) पर अवकलनीय हैं तथा \(c \in \mathbb{R}\) एक अचर है:</p>
+    <ul>
+      <li><strong>योग तथा अंतर नियम:</strong> \((u \pm v)'(x) = u'(x) \pm v'(x)\), तथा \((cu)'(x) = c u'(x)\)।</li>
+      <li><strong>गुणनफल नियम:</strong> \((uv)'(x) = u'(x)v(x) + u(x)v'(x)\)।</li>
+      <li><strong>भागफल नियम:</strong> \(\left(\frac{u}{v}\right)'(x) = \frac{v(x)u'(x) - u(x)v'(x)}{[v(x)]^2}\), बशर्ते \(v(x) \neq 0\)।</li>
+      <li><strong>शृंखला नियम:</strong> यदि \(g\) बिंदु \(x\) पर अवकलनीय है और \(f\) बिंदु \(g(x)\) पर अवकलनीय है, तो \((f \circ g)'(x) = f'(g(x)) \cdot g'(x)\)।</li>
+    </ul>
+    <p><strong>सावधानी:</strong> सांतत्य की ही भाँति, दो अनवकलनीय फलनों का योग या गुणनफल अवकलनीय हो सकता है (उदाहरण के लिए, \(|x| + (-|x|) = 0\))। सीमा-बिंदुओं पर बिना प्रथम सिद्धांत से LHD व RHD जाँचे या सांतत्य सत्यापित किए कभी भी खंडशः सूत्रों का सीधा अवकलन न करें।</p>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 3 ==================== -->
+  <article class="example-block" lang="en" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Worked Example 3: Differentiability of Piecewise Modulus Functions</h3>
+    <p><strong>Problem:</strong> Examine the differentiability of \(f(x) = |x - 1|\sin(x - 1) + |x - 2|\) at \(x = 1\) and \(x = 2\).</p>
+    <p><strong>Solution:</strong></p>
+    <p><strong>At \(x = 1\):</strong> In a small neighborhood of \(x = 1\) (say \((0.5, 1.5)\)), \(x - 2 &lt; 0\), so \(|x - 2| = 2 - x\), which is differentiable at \(x = 1\) with derivative \(-1\). Let \(g(x) = |x - 1|\sin(x - 1)\). Since \(g(1) = 0\), we compute:</p>
+    \[
+      g'(1^+) = \lim_{h \to 0^+} \frac{h \sin h - 0}{h} = \lim_{h \to 0^+} \sin h = 0, \qquad
+      g'(1^-) = \lim_{h \to 0^+} \frac{h \sin(-h) - 0}{-h} = \lim_{h \to 0^+} \sin h = 0
+    \]
+    <p>Thus \(g\) is differentiable at \(x = 1\) with \(g'(1) = 0\). By the sum rule, \(f\) is differentiable at \(x = 1\) and \(f'(1) = 0 - 1 = -1\).</p>
+    <p><strong>At \(x = 2\):</strong> Near \(x = 2\), \(x - 1 &gt; 0\), so \(|x - 1|\sin(x - 1) = (x - 1)\sin(x - 1)\), which is differentiable at \(x = 2\). However, \(|x - 2|\) has RHD \(+1\) and LHD \(-1\) at \(x = 2\). Since \(f\) is the sum of a differentiable function and a non-differentiable function at \(x = 2\), \(f\) is <strong>not differentiable</strong> at \(x = 2\).</p>
+  </article>
+
+  <article class="example-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex3" data-tutorial-language="hindi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h3>हल किया गया उदाहरण 3: खंडशः मापांक फलनों की अवकलनीयता</h3>
+    <p><strong>प्रश्न:</strong> \(x = 1\) तथा \(x = 2\) पर \(f(x) = |x - 1|\sin(x - 1) + |x - 2|\) की अवकलनीयता का परीक्षण कीजिए।</p>
+    <p><strong>हल:</strong></p>
+    <p><strong>\(x = 1\) पर:</strong> \(x = 1\) के एक छोटे प्रतिवेश (मान लें \((0.5, 1.5)\)) में, \(x - 2 &lt; 0\), अतः \(|x - 2| = 2 - x\), जो \(x = 1\) पर अवकलनीय है और इसका अवकलज \(-1\) है। मान लीजिए \(g(x) = |x - 1|\sin(x - 1)\)। चूँकि \(g(1) = 0\), हम ज्ञात करते हैं:</p>
+    \[
+      g'(1^+) = \lim_{h \to 0^+} \frac{h \sin h - 0}{h} = \lim_{h \to 0^+} \sin h = 0, \qquad
+      g'(1^-) = \lim_{h \to 0^+} \frac{h \sin(-h) - 0}{-h} = \lim_{h \to 0^+} \sin h = 0
+    \]
+    <p>अतः \(g\) बिंदु \(x = 1\) पर अवकलनीय है और \(g'(1) = 0\) है। योग नियम द्वारा, \(f\) बिंदु \(x = 1\) पर अवकलनीय है तथा \(f'(1) = 0 - 1 = -1\)।</p>
+    <p><strong>\(x = 2\) पर:</strong> \(x = 2\) के निकट, \(x - 1 &gt; 0\), अतः \(|x - 1|\sin(x - 1) = (x - 1)\sin(x - 1)\), जो \(x = 2\) पर अवकलनीय है। तथापि, \(|x - 2|\) का \(x = 2\) पर RHD \(+1\) तथा LHD \(-1\) है। चूँकि \(x = 2\) पर \(f\) एक अवकलनीय फलन और एक अनवकलनीय फलन का योग है, अतः \(f\) बिंदु \(x = 2\) पर <strong>अवकलनीय नहीं</strong> है।</p>
+  </article>
+
+  <!-- ==================== CONCEPT 4 ==================== -->
+  <section class="concept-block" lang="en" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English</span>
+    <h2>4. Derivatives of Standard Elementary Functions</h2>
+    <p>Below is the consolidated reference of standard derivatives, together with their domains of validity:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Function \(f(x)\)</th>
+          <th>Derivative \(f'(x)\)</th>
+          <th>Domain of Differentiability</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>\(x^n\) (\(n \in \mathbb{R}\))</td><td>\(n x^{n-1}\)</td><td>\(x &gt; 0\) in general; \(\mathbb{R}\) if \(n \in \mathbb{Z}_{\ge 0}\)</td></tr>
+        <tr><td>\(e^x\), \(a^x\) (\(a &gt; 0, a \neq 1\))</td><td>\(e^x\), \(a^x \ln a\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\ln x\), \(\log_a x\) (\(a &gt; 0, a \neq 1\))</td><td>\(\dfrac{1}{x}\), \(\dfrac{1}{x \ln a}\)</td><td>\(x &gt; 0\) (for \(\ln|x|\): \(x \neq 0\))</td></tr>
+        <tr><td>\(\sin x\), \(\cos x\)</td><td>\(\cos x\), \(-\sin x\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\tan x\), \(\cot x\)</td><td>\(\sec^2 x\), \(-\csc^2 x\)</td><td>\(\cos x \neq 0\), \(\sin x \neq 0\)</td></tr>
+        <tr><td>\(\sec x\), \(\csc x\)</td><td>\(\sec x \tan x\), \(-\csc x \cot x\)</td><td>\(\cos x \neq 0\), \(\sin x \neq 0\)</td></tr>
+        <tr><td>\(\arcsin x\), \(\arccos x\)</td><td>\(\dfrac{1}{\sqrt{1-x^2}}\), \(-\dfrac{1}{\sqrt{1-x^2}}\)</td><td>\(x \in (-1, 1)\)</td></tr>
+        <tr><td>\(\arctan x\), \(\operatorname{arccot} x\)</td><td>\(\dfrac{1}{1+x^2}\), \(-\dfrac{1}{1+x^2}\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\operatorname{arcsec} x\), \(\operatorname{arccsc} x\)</td><td>\(\dfrac{1}{|x|\sqrt{x^2-1}}\), \(-\dfrac{1}{|x|\sqrt{x^2-1}}\)</td><td>\(|x| &gt; 1\)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Key JEE Advanced Techniques:</strong></p>
+    <ul>
+      <li><strong>Rational Functions:</strong> Differentiate using the quotient rule, or decompose into partial fractions first when higher-order derivatives are needed.</li>
+      <li><strong>Logarithmic Differentiation:</strong> For variable-base, variable-exponent forms \(y = [u(x)]^{v(x)}\) with \(u(x) &gt; 0\), write \(y = e^{v(x)\ln u(x)}\) or take \(\ln y = v(x)\ln u(x)\) and differentiate: \(y' = u^v \left(v' \ln u + v \frac{u'}{u}\right)\).</li>
+      <li><strong>Trigonometric Substitutions for Inverse Trig:</strong> Always track the principal value branch! For instance, \(\sin^{-1}(\sin x)\) is \(x\) on \([-\pi/2, \pi/2]\), \(\pi - x\) on \([\pi/2, 3\pi/2]\), etc.; its derivative is \(+1\) or \(-1\) depending on the interval, and it is non-differentiable at odd multiples of \(\pi/2\).</li>
+    </ul>
+  </section>
+
+  <section class="concept-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c4" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>4. मानक प्रारंभिक फलनों के अवकलज</h2>
+    <p>नीचे मानक अवकलजों तथा उनके अवकलनीयता प्रांतों की समेकित सारणी दी गई है:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>फलन \(f(x)\)</th>
+          <th>अवकलज \(f'(x)\)</th>
+          <th>अवकलनीयता का प्रांत</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>\(x^n\) (\(n \in \mathbb{R}\))</td><td>\(n x^{n-1}\)</td><td>सामान्यतः \(x &gt; 0\); यदि \(n \in \mathbb{Z}_{\ge 0}\) तो \(\mathbb{R}\)</td></tr>
+        <tr><td>\(e^x\), \(a^x\) (\(a &gt; 0, a \neq 1\))</td><td>\(e^x\), \(a^x \ln a\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\ln x\), \(\log_a x\) (\(a &gt; 0, a \neq 1\))</td><td>\(\dfrac{1}{x}\), \(\dfrac{1}{x \ln a}\)</td><td>\(x &gt; 0\) (\(\ln|x|\) के लिए: \(x \neq 0\))</td></tr>
+        <tr><td>\(\sin x\), \(\cos x\)</td><td>\(\cos x\), \(-\sin x\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\tan x\), \(\cot x\)</td><td>\(\sec^2 x\), \(-\csc^2 x\)</td><td>\(\cos x \neq 0\), \(\sin x \neq 0\)</td></tr>
+        <tr><td>\(\sec x\), \(\csc x\)</td><td>\(\sec x \tan x\), \(-\csc x \cot x\)</td><td>\(\cos x \neq 0\), \(\sin x \neq 0\)</td></tr>
+        <tr><td>\(\sin^{-1} x\), \(\cos^{-1} x\)</td><td>\(\dfrac{1}{\sqrt{1-x^2}}\), \(-\dfrac{1}{\sqrt{1-x^2}}\)</td><td>\(x \in (-1, 1)\)</td></tr>
+        <tr><td>\(\tan^{-1} x\), \(\cot^{-1} x\)</td><td>\(\dfrac{1}{1+x^2}\), \(-\dfrac{1}{1+x^2}\)</td><td>\(x \in \mathbb{R}\)</td></tr>
+        <tr><td>\(\sec^{-1} x\), \(\csc^{-1} x\)</td><td>\(\dfrac{1}{|x|\sqrt{x^2-1}}\), \(-\dfrac{1}{|x|\sqrt{x^2-1}}\)</td><td>\(|x| &gt; 1\)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>प्रमुख JEE Advanced तकनीकें:</strong></p>
+    <ul>
+      <li><strong>परिमेय फलन:</strong> भागफल नियम से अवकलन करें, या उच्च कोटि के अवकलज निकालने के लिए पहले आंशिक भिन्नों में विभक्त करें।</li>
+      <li><strong>लघुगणकीय अवकलन:</strong> चर-आधार, चर-घातांक रूप \(y = [u(x)]^{v(x)}\) (जहाँ \(u(x) &gt; 0\)) के लिए, \(y = e^{v(x)\ln u(x)}\) लिखें या \(\ln y = v(x)\ln u(x)\) लेकर अवकलन करें: \(y' = u^v \left(v' \ln u + v \frac{u'}{u}\right)\)।</li>
+      <li><strong>प्रतिलोम त्रिकोणमितीय फलनों में प्रतिस्थापन:</strong> सदैव मुख्य मान शाखा का ध्यान रखें! उदाहरण के लिए, \(\sin^{-1}(\sin x)\) अंतराल \([-\pi/2, \pi/2]\) पर \(x\) होता है, \([\pi/2, 3\pi/2]\) पर \(\pi - x\) होता है; इसका अवकलज अंतराल के अनुसार \(+1\) या \(-1\) होता है, तथा यह \(\pi/2\) के विषम गुणजों पर अनवकलनीय होता है।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 4 ==================== -->
+  <article class="example-block" lang="en" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Worked Example 4: Logarithmic Differentiation and Inverse Trigonometric Simplification</h3>
+    <p><strong>Problem:</strong> For \(x \in \left(0, \frac{\pi}{2}\right)\), find \(\dfrac{dy}{dx}\) if \(y = (\sin x)^{\cos x} + \tan^{-1}\left(\dfrac{\sqrt{1+x^2} - 1}{x}\right)\).</p>
+    <p><strong>Solution:</strong> Write \(y = u + v\), where \(u = (\sin x)^{\cos x} &gt; 0\) on \(\left(0, \frac{\pi}{2}\right)\) and \(v = \tan^{-1}\left(\frac{\sqrt{1+x^2} - 1}{x}\right)\).</p>
+    <p>For \(u\), take the natural logarithm: \(\ln u = \cos x \ln(\sin x)\). Differentiating with respect to \(x\):</p>
+    \[
+      \frac{1}{u}\frac{du}{dx} = (-\sin x)\ln(\sin x) + \cos x \cdot \frac{\cos x}{\sin x} \implies \frac{du}{dx} = (\sin x)^{\cos x}\left[\cos x \cot x - \sin x \ln(\sin x)\right]
+    \]
+    <p>For \(v\), substitute \(x = \tan \theta\) with \(\theta \in \left(0, \frac{\pi}{2}\right)\) (since \(x &gt; 0\)). Then \(\sqrt{1+x^2} = \sec \theta &gt; 0\), so:</p>
+    \[
+      \frac{\sqrt{1+x^2}-1}{x} = \frac{\sec\theta - 1}{\tan\theta} = \frac{1 - \cos\theta}{\sin\theta} = \tan\left(\frac{\theta}{2}\right)
+    \]
+    <p>Since \(\frac{\theta}{2} \in \left(0, \frac{\pi}{4}\right) \subset \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\), we have \(v = \frac{\theta}{2} = \frac{1}{2}\tan^{-1} x\), and hence \(\frac{dv}{dx} = \frac{1}{2(1+x^2)}\).</p>
+    <p><strong>Answer:</strong> \(\dfrac{dy}{dx} = (\sin x)^{\cos x}\left[\cos x \cot x - \sin x \ln(\sin x)\right] + \dfrac{1}{2(1+x^2)}\).</p>
+  </article>
+
+  <article class="example-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex4" data-tutorial-language="hindi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h3>हल किया गया उदाहरण 4: लघुगणकीय अवकलन तथा प्रतिलोम त्रिकोणमितीय सरलीकरण</h3>
+    <p><strong>प्रश्न:</strong> \(x \in \left(0, \frac{\pi}{2}\right)\) के लिए \(\dfrac{dy}{dx}\) ज्ञात कीजिए यदि \(y = (\sin x)^{\cos x} + \tan^{-1}\left(\dfrac{\sqrt{1+x^2} - 1}{x}\right)\) है।</p>
+    <p><strong>हल:</strong> मान लीजिए \(y = u + v\), जहाँ \(\left(0, \frac{\pi}{2}\right)\) पर \(u = (\sin x)^{\cos x} &gt; 0\) तथा \(v = \tan^{-1}\left(\frac{\sqrt{1+x^2} - 1}{x}\right)\) है।</p>
+    <p>\(u\) के लिए प्राकृतिक लघुगणक लेने पर: \(\ln u = \cos x \ln(\sin x)\)। \(x\) के सापेक्ष अवकलन करने पर:</p>
+    \[
+      \frac{1}{u}\frac{du}{dx} = (-\sin x)\ln(\sin x) + \cos x \cdot \frac{\cos x}{\sin x} \implies \frac{du}{dx} = (\sin x)^{\cos x}\left[\cos x \cot x - \sin x \ln(\sin x)\right]
+    \]
+    <p>\(v\) के लिए, \(x = \tan \theta\) रखिए जहाँ \(\theta \in \left(0, \frac{\pi}{2}\right)\) (क्योंकि \(x &gt; 0\))। तब \(\sqrt{1+x^2} = \sec \theta &gt; 0\), अतः:</p>
+    \[
+      \frac{\sqrt{1+x^2}-1}{x} = \frac{\sec\theta - 1}{\tan\theta} = \frac{1 - \cos\theta}{\sin\theta} = \tan\left(\frac{\theta}{2}\right)
+    \]
+    <p>चूँकि \(\frac{\theta}{2} \in \left(0, \frac{\pi}{4}\right) \subset \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\), अतः \(v = \frac{\theta}{2} = \frac{1}{2}\tan^{-1} x\), और इसलिए \(\frac{dv}{dx} = \frac{1}{2(1+x^2)}\)।</p>
+    <p><strong>उत्तर:</strong> \(\dfrac{dy}{dx} = (\sin x)^{\cos x}\left[\cos x \cot x - \sin x \ln(\sin x)\right] + \dfrac{1}{2(1+x^2)}\)।</p>
+  </article>
+
+  <!-- ==================== CONCEPT 5 ==================== -->
+  <section class="concept-block" lang="en" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="english" data-syllabus-items="5">
+    <span class="lang-badge badge-en">English</span>
+    <h2>5. Implicit Differentiation and Derivatives up to Order Two</h2>
+    <h3>5.1 Implicit Differentiation</h3>
+    <p>When a relation \(F(x, y) = 0\) implicitly defines \(y\) as a differentiable function of \(x\) near a point \((x_0, y_0)\), we differentiate both sides with respect to \(x\), treating \(y = y(x)\) as a composite function via the chain rule. For example, \(\frac{d}{dx}(y^n) = n y^{n-1} \frac{dy}{dx}\). Solving the resulting linear equation for \(\frac{dy}{dx}\) yields the derivative in terms of \(x\) and \(y\) (valid where the coefficient of \(\frac{dy}{dx}\) is nonzero).</p>
+
+    <h3>5.2 Second-Order Derivatives and Parametric Forms</h3>
+    <p>The second-order derivative is \(y'' = \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right)\). When differentiating an implicit expression for \(\frac{dy}{dx}\) a second time, apply the product/quotient rule carefully and substitute \(\frac{dy}{dx}\) back into the result to express \(\frac{d^2y}{dx^2}\) in terms of \(x\) and \(y\) (or simplify using the original relation \(F(x, y) = 0\)).</p>
+    <p><strong>Parametric Differentiation up to Order Two:</strong> If \(x = \phi(t)\) and \(y = \psi(t)\) with \(\phi'(t) \neq 0\), then:</p>
+    <div class="formula-box">
+      \[
+        \frac{dy}{dx} = \frac{\psi'(t)}{\phi'(t)}, \qquad
+        \frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{dt}{dx} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\phi'(t)} = \frac{\phi'(t)\psi''(t) - \psi'(t)\phi''(t)}{[\phi'(t)]^3}
+      \]
+    </div>
+    <p><strong>Classic Pitfall:</strong> \(\frac{d^2y}{dx^2}\) is <em>not</em> \(\frac{\psi''(t)}{\phi''(t)}\)! You must multiply \(\frac{d}{dt}\left(\frac{dy}{dx}\right)\) by \(\frac{dt}{dx} = \frac{1}{\phi'(t)}\).</p>
+  </section>
+
+  <section class="concept-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c5" data-tutorial-language="hindi" data-syllabus-items="5">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>5. अस्पष्ट अवकलन तथा द्वितीय कोटि तक के अवकलज</h2>
+    <h3>5.1 अस्पष्ट अवकलन</h3>
+    <p>जब कोई संबंध \(F(x, y) = 0\) बिंदु \((x_0, y_0)\) के निकट \(y\) को \(x\) के एक अवकलनीय फलन के रूप में अस्पष्टतः परिभाषित करता है, तो हम \(y = y(x)\) को शृंखला नियम द्वारा एक संयुक्त फलन मानते हुए दोनों पक्षों का \(x\) के सापेक्ष अवकलन करते हैं। उदाहरण के लिए, \(\frac{d}{dx}(y^n) = n y^{n-1} \frac{dy}{dx}\)। प्राप्त रैखिक समीकरण को \(\frac{dy}{dx}\) के लिए हल करने पर \(x\) और \(y\) के पदों में अवकलज प्राप्त होता है (जहाँ \(\frac{dy}{dx}\) का गुणांक अशून्य हो)।</p>
+
+    <h3>5.2 द्वितीय कोटि के अवकलज तथा प्राचलिक रूप</h3>
+    <p>द्वितीय कोटि का अवकलज \(y'' = \frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right)\) होता है। \(\frac{dy}{dx}\) के अस्पष्ट व्यंजक का दूसरी बार अवकलन करते समय, गुणनफल/भागफल नियम सावधानीपूर्वक लगाएँ और \(\frac{d^2y}{dx^2}\) को \(x\) व \(y\) के पदों में व्यक्त करने के लिए \(\frac{dy}{dx}\) का मान पुनः प्रतिस्थापित करें (या मूल संबंध \(F(x, y) = 0\) से सरल करें)।</p>
+    <p><strong>द्वितीय कोटि तक प्राचलिक अवकलन:</strong> यदि \(x = \phi(t)\) तथा \(y = \psi(t)\) जहाँ \(\phi'(t) \neq 0\) हो, तो:</p>
+    <div class="formula-box">
+      \[
+        \frac{dy}{dx} = \frac{\psi'(t)}{\phi'(t)}, \qquad
+        \frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{dt}{dx} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\phi'(t)} = \frac{\phi'(t)\psi''(t) - \psi'(t)\phi''(t)}{[\phi'(t)]^3}
+      \]
+    </div>
+    <p><strong>सामान्य त्रुटि:</strong> \(\frac{d^2y}{dx^2}\) का मान \(\frac{\psi''(t)}{\phi''(t)}\) <em>नहीं</em> होता! आपको \(\frac{d}{dt}\left(\frac{dy}{dx}\right)\) को \(\frac{dt}{dx} = \frac{1}{\phi'(t)}\) से अवश्य गुणा करना होगा।</p>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 5 ==================== -->
+  <article class="example-block" lang="en" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Worked Example 5: Implicit Second-Order Derivative</h3>
+    <p><strong>Problem:</strong> If \(e^y(x + 1) = 1\) for \(x &gt; -1\), prove that \(\dfrac{d^2y}{dx^2} = \left(\dfrac{dy}{dx}\right)^2\).</p>
+    <p><strong>Solution:</strong> Differentiating \(e^y(x + 1) = 1\) implicitly with respect to \(x\) using the product and chain rules:</p>
+    \[
+      e^y \frac{dy}{dx}(x + 1) + e^y(1) = 0
+    \]
+    <p>Since \(e^y &gt; 0\) for all real \(y\), we can divide both sides by \(e^y\):</p>
+    \[
+      (x + 1)\frac{dy}{dx} + 1 = 0 \implies \frac{dy}{dx} = -\frac{1}{x + 1}
+    \]
+    <p>Differentiating once more with respect to \(x\):</p>
+    \[
+      \frac{d^2y}{dx^2} = \frac{d}{dx}\left(-(x + 1)^{-1}\right) = \frac{1}{(x + 1)^2} = \left(-\frac{1}{x + 1}\right)^2 = \left(\frac{dy}{dx}\right)^2
+    \]
+  </article>
+
+  <article class="example-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex5" data-tutorial-language="hindi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h3>हल किया गया उदाहरण 5: अस्पष्ट द्वितीय कोटि का अवकलज</h3>
+    <p><strong>प्रश्न:</strong> यदि \(x &gt; -1\) के लिए \(e^y(x + 1) = 1\) है, तो सिद्ध कीजिए कि \(\dfrac{d^2y}{dx^2} = \left(\dfrac{dy}{dx}\right)^2\)।</p>
+    <p><strong>हल:</strong> गुणनफल और शृंखला नियम का उपयोग करते हुए \(e^y(x + 1) = 1\) का \(x\) के सापेक्ष अस्पष्ट अवकलन करने पर:</p>
+    \[
+      e^y \frac{dy}{dx}(x + 1) + e^y(1) = 0
+    \]
+    <p>चूँकि सभी वास्तविक \(y\) के लिए \(e^y &gt; 0\) होता है, हम दोनों पक्षों को \(e^y\) से विभाजित कर सकते हैं:</p>
+    \[
+      (x + 1)\frac{dy}{dx} + 1 = 0 \implies \frac{dy}{dx} = -\frac{1}{x + 1}
+    \]
+    <p>\(x\) के सापेक्ष पुनः अवकलन करने पर:</p>
+    \[
+      \frac{d^2y}{dx^2} = \frac{d}{dx}\left(-(x + 1)^{-1}\right) = \frac{1}{(x + 1)^2} = \left(-\frac{1}{x + 1}\right)^2 = \left(\frac{dy}{dx}\right)^2
+    \]
+  </article>
+
+  <!-- ==================== CONCEPT 6 ==================== -->
+  <section class="concept-block" lang="en" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="english" data-syllabus-items="6">
+    <span class="lang-badge badge-en">English</span>
+    <h2>6. Rolle's Theorem and Lagrange's Mean Value Theorem</h2>
+    <h3>6.1 Rolle's Theorem</h3>
+    <p><strong>Statement:</strong> Let \(f: [a, b] \to \mathbb{R}\) satisfy three hypotheses: (1) \(f\) is continuous on \([a, b]\), (2) \(f\) is differentiable on \((a, b)\), and (3) \(f(a) = f(b)\). Then there exists at least one \(c \in (a, b)\) such that \(f'(c) = 0\).</p>
+    <p><strong>Geometric Interpretation:</strong> On a smooth curve starting and ending at the same height \(f(a) = f(b)\), there is at least one interior point \(c \in (a, b)\) where the tangent line is horizontal (parallel to the \(x\)-axis).</p>
+
+    <h3>6.2 Lagrange's Mean Value Theorem (LMVT)</h3>
+    <p><strong>Statement:</strong> Let \(f: [a, b] \to \mathbb{R}\) be (1) continuous on \([a, b]\) and (2) differentiable on \((a, b)\). Then there exists at least one \(c \in (a, b)\) such that:</p>
+    <div class="formula-box">
+      \[
+        f'(c) = \frac{f(b) - f(a)}{b - a}
+      \]
+    </div>
+    <p><strong>Geometric Interpretation:</strong> There is at least one interior point \(c \in (a, b)\) where the tangent to \(y = f(x)\) is parallel to the secant chord joining \((a, f(a))\) and \((b, f(b))\).</p>
+    <p><strong>Proof via Rolle's Theorem:</strong> Define the auxiliary function \(h(x) = f(x) - f(a) - \frac{f(b)-f(a)}{b-a}(x - a)\). Then \(h\) is continuous on \([a, b]\), differentiable on \((a, b)\), and \(h(a) = 0 = h(b)\). Applying Rolle's theorem to \(h\) yields \(c \in (a, b)\) with \(h'(c) = 0\), which gives \(f'(c) = \frac{f(b)-f(a)}{b-a}\).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left panel: Rolle's Theorem -->
+        <rect x="10" y="10" width="245" height="185" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="30" y1="165" x2="235" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="45" y1="30" x2="45" y2="175" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 65 125 Q 140 35 215 125" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="65" y1="125" x2="215" y2="125" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <line x1="90" y1="80" x2="190" y2="80" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="65" cy="125" r="4" fill="#2563EB"/>
+        <circle cx="215" cy="125" r="4" fill="#2563EB"/>
+        <circle cx="140" cy="80" r="4.5" fill="#0D9488"/>
+        <text x="65" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="140" y="180" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">c</text>
+        <text x="215" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">b</text>
+        <text x="132" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">Rolle's Theorem: f'(c) = 0</text>
+
+        <!-- Right panel: LMVT -->
+        <rect x="285" y="10" width="245" height="185" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="305" y1="165" x2="510" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="320" y1="30" x2="320" y2="175" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 340 135 Q 415 55 490 75" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <!-- Secant -->
+        <line x1="340" y1="135" x2="490" y2="75" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <!-- Parallel tangent -->
+        <line x1="360" y1="100" x2="465" y2="58" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="340" cy="135" r="4" fill="#2563EB"/>
+        <circle cx="490" cy="75" r="4" fill="#2563EB"/>
+        <circle cx="412" cy="79" r="4.5" fill="#0D9488"/>
+        <text x="340" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="412" y="180" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">c</text>
+        <text x="490" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">b</text>
+        <text x="407" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">LMVT: Tangent || Secant</text>
+      </svg>
+      <div class="diagram-caption">Geometric meaning of Rolle's Theorem (horizontal tangent when f(a) = f(b)) and Lagrange's MVT (tangent parallel to chord).</div>
+    </div>
+  </section>
+
+  <section class="concept-block" lang="hi" data-tutorial-kind="concept" data-tutorial-id="c6" data-tutorial-language="hindi" data-syllabus-items="6">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>6. रोले की प्रमेय तथा लाग्रांज की मध्यमान प्रमेय</h2>
+    <h3>6.1 रोले की प्रमेय</h3>
+    <p><strong>कथन:</strong> मान लीजिए \(f: [a, b] \to \mathbb{R}\) तीन परिकल्पनाओं को संतुष्ट करता है: (1) \(f\) अंतराल \([a, b]\) पर संतत है, (2) \(f\) अंतराल \((a, b)\) पर अवकलनीय है, तथा (3) \(f(a) = f(b)\)। तब कम से कम एक \(c \in (a, b)\) ऐसा विद्यमान होता है कि \(f'(c) = 0\)।</p>
+    <p><strong>ज्यामितीय अर्थ:</strong> समान ऊँचाई \(f(a) = f(b)\) पर प्रारंभ और समाप्त होने वाले एक चिकने वक्र पर, कम से कम एक आंतरिक बिंदु \(c \in (a, b)\) ऐसा होता है जहाँ स्पर्श रेखा क्षैतिज (\(x\)-अक्ष के समानांतर) होती है।</p>
+
+    <h3>6.2 लाग्रांज की मध्यमान प्रमेय (LMVT)</h3>
+    <p><strong>कथन:</strong> मान लीजिए \(f: [a, b] \to \mathbb{R}\) (1) \([a, b]\) पर संतत है तथा (2) \((a, b)\) पर अवकलनीय है। तब कम से कम एक \(c \in (a, b)\) ऐसा विद्यमान होता है कि:</p>
+    <div class="formula-box">
+      \[
+        f'(c) = \frac{f(b) - f(a)}{b - a}
+      \]
+    </div>
+    <p><strong>ज्यामितीय अर्थ:</strong> कम से कम एक आंतरिक बिंदु \(c \in (a, b)\) ऐसा होता है जहाँ \(y = f(x)\) पर स्पर्श रेखा, बिंदुओं \((a, f(a))\) तथा \((b, f(b))\) को मिलाने वाली छेदक जीवा के समानांतर होती है।</p>
+    <p><strong>रोले की प्रमेय द्वारा उपपत्ति:</strong> एक सहायक फलन \(h(x) = f(x) - f(a) - \frac{f(b)-f(a)}{b-a}(x - a)\) परिभाषित कीजिए। तब \(h\) अंतराल \([a, b]\) पर संतत है, \((a, b)\) पर अवकलनीय है, तथा \(h(a) = 0 = h(b)\)। \(h\) पर रोले की प्रमेय लगाने से एक \(c \in (a, b)\) प्राप्त होता है जहाँ \(h'(c) = 0\), जिससे \(f'(c) = \frac{f(b)-f(a)}{b-a}\) प्राप्त होता है।</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 540 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="245" height="185" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="30" y1="165" x2="235" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="45" y1="30" x2="45" y2="175" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 65 125 Q 140 35 215 125" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="65" y1="125" x2="215" y2="125" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <line x1="90" y1="80" x2="190" y2="80" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="65" cy="125" r="4" fill="#2563EB"/>
+        <circle cx="215" cy="125" r="4" fill="#2563EB"/>
+        <circle cx="140" cy="80" r="4.5" fill="#0D9488"/>
+        <text x="65" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="140" y="180" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">c</text>
+        <text x="215" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">b</text>
+        <text x="132" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">रोले की प्रमेय: f'(c) = 0</text>
+
+        <rect x="285" y="10" width="245" height="185" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" rx="6"/>
+        <line x1="305" y1="165" x2="510" y2="165" stroke="#1E293B" stroke-width="1.5"/>
+        <line x1="320" y1="30" x2="320" y2="175" stroke="#1E293B" stroke-width="1.5"/>
+        <path d="M 340 135 Q 415 55 490 75" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="340" y1="135" x2="490" y2="75" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="360" y1="100" x2="465" y2="58" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="340" cy="135" r="4" fill="#2563EB"/>
+        <circle cx="490" cy="75" r="4" fill="#2563EB"/>
+        <circle cx="412" cy="79" r="4.5" fill="#0D9488"/>
+        <text x="340" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">a</text>
+        <text x="412" y="180" font-family="sans-serif" font-size="11" fill="#0D9488" text-anchor="middle">c</text>
+        <text x="490" y="180" font-family="sans-serif" font-size="11" fill="#1E293B" text-anchor="middle">b</text>
+        <text x="407" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">LMVT: स्पर्श रेखा || छेदक जीवा</text>
+      </svg>
+      <div class="diagram-caption">रोले की प्रमेय (f(a) = f(b) होने पर क्षैतिज स्पर्श रेखा) तथा लाग्रांज की MVT (जीवा के समानांतर स्पर्श रेखा) का ज्यामितीय अर्थ।</div>
+    </div>
+  </section>
+
+  <!-- ==================== WORKED EXAMPLE 6 ==================== -->
+  <article class="example-block" lang="en" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="english">
+    <span class="lang-badge badge-en">English</span>
+    <h3>Worked Example 6: Auxiliary Function with Rolle's Theorem</h3>
+    <p><strong>Problem:</strong> Suppose \(f\) is continuous on \([a, b]\), differentiable on \((a, b)\), and \(f(a) = f(b) = 0\). Prove that for any real constant \(k\), the equation \(f'(x) + k f(x) = 0\) has at least one root in \((a, b)\).</p>
+    <p><strong>Solution:</strong> Define the auxiliary function \(g(x) = e^{kx} f(x)\) on \([a, b]\).</p>
+    <ol>
+      <li>Since \(e^{kx}\) and \(f(x)\) are continuous on \([a, b]\), their product \(g(x)\) is continuous on \([a, b]\).</li>
+      <li>Since \(e^{kx}\) and \(f(x)\) are differentiable on \((a, b)\), \(g(x)\) is differentiable on \((a, b)\) with \(g'(x) = e^{kx}[f'(x) + k f(x)]\).</li>
+      <li>At the endpoints, \(g(a) = e^{ka} f(a) = 0\) and \(g(b) = e^{kb} f(b) = 0\), so \(g(a) = g(b)\).</li>
+    </ol>
+    <p>By Rolle's Theorem applied to \(g\) on \([a, b]\), there exists \(c \in (a, b)\) such that \(g'(c) = 0\), i.e., \(e^{kc}[f'(c) + k f(c)] = 0\). Since \(e^{kc} &gt; 0\), it follows that \(f'(c) + k f(c) = 0\).</p>
+  </article>
+
+  <article class="example-block" lang="hi" data-tutorial-kind="example" data-tutorial-id="ex6" data-tutorial-language="hindi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h3>हल किया गया उदाहरण 6: रोले की प्रमेय के साथ सहायक फलन का प्रयोग</h3>
+    <p><strong>प्रश्न:</strong> मान लीजिए \(f\), \([a, b]\) पर संतत है, \((a, b)\) पर अवकलनीय है, तथा \(f(a) = f(b) = 0\) है। सिद्ध कीजिए कि किसी भी वास्तविक अचर \(k\) के लिए समीकरण \(f'(x) + k f(x) = 0\) का \((a, b)\) में कम से कम एक मूल अवश्य होता है।</p>
+    <p><strong>हल:</strong> \([a, b]\) पर सहायक फलन \(g(x) = e^{kx} f(x)\) परिभाषित कीजिए।</p>
+    <ol>
+      <li>चूँकि \(e^{kx}\) और \(f(x)\) दोनों \([a, b]\) पर संतत हैं, उनका गुणनफल \(g(x)\) भी \([a, b]\) पर संतत है।</li>
+      <li>चूँकि \(e^{kx}\) और \(f(x)\) दोनों \((a, b)\) पर अवकलनीय हैं, \(g(x)\) भी \((a, b)\) पर अवकलनीय है तथा \(g'(x) = e^{kx}[f'(x) + k f(x)]\) है।</li>
+      <li>अंत्य बिंदुओं पर, \(g(a) = e^{ka} f(a) = 0\) और \(g(b) = e^{kb} f(b) = 0\), अतः \(g(a) = g(b)\) है।</li>
+    </ol>
+    <p>\([a, b]\) पर \(g\) के लिए रोले की प्रमेय लागू करने पर, एक \(c \in (a, b)\) ऐसा विद्यमान होता है कि \(g'(c) = 0\), अर्थात् \(e^{kc}[f'(c) + k f(c)] = 0\)। चूँकि \(e^{kc} &gt; 0\) है, इससे सिद्ध होता है कि \(f'(c) + k f(c) = 0\)।</p>
+  </article>
+
+  <!-- ==================== PRACTICE QUESTIONS (1 to 15) ==================== -->
+  <section lang="en">
+    <h2>Practice Questions (JEE Advanced Style)</h2>
+    <p><em>Note:</em> These are original practice questions designed for JEE Advanced preparation. Response rules: <strong>Single-Correct</strong> (exactly one option is correct), <strong>Multiple-Correct</strong> (one or more options may be correct), and <strong>Numerical</strong> (exact integer or decimal value as specified).</p>
+  </section>
+
+  <section lang="hi">
+    <h2>अभ्यास प्रश्न (JEE Advanced स्तर)</h2>
+    <p><em>टिप्पणी:</em> ये JEE Advanced की तैयारी के लिए निर्मित मौलिक अभ्यास प्रश्न हैं। उत्तर देने के नियम: <strong>एकल-सही</strong> (ठीक एक विकल्प सही है), <strong>बहु-सही</strong> (एक या अधिक विकल्प सही हो सकते हैं), तथा <strong>संख्यात्मक</strong> (निर्दिष्ट सटीक पूर्णांक या दशमलव मान)।</p>
+  </section>
+
+  <!-- Q1 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 1 | Single-Correct | Difficulty: Easy</div>
+    <p>Let \(f(x) = \begin{cases} \dfrac{1 - \cos(4x)}{x^2}, &amp; x &lt; 0 \\ k, &amp; x = 0 \\ \dfrac{\sqrt{x}}{\sqrt{16 + \sqrt{x}} - 4}, &amp; x &gt; 0 \end{cases}\). If \(f\) is continuous at \(x = 0\), then \(k\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(4\)</li>
+      <li>(B) \(8\)</li>
+      <li>(C) \(2\)</li>
+      <li>(D) \(16\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(8\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For continuity at \(x = 0\), we need LHL = RHL = \(k\).
+      \[
+        \lim_{x \to 0^-} \frac{1 - \cos(4x)}{x^2} = \lim_{x \to 0^-} \frac{2\sin^2(2x)}{x^2} = 2 \cdot 4 \lim_{x \to 0^-} \left(\frac{\sin(2x)}{2x}\right)^2 = 8
+      \]
+      Rationalizing the denominator for \(x &gt; 0\):
+      \[
+        \lim_{x \to 0^+} \frac{\sqrt{x}\left(\sqrt{16 + \sqrt{x}} + 4\right)}{(16 + \sqrt{x}) - 16} = \lim_{x \to 0^+} \left(\sqrt{16 + \sqrt{x}} + 4\right) = 4 + 4 = 8
+      \]
+      Thus \(k = 8\).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q1" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 1 | एकल-सही | कठिनाई: सरल</div>
+    <p>मान लीजिए \(f(x) = \begin{cases} \dfrac{1 - \cos(4x)}{x^2}, &amp; x &lt; 0 \\ k, &amp; x = 0 \\ \dfrac{\sqrt{x}}{\sqrt{16 + \sqrt{x}} - 4}, &amp; x &gt; 0 \end{cases}\)। यदि \(f\), \(x = 0\) पर संतत है, तो \(k\) का मान है:</p>
+    <ul class="options-list">
+      <li>(A) \(4\)</li>
+      <li>(B) \(8\)</li>
+      <li>(C) \(2\)</li>
+      <li>(D) \(16\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(8\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x = 0\) पर सांतत्य के लिए, LHL = RHL = \(k\) होना आवश्यक है।
+      \[
+        \lim_{x \to 0^-} \frac{1 - \cos(4x)}{x^2} = \lim_{x \to 0^-} \frac{2\sin^2(2x)}{x^2} = 2 \cdot 4 \lim_{x \to 0^-} \left(\frac{\sin(2x)}{2x}\right)^2 = 8
+      \]
+      \(x &gt; 0\) के लिए हर का परिमेयकरण करने पर:
+      \[
+        \lim_{x \to 0^+} \frac{\sqrt{x}\left(\sqrt{16 + \sqrt{x}} + 4\right)}{(16 + \sqrt{x}) - 16} = \lim_{x \to 0^+} \left(\sqrt{16 + \sqrt{x}} + 4\right) = 4 + 4 = 8
+      \]
+      अतः \(k = 8\)।
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="english" data-syllabus-items="1">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 2 | Single-Correct | Difficulty: Medium</div>
+    <p>Let \(f(x) = \begin{cases} \dfrac{x^2 - 9}{x - 3}, &amp; x \neq 3 \\ 5, &amp; x = 3 \end{cases}\) and \(g(x) = \begin{cases} \dfrac{|x - 3|}{x - 3}, &amp; x \neq 3 \\ 0, &amp; x = 3 \end{cases}\). Which of the following functions is continuous at \(x = 3\)?</p>
+    <ul class="options-list">
+      <li>(A) \(f(x) + g(x)\)</li>
+      <li>(B) \(f(x) g(x)\)</li>
+      <li>(C) \((f(x) - 6) g(x)\)</li>
+      <li>(D) \(\dfrac{f(x) - 5}{g(x)}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (C) \((f(x) - 6) g(x)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> For \(x \neq 3\), \(f(x) = x + 3\), so \(\lim_{x \to 3} f(x) = 6\). Meanwhile, \(\lim_{x \to 3^+} g(x) = 1\) and \(\lim_{x \to 3^-} g(x) = -1\).
+      For \(h(x) = (f(x) - 6)g(x)\):
+      \[
+        \lim_{x \to 3^+} h(x) = (6 - 6)(1) = 0, \qquad \lim_{x \to 3^-} h(x) = (6 - 6)(-1) = 0, \qquad h(3) = (5 - 6)(0) = 0
+      \]
+      Hence \(h\) is continuous at \(x = 3\). Options (A) and (B) have unequal LHL and RHL at \(3\), and (D) is undefined at \(x = 3\).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q2" data-tutorial-language="hindi" data-syllabus-items="1">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 2 | एकल-सही | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(f(x) = \begin{cases} \dfrac{x^2 - 9}{x - 3}, &amp; x \neq 3 \\ 5, &amp; x = 3 \end{cases}\) तथा \(g(x) = \begin{cases} \dfrac{|x - 3|}{x - 3}, &amp; x \neq 3 \\ 0, &amp; x = 3 \end{cases}\)। निम्नलिखित में से कौन-सा फलन \(x = 3\) पर संतत है?</p>
+    <ul class="options-list">
+      <li>(A) \(f(x) + g(x)\)</li>
+      <li>(B) \(f(x) g(x)\)</li>
+      <li>(C) \((f(x) - 6) g(x)\)</li>
+      <li>(D) \(\dfrac{f(x) - 5}{g(x)}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (C) \((f(x) - 6) g(x)\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x \neq 3\) के लिए, \(f(x) = x + 3\), अतः \(\lim_{x \to 3} f(x) = 6\)। वहीं, \(\lim_{x \to 3^+} g(x) = 1\) तथा \(\lim_{x \to 3^-} g(x) = -1\)।
+      \(h(x) = (f(x) - 6)g(x)\) के लिए:
+      \[
+        \lim_{x \to 3^+} h(x) = (6 - 6)(1) = 0, \qquad \lim_{x \to 3^-} h(x) = (6 - 6)(-1) = 0, \qquad h(3) = (5 - 6)(0) = 0
+      \]
+      अतः \(h\), \(x = 3\) पर संतत है। विकल्प (A) और (B) में \(3\) पर LHL और RHL असमान हैं, तथा (D) बिंदु \(x = 3\) पर अपरिभाषित है।
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="english" data-syllabus-items="1,2">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 3 | Multiple-Correct | Difficulty: Medium</div>
+    <p>Let \(f(x) = \begin{cases} x + 2, &amp; x \le 1 \\ x^2, &amp; x &gt; 1 \end{cases}\) and \(g(x) = \begin{cases} x^2 - 1, &amp; x \le 1 \\ 1 - x, &amp; x &gt; 1 \end{cases}\). Which of the following statements is/are correct?</p>
+    <ul class="options-list">
+      <li>(A) \(g(x)\) is continuous on \(\mathbb{R}\).</li>
+      <li>(B) \(f(g(x))\) is continuous at \(x = 1\).</li>
+      <li>(C) \(f(g(x))\) is continuous at \(x = -\sqrt{2}\).</li>
+      <li>(D) \(g(f(x))\) is continuous at \(x = 1\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      (A) At \(x = 1\), \(\lim_{x \to 1^-} g(x) = 0 = \lim_{x \to 1^+} g(x) = g(1)\), and polynomials are continuous elsewhere, so \(g\) is continuous on \(\mathbb{R}\). (A) is true.
+      (B) Near \(x = 1\) (for \(x \neq 1\)), \(g(x) &lt; 0 &lt; 1\), so \(f(g(x)) = g(x) + 2 \to 0 + 2 = 2\) as \(x \to 1\), and \(f(g(1)) = f(0) = 2\). Hence \(f(g(x))\) is continuous at \(x = 1\). (B) is true.
+      (C) At \(x = -\sqrt{2} &lt; 1\), \(g(-\sqrt{2}) = 1\). As \(x \to (-\sqrt{2})^-\), \(g(x) = x^2 - 1 \to 1^+\), so \(f(g(x)) \to 1^2 = 1\). As \(x \to (-\sqrt{2})^+\), \(g(x) \to 1^-\), so \(f(g(x)) \to 1 + 2 = 3\). Thus \(f(g(x))\) is discontinuous at \(x = -\sqrt{2}\). (C) is false.
+      (D) As \(x \to 1^-\), \(f(x) \to 3^-\), so \(g(f(x)) \to 1 - 3 = -2\). As \(x \to 1^+\), \(f(x) \to 1^+\), so \(g(f(x)) \to 1 - 1 = 0\). Thus \(g(f(x))\) is discontinuous at \(x = 1\). (D) is false.
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q3" data-tutorial-language="hindi" data-syllabus-items="1,2">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 3 | बहु-सही | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(f(x) = \begin{cases} x + 2, &amp; x \le 1 \\ x^2, &amp; x &gt; 1 \end{cases}\) तथा \(g(x) = \begin{cases} x^2 - 1, &amp; x \le 1 \\ 1 - x, &amp; x &gt; 1 \end{cases}\)। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(g(x)\) संपूर्ण \(\mathbb{R}\) पर संतत है।</li>
+      <li>(B) \(f(g(x))\) बिंदु \(x = 1\) पर संतत है।</li>
+      <li>(C) \(f(g(x))\) बिंदु \(x = -\sqrt{2}\) पर संतत है।</li>
+      <li>(D) \(g(f(x))\) बिंदु \(x = 1\) पर संतत है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      (A) \(x = 1\) पर, \(\lim_{x \to 1^-} g(x) = 0 = \lim_{x \to 1^+} g(x) = g(1)\), तथा अन्यत्र बहुपद संतत हैं, अतः \(g\) संपूर्ण \(\mathbb{R}\) पर संतत है। (A) सत्य है।
+      (B) \(x = 1\) के निकट (\(x \neq 1\) के लिए), \(g(x) &lt; 0 &lt; 1\), अतः \(x \to 1\) पर \(f(g(x)) = g(x) + 2 \to 0 + 2 = 2\), तथा \(f(g(1)) = f(0) = 2\)। इसलिए \(f(g(x))\) बिंदु \(x = 1\) पर संतत है। (B) सत्य है।
+      (C) \(x = -\sqrt{2} &lt; 1\) पर, \(g(-\sqrt{2}) = 1\)। जब \(x \to (-\sqrt{2})^-\), \(g(x) = x^2 - 1 \to 1^+\), अतः \(f(g(x)) \to 1^2 = 1\)। जब \(x \to (-\sqrt{2})^+\), \(g(x) \to 1^-\), अतः \(f(g(x)) \to 1 + 2 = 3\)। इसलिए \(f(g(x))\) बिंदु \(x = -\sqrt{2}\) पर असंतत है। (C) असत्य है।
+      (D) जब \(x \to 1^-\), \(f(x) \to 3^-\), अतः \(g(f(x)) \to 1 - 3 = -2\)। जब \(x \to 1^+\), \(f(x) \to 1^+\), अतः \(g(f(x)) \to 1 - 1 = 0\)। इसलिए \(g(f(x))\) बिंदु \(x = 1\) पर असंतत है। (D) असत्य है।
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="english" data-syllabus-items="2">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 4 | Single-Correct | Difficulty: Medium</div>
+    <p>Let \(f: [0, 1] \to [0, 1]\) be a continuous function such that \(f(0) = 1\) and \(f(1) = 0\). Which of the following MUST be true?</p>
+    <ul class="options-list">
+      <li>(A) There exists \(c \in (0, 1)\) such that \(f(c) = c\).</li>
+      <li>(B) There exists \(c \in (0, 1)\) such that \(f(c) = 2c + 1\).</li>
+      <li>(C) \(f\) is strictly decreasing on \([0, 1]\).</li>
+      <li>(D) \(f(1/2) = 1/2\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) There exists \(c \in (0, 1)\) such that \(f(c) = c\).</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Define \(h(x) = f(x) - x\) on \([0, 1]\). Since \(f\) and \(x\) are continuous on \([0, 1]\), \(h\) is continuous on \([0, 1]\). Moreover, \(h(0) = f(0) - 0 = 1 &gt; 0\) and \(h(1) = f(1) - 1 = -1 &lt; 0\). By the Intermediate Value Property, there exists \(c \in (0, 1)\) such that \(h(c) = 0\), i.e., \(f(c) = c\). Counterexamples for (B), (C), (D): \(f(x) = 1 - x\) fails (B) since \(1 - x = 2x + 1 \implies x = 0 \notin (0, 1)\); \(f(x) = (1 - x)^2\) fails (D); adding a small bump fails (C).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q4" data-tutorial-language="hindi" data-syllabus-items="2">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 4 | एकल-सही | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(f: [0, 1] \to [0, 1]\) एक संतत फलन है जिसके लिए \(f(0) = 1\) और \(f(1) = 0\) है। निम्नलिखित में से कौन-सा कथन अवश्य सत्य होना चाहिए?</p>
+    <ul class="options-list">
+      <li>(A) एक ऐसा \(c \in (0, 1)\) विद्यमान है जिसके लिए \(f(c) = c\)।</li>
+      <li>(B) एक ऐसा \(c \in (0, 1)\) विद्यमान है जिसके लिए \(f(c) = 2c + 1\)।</li>
+      <li>(C) \(f\) अंतराल \([0, 1]\) पर निरंतर ह्रासमान है।</li>
+      <li>(D) \(f(1/2) = 1/2\)।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) एक ऐसा \(c \in (0, 1)\) विद्यमान है जिसके लिए \(f(c) = c\)।</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \([0, 1]\) पर \(h(x) = f(x) - x\) परिभाषित कीजिए। चूँकि \(f\) और \(x\) दोनों \([0, 1]\) पर संतत हैं, \(h\) भी \([0, 1]\) पर संतत है। इसके अतिरिक्त, \(h(0) = f(0) - 0 = 1 &gt; 0\) तथा \(h(1) = f(1) - 1 = -1 &lt; 0\)। मध्यवर्ती मान गुणधर्म द्वारा, एक ऐसा \(c \in (0, 1)\) विद्यमान है जिसके लिए \(h(c) = 0\), अर्थात् \(f(c) = c\)। (B), (C), (D) के लिए प्रत्युदाहरण: \(f(x) = 1 - x\) कथन (B) को असत्य सिद्ध करता है क्योंकि \(1 - x = 2x + 1 \implies x = 0 \notin (0, 1)\); \(f(x) = (1 - x)^2\) कथन (D) को असत्य सिद्ध करता है; और एक छोटा उभार जोड़ने से (C) असत्य हो जाता है।
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="english" data-syllabus-items="1,3">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 5 | Multiple-Correct | Difficulty: Hard</div>
+    <p>Let \(f(x) = (x - 1)|x^2 - 1| + \sin(\pi x)\) for \(x \in \mathbb{R}\). Which of the following statements is/are true?</p>
+    <ul class="options-list">
+      <li>(A) \(f\) is continuous for all \(x \in \mathbb{R}\).</li>
+      <li>(B) \(f\) is differentiable at \(x = 1\).</li>
+      <li>(C) \(f\) is differentiable at \(x = -1\).</li>
+      <li>(D) \(f'(1) = -\pi\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      (A) Polynomials, absolute value, and \(\sin(\pi x)\) are continuous everywhere, so \(f\) is continuous on \(\mathbb{R}\).
+      (B) &amp; (D) Near \(x = 1\), \(x + 1 &gt; 0\), so \(f(x) = (x - 1)|x - 1|(x + 1) + \sin(\pi x)\). Let \(p(x) = (x - 1)|x - 1|(x + 1)\). Then \(p'(1^+) = \lim_{h \to 0^+} \frac{h^2(2+h)}{h} = 0\) and \(p'(1^-) = \lim_{h \to 0^+} \frac{(-h)(h)(2-h)}{-h} = 0\). Also \(\frac{d}{dx}[\sin(\pi x)]_{x=1} = \pi \cos(\pi) = -\pi\). Thus \(f'(1) = -\pi\), so (B) and (D) are true.
+      (C) Near \(x = -1\), \(x - 1 &lt; 0\), so \((x - 1)|x^2 - 1| = -(x - 1)^2|x + 1|\). At \(x = -1\), RHD of \(-(x - 1)^2|x + 1|\) is \(-(-2)^2(1) = -4\), whereas LHD is \(-(-2)^2(-1) = +4\). Since \(\sin(\pi x)\) is differentiable at \(-1\), \(f\) is not differentiable at \(x = -1\). (C) is false.
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q5" data-tutorial-language="hindi" data-syllabus-items="1,3">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 5 | बहु-सही | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(x \in \mathbb{R}\) के लिए \(f(x) = (x - 1)|x^2 - 1| + \sin(\pi x)\) है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(f\) सभी \(x \in \mathbb{R}\) के लिए संतत है।</li>
+      <li>(B) \(f\) बिंदु \(x = 1\) पर अवकलनीय है।</li>
+      <li>(C) \(f\) बिंदु \(x = -1\) पर अवकलनीय है।</li>
+      <li>(D) \(f'(1) = -\pi\)।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (D)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      (A) बहुपद, निरपेक्ष मान, तथा \(\sin(\pi x)\) सर्वत्र संतत हैं, अतः \(f\) संपूर्ण \(\mathbb{R}\) पर संतत है।
+      (B) तथा (D) \(x = 1\) के निकट, \(x + 1 &gt; 0\), अतः \(f(x) = (x - 1)|x - 1|(x + 1) + \sin(\pi x)\)। मान लीजिए \(p(x) = (x - 1)|x - 1|(x + 1)\) है। तब \(p'(1^+) = \lim_{h \to 0^+} \frac{h^2(2+h)}{h} = 0\) तथा \(p'(1^-) = \lim_{h \to 0^+} \frac{(-h)(h)(2-h)}{-h} = 0\)। साथ ही \(\frac{d}{dx}[\sin(\pi x)]_{x=1} = \pi \cos(\pi) = -\pi\)। अतः \(f'(1) = -\pi\), इसलिए (B) और (D) सत्य हैं।
+      (C) \(x = -1\) के निकट, \(x - 1 &lt; 0\), अतः \((x - 1)|x^2 - 1| = -(x - 1)^2|x + 1|\)। बिंदु \(x = -1\) पर, \(-(x - 1)^2|x + 1|\) का RHD \(-(-2)^2(1) = -4\) है, जबकि LHD \(-(-2)^2(-1) = +4\) है। चूँकि \(\sin(\pi x)\) बिंदु \(-1\) पर अवकलनीय है, इसलिए \(f\) बिंदु \(x = -1\) पर अवकलनीय नहीं है। (C) असत्य है।
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="english" data-syllabus-items="3">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 6 | Single-Correct | Difficulty: Easy</div>
+    <p>Suppose \(f\) and \(g\) are differentiable at \(x = 2\) with \(f(2) = 3\), \(f'(2) = -1\), \(g(2) = 1\), and \(g'(2) = 4\). If \(h(x) = \dfrac{f(x^2 - 2)}{g(x) + 1}\), then \(h'(2)\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(-5\)</li>
+      <li>(B) \(-2\)</li>
+      <li>(C) \(5\)</li>
+      <li>(D) \(-3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(u(x) = f(x^2 - 2)\) and \(v(x) = g(x) + 1\). By the chain rule, \(u'(x) = f'(x^2 - 2) \cdot 2x\), so \(u'(2) = f'(2) \cdot 4 = -4\) and \(u(2) = f(2) = 3\). Also \(v(2) = g(2) + 1 = 2\) and \(v'(2) = g'(2) = 4\). By the quotient rule:
+      \[
+        h'(2) = \frac{v(2)u'(2) - u(2)v'(2)}{[v(2)]^2} = \frac{2(-4) - 3(4)}{2^2} = \frac{-8 - 12}{4} = -5
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q6" data-tutorial-language="hindi" data-syllabus-items="3">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 6 | एकल-सही | कठिनाई: सरल</div>
+    <p>मान लीजिए \(f\) और \(g\) बिंदु \(x = 2\) पर अवकलनीय हैं तथा \(f(2) = 3\), \(f'(2) = -1\), \(g(2) = 1\), और \(g'(2) = 4\) है। यदि \(h(x) = \dfrac{f(x^2 - 2)}{g(x) + 1}\) है, तो \(h'(2)\) का मान है:</p>
+    <ul class="options-list">
+      <li>(A) \(-5\)</li>
+      <li>(B) \(-2\)</li>
+      <li>(C) \(5\)</li>
+      <li>(D) \(-3\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(-5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> मान लीजिए \(u(x) = f(x^2 - 2)\) तथा \(v(x) = g(x) + 1\)। शृंखला नियम द्वारा, \(u'(x) = f'(x^2 - 2) \cdot 2x\), अतः \(u'(2) = f'(2) \cdot 4 = -4\) तथा \(u(2) = f(2) = 3\)। साथ ही \(v(2) = g(2) + 1 = 2\) तथा \(v'(2) = g'(2) = 4\)। भागफल नियम से:
+      \[
+        h'(2) = \frac{v(2)u'(2) - u(2)v'(2)}{[v(2)]^2} = \frac{2(-4) - 3(4)}{2^2} = \frac{-8 - 12}{4} = -5
+      \]
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="english" data-syllabus-items="2,3">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 7 | Multiple-Correct | Difficulty: Hard</div>
+    <p>Let \(f: \mathbb{R} \to \mathbb{R}\) satisfy \(f(x + y) = f(x) + f(y) + 2xy\) for all \(x, y \in \mathbb{R}\), and suppose \(\lim_{h \to 0} \dfrac{f(h)}{h} = 3\). Which of the following statements is/are true?</p>
+    <ul class="options-list">
+      <li>(A) \(f\) is continuous and differentiable on \(\mathbb{R}\).</li>
+      <li>(B) \(f'(x) = 2x + 3\) for all \(x \in \mathbb{R}\).</li>
+      <li>(C) \(f(2) = 10\).</li>
+      <li>(D) The equation \(f(x) = -3\) has a real root.</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Setting \(x = y = 0\) gives \(f(0) = 2f(0) \implies f(0) = 0\). Using the definition of the derivative at any \(x \in \mathbb{R}\):
+      \[
+        f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{h \to 0} \frac{f(h) + 2xh}{h} = \lim_{h \to 0} \frac{f(h)}{h} + 2x = 3 + 2x
+      \]
+      Hence \(f\) is differentiable (and therefore continuous) on \(\mathbb{R}\), and \(f'(x) = 2x + 3\). Notice that \(g(x) = f(x) - (x^2 + 3x)\) has \(g'(x) = 0\) everywhere and \(g(0) = 0\), so \(f(x) = x^2 + 3x\). Thus \(f(2) = 4 + 6 = 10\). For (D), \(x^2 + 3x + 3 = (x + 3/2)^2 + 3/4 &gt; 0\) for all \(x \in \mathbb{R}\), so \(f(x) = -3\) has no real root.
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q7" data-tutorial-language="hindi" data-syllabus-items="2,3">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 7 | बहु-सही | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(f: \mathbb{R} \to \mathbb{R}\) सभी \(x, y \in \mathbb{R}\) के लिए \(f(x + y) = f(x) + f(y) + 2xy\) को संतुष्ट करता है, तथा \(\lim_{h \to 0} \dfrac{f(h)}{h} = 3\) है। निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(f\) संपूर्ण \(\mathbb{R}\) पर संतत तथा अवकलनीय है।</li>
+      <li>(B) सभी \(x \in \mathbb{R}\) के लिए \(f'(x) = 2x + 3\) है।</li>
+      <li>(C) \(f(2) = 10\) है।</li>
+      <li>(D) समीकरण \(f(x) = -3\) का एक वास्तविक मूल है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x = y = 0\) रखने पर \(f(0) = 2f(0) \implies f(0) = 0\) प्राप्त होता है। किसी भी \(x \in \mathbb{R}\) पर अवकलज की परिभाषा का प्रयोग करने पर:
+      \[
+        f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{h \to 0} \frac{f(h) + 2xh}{h} = \lim_{h \to 0} \frac{f(h)}{h} + 2x = 3 + 2x
+      \]
+      अतः \(f\) संपूर्ण \(\mathbb{R}\) पर अवकलनीय (और इसलिए संतत) है, तथा \(f'(x) = 2x + 3\) है। ध्यान दें कि \(g(x) = f(x) - (x^2 + 3x)\) के लिए सर्वत्र \(g'(x) = 0\) तथा \(g(0) = 0\) है, अतः \(f(x) = x^2 + 3x\)। इस प्रकार \(f(2) = 4 + 6 = 10\)। (D) के लिए, सभी \(x \in \mathbb{R}\) हेतु \(x^2 + 3x + 3 = (x + 3/2)^2 + 3/4 &gt; 0\) है, अतः \(f(x) = -3\) का कोई वास्तविक मूल नहीं है।
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 8 | Single-Correct | Difficulty: Medium</div>
+    <p>For \(x \in (1, \infty)\), if \(y = \sin^{-1}\left(\dfrac{2x}{1 + x^2}\right)\), then \(\dfrac{dy}{dx}\) equals:</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{2}{1 + x^2}\)</li>
+      <li>(B) \(-\dfrac{2}{1 + x^2}\)</li>
+      <li>(C) \(\dfrac{1}{1 + x^2}\)</li>
+      <li>(D) \(-\dfrac{1}{1 + x^2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (B) \(-\dfrac{2}{1 + x^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Put \(x = \tan \theta\). Since \(x &gt; 1\), we have \(\theta \in \left(\frac{\pi}{4}, \frac{\pi}{2}\right)\), so \(2\theta \in \left(\frac{\pi}{2}, \pi\right)\). Then \(\frac{2x}{1+x^2} = \sin(2\theta)\). Since the principal value range of \(\sin^{-1}\) is \(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\), we obtain:
+      \[
+        y = \sin^{-1}(\sin(2\theta)) = \pi - 2\theta = \pi - 2\tan^{-1} x \implies \frac{dy}{dx} = -\frac{2}{1 + x^2}
+      \]
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q8" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 8 | एकल-सही | कठिनाई: मध्यम</div>
+    <p>\(x \in (1, \infty)\) के लिए, यदि \(y = \sin^{-1}\left(\dfrac{2x}{1 + x^2}\right)\) है, तो \(\dfrac{dy}{dx}\) का मान है:</p>
+    <ul class="options-list">
+      <li>(A) \(\dfrac{2}{1 + x^2}\)</li>
+      <li>(B) \(-\dfrac{2}{1 + x^2}\)</li>
+      <li>(C) \(\dfrac{1}{1 + x^2}\)</li>
+      <li>(D) \(-\dfrac{1}{1 + x^2}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (B) \(-\dfrac{2}{1 + x^2}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x = \tan \theta\) रखिए। चूँकि \(x &gt; 1\), अतः \(\theta \in \left(\frac{\pi}{4}, \frac{\pi}{2}\right)\), जिससे \(2\theta \in \left(\frac{\pi}{2}, \pi\right)\)। तब \(\frac{2x}{1+x^2} = \sin(2\theta)\)। चूँकि \(\sin^{-1}\) का मुख्य मान परिसर \(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\) है, हमें प्राप्त होता है:
+      \[
+        y = \sin^{-1}(\sin(2\theta)) = \pi - 2\theta = \pi - 2\tan^{-1} x \implies \frac{dy}{dx} = -\frac{2}{1 + x^2}
+      \]
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 9 | Numerical | Difficulty: Medium</div>
+    <p>Let \(f(x) = x^{x^2} + 4x \ln x\) for \(x &gt; 0\). Find the exact integer value of \(f'(1)\).</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Let \(u(x) = x^{x^2} = e^{x^2 \ln x}\). Differentiating:
+      \[
+        u'(x) = x^{x^2}\left(2x \ln x + x^2 \cdot \frac{1}{x}\right) = x^{x^2}(2x\ln x + x)
+      \]
+      At \(x = 1\), \(u'(1) = 1^1(0 + 1) = 1\).
+      For \(v(x) = 4x \ln x\), \(v'(x) = 4\ln x + 4\), so \(v'(1) = 0 + 4 = 4\).
+      Therefore, \(f'(1) = u'(1) + v'(1) = 1 + 4 = 5\).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q9" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 9 | संख्यात्मक | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(x &gt; 0\) के लिए \(f(x) = x^{x^2} + 4x \ln x\) है। \(f'(1)\) का सटीक पूर्णांक मान ज्ञात कीजिए।</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(5\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> मान लीजिए \(u(x) = x^{x^2} = e^{x^2 \ln x}\) है। अवकलन करने पर:
+      \[
+        u'(x) = x^{x^2}\left(2x \ln x + x^2 \cdot \frac{1}{x}\right) = x^{x^2}(2x\ln x + x)
+      \]
+      \(x = 1\) पर, \(u'(1) = 1^1(0 + 1) = 1\)।
+      \(v(x) = 4x \ln x\) के लिए, \(v'(x) = 4\ln x + 4\), अतः \(v'(1) = 0 + 4 = 4\)।
+      अतः, \(f'(1) = u'(1) + v'(1) = 1 + 4 = 5\)।
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="english" data-syllabus-items="4">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 10 | Single-Correct | Difficulty: Easy</div>
+    <p>The derivative of \(f(x) = \ln(\sec x + \tan x) - \dfrac{x}{x^2 + 1}\) at \(x = 0\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(2\)</li>
+      <li>(D) \(-1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Differentiating term by term near \(x = 0\):
+      \[
+        \frac{d}{dx}[\ln(\sec x + \tan x)] = \frac{\sec x \tan x + \sec^2 x}{\sec x + \tan x} = \sec x
+      \]
+      and \(\frac{d}{dx}\left(\frac{x}{x^2 + 1}\right) = \frac{(x^2 + 1) - 2x^2}{(x^2 + 1)^2} = \frac{1 - x^2}{(x^2 + 1)^2}\).
+      Evaluating at \(x = 0\) gives \(f'(0) = \sec 0 - \frac{1 - 0}{(0 + 1)^2} = 1 - 1 = 0\).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q10" data-tutorial-language="hindi" data-syllabus-items="4">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 10 | एकल-सही | कठिनाई: सरल</div>
+    <p>\(x = 0\) पर \(f(x) = \ln(\sec x + \tan x) - \dfrac{x}{x^2 + 1}\) का अवकलज है:</p>
+    <ul class="options-list">
+      <li>(A) \(0\)</li>
+      <li>(B) \(1\)</li>
+      <li>(C) \(2\)</li>
+      <li>(D) \(-1\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(0\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x = 0\) के निकट पद-दर-पद अवकलन करने पर:
+      \[
+        \frac{d}{dx}[\ln(\sec x + \tan x)] = \frac{\sec x \tan x + \sec^2 x}{\sec x + \tan x} = \sec x
+      \]
+      तथा \(\frac{d}{dx}\left(\frac{x}{x^2 + 1}\right) = \frac{(x^2 + 1) - 2x^2}{(x^2 + 1)^2} = \frac{1 - x^2}{(x^2 + 1)^2}\)।
+      \(x = 0\) पर मान रखने पर \(f'(0) = \sec 0 - \frac{1 - 0}{(0 + 1)^2} = 1 - 1 = 0\) प्राप्त होता है।
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="english" data-syllabus-items="5">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 11 | Multiple-Correct | Difficulty: Medium</div>
+    <p>Let \(y = y(x)\) be defined implicitly by \(x^2 + y^2 = 25\) with \(y &gt; 0\) in a neighborhood of \((3, 4)\). Which of the following is/are true?</p>
+    <ul class="options-list">
+      <li>(A) \(\left.\dfrac{dy}{dx}\right|_{(3,4)} = -\dfrac{3}{4}\)</li>
+      <li>(B) \(\left.\dfrac{d^2y}{dx^2}\right|_{(3,4)} = -\dfrac{25}{64}\)</li>
+      <li>(C) \(y\dfrac{d^2y}{dx^2} + \left(\dfrac{dy}{dx}\right)^2 + 1 = 0\)</li>
+      <li>(D) \(\left.\dfrac{d^2y}{dx^2}\right|_{(3,4)} = -\dfrac{7}{64}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Differentiating \(x^2 + y^2 = 25\) gives \(2x + 2y\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{x}{y}\). At \((3, 4)\), \(\frac{dy}{dx} = -\frac{3}{4}\), so (A) is true.
+      Differentiating \(x + y\frac{dy}{dx} = 0\) with respect to \(x\) gives \(1 + \left(\frac{dy}{dx}\right)^2 + y\frac{d^2y}{dx^2} = 0\), which confirms (C).
+      Solving for \(\frac{d^2y}{dx^2}\) at \((3, 4)\):
+      \[
+        \frac{d^2y}{dx^2} = -\frac{1 + (-3/4)^2}{4} = -\frac{25/16}{4} = -\frac{25}{64}
+      \]
+      Hence (B) is true and (D) is false.
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q11" data-tutorial-language="hindi" data-syllabus-items="5">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 11 | बहु-सही | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \((3, 4)\) के प्रतिवेश में \(y &gt; 0\) के साथ \(x^2 + y^2 = 25\) द्वारा \(y = y(x)\) अस्पष्टतः परिभाषित है। निम्नलिखित में से कौन-सा/से सत्य है/हैं?</p>
+    <ul class="options-list">
+      <li>(A) \(\left.\dfrac{dy}{dx}\right|_{(3,4)} = -\dfrac{3}{4}\)</li>
+      <li>(B) \(\left.\dfrac{d^2y}{dx^2}\right|_{(3,4)} = -\dfrac{25}{64}\)</li>
+      <li>(C) \(y\dfrac{d^2y}{dx^2} + \left(\dfrac{dy}{dx}\right)^2 + 1 = 0\)</li>
+      <li>(D) \(\left.\dfrac{d^2y}{dx^2}\right|_{(3,4)} = -\dfrac{7}{64}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(x^2 + y^2 = 25\) का अवकलन करने पर \(2x + 2y\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{x}{y}\) प्राप्त होता है। \((3, 4)\) पर, \(\frac{dy}{dx} = -\frac{3}{4}\), अतः (A) सत्य है।
+      \(x + y\frac{dy}{dx} = 0\) का \(x\) के सापेक्ष अवकलन करने पर \(1 + \left(\frac{dy}{dx}\right)^2 + y\frac{d^2y}{dx^2} = 0\) प्राप्त होता है, जो (C) की पुष्टि करता है।
+      \((3, 4)\) पर \(\frac{d^2y}{dx^2}\) के लिए हल करने पर:
+      \[
+        \frac{d^2y}{dx^2} = -\frac{1 + (-3/4)^2}{4} = -\frac{25/16}{4} = -\frac{25}{64}
+      \]
+      अतः (B) सत्य है और (D) असत्य है।
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="english" data-syllabus-items="5">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 12 | Single-Correct | Difficulty: Hard</div>
+    <p>Given the parametric curve \(x = a(\theta - \sin\theta)\) and \(y = a(1 - \cos\theta)\) for \(a &gt; 0\) and \(\theta \in (0, 2\pi)\), the value of \(\dfrac{d^2y}{dx^2}\) at \(\theta = \dfrac{\pi}{2}\) is:</p>
+    <ul class="options-list">
+      <li>(A) \(-\dfrac{1}{a}\)</li>
+      <li>(B) \(\dfrac{1}{a}\)</li>
+      <li>(C) \(-\dfrac{1}{2a}\)</li>
+      <li>(D) \(-\dfrac{2}{a}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) \(-\dfrac{1}{a}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Compute \(\frac{dx}{d\theta} = a(1 - \cos\theta)\) and \(\frac{dy}{d\theta} = a\sin\theta\). Thus:
+      \[
+        \frac{dy}{dx} = \frac{\sin\theta}{1 - \cos\theta} = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\left(\frac{\theta}{2}\right)
+      \]
+      Now differentiate with respect to \(x\) using the chain rule:
+      \[
+        \frac{d^2y}{dx^2} = \frac{d}{d\theta}\left[\cot\left(\frac{\theta}{2}\right)\right] \cdot \frac{d\theta}{dx} = -\frac{1}{2}\csc^2\left(\frac{\theta}{2}\right) \cdot \frac{1}{a(1 - \cos\theta)} = -\frac{1}{4a\sin^4(\theta/2)}
+      \]
+      At \(\theta = \frac{\pi}{2}\), \(\sin\left(\frac{\pi}{4}\right) = \frac{1}{\sqrt{2}}\), so \(\sin^4\left(\frac{\pi}{4}\right) = \frac{1}{4}\). Hence \(\frac{d^2y}{dx^2} = -\frac{1}{4a(1/4)} = -\frac{1}{a}\).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q12" data-tutorial-language="hindi" data-syllabus-items="5">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 12 | एकल-सही | कठिनाई: कठिन</div>
+    <p>\(a &gt; 0\) तथा \(\theta \in (0, 2\pi)\) के लिए प्राचलिक वक्र \(x = a(\theta - \sin\theta)\) और \(y = a(1 - \cos\theta)\) दिया गया है। \(\theta = \dfrac{\pi}{2}\) पर \(\dfrac{d^2y}{dx^2}\) का मान है:</p>
+    <ul class="options-list">
+      <li>(A) \(-\dfrac{1}{a}\)</li>
+      <li>(B) \(\dfrac{1}{a}\)</li>
+      <li>(C) \(-\dfrac{1}{2a}\)</li>
+      <li>(D) \(-\dfrac{2}{a}\)</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) \(-\dfrac{1}{a}\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \(\frac{dx}{d\theta} = a(1 - \cos\theta)\) और \(\frac{dy}{d\theta} = a\sin\theta\) ज्ञात कीजिए। अतः:
+      \[
+        \frac{dy}{dx} = \frac{\sin\theta}{1 - \cos\theta} = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\left(\frac{\theta}{2}\right)
+      \]
+      अब शृंखला नियम का उपयोग करते हुए \(x\) के सापेक्ष अवकलन करने पर:
+      \[
+        \frac{d^2y}{dx^2} = \frac{d}{d\theta}\left[\cot\left(\frac{\theta}{2}\right)\right] \cdot \frac{d\theta}{dx} = -\frac{1}{2}\csc^2\left(\frac{\theta}{2}\right) \cdot \frac{1}{a(1 - \cos\theta)} = -\frac{1}{4a\sin^4(\theta/2)}
+      \]
+      \(\theta = \frac{\pi}{2}\) पर, \(\sin\left(\frac{\pi}{4}\right) = \frac{1}{\sqrt{2}}\), अतः \(\sin^4\left(\frac{\pi}{4}\right) = \frac{1}{4}\)। इसलिए \(\frac{d^2y}{dx^2} = -\frac{1}{4a(1/4)} = -\frac{1}{a}\)।
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="english" data-syllabus-items="6">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 13 | Numerical | Difficulty: Medium</div>
+    <p>Let \(f: [1, 5] \to \mathbb{R}\) be continuous on \([1, 5]\) and differentiable on \((1, 5)\). Suppose \(f(1) = 3\) and \(f'(x) \le 4\) for all \(x \in (1, 5)\). What is the maximum possible integer value of \(f(5)\)?</p>
+    <div class="answer-box" data-tutorial-part="answer">Answer: \(19\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> By Lagrange's Mean Value Theorem on \([1, 5]\), there exists \(c \in (1, 5)\) such that:
+      \[
+        \frac{f(5) - f(1)}{5 - 1} = f'(c) \le 4 \implies f(5) - 3 \le 16 \implies f(5) \le 19
+      \]
+      Equality is achieved by the linear function \(f(x) = 4x - 1\), which satisfies \(f(1) = 3\), \(f'(x) = 4\), and \(f(5) = 19\). Thus the maximum possible value is \(19\).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q13" data-tutorial-language="hindi" data-syllabus-items="6">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 13 | संख्यात्मक | कठिनाई: मध्यम</div>
+    <p>मान लीजिए \(f: [1, 5] \to \mathbb{R}\) अंतराल \([1, 5]\) पर संतत है तथा \((1, 5)\) पर अवकलनीय है। यदि \(f(1) = 3\) तथा सभी \(x \in (1, 5)\) के लिए \(f'(x) \le 4\) है, तो \(f(5)\) का अधिकतम संभव पूर्णांक मान क्या है?</p>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: \(19\)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> \([1, 5]\) पर लाग्रांज की मध्यमान प्रमेय द्वारा, एक \(c \in (1, 5)\) ऐसा विद्यमान है कि:
+      \[
+        \frac{f(5) - f(1)}{5 - 1} = f'(c) \le 4 \implies f(5) - 3 \le 16 \implies f(5) \le 19
+      \]
+      रैखिक फलन \(f(x) = 4x - 1\) के लिए समता प्राप्त होती है, जो \(f(1) = 3\), \(f'(x) = 4\), तथा \(f(5) = 19\) को संतुष्ट करता है। अतः अधिकतम संभव मान \(19\) है।
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="english" data-syllabus-items="6">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 14 | Single-Correct | Difficulty: Hard</div>
+    <p>Suppose \(f\) is continuous on \([0, 2]\), differentiable on \((0, 2)\), with \(f(0) = 1\), \(f(1) = 2\), and \(f(2) = 1\). Which of the following MUST be true?</p>
+    <ul class="options-list">
+      <li>(A) There exists \(c \in (0, 2)\) such that \(f'(c) = 0\).</li>
+      <li>(B) \(f'(1) = 0\).</li>
+      <li>(C) There exists \(c \in (0, 2)\) such that \(f'(c) = 2\).</li>
+      <li>(D) \(f\) is strictly increasing on \((0, 1)\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A) There exists \(c \in (0, 2)\) such that \(f'(c) = 0\).</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong> Since \(f\) is continuous on \([0, 2]\), differentiable on \((0, 2)\), and \(f(0) = f(2) = 1\), Rolle's Theorem guarantees at least one \(c \in (0, 2)\) such that \(f'(c) = 0\). For (B) and (C), consider \(f(x) = 1 + x(2 - x) + 0.1 x(x - 1)(x - 2)\): it satisfies all hypotheses, yet \(f'(1) = -0.1 \neq 0\) and \(|f'(x)| &lt; 2\) on \((0, 2)\). Clearly \(f\) need not be strictly increasing on \((0, 1)\), so (D) is also false.
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q14" data-tutorial-language="hindi" data-syllabus-items="6">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 14 | एकल-सही | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(f\) अंतराल \([0, 2]\) पर संतत है, \((0, 2)\) पर अवकलनीय है, तथा \(f(0) = 1\), \(f(1) = 2\), और \(f(2) = 1\) है। निम्नलिखित में से कौन-सा कथन अवश्य सत्य होना चाहिए?</p>
+    <ul class="options-list">
+      <li>(A) एक ऐसा \(c \in (0, 2)\) विद्यमान है जिसके लिए \(f'(c) = 0\)।</li>
+      <li>(B) \(f'(1) = 0\)।</li>
+      <li>(C) एक ऐसा \(c \in (0, 2)\) विद्यमान है जिसके लिए \(f'(c) = 2\)।</li>
+      <li>(D) \(f\) अंतराल \((0, 1)\) पर निरंतर वर्धमान है।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A) एक ऐसा \(c \in (0, 2)\) विद्यमान है जिसके लिए \(f'(c) = 0\)।</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong> चूँकि \(f\) अंतराल \([0, 2]\) पर संतत है, \((0, 2)\) पर अवकलनीय है, तथा \(f(0) = f(2) = 1\) है, रोले की प्रमेय से कम से कम एक \(c \in (0, 2)\) ऐसा अवश्य विद्यमान होगा कि \(f'(c) = 0\)। (B) और (C) के लिए \(f(x) = 1 + x(2 - x) + 0.1 x(x - 1)(x - 2)\) पर विचार करें: यह सभी परिकल्पनाओं को संतुष्ट करता है, फिर भी \(f'(1) = -0.1 \neq 0\) और \((0, 2)\) पर \(|f'(x)| &lt; 2\) है। स्पष्टतः \(f\) का \((0, 1)\) पर निरंतर वर्धमान होना आवश्यक नहीं है, अतः (D) भी असत्य है।
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="question-block" lang="en" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="english" data-syllabus-items="3,6">
+    <span class="lang-badge badge-en">English</span>
+    <div class="q-meta">Practice Question 15 | Multiple-Correct | Difficulty: Hard</div>
+    <p>Let \(f: [0, 3] \to \mathbb{R}\) be continuous on \([0, 3]\) and differentiable on \((0, 3)\), with \(f(0) = 0\), \(f(1) = 2\), \(f(2) = 2\), and \(f(3) = 5\). Which of the following statements MUST be true?</p>
+    <ul class="options-list">
+      <li>(A) There exists \(c \in (1, 2)\) such that \(f'(c) = 0\).</li>
+      <li>(B) There exists \(c \in (0, 2)\) such that \(f'(c) = 1\).</li>
+      <li>(C) There exists \(c \in (2, 3)\) such that \(f'(c) = 3\).</li>
+      <li>(D) There exists \(c \in (0, 3)\) such that \(f'(c) = 4\).</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">Answer: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>Solution:</strong>
+      (A) On \([1, 2]\), \(f(1) = f(2) = 2\), so by Rolle's Theorem there exists \(c \in (1, 2)\) with \(f'(c) = 0\).
+      (B) On \([0, 2]\), by LMVT there exists \(c \in (0, 2)\) with \(f'(c) = \frac{f(2) - f(0)}{2 - 0} = \frac{2 - 0}{2} = 1\).
+      (C) On \([2, 3]\), by LMVT there exists \(c \in (2, 3)\) with \(f'(c) = \frac{f(3) - f(2)}{3 - 2} = \frac{5 - 2}{1} = 3\).
+      (D) Not necessarily true: a smooth curve passing through \((0,0)\), \((1,2)\), \((2,2)\), \((3,5)\) can easily have slope strictly less than \(4\) everywhere on \((0, 3)\).
+    </div>
+  </article>
+
+  <article class="question-block" lang="hi" data-tutorial-kind="question" data-tutorial-id="q15" data-tutorial-language="hindi" data-syllabus-items="3,6">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <div class="q-meta">अभ्यास प्रश्न 15 | बहु-सही | कठिनाई: कठिन</div>
+    <p>मान लीजिए \(f: [0, 3] \to \mathbb{R}\) अंतराल \([0, 3]\) पर संतत है तथा \((0, 3)\) पर अवकलनीय है, जहाँ \(f(0) = 0\), \(f(1) = 2\), \(f(2) = 2\), और \(f(3) = 5\) है। निम्नलिखित में से कौन-सा/से कथन अवश्य सत्य होना/होने चाहिए?</p>
+    <ul class="options-list">
+      <li>(A) एक ऐसा \(c \in (1, 2)\) विद्यमान है जिसके लिए \(f'(c) = 0\)।</li>
+      <li>(B) एक ऐसा \(c \in (0, 2)\) विद्यमान है जिसके लिए \(f'(c) = 1\)।</li>
+      <li>(C) एक ऐसा \(c \in (2, 3)\) विद्यमान है जिसके लिए \(f'(c) = 3\)।</li>
+      <li>(D) एक ऐसा \(c \in (0, 3)\) विद्यमान है जिसके लिए \(f'(c) = 4\)।</li>
+    </ul>
+    <div class="answer-box" data-tutorial-part="answer">उत्तर: (A), (B), (C)</div>
+    <div class="solution-box" data-tutorial-part="solution">
+      <strong>हल:</strong>
+      (A) \([1, 2]\) पर, \(f(1) = f(2) = 2\), अतः रोले की प्रमेय द्वारा एक \(c \in (1, 2)\) ऐसा विद्यमान है कि \(f'(c) = 0\)।
+      (B) \([0, 2]\) पर, LMVT द्वारा एक \(c \in (0, 2)\) ऐसा विद्यमान है कि \(f'(c) = \frac{f(2) - f(0)}{2 - 0} = \frac{2 - 0}{2} = 1\)।
+      (C) \([2, 3]\) पर, LMVT द्वारा एक \(c \in (2, 3)\) ऐसा विद्यमान है कि \(f'(c) = \frac{f(3) - f(2)}{3 - 2} = \frac{5 - 2}{1} = 3\)।
+      (D) आवश्यक रूप से सत्य नहीं है: \((0,0)\), \((1,2)\), \((2,2)\), \((3,5)\) से होकर जाने वाले एक चिकने वक्र की प्रवणता संपूर्ण \((0, 3)\) पर \(4\) से कम रखी जा सकती है।
+    </div>
+  </article>
+
+  <!-- ==================== COMMON PITFALLS & REVISION RECAP ==================== -->
+  <section class="pitfalls-block" lang="en">
+    <span class="lang-badge badge-en">English</span>
+    <h2>Common Pitfalls and Concise Revision Recap</h2>
+    <ul>
+      <li><strong>Discontinuous components can combine into continuous functions:</strong> Never conclude \(f + g\), \(fg\), or \(f(g(x))\) is discontinuous merely because \(f\) or \(g\) is discontinuous. Test LHL, RHL, and function value directly.</li>
+      <li><strong>Inverse trigonometric branch errors:</strong> Expressions like \(\sin^{-1}(\sin x)\) or \(\sin^{-1}\left(\frac{2x}{1+x^2}\right)\) change formula across intervals; always check the range of the angle before simplifying and differentiating.</li>
+      <li><strong>Blindly differentiating piecewise formulas:</strong> Even if LHD formula equals RHD formula in the limit, you must verify <em>continuity</em> at the junction first (for example, a jump discontinuity can have equal slopes on both sides yet is not differentiable!).</li>
+      <li><strong>Parametric second derivative error:</strong> Remember \(\frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{1}{dx/dt}\), never \(\frac{y''(t)}{x''(t)}\).</li>
+      <li><strong>Rolle's Theorem and LMVT hypotheses:</strong> Continuity on the closed interval \([a, b]\) and differentiability on the open interval \((a, b)\) are both essential; a single corner or jump inside \((a, b)\) invalidates the guarantee.</li>
+    </ul>
+  </section>
+
+  <section class="pitfalls-block" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>सामान्य त्रुटियाँ तथा संक्षिप्त पुनरावृत्ति सार</h2>
+    <ul>
+      <li><strong>असंतत घटक मिलकर संतत फलन बना सकते हैं:</strong> केवल इसलिए कि \(f\) या \(g\) असंतत है, कभी यह निष्कर्ष न निकालें कि \(f + g\), \(fg\), या \(f(g(x))\) असंतत होगा। सीधे LHL, RHL और फलन के मान की जाँच करें।</li>
+      <li><strong>प्रतिलोम त्रिकोणमितीय शाखा की त्रुटियाँ:</strong> \(\sin^{-1}(\sin x)\) या \(\sin^{-1}\left(\frac{2x}{1+x^2}\right)\) जैसे व्यंजकों के सूत्र अंतराल के अनुसार बदलते हैं; सरल करने और अवकलन करने से पहले सदैव कोण के परिसर की जाँच करें।</li>
+      <li><strong>खंडशः सूत्रों का आँख मूँदकर अवकलन करना:</strong> यदि सीमा में LHD और RHD सूत्र बराबर भी हों, तब भी आपको पहले संधि बिंदु पर <em>सांतत्य</em> की पुष्टि करनी होगी (उदाहरण के लिए, प्लुति असांतत्य के दोनों ओर समान प्रवणता हो सकती है, फिर भी वह अवकलनीय नहीं होता!)।</li>
+      <li><strong>प्राचलिक द्वितीय अवकलज की त्रुटि:</strong> याद रखें \(\frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{dy}{dx}\right) \cdot \frac{1}{dx/dt}\) होता है, कभी \(\frac{y''(t)}{x''(t)}\) नहीं।</li>
+      <li><strong>रोले की प्रमेय तथा LMVT की परिकल्पनाएँ:</strong> बंद अंतराल \([a, b]\) पर सांतत्य तथा खुले अंतराल \((a, b)\) पर अवकलनीयता दोनों अनिवार्य हैं; \((a, b)\) के भीतर एक भी कोना या प्लुति इस गारंटी को अमान्य कर देता है।</li>
+    </ul>
+  </section>
+
+  <!-- ==================== COVERAGE CHECKLIST ==================== -->
+  <section class="checklist-block" lang="en">
+    <span class="lang-badge badge-en">English</span>
+    <h2>Syllabus Coverage Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Concept Within Scope</th>
+          <th>Teaching Block(s)</th>
+          <th>Worked Example(s)</th>
+          <th>Practice Question(s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Limits and continuity at a point and on an interval</td><td>Section 1 (c1)</td><td>Ex 1 (ex1)</td><td>Q1, Q2, Q3, Q5</td></tr>
+        <tr><td>1</td><td>Limit and continuity rules for sums, differences, products, and quotients</td><td>Section 1 (c1)</td><td>Ex 1 (ex1)</td><td>Q1, Q2</td></tr>
+        <tr><td>2</td><td>Continuity of composite functions</td><td>Section 2 (c2)</td><td>Ex 2 (ex2)</td><td>Q3</td></tr>
+        <tr><td>2</td><td>Intermediate Value Property (IVP)</td><td>Section 2 (c2)</td><td>Ex 2 (ex2)</td><td>Q4, Q7</td></tr>
+        <tr><td>3</td><td>Derivatives, LHD/RHD, and continuity relation</td><td>Section 3 (c3)</td><td>Ex 3 (ex3)</td><td>Q5, Q7, Q15</td></tr>
+        <tr><td>3</td><td>Sum, difference, product, quotient, and chain rules</td><td>Section 3 (c3)</td><td>Ex 3 (ex3)</td><td>Q6, Q7</td></tr>
+        <tr><td>4</td><td>Derivatives of polynomial and rational functions</td><td>Section 4 (c4)</td><td>Ex 4 (ex4)</td><td>Q10</td></tr>
+        <tr><td>4</td><td>Derivatives of trigonometric and inverse trigonometric functions</td><td>Section 4 (c4)</td><td>Ex 4 (ex4)</td><td>Q8, Q10</td></tr>
+        <tr><td>4</td><td>Derivatives of exponential and logarithmic functions</td><td>Section 4 (c4)</td><td>Ex 4 (ex4)</td><td>Q9, Q10</td></tr>
+        <tr><td>5</td><td>Implicit differentiation</td><td>Section 5 (c5)</td><td>Ex 5 (ex5)</td><td>Q11</td></tr>
+        <tr><td>5</td><td>Derivatives up to order two (implicit &amp; parametric)</td><td>Section 5 (c5)</td><td>Ex 5 (ex5)</td><td>Q11, Q12</td></tr>
+        <tr><td>6</td><td>Rolle's theorem with geometric interpretation</td><td>Section 6 (c6)</td><td>Ex 6 (ex6)</td><td>Q14, Q15</td></tr>
+        <tr><td>6</td><td>Lagrange's mean value theorem with geometric interpretation</td><td>Section 6 (c6)</td><td>Ex 6 (ex6)</td><td>Q13, Q15</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="checklist-block" lang="hi">
+    <span class="lang-badge badge-hi">हिन्दी (Hindi)</span>
+    <h2>पाठ्यक्रम कवरेज जाँच-सूची</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>मद</th>
+          <th>पाठ्यक्रम की अवधारणा</th>
+          <th>शिक्षण खंड</th>
+          <th>हल किए गए उदाहरण</th>
+          <th>अभ्यास प्रश्न</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>किसी बिंदु तथा अंतराल पर सीमाएँ और सांतत्य</td><td>खंड 1 (c1)</td><td>उदाहरण 1 (ex1)</td><td>प्र1, प्र2, प्र3, प्र5</td></tr>
+        <tr><td>1</td><td>योग, अंतर, गुणनफल व भागफल के लिए सीमा और सांतत्य नियम</td><td>खंड 1 (c1)</td><td>उदाहरण 1 (ex1)</td><td>प्र1, प्र2</td></tr>
+        <tr><td>2</td><td>संयुक्त फलनों का सांतत्य</td><td>खंड 2 (c2)</td><td>उदाहरण 2 (ex2)</td><td>प्र3</td></tr>
+        <tr><td>2</td><td>मध्यवर्ती मान गुणधर्म (IVP)</td><td>खंड 2 (c2)</td><td>उदाहरण 2 (ex2)</td><td>प्र4, प्र7</td></tr>
+        <tr><td>3</td><td>अवकलज, LHD/RHD, तथा सांतत्य से संबंध</td><td>खंड 3 (c3)</td><td>उदाहरण 3 (ex3)</td><td>प्र5, प्र7, प्र15</td></tr>
+        <tr><td>3</td><td>योग, अंतर, गुणनफल, भागफल और शृंखला नियम</td><td>खंड 3 (c3)</td><td>उदाहरण 3 (ex3)</td><td>प्र6, प्र7</td></tr>
+        <tr><td>4</td><td>बहुपद और परिमेय फलनों के अवकलज</td><td>खंड 4 (c4)</td><td>उदाहरण 4 (ex4)</td><td>प्र10</td></tr>
+        <tr><td>4</td><td>त्रिकोणमितीय और प्रतिलोम त्रिकोणमितीय फलनों के अवकलज</td><td>खंड 4 (c4)</td><td>उदाहरण 4 (ex4)</td><td>प्र8, प्र10</td></tr>
+        <tr><td>4</td><td>चरघातांकी और लघुगणकीय फलनों के अवकलज</td><td>खंड 4 (c4)</td><td>उदाहरण 4 (ex4)</td><td>प्र9, प्र10</td></tr>
+        <tr><td>5</td><td>अस्पष्ट अवकलन</td><td>खंड 5 (c5)</td><td>उदाहरण 5 (ex5)</td><td>प्र11</td></tr>
+        <tr><td>5</td><td>द्वितीय कोटि तक के अवकलज (अस्पष्ट व प्राचलिक)</td><td>खंड 5 (c5)</td><td>उदाहरण 5 (ex5)</td><td>प्र11, प्र12</td></tr>
+        <tr><td>6</td><td>रोले की प्रमेय तथा ज्यामितीय अर्थ</td><td>खंड 6 (c6)</td><td>उदाहरण 6 (ex6)</td><td>प्र14, प्र15</td></tr>
+        <tr><td>6</td><td>लाग्रांज की मध्यमान प्रमेय तथा ज्यामितीय अर्थ</td><td>खंड 6 (c6)</td><td>उदाहरण 6 (ex6)</td><td>प्र13, प्र15</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>
